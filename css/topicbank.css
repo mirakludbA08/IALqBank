@@ -110,7 +110,7 @@
 /* ---------- Three columns ---------- */
 .topicbank .tb-cols {
   display: grid;
-  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) minmax(260px, 300px);
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr) minmax(260px, 300px);
   gap: 26px;
   align-items: start;
   margin-top: 22px;
@@ -190,131 +190,141 @@
 .topicbank .tb-side-pb strong { font: 700 14px/1.25 var(--f-display); }
 .topicbank .tb-side-pb small { color: var(--ink-3); font-size: 12.5px; line-height: 1.35; }
 
-/* ---------- The grid: one square per spec point; its foot fills with the part done ---------- */
-.topicbank .tb-topic + .tb-topic { margin-top: 20px; }
-.topicbank .tb-topic-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 9px;
-}
-.topicbank .tb-topic-head h3 { margin: 0; color: var(--ink); font: 700 14px/1.25 var(--f-display); }
-.topicbank .tb-topic-head .ctl-check { width: 18px; height: 18px; }
-.topicbank .tb-topic-n { color: var(--ink-3); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.topicbank .tb-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 5px; }
-.topicbank .tb-tile {
+/* ---------- The tree of spec points ----------
+   Laid out as on the site before the new look: All topics, then every Unit, its topics and their
+   spec points. A row's tick box adds it to the choice, its name chooses just it; the number is its
+   questions (done/total once started), and the line under a Unit fills with the part done. The
+   chosen rows are lit the way the game lights a menu item: filled white (black in light mode). */
+.topicbank .tb-tree { --code-w: 4ch; margin: 0 -10px; }
+.topicbank .tb-tree details { margin: 0; }
+.topicbank .tb-tree summary { list-style: none; }
+.topicbank .tb-tree summary::-webkit-details-marker { display: none; }
+.topicbank .tree-unit { border-top: 1px solid var(--line); }
+.topicbank .tree-unit:last-child { border-bottom: 1px solid var(--line); }
+
+.topicbank .tree-all,
+.topicbank .tree-row,
+.topicbank .tree-go {
   --p: 0;
-  position: relative;
-  aspect-ratio: 1;
-  min-width: 0;
-  padding: 0;
-  border: 1px solid var(--line-2);
-  background: var(--field);
+  display: grid;
+  align-items: center;
+  column-gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
   color: var(--ink-2);
-  font: 700 12.5px/1 var(--f-display);
-  font-variant-numeric: tabular-nums;
-  overflow: hidden;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.3;
+  text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.2s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.topicbank .tb-tile::after,
-.topicbank .tb-mini::after {
+.topicbank .tree-all { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 6px; color: var(--ink); font: 700 14px/1.3 var(--f-display); }
+.topicbank .tree-row { grid-template-columns: 12px 16px minmax(0, 1fr) auto; }
+.topicbank .tree-unit > .tree-row { padding-top: 9px; padding-bottom: 9px; color: var(--ink); font: 700 14px/1.3 var(--f-display); }
+.topicbank .tree-topic > .tree-row { padding-left: 24px; color: var(--ink); font-weight: 600; }
+/* A spec point: its tick box, then its name as a button (its code first, in a column). */
+.topicbank .tree-leaf {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 2px;
+  padding-left: 58px;
+  transition: background-color 0.15s ease;
+}
+.topicbank .tree-leaf .tree-tick { margin-top: 10px; }
+.topicbank .tree-go { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding-left: 8px; font-size: 13px; }
+.topicbank .tree-go .tree-name { display: grid; grid-template-columns: var(--code-w) minmax(0, 1fr); column-gap: 8px; }
+.topicbank .tree-code { color: var(--ink-3); font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.topicbank .tree-row .tree-code { margin-right: 2px; font-family: var(--f-text); font-size: 12.5px; }
+.topicbank .tree-text { min-width: 0; overflow-wrap: break-word; text-wrap: pretty; }
+.topicbank .tree-name { text-wrap: pretty; }
+.topicbank .tree-unit > .tree-row .tree-name { text-wrap: balance; }
+.topicbank .tree-count {
+  color: var(--ink-3);
+  font: 600 12px/1.3 var(--f-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.topicbank .is-started > .tree-count { color: var(--accent); }
+.topicbank .is-full > .tree-count { color: var(--accent); }
+.topicbank .tree-tick { width: 16px; height: 16px; margin: 0; }
+.topicbank .tree-tick::after { width: 4px; height: 8px; margin-top: -2px; }
+.topicbank .tree-tick:indeterminate::after { width: 8px; height: 0; margin: 0; }
+
+/* The arrow that opens a Unit or topic. */
+.topicbank .tree-chev {
+  width: 12px;
+  height: 12px;
+  margin: -8px;
+  padding: 8px;
+  box-sizing: content-box;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  color: var(--ink-3);
+  transition: transform 0.22s var(--ease), color 0.15s ease;
+}
+.topicbank .tb-tree details[open] > summary .tree-chev { transform: rotate(90deg); }
+.topicbank .tree-row:hover .tree-chev { color: var(--ink); }
+
+/* The line under All topics and every Unit: it fills with the part done. */
+.topicbank .tree-bar {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 2px;
+  margin-top: 8px;
+  overflow: hidden;
+  background: var(--line);
+}
+.topicbank .tree-row .tree-bar { grid-column: 3 / -1; }
+.topicbank .tree-bar::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
+  inset: 0;
   background: var(--accent);
   transform: scaleX(var(--p));
   transform-origin: left;
   transition: transform 0.6s var(--ease);
 }
-.topicbank .tb-tile:hover { border-color: var(--accent); color: var(--ink); }
-.topicbank .tb-tile.is-full { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.topicbank .tb-tile.is-full::after { background: var(--accent-ink); opacity: 0.25; }
-.topicbank .tb-tile[aria-pressed="true"] { background: var(--tab-on); border-color: var(--tab-on); color: var(--tab-on-ink); }
-.topicbank .tb-tile[aria-pressed="true"]::after { background: var(--accent); opacity: 1; height: 5px; }
-.topicbank .tb-tile.is-wide { grid-column: span 2; aspect-ratio: auto; min-height: 46px; padding: 0 6px; font-size: 12px; }
-.topicbank .tb-tile.is-pick { animation: tb-pick 0.42s ease-out; }
-@keyframes tb-pick {
-  0% { box-shadow: 0 0 0 0 var(--accent); }
-  35% { box-shadow: 0 0 0 4px var(--accent); }
-  100% { box-shadow: 0 0 0 0 transparent; }
-}
-.topicbank .tb-grid.is-in .tb-tile,
-.topicbank .tb-grid.is-in .tb-unitrow { animation: tb-tile-in 0.42s var(--ease) both; animation-delay: calc(min(var(--i, 0), 24) * 11ms); }
-@keyframes tb-tile-in { from { opacity: 0; transform: scale(0.75); } to { opacity: 1; transform: none; } }
 
-/* The All tab: each Unit as a row with a small square per spec point. */
-.topicbank .tb-unitrow {
-  display: grid;
-  gap: 9px;
-  width: 100%;
-  margin: 0 0 8px;
-  padding: 11px 12px 12px;
-  border: 1px solid var(--line);
-  background: var(--field);
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.15s ease;
-}
-.topicbank .tb-unitrow:hover { border-color: var(--accent); }
-.topicbank .tb-unitrow.is-full { border-color: var(--accent); }
-.topicbank .tb-unitrow-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.topicbank .tb-unitrow-name { font: 700 14px/1.25 var(--f-display); }
-.topicbank .tb-unitrow-n { flex: none; color: var(--ink-3); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.topicbank .tb-minis { display: flex; flex-wrap: wrap; gap: 3px; }
-.topicbank .tb-mini {
-  --p: 0;
-  position: relative;
-  width: 12px;
-  height: 12px;
-  border: 1px solid var(--line-2);
-  background: var(--ground);
-  overflow: hidden;
-}
-.topicbank .tb-mini::after { height: 3px; }
-.topicbank .tb-mini.is-full { background: var(--accent); border-color: var(--accent); }
+.topicbank .tree-all:hover,
+.topicbank .tree-row:hover,
+.topicbank .tree-leaf:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.topicbank .tree-all:hover,
+.topicbank .tree-row:hover,
+.topicbank .tree-go:hover { color: var(--ink); }
+.topicbank .tree-all:focus-visible,
+.topicbank .tree-row:focus-visible,
+.topicbank .tree-go:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
 
-.topicbank .tb-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin: 18px 0 0;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-  color: var(--ink-3);
-  font-size: 12.5px;
-}
-.topicbank .tb-legend li { display: flex; align-items: center; gap: 6px; }
-.topicbank .tb-sw { position: relative; width: 13px; height: 13px; border: 1px solid var(--line-2); background: var(--field); overflow: hidden; }
-.topicbank .tb-sw.is-part::after { content: ''; position: absolute; left: 0; bottom: 0; width: 50%; height: 3px; background: var(--accent); }
-.topicbank .tb-sw.is-full { background: var(--accent); border-color: var(--accent); }
+/* Chosen: filled like the game's lit menu item. */
+.topicbank .tree-all.is-on,
+.topicbank .tree-row.is-on,
+.topicbank .tree-leaf:has(.tree-go.is-on) { background: var(--tab-on); }
+.topicbank .tree-all.is-on,
+.topicbank .tree-row.is-on,
+.topicbank .tree-go.is-on,
+.topicbank .is-on .tree-chev,
+.topicbank .is-on .tree-code,
+.topicbank .is-on > .tree-count { color: var(--tab-on-ink); }
+.topicbank .is-on .tree-code,
+.topicbank .is-on > .tree-count { opacity: 0.7; }
+.topicbank .is-on > .tree-bar { background: color-mix(in srgb, var(--tab-on-ink) 22%, transparent); }
+.topicbank .tree-row.is-on .tree-tick,
+.topicbank .tree-leaf:has(.tree-go.is-on) .tree-tick { border-color: var(--tab-on-ink); }
+
+/* Opening a Unit or topic: its rows slide in. */
+.topicbank .tb-tree details[open] > .tree-kids { animation: tree-open 0.32s var(--ease) both; }
+@keyframes tree-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.topicbank .tb-tree.is-in > * { animation: tree-in 0.42s var(--ease) both; animation-delay: calc(min(var(--i, 0), 12) * 28ms); }
+@keyframes tree-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
 .topicbank .tb-topics-done { display: none; width: 100%; margin-top: 16px; min-height: 46px; }
-
-/* What a square is, beside the grid, while the pointer is on it. */
-.tb-tip {
-  position: fixed;
-  z-index: 60;
-  max-width: 300px;
-  padding: 10px 12px 11px;
-  background: var(--panel-solid);
-  border: 1px solid var(--line-2);
-  box-shadow: var(--shadow);
-  pointer-events: none;
-  font-size: 13.5px;
-  line-height: 1.4;
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.12s ease, transform 0.18s var(--ease);
-}
-.tb-tip.is-on { opacity: 1; transform: none; }
-.tb-tip b { display: block; margin-bottom: 3px; color: var(--ink); font: 700 14px/1.3 var(--f-display); }
-.tb-tip span { color: var(--ink-2); }
 
 /* ---------- The heading over the questions ---------- */
 .topicbank .tb-resume {
@@ -490,6 +500,9 @@
   width: 100%;
   height: auto;
   margin: 14px 0 0;
+  /* The pictures are only what was inside the paper's frame, sometimes with the first line close
+     to the top: a little paper above and below. */
+  padding: 6px 0;
   border: 8px solid var(--paper-frame);
   outline: 1px solid var(--line);
   outline-offset: 0;
@@ -608,8 +621,12 @@
   .topicbank.tb-reading .tb-cols { grid-template-columns: minmax(208px, 236px) minmax(0, 1fr) minmax(220px, 250px); gap: 14px; }
   .topicbank.tb-reading .tb-sidebar,
   .topicbank.tb-reading .tb-filters { padding-left: 14px; padding-right: 14px; }
-  .topicbank.tb-reading .tb-tiles { grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; }
-  .topicbank.tb-reading .tb-tile { font-size: 11.5px; }
+  .topicbank.tb-reading .tree-topic > .tree-row { padding-left: 18px; }
+  .topicbank.tb-reading .tree-leaf { padding-left: 28px; }
+  /* Narrow beside the mark scheme: a spec point's code goes over its name. */
+  .topicbank.tb-reading .tree-go .tree-name { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
+  .topicbank.tb-reading .tree-go .tree-code { font-size: 12px; }
+  .topicbank.tb-reading .tree-row .tree-code { display: block; margin: 0 0 1px; }
   .topicbank.tb-reading .tb-years { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .topicbank.tb-reading .tb-years .is-all { grid-column: span 4; }
   .topicbank.tb-reading .tb-row .ctl-select { width: 124px; }
@@ -1137,7 +1154,6 @@
   .topicbank .tb-sidebar.is-open { transform: none; visibility: visible; transition: transform 0.36s var(--ease); }
   .topicbank .tb-sidebar .tb-close { display: grid; }
   .topicbank .tb-topics-done { display: flex; position: sticky; bottom: 0; }
-  .topicbank .tb-tiles { grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); }
   .ctl-boot.topicbank .tb-sidebar { animation: none; }
   .topicbank .tb-listbar { flex-wrap: wrap; }
   .topicbank .tb-search { flex-basis: 100%; }
@@ -1159,17 +1175,20 @@
   .topicbank .tb-years button,
   .topicbank .ctl-select { min-height: 44px; }
   .topicbank .qcard .ctl-key { display: none; }
-  .tb-tip { display: none; }
+  .topicbank .tree-all,
+  .topicbank .tree-row,
+  .topicbank .tree-go { min-height: 44px; }
+  .topicbank .tree-leaf .tree-tick { margin-top: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .topicbank .tb-grid.is-in .tb-tile,
-  .topicbank .tb-grid.is-in .tb-unitrow { animation: none; }
+  .topicbank .tb-tree.is-in > *,
+  .topicbank .tb-tree details[open] > .tree-kids { animation: none; }
   .topicbank .tb-list.is-swap,
   .topicbank .qcard-notes[open] > :not(summary),
   .topicbank .tb-keys[open] { animation: ctl-fade 0.15s ease both; }
-  .topicbank .tb-tile::after,
-  .topicbank .tb-mini::after,
+  .topicbank .tree-bar::after,
+  .topicbank .tree-chev,
   .topicbank .tb-sidebar,
   .topicbank .tb-filters { transition-duration: 0.01s; }
   .topicbank .tb-loading-bar::after { animation: none; width: 100%; opacity: 0.5; }

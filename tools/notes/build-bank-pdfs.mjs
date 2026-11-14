@@ -15,6 +15,12 @@
      node build-bank-pdfs.mjs physics         one subject
      PREVIEW=1 node build-bank-pdfs.mjs ...   also copy them to bank-pdfs-preview/ (git-ignored), which
                                               the question bank reads on 127.0.0.1 / localhost
+     ONLY="Formulae, Equations" KINDS=qp PREVIEW=1 node build-bank-pdfs.mjs chemistry
+                                              just the topics (and Units) whose name has that text,
+                                              and only their questions PDFs, to look at one before a
+                                              full run; the list in data/ is left as it is
+     KINDS=qp node build-bank-pdfs.mjs        only the questions PDFs (the mark scheme ones stay as
+                                              they are in the list), after the question pictures change
    then upload, for example:
      gh release upload bank-physics D:/claude-scratch/ialqbank/bankpdf/physics/*.pdf --clobber */
 import fs from 'node:fs';
@@ -25,6 +31,8 @@ import puppeteer from 'puppeteer-core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = process.env.OUT || 'D:/claude-scratch/ialqbank/bankpdf';
+const ONLY = process.env.ONLY || '';
+const KINDS = (process.env.KINDS || 'qp,ms').split(',');
 const CHROME = process.env.CHROME || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -100,12 +108,19 @@ for (const subject of SUBJECTS) {
     topics.get(key).ids.push(it.id);
   });
   const manifest = { subject, tag: 'bank-' + subject, topics: {} };
+  // With KINDS=qp (or ms) the other kind's PDFs are not made again: the list keeps their entries.
+  const listFile = path.join(ROOT, 'data', 'bank-pdfs-' + subject + '.json');
+  const old = fs.existsSync(listFile) ? JSON.parse(fs.readFileSync(listFile, 'utf8')) : {};
+  // (Both keys are set here, in this order, so the list keeps its order: undefined is left out.)
+  const keep = (entry, was) => ['qp', 'ms'].forEach((k) => { entry[k] = !KINDS.includes(k) && was && was[k] ? was[k] : undefined; });
   for (const [key, t] of topics) {
+    if (ONLY && key.indexOf(ONLY) < 0) continue;
     const unit = (/^Unit (\S+)/.exec(t.unit) || [])[1];
     const heading = (unit ? 'Unit ' + unit + ', ' : '') + t.topic.replace(/^Topic \d+\s+/, '');
     const stem = slug(subject + '-' + (unit ? 'unit-' + unit : t.unit) + '-' + t.topic.replace(/^Topic \d+\s+/, ''));
     const entry = { n: t.ids.length };
-    for (const kind of ['qp', 'ms']) {
+    keep(entry, (old.topics || {})[key]);
+    for (const kind of KINDS) {
       const started = Date.now();
       const uri = await makePdf(kind, t.ids, heading, 'year');
       const file = stem + (kind === 'qp' ? '-questions' : '-mark-scheme') + '.pdf';
@@ -124,11 +139,13 @@ for (const subject of SUBJECTS) {
   });
   manifest.units = {};
   for (const [unitName, ids] of units) {
+    if (ONLY && unitName.indexOf(ONLY) < 0) continue;
     const unit = (/^Unit (\S+)/.exec(unitName) || [])[1];
     const heading = unitName;
     const stem = slug(subject + '-' + (unit ? 'unit-' + unit : unitName));
     const entry = { n: ids.length };
-    for (const kind of ['qp', 'ms']) {
+    keep(entry, (old.units || {})[unitName]);
+    for (const kind of KINDS) {
       const started = Date.now();
       const uri = await makePdf(kind, ids, heading, 'topic-year');
       const file = stem + (kind === 'qp' ? '-questions' : '-mark-scheme') + '.pdf';
@@ -144,7 +161,7 @@ for (const subject of SUBJECTS) {
     fs.mkdirSync(prev, { recursive: true });
     for (const f of fs.readdirSync(outDir)) if (f.endsWith('.pdf')) fs.copyFileSync(path.join(outDir, f), path.join(prev, f));
   }
-  fs.writeFileSync(path.join(ROOT, 'data', 'bank-pdfs-' + subject + '.json'), JSON.stringify(manifest, null, 1) + '\n');
+  if (!ONLY) fs.writeFileSync(listFile, JSON.stringify(manifest, null, 1) + '\n');
   console.log(subject + ': ' + topics.size + ' topics, ' + units.size + ' units');
 }
 await browser.close();

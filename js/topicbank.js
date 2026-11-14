@@ -1,8 +1,8 @@
 /* IAL Prep topic bank.
    Loads data/<subject>.json (built from the sorted past-paper bank) and shows every question part as a
    screenshot with notes on how it is asked, what the mark scheme rewards, where the paper is, and which
-   earlier questions it depends on. Questions are chosen from a grid of squares, one per spec point,
-   under a tab for each Unit (the All tab shows every Unit); a square shows how much of its spec point
+   earlier questions it depends on. Questions are chosen from a tree of Units, topics and spec
+   points (as on the site before the new look), with a tab for each Unit over it; a row shows how much of it
    is done. Any number of Units, topics and spec points can be combined. Search, paper, year, marks and
    "show" filters narrow the list. "Hence" parts are shown bundled with the part they build on.
    Keyboard shortcuts move between questions and mark them; the topics are kept in the address, and
@@ -169,8 +169,8 @@
     return ['', p[0], pathKey([p[0], p[1]]), pathKey(p)];
   };
 
-  // A node's squares (data-path), the All tab's unit rows and their small squares all show its
-  // progress: --p is the part done; is-full when all of it is.
+  // A node's row in the tree shows its progress: its number is the questions in it ("937"), or
+  // those done of them once started ("12/937"); --p, the part done, fills a Unit's line.
   function paintNode(key) {
     const n = nodes.get(key);
     if (!n || !n.els) return;
@@ -180,8 +180,8 @@
       e.classList.toggle('is-full', n.total > 0 && n.done === n.total);
       e.classList.toggle('is-started', n.done > 0 && n.done < n.total);
       if (e.dataset.label) e.setAttribute('aria-label', e.dataset.label + ', ' + n.done + ' of ' + n.total + ' done');
-      const c = e.querySelector('.tb-unitrow-n');
-      if (c) c.textContent = (n.done ? n.done.toLocaleString() + ' of ' : '') + n.total.toLocaleString() + (n.done ? ' done' : n.total === 1 ? ' question' : ' questions');
+      const c = e.querySelector('.tree-count');
+      if (c) c.textContent = n.done ? n.done.toLocaleString() + '/' + n.total.toLocaleString() : n.total.toLocaleString();
     });
   }
 
@@ -312,14 +312,16 @@
     });
     if (gridUnit >= treeData.length) gridUnit = -1;
     drawUnitTabs();
-    drawGrid(false);
+    drawTree();
   }
 
-  /* ---------- Unit tabs and the grid of squares ----------
-     gridUnit: the Unit whose squares are shown (its index in treeData), or -1 for the All tab,
-     which lists every Unit with a small square for each of its spec points. */
+  /* ---------- Unit tabs and the tree of spec points ----------
+     The tree is laid out as on the site before the new look: All topics, then every Unit, its
+     topics and their spec points, each row with a tick box (to combine it with others), its name
+     (to choose just it) and its number of questions; a line under each Unit fills as they are done.
+     Units and topics open and close. gridUnit: the Unit tab lit (its index in treeData), or -1 for
+     All; it follows the choice, and a tab chooses its Unit and opens it in the tree. */
   let gridUnit = -1;
-  let combine = false;
 
   // "Unit 1", "P1", "Skills": the short name on a Unit's tab.
   function unitTab(name) {
@@ -352,15 +354,9 @@
     text = text.charAt(0).toUpperCase() + text.slice(1);
     return { code: code, text: text, notes: known ? known[2] : null };
   }
-  // The label inside a square: the number without its subject or unit letters ("7", "2.10", "1.1").
-  // A practical skill's stage keeps a short word.
-  const STAGES = { planning: 'Plan', implementation: 'Do', results: 'Results', analysis: 'Analyse' };
-  function tileLabel(code) {
-    const stage = /\.([a-z]+)$/.exec(code);
-    if (stage) return STAGES[stage[1]] || stage[1];
-    if (/\d/.test(code)) return code.replace(/^(?:FP|P|M|S|D)\d\./, '').replace(/^[SCB](?=\d)/, '');
-    return code;
-  }
+  // The code at the start of a spec point's row: "S4", "B1.20", "D1.3.4"; a practical skill's stage
+  // ("P3.planning") shows just its Unit's code, since its name says the stage.
+  const rowCode = (code) => code.replace(/\.[a-z]+$/, '');
 
   function drawUnitTabs() {
     const host = $('#units');
@@ -404,98 +400,143 @@
     }
   }
 
-  function drawGrid(animate) {
+  const CHEVRON = '<svg class="tree-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg>';
+
+  // A row's name (after a dim code, if it has one), its number and, for a Unit, its line.
+  function rowParts(row, key, name, code, withBar) {
+    const label = el('span', 'tree-name');
+    if (code) label.append(el('span', 'tree-code', code), ' ');
+    label.appendChild(el('span', 'tree-text', name));
+    const count = el('span', 'tree-count');
+    count.setAttribute('aria-hidden', 'true');
+    row.append(label, count);
+    if (withBar) {
+      const bar = el('span', 'tree-bar');
+      bar.setAttribute('aria-hidden', 'true');
+      row.appendChild(bar);
+    }
+    row.dataset.label = (code ? code + ' ' : '') + name;
+    const n = nodes.get(key);
+    if (n) n.els.push(row);
+    paintNode(key);
+  }
+
+  function drawTree() {
     const host = $('#tree');
+    // Drawn again when a filter changes the counts: the Units and topics open stay open.
+    const first = !host.firstChild;
+    const wasOpen = new Set([...host.querySelectorAll('details[open] > summary')].map((x) => x.dataset.path));
     host.textContent = '';
     ticks.clear();
     rowOf.clear();
     nodes.forEach((n) => { n.els = []; });
-    const reg = (key, e) => { const n = nodes.get(key); if (n) n.els.push(e); };
     let i = 0;
-    $('#whole-row').hidden = gridUnit < 0;
-    if (gridUnit < 0) {
-      // The All tab: each Unit as a row, its spec points as small squares under it.
-      treeData.forEach((u, ui) => {
-        const b = el('button', 'tb-unitrow');
-        b.type = 'button';
-        b.dataset.unit = ui;
-        b.dataset.label = unitTitle(u.name);
-        const top = el('span', 'tb-unitrow-top');
-        top.append(el('span', 'tb-unitrow-name', unitTitle(u.name)), el('span', 'tb-unitrow-n'));
-        const minis = el('span', 'tb-minis');
-        minis.setAttribute('aria-hidden', 'true');
-        u.kids.forEach((t) => t.kids.forEach((s) => {
-          const sk = pathKey([u.name, t.name, s.name]);
-          const m = el('span', 'tb-mini');
-          m.style.setProperty('--i', i++);
-          reg(sk, m);
-          minis.appendChild(m);
-        }));
-        b.append(top, minis);
-        b.style.setProperty('--i', ui);
-        reg(u.name, b);
-        rowOf.set(u.name, b);
-        host.appendChild(b);
-        paintNode(u.name);
-        u.kids.forEach((t) => t.kids.forEach((s) => paintNode(pathKey([u.name, t.name, s.name]))));
-      });
-    } else {
-      const u = treeData[gridUnit];
-      const whole = $('#f-whole');
-      whole.dataset.key = u.name;
-      whole.setAttribute('aria-label', 'Include all of ' + unitTitle(u.name));
-      ticks.set(u.name, whole);
-      $('#whole-label').textContent = 'Whole ' + unitTab(u.name).replace(/^Unit /, 'unit ');
+    treeCodes = new Set();
+    const all = el('button', 'tree-all');
+    all.type = 'button';
+    all.dataset.path = '';
+    rowParts(all, '', 'All topics', null, true);
+    all.style.setProperty('--i', i++);
+    rowOf.set('', all);
+    host.appendChild(all);
+    treeData.forEach((u) => {
+      const d1 = el('details', 'tree-unit');
+      d1.open = wasOpen.has(u.name);
+      d1.style.setProperty('--i', i++);
+      const s1 = el('summary', 'tree-row');
+      s1.dataset.path = u.name;
+      s1.insertAdjacentHTML('beforeend', CHEVRON);
+      s1.appendChild(tickBox(u.name, unitTitle(u.name)));
+      rowParts(s1, u.name, unitTitle(u.name), null, true);
+      rowOf.set(u.name, s1);
+      const topics = el('div', 'tree-kids');
       u.kids.forEach((t) => {
         const tk = pathKey([u.name, t.name]);
-        const sec = el('section', 'tb-topic');
-        const head = el('div', 'tb-topic-head');
-        const n = nodes.get(tk);
-        head.append(tickBox(tk, topicName(t.name)), el('h3', null, topicName(t.name)),
-          el('span', 'tb-topic-n', (n ? n.total : 0).toLocaleString() + (n && n.total === 1 ? ' question' : ' questions')));
-        sec.appendChild(head);
-        rowOf.set(tk, head);
-        const tiles = el('div', 'tb-tiles');
+        const d2 = el('details', 'tree-topic');
+        d2.open = wasOpen.has(tk);
+        const s2 = el('summary', 'tree-row');
+        s2.dataset.path = tk;
+        s2.insertAdjacentHTML('beforeend', CHEVRON);
+        s2.appendChild(tickBox(tk, topicName(t.name)));
+        const num = /^Topic (\d+)\s/.exec(t.name);
+        rowParts(s2, tk, topicName(t.name), num ? 'Topic ' + num[1] : null, false);
+        rowOf.set(tk, s2);
+        const points = el('div', 'tree-kids');
         t.kids.forEach((s) => {
           const sk = pathKey([tk, s.name]);
           const info = pointInfo(sk);
-          const label = tileLabel(info.code);
-          const b = el('button', 'tb-tile' + (label.length > 4 ? ' is-wide' : ''), label);
+          const code = rowCode(info.code);
+          treeCodes.add(code);
+          const row = el('div', 'tree-leaf');
+          row.appendChild(tickBox(sk, info.code + ' ' + info.text));
+          const b = el('button', 'tree-go');
           b.type = 'button';
           b.dataset.path = sk;
-          b.dataset.label = info.code + ' ' + info.text;
-          b.style.setProperty('--i', i++);
-          reg(sk, b);
+          rowParts(b, sk, info.text, code, false);
           rowOf.set(sk, b);
-          tiles.appendChild(b);
-          paintNode(sk);
+          row.appendChild(b);
+          points.appendChild(row);
         });
-        sec.appendChild(tiles);
-        host.appendChild(sec);
+        d2.append(s2, points);
+        topics.appendChild(d2);
       });
-    }
+      d1.append(s1, topics);
+      host.appendChild(d1);
+    });
+    sizeCodes();
     paintGridCount();
-    if (animate && !CTL.reduce.matches) {
+    if (first && !CTL.reduce.matches) {
       host.classList.remove('is-in');
       void host.offsetWidth;
       host.classList.add('is-in');
     }
   }
 
-  // "4/32": spec points all done, of those in the tab shown.
+  // The spec points' codes in a column as wide as the longest code of the subject ("S12", "FP1.2.10"),
+  // measured once in the codes' own type (again when the web font arrives).
+  let treeCodes = new Set();
+  function sizeCodes() {
+    const host = $('#tree');
+    const probe = el('span', 'tree-code');
+    probe.style.cssText = 'position:absolute;visibility:hidden;display:inline-block;white-space:pre;font-size:13px';
+    probe.textContent = [...treeCodes].join('\n');
+    host.appendChild(probe);
+    const w = probe.getBoundingClientRect().width;
+    probe.remove();
+    if (w) host.style.setProperty('--code-w', Math.ceil(w) + 'px');
+  }
+
+  // "4/174": spec points with every question done, of all of them.
   function paintGridCount() {
-    const keys = gridUnit < 0 ? leaves.get('') || [] : leaves.get(treeData[gridUnit] ? treeData[gridUnit].name : '') || [];
+    const keys = leaves.get('') || [];
     const full = keys.filter((k) => { const n = nodes.get(k); return n && n.total && n.done === n.total; }).length;
     $('#grid-n').textContent = full + '/' + keys.length;
   }
 
+  // Opens a Unit or topic in the tree, or closes it.
+  function setOpen(det, open) {
+    if (det.open === open) return;
+    det.open = open;
+  }
+
+  // A Unit tab: its Unit open in the tree (the others closed) and scrolled to the top of the panel.
+  // The All tab closes them all, so the tree is the list of Units again.
+  function revealUnit(i) {
+    document.querySelectorAll('#tree > .tree-unit').forEach((d, j) => setOpen(d, j === i));
+    const sb = $('#sidebar');
+    if (i < 0) { sb.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); return; }
+    const row = rowOf.get(treeData[i].name);
+    if (!row || narrow()) return;
+    const top = sb.scrollTop + row.getBoundingClientRect().top - sb.getBoundingClientRect().top - 8;
+    sb.scrollTo({ top: Math.max(0, top), behavior: calm() ? 'auto' : 'smooth' });
+  }
+
   function setGridUnit(i, choose) {
     if (i < -1 || i >= treeData.length) return;
-    const changed = i !== gridUnit;
     gridUnit = i;
     paintUnitTabs(true);
-    if (changed) drawGrid(true);
-    if (choose && !combine) {
+    revealUnit(i);
+    if (choose) {
       setChoice(i < 0 ? [] : [treeData[i].name]);
       applyChoice('unit');
     } else {
@@ -704,12 +745,11 @@
     return names.length <= 2 ? names.join(' and ') : names[0] + ' and ' + (names.length - 1) + ' more';
   }
 
-  // With one square picked the tick boxes stay clear (a one-point topic is ticked); they show part or
-  // all of a topic or Unit once several are combined.
+  // Every row's tick box shows how much of it is chosen: ticked for all, a dash for part.
   function paintTicks() {
     ticks.forEach((box, key) => {
       const all = (leaves.get(key) || []).length;
-      const n = state.sel.size > 1 || all === 1 ? countIn(key) : 0;
+      const n = countIn(key);
       box.checked = n > 0 && n === all;
       box.indeterminate = n > 0 && !box.checked;
     });
@@ -1238,23 +1278,27 @@
     $('#topics-done').textContent = 'Show ' + (n === 1 ? 'the question' : 'the ' + n.toLocaleString() + ' questions');
   }
 
-  // Ticks and presses what is chosen. reveal also moves to the Unit tab that holds the choice, for a
-  // choice reached from the address, "Continue" or a prebuilt paper rather than from the grid.
+  // Ticks and lights the chosen rows (All topics when nothing is), and lights the Unit tab that
+  // holds the choice. reveal also opens the Units and topics around them, for a choice reached from
+  // the address, "Continue" or a prebuilt paper rather than from the tree.
   function showChoice(reveal) {
-    if (reveal) {
-      const keys = chosen();
-      const units = new Set(keys.map((k) => k.split(' > ')[0]));
-      const want = !keys.length ? -1 : units.size === 1 ? treeData.findIndex((u) => units.has(u.name)) : gridUnit;
-      if (want !== gridUnit) { gridUnit = want; paintUnitTabs(false); drawGrid(false); }
-    }
+    const keys = chosen();
+    const units = new Set(keys.map((k) => k.split(' > ')[0]));
+    const want = !keys.length ? -1 : units.size === 1 ? treeData.findIndex((u) => units.has(u.name)) : gridUnit;
+    if (want !== gridUnit) { gridUnit = want; paintUnitTabs(!reveal); }
     paintTicks();
     paintMenus();
-    document.querySelectorAll('#tree [data-path]').forEach((b) => b.setAttribute('aria-pressed', String(state.sel.has(b.dataset.path))));
-    document.querySelectorAll('#tree [data-unit]').forEach((b) => {
-      const u = treeData[+b.dataset.unit];
-      b.classList.toggle('is-picked', !!u && wholeIn(u.name));
+    const on = new Set(keys.length ? keys : ['']);
+    rowOf.forEach((row, k) => {
+      row.classList.toggle('is-on', on.has(k));
+      if (row.tagName === 'BUTTON') row.setAttribute('aria-pressed', String(on.has(k)));
     });
-    $('#f-combine').checked = combine;
+    if (reveal) {
+      keys.forEach((k) => {
+        const row = rowOf.get(k);
+        for (let d = row && row.closest('details'); d; d = d.parentElement.closest('details')) setOpen(d, true);
+      });
+    }
     drawPoint();
   }
 
@@ -1312,16 +1356,17 @@
 
   const narrow = () => window.matchMedia('(max-width: 860px)').matches;
 
-  // After the choice changes. from: the square or row clicked, 'tick' for a tick box, 'unit' for a
-  // Unit tab. Ticking leaves the page where it is, since more may follow.
+  // After the choice changes. from: the tree row whose name was clicked, 'tick' for a tick box,
+  // 'unit' for a Unit tab. Ticking leaves the page where it is, since more may follow.
   function applyChoice(from) {
     state.only = null;
     $('#resume').hidden = true;   // a topic picked: the offer to go back is no longer needed
     showChoice(false);
     render(true);
-    if (from && from.tagName === 'BUTTON' && !combine) {
-      // On a phone the squares are in a sheet: put it away once one is picked.
-      if (narrow()) { showSheet('sidebar', false); scrollToList(); }
+    if (from && from.tagName) {
+      // On a phone the tree is in a sheet: put it away once a spec point (or All topics) is picked.
+      // A Unit or topic opens there instead, so its spec points can be picked.
+      if (narrow()) { if (from.tagName === 'BUTTON') { showSheet('sidebar', false); scrollToList(); } }
       else if ($('.tb-point').getBoundingClientRect().top < barHeight()) scrollToList();
     }
     syncUrl(true);
@@ -1780,62 +1825,41 @@
   }
 
   function bind() {
-    // A square chooses just its spec point; with Combine ticked, or Ctrl or Shift held, it is added
-    // to the choice or taken out. A topic's tick box, and Whole unit, add or take out all of it.
+    // A tick box adds its row to the choice or takes it out; a name chooses just that row (Ctrl or
+    // Shift with it adds it or takes it out, like its tick box). A Unit or topic's name also opens
+    // it, and a second click on it closes it again; its arrow only opens or closes it.
     $('#tree').addEventListener('change', (e) => {
       const box = e.target.closest('.tree-tick');
       if (!box) return;
       leaves.get(box.dataset.key).forEach((k) => { if (box.checked) state.sel.add(k); else state.sel.delete(k); });
       applyChoice('tick');
     });
-    $('#f-whole').addEventListener('change', (e) => {
-      const key = e.target.dataset.key;
-      if (!key) return;
-      (leaves.get(key) || []).forEach((k) => { if (e.target.checked) state.sel.add(k); else state.sel.delete(k); });
-      applyChoice('tick');
-    });
-    $('#f-combine').addEventListener('change', (e) => { combine = e.target.checked; });
     $('#tree').addEventListener('click', (e) => {
       if (e.target.closest('.tree-tick')) return;
-      const row = e.target.closest('[data-unit]');
-      if (row) { setGridUnit(+row.dataset.unit, true); return; }
       const t = e.target.closest('[data-path]');
       if (!t) return;
       const k = t.dataset.path;
-      if (combine || e.ctrlKey || e.metaKey || e.shiftKey) {
-        if (state.sel.has(k)) state.sel.delete(k); else state.sel.add(k);
+      const adding = k && (e.ctrlKey || e.metaKey || e.shiftKey);
+      if (t.tagName === 'SUMMARY') {
+        e.preventDefault();
+        const det = t.parentElement;
+        if (e.target.closest('.tree-chev')) { setOpen(det, !det.open); return; }
+        const was = chosen();
+        if (!adding && det.open && was.length === 1 && was[0] === k) { setOpen(det, false); return; }
+        setOpen(det, true);
+      }
+      if (adding) {
+        const l = leaves.get(k) || [];
+        const all = l.every((x) => state.sel.has(x));
+        l.forEach((x) => { if (all) state.sel.delete(x); else state.sel.add(x); });
         applyChoice('tick');
       } else {
-        setChoice([k]);
+        setChoice(k ? [k] : []);
         applyChoice(t);
       }
-      if (!calm()) { t.classList.remove('is-pick'); void t.offsetWidth; t.classList.add('is-pick'); }
     });
-    // The description of the square under the pointer, beside the grid.
-    const tip = el('div', 'tb-tip');
-    tip.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(tip);
-    const showTip = (b) => {
-      if (!b || narrow() || !window.matchMedia('(hover: hover)').matches) return;
-      const n = nodes.get(b.dataset.path);
-      tip.textContent = '';
-      tip.append(el('b', null, b.dataset.label), el('span', null, n ? n.total.toLocaleString() + (n.total === 1 ? ' question' : ' questions') + ', ' + n.done.toLocaleString() + ' done' : ''));
-      const r = b.getBoundingClientRect();
-      const col = $('#sidebar').getBoundingClientRect();
-      tip.style.left = (col.right + 10) + 'px';
-      tip.style.top = Math.max(barHeight() + 8, r.top - 4) + 'px';
-      tip.classList.add('is-on');
-    };
-    const hideTip = () => tip.classList.remove('is-on');
-    $('#tree').addEventListener('mouseover', (e) => showTip(e.target.closest('[data-path]')));
-    $('#tree').addEventListener('mouseleave', hideTip);
-    $('#tree').addEventListener('focusin', (e) => { const b = e.target.closest('[data-path]'); if (b && b.matches(':focus-visible')) showTip(b); });
-    $('#tree').addEventListener('focusout', hideTip);
-    $('#sidebar').addEventListener('scroll', hideTip, { passive: true });
-    window.addEventListener('scroll', hideTip, { passive: true });
 
-    // Unit tabs: a tab chooses the whole Unit (All: every topic). While combining, it only shows
-    // that Unit's squares, so spec points from several Units can go together.
+    // Unit tabs: a tab chooses the whole Unit (All: every topic) and opens it in the tree.
     const units = $('#units');
     units.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) setGridUnit(+b.dataset.i, true); });
     units.addEventListener('keydown', (e) => {
@@ -2355,8 +2379,10 @@
         used = true;
       },
       // A picture at the full page width. One taller than the space left carries on
-      // at the top of the next page, like a question running over in the paper.
-      image(im) {
+      // at the top of the next page, like a question running over in the paper. A question's
+      // picture (bare) has no border: it is only what was inside the paper's frame, so it reads
+      // as printed on this page; a mark scheme's keeps a thin one.
+      image(im, bare) {
         const scale = W / im.naturalWidth;
         const H = im.naturalHeight * scale;
         let drawn = 0;
@@ -2366,7 +2392,7 @@
           if (BOTTOM - y < px(40)) flush();
           const h = Math.min(BOTTOM - y, H - drawn);
           ctx.drawImage(im, 0, drawn / scale, im.naturalWidth, h / scale, MARGIN, y, W, h);
-          ctx.strokeRect(MARGIN, y, W, h);
+          if (!bare) ctx.strokeRect(MARGIN, y, W, h);
           y += h;
           drawn += h;
           used = true;
@@ -2522,7 +2548,7 @@
           page.need(page.room(page.measure(head, title) + page.measure(sub, meta), im ? page.fit(im) : 0));
           page.text(head, title);
           page.text(sub, meta);
-          if (im) page.image(im);
+          if (im) page.image(im, true);
           else page.text('The screenshot for this question could not be loaded.', { pt: 10, color: '#e03131' });
           if (opts.lines) page.lines(writingLines(it));
         } else {
@@ -2676,6 +2702,7 @@
     if (!anyRegional) $('.tb-regional-note').textContent = SUBJECTS[subject].label + "'s regional papers repeat the main papers question for question, so the bank already has only the main papers' copies.";
     $('#regional-field').hidden = false;
     buildTree();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeCodes);
     buildFilters();
     bind();
     writeJson(KEY_TOTAL, data.count);
