@@ -238,7 +238,9 @@
     // build-bank-pdfs.mjs --preview puts a copy, so they can be looked at before they are uploaded.
     const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
     const base = local ? 'bank-pdfs-preview/' : (location.hostname === 'ialprep.com' ? '/paper-pdf/' : RELEASES);
-    return base + readyMade.tag + '/' + encodeURIComponent(f.file);
+    // The file's size is on the link, so a rebuilt PDF has a new address: browsers and the
+    // site's PDF cache (functions/paper-pdf) fetch it again instead of keeping the old one a day.
+    return base + readyMade.tag + '/' + encodeURIComponent(f.file) + (f.bytes ? '?v=' + f.bytes : '');
   }
   // One download button: kind 'qp' is the questions PDF, 'ms' the mark scheme PDF; the file size is on it.
   function pdfButton(f, kind, title) {
