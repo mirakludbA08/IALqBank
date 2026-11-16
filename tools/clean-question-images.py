@@ -187,8 +187,14 @@ def trim_rules(a):
 SIDE = 14     # white beside the question, left and right
 
 
-def clean(img):
-    """The cleaned picture, or None when no frame is found."""
+GAP = 10      # white between the pieces of a picture
+
+
+def analyse(img):
+    """How the picture is cleaned, or None when no frame is found: the pieces kept, each as
+    (top, bottom, left, right) in the picture's pixels with its top in the joined picture, the
+    joined picture's width, and the rows of it kept (top, bottom). tools/pipeline/
+    remap_mock_cleaned.py uses this to find a row of the old picture in the cleaned one."""
     rgb = img.convert("RGB")
     g = np.asarray(rgb.convert("L")).astype(np.int16)
     h = g.shape[0]
@@ -201,25 +207,32 @@ def clean(img):
     if not segs or sum(y1 - y0 for y0, y1, _, _ in segs) < 0.6 * h:
         return None
     pieces = []
+    y = 0
     for y0, y1, l, r in segs:
         # Where a piece ends at the frame's top or bottom, leave its rounded corners out.
         if y0 > 0:
             y0 += 4
         if y1 < h:
             y1 -= 4
-        pieces.append(rgb.crop((l + 7, y0, r - 6, y1)))
-    width = max(p.width for p in pieces) + 2 * SIDE
-    gap = 10
-    height = sum(p.height for p in pieces) + gap * (len(pieces) - 1)
+        pieces.append((y0, y1, l + 7, r - 6, y))
+        y += (y1 - y0) + GAP
+    width = max(x1 - x0 for _, _, x0, x1, _ in pieces) + 2 * SIDE
+    height = y - GAP
     out = Image.new("RGB", (width, height), "white")
-    y = 0
-    for p in pieces:
-        out.paste(p, (SIDE, y))
-        y += p.height + gap
+    for y0, y1, x0, x1, top in pieces:
+        out.paste(rgb.crop((x0, y0, x1, y1)), (SIDE, top))
     span = trim_rules(np.asarray(out.convert("L")).astype(np.int16))
     if not span:
         return None
-    return out.crop((0, span[0], width, span[1]))
+    return {"pieces": pieces, "width": width, "span": span, "out": out}
+
+
+def clean(img):
+    """The cleaned picture, or None when no frame is found."""
+    a = analyse(img)
+    if not a:
+        return None
+    return a["out"].crop((0, a["span"][0], a["width"], a["span"][1]))
 
 
 def save(img, dest):

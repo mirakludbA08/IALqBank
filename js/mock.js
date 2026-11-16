@@ -178,7 +178,10 @@
     /* The lowest row at or above "limit" to break a picture on: a clear band of white over the
        writing area. A figure has white inside it too, so with text set, the band must also have
        writing start at the left margin straight under it: a line of text or an answer line.
-       Figures sit further in. Returns null if there is no such row. */
+       Figures sit further in. And a band that an upright line runs through is inside a table, a box
+       or a graph (the white between a table's rules, under its top line), and one with a thin
+       upright line in it is inside a figure (a flow diagram's arrow): never there. Returns null if
+       there is no such row. */
     function breakRow(picture, from, limit, low, text) {
       const g = picture.getContext('2d', { willReadFrequently: true });
       const x = Math.round(picture.width * low);
@@ -193,15 +196,48 @@
         return dark * 2;
       };
       const margin = Math.round(w * 0.2);
+      // Is there a column (give or take a pixel) that is dark in every row of the band?
+      const crossed = (top, rows) => {
+        const hits = new Uint16Array(w);
+        for (let r = top; r < top + rows; r++) {
+          const o = r * w * 4;
+          for (let c = 0; c < w; c++) {
+            if (px[o + c * 4] < 150 || (c > 0 && px[o + c * 4 - 4] < 150) || (c + 1 < w && px[o + c * 4 + 4] < 150)) hits[c]++;
+          }
+        }
+        for (let c = 0; c < w; c++) if (hits[c] >= rows) return true;
+        return false;
+      };
+      // Is there an upright line in the band (a thin one has too little ink to make a row dark),
+      // such as a flow diagram's arrow? Text never leaves one in the white between its lines.
+      const upright = (top, bottom) => {
+        const runs = new Uint16Array(w);
+        for (let r = top; r < bottom; r++) {
+          const o = r * w * 4;
+          for (let c = 0; c < w; c++) {
+            const d = px[o + c * 4] < 150 || (c > 0 && px[o + c * 4 - 4] < 150) || (c + 1 < w && px[o + c * 4 + 4] < 150);
+            runs[c] = d ? runs[c] + 1 : 0;
+            if (runs[c] >= 24) return true;
+          }
+        }
+        return false;
+      };
       let run = 0;
       for (let row = Math.min(limit - start, h) - 1; row >= 0; row--) {
         if (inkInRow(row, w) <= w * 0.012) run++; else run = 0;
         if (run < 7) continue;
         const under = row + run;
         if (!text) return start + row + 3;
+        // (Checked once, on the band's first seven rows: a taller band of them is crossed only if they are.)
+        if (run === 7 && crossed(row, 7)) { run = 0; continue; }
         for (let r = under; r < Math.min(h, under + 50); r++) {
           if (inkInRow(r, w) > w * 0.012) {
-            if (inkInRow(r, margin) || inkInRow(r + 4 < h ? r + 4 : r, margin)) return start + row + 3;
+            if (inkInRow(r, margin) || inkInRow(r + 4 < h ? r + 4 : r, margin)) {
+              let top = row;
+              while (top > 0 && inkInRow(top - 1, w) <= w * 0.012) top--;
+              if (upright(top, under)) { row = top; run = 0; break; }
+              return start + row + 3;
+            }
             break;
           }
         }
@@ -357,10 +393,13 @@
     for (const f of q.g) {
       const im = await loadImage('img/' + subject + '/' + f[0]);
       // Rows are in 760ths of the page width: the real screenshots are 760 pixels wide, an AI
-      // question's picture is wider (sharper), so its rows are scaled to its pixels.
-      const px = im.naturalWidth / 760;
+      // question's picture is wider (sharper), so its rows are scaled to its pixels. A cleaned
+      // picture (only the inside of the paper's frame, tools/clean-question-images.py) says where
+      // on the page it goes, [x, width] in 760ths, so the question keeps the real paper's size.
+      const at = f[2] || [0, 760];
+      const px = im.naturalWidth / at[1];
       const draw = (a, b) => {
-        g.drawImage(im, 0, a * px, im.naturalWidth, (b - a) * px, 0, y * S, PAGE_W, (b - a) * S);
+        g.drawImage(im, 0, a * px, im.naturalWidth, (b - a) * px, at[0] * S, y * S, at[1] * S, (b - a) * S);
         y += b - a;
       };
       f[1].forEach((r) => {
@@ -400,13 +439,24 @@
   }
 
   // A heading from the real paper the mock is shaped on: "SECTION B", the instructions.
+  // [file, top, bottom] are rows of the picture's own pixels; a cleaned picture's heading is
+  // [file, top, bottom, x, width], all in 760ths of the page's width (as a question's rows are).
   async function headingPicture(h) {
     const im = await loadImage('img/' + subject + '/' + h[0]);
-    const k = PAGE_W / im.naturalWidth;
     const c = document.createElement('canvas');
     c.width = PAGE_W;
-    c.height = Math.ceil((h[2] - h[1]) * k);
     const g = c.getContext('2d', { willReadFrequently: true });
+    if (h.length > 3) {
+      const px = im.naturalWidth / h[4];
+      c.height = Math.max(1, Math.ceil((h[2] - h[1]) * S));
+      g.fillStyle = '#fff';
+      g.fillRect(0, 0, c.width, c.height);
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(im, 0, h[1] * px, im.naturalWidth, (h[2] - h[1]) * px, h[3] * S, 0, h[4] * S, (h[2] - h[1]) * S);
+      return c;
+    }
+    const k = PAGE_W / im.naturalWidth;
+    c.height = Math.ceil((h[2] - h[1]) * k);
     g.imageSmoothingQuality = 'high';
     g.drawImage(im, 0, h[1], im.naturalWidth, h[2] - h[1], 0, 0, PAGE_W, c.height);
     return c;
@@ -452,7 +502,8 @@
       const s = slots[i];
       say('Building the paper: question ' + (i + 1) + ' of ' + slots.length);
       const q = await questionPicture(s.q, i + 1);
-      if (s.h) {
+      // (A heading that was all outside the paper's frame is gone from the cleaned picture.)
+      if (s.h && !(s.h.length > 3 && s.h[2] - s.h[1] < 3)) {
         const h = await headingPicture(s.h);
         b.need(h.height + Math.min(q.height, 400));    // a heading stays with the start of its question
         b.picture(h, { keep: true });
