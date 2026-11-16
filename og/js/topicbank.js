@@ -441,7 +441,7 @@
 
   // mode: 'push' or 'replace' also puts the view in the address (?view=papers); null leaves the address alone.
   function setView(v, mode) {
-    if (v === 'papers' && focusMode) setFocus(false);   // focus mode is for the questions only
+    if (v === 'papers' && focusMode) setFocus(false);   // whiteboard mode is for the questions only
     view = v === 'papers' && readyMade ? 'papers' : 'questions';
     const papers = view === 'papers';
     $('#app').hidden = papers || !data;   // the keyboard shortcuts and "Continue" also check this
@@ -789,7 +789,7 @@
     const notes = el('details', 'qcard-notes');
     const sum = el('summary');
     sum.appendChild(el('span', 'qcard-sum-t', it.ai ? 'Mark scheme' : 'How it is asked and the mark scheme'));
-    // In focus mode a closed mark scheme is a cover beside the question, until it is clicked.
+    // In whiteboard mode a closed mark scheme is a cover beside the question, until it is clicked.
     const cover = el('span', 'qcard-cover');
     cover.append(el('b', null, 'Mark scheme hidden'), el('span', null, 'Click to show it, or press M'));
     sum.appendChild(cover);
@@ -1246,10 +1246,12 @@
     requestAnimationFrame(() => { root.style.overflowAnchor = ''; });
   }
 
-  // Focus mode: the Focus mode button on the download bar (or F). The topic list, the heading and
-  // the filters go, and the questions take the whole width, each with its answer space and (on a
-  // wide screen) its mark scheme beside it behind a cover until it is clicked (or M). The arrows on
-  // the two edges, the button again, F or Escape bring everything back and close the mark schemes.
+  // Whiteboard mode (called focus mode in this file): the Whiteboard mode button on the download bar
+  // (or F). The topic list, the heading and the filters go, and the questions take the whole width,
+  // each with its answer space and (on a wide screen) its mark scheme beside it behind a cover until
+  // it is clicked (or M). Over it all lies the whiteboard (js/board.js): write, draw or highlight
+  // anywhere on the screen. The arrows on the two edges, the button again, F or Escape bring
+  // everything back and close the mark schemes; the writing stays with its questions for next time.
   let focusMode = false;
   let focusT = 0;
   function setFocus(on) {
@@ -1260,7 +1262,8 @@
     focusMode = on;
     const btn = $('#focus-btn');
     btn.setAttribute('aria-pressed', String(on));
-    btn.querySelector('.tb-focus-t').textContent = on ? 'Leave focus mode' : 'Focus mode';
+    btn.querySelector('.tb-focus-t').textContent = on ? 'Leave whiteboard mode' : 'Whiteboard mode';
+    const board = window.IALQB_BOARD;
     const relay = () => {
       document.querySelectorAll('#qlist .qcard-notes[open]').forEach((n) => { if (!on) n.open = false; });
       render(false);
@@ -1279,8 +1282,10 @@
         body.classList.add('tb-focus');
         relay();
         $('#focus-left').hidden = $('#focus-right').hidden = false;
+        if (board) board.show(true);
       }, calm() ? 0 : 250);
     } else {
+      if (board) board.show(false);
       $('#focus-left').hidden = $('#focus-right').hidden = true;
       body.classList.remove('tb-focus');
       relay();

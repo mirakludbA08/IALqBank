@@ -417,5 +417,20 @@
   const redrawAll = () => pads.forEach((b) => { if (!b.isConnected) { pads.delete(b); return; } b.__ink.render(); });
   if (window.IALQB_THEME) window.IALQB_THEME.onChange(() => requestAnimationFrame(redrawAll));
 
-  window.IALQB_INK = { pad: pad };
+  // The whiteboard (js/board.js) draws, saves and tells a stylus from a finger in the same way.
+  window.IALQB_INK = {
+    pad: pad,
+    draw: drawStroke,
+    palette: () => COLOURS[theme()],
+    icon: svg,
+    load: load,
+    save: save,
+    pen: (seen) => {
+      if (seen && !penSeen) {
+        penSeen = true;
+        try { localStorage.setItem('ialqb_ink_pen', '1'); } catch (e) { /* storage blocked */ }
+      }
+      return penSeen;
+    }
+  };
 })();

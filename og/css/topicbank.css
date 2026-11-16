@@ -1074,3 +1074,96 @@ details.pb-unit:not([open]) .pb-when-open { display: none; }
   .topicbank.tb-focus .qcard.is-split .qcard-notes:not([open]) { padding: 0; border: 0; background: none; overflow: visible; max-height: none; }
   .topicbank.tb-focus .qcard.is-split .qcard-notes:not([open]) > summary { position: static; margin: 0; min-height: 280px; }
 }
+
+/* ---------- The whiteboard in Whiteboard mode (js/board.js) ----------
+   A sheet over the whole screen to write on, under the download bar and the edge arrows, with its
+   tools on a rounded bar floating above the download bar. With the pointer tool it lets the page
+   through. */
+.topicbank .wb-board {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.topicbank .wb-board.is-pointer { pointer-events: none; }
+.topicbank .wb-board.is-eraser { cursor: cell; }
+.topicbank .wb-board.is-over-control { cursor: pointer; }
+.topicbank.tb-board .tb-main { -webkit-user-select: none; user-select: none; }
+.topicbank.tb-board .tb-main img { -webkit-user-drag: none; }
+.topicbank.tb-board .tb-list { padding-bottom: 90px; }
+.topicbank .wb-bar {
+  position: fixed;
+  z-index: 41;
+  left: 50%;
+  bottom: calc(var(--dl-h, 0px) + 12px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 2px;
+  max-width: calc(100vw - 140px);
+  padding: 5px 6px 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 28px rgba(0, 20, 60, 0.18);
+  transform: translateX(-50%);
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topicbank .wb-bar { animation: og-wb-in 0.3s ease both; }
+}
+@keyframes og-wb-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.topicbank .wb-title { margin-right: 8px; color: var(--ink); font-size: 13px; font-weight: 700; }
+.topicbank .wb-group { display: flex; align-items: center; gap: 2px; }
+.topicbank .wb-sep { width: 1px; height: 22px; margin: 0 6px; background: var(--line); }
+.topicbank .wb-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+}
+.topicbank .wb-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.topicbank .wb-btn:hover:not(:disabled) { color: var(--ink); background: var(--line); }
+.topicbank .wb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.topicbank .wb-btn:disabled { opacity: 0.35; cursor: default; }
+.topicbank .wb-btn[data-tool][aria-pressed="true"] { background: var(--accent-strong); color: #fff; }
+.topicbank .wb-btn[data-colour][aria-pressed="true"],
+.topicbank .wb-btn[data-size][aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
+.topicbank .wb-btn[data-colour] i { display: block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); }
+.topicbank .wb-btn[data-colour="ink"] i { background: #e2e7ef; }
+.topicbank .wb-btn[data-colour="blue"] i { background: #7fb2ff; }
+.topicbank .wb-btn[data-colour="red"] i { background: #ff7b72; }
+:root[data-theme="light"] .topicbank .wb-btn[data-colour="ink"] i { background: #1f2733; }
+:root[data-theme="light"] .topicbank .wb-btn[data-colour="blue"] i { background: #1c64f2; }
+:root[data-theme="light"] .topicbank .wb-btn[data-colour="red"] i { background: #d6262f; }
+.topicbank .wb-btn[data-size] i { display: block; border-radius: 50%; background: currentColor; }
+.topicbank .wb-btn[data-size="0"] i { width: 4px; height: 4px; }
+.topicbank .wb-btn[data-size="1"] i { width: 7px; height: 7px; }
+.topicbank .wb-btn[data-size="2"] i { width: 11px; height: 11px; }
+@media (pointer: coarse) {
+  .topicbank .wb-btn { width: 42px; height: 42px; }
+}
+/* On a narrow screen the bar takes the width above the download bar, and the buttons that float
+   there move up over it. */
+@media (max-width: 860px) {
+  .topicbank .wb-bar { left: 8px; right: 8px; max-width: none; padding: 4px; transform: none; animation-name: og-wb-in-narrow; }
+  .topicbank .wb-title { display: none; }
+  .topicbank .wb-sep { margin: 0 3px; }
+  @keyframes og-wb-in-narrow { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .topicbank.tb-board .tb-edge-l,
+  .topicbank.tb-board .theme-toggle,
+  .topicbank.tb-board .og-toasts { bottom: calc(var(--dl-h, 0px) + var(--wb-h, 0px) + 24px); }
+  .topicbank.tb-board .og-top { bottom: calc(var(--dl-h, 0px) + var(--wb-h, 0px) + 78px); }
+}

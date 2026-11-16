@@ -42,7 +42,7 @@
     },
     og: {
       title: 'CRAZY AIDZ mode',
-      text: () => 'The site as it looked before this design: the navy bar, white cards and the topic list down the side of the question bank. Everything added since comes too: the answer spaces, focus mode, the mark scheme beside the question, back to top and these settings. Turn it off on the same Settings page to come back.'
+      text: () => 'The site as it looked before this design: the navy bar, white cards and the topic list down the side of the question bank. Everything added since comes too: the answer spaces, whiteboard mode, the mark scheme beside the question, back to top and these settings. Turn it off on the same Settings page to come back.'
     },
     side: {
       title: 'Mark scheme beside the question',

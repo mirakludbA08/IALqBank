@@ -1004,7 +1004,7 @@
     mk.setAttribute('aria-hidden', 'true');
     sum.appendChild(mk);
     sum.insertAdjacentHTML('beforeend', ICON_CHEV);
-    // In focus mode a closed mark scheme is a cover beside the question, until it is clicked.
+    // In whiteboard mode a closed mark scheme is a cover beside the question, until it is clicked.
     const cover = el('span', 'qcard-cover');
     cover.append(el('b', null, 'Mark scheme hidden'), el('span', null, 'Click to show it, or press M'));
     sum.appendChild(cover);
@@ -1536,12 +1536,14 @@
     requestAnimationFrame(() => { root.style.overflowAnchor = ''; });
   }
 
-  /* ---------- Focus mode ----------
-     The Focus mode button in the middle of the download bar (or F). The spec points and the filters
-     slide off the screen, the heading and tabs go, and the questions take the whole width: each with
-     its answer space (unless Answer spaces is off), and beside it (on a wide screen) its mark scheme
-     behind a "Mark scheme hidden" cover until it is clicked (or M). The arrows on the two edges, the button again, F or Escape
-     bring the panels back and close the mark schemes. */
+  /* ---------- Whiteboard mode (called focus mode in this file) ----------
+     The Whiteboard mode button in the middle of the download bar (or F). The spec points and the
+     filters slide off the screen, the heading and tabs go, and the questions take the whole width:
+     each with its answer space (unless Answer spaces is off), and beside it (on a wide screen) its
+     mark scheme behind a "Mark scheme hidden" cover until it is clicked (or M). Over it all lies the
+     whiteboard (js/board.js): write, draw or highlight anywhere on the screen, with the tools on a bar
+     at the foot. The arrows on the two edges, the button again, F or Escape bring the panels back
+     and close the mark schemes; the writing stays with its questions for next time. */
   let focusMode = false;
   let focusT = 0;
   function setFocus(on) {
@@ -1552,7 +1554,8 @@
     focusMode = on;
     const btn = $('#focus-btn');
     btn.setAttribute('aria-pressed', String(on));
-    btn.querySelector('.tb-focus-t').textContent = on ? 'Leave focus mode' : 'Focus mode';
+    btn.querySelector('.tb-focus-t').textContent = on ? 'Leave whiteboard mode' : 'Whiteboard mode';
+    const board = window.IALQB_BOARD;
     // Lays the questions out again for the mode and puts the one being worked on back at the top.
     const relay = () => {
       document.querySelectorAll('#qlist .qcard-notes[open]').forEach((n) => { if (!on) n.open = false; });
@@ -1573,8 +1576,10 @@
         body.classList.add('tb-focus');
         relay();
         $('#focus-left').hidden = $('#focus-right').hidden = false;
+        if (board) board.show(true);
       }, calm() ? 0 : 300);
     } else {
+      if (board) board.show(false);
       $('#focus-left').hidden = $('#focus-right').hidden = true;
       body.classList.remove('tb-focus');             // back in the page, still off to the sides...
       relay();
