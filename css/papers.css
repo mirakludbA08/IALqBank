@@ -24,16 +24,47 @@
 .pp-status { margin: 28px 0; color: var(--ink-2); font-size: 16px; }
 .pp-status[hidden] { display: none; }
 
-/* ---------- The mock paper maker: a panel above the list ---------- */
+/* ---------- The mock paper maker: folded into one row above the list (a <details>) ---------- */
 .mk {
   position: relative;
-  margin: 32px 0 0;
-  padding: 20px 22px 22px;
+  margin: 28px 0 0;
+  padding: 0;
   border-top-color: var(--accent);
+  scroll-margin-top: calc(var(--site-nav-h, 58px) + 16px);
 }
 .mk[hidden] { display: none; }
-.mk-head .ctl-label { margin: 0 0 10px; }
-.mk-head p { max-width: 75ch; margin: 0 0 18px; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.mk-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  min-height: 56px;
+  padding: 16px 52px 14px 22px;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.mk-sum::-webkit-details-marker { display: none; }
+.mk-sum-t { margin: 0; color: var(--ink); font: 700 19px/1.2 var(--f-display); }
+.mk-sum-s { color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.mk-sum-n { color: var(--accent); font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mk-sum-n[hidden] { display: none; }
+.mk-sum-chev {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-2);
+  transition: transform 0.22s var(--ease);
+}
+.mk[open] .mk-sum-chev { transform: rotate(180deg); }
+.mk-sum:hover .mk-sum-t { color: var(--accent); }
+.mk-sum:hover .mk-sum-chev { color: var(--ink); }
+.mk-sum:focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
+.mk-body { padding: 4px 22px 22px; border-top: 1px solid var(--line); }
+.mk-head p { max-width: 75ch; margin: 14px 0 18px; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
 .mk-head a { color: var(--ink); font-weight: 600; text-decoration: underline; }
 .mk-head a:hover { color: var(--accent); }
 
@@ -108,6 +139,10 @@
 .mk-dl small { font-size: 12px; font-weight: 600; opacity: 0.75; }
 .mk-del { color: var(--red); }
 .mk-del:hover { border-color: var(--red); background: var(--red-tint); color: var(--red); }
+/* Asking first: "Delete?" in the red, filled, with Keep beside it. */
+.mk-del.is-asking,
+.mk-del.is-asking:hover { border-color: var(--red); background: var(--red); color: var(--tab-on-ink); }
+.mk-keep[hidden] { display: none; }
 
 .mk-topics { margin-top: 6px; font-size: 13.5px; }
 .mk-topics summary {
@@ -155,6 +190,7 @@
 
 .pp-side {
   position: sticky;
+  z-index: 20;
   top: calc(var(--site-nav-h, 58px) + 20px);
   padding: 16px 18px 14px;
   background: var(--panel);
@@ -220,36 +256,74 @@
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
+/* The two PDFs as hairline buttons (none filled: a list of 137 white blocks shouts), then Done. */
 .pp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.pp-actions .ctl-btn { min-height: 36px; }
-.pp-done { min-width: 112px; }
-.pp-done svg { width: 16px; height: 16px; color: var(--accent); }
-/* Marked done: the accent outline, the game's chosen state. */
-.pp-done[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.pp-done[aria-pressed="true"]:hover { background: var(--accent-tint); }
+.pp-actions .ctl-btn { min-height: 34px; padding: 6px 12px 5px; border-color: var(--line-2); font-size: 13.5px; }
+.pp-actions .ctl-btn:hover { border-color: var(--accent); background: var(--accent-tint); }
+/* Done: the game's square tick box with its word, the whole label the place to click. */
+.pp-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  margin-left: 6px;
+  padding: 0 4px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pp-done:hover { color: var(--ink); }
+.pp-done:hover .ctl-check { border-color: var(--ink); }
+.pp-row.is-done .pp-done { color: var(--ink); }
 
 /* ---------- Narrower screens ---------- */
+/* One column: the filters become a bar that stays under the site's bar while the list scrolls. */
 @media (max-width: 1100px) {
-  .pp-app { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .pp-side { position: static; }
-  .pp-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
+  .pp-app { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pp-side {
+    top: var(--site-nav-h, 58px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0 16px;
+    margin: 0 -28px;
+    padding: 10px 28px 10px;
+    background: var(--panel-solid);
+    border-width: 0 0 1px;
+  }
+  .pp-side .ctl-label { display: none; }
+  .pp-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
+  .pp-opt { gap: 4px; padding: 0; border-bottom: 0; }
+  .pp-opt-l { font-size: 13px; }
+  .pp-count { margin: 0 0 11px; white-space: nowrap; }
+  .pp-session h2 { scroll-margin-top: calc(var(--site-nav-h, 58px) + 90px); }
 }
 @media (max-width: 860px) {
   .pp-main { padding: 0 16px 64px; }
   .pp-head { padding-top: 28px; }
-  .mk { margin-top: 24px; padding: 18px 16px 18px; }
+  .mk { margin-top: 22px; }
+  .mk-sum { padding: 14px 46px 12px 16px; }
+  .mk-sum-chev { top: 18px; right: 16px; }
+  .mk-body { padding: 4px 16px 18px; }
   .mk-field { flex-basis: 100%; max-width: none; }
   .mk-make { width: 100%; }
-  .pp-app { margin-top: 28px; }
-  .pp-side { padding: 14px 14px 12px; }
+  .pp-app { margin-top: 22px; }
+  .pp-side { margin: 0 -16px; padding: 8px 16px 9px; }
   .pp-session h2 { font-size: 22px; }
 }
+/* Phones: the three filters stay on one row, their names read out but not shown, and the count
+   goes under them. */
 @media (max-width: 640px) {
-  .pp-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pp-filters .pp-opt:first-child { grid-column: 1 / -1; }
-  .pp-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .pp-side { grid-template-columns: minmax(0, 1fr); }
+  .pp-filters { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 6px; }
+  .pp-opt-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .pp-opt .ctl-select { padding-left: 8px; padding-right: 22px; background-position: right 3px center; }
+  .pp-count { margin: 6px 0 0; font-size: 12.5px; }
+  .pp-actions { display: grid; grid-template-columns: 1fr 1fr auto; width: 100%; }
   .pp-actions .ctl-btn { width: 100%; }
-  .pp-actions .pp-done { grid-column: 1 / -1; }
+  .pp-done { margin-left: 2px; }
   .mk-actions { width: 100%; }
   .mk-actions .ctl-btn { flex: 1 1 auto; }
 }
@@ -258,9 +332,29 @@
   .mk-actions .ctl-btn,
   .pp-links .ctl-btn { min-height: 44px; }
   .pp-opt .ctl-select { min-height: 44px; }
+  .pp-done { min-height: 44px; padding: 0 8px; }
+  .mk-sum { min-height: 60px; }
+  .mk-topics summary { min-height: 44px; }
 }
+
+/* Larger text (Settings, html[data-textsize="large"], js/theme.js) */
+html[data-textsize="large"] .pp-name { font-size: 17.5px; }
+html[data-textsize="large"] .pp-session-count,
+html[data-textsize="large"] .pp-count,
+html[data-textsize="large"] .pp-done { font-size: 16px; }
+html[data-textsize="large"] .pp-opt-l { font-size: 16px; }
+html[data-textsize="large"] .pp-actions .ctl-btn { font-size: 15px; }
+html[data-textsize="large"] .mk-sum-s,
+html[data-textsize="large"] .mk-meta,
+html[data-textsize="large"] .mk-topics,
+html[data-textsize="large"] .mk-src-note { font-size: 16px; }
+html[data-textsize="large"] .mk-head p { font-size: 17px; }
+html[data-textsize="large"] .mk-field > span { font-size: 15.5px; }
+html[data-textsize="large"] .mk-note { font-size: 15px; }
+html[data-textsize="large"] .pp-status { font-size: 18px; }
 @media (prefers-reduced-motion: reduce) {
   .mk.is-busy .mk-status::after { animation: none; background: var(--accent); opacity: 0.6; }
   .pp-links .ctl-btn svg,
+  .mk-sum-chev,
   .mk-topics summary::before { transition: none; }
 }

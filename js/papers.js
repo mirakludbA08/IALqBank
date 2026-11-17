@@ -3,8 +3,10 @@
    International A Level paper by exam session, with the question paper and mark scheme. The PDFs
    are assets on the repository's GitHub releases (one release per subject); on ialprep.com they
    open in the browser's PDF viewer in a new tab (functions/paper-pdf), to read and then save.
-   Opening a question paper puts the paper in the done list; "Mark done" does it by hand.
-   The done list is kept in this browser (localStorage), like the question bank's. */
+   Opening a question paper puts the paper in the done list; its Done tick box does it by hand.
+   The done list is kept in this browser (localStorage), like the question bank's, and so is the
+   last Unit chosen in the filters (ialqb_papers_unit_<subject>), which the page starts on next
+   time unless the address names one (?unit=WPH11). */
 (function () {
   'use strict';
 
@@ -24,7 +26,6 @@
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5m0 0-5-5m5 5-5 5"/></svg>';
-  const TICK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>';
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -33,6 +34,7 @@
   };
 
   const KEY_DONE = 'ialqb_papers_done_' + subject;
+  const KEY_UNIT = 'ialqb_papers_unit_' + subject;
   const done = new Set((() => {
     try { return JSON.parse(localStorage.getItem(KEY_DONE) || '[]'); } catch (e) { return []; }
   })());
@@ -136,8 +138,9 @@
     info.appendChild(el('strong', 'pp-name', unitLabel(p)));
     li.appendChild(info);
 
+    // The two PDFs as hairline buttons, then a tick box for done.
     const acts = el('div', 'pp-actions');
-    const qp = newTab(el('a', 'ctl-btn ctl-btn-solid pp-dl pp-qp', 'Question paper'));
+    const qp = newTab(el('a', 'ctl-btn pp-dl pp-qp', 'Question paper'));
     qp.href = url(p.qp);
     qp.dataset.qp = p.id;
     qp.title = 'Open the question paper' + size(p.qp) + ' to read or save. This marks the paper done.';
@@ -154,13 +157,13 @@
       a.title = 'Open' + size(x) + ' to read or save';
       acts.appendChild(a);
     });
-    const b = el('button', 'ctl-btn pp-done' + (isDone ? ' on' : ''));
-    if (isDone) b.innerHTML = TICK;
-    b.appendChild(el('span', null, isDone ? 'Done' : 'Mark done'));
-    b.type = 'button';
-    b.dataset.done = p.id;
-    b.setAttribute('aria-pressed', String(isDone));
-    acts.appendChild(b);
+    const tick = el('label', 'pp-done');
+    const box = el('input', 'ctl-check');
+    box.type = 'checkbox';
+    box.checked = isDone;
+    box.dataset.done = p.id;
+    tick.append(box, el('span', null, 'Done'), el('span', 'ctl-sr', ': ' + unitLabel(p) + ', ' + sessionLabel(p)));
+    acts.appendChild(tick);
     li.appendChild(acts);
     return li;
   }
@@ -209,14 +212,15 @@
   function setDone(id, on) {
     if (on) done.add(id); else done.delete(id);
     save();
-    // Redraw just this paper (and its session's count) so the list does not jump.
-    const li = $('#list .pp-row[data-id="' + id + '"]');
-    const p = data.papers.find((x) => x.id === id);
+    // Change just this paper (and its session's count) in place, so the list does not jump and
+    // the tick box keeps the focus.
+    const li = Array.from(document.querySelectorAll('#list .pp-row')).find((r) => r.dataset.id === id);
     if (state.show && li) { render(); return; }
-    if (li && p) {
-      li.replaceWith(row(p));
-      sessionCount($('#list .pp-row[data-id="' + id + '"]').closest('.pp-session'));
-    }
+    if (!li) return;
+    li.classList.toggle('is-done', on);
+    const box = li.querySelector('input[data-done]');
+    if (box) box.checked = on;
+    sessionCount(li.closest('.pp-session'));
   }
 
   function bind() {
@@ -227,15 +231,18 @@
       const qp = e.target.closest('a[data-qp]');
       // Let the paper open; just record it. Done after the browser has started opening it,
       // so a redraw cannot get in the way of the tap.
-      if (qp) { setTimeout(() => setDone(qp.dataset.qp, true), 0); return; }
-      const b = e.target.closest('[data-done]');
-      if (b) setDone(b.dataset.done, !done.has(b.dataset.done));
+      if (qp) setTimeout(() => setDone(qp.dataset.qp, true), 0);
+    });
+    $('#list').addEventListener('change', (e) => {
+      const box = e.target.closest('input[data-done]');
+      if (box) setDone(box.dataset.done, box.checked);
     });
   }
 
   // The filters are kept in the address (?unit=, ?year=, ?show=), so reloading the page or
   // "Continue" in the navigation bar (js/nav.js, told by the ialqb-papers event) brings them back.
   function keepFilters() {
+    try { localStorage.setItem(KEY_UNIT, state.unit); } catch (e) { /* storage blocked */ }
     const u = new URL(location.href);
     [['unit', state.unit], ['year', state.year], ['show', state.show]].forEach(([k, v]) => {
       if (v) u.searchParams.set(k, v); else u.searchParams.delete(k);
@@ -244,15 +251,19 @@
     window.dispatchEvent(new Event('ialqb-papers'));
   }
 
+  // The address first; with no Unit in it, the Unit chosen last time on this subject's page.
   function readFilters() {
+    let lastUnit = null;
+    try { lastUnit = localStorage.getItem(KEY_UNIT); } catch (e) { /* storage blocked */ }
     [['unit', '#f-unit'], ['year', '#f-year'], ['show', '#f-show']].forEach(([k, sel]) => {
-      const v = params.get(k);
+      const v = params.get(k) || (k === 'unit' && !params.has('unit') ? lastUnit : null);
       const box = $(sel);
       if (v && Array.from(box.options).some((o) => o.value === v)) {
         box.value = v;
         state[k] = v;
       }
     });
+    if (state.unit && !params.get('unit')) keepFilters();   // the address shows the Unit as well
   }
 
   function init(json) {

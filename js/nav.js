@@ -3,7 +3,8 @@
    question bank's Units, the notes pages Unit by Unit, and the past papers, study report and
    paper-code guide. On a phone the bar shows a Menu button that opens the same menus as a
    full-screen list, one subject open at a time. "Continue" goes back to the topic and question
-   last used in the question bank (saved by js/topicbank.js).
+   last used in the question bank (saved by js/topicbank.js). The page's footer (support address,
+   the AI notice, Privacy) is put at the end of every page here too.
    Built from js/sitemap.js. Load both with defer, sitemap.js first, and css/nav.css. */
 (function () {
   'use strict';
@@ -276,12 +277,6 @@
     });
     menu.appendChild(list);
 
-    // On every page, for anyone: beside About on a wide screen, a strip of its own under the bar on
-    // a narrower one (css/nav.css).
-    const contact = el('a', 'site-nav-contact');
-    contact.href = 'mailto:support@ialprep.com';
-    contact.append('Feedback and Queries: ', el('strong', null, 'support@ialprep.com'));
-
     const end = el('div', 'site-nav-end');
     const about = el('a', 'site-nav-about', 'About');
     about.href = link('index.html#about');
@@ -303,11 +298,40 @@
     burger.setAttribute('aria-controls', 'site-nav-menu');
     end.appendChild(burger);
 
-    bar.append(logo, menu, contact, end);
+    bar.append(logo, menu, end);
     header.appendChild(bar);
     wire(header, list, burger);
 
     trackPlace();
+    footer();
+  }
+
+  /* ---------- The foot of every page ----------
+     One hairline row at the very end of the page (never fixed): the support address, what is
+     written by AI and whose the questions are, and the privacy notice. Notes pages have a sidebar
+     down the left, so there it goes at the end of their content column. The question bank has a
+     bar fixed along the foot of the screen; the footer keeps clear of it (css/nav.css). */
+  function footer() {
+    if (document.querySelector('.site-foot')) return;
+    const foot = el('footer', 'site-foot');
+    const inner = el('div', 'site-foot-in');
+    const mail = el('p', 'site-foot-mail', 'Feedback and queries: ');
+    const a = el('a', null, 'support@ialprep.com');
+    a.href = 'mailto:support@ialprep.com';
+    mail.appendChild(a);
+    const note = el('p', 'site-foot-note', 'Notes, topic sorting and AI practice questions are written by AI for IAL Prep and are not checked by Pearson or a teacher. Past-paper questions and mark schemes are Pearson Edexcel material, for study only.');
+    const priv = el('a', 'site-foot-privacy', 'Privacy');
+    priv.href = link('privacy.html');
+    if (file === 'privacy.html') priv.setAttribute('aria-current', 'page');
+    inner.append(mail, note, priv);
+    foot.appendChild(inner);
+    const column = document.querySelector('main.content');
+    (column || document.body).appendChild(foot);
+    // The question bank's download bar: the footer ends above it, however tall it has wrapped.
+    const bar = document.querySelector('.tb-dl');
+    if (bar && window.ResizeObserver) {
+      new ResizeObserver(() => foot.style.setProperty('--foot-clear', bar.offsetHeight + 'px')).observe(bar);
+    }
   }
 
   function wire(header, list, burger) {

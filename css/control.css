@@ -90,18 +90,18 @@
   --line-3: rgba(10, 10, 10, 0.6);
   --ink: #0d0d0d;
   --ink-2: #3b3b39;
-  --ink-3: #5c5c58;
+  --ink-3: #52524e;
   --tab-on: #0d0d0d;
   --tab-on-ink: #f6f6f3;
   --key-bg: #0d0d0d;
   --key-ink: #f6f6f3;
-  --red: #b3121a;
-  --red-tint: rgba(179, 18, 26, 0.08);
+  --red: #a0101a;
+  --red-tint: rgba(160, 16, 26, 0.08);
   --paper-frame: #e7e7e2;
   --seal-a: 0.07;
   --scrim: rgba(40, 40, 36, 0.45);
   --shadow: 0 14px 34px rgba(30, 30, 25, 0.22);
-  --accent: #005aa3;
+  --accent: #004f8f;
   --accent-ink: #fff;
   color-scheme: light;
 }
@@ -111,15 +111,17 @@
 [data-subject="chemistry"] { --accent: #2fd4a5; --accent-ink: #04170f; }
 [data-subject="biology"]   { --accent: #b6e14b; --accent-ink: #111a02; }
 [data-subject="maths"]     { --accent: #b49cff; --accent-ink: #120a26; }
-/* In light mode; the notes pages set data-subject on <html> itself, hence the second selector of each. */
+/* In light mode; the notes pages set data-subject on <html> itself, hence the second selector of each.
+   A step darker than the dark mode's, so each keeps 4.5:1 on the darkest part of the grey ground
+   (#cbcbc6) as well as on the paper panels. */
 :root[data-theme="light"] [data-subject="physics"],
-:root[data-theme="light"][data-subject="physics"]     { --accent: #005aa3; --accent-ink: #fff; }
+:root[data-theme="light"][data-subject="physics"]     { --accent: #004f8f; --accent-ink: #fff; }
 :root[data-theme="light"] [data-subject="chemistry"],
-:root[data-theme="light"][data-subject="chemistry"]   { --accent: #00674e; --accent-ink: #fff; }
+:root[data-theme="light"][data-subject="chemistry"]   { --accent: #005c45; --accent-ink: #fff; }
 :root[data-theme="light"] [data-subject="biology"],
-:root[data-theme="light"][data-subject="biology"]     { --accent: #3e6100; --accent-ink: #fff; }
+:root[data-theme="light"][data-subject="biology"]     { --accent: #355400; --accent-ink: #fff; }
 :root[data-theme="light"] [data-subject="maths"],
-:root[data-theme="light"][data-subject="maths"]       { --accent: #6440c6; --accent-ink: #fff; }
+:root[data-theme="light"][data-subject="maths"]       { --accent: #5a37b5; --accent-ink: #fff; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -292,6 +294,12 @@ input, textarea { caret-color: var(--accent); }
   cursor: pointer;
 }
 .ctl-select:focus { outline: none; border-color: var(--accent); }
+/* iPad and iPhone Safari zoom the page in on any field under 16px when it is tapped. */
+@media (pointer: coarse) {
+  .ctl-select,
+  .ctl-field,
+  :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]), select, textarea) { font-size: 16px; }
+}
 .ctl-select option { background: var(--panel-solid); color: var(--ink); }
 
 .ctl-field {

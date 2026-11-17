@@ -9,9 +9,9 @@
 /* The subject colour in light mode. A notes page sets data-subject on <html> itself, and
    control.css gives the light-mode colours only to [data-subject] inside <html>, so they are
    repeated here for the notes pages (same values as css/control.css). */
-.is-notes[data-theme="light"][data-subject="physics"]   { --accent: #005aa3; --accent-ink: #fff; }
-.is-notes[data-theme="light"][data-subject="chemistry"] { --accent: #00674e; --accent-ink: #fff; }
-.is-notes[data-theme="light"][data-subject="biology"]   { --accent: #3e6100; --accent-ink: #fff; }
+.is-notes[data-theme="light"][data-subject="physics"]   { --accent: #004f8f; --accent-ink: #fff; }
+.is-notes[data-theme="light"][data-subject="chemistry"] { --accent: #005c45; --accent-ink: #fff; }
+.is-notes[data-theme="light"][data-subject="biology"]   { --accent: #355400; --accent-ink: #fff; }
 
 /* ---------- The topics sidebar: Control's side panel ---------- */
 .is-notes .sidebar {
@@ -211,27 +211,7 @@
 }
 .is-notes .nav-links .nav-sections .nav-sections-note { padding: 5px 8px; color: var(--ink-3); font-size: 13px; }
 
-/* The phone's Topics button, and the dimmed page behind the open sidebar. */
-.is-notes .menu-toggle {
-  display: none;
-  position: fixed;
-  left: 12px;
-  z-index: 46;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 8px 14px 7px 12px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius);
-  background: var(--panel-solid);
-  color: var(--ink);
-  font: 700 15px/1 var(--f-display);
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-.is-notes .menu-toggle:hover { border-color: var(--ink); background: var(--field); }
-.is-notes .menu-toggle:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-.is-notes .menu-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; }
+/* The dimmed page behind the open sidebar on narrow screens. */
 .is-notes .nav-scrim {
   display: none;
   position: fixed;
@@ -240,16 +220,90 @@
   background: var(--scrim);
 }
 
-/* ---------- The notes column ---------- */
+/* The Topics bar under the site's bar, "Topics | the section being read" (js/script.js). On
+   narrow screens it opens the topics list, staying above it so a second press closes it; on wide
+   screens it shows only once the reader has hidden the sidebar, and brings it back. It stays put
+   while the page scrolls. */
+.is-notes .notes-topicbar {
+  position: sticky;
+  top: var(--site-nav-h, 58px);
+  z-index: 46;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel-solid);
+  color: var(--ink);
+  font: 400 15px/1.2 var(--f-text);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+@media screen and (max-width: 900px) {
+  .is-notes .notes-topicbar { display: flex; }
+}
+@media screen and (min-width: 901px) {
+  .is-notes.notes-nav-hidden .notes-topicbar { display: flex; padding: 0 28px; }
+  .is-notes.notes-nav-hidden .notes-topicbar:hover { background: var(--field); }
+}
+.is-notes .notes-topicbar:focus-visible { outline: 1px solid var(--accent); outline-offset: -3px; }
+.is-notes .notes-topicbar-icon { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.is-notes .notes-topicbar-label { flex: none; font: 700 15px/1.2 var(--f-display); }
+.is-notes .notes-topicbar-now {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--line-2);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.is-notes .notes-topicbar-now:empty { display: none; }
+.is-notes .notes-topicbar-code { flex: none; color: var(--accent); font: 700 15px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+/* Overpass sits higher in its line than Adventor: nudged down to share the label's baseline. */
+.is-notes .notes-topicbar-words { position: relative; top: 2px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.is-notes .notes-topicbar-chev { flex: none; width: 16px; height: 16px; margin-left: auto; color: var(--ink-2); transition: transform 0.2s var(--ease); }
+/* Wide screens: the bar brings the sidebar back from the left, so its arrow points that way. */
+@media screen and (min-width: 901px) {
+  .is-notes .notes-topicbar-chev { transform: rotate(-90deg); }
+}
+@media screen and (max-width: 900px) {
+  .is-notes body.nav-open .notes-topicbar-chev { transform: rotate(180deg); }
+  .is-notes body.nav-open .notes-topicbar { border-bottom-color: var(--line-2); }
+  /* The back-to-top button (js/control.js) stays out of the way of the open list. */
+  .is-notes body.nav-open .ctl-top { visibility: hidden; }
+}
+
+/* ---------- The notes column ----------
+   Reading text keeps to a measure of about 65 to 75 characters a line (--measure, in em, so it
+   holds when the text is larger): 16px, 17px on touch screens, 2px more with Settings' large text.
+   Tables, diagrams, interactive diagrams and equation cards keep the column's full width. */
 .is-notes .content {
+  --notes-fs: 16px;
+  --measure: 32em;
   margin-left: 272px;
   padding: 40px 56px 64px;
   min-height: calc(100vh - var(--site-nav-h, 58px));
   min-height: calc(100dvh - var(--site-nav-h, 58px));
   background: transparent;
   color: var(--ink-2);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: var(--notes-fs);
+  line-height: 1.6;
+}
+@media (pointer: coarse) {
+  .is-notes .content { --notes-fs: 17px; }
+}
+html[data-textsize="large"].is-notes .content { --notes-fs: 18px; }
+@media (pointer: coarse) {
+  html[data-textsize="large"].is-notes .content { --notes-fs: 19px; }
 }
 .is-notes .page { max-width: 940px; }
 
@@ -259,28 +313,34 @@
   font: 700 clamp(34px, 3.4vw, 48px)/1.04 var(--f-display);
   letter-spacing: -0.012em;
 }
-.is-notes .IntroductionText {
+/* The lede: 18px (17px on narrow screens), above the reading text. Written with .content so it
+   wins over the reading-text rule below. */
+.is-notes .content .IntroductionText {
   display: block;
-  max-width: 68ch;
+  max-width: var(--measure);
   margin: 0 0 24px;
   color: var(--ink-2);
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: calc(var(--notes-fs) + 2px);
+  line-height: 1.55;
 }
+/* The site's footer (js/nav.js) sits at the end of .content too; it keeps its own look, so these
+   leave it out (:where adds nothing to the weight of the rules). */
 .is-notes .explanation,
-.is-notes .content p,
-.is-notes .content li { font-size: 16px; line-height: 1.65; }
-.is-notes .content p,
-.is-notes .content ul,
-.is-notes .content ol { max-width: 75ch; }
-.is-notes .content ul,
-.is-notes .content ol { padding-left: 24px; }
-.is-notes .content li { margin: 0 0 6px; }
+.is-notes .content p:where(:not(.site-foot *)),
+.is-notes .content li:where(:not(.site-foot *)) { font-size: var(--notes-fs); line-height: 1.6; }
+.is-notes .content p:where(:not(.site-foot *)) { max-width: var(--measure); }
+.is-notes .content ul:where(:not(.site-foot *)),
+.is-notes .content ol:where(:not(.site-foot *)) { max-width: calc(var(--measure) + 24px); }
+.is-notes .content li > ul,
+.is-notes .content li > ol { max-width: none; }
+.is-notes .content ul:where(:not(.site-foot *)),
+.is-notes .content ol:where(:not(.site-foot *)) { padding-left: 24px; }
+.is-notes .content li:where(:not(.site-foot *)) { margin: 0 0 6px; }
 .is-notes .content li::marker { color: var(--ink-3); }
-.is-notes .content b,
-.is-notes .content strong { color: var(--ink); font-weight: 700; }
-.is-notes .content a { color: var(--ink); text-decoration-color: var(--accent); }
-.is-notes .content a:hover { color: var(--accent); }
+.is-notes .content b:where(:not(.site-foot *)),
+.is-notes .content strong:where(:not(.site-foot *)) { color: var(--ink); font-weight: 700; }
+.is-notes .content a:where(:not(.site-foot *)) { color: var(--ink); text-decoration-color: var(--accent); }
+.is-notes .content a:where(:not(.site-foot *)):hover { color: var(--accent); }
 .is-notes .content :focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 .is-notes .muted { color: var(--ink-3); }
 .is-notes .center { text-align: center; }
@@ -299,6 +359,30 @@
 }
 .is-notes .chip { font-variant-numeric: tabular-nums; }
 .is-notes .chip b { color: var(--accent); font-family: var(--f-display); }
+/* The Unit in that row opens the Unit's page. */
+.is-notes .content a.chip-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; }
+.is-notes .content a.chip-link:hover { color: var(--ink); text-decoration-color: var(--accent); }
+
+/* The trail at the top of a notes page (js/script.js): IAL Prep / Physics / Unit 1 / Motion, as on
+   the Unit pages (css/units.css .up-crumbs). */
+.is-notes .notes-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 9px;
+  min-height: 44px;
+  margin: -22px 0 22px;
+  padding: 6px 0 7px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  font: 700 15px/1.2 var(--f-display);
+}
+.is-notes .notes-crumbs a { color: var(--ink-2); text-decoration: none; }
+.is-notes .notes-crumbs a:first-child { color: var(--ink); }
+.is-notes .notes-crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.is-notes .notes-crumbs [aria-current] { color: var(--ink); }
+.is-notes .notes-crumbs .crumb-sep { color: var(--ink-3); font-weight: 400; }
+.is-notes .notes-crumbs .crumb-and { color: var(--ink-3); font-weight: 400; }
 .is-notes .content a.pdf-download { margin-left: auto; color: var(--ink); text-decoration: none; }
 .is-notes .content a.pdf-download:hover { color: var(--ink); }
 .is-notes .content a.pdf-download svg { width: 16px; height: 16px; }
@@ -321,6 +405,36 @@
   white-space: nowrap;
 }
 .is-notes .section-title.has-code .spec-badge { flex: none; margin-right: 0; }
+.is-notes .section-title .section-words { flex: 1 1 auto; min-width: 0; }
+/* "41 questions →": the spec point's questions in the bank (js/script.js, counts from
+   data/notes-links-<subject>.json). A squared hairline tag at the heading's right. */
+.is-notes .content a.sp-qlink {
+  flex: none;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-left: auto;
+  padding: 5px 10px 4px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  color: var(--ink);
+  font: 600 14px/1.2 var(--f-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.is-notes .content a.sp-qlink:hover { border-color: var(--accent); background: var(--field); color: var(--ink); }
+.is-notes .content a.sp-qlink:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.is-notes .sp-qlink .sp-qlink-arrow { color: var(--accent); }
+@media (max-width: 600px) {
+  .is-notes .section-title.has-code { flex-wrap: wrap; }
+  .is-notes .section-title .section-words { flex-basis: calc(100% - 4em); }
+  .is-notes .content a.sp-qlink { margin-left: 0; }
+}
 .is-notes .spec-badge[data-prefix]::before { content: attr(data-prefix); }
 .is-notes .spec-badge small {
   position: absolute;
@@ -381,9 +495,13 @@
   font-size: 14.5px;
 }
 
-/* A callout is a hairline panel. Its kind is its heading, in Control's red capitals: "Exam tip",
-   "Common mistake", "What this spec point asks". A callout that opens with its own heading (a worked
-   example's title) carries the kind on that heading's line instead, so no label sits above it. */
+/* A callout is a hairline panel. Its kind is a plain bold heading in sentence case ("Exam tip",
+   "Mark-scheme wording"); only "Common mistake" keeps Control's red capitals, so it stands out.
+   The spec point's own box ("What this spec point asks") has no label: its tinted panel marks it.
+   A callout that opens with its own heading (a worked example's title) carries the kind on that
+   heading's line instead ("Worked example: Braking distance"), so no label sits above it.
+   A callout of words alone keeps to the reading measure; one holding a table, figure or display
+   equation takes the column's full width. */
 .is-notes .callout {
   --co-label: "Key idea";
   position: relative;
@@ -392,18 +510,39 @@
   background: var(--panel);
   border: 1px solid var(--line);
 }
+.is-notes .callout:not(:has(table, .table-wrap, .cols, .diagram, figure, svg, img, canvas, video, mjx-container[display="true"])),
+.is-notes .mcq:not(:has(table, figure, svg, img, canvas, mjx-container[display="true"])),
+.is-notes .question-card:not(:has(table, .table-wrap, figure, svg, img, canvas, mjx-container[display="true"])) {
+  max-width: calc(var(--measure) + 42px);
+}
 .is-notes .callout::before,
 .is-notes .callout > h4:first-child::before {
   content: var(--co-label);
+  color: var(--ink);
+  font: 700 15px/1.3 var(--f-display);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.is-notes .callout::before { display: block; margin: 0 0 8px; }
+.is-notes .callout > h4:first-child::before { content: none; }
+.is-notes .callout:has(> h4:first-child)::before { content: none; display: none; }
+.is-notes .callout:has(> h4:first-child) > h4:first-child::before {
+  content: var(--co-label) ": ";
+  color: var(--ink-2);
+  font: inherit;
+}
+/* A core practical's own heading already names it ("Core practical 7: method"). */
+.is-notes .callout.core:has(> h4:first-child) > h4:first-child::before { content: none; }
+/* Common mistake: the red capitals. */
+.is-notes .callout.warn::before,
+.is-notes .callout.warn:has(> h4:first-child) > h4:first-child::before {
   color: var(--red);
   font: 700 12.5px/1.2 var(--f-display);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.is-notes .callout::before { display: block; margin: 1px 0 10px; }
-.is-notes .callout > h4:first-child::before { content: none; }
-.is-notes .callout:has(> h4:first-child)::before { content: none; display: none; }
-.is-notes .callout:has(> h4:first-child) > h4:first-child::before {
+.is-notes .callout.warn::before { margin: 1px 0 10px; }
+.is-notes .callout.warn:has(> h4:first-child) > h4:first-child::before {
   content: var(--co-label);
   display: inline-block;
   margin-right: 12px;
@@ -423,7 +562,8 @@
 .is-notes .callout.define { --co-label: "Definition"; }
 .is-notes .callout.core { --co-label: "Core practical"; }
 .is-notes .callout.key { --co-label: "Key idea"; }
-.is-notes .callout.spec { --co-label: "What this spec point asks"; background: var(--field); border-color: var(--line-2); }
+.is-notes .callout.spec { --co-label: none; background: var(--field); border-color: var(--line-2); }
+.is-notes .callout.spec::before { content: none; display: none; }
 .is-notes .callout.spec p { color: var(--ink); }
 .is-notes .callout.ms { --co-label: "Mark-scheme wording"; }
 .is-notes .callout.example { --co-label: "Worked example"; width: auto; margin: 22px 0; }
@@ -434,6 +574,8 @@
 }
 .is-notes .callout.offspec { --co-label: "Examined, but not in the spec"; border-style: dashed; border-color: var(--line-2); }
 .is-notes .callout[data-badge] { --co-label: attr(data-badge); }
+/* A spec box with a heading of its own needs no kind before it either. */
+.is-notes .callout.spec:has(> h4:first-child) > h4:first-child::before { content: none; }
 
 /* Small tags: squared hairlines, never filled. */
 .is-notes .tag {
@@ -472,7 +614,7 @@
 .is-notes .page figure:not(.sim):not(.diagram) { margin: 22px auto; text-align: center; }
 .is-notes .page figure:not(.sim) > figcaption,
 .is-notes .diagram figcaption {
-  max-width: 75ch;
+  max-width: var(--measure);
   margin: 10px auto 0;
   color: var(--ink-3);
   font-size: 14.5px;
@@ -574,7 +716,7 @@
 }
 .is-notes .sim-head { padding: 14px 18px 12px; border-bottom: 1px solid var(--line); }
 .is-notes .sim-title { display: block; color: var(--ink); font: 700 17px/1.3 var(--f-display); }
-.is-notes .sim-about { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.is-notes .content .sim-about { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
 .is-notes .sim-stage { position: relative; background: var(--panel-solid); border-bottom: 1px solid var(--line); }
 .is-notes .sim-stage canvas { display: block; width: 100%; }
 .is-notes .sim-controls {
@@ -588,7 +730,50 @@
 .is-notes .ctrl { display: flex; flex-direction: column; gap: 4px; flex: 1 1 190px; min-width: 170px; }
 .is-notes .ctrl-label { display: flex; justify-content: space-between; gap: 8px; color: var(--ink-2); font-size: 14px; }
 .is-notes .ctrl-label output { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-.is-notes .ctrl input[type="range"] { width: 100%; margin: 6px 0; accent-color: var(--accent); }
+/* Sliders in the game's style: a thin line, filled in the subject colour up to a square handle
+   (sim.js keeps --fill up to date). On touch screens the slider is 44px high with a 28px handle. */
+.is-notes .ctrl input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 2px 0;
+  padding: 0;
+  background: transparent;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.is-notes .ctrl input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border: 0;
+  background: linear-gradient(var(--accent), var(--accent)) 0 0 / var(--fill, 0%) 100% no-repeat, var(--line-2);
+}
+.is-notes .ctrl input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 1px solid var(--ground);
+  border-radius: 0;
+  background: var(--tab-on);
+  box-shadow: 0 0 0 1px var(--line-3);
+}
+.is-notes .ctrl input[type="range"]::-moz-range-track { height: 4px; border: 0; background: var(--line-2); }
+.is-notes .ctrl input[type="range"]::-moz-range-progress { height: 4px; background: var(--accent); }
+.is-notes .ctrl input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ground);
+  border-radius: 0;
+  background: var(--tab-on);
+  box-shadow: 0 0 0 1px var(--line-3);
+}
+.is-notes .ctrl input[type="range"]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--accent); }
+.is-notes .ctrl input[type="range"]:focus { outline: none; }
+.is-notes .ctrl input[type="range"]:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.is-notes .ctrl input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
+.is-notes .ctrl input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--accent); }
 .is-notes .ctrl select {
   appearance: none;
   -webkit-appearance: none;
@@ -647,15 +832,13 @@
 }
 .is-notes .ro b { color: var(--ink); }
 .is-notes .ro.hl { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--ink); }
-.is-notes .sim figcaption { padding: 4px 18px 16px; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.is-notes .sim figcaption { max-width: calc(var(--measure) + 36px); padding: 4px 18px 16px; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
 .is-notes .sim figcaption::before {
   content: "Try it";
   display: block;
   margin: 0 0 6px;
-  color: var(--red);
-  font: 700 12.5px/1.2 var(--f-display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: var(--ink);
+  font: 700 15px/1.3 var(--f-display);
 }
 /* The "Interactive" label in the key on the physics notes home page. */
 .is-notes .sim-badge {
@@ -736,11 +919,9 @@
 .is-notes .mcq-label,
 .is-notes .question-card .q-label {
   display: block;
-  margin: 1px 0 10px;
-  color: var(--red);
-  font: 700 12.5px/1.2 var(--f-display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  margin: 0 0 8px;
+  color: var(--ink);
+  font: 700 15px/1.3 var(--f-display);
 }
 .is-notes .mcq-q { margin: 0 0 14px; color: var(--ink); font-weight: 600; }
 .is-notes .mcq-options { display: grid; gap: 6px; max-width: 75ch; }
@@ -937,15 +1118,18 @@
 .is-notes .page-nav a strong { display: block; color: inherit; font: 700 17px/1.3 var(--f-display); }
 .is-notes .page-nav a.next { margin-left: auto; text-align: right; }
 
-.is-notes .site-footer { margin-top: 30px; color: var(--ink-3); font-size: 14px; }
+.is-notes .content .site-footer { margin-top: 30px; color: var(--ink-3); font-size: 14px; }
 
 /* The contents list a page may still carry (script.js moves it into the sidebar). */
 .is-notes .toc:empty { display: none; }
 
 /* ---------- Small screens ---------- */
 @media screen and (max-width: 900px) {
-  .is-notes .menu-toggle { display: inline-flex; }
+  /* The topics list opens from the left under the Topics bar, which stays above it. */
   .is-notes .sidebar {
+    top: calc(var(--site-nav-h, 58px) + 44px);
+    height: calc(100vh - var(--site-nav-h, 58px) - 44px);
+    height: calc(100dvh - var(--site-nav-h, 58px) - 44px);
     width: min(320px, 88vw);
     transform: translateX(-105%);
     visibility: hidden;
@@ -958,10 +1142,13 @@
     transition: transform 0.32s var(--ease), visibility 0s;
   }
   .is-notes body.nav-open .nav-scrim { display: block; animation: notes-fade 0.2s ease both; }
-  .is-notes .content { margin-left: 0; padding: 70px 16px 48px; }
+  .is-notes .content { margin-left: 0; padding: 32px 16px 48px; }
   .is-notes .main-title { font-size: 32px; }
-  .is-notes .IntroductionText { font-size: 17px; }
+  .is-notes .content .IntroductionText { font-size: calc(var(--notes-fs) + 1px); }
   .is-notes .section-title { margin-top: 52px; font-size: 22px; }
+  /* A heading jumped to lands under the site's bar and the Topics bar. */
+  .is-notes .section-title,
+  .is-notes .sub-title { scroll-margin-top: calc(var(--site-nav-h, 58px) + 44px + 16px); }
   .is-notes .section-title.has-code { gap: 10px; }
   .is-notes .callout, .is-notes .derive, .is-notes .mcq, .is-notes .question-card,
   .is-notes .eq-card, .is-notes .card { padding-left: 16px; padding-right: 16px; }
@@ -971,29 +1158,76 @@
   .is-notes .eq-card .eq-name { padding-right: 0; }
   .is-notes .eq-card .tag { position: static; margin-bottom: 8px; }
   .is-notes .content .topic-meta a.pdf-download { margin-left: 0; }
-  /* The open sidebar starts under the Close button, which stays in its corner. */
-  .is-notes .sidebar { padding-top: 64px; }
 }
-/* Wide screens with the sidebar hidden: the Topics button in the corner brings it back. */
+/* Wide screens with the sidebar hidden: the Topics bar brings it back (the corner button of
+   css/nav.css is no longer made), and headings jumped to land under it. */
 @media (min-width: 901px) {
-  .is-notes.notes-nav-hidden .menu-toggle { display: inline-flex; }
+  .is-notes.notes-nav-hidden .content { padding-top: 40px; }
+  .is-notes.notes-nav-hidden .section-title,
+  .is-notes.notes-nav-hidden .sub-title { scroll-margin-top: calc(var(--site-nav-h, 58px) + 44px + 16px); }
 }
 @keyframes notes-fade { from { opacity: 0; } }
 
+/* Settings' large text (html[data-textsize="large"], js/theme.js): the reading text grows 2px
+   through --notes-fs above; the smaller text around it grows with it here. */
+html[data-textsize="large"].is-notes table.data,
+html[data-textsize="large"].is-notes .page table:not([class]) { font-size: 17px; }
+html[data-textsize="large"].is-notes .eq-legend,
+html[data-textsize="large"].is-notes .page figure:not(.sim) > figcaption,
+html[data-textsize="large"].is-notes .diagram figcaption { font-size: 16.5px; }
+html[data-textsize="large"].is-notes .mcq-options button { font-size: 17.5px; }
+html[data-textsize="large"].is-notes .sim-about,
+html[data-textsize="large"].is-notes .sim figcaption,
+html[data-textsize="large"].is-notes .legend .card p,
+html[data-textsize="large"].is-notes .unit-card li { font-size: 17px; }
+html[data-textsize="large"].is-notes .unit-card li a span,
+html[data-textsize="large"].is-notes .topic-meta { font-size: 16px; }
+html[data-textsize="large"].is-notes .derive .step .why { font-size: 17px; }
+
+/* The site's footer (js/nav.js puts it at the end of the notes column, clear of the fixed
+   sidebar): as wide as the notes above it, and centred with them when the sidebar is hidden. */
+.is-notes main.content > .site-foot { max-width: 940px; }
+@media (min-width: 901px) {
+  .is-notes.notes-nav-hidden main.content > .site-foot { margin-right: auto; margin-left: auto; }
+}
+
+/* Touch screens: everything that is pressed is at least 44px high. */
 @media (pointer: coarse) {
+  /* Interactive diagrams: sliders, tick boxes, menus and "More settings". */
+  .is-notes .ctrl input[type="range"] { height: 44px; margin: 0; }
+  .is-notes .ctrl input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -12px; }
+  .is-notes .ctrl input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; }
+  .is-notes .ctrl.check { min-height: 44px; padding-bottom: 0; }
+  .is-notes .ctrl select { min-height: 44px; font-size: 16px; }
+  .is-notes .sim-more > summary { min-height: 44px; }
   .is-notes .btn, .is-notes .content a.pdf-download, .is-notes details.solution > summary,
-  .is-notes .menu-toggle { min-height: 44px; }
-  .is-notes .nav-links li a { padding-top: 11px; padding-bottom: 11px; }
-  .is-notes .nav-links li.has-sections > a.nav-link { padding-right: 84px; }
-  .is-notes .nav-sections-toggle, .is-notes .nav-page-pdf { width: 38px; height: 38px; top: 3px; }
-  .is-notes .nav-page-pdf { right: 42px; }
+  .is-notes .content a.sp-qlink { min-height: 44px; }
+  /* The sidebar: the logo, Hide, the way back to the bank, Units, topics and their sections. */
+  .is-notes .logo { display: flex; align-items: center; min-height: 44px; }
+  .is-notes .sidebar .nav-hide { min-height: 44px; margin-top: -10px; padding: 8px 14px; }
+  .is-notes .bank-back { align-items: center; min-height: 44px; margin-bottom: 6px; padding: 8px; }
+  .is-notes .nav-group-head { min-height: 44px; }
+  .is-notes .nav-group-name { padding-right: 56px; }
+  .is-notes .nav-group-pdf { top: 6px; right: 34px; width: 44px; height: 44px; }
+  .is-notes .nav-links li a { display: flex; align-items: center; min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
+  .is-notes .nav-links li.has-sections > a.nav-link { padding-right: 96px; }
+  .is-notes .nav-sections-toggle, .is-notes .nav-page-pdf { top: 0; width: 44px; height: 44px; }
+  .is-notes .nav-sections-toggle { right: 0; }
+  .is-notes .nav-page-pdf { right: 46px; }
+  .is-notes .nav-links .nav-sections a { align-items: flex-start; padding-top: 12px; padding-bottom: 11px; }
+  .is-notes .nav-links .nav-sections .nav-sections-note { padding-top: 12px; padding-bottom: 11px; }
+  /* The trail: each step a full 44px to press. */
+  .is-notes .notes-crumbs a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 -4px; padding: 0 4px; }
+  .is-notes .notes-crumbs { padding-top: 0; padding-bottom: 0; }
+  /* The Unit link in the facts row. */
+  .is-notes .content a.chip-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0 -4px; padding: 0 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .is-notes .sidebar,
   .is-notes .sidebar *,
   .is-notes .content *,
-  .is-notes .menu-toggle { transition-duration: 0.01s !important; }
+  .is-notes .notes-topicbar * { transition-duration: 0.01s !important; }
   .is-notes .derive.js .step.revealed,
   .is-notes .derive.js .step.revealed::before,
   .is-notes .mcq-options button.wrong,
@@ -1039,7 +1273,8 @@ button, summary, [role="button"], .btn, .nav-links li a, .page-nav a, .unit-card
   }
   .is-notes .sidebar, .is-notes .menu-toggle, .is-notes .nav-scrim, .is-notes .page-nav,
   .is-notes .pdf-download, .is-notes .interactive-section, .is-notes .derive-controls,
-  .is-notes .nav-hide, .is-notes .unit-pdf { display: none !important; }
+  .is-notes .nav-hide, .is-notes .unit-pdf, .is-notes .notes-topicbar, .is-notes .notes-crumbs,
+  .is-notes .sp-qlink, .is-notes .site-foot { display: none !important; }
   .is-notes body,
   .is-notes .content { background: #fff !important; }
   .is-notes .content { margin-left: 0 !important; padding: 0 !important; min-height: 0; color: var(--ink-2); }
@@ -1052,9 +1287,10 @@ button, summary, [role="button"], .btn, .nav-links li a, .page-nav a, .unit-card
   .is-notes .mcq-options button::before { top: 6px; left: 12px; width: 16px; height: 16px; font-size: 12px; }
   .is-notes .mcq-options button[data-correct] { border-color: var(--ink-3); background: var(--field); }
   .is-notes .mcq-options button[data-correct]::before { content: "✓"; background: #000; border-color: #000; color: #fff; }
-  .is-notes .IntroductionText { font-size: 15px; }
+  .is-notes .content .IntroductionText { max-width: none; font-size: 15px; }
   .is-notes .explanation, .is-notes .content p, .is-notes .content li { font-size: 13.5px; line-height: 1.55; }
-  .is-notes .content p, .is-notes .content ul, .is-notes .content ol { max-width: none; }
+  .is-notes .content p, .is-notes .content ul, .is-notes .content ol,
+  .is-notes .callout, .is-notes .mcq, .is-notes .question-card { max-width: none !important; }
   .is-notes .main-title { font-size: 30px; }
   .is-notes .section-title { margin-top: 28px; font-size: 21px; }
   .is-notes .sub-title { font-size: 16.5px; }

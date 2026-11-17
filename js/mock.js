@@ -8,9 +8,14 @@
    full width of the page, renumbered, and run on page after page, breaking in the white space
    between lines. The mark scheme gives each question the rows of the Pearson mark scheme.
 
-   A mock stays until the Delete button beside it is pressed. The list is kept in localStorage,
-   and the two PDFs in IndexedDB, both in this browser. If a browser clears the PDFs to make room,
-   the list still knows the questions, so the PDFs can be made again. */
+   A mock stays until the Delete button beside it is pressed (it asks first, in place). The list
+   is kept in localStorage (ialqb_mocks_<subject>), and the two PDFs in IndexedDB, both in this
+   browser. If a browser clears the PDFs to make room, the list still knows the questions, so the
+   PDFs can be made again. "Sit it here" opens the mock on screen in the question bank
+   (questions?s=<subject>&mock=<id>, which reads the same list).
+
+   The maker is folded away behind "Make a mock paper" (a <details>), and opens by itself when the
+   address ends in #mock. */
 (function () {
   'use strict';
 
@@ -770,7 +775,7 @@
   function downloadLink(m, kind, blob) {
     const key = m.id + '|' + kind;
     if (!urls.has(key)) urls.set(key, URL.createObjectURL(blob));
-    const a = el('a', 'ctl-btn mk-dl' + (kind === 'ms' ? ' is-ms' : ' ctl-btn-solid'));
+    const a = el('a', 'ctl-btn mk-dl' + (kind === 'ms' ? ' is-ms' : ''));
     a.innerHTML = FILE_ICON;
     a.append(kind === 'ms' ? 'Mark scheme PDF' : 'Paper PDF', el('small', null, mb(blob.size)));
     a.href = urls.get(key);
@@ -799,6 +804,10 @@
     list.textContent = '';
     list.hidden = !mocks.length;
     $('#mk-note').hidden = !mocks.length;
+    // On the folded panel: how many mocks are kept inside it.
+    const saved = $('#mk-saved');
+    saved.hidden = !mocks.length;
+    saved.textContent = mocks.length === 1 ? '1 mock saved' : mocks.length + ' mocks saved';
     mocks.forEach((m) => {
       const li = el('li', 'mk-row');
       const info = el('div', 'mk-info');
@@ -808,27 +817,54 @@
       const when = new Date(m.made).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
       // Each fact its own piece, spaced by the layout rather than by dots.
       const meta = el('span', 'mk-meta');
-      [m.marks + ' marks', timeWords(m.minutes), m.qs.length + ' questions' + (m.src === 'ai' ? ' (AI predicted)' : ''), 'made ' + when]
+      [m.marks + ' marks', timeWords(m.minutes), m.qs.length + (m.qs.length === 1 ? ' question' : ' questions') + (m.src === 'ai' ? ' (AI predicted)' : ''), 'made ' + when]
         .forEach((x) => meta.appendChild(el('span', null, x)));
       info.appendChild(meta);
       info.appendChild(topicsTable(m));
       const acts = el('div', 'mk-actions');
+      // Sit it on screen, in the question bank.
+      const sit = el('a', 'ctl-btn mk-sit', 'Sit it here');
+      sit.href = 'questions?s=' + subject + '&mock=' + encodeURIComponent(m.id);
+      sit.setAttribute('aria-label', 'Sit mock ' + m.id + ' here, on screen');
+      acts.appendChild(sit);
+      // Delete asks first, in place: "Delete?" then Keep beside it.
       const del = el('button', 'ctl-btn mk-del', 'Delete');
       del.type = 'button';
       del.setAttribute('aria-label', 'Delete mock ' + m.id);
-      del.addEventListener('click', () => remove(m));
-      acts.appendChild(del);
+      const keep = el('button', 'ctl-btn mk-keep', 'Keep');
+      keep.type = 'button';
+      keep.hidden = true;
+      keep.setAttribute('aria-label', 'Keep mock ' + m.id);
+      const settle = () => {
+        del.classList.remove('is-asking');
+        del.textContent = 'Delete';
+        del.setAttribute('aria-label', 'Delete mock ' + m.id);
+        keep.hidden = true;
+      };
+      del.addEventListener('click', () => {
+        if (!del.classList.contains('is-asking')) {
+          del.classList.add('is-asking');
+          del.textContent = 'Delete?';
+          del.setAttribute('aria-label', 'Delete mock ' + m.id + ' for good? Press again to delete');
+          keep.hidden = false;
+          return;
+        }
+        remove(m);
+      });
+      keep.addEventListener('click', () => { settle(); del.focus(); });
+      li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget) && del.classList.contains('is-asking')) settle(); });
+      acts.append(del, keep);
       li.append(info, acts);
       list.appendChild(li);
       Promise.all([getPdf(m.id + '|qp'), getPdf(m.id + '|ms')]).then(([qp, ms]) => {
         if (qp && ms) {
-          acts.insertBefore(downloadLink(m, 'qp', qp), del);
-          acts.insertBefore(downloadLink(m, 'ms', ms), del);
+          acts.insertBefore(downloadLink(m, 'qp', qp), sit);
+          acts.insertBefore(downloadLink(m, 'ms', ms), sit);
         } else {
           const again = el('button', 'ctl-btn mk-remake', 'Make the PDFs again');
           again.type = 'button';
           again.addEventListener('click', () => remake(m));
-          acts.insertBefore(again, del);
+          acts.insertBefore(again, sit);
         }
       });
     });
@@ -839,9 +875,10 @@
   const KEY_SRC = 'ialqb_mock_src';
   const srcBox = $('#mk-src-field');
   let allUnits = [];
+  const lastUnit = () => { try { return localStorage.getItem('ialqb_papers_unit_' + subject); } catch (e) { return null; } };
   function fillUnits() {
     const select = $('#mk-unit');
-    const before = select.value || params.get('unit');
+    const before = select.value || params.get('unit') || lastUnit();
     const ai = !srcBox.hidden && $('#mk-src').value === 'ai';
     const codes = new Set((aiData ? aiData.units : []).map((u) => u.code));
     const shown = ai ? allUnits.filter((u) => codes.has(u.code)) : allUnits;
@@ -852,6 +889,8 @@
       select.appendChild(o);
     });
     if (before && shown.some((u) => u.code === before)) select.value = before;
+    // The opening line says which questions the paper will be made of.
+    $('#mk-src-words').textContent = ai ? 'new AI predicted questions (written for IAL Prep in the Edexcel style, not by Pearson)' : 'real past-paper questions';
     const note = $('#mk-src-note');
     note.hidden = !ai;
     if (ai) note.textContent = 'New questions written by AI in the Edexcel style and predicted for the next exams, laid out in the shape of a real paper, with a mark scheme written for IAL Prep. Ready so far for ' + shown.map((u) => u.label.split(':')[0]).join(', ') + '.';
@@ -878,7 +917,16 @@
       $('#mk-report').href = 'report?s=' + subject;
       box.hidden = false;
       renderList();
+      openFromAddress();
     });
   });
+
+  // An address ending in #mock (as the unit pages link here) opens the maker and brings it into view.
+  function openFromAddress() {
+    if (location.hash !== '#mock' || box.hidden) return;
+    box.open = true;
+    requestAnimationFrame(() => box.scrollIntoView({ block: 'start', behavior: 'auto' }));
+  }
+  window.addEventListener('hashchange', openFromAddress);
   $('#mk-make').addEventListener('click', make);
 })();

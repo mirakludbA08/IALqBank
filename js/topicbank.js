@@ -69,11 +69,44 @@
   const readJson = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } };
   const writeJson = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* storage blocked */ } };
 
+  /* The review queue, { id: { due: "YYYY-MM-DD", step: 0-4 } }, shared with the home page (which
+     shows how many are due). "Review later" puts a question in it for tomorrow; marking a due
+     question Done moves it on to the next gap, and after the last one it leaves the queue. */
+  const KEY_REVIEW = 'ialqb_review_' + subject;
+  const REVIEW_DAYS = [1, 3, 7, 14, 30];
+  const dayStr = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const today = () => dayStr(new Date());
+  const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return dayStr(d); };
+  const readReview = () => { const r = readJson(KEY_REVIEW); return r && typeof r === 'object' && !Array.isArray(r) ? r : {}; };
+  let review = readReview();
+  const saveReview = () => writeJson(KEY_REVIEW, review);
+  const isDue = (id) => !!review[id] && String(review[id].due) <= today();
+
+  // Single-key shortcuts can be turned off in Settings ('ialqb_keys' = '0'); read each time, so a
+  // change in another tab counts at once.
+  const keysOff = () => { try { return localStorage.getItem('ialqb_keys') === '0'; } catch (e) { return false; } };
+  const paintKeys = () => document.body.classList.toggle('tb-nokeys', keysOff());
+  paintKeys();
+  // The filters are a sheet (the Filters button, or the tab on the right edge) below 1380px, and
+  // while a mark scheme is beside its question: body.tb-fsheet (css/topicbank.css).
+  const filtersSheet = window.matchMedia('(max-width: 1380px)');
+  const paintFsheet = () => document.body.classList.toggle('tb-fsheet', filtersSheet.matches || document.body.classList.contains('tb-reading'));
+  paintFsheet();
+
   let data = null;
   let byId = new Map();
   // sel: the spec points ticked, as "Unit > Topic > point" keys; empty means all topics.
   // years: the years ticked in the Year menu ("2026"); empty means every year.
   let state = { sel: new Set(), q: '', years: new Set(), marks: '', unit: '', show: '', only: null, shown: PAGE, sort: 'new', source: '' };
+  // Pictures with Pearson's own answer lines (data/answerlines-<subject>.json, tools/find-answer-lines.py):
+  // the student writes on the paper itself there (js/ink.js IALQB_INK.paper).
+  let paperIds = new Set();
+  // A mock paper sat on screen (?mock=<id>, made by js/mock.js on the past papers page).
+  const mockId = params.get('mock');
+  let mock = null;          // the mock as js/mock.js saved it, while sitting one
+  let mockSet = new Set();  // its question parts in the bank
+  let mockOrder = new Map(); // part id -> [place in the mock, question number]
+  let mockFinished = false;
 
   // Which questions the bank shows: past papers and the AI practice questions together (''),
   // past papers only ('past') or AI practice only ('ai'). Remembered in this browser.
@@ -215,13 +248,16 @@
   const ticks = new Map();
   const rowOf = new Map();
 
+  // The tick box sits in a label that is its hit area: the 16px square on a mouse, 44px on touch.
   function tickBox(key, name) {
     const box = el('input', 'ctl-check tree-tick');
     box.type = 'checkbox';
     box.dataset.key = key;
     box.setAttribute('aria-label', 'Include ' + name);
     ticks.set(key, box);
-    return box;
+    const hit = el('label', 'tree-hit');
+    hit.appendChild(box);
+    return hit;
   }
 
   /* ---------- Ready-made topic PDFs ----------
@@ -383,7 +419,7 @@
       b.tabIndex = on ? 0 : -1;
       if (on && b.scrollIntoView && host.scrollWidth > host.clientWidth) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     });
-    requestAnimationFrame(() => CTL.placeInk(host, flash));
+    requestAnimationFrame(() => { CTL.placeInk(host, flash); paintTabFade(); });
     const line = $('#unit-name');
     line.textContent = '';
     if (gridUnit < 0) {
@@ -392,14 +428,32 @@
     } else {
       const u = treeData[gridUnit];
       line.appendChild(el('b', null, unitTitle(u.name)));
-      const any = data.items.find((it) => it.path && it.path[0] === u.name && !it.ai);
-      if (any) {
-        const info = unitInfo(any.unit);
+      // Only the Unit's own papers: a question from another paper can be filed under it (Maths' P1
+      // holds questions from FP1 and M1 papers), and its code is not this Unit's.
+      const m = /^Unit (\S+)/.exec(u.name);
+      const own = (it) => {
+        const info = unitInfo(it.unit);
+        return subject === 'maths' ? !!m && info.label === m[1] : !!m && String(info.n) === m[1];
+      };
+      const mine = data.items.filter((it) => it.path && it.path[0] === u.name && !it.ai && own(it));
+      if (mine.length) {
+        const info = unitInfo(mine[0].unit);
         if (info.level) line.appendChild(el('span', null, 'Edexcel ' + info.level + ' ' + SUBJECTS[subject].label));
-        const codes = [...new Set(data.items.filter((it) => it.path && it.path[0] === u.name && !it.ai).map((it) => it.unit))].sort();
-        if (codes.length) line.appendChild(el('span', null, codes.join(', ')));
+        line.appendChild(el('span', null, [...new Set(mine.map((it) => it.unit))].sort().join(', ')));
       }
     }
+    const mk = el('a', 'tb-unit-mock', 'Make a mock paper');
+    mk.href = 'papers?s=' + subject + '#mock';
+    line.appendChild(mk);
+  }
+
+  // The Unit tabs scroll sideways when they do not fit (Maths has 16): a fade at the edge that has
+  // more tells the reader so.
+  function paintTabFade() {
+    const t = $('#units');
+    const more = t.scrollWidth - t.clientWidth;
+    t.classList.toggle('is-more-l', more > 2 && t.scrollLeft > 2);
+    t.classList.toggle('is-more-r', more > 2 && t.scrollLeft < more - 2);
   }
 
   const CHEVRON = '<svg class="tree-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg>';
@@ -645,10 +699,7 @@
     const papers = view === 'papers';
     $('#app').hidden = papers || !data;   // the keyboard shortcuts and "Continue" also check this
     $('#prebuilt').hidden = !papers;
-    $('#view-q').setAttribute('aria-pressed', String(!papers));
-    $('#view-p').setAttribute('aria-pressed', String(papers));
-    CTL.placeInk($('#views'), !!mode);
-    $('#pb-cta').hidden = !readyMade || papers;   // the banner under the heading points to the papers
+    paintViews(!!mode);
     if (!mode) return;
     const u = new URL(location.href);
     if (papers) u.searchParams.set('view', 'papers'); else u.searchParams.delete('view');
@@ -656,6 +707,43 @@
       try { history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', u.href); } catch (err) { /* address cannot change here */ }
     }
     if (mode === 'push') $('#views').scrollIntoView({ block: 'start' });
+  }
+
+  // The tabs under the heading: Practice questions, Due for review (when any are due) and the papers.
+  function paintViews(flash) {
+    const papers = view === 'papers';
+    const due = !papers && state.show === 'due';
+    $('#view-q').setAttribute('aria-pressed', String(!papers && !due));
+    $('#view-due').setAttribute('aria-pressed', String(due));
+    $('#view-p').setAttribute('aria-pressed', String(papers));
+    CTL.placeInk($('#views'), flash);
+  }
+
+  // How many questions are due for review today: on the Due for review tab and in the Show menu.
+  function paintDue() {
+    if (!data) return;
+    const n = Object.keys(review).filter((id) => byId.has(id) && isDue(id)).length;
+    const keep = n > 0 || state.show === 'due';
+    const tab = $('#view-due');
+    const was = tab.hidden;
+    tab.hidden = !keep;
+    $('#views').hidden = !readyMade && !keep;
+    $('#due-n').textContent = '(' + n.toLocaleString() + ')';
+    const opt = $('#f-show option[value="due"]');
+    opt.hidden = !keep;
+    opt.textContent = 'Due for review today (' + n.toLocaleString() + ')';
+    if (was !== tab.hidden) requestAnimationFrame(() => CTL.placeInk($('#views'), false));
+  }
+
+  // The Show menu, also set by the Due for review tab and ?due=1.
+  function setShow(v, push) {
+    state.show = v;
+    $('#f-show').value = v;
+    state.only = null;
+    render(true);
+    paintDue();
+    paintViews(true);
+    syncUrl(!!push);
   }
 
   // From a prebuilt paper's "Practise online": the questions view, on that Unit or topic.
@@ -881,8 +969,14 @@
 
   function matches(it) {
     if (state.only) return it.id === state.only;
-    if (!inSource(it)) return false;
-    if (state.sel.size && !state.sel.has(pathKey(itemPath(it)))) return false;
+    if (mock) return mockSet.has(it.id);
+    // Due for review: every Unit and either kind of question, whatever the tree has chosen.
+    if (state.show === 'due') {
+      if (!isDue(it.id)) return false;
+    } else {
+      if (!inSource(it)) return false;
+      if (state.sel.size && !state.sel.has(pathKey(itemPath(it)))) return false;
+    }
     if (state.years.size && !state.years.has(String(it.year))) return false;
     if (state.unit && state.unit.split(',').indexOf(it.unit) === -1) return false;
     if (state.marks) {
@@ -907,6 +1001,7 @@
   function sorted(list) {
     const key = state.sort;
     const c = list.slice();
+    if (mock) return c.sort((a, b) => mockOrder.get(a.id)[0] - mockOrder.get(b.id)[0]);
     // Past papers, then the AI questions predicted for the next exams, then the other AI questions.
     const rank = (it) => (!it.ai ? 0 : it.pred ? 1 : 2);
     const ai = (a, b) => rank(a) - rank(b);
@@ -921,7 +1016,7 @@
     const art = el('article', 'qcard' + (done.has(it.id) ? ' is-done' : '') + (later.has(it.id) ? ' is-later' : '') + (selected.has(it.id) ? ' is-selected' : '') + (it.id === currentId ? ' is-current' : ''));
     art.id = 'q-' + it.id;
     art.tabIndex = -1;   // the keyboard shortcuts move focus from card to card
-    if (focusMode && wideSplit.matches) art.classList.add('is-split');
+    if (focusMode && splitNow) art.classList.add('is-split');
     art.appendChild(el('span', 'ctl-frame'));
     const head = el('header', 'qcard-head');
     const hd = el('div', 'qcard-title');
@@ -949,7 +1044,10 @@
     const body = el('div', 'qcard-body');
     art.appendChild(body);
 
+    // The picture sits in a frame (.qcard-pic) that is also the place js/ink.js lays its writing
+    // layer over, and holds the Enlarge button.
     if (it.img) {
+      const pic = el('div', 'qcard-pic');
       const im = document.createElement('img');
       im.className = 'qcard-img';
       im.loading = 'lazy';
@@ -957,7 +1055,8 @@
       im.src = it.img;
       im.alt = it.ai ? 'The question: ' + (it.question || it.name || it.id)
         : 'Screenshot of ' + (it.name || it.id) + ' from ' + paperLabel(it) + ', ' + partLabel(it);
-      body.appendChild(im);
+      pic.append(im, zoomButton('Enlarge the question'));
+      body.appendChild(pic);
     }
 
     if (it.ai && !it.img) {
@@ -977,8 +1076,17 @@
       body.appendChild(box);
     }
 
-    // The answer space under the question (js/ink.js), unless Settings has turned it off.
-    if (window.IALQB_INK && inkOn()) body.appendChild(window.IALQB_INK.pad(it.id, it.marks, it.name || it.id));
+    // A multiple choice question: four squares to tap an answer, and no ruled answer space.
+    const letter = mcqAnswer(it);
+    if (letter) body.appendChild(mcqBox(it, letter));
+    // Otherwise the answer space (js/ink.js), unless Settings has turned it off.
+    else addInk(body, it);
+
+    // What to read for this question's spec point, and the spec point's own list.
+    if (!mock || mockFinished) {
+      const learn = learnRow(it);
+      if (learn) body.appendChild(learn);
+    }
 
     if (it.deps && it.deps.length) {
       const box = el('div', 'qcard-deps');
@@ -1018,10 +1126,23 @@
     // The mark scheme (and its picture) is made when the reader opens the panel.
     notes.addEventListener('toggle', () => {
       if (notes.open && !notes.dataset.ms) { notes.dataset.ms = '1'; notes.appendChild(markScheme(it)); }
-      // Opening a mark scheme makes its question the current one, which closes any other (not in focus mode).
-      if (notes.open && !focusMode && art.isConnected && art.id.slice(2) !== currentId) setCurrent(art.id.slice(2), false, false);
+      // Opening a mark scheme yourself makes its question the current one and closes any other open
+      // one (not in whiteboard mode or a finished mock). A card drawn again with its mark scheme
+      // open (data-quiet) leaves the others alone.
+      if (notes.open && !notes.dataset.quiet && art.isConnected && !focusMode && !mock) {
+        // This one goes beside its question first, so the page keeps its side-by-side layout while
+        // the other closes (closing first switched the layout off and on again, and the page jumped).
+        placeNotes(art);
+        closeOthers(it.id);
+        if (it.id !== currentId) setCurrent(it.id, false, false);
+        revealNotes(art);
+      }
+      delete notes.dataset.quiet;
       placeNotes(art);
     });
+    // In a mock the mark schemes stay hidden until Finish, then they are all open.
+    if (mock && !mockFinished) notes.hidden = true;
+    if (mock && mockFinished) { notes.dataset.quiet = '1'; notes.open = true; }
     body.appendChild(notes);
 
     const actions = el('div', 'qcard-actions');
@@ -1047,6 +1168,197 @@
   const ICON_CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>';
   const ICON_CLOCK = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5V10l2.5 1.5"/></svg>';
   const ICON_CHEV = '<svg class="qcard-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>';
+  const ICON_ZOOM = '<svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8V3.5H8M12 3.5h4.5V8M16.5 12v4.5H12M8 16.5H3.5V12"/></svg>';
+  const ICON_BOOK = '<svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.5h4.2c1.3 0 2.3 1 2.3 2.3v9.2c0-1-.8-1.8-1.8-1.8H3.5zM16.5 4.5h-4.2c-1.3 0-2.3 1-2.3 2.3v9.2c0-1 .8-1.8 1.8-1.8h4.7z"/></svg>';
+  const ICON_LIST = '<svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9M3.5 5.5h1M3.5 10h1M3.5 14.5h1"/></svg>';
+  const ICON_PLUS = '<svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg>';
+
+  // The Enlarge button on a picture: always shown on a picture you can write on (a tap there writes)
+  // and in whiteboard mode; elsewhere a tap on the picture itself enlarges it, and the button shows on
+  // hover or keyboard focus.
+  function zoomButton(label) {
+    const b = el('button', 'qcard-zoom');
+    b.type = 'button';
+    b.innerHTML = ICON_ZOOM;
+    b.setAttribute('aria-label', label);
+    b.title = label;
+    return b;
+  }
+
+  /* ---------- Learn about ----------
+     Every card links to the notes on its spec point (data/specnames-<subject>.json says where)
+     and to the spec point's own list of questions, unless that list is the one on screen. */
+  // A spec point's address: ?code= where that finds this very spec point, else its full key (?t=).
+  let codeKey = new Map();
+  function specHref(key) {
+    const code = pointInfo(key).code;
+    return 'questions?s=' + subject + (codeKey.get(code) === key ? '&code=' + encodeURIComponent(code) : '&t=' + encodeURIComponent(key));
+  }
+  function learnRow(it) {
+    if (!it.path) return null;
+    const key = pathKey(it.path);
+    const info = pointInfo(key);
+    const code = rowCode(info.code);
+    const here = !state.only && state.show !== 'due' && !state.q && (() => { const k = chosen(); return k.length === 1 && k[0] === key; })();
+    if (!info.notes && here) return null;
+    const row = el('div', 'qcard-learn');
+    if (info.notes) {
+      const a = el('a', 'qcard-learn-a qcard-learn-notes');
+      a.href = info.notes.replace(/\.html(?=#|$)/, '');
+      a.innerHTML = ICON_BOOK;
+      const t = el('span', 'qcard-learn-t');
+      t.append('Learn about ', el('b', null, code), ': ');
+      t.appendChild(el('span', 'qcard-learn-name', info.text));
+      a.appendChild(t);
+      a.title = 'Notes on ' + code + ': ' + info.text;
+      row.appendChild(a);
+    }
+    if (!here) {
+      const n = nodes.get(key);
+      const a = el('a', 'qcard-learn-a qcard-learn-list');
+      a.href = specHref(key);
+      a.dataset.spec = key;
+      a.innerHTML = ICON_LIST;
+      a.appendChild(el('span', 'qcard-learn-t', 'All ' + code + ' questions' + (n ? ' (' + n.total.toLocaleString() + ')' : '')));
+      row.appendChild(a);
+    }
+    return row;
+  }
+
+  /* ---------- Multiple choice ----------
+     A one-mark question whose answer letter is known for sure gets four squares, A to D. A tap says
+     in words whether it is right, and marks the question done. The letter comes from the start of
+     the item's mark scheme summary ("D (displacement); ..."), only when its "how" says multiple
+     choice and nothing says the key was missing; the AI questions have their own answer. */
+  const MCQ_LEAD = /^\s*(?:(?:[Tt]he\s+)?(?:[Cc]orrect\s+)?[Aa]nswer(?:\s+is)?\s*:?\s*)?\(?([A-D])\)?(?=\s*[:;.,)–—]|\s+-\s|\s+\(|\s+is\b|\s*$)/;
+  const MCQ_TWO = /^\s*(?:(?:[Tt]he\s+)?(?:[Cc]orrect\s+)?[Aa]nswer(?:\s+is)?\s*:?\s*)?\(?[A-D]\)?\s*(?:or|and|\/|,)\s*\(?[A-D]\b/;
+  const MCQ_UNSURE = /not in (the )?input|no key|mark scheme (is )?missing|wording supports|letter (is )?unknown/i;
+  function mcqAnswer(it) {
+    if ('_mcq' in it) return it._mcq;
+    let letter = null;
+    if (it.marks === 1) {
+      if (it.ai) {
+        if (!it.pred && aiParts(it).options.length) letter = (/^\s*([A-D])\b/.exec(it.answer || '') || [])[1] || null;
+      } else if (subject !== 'maths' && MCQ_HOW.test(it.how || '')) {
+        const ms = it.ms || '';
+        if (!MCQ_TWO.test(ms) && !MCQ_UNSURE.test(ms)) letter = (MCQ_LEAD.exec(ms) || [])[1] || null;
+      }
+    }
+    it._mcq = letter;
+    return letter;
+  }
+  const mcqPicked = new Map();   // this visit's answers: id -> letter
+  function mcqBox(it, letter) {
+    const box = el('div', 'qcard-mcq');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Your answer to ' + (it.name || it.id));
+    box.appendChild(el('span', 'qcard-mcq-l', 'Your answer'));
+    const row = el('div', 'qcard-mcq-opts');
+    const picked = mcqPicked.get(it.id);
+    // In a mock the answer is kept but not marked until Finish.
+    const show = picked && (!mock || mockFinished);
+    'ABCD'.split('').forEach((L) => {
+      const b = el('button', 'qcard-mcq-opt', L);
+      b.type = 'button';
+      b.dataset.mcq = L;
+      b.dataset.id = it.id;
+      b.setAttribute('aria-pressed', String(picked === L));
+      b.setAttribute('aria-label', 'Answer ' + L);
+      if (show && L === letter) b.classList.add('is-right');
+      else if (show && L === picked) b.classList.add('is-wrong');
+      row.appendChild(b);
+    });
+    const say = el('p', 'qcard-mcq-say');
+    if (show) {
+      say.classList.add(picked === letter ? 'is-right' : 'is-wrong');
+      say.textContent = picked === letter ? 'Correct: ' + letter : 'Not quite: the answer is ' + letter;
+    } else if (picked) {
+      say.textContent = 'Answer ' + picked + ' kept. You see if it is right when you finish.';
+    }
+    box.append(row, say);
+    return box;
+  }
+  function answerMcq(id, L) {
+    const it = byId.get(id);
+    const letter = it && mcqAnswer(it);
+    if (!letter) return;
+    mcqPicked.set(id, L);
+    if (mock) keepMockAnswer(id, L);
+    const art = document.getElementById('q-' + id);
+    if (mock && !mockFinished) {
+      if (art) redraw(art, it);
+      return;
+    }
+    if (mock) paintMockNote();
+    const right = L === letter;
+    if (!done.has(id)) toggle('done', id, true);
+    else if (art) redraw(art, it);
+    const k = pathKey(itemPath(it));
+    const n = nodes.get(k);
+    CTL.toast(right ? 'Correct' : 'Not quite', right ? 'Correct: ' + letter : 'The answer is ' + letter,
+      right ? (n ? pointInfo(k).code + ': ' + n.done.toLocaleString() + ' of ' + n.total.toLocaleString() + ' done' : 'Marked done.')
+        : 'Marked done. Open the mark scheme to see why.', right ? 'check' : 'info');
+  }
+
+  /* ---------- The answer space ----------
+     Under a question, the ruled space from js/ink.js (IALQB_INK.pad). A picture that already has
+     Pearson's answer lines gets a writing layer over the picture instead (IALQB_INK.paper(host, id),
+     host being the picture's frame), and a "More room" button that adds the ruled space; the space
+     shows at once if it already has writing on it. Without IALQB_INK.paper, every question has the
+     ruled space as before. */
+  const roomy = new Set();   // questions given more room on this visit
+  const padFor = (it) => { const p = window.IALQB_INK.pad(it.id, it.marks, it.name || it.id); p.classList.add('qcard-pad'); return p; };
+  function addInk(body, it) {
+    const INK = window.IALQB_INK;
+    if (!INK || !inkOn() || mcqAnswer(it)) return;
+    const before = body.querySelector(':scope > .qcard-learn, :scope > .qcard-deps, :scope > .qcard-notes');
+    const pic = body.querySelector(':scope > .qcard-pic');
+    if (pic && paperIds.has(it.id) && typeof INK.paper === 'function') {
+      let ok = true;
+      try { pic.__paper = INK.paper(pic, it.id); } catch (e) { ok = false; }
+      if (ok) {
+        pic.classList.add('has-paper');
+        if (roomy.has(it.id)) { body.insertBefore(padFor(it), before); return; }
+        const b = el('button', 'ctl-btn qcard-room');
+        b.type = 'button';
+        b.dataset.room = it.id;
+        b.innerHTML = ICON_PLUS;
+        b.append('More room to write');
+        b.title = 'Add a ruled space under the question';
+        body.insertBefore(b, before);
+        if (typeof INK.load === 'function') {
+          try {
+            Promise.resolve(INK.load(it.id)).then((v) => {
+              if (v && ((v.s && v.s.length) || v.extra) && b.isConnected) { roomy.add(it.id); b.replaceWith(padFor(it)); }
+            }, () => {});
+          } catch (e) { /* no saved writing to look for */ }
+        }
+        return;
+      }
+    }
+    body.insertBefore(padFor(it), before);
+  }
+  function removeInk(body) {
+    body.querySelectorAll(':scope > .qcard-pad, :scope > .ink, :scope > .qcard-room').forEach((n) => n.remove());
+    const pic = body.querySelector(':scope > .qcard-pic.has-paper');
+    if (pic) {
+      pic.classList.remove('has-paper');
+      // The writing layer and its bar go (js/ink.js keeps what was written for next time).
+      const h = pic.__paper;
+      delete pic.__paper;
+      if (h && typeof h.destroy === 'function') h.destroy();
+      else Array.from(pic.children).forEach((c) => { if (!c.matches('img.qcard-img, .qcard-zoom')) c.remove(); });
+    }
+  }
+  function moreRoom(id) {
+    const it = byId.get(id);
+    const b = document.querySelector('#q-' + CSS.escape(id) + ' [data-room]');
+    if (!it || !b || !window.IALQB_INK) return;
+    roomy.add(id);
+    const pad = padFor(it);
+    b.replaceWith(pad);
+    pad.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
+  }
 
   // An AI question's text. A one-mark question ending "A: ...; B: ...; C: ...; D: ..." is split into
   // its stem and four options so the options can go on lines of their own.
@@ -1178,7 +1490,7 @@
       im.style.top = (-it.msc[1] / it.msc[2] * 100) + '%';
       im.addEventListener('error', () => { fig.replaceWith(el('p', 'ms-cap', 'The mark scheme picture could not be loaded. Try reloading the page.')); }, { once: true });
       d.appendChild(im);
-      fig.appendChild(d);
+      fig.append(d, zoomButton('Enlarge the mark scheme'));
       box.appendChild(fig);
       note('Mark scheme written for IAL Prep in the Edexcel layout. It is not a Pearson mark scheme.');
       if (it.why) {
@@ -1200,6 +1512,14 @@
     const slices = [];
     if (c[4]) slices.push([c[3], c[4]]);      // the "Question Number | Answer | Mark" header row
     slices.push([c[0], c[1]]);
+    // The answer in a line or two, in the site's own words, over Pearson's rows (which can be small
+    // beside the question).
+    if (it.ms) {
+      const p = el('p', 'ms-brief');
+      p.appendChild(el('strong', null, 'In brief: '));
+      p.appendChild(document.createTextNode(it.ms));
+      box.appendChild(p);
+    }
     const fig = el('div', 'ms-real');
     slices.forEach((s, k) => {
       const d = el('div', 'ms-crop');
@@ -1215,27 +1535,47 @@
       d.appendChild(im);
       fig.appendChild(d);
     });
+    fig.appendChild(zoomButton('Enlarge the mark scheme'));
     box.appendChild(fig);
-    note('Pearson mark scheme, ' + sessionLabel(it) + (c[5] && it.part ? ' (the whole question is shown)' : '') + '.');
+    note('Pearson mark scheme, ' + sessionLabel(it) + (c[5] && it.part ? ' (the whole question is shown)' : '') + '.' + (it.ms ? ' The summary over it is written for IAL Prep.' : ''));
     return box;
   }
 
   let current = [];
+  let splitNow = false;   // whether a card can have its mark scheme beside it, for this drawing
   function render(reset) {
-    if (reset) state.shown = PAGE;
+    if (reset) state.shown = mock ? 1e6 : PAGE;
     current = sorted(data.items.filter(matches));
+    splitNow = canSplit();
     const list = $('#qlist');
     list.textContent = '';
     const frag = document.createDocumentFragment();
-    current.slice(0, state.shown).forEach((it) => frag.appendChild(card(it)));
+    let lastQ = null;
+    current.slice(0, state.shown).forEach((it) => {
+      // A mock's questions are numbered as in its paper, with the marks of the whole question.
+      if (mock) {
+        const n = mockOrder.get(it.id)[1];
+        if (n !== lastQ) {
+          lastQ = n;
+          const marks = current.reduce((t, x) => t + (mockOrder.get(x.id)[1] === n ? (x.marks || 0) : 0), 0);
+          const h = el('p', 'tb-mock-qh');
+          h.append(el('b', null, 'Question ' + n), el('span', null, marks + (marks === 1 ? ' mark' : ' marks')));
+          frag.appendChild(h);
+        }
+      }
+      frag.appendChild(card(it));
+    });
     list.appendChild(frag);
     updateCount();
     const more = $('#more');
     more.hidden = current.length <= state.shown;
     more.textContent = 'Show ' + Math.min(PAGE, current.length - state.shown) + ' more';
     const back = $('#back');
-    back.hidden = !state.only;
+    back.hidden = !state.only && state.show !== 'due';
+    back.textContent = state.only ? 'Back to the list' : 'Back to all questions';
     $('#empty').hidden = current.length > 0;
+    $('#empty').textContent = state.show === 'due' ? 'Nothing is due for review today. Questions you mark Review later come back here.'
+      : 'Nothing matches those filters. Clear the search, or set Show to All questions.';
     updateBar();
     drawPoint();
     updateReading();
@@ -1254,7 +1594,7 @@
     const box = $('#topic-pdfs');
     box.textContent = '';
     // One topic chosen, or a Unit that has only one topic (General skills, the practical units).
-    const keys = chosen();
+    const keys = mock || state.show === 'due' ? [] : chosen();
     let key = keys.length === 1 ? keys[0] : null;
     if (key && readyMade && !readyMade.topics[key]) {
       const inside = Object.keys(readyMade.topics).filter((k) => k.indexOf(key + ' > ') === 0);
@@ -1318,8 +1658,12 @@
     let t = '';
     let notes = null;
     const keys = chosen();
-    if (state.only) {
+    if (mock) {
+      t = 'Mock paper ' + mock.id;
+    } else if (state.only) {
       t = 'One question';
+    } else if (state.show === 'due') {
+      t = 'Due for review today';
     } else if (state.q) {
       t = 'Search results';
     } else if (!keys.length) {
@@ -1344,7 +1688,9 @@
     const marks = list.reduce((n, it) => n + (it.marks || 0), 0);
     facts.textContent = '';
     const bit = (strong, rest) => { const sp = el('span'); sp.append(el('b', null, strong), rest); facts.appendChild(sp); };
-    if (keys.length === 1 && keys[0].split(' > ').length === 3) facts.appendChild(el('span', null, topicName(keys[0].split(' > ')[1])));
+    if (mock) facts.appendChild(el('span', null, mock.unit));
+    else if (state.show === 'due') facts.appendChild(el('span', null, 'Every unit'));
+    else if (keys.length === 1 && keys[0].split(' > ').length === 3) facts.appendChild(el('span', null, topicName(keys[0].split(' > ')[1])));
     bit(list.length.toLocaleString(), list.length === 1 ? ' question' : ' questions');
     bit(marks.toLocaleString(), ' marks');
     bit(doneHere.toLocaleString(), ' of ' + list.length.toLocaleString() + ' done');
@@ -1366,9 +1712,10 @@
     showChoice(false);
     render(true);
     if (from && from.tagName) {
-      // On a phone the tree is in a sheet: put it away once a spec point (or All topics) is picked.
-      // A Unit or topic opens there instead, so its spec points can be picked.
-      if (narrow()) { if (from.tagName === 'BUTTON') { showSheet('sidebar', false); scrollToList(); } }
+      // On a phone, or beside a mark scheme on a wide screen, the tree is in a sheet: put it away once
+      // a spec point (or All topics) is picked. A Unit or topic opens there instead, so its spec
+      // points can be picked.
+      if (narrow() || $('#sidebar').classList.contains('is-open')) { if (from.tagName === 'BUTTON') { showSheet('sidebar', false); scrollToList(); } }
       else if ($('.tb-point').getBoundingClientRect().top < barHeight()) scrollToList();
     }
     syncUrl(true);
@@ -1392,8 +1739,12 @@
     const any = !!document.querySelector('.tb-sheet.is-open');
     $('.tb-scrim').hidden = !any;
     document.documentElement.classList.toggle('tb-sheet-open', any);
-    $('#topics-toggle').setAttribute('aria-expanded', String($('#sidebar').classList.contains('is-open')));
-    $('#filters-toggle').setAttribute('aria-expanded', String($('#filters').classList.contains('is-open')));
+    const sideOpen = String($('#sidebar').classList.contains('is-open'));
+    const filtersOpen = String($('#filters').classList.contains('is-open'));
+    $('#topics-toggle').setAttribute('aria-expanded', sideOpen);
+    $('#side-tab').setAttribute('aria-expanded', sideOpen);
+    $('#filters-toggle').setAttribute('aria-expanded', filtersOpen);
+    $('#filters-tab').setAttribute('aria-expanded', filtersOpen);
     if (open) { const x = $('.tb-close', sheet); if (x) setTimeout(() => x.focus(), 60); }
     else if (!any && sheetFrom && sheetFrom.focus) { sheetFrom.focus({ preventScroll: true }); sheetFrom = null; }
   }
@@ -1402,6 +1753,8 @@
   // One question on its own, from a "Do these first" link.
   function showOnly(id) {
     if (!byId.has(id)) return;
+    // In a mock the earlier part is in the same question: go to it there.
+    if (mock) { if (mockSet.has(id)) jumpTo(id); return; }
     state.only = id;
     render(true);
     $('#qlist').scrollIntoView({ block: 'start' });
@@ -1412,14 +1765,30 @@
   /* ---------- Done, review later and select ----------
      The card is redrawn in place, keeping its notes open and the focus on the same button;
      a card that no longer fits the "Show" filter is taken out of the list. */
-  function toggle(act, id) {
+  // quiet: no notification (the caller gives its own).
+  function toggle(act, id, quiet) {
     const it = byId.get(id);
     if (!it) return;
     const set = act === 'done' ? done : act === 'sel' ? selected : later;
-    const on = !set.has(id);
+    // A question due for review that is already done: Done means "reviewed it", so it stays done
+    // and moves on in the review queue.
+    const reviewing = act === 'done' && isDue(id);
+    const on = reviewing || !set.has(id);
+    const changed = on !== set.has(id);
     if (on) set.add(id); else set.delete(id);
     store.set(act === 'done' ? KEY_DONE : act === 'sel' ? KEY_SEL : KEY_LATER, [...set]);
-    if (act === 'done') bumpProgress(it, on ? 1 : -1);
+    if (act === 'done' && changed) bumpProgress(it, on ? 1 : -1);
+    let reviewWord = '';
+    if (act === 'later') {
+      if (on) review[id] = { due: inDays(REVIEW_DAYS[0]), step: 0 }; else delete review[id];
+      saveReview();
+    } else if (reviewing) {
+      const step = (+review[id].step || 0) + 1;
+      if (step >= REVIEW_DAYS.length) { delete review[id]; reviewWord = 'That was its last review.'; }
+      else { review[id] = { due: inDays(REVIEW_DAYS[step]), step: step }; reviewWord = 'Next review in ' + REVIEW_DAYS[step] + ' days.'; }
+      saveReview();
+    }
+    if (act !== 'sel') paintDue();
     const art = document.getElementById('q-' + id);
     if (art) {
       if (!matches(it)) {
@@ -1427,6 +1796,7 @@
         art.remove();
         updateReading();
         current = current.filter((x) => x.id !== id);
+        $('#empty').hidden = current.length > 0;
         if (currentId === id) setCurrent(next && next.id ? next.id.slice(2) : null, false, true);
       } else {
         const fresh = redraw(art, it);
@@ -1437,13 +1807,16 @@
     updateBar();
     drawPoint();
     remember(currentId || id);
+    if (quiet) return;
     // A notification, as the game's item pickups: what was done, and how far the spec point has got.
-    if (on && act === 'done') {
+    if (reviewing) {
+      CTL.toast('Reviewed', it.name || it.id, reviewWord, 'check');
+    } else if (on && act === 'done') {
       const k = pathKey(itemPath(it));
       const n = nodes.get(k);
       CTL.toast('Question done', it.name || it.id, n ? pointInfo(k).code + ': ' + n.done.toLocaleString() + ' of ' + n.total.toLocaleString() + ' done' : '', 'check');
     } else if (on && act === 'later') {
-      CTL.toast('Review later', it.name || it.id, 'Set Show to Review later to bring it back.', 'clock');
+      CTL.toast('Review later', it.name || it.id, 'It comes back tomorrow under Due for review.', 'clock');
     }
   }
 
@@ -1451,13 +1824,15 @@
     const notesOpen = art.querySelector('.qcard-notes').open;
     const focused = art.contains(document.activeElement) ? document.activeElement : null;
     const fresh = card(it);
-    fresh.querySelector('.qcard-notes').open = notesOpen;
+    const fn = fresh.querySelector('.qcard-notes');
+    if (notesOpen && !fn.open) { fn.dataset.quiet = '1'; fn.open = true; }
     // Redrawn in place (marked done, say): it keeps its layout, without playing its opening again.
     if (art.classList.contains('is-split')) fresh.classList.add('is-split');
     if (notesOpen) fresh.classList.add('is-redrawn');
     art.replaceWith(fresh);
     if (focused) {
-      const again = focused.dataset.act ? fresh.querySelector('[data-act="' + focused.dataset.act + '"]') : fresh;
+      const again = focused.dataset.act ? fresh.querySelector('[data-act="' + focused.dataset.act + '"]')
+        : focused.dataset.mcq ? fresh.querySelector('[data-mcq="' + focused.dataset.mcq + '"]') : fresh;
       (again || fresh).focus({ preventScroll: true });
     }
     return fresh;
@@ -1471,8 +1846,11 @@
   const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const barHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-nav-h')) || 0;
 
-  function setCurrent(id, scroll, focus) {
-    if (!focusMode && id && id !== currentId) closeOthers(id);
+  // explicit: the reader did something to this question (a click or tap on it, J or K). Only that
+  // closes a mark scheme open on another question; a question becoming current as the page scrolls
+  // never does, so a mark scheme being read stays open and the page does not jump.
+  function setCurrent(id, scroll, focus, explicit) {
+    if (explicit && id && !focusMode && !mock) closeOthers(id);
     const old = currentId && document.getElementById('q-' + currentId);
     if (old) old.classList.remove('is-current');
     currentId = id;
@@ -1502,13 +1880,12 @@
     root.style.overflowAnchor = 'none';
     document.querySelectorAll('#qlist .qcard').forEach((art) => {
       const body = art.querySelector('.qcard-body');
-      const pad = body && body.querySelector(':scope > .ink');
-      if (!on && pad) pad.remove();
-      if (on && body && !pad) {
+      if (!body) return;
+      const has = !!body.querySelector(':scope > .qcard-pad, :scope > .ink, :scope > .qcard-room, :scope > .qcard-pic.has-paper');
+      if (!on && has) removeInk(body);
+      if (on && !has) {
         const it = byId.get(art.id.slice(2));
-        if (!it) return;
-        const before = body.querySelector(':scope > .qcard-deps, :scope > .qcard-notes');
-        body.insertBefore(window.IALQB_INK.pad(it.id, it.marks, it.name || it.id), before);
+        if (it) addInk(body, it);
       }
     });
     if (anchor && top !== null) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
@@ -1596,12 +1973,23 @@
   const KEY_MS_SIDE = 'ialqb_ms_side';
   // The answer space under each question: on unless Settings sets 'ialqb_ink' to '0'.
   const inkOn = () => { try { return localStorage.getItem('ialqb_ink') !== '0'; } catch (e) { return true; } };
-  const wideSplit = window.matchMedia('(min-width: 1100px)');
   const sideBySide = () => { try { return localStorage.getItem(KEY_MS_SIDE) !== '0'; } catch (e) { return true; } };
+  // Side by side only when the question keeps at least SPLIT_MIN pixels. The reading layout (the
+  // page out to the window's edges, the spec points and filters in sheets at the sides: css
+  // .tb-reading) is worked out from the window, so a 1280 laptop or an iPad keeps the mark scheme
+  // under the question. The question has 1.25 parts of the card to the mark scheme's 1.
+  const SPLIT_MIN = 680;
+  function canSplit() {
+    const cw = document.documentElement.clientWidth;
+    if (cw < 1100) return false;
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    const page = cw - (focusMode ? 116 : coarse ? 104 : 88);   // the page's side padding in that mode
+    return (page - 38 - 18) * 1.25 / 2.25 >= SPLIT_MIN;   // less the card's padding and the gap
+  }
 
   function placeNotes(art) {
     const notes = art.querySelector('.qcard-notes');
-    const split = focusMode ? wideSplit.matches : !!(notes && notes.open && sideBySide() && wideSplit.matches);
+    const split = focusMode ? canSplit() : !!(notes && notes.open && !notes.hidden && sideBySide() && canSplit());
     if (art.classList.contains('is-split') === split) return;
     // Keep the card where it is on screen while the page around it changes width.
     const top = art.isConnected ? art.getBoundingClientRect().top : null;
@@ -1612,26 +2000,48 @@
     if (top !== null) window.scrollBy(0, art.getBoundingClientRect().top - top);
     requestAnimationFrame(() => { root.style.overflowAnchor = ''; });
   }
+  // Reading side by side: the page widens to the window's edges, and the spec points and the filters
+  // slide out to tabs on the two edges (css .tb-reading), where a tap brings either back as a sheet.
   function updateReading() {
     const on = !focusMode && !!document.querySelector('#qlist .qcard.is-split');
-    if (document.body.classList.contains('tb-reading') === on) return;
-    // The page widens to the window's edges and the side panels slide out to them (or back in).
-    const panels = ['sidebar', 'filters'].map((x) => document.getElementById(x)).filter((p) => p && getComputedStyle(p).position === 'sticky');
-    const before = panels.map((p) => p.getBoundingClientRect().left);
-    document.body.classList.toggle('tb-reading', on);
-    if (!calm()) {
-      panels.forEach((p, i) => {
-        const dx = before[i] - p.getBoundingClientRect().left;
-        if (Math.abs(dx) > 1 && p.animate) p.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-      });
+    // The size a question has in the normal layout, read while that layout is still showing: the
+    // reading layout keeps every question at it (css .tb-reading), so widening the page to the
+    // window's edges does not blow the paper pictures up past their own size.
+    if (!document.body.classList.contains('tb-reading')) {
+      const card = document.querySelector('#qlist .qcard');
+      const body = card && card.querySelector('.qcard-body');
+      if (card && body && card.offsetWidth) {
+        const list = $('#qlist');
+        list.style.setProperty('--tb-cw', card.offsetWidth + 'px');
+        list.style.setProperty('--tb-qw', body.clientWidth + 'px');
+      }
     }
+    if (document.body.classList.contains('tb-reading') === on) return;
+    if (!on && !narrow() && $('#sidebar').classList.contains('is-open')) showSheet('sidebar', false);
+    if (!on && !filtersSheet.matches && $('#filters').classList.contains('is-open')) showSheet('filters', false);
+    document.body.classList.toggle('tb-reading', on);
+    paintFsheet();
     CTL.placeInk($('#units'), false);
     CTL.placeInk($('#views'), false);
   }
+  // A mark scheme opened beside a tall question sits in a column that stays in view as the question
+  // scrolls, but only down to the end of the card: opened from the foot of the card, most of it was
+  // above the screen and it looked as if nothing had opened. Scroll up just enough to show it whole.
+  function revealNotes(art) {
+    if (!art.classList.contains('is-split')) return;
+    const n = art.querySelector('.qcard-notes');
+    const want = barHeight() + 12;
+    const gap = n.getBoundingClientRect().top - want;
+    if (gap >= -1) return;
+    holdAuto(900);
+    window.scrollBy({ top: gap, behavior: calm() ? 'auto' : 'smooth' });
+  }
   function placeAllNotes() {
+    splitNow = canSplit();
     document.querySelectorAll('#qlist .qcard').forEach(placeNotes);
     updateReading();
   }
+
 
   // As the page scrolls, the question that takes up the most of the screen (between the bar at the
   // top and the download bar at the foot) becomes the current one, so D, R, S and M act on it. It is
@@ -1676,7 +2086,7 @@
     const i = cards.findIndex((c) => c.id === 'q-' + currentId);
     if (i < 0) {
       const first = firstOnScreen();
-      if (first) { holdAuto(900); setCurrent(first.id.slice(2), true); remember(currentId); }
+      if (first) { holdAuto(900); setCurrent(first.id.slice(2), true, true, true); remember(currentId); }
       return;
     }
     const j = i + dir;
@@ -1687,7 +2097,7 @@
       return;
     }
     holdAuto(900);
-    setCurrent(cards[j].id.slice(2), true);
+    setCurrent(cards[j].id.slice(2), true, true, true);
     remember(currentId);
   }
 
@@ -1700,20 +2110,21 @@
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if ($('#keys').open || $('#app').hidden || document.documentElement.classList.contains('site-nav-lock') || document.documentElement.classList.contains('tb-sheet-open')) return;
+    if ($('#keys').open || $('#zoom').open || $('#app').hidden || document.documentElement.classList.contains('site-nav-lock') || document.documentElement.classList.contains('tb-sheet-open')) return;
     if (e.key === 'Escape' && focusMode) { e.preventDefault(); setFocus(false); return; }
     const key = e.key.length === 1 ? e.key.toLowerCase() : '';
-    if (!key) return;
+    if (!key || keysOff()) return;   // Settings can turn the single-key shortcuts off
     if (key === '?') { e.preventDefault(); openKeys(); return; }
     if (key === 'f') { e.preventDefault(); setFocus(!focusMode); return; }
     if (key === 'w') { e.preventDefault(); setInk(!inkOn()); return; }
     if (key === 'q' || key === 'e') {
       e.preventDefault();
       const order = Object.keys(SUBJECTS);
-      const next = order[(order.indexOf(subject) + (key === 'e' ? 1 : -1) + order.length) % order.length];
-      location.href = 'questions?s=' + next;
+      goSubject(order[(order.indexOf(subject) + (key === 'e' ? 1 : -1) + order.length) % order.length]);
       return;
     }
+    // A mock has no Units to move between, and its mark schemes stay shut until Finish.
+    if (mock && (key === '[' || key === ']' || key === '/' || (key === 'm' && !mockFinished))) return;
     if (key === '[' || key === ']') { e.preventDefault(); setGridUnit(gridUnit + (key === ']' ? 1 : -1), true); return; }
     if (key === '/') { e.preventDefault(); $('#f-search').focus(); return; }
     if (key === 'j' || key === 'k') { e.preventDefault(); step(key === 'j' ? 1 : -1); return; }
@@ -1740,19 +2151,43 @@
      bar links to a Unit as ?unit=, the study reports to a spec point as ?code=, and "Continue"
      adds the question as ?at=. */
   let rememberTimer = 0;
+  let rememberId = null;
+  function rememberNow() {
+    clearTimeout(rememberTimer);
+    // The questions are not on screen (the papers), or are a mock or the review list: keep the place
+    // saved before.
+    if (!data || view === 'papers' || mock || state.show === 'due') return;
+    const at = rememberId ? byId.get(rememberId) : null;
+    const top = at || (firstOnScreen() ? byId.get(firstOnScreen().id.slice(2)) : null);
+    // path: the one topic chosen, as before; paths: every row chosen, when there are several.
+    const keys = chosen();
+    const last = { kind: 'bank', s: subject, path: keys.length === 1 ? keys[0].split(' > ') : [], paths: keys, item: top ? top.id : null, name: top ? (top.name || top.id) : null, at: Date.now() };
+    writeJson(KEY_LAST, last);
+    writeJson(KEY_LAST_ANY, last);
+    writeJson('ialqb_place_' + subject, last);   // the latest place in this subject, of any kind (js/nav.js)
+  }
   function remember(id) {
     clearTimeout(rememberTimer);
-    rememberTimer = setTimeout(() => {
-      if (view === 'papers') return;   // the questions are not on screen: keep the place saved before
-      const at = id ? byId.get(id) : null;
-      const top = at || (firstOnScreen() ? byId.get(firstOnScreen().id.slice(2)) : null);
-      // path: the one topic chosen, as before; paths: every row chosen, when there are several.
-      const keys = chosen();
-      const last = { kind: 'bank', s: subject, path: keys.length === 1 ? keys[0].split(' > ') : [], paths: keys, item: top ? top.id : null, name: top ? (top.name || top.id) : null, at: Date.now() };
-      writeJson(KEY_LAST, last);
-      writeJson(KEY_LAST_ANY, last);
-      writeJson('ialqb_place_' + subject, last);   // the latest place in this subject, of any kind (js/nav.js)
-    }, 300);
+    rememberId = id || null;
+    rememberTimer = setTimeout(rememberNow, 300);
+  }
+
+  // Another subject's bank, at the place it was left (its topics and question), this one's place
+  // saved first: Q and E, and the subject tabs.
+  function subjectHref(s) {
+    let href = 'questions?s=' + s;
+    const last = readJson('ialqb_last_' + s);
+    if (last && last.kind === 'bank') {
+      const keys = last.paths && last.paths.length ? last.paths : (last.path && last.path.length ? [last.path.join(' > ')] : []);
+      keys.forEach((k) => { href += '&t=' + encodeURIComponent(k); });
+      if (last.item) href += '&at=' + encodeURIComponent(last.item);
+    }
+    return href;
+  }
+  function goSubject(s) {
+    if (s === subject) return;
+    if (!mock) { rememberId = currentId; rememberNow(); }
+    location.href = subjectHref(s);
   }
 
   // keys: the tree rows chosen, one ?t= each.
@@ -1772,10 +2207,11 @@
       if (hit) keys.push(pathKey(itemPath(hit)));
     }
     const item = q.get('item');
-    return { keys: keys, only: item && byId.has(item) ? item : null, at: q.get('at'), view: q.get('view') === 'papers' ? 'papers' : 'questions' };
+    return { keys: keys, only: item && byId.has(item) ? item : null, at: q.get('at'), view: q.get('view') === 'papers' ? 'papers' : 'questions', due: q.get('due') === '1' };
   }
 
   function syncUrl(push) {
+    if (mock) return;   // a mock keeps its own address
     const u = new URL(location.href);
     u.searchParams.set('s', subject);
     u.searchParams.delete('unit');
@@ -1783,6 +2219,7 @@
     u.searchParams.delete('at');
     u.searchParams.delete('t');
     if (view === 'papers') u.searchParams.set('view', 'papers'); else u.searchParams.delete('view');
+    if (state.show === 'due') u.searchParams.set('due', '1'); else u.searchParams.delete('due');
     chosen().forEach((k) => u.searchParams.append('t', k));
     if (state.only) u.searchParams.set('item', state.only); else u.searchParams.delete('item');
     if (push) u.hash = '';
@@ -1831,6 +2268,227 @@
     $('#resume-x').addEventListener('click', () => { $('#resume').hidden = true; });
   }
 
+  /* ---------- Enlarge ----------
+     A question picture or a mark scheme, full screen on a white sheet in a dialog (#zoom): a close
+     button at the top right, Escape or a tap outside the sheet closes it, and the focus goes back
+     where it was. Fingers pinch to zoom as on any page; Ctrl and the wheel (a trackpad pinch sends
+     that) zoom the sheet, keeping the point under the pointer in place. */
+  let zoomFrom = null;
+  let zoomZ = 1;
+  function openZoomFor(host) {
+    if (!host) return;
+    const art = host.closest('.qcard');
+    const it = art && byId.get(art.id.slice(2));
+    const name = it ? (it.name || it.id) : '';
+    const isPic = host.classList.contains('qcard-pic');
+    const d = $('#zoom');
+    const sheet = $('.tb-zoom-sheet', d);
+    sheet.textContent = '';
+    let copy;
+    if (isPic) {
+      const src = host.querySelector('img.qcard-img');
+      if (!src) return;
+      copy = new Image();
+      copy.src = src.currentSrc || src.src;
+      copy.alt = src.alt;
+      copy.className = 'tb-zoom-img';
+    } else {
+      copy = host.cloneNode(true);
+      copy.querySelectorAll('.qcard-zoom').forEach((b) => b.remove());
+      copy.className = 'tb-zoom-ms';
+    }
+    d.classList.toggle('is-ms', !isPic);
+    sheet.appendChild(copy);
+    zoomZ = 1;
+    sheet.style.setProperty('--z', '1');
+    $('#zoom-title').textContent = (isPic ? '' : 'Mark scheme: ') + name;
+    // Focus comes back here on closing: what had it, or (after a tap on the picture, which cannot
+    // hold focus) the picture's Enlarge button.
+    const had = document.activeElement;
+    zoomFrom = had && had !== document.body && host.contains(had) ? had : host.querySelector('.qcard-zoom') || had;
+    document.documentElement.classList.add('tb-zoom-open');
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    const body = $('.tb-zoom-body', d);
+    body.scrollTop = 0;
+    body.scrollLeft = 0;
+    $('.tb-zoom-x', d).focus({ preventScroll: true });
+  }
+  function zoomClosed() {
+    document.documentElement.classList.remove('tb-zoom-open');
+    $('.tb-zoom-sheet').textContent = '';
+    if (zoomFrom && zoomFrom.isConnected && zoomFrom.focus) zoomFrom.focus({ preventScroll: true });
+    zoomFrom = null;
+  }
+  function closeZoom() {
+    const d = $('#zoom');
+    if (!d.open) return;
+    if (typeof d.close === 'function') d.close(); else { d.removeAttribute('open'); zoomClosed(); }
+  }
+  function bindZoom() {
+    const d = $('#zoom');
+    const body = $('.tb-zoom-body', d);
+    const sheet = $('.tb-zoom-sheet', d);
+    d.addEventListener('close', zoomClosed);
+    $('.tb-zoom-x', d).addEventListener('click', closeZoom);
+    // A tap outside the white sheet (on the dimmed page, or the space round the sheet) closes it.
+    d.addEventListener('click', (e) => { if (e.target === d || e.target === body) closeZoom(); });
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && typeof d.showModal !== 'function') closeZoom(); });
+    body.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      const r = sheet.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width;
+      const fy = (e.clientY - r.top) / r.height;
+      zoomZ = Math.min(4, Math.max(1, zoomZ * Math.exp(-e.deltaY * 0.0025)));
+      sheet.style.setProperty('--z', zoomZ.toFixed(3));
+      const r2 = sheet.getBoundingClientRect();
+      body.scrollLeft += r2.left + fx * r2.width - e.clientX;
+      body.scrollTop += r2.top + fy * r2.height - e.clientY;
+    }, { passive: false });
+  }
+
+  /* ---------- A mock paper on screen ----------
+     questions?s=<subject>&mock=<id> sits a mock made on the past papers page (js/mock.js keeps the
+     list in localStorage 'ialqb_mocks_<subject>': { id, code, unit, marks, minutes, qs: question
+     ids, src }). Its questions in order, numbered as in the mock, under a timer bar (start, pause,
+     time left), with answer spaces as usual and the mark schemes shut away until Finish, when they all
+     open. The timer, Finish and the multiple choice answers are kept in this browser
+     ('ialqb_mocktime_<subject>'), so a reload carries on. */
+  const KEY_MOCKTIME = 'ialqb_mocktime_' + subject;
+  let mockTick = 0;
+  let mockMissing = [];
+  function setupMock() {
+    const list = readJson('ialqb_mocks_' + subject);
+    const m = Array.isArray(list) ? list.find((x) => x && String(x.id) === mockId) : null;
+    if (!m || !Array.isArray(m.qs)) return false;
+    mock = m;
+    // A real paper's question is the parts filed as "<paper>-Q<n>-..."; an AI question is one item.
+    // Every kind is used, whatever the bank's own settings leave out.
+    const natural = (a, b) => a.id.localeCompare(b.id, undefined, { numeric: true });
+    m.qs.forEach((qid, i) => {
+      const q = String(qid);
+      const got = data.items.filter((it) => it.id === q || it.id.indexOf(q + '-') === 0).sort(natural);
+      if (!got.length) mockMissing.push(i + 1);
+      got.forEach((it, k) => { mockSet.add(it.id); mockOrder.set(it.id, [i * 1000 + k, i + 1]); });
+    });
+    const t = mockTime();
+    mockFinished = !!t.fin;
+    Object.keys(t.mcq || {}).forEach((id) => mcqPicked.set(id, t.mcq[id]));
+    document.body.classList.add('tb-mock');
+    $('#mockbar').hidden = false;
+    $('#mock-title').textContent = 'Mock ' + m.id;
+    const words = (min) => { const h = Math.floor(min / 60); const r = min % 60; return (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (h && r ? ' ' : '') + (r ? r + ' minutes' : ''); };
+    const facts = $('#mock-facts');
+    facts.textContent = '';
+    [m.unit, (m.marks || 0) + ' marks', words(+m.minutes || 90)].forEach((x) => { if (x) facts.appendChild(el('span', null, x)); });
+    $('#mock-leave').href = 'questions?s=' + subject;
+    $('#mock-run').addEventListener('click', runMock);
+    $('#mock-finish').addEventListener('click', finishMock);
+    tickMock();
+    return true;
+  }
+  function mockTime() {
+    const all = readJson(KEY_MOCKTIME) || {};
+    return all[mock.id] || { left: (+mock.minutes || 90) * 60, run: 0, fin: false, mcq: {} };
+  }
+  function saveMockTime(t) {
+    const all = readJson(KEY_MOCKTIME) || {};
+    all[mock.id] = t;
+    writeJson(KEY_MOCKTIME, all);
+  }
+  const mockLeft = (t) => Math.max(0, t.left - (t.run ? (Date.now() - t.run) / 1000 : 0));
+  const two = (n) => String(n).padStart(2, '0');
+  const clockText = (sec) => { const s = Math.ceil(sec); const h = Math.floor(s / 3600); const m = Math.floor((s % 3600) / 60); return (h ? h + ':' + two(m) : m) + ':' + two(s % 60); };
+  function paintMock() {
+    const t = mockTime();
+    const total = (+mock.minutes || 90) * 60;
+    let left = mockLeft(t);
+    if (t.run && left <= 0) {
+      t.left = 0;
+      t.run = 0;
+      saveMockTime(t);
+      clearInterval(mockTick);
+      left = 0;
+      CTL.toast('Time is up', 'Mock ' + mock.id, 'Finish when you are ready to see the mark schemes.', 'clock');
+    }
+    $('#mock-left').textContent = clockText(left);
+    $('#mock-state').textContent = t.fin ? 'left when you finished' : left <= 0 ? 'Time is up' : t.run ? 'left' : left < total ? 'left (paused)' : 'to go';
+    $('#mockbar').classList.toggle('is-up', !t.fin && left <= 0);
+    $('#mockbar').classList.toggle('is-running', !!t.run);
+    $('#mock-meter').style.setProperty('--p', (1 - left / total).toFixed(4));
+    const run = $('#mock-run');
+    run.hidden = !!t.fin || left <= 0;
+    run.textContent = t.run ? 'Pause' : left < total ? 'Carry on' : 'Start the timer';
+    const fin = $('#mock-finish');
+    fin.disabled = !!t.fin;
+    if (t.fin) fin.textContent = 'Finished';
+  }
+  function tickMock() {
+    clearInterval(mockTick);
+    if (mockTime().run) mockTick = setInterval(paintMock, 1000);
+    paintMock();
+  }
+  function runMock() {
+    const t = mockTime();
+    if (t.fin) return;
+    if (t.run) { t.left = mockLeft(t); t.run = 0; } else if (t.left > 0) t.run = Date.now();
+    saveMockTime(t);
+    tickMock();
+  }
+  // Finish asks once more first (the button says what it does), since it opens every mark scheme.
+  let finishArmed = 0;
+  function finishMock() {
+    if (mockFinished) return;
+    const btn = $('#mock-finish');
+    if (!finishArmed) {
+      btn.textContent = 'Finish and show the mark schemes';
+      btn.classList.add('ctl-btn-solid');
+      finishArmed = setTimeout(() => { finishArmed = 0; btn.textContent = 'Finish'; btn.classList.remove('ctl-btn-solid'); }, 4000);
+      return;
+    }
+    clearTimeout(finishArmed);
+    finishArmed = 0;
+    btn.classList.remove('ctl-btn-solid');
+    const t = mockTime();
+    if (t.run) { t.left = mockLeft(t); t.run = 0; }
+    t.fin = true;
+    saveMockTime(t);
+    mockFinished = true;
+    clearInterval(mockTick);
+    render(false);
+    paintMock();
+    paintMockNote();
+    CTL.toast('Mock finished', 'Mock ' + mock.id, 'Each mark scheme is open under its question.', 'check');
+    $('#mockbar').scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+  }
+  // Keeps a multiple choice answer given in the mock, for after a reload.
+  function keepMockAnswer(id, letter) {
+    const t = mockTime();
+    t.mcq = t.mcq || {};
+    t.mcq[id] = letter;
+    saveMockTime(t);
+  }
+  // Under the timer: what to do, then (after Finish) how the multiple choice went, and any question
+  // no longer in the bank.
+  function paintMockNote() {
+    const bits = [];
+    if (mockFinished) {
+      const mc = current.filter((it) => mcqAnswer(it));
+      const got = mc.filter((it) => mcqPicked.get(it.id) === mcqAnswer(it)).length;
+      bits.push((mc.length ? 'Multiple choice: ' + got + ' of ' + mc.length + ' right. ' : '') + 'Mark the rest with the mark schemes, and tick Mark done as you go.');
+    } else {
+      bits.push('Sit it as in the exam: start the timer, write in the answer spaces, then Finish to see the mark schemes.');
+    }
+    if (mockMissing.length) {
+      const n = mockMissing.length;
+      bits.push((n === 1 ? 'Question ' + mockMissing[0] + ' of this mock is' : 'Questions ' + mockMissing.slice(0, -1).join(', ') + ' and ' + mockMissing[n - 1] + ' of this mock are') +
+        ' no longer in the bank, so ' + (n === 1 ? 'it is' : 'they are') + ' left out here. The mock’s PDF on the past papers page still has ' + (n === 1 ? 'it' : 'them') + '.');
+    }
+    const p = $('#mock-note');
+    p.textContent = bits.join(' ');
+    p.hidden = false;
+  }
+
   function bind() {
     // A tick box adds its row to the choice or takes it out; a name chooses just that row (Ctrl or
     // Shift with it adds it or takes it out, like its tick box). A Unit or topic's name also opens
@@ -1842,7 +2500,7 @@
       applyChoice('tick');
     });
     $('#tree').addEventListener('click', (e) => {
-      if (e.target.closest('.tree-tick')) return;
+      if (e.target.closest('.tree-hit')) return;   // the tick box and its hit area
       const t = e.target.closest('[data-path]');
       if (!t) return;
       const k = t.dataset.path;
@@ -1869,6 +2527,8 @@
     // Unit tabs: a tab chooses the whole Unit (All: every topic) and opens it in the tree.
     const units = $('#units');
     units.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) setGridUnit(+b.dataset.i, true); });
+    units.addEventListener('scroll', paintTabFade, { passive: true });
+    window.addEventListener('resize', paintTabFade, { passive: true });
     units.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
       const tabs = Array.from(units.querySelectorAll('.ctl-tab'));
@@ -1923,18 +2583,24 @@
     $('.tb-rows').addEventListener('mouseover', (e) => describe(e.target.closest('.tb-row')));
     $('.tb-rows').addEventListener('focusin', (e) => describe(e.target.closest('.tb-row')));
     $('.tb-rows').addEventListener('mouseleave', () => document.querySelectorAll('.tb-row.is-hot').forEach((r) => r.classList.remove('is-hot')));
-    // The sheets on narrow screens.
+    // The sheets: on narrow screens, and on wide ones while a mark scheme is beside its question
+    // (the edge tabs open them then).
     $('#filters-toggle').addEventListener('click', () => showSheet('filters', !$('#filters').classList.contains('is-open')));
+    $('#filters-tab').addEventListener('click', () => showSheet('filters', true));
+    $('#side-tab').addEventListener('click', () => showSheet('sidebar', true));
     document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => showSheet(b.dataset.close, false)));
     $('.tb-scrim').addEventListener('click', () => { showSheet('sidebar', false); showSheet('filters', false); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && document.querySelector('.tb-sheet.is-open')) { showSheet('sidebar', false); showSheet('filters', false); }
     });
-    window.matchMedia('(max-width: 1180px)').addEventListener('change', (e) => { if (!e.matches) showSheet('filters', false); });
-    window.matchMedia('(max-width: 860px)').addEventListener('change', (e) => { if (!e.matches) showSheet('sidebar', false); });
+    filtersSheet.addEventListener('change', (e) => {
+      paintFsheet();
+      if (!e.matches && !document.body.classList.contains('tb-reading')) showSheet('filters', false);
+    });
+    window.matchMedia('(max-width: 860px)').addEventListener('change', (e) => { if (!e.matches && !document.body.classList.contains('tb-reading')) showSheet('sidebar', false); });
     $('#f-unit').addEventListener('change', (e) => { state.unit = e.target.value; render(true); });
     $('#f-sort').addEventListener('change', (e) => { state.sort = e.target.value; render(true); });
-    $('#f-show').addEventListener('change', (e) => { state.show = e.target.value; render(true); });
+    $('#f-show').addEventListener('change', (e) => setShow(e.target.value, true));
     // "Include AI practice questions", and once it is ticked, "Only AI practice questions".
     const syncSource = () => {
       const on = $('#f-ai').checked;
@@ -1957,15 +2623,49 @@
       render(true);
     });
     $('#more').addEventListener('click', () => { state.shown += PAGE; render(false); });
-    $('#back').addEventListener('click', () => { state.only = null; render(true); syncUrl(true); });
+    $('#back').addEventListener('click', () => {
+      if (state.only) { state.only = null; render(true); syncUrl(true); } else setShow('', true);
+    });
     $('#topics-toggle').addEventListener('click', () => showTopics(!$('#sidebar').classList.contains('is-open')));
     $('#qlist').addEventListener('click', (e) => {
       const g = e.target.closest('[data-goto]');
       if (g) { showOnly(g.dataset.goto); return; }
+      // A tap or click on a question makes it the current one, and closes the mark scheme open on
+      // any other.
+      // A click on a mark scheme's own heading is left to its toggle, which opens it and only then
+      // closes the other one, so the page does not change layout twice under the pointer.
       const art = e.target.closest('.qcard');
-      if (art && art.id.slice(2) !== currentId) setCurrent(art.id.slice(2), false);
+      if (art) setCurrent(art.id.slice(2), false, false, !e.target.closest('.qcard-notes > summary'));
       const a = e.target.closest('[data-act]');
-      if (a) toggle(a.dataset.act, a.dataset.id);
+      if (a) { toggle(a.dataset.act, a.dataset.id); return; }
+      const o = e.target.closest('[data-mcq]');
+      if (o) { answerMcq(o.dataset.id, o.dataset.mcq); return; }
+      const r = e.target.closest('[data-room]');
+      if (r) { moreRoom(r.dataset.room); return; }
+      // "All S3 questions": that spec point here, without loading the page again.
+      const sp = e.target.closest('[data-spec]');
+      if (sp && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && leaves.has(sp.dataset.spec)) {
+        e.preventDefault();
+        setView('questions', null);
+        if (state.show === 'due') { state.show = ''; $('#f-show').value = ''; paintViews(true); }
+        setChoice([sp.dataset.spec]);
+        state.only = null;
+        showChoice(true);
+        render(true);
+        syncUrl(true);
+        remember();
+        scrollToList();
+        return;
+      }
+      // Enlarge: the button on a picture, or (not in whiteboard mode, and not on a picture you can
+      // write on) a tap on the picture or the mark scheme itself.
+      const z = e.target.closest('.qcard-zoom');
+      if (z) { openZoomFor(z.parentElement); return; }
+      if (focusMode) return;
+      const pic = e.target.closest('.qcard-pic');
+      if (pic && !pic.classList.contains('has-paper') && e.target.closest('img.qcard-img')) { openZoomFor(pic); return; }
+      const ms = e.target.closest('.ms-real');
+      if (ms) openZoomFor(ms);
     });
     $('#qlist').addEventListener('focusin', (e) => {
       const art = e.target.closest('.qcard');
@@ -1977,33 +2677,58 @@
       // Older browsers without <dialog>: the Close button just hides it.
       if (e.target.closest('button') && typeof $('#keys').showModal !== 'function') $('#keys').removeAttribute('open');
     });
+    bindZoom();
     window.addEventListener('scroll', () => { remember(); queuePick(); }, { passive: true });
-    window.addEventListener('resize', queuePick, { passive: true });
-    wideSplit.addEventListener('change', placeAllNotes);
-    window.addEventListener('storage', (e) => {
-      if (e.key === KEY_MS_SIDE) placeAllNotes();
-      if (e.key === 'ialqb_ink') applyInk();
-    });
+    // A new window width can allow side by side, or no longer allow it.
+    let splitWas = canSplit();
+    let resizeRaf = 0;
+    window.addEventListener('resize', () => {
+      queuePick();
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        const now = canSplit();
+        if (now !== splitWas) { splitWas = now; placeAllNotes(); }
+      });
+    }, { passive: true });
+    // Settings changed here (settings.js tells this page) or in another tab.
+    const onSetting = (key) => {
+      if (key === 'ialqb_keys') paintKeys();
+      if (key === KEY_MS_SIDE) placeAllNotes();
+      if (key === 'ialqb_ink') applyInk();
+      if (key === KEY_REVIEW) { review = readReview(); paintDue(); }
+    };
+    window.addEventListener('ialqb:settings', (e) => onSetting(e.detail && e.detail.key));
+    window.addEventListener('storage', (e) => onSetting(e.key));
     window.addEventListener('popstate', () => {
+      if (mock) return;
       const u = readUrl();
       setView(u.view, null);
       setChoice(u.keys);
       state.only = u.only;
+      state.show = u.due ? 'due' : (state.show === 'due' ? '' : state.show);
+      $('#f-show').value = state.show;
       showChoice(true);
       render(true);
+      paintDue();
+      paintViews(false);
     });
-    // Prebuilt topical papers: the switch under the heading, the button at the top of the topic list.
-    $('#view-q').addEventListener('click', () => { if (view !== 'questions') setView('questions', 'push'); });
+    // The tabs under the heading: practice questions, due for review, prebuilt topical papers.
+    $('#view-q').addEventListener('click', () => {
+      if (view !== 'questions') setView('questions', 'push');
+      if (state.show === 'due') setShow('', true);
+    });
+    $('#view-due').addEventListener('click', () => {
+      if (view !== 'questions') setView('questions', null);
+      if (state.show !== 'due') setShow('due', true);
+    });
     $('#view-p').addEventListener('click', () => { if (view !== 'papers') setView('papers', 'push'); });
-    // The banner under the heading opens the prebuilt papers here (a new tab still works as a link).
-    $('#pb-cta').addEventListener('click', (e) => {
-      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    // The subject tabs (on tablets and phones) open each subject at the place it was left.
+    $('#subjects').addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-s]');
+      if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      if (view !== 'papers') setView('papers', 'push');
-    });
-    $('#side-pb').addEventListener('click', () => {
-      if (narrow()) showTopics(false);
-      setView('papers', 'push');
+      goSubject(a.dataset.s);
     });
     $('#pb-find').addEventListener('input', pbFilter);
     $('#pb-fold').addEventListener('click', () => {
@@ -2011,9 +2736,25 @@
       pbUnits.forEach((u) => { if (u.multi) u.box.open = pbOpen; });
       $('#pb-fold').textContent = pbOpen ? 'Collapse all' : 'Expand all';
     });
-    $('#dl-all').addEventListener('click', () => {
+    $('#dl-all').addEventListener('click', (e) => {
+      if (e.currentTarget.dataset.mode === 'none') {
+        current.forEach((it) => selected.delete(it.id));
+        saveSelection();
+        return;
+      }
       current.forEach((it) => selected.add(it.id));
       saveSelection();
+      if (current.length > BIG_DOWNLOAD) {
+        CTL.toast('Selected', current.length.toLocaleString() + ' questions',
+          'A PDF of this many is large and slow to make.' + ($('#topic-pdfs').hidden ? '' : ' The topic’s prebuilt PDF opens at once.'), 'info');
+      }
+    });
+    // The topic's prebuilt PDF, over the list.
+    $('#dl-pdf').addEventListener('click', () => {
+      const box = $('#topic-pdfs');
+      box.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
+      const first = box.querySelector('a');
+      if (first) first.focus({ preventScroll: true });
     });
     $('#dl-clear').addEventListener('click', () => {
       selected.clear();
@@ -2058,25 +2799,49 @@
   const PDF_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
   let busy = false;
 
+  // The selection changes the cards in place (their Select box and outline), so open mark schemes
+  // and answer spaces stay as they are.
   function saveSelection() {
     store.set(KEY_SEL, [...selected]);
+    if (state.show === 'sel') { render(false); return; }
     document.querySelectorAll('#qlist .qcard').forEach((art) => {
-      const it = byId.get(art.id.slice(2));
-      if (it) art.replaceWith(card(it));
+      const on = selected.has(art.id.slice(2));
+      art.classList.toggle('is-selected', on);
+      const b = art.querySelector('[data-act="sel"]');
+      if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
     });
     updateBar();
   }
 
+  /* The bar along the foot: Select all, Answer spaces and Whiteboard mode, and once a question is
+     selected the download row slides in beside them (how many, Clear, Download QP and MS). Select all
+     takes every question in the list, however long (a big PDF is slow to make: it says so, and points
+     to the topic's prebuilt PDF); once they all are, it takes them out again. */
   function updateBar() {
     const n = selected.size;
-    $('.tb-dl').classList.toggle('is-empty', !n);
+    const bar = $('.tb-dl');
+    const row = $('#dl-sel');
+    const was = !row.hidden;
+    bar.classList.toggle('is-empty', !n);
+    row.hidden = !n;
+    if (n && !was && !calm()) { row.classList.remove('is-in'); void row.offsetWidth; row.classList.add('is-in'); }
+    if (n !== +($('#dl-say').dataset.n || 0)) {
+      $('#dl-say').dataset.n = n;
+      $('#dl-say').textContent = n ? n + (n === 1 ? ' question selected for download' : ' questions selected for download') : '';
+    }
     const dc = $('#dl-count');
     dc.textContent = '';
-    if (n) { dc.append(el('b', null, n.toLocaleString()), n === 1 ? ' question selected' : ' questions selected'); }
-    else dc.append(el('span', 'tb-dl-long', 'Select questions to download them'), el('span', 'tb-dl-short', 'None selected'));
+    if (n) dc.append(el('b', null, n.toLocaleString()), ' selected');
     const all = $('#dl-all');
-    all.textContent = 'Select all ' + current.length + ' shown';
-    all.disabled = busy || !current.length || current.every((it) => selected.has(it.id));
+    const k = current.length.toLocaleString();
+    const every = current.length > 0 && current.every((it) => selected.has(it.id));
+    all.dataset.mode = every ? 'none' : 'all';
+    $('.tb-all-long', all).textContent = (every ? 'Unselect all ' : 'Select all ') + k;
+    $('.tb-all-short', all).textContent = (every ? 'Unselect ' : 'All ') + k;
+    all.title = every ? 'Take the questions in this list out of the selection' : 'Select every question in this list, to download them as a PDF';
+    all.disabled = busy || !current.length;
+    // A big selection from a topic that has a prebuilt PDF: that PDF is quicker.
+    $('#dl-pdf').hidden = !(n > BIG_DOWNLOAD && !$('#topic-pdfs').hidden);
     $('#dl-clear').disabled = busy || !n;
     $('#dl-qp').disabled = $('#dl-ms').disabled = busy || !n;
   }
@@ -2670,11 +3435,12 @@
     row.append(open, keep);
   }
 
-  function init(json, ai, ready, msi, names) {
+  function init(json, ai, ready, msi, names, lines) {
     data = json;
     specNames = names || {};
     msIndex = msi || {};
     readyMade = ready && ready.topics ? ready : null;
+    paperIds = new Set(Array.isArray(lines) ? lines : []);
     // The AI practice questions: their mark-scheme text, for search and the MS download.
     // (A predicted question's mark scheme is a picture; its "ms" is already its text, for search.)
     (ai && ai.items || []).forEach((it) => {
@@ -2689,13 +3455,24 @@
       data.count = data.items.length;
     }
     byId = new Map(data.items.map((i) => [i.id, i]));
-    CTL.typeIn($('#subject-title'), SUBJECTS[subject].label + ' question bank');
+    // Which spec point ?code= opens (the first question with that code, as readUrl finds it).
+    codeKey = new Map();
+    data.items.forEach((it) => { if (it.topic && it.path && !codeKey.has(it.topic)) codeKey.set(it.topic, pathKey(it.path)); });
+    // Questions marked Review later before the review queue existed join it, due now.
+    let seeded = false;
+    later.forEach((id) => { if (!review[id] && byId.has(id)) { review[id] = { due: today(), step: 0 }; seeded = true; } });
+    if (seeded) saveReview();
+    CTL.typeIn($('#subject-title'), SUBJECTS[subject].label + (mockId ? ' mock paper' : ' question bank'));
     const past = data.items.filter((it) => !it.ai);
     const nAi = data.items.length - past.length;
-    const nPred = data.items.filter((it) => it.pred).length;
     const years = past.map((it) => +it.year);
-    $('#blurb-count').textContent = past.length.toLocaleString() + ' questions from ' + Math.min(...years) + ' to ' + Math.max(...years) + ' papers, sorted by unit, topic and spec point' +
-      (nAi ? ', and ' + nAi.toLocaleString() + ' practice questions written by AI' + (nPred ? ' (' + nPred.toLocaleString() + ' of them predicted for the next exams)' : '') + '.' : '.');
+    // One line: how many questions, from which papers (a link to the whole papers), sorted how.
+    const blurb = $('#blurb-count');
+    blurb.textContent = past.length.toLocaleString() + ' questions from ';
+    const pl = el('a', null, 'past papers');
+    pl.href = 'papers?s=' + subject;
+    blurb.append(pl, ' (' + Math.min(...years) + ' to ' + Math.max(...years) + ')' +
+      (nAi ? ' and ' + nAi.toLocaleString() + ' AI practice questions' : '') + ', sorted by spec point.');
     data.count = data.items.length;
     $('#f-ai').checked = state.source !== 'past';
     $('#f-ai-only').checked = state.source === 'ai';
@@ -2714,32 +3491,55 @@
     bind();
     writeJson(KEY_TOTAL, data.count);
     saveProgress();
+    // The subject tabs (tablets and phones) open each subject where it was left.
+    document.querySelectorAll('#subjects [data-s]').forEach((a) => { if (a.dataset.s !== subject) a.href = subjectHref(a.dataset.s); });
+    $('#pb-mock').href = 'papers?s=' + subject + '#mock';
+
+    // A mock: its questions only, under the timer. One not saved in this browser says so.
+    if (mockId) {
+      if (!setupMock()) {
+        $('#loading').hidden = true;
+        const s = $('#soon');
+        s.hidden = false;
+        s.textContent = '';
+        s.append('This mock is not saved in this browser. Mocks stay in the browser they were made in. ');
+        const a = el('a', null, 'Make a mock paper');
+        a.href = 'papers?s=' + subject + '#mock';
+        s.append(a, ' on the past papers page, or ');
+        const b = el('a', null, 'go to the question bank');
+        b.href = 'questions?s=' + subject;
+        s.append(b, '.');
+        return;
+      }
+      render(true);
+      paintMockNote();
+      $('#loading').hidden = true;
+      $('#app').hidden = false;
+      $('#subject-blurb').textContent = mock.unit + '. Sit it here on screen, then mark it with the mark schemes.';
+      requestAnimationFrame(() => CTL.placeInk($('#subjects'), false));
+      return;
+    }
 
     // Open the topic or question the address asks for; otherwise offer to go back to the last one.
     const saved = readJson(KEY_LAST);
     const u = readUrl();
     setChoice(u.keys);
     state.only = u.only;
+    if (u.due) { state.show = 'due'; $('#f-show').value = 'due'; }
     showChoice(true);
     render(true);
+    paintDue();
     $('#loading').hidden = true;
     buildPrebuilt();
-    $('#views').hidden = !readyMade;
-    $('#side-pb').hidden = !readyMade;
-    if (readyMade) {
-      const nt = Object.keys(readyMade.topics).length;
-      const nu = readyMade.units ? Object.keys(readyMade.units).length : 0;
-      $('#pb-cta').href = 'questions?s=' + subject + '&view=papers';
-      $('#pb-cta-sub').textContent = nt + ' topics' + (nu ? ' and ' + nu + ' whole units' : '') +
-        ' as ready-made PDFs of their questions, each with a matching mark scheme PDF. Open one to read, save or print.';
-    }
+    $('#views').hidden = !readyMade && $('#view-due').hidden;
+    $('#view-p').hidden = !readyMade;
     setView(u.view, null);   // shows the questions (#app) or the prebuilt papers
-    requestAnimationFrame(() => { CTL.placeInk($('#units'), false); CTL.placeInk($('#views'), false); CTL.placeInk($('#subjects'), false); });
+    requestAnimationFrame(() => { CTL.placeInk($('#units'), false); CTL.placeInk($('#views'), false); CTL.placeInk($('#subjects'), false); paintTabFade(); });
     syncUrl(false);
     if (u.at) jumpTo(u.at);
-    else if (!u.keys.length && !u.only) offerResume(saved);
+    else if (!u.keys.length && !u.only && !u.due) offerResume(saved);
     // On a phone the intro fills the first screen; go straight to a topic's questions.
-    if (u.keys.length && !u.at && narrow() && view === 'questions') scrollToList();
+    if ((u.keys.length || u.due) && !u.at && narrow() && view === 'questions') scrollToList();
   }
 
   function soon() {
@@ -2750,14 +3550,13 @@
     s.textContent = SUBJECTS[subject].label + ' is not in the bank yet: the International A Level papers for this subject have not been added. Physics and Chemistry are ready.';
   }
 
-  $('#papers-link').href = 'papers?s=' + subject;
   if (SUBJECTS[subject].soon) { soon(); return; }
   const getJson = (file) => fetch(file, { cache: 'no-cache' })   // rebuilt now and then: always check for a newer copy
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   Promise.all([getJson('data/' + subject + '.json'), getJson('data/ai-' + subject + '.json').catch(() => null),
     getJson('data/bank-pdfs-' + subject + '.json').catch(() => null), getJson('data/ms-' + subject + '.json').catch(() => null),
-    getJson('data/specnames-' + subject + '.json').catch(() => null)])
-    .then(([bank, ai, ready, msi, names]) => init(bank, ai, ready, msi, names))
+    getJson('data/specnames-' + subject + '.json').catch(() => null), getJson('data/answerlines-' + subject + '.json').catch(() => null)])
+    .then(([bank, ai, ready, msi, names, lines]) => init(bank, ai, ready, msi, names, lines))
     .catch((err) => {
       $('#loading').hidden = true;
       const s = $('#soon');

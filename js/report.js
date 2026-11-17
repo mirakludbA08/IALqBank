@@ -13,6 +13,8 @@
   const subject = SITE[params.get('s')] ? params.get('s') : 'physics';
   const S = SITE[subject];
   document.body.dataset.subject = subject;
+  // The page's seal: js/control.js has already drawn one, from the address; make sure it is this subject's.
+  if (window.CTL && window.CTL.seal) window.CTL.seal(subject);
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const el = (tag, cls, text) => {

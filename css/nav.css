@@ -182,21 +182,6 @@ body { padding-top: var(--site-nav-h); }
 .site-nav-foot-side a:hover { text-decoration: underline; }
 .site-nav-foot-progress { color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* Feedback and Queries: the support address, always in the bar. */
-.site-nav-contact {
-  flex: none;
-  padding: 6px 8px;
-  color: var(--ink-3);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.site-nav-contact strong { color: var(--ink-2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.site-nav-contact:hover strong,
-.site-nav-contact:focus-visible strong { color: var(--ink); }
-.site-nav-contact:focus-visible { outline: 1px solid var(--accent); }
-
 /* ---------- About, Continue, light / dark, and the phone menu button ---------- */
 .site-nav-end { display: flex; flex: none; align-items: center; gap: 8px; margin-left: auto; }
 .site-nav-about {
@@ -254,25 +239,17 @@ body { padding-top: var(--site-nav-h); }
 .site-nav-burger svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .site-nav-burger { display: none; }
 
-/* No room beside the subjects: the address takes a strip of its own under them. Everything under
-   the bar follows --site-nav-h, so the page moves down with it. */
-@media (max-width: 1380px) {
-  :root { --site-nav-h: 88px; }
-  .site-nav-bar { flex-wrap: wrap; align-content: flex-start; row-gap: 0; }
-  .site-nav-logo,
-  .site-nav-menu,
-  .site-nav-end { height: 58px; display: flex; align-items: center; }
-  .site-nav-contact {
-    order: 3;
-    width: calc(100% + 56px);
-    height: 30px;
-    margin: 0 -28px;
-    padding: 0 28px;
-    border-top: 1px solid var(--line);
-    font-size: 12.5px;
-    line-height: 29px;
-    text-align: center;
-  }
+/* Narrow desktop and tablet widths: the bar's buttons shed their words so the subjects keep room
+   (the light / dark switch keeps its icon and its spoken name; Continue its word). */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site-nav-theme { padding: 7px 9px; }
+  .site-nav-theme span,
+  .site-nav-continue-where { display: none; }
+  .site-nav-logo { margin-right: 10px; }
+}
+@media (min-width: 901px) and (max-width: 980px) {
+  .site-nav-trigger { padding-left: 11px; padding-right: 11px; }
+  .site-nav-about { display: none; }
 }
 
 /* Between phone and full desktop width the panel's columns wrap three to a row. */
@@ -288,7 +265,6 @@ body { padding-top: var(--site-nav-h); }
   /* No blur here: a backdrop filter would make the bar the box the full-screen menu is placed in. */
   .site-nav { background: var(--panel-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .site-nav-bar { padding: 0 12px 0 16px; }
-  .site-nav-contact { width: calc(100% + 28px); margin: 0 -12px 0 -16px; padding: 0 12px; }
   .site-nav-burger { display: inline-flex; }
   .site-nav-about { display: none; }
   .site-nav-theme span { display: none; }
@@ -360,25 +336,39 @@ body { padding-top: var(--site-nav-h); }
   .site-nav-burger span { display: none; }
 }
 
+@media (pointer: coarse) and (min-width: 901px) {
+  .site-nav-trigger { min-height: 44px; }
+}
+@media (pointer: coarse) and (min-width: 981px) {
+  .site-nav-about { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+}
+
+/* The home page shows "Pick up where you left off" itself (js/landing.js): no second Continue. */
+body.has-resume .site-nav-continue { display: none; }
+
+/* Touch screens: everything in the bar and its panels is at least 44px to tap. */
 @media (pointer: coarse) {
   .site-nav-continue, .site-nav-theme, .site-nav-settings, .site-nav-burger { min-height: 44px; }
+  .site-nav-theme, .site-nav-settings { min-width: 44px; justify-content: center; }
+  .site-nav-link { display: flex; flex-direction: column; justify-content: center; min-height: 44px; }
+  .site-nav-all,
+  .site-nav-foot-side a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* ---------- Pages under the bar ---------- */
-/* Notes pages: the topic sidebar starts under the bar, and so does the phone Topics button. */
+/* Notes pages: the topic sidebar starts under the bar. */
 .sidebar {
   top: var(--site-nav-h);
   height: calc(100vh - var(--site-nav-h));
   height: calc(100dvh - var(--site-nav-h));
 }
-.menu-toggle { top: calc(var(--site-nav-h) + 10px); }
 /* On wide screens the sidebar would cover an open menu panel, so it slides out to the left while
    a panel is open and back again when the panel closes. */
 @media (min-width: 901px) {
   .sidebar { transition: transform 0.28s var(--ease), visibility 0s; }
   html.site-nav-panel-open .sidebar { transform: translateX(calc(-100% - 16px)); }
   /* The reader hid the sidebar (its Hide button, js/script.js): the notes take the whole width and
-     the Topics button in the corner brings it back. Hidden too from the keyboard once it is away. */
+     the notes' own Topics bar (css/styles.css) brings it back. Hidden too from the keyboard. */
   .content { transition: margin-left 0.28s var(--ease); }
   html.notes-nav-hidden .sidebar {
     transform: translateX(calc(-100% - 16px));
@@ -387,7 +377,6 @@ body { padding-top: var(--site-nav-h); }
   }
   html.notes-nav-hidden .content { margin-left: 0; padding-top: 76px; }
   html.notes-nav-hidden .page { margin: 0 auto; }
-  html.notes-nav-hidden .menu-toggle { display: block; }
 }
 @media (min-width: 901px) and (prefers-reduced-motion: reduce) {
   .sidebar, .content, html.notes-nav-hidden .sidebar { transition: none; }
@@ -414,13 +403,58 @@ body { padding-top: var(--site-nav-h); }
 }
 .section-title,
 .sub-title { scroll-margin-top: calc(var(--site-nav-h) + 16px); }
+
+/* ---------- The foot of every page (js/nav.js) ----------
+   A hairline and a few lines of small type at the very end of the page, never fixed. */
+.site-foot {
+  --foot-clear: 0px;
+  position: relative;
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font: 400 13px/1.55 var(--f-text);
+}
+.site-foot-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 28px;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 16px 28px calc(20px + var(--foot-clear) + env(safe-area-inset-bottom));
+}
+.site-foot p { margin: 0; }
+.site-foot-mail { flex: none; }
+.site-foot-note { flex: 1 1 420px; max-width: 92ch; }
+.site-foot a { color: var(--ink-2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.site-foot a:hover { color: var(--ink); }
+.site-foot a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.site-foot-privacy { flex: none; }
+/* Notes pages: at the end of the content column, which has its own side padding. */
+main.content > .site-foot { margin-top: 40px; }
+main.content > .site-foot .site-foot-in { padding-left: 0; padding-right: 0; }
+/* The question bank: above its download bar fixed along the foot of the screen (the bar's own
+   height is measured by js/nav.js; this is the start before it is). */
+.topicbank .site-foot { --foot-clear: var(--dl-h, 64px); margin-top: 0; }
 @media (max-width: 900px) {
-  .section-title,
-  .sub-title { scroll-margin-top: calc(var(--site-nav-h) + 72px); }
+  .site-foot-in { padding-left: 16px; padding-right: 16px; }
+  .site-foot-note { flex-basis: 100%; }
+}
+@media (pointer: coarse) {
+  .site-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-foot-in { padding-top: 6px; }
 }
 
-/* Printing and the notes PDFs: no bar. */
+/* ---------- Larger text (Settings, html[data-textsize="large"], js/theme.js) ---------- */
+html[data-textsize="large"] .site-nav-link-title { font-size: 16.5px; }
+html[data-textsize="large"] .site-nav-link-note { font-size: 14px; }
+html[data-textsize="large"] .site-nav-col-title { font-size: 20px; }
+html[data-textsize="large"] .site-nav-foot { font-size: 16px; }
+html[data-textsize="large"] .site-nav-all { font-size: 17px; }
+html[data-textsize="large"] .site-foot { font-size: 15px; }
+
+/* Printing and the notes PDFs: no bar, no footer. */
 @media print {
-  .site-nav { display: none !important; }
+  .site-nav, .site-foot { display: none !important; }
   body { padding-top: 0 !important; }
 }

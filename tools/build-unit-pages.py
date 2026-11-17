@@ -3,9 +3,15 @@
 These are plain HTML pages, so search engines can read them without running the question bank's
 JavaScript. Each unit page names the unit the way students search for it (its paper code, such as
 WPH11, and its number and title), lists its topics and spec points with how many past-paper
-questions each has, shows the latest questions on each topic, lists every past paper and mark
-scheme for the unit, and links into the question bank, notes and papers pages. Each subject page
-lists its units. The home page's "Browse by unit" list is written here too.
+questions each has, lists the latest sessions' past papers and mark schemes for the unit (with a
+link to all of them on the papers page), and links into the question bank, notes and papers pages.
+Each subject page lists its units. The home page's "Browse by unit" list is written here too.
+
+A student's own progress is not in these pages: js/units.js reads it from this browser. For the
+unit pages it needs to know which questions are under each spec point, so this also writes
+data/specids-<subject>.json: {"<page slug>": ["<item id> <item id> ...", ...]}, one string per
+spec point row in the order the page lists them (each row carries data-pt="<its index>"). It is
+fetched only by a browser that has questions marked done.
 
 Everything comes from data/<subject>.json, data/ai-<subject>.json, data/papers-<subject>.json and
 js/sitemap.js (units and notes pages). Run from the repository root after the question bank or
@@ -41,6 +47,70 @@ MATHS_CODES = {
     'P1': 'WMA11', 'P2': 'WMA12', 'P3': 'WMA13', 'P4': 'WMA14', 'FP1': 'WFM01', 'FP2': 'WFM02', 'FP3': 'WFM03',
     'M1': 'WME01', 'M2': 'WME02', 'M3': 'WME03', 'S1': 'WST01', 'S2': 'WST02', 'S3': 'WST03', 'D1': 'WDM11',
 }
+# Maths spec points whose wording in the bank's taxonomy (data/maths.json) is cut at 140 characters,
+# has a line of the guidance column mixed in, or lost its symbols (θ, ², ±): the whole wording, from the
+# specification (Issue 3, April 2019). Shown on the unit pages in place of the taxonomy's.
+MATHS_SPEC = {
+    'P1.1.11': "Graphs of functions; sketching curves defined by simple equations. Geometrical interpretation of algebraic solution of equations. Use of intersection points of graphs of functions to solve equations.",
+    'P1.1.12': "Knowledge of the effect of simple transformations on the graph of y = f(x) as represented by y = af(x), y = f(x) + a, y = f(x + a), y = f(ax).",
+    'P1.2.1': "Equation of a straight line, including the forms y − y₁ = m(x − x₁) and ax + by + c = 0.",
+    'P1.3.1': "The sine and cosine rules, and the area of a triangle in the form ½ ab sin C.",
+    'P1.4.1': "The derivative of f(x) as the gradient of the tangent to the graph of y = f(x) at a point; the gradient of the tangent as a limit; interpretation as a rate of change; second order derivatives.",
+    'P1.5.1': "Indefinite integration as the reverse of differentiation.",
+    'P2.1.1': "Understand and use the structure of mathematical proof, proceeding from given assumptions through a series of logical steps to a conclusion.",
+    'P2.3.1': "Coordinate geometry of the circle using the equation of a circle in the form (x − a)² + (y − b)² = r² and including use of the following circle properties: (i) the angle in a semicircle is a right angle; (ii) the perpendicular from the centre to a chord bisects the chord; (iii) the perpendicularity of radius and tangent.",
+    'P2.4.2': "Understand and work with arithmetic sequences and series, including the formula for the nth term and the sum of a finite arithmetic series; the sum of the first n natural numbers.",
+    'P2.4.4': "Understand and work with geometric sequences and series, including the formulae for the nth term and the sum of a finite geometric series; the sum to infinity of a convergent geometric series, including the use of |r| < 1.",
+    'P2.5.1': "y = a^x and its graph.",
+    'P2.6.1': "Knowledge and use of tan θ = sin θ / cos θ and sin² θ + cos² θ = 1.",
+    'P3.2.1': "Knowledge of secant, cosecant and cotangent and of arcsin, arccos and arctan. Their relationships to sine, cosine and tangent. Understanding of their graphs and appropriate restricted domains.",
+    'P3.2.3': "Knowledge and use of double angle formulae; use of formulae for sin (A ± B), cos (A ± B) and tan (A ± B) and of expressions for a cos θ + b sin θ in the equivalent forms of r cos (θ ± α) or r sin (θ ± α).",
+    'P3.3.1': "The function e^x and its graph.",
+    'P3.3.2': "The function ln x and its graph; ln x as the inverse function of e^x.",
+    'P3.4.1': "Differentiation of e^kx, ln kx, sin kx, cos kx, tan kx and their sums and differences.",
+    'P3.4.2': "Differentiation using the product rule, the quotient rule and the chain rule.",
+    'P3.4.3': "The use of dy/dx = 1 ÷ (dx/dy).",
+    'P3.5.1': "Integration of e^kx, 1/x, sin kx, cos kx and their sums and differences.",
+    'P3.5.2': "Integration by recognition of known derivatives to include integrals of the form ∫ f′(x)/f(x) dx = ln f(x) + c and ∫ f′(x)[f(x)]^n dx = [f(x)]^(n + 1) / (n + 1) + c.",
+    'P4.5.1': "Differentiation of simple functions defined implicitly or parametrically.",
+    'P4.6.2': "Simple cases of integration by substitution and integration by parts. Understand these methods as the reverse processes of the chain and product rules respectively.",
+    'P4.6.4': "Analytical solution of simple first order differential equations with separable variables.",
+    'FP1.1.1': "Definition of complex numbers in the form a + ib and r cos θ + i r sin θ.",
+    'FP1.1.3': "Geometrical representation of complex numbers in the Argand diagram. Geometrical representation of sums, products and quotients of complex numbers.",
+    'FP1.3.1': "Equations of the form f(x) = 0 solved numerically by: (i) interval bisection, (ii) linear interpolation, (iii) the Newton-Raphson process.",
+    'FP1.4.3': "The focus-directrix property of the parabola.",
+    'FP1.5.4': "Evaluation of 2 × 2 determinants.",
+    'FP1.5.5': "Inverse of 2 × 2 matrices.",
+    'FP1.6.1': "Linear transformations of column vectors in two dimensions and their matrix representation.",
+    'FP1.6.2': "Applications of 2 × 2 matrices to represent geometrical transformations.",
+    'FP2.3.1': "Euler's relation e^iθ = cos θ + i sin θ.",
+    'FP2.5.1': "The linear second order differential equation a d²y/dx² + b dy/dx + cy = f(x) where a, b and c are real constants and the particular integral can be found by inspection or trial.",
+    'FP2.6.3': "Derivation and use of Taylor series.",
+    'FP2.7.1': "Polar coordinates (r, θ), r ≥ 0.",
+    'FP3.1.2': "Inverse hyperbolic functions, their graphs, properties and logarithmic equivalents.",
+    'FP3.2.2': "The focus-directrix properties of the ellipse and hyperbola, including the eccentricity.",
+    'FP3.6.4': "Evaluation of 3 × 3 determinants.",
+    'FP3.6.5': "Inverse of 3 × 3 matrices.",
+    'FP3.6.7': "Eigenvalues and eigenvectors of 2 × 2 and 3 × 3 matrices.",
+    'M1.2.2': "Application of vectors to displacements, velocities, accelerations and forces in a plane.",
+    'M1.4.3': "Momentum and impulse. The impulse-momentum principle. The principle of conservation of momentum applied to two particles colliding directly.",
+    'M2.1.4': "Differentiation and integration of a vector with respect to time.",
+    'M2.4.2': "Direct impact of elastic particles. Newton's law of restitution. Loss of mechanical energy due to impact.",
+    'M3.2.2': "Energy stored in an elastic string or spring.",
+    'M3.3.3': "Oscillations of a particle attached to the end of an elastic string or spring.",
+    'M3.5.2': "Simple cases of equilibrium of rigid bodies.",
+    'S1.4.1': "Scatter diagrams. Linear regression.",
+    'S2.3.2': "Use of the Normal distribution as an approximation to the binomial distribution and the Poisson distribution, with the application of the continuity correction.",
+    'S2.4.6': "Hypothesis tests for the parameter p of a binomial distribution and for the mean of a Poisson distribution.",
+    'S3.1.1': "Distribution of linear combinations of independent Normal random variables.",
+    'S3.3.6': "Use of Central Limit theorem to extend hypothesis tests and confidence intervals to samples from non-Normal distributions. Use of large sample results to extend to the case in which the variance is unknown.",
+    'S3.4.1': "The null and alternative hypotheses. The use of Σ (Oᵢ − Eᵢ)² / Eᵢ as an approximate χ² statistic.",
+    'S3.5.1': "Spearman's rank correlation coefficient, its use, interpretation and limitations.",
+    'D1.1.1': "The general ideas of algorithms and the implementation of an algorithm given by a flow chart or text.",
+    'D1.3.1': "Algorithm for finding the shortest route around a network, travelling along every edge at least once and ending at the start vertex. The network will have up to four odd nodes.",
+}
+UNITS_JS_V = '20261116-s1'    # js/units.js's ?v= on the first build that loads it
+LATEST_SESSIONS = 4           # sessions of past papers listed on a unit page; the papers page has all
 MONTH_ORDER = {'Jan': 1, 'Jun': 6, 'Oct': 10}
 MONTH_NAME = {'Jan': 'January', 'Jun': 'June', 'Oct': 'October'}
 SESSION_NAME = {'Jan': 'January', 'Jun': 'May/June', 'Oct': 'October'}
@@ -73,6 +143,10 @@ def versions():
     for name in ('css/control.css', 'css/styles.css', 'css/bank.css', 'css/nav.css', 'css/units.css', 'js/theme.js', 'js/motion.js', 'js/sitemap.js', 'js/nav.js', 'js/control.js'):
         m = re.search(re.escape(name) + r'\?v=([^"]+)"', s)
         out[name] = name + ('?v=' + m.group(1) if m else '')
+    # js/units.js is loaded by these pages alone: its version is kept from the pages already written.
+    old = io.open('physics/index.html', encoding='utf-8').read() if os.path.exists('physics/index.html') else ''
+    m = re.search(r'js/units\.js\?v=([^"]+)"', old)
+    out['js/units.js'] = 'js/units.js?v=' + (m.group(1) if m else UNITS_JS_V)
     return out
 
 
@@ -92,17 +166,20 @@ def session_key(p):
     return (p['year'], MONTH_ORDER.get(p['month'], 0))
 
 
-def clean_spec(text):
-    """A spec point's wording, shortened to one readable line. The wording was read from the
-    specification PDF, so page footers and sub-point letters ("a", "(i)") are taken out."""
+def clean_spec(text, full=False):
+    """A spec point's wording, shortened to one readable line (or kept whole: full). The wording
+    was read from the specification PDF, so page footers and sub-point letters ("a", "(i)") are
+    taken out, and so is a full stop at the end."""
     t = re.sub(r'\s+', ' ', text or '').strip()
     t = re.sub(r'\s*Specification Issue.*$', '', t)
     t = re.sub(r'^(?:\((?:[a-z]|[ivx]+)\)|[a-zA-Z])\s+(?=[a-z])', '', t)
-    colon = t.find(':')
-    if 25 < colon < len(t) - 1:
-        t = t[:colon]
-    if len(t) > 120:
-        t = t[:117].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    if not full:
+        colon = t.find(':')
+        if 25 < colon < len(t) - 1:
+            t = t[:colon]
+        if len(t) > 120:
+            t = t[:117].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    t = re.sub(r'(?<!\.)\.$', '', t.strip())
     return t[:1].upper() + t[1:]
 
 
@@ -164,6 +241,9 @@ class Subject:
         if notes:
             return topic, notes[0], notes[1]
         text = self.spec.get(topic) or (path2.split(' - ', 1)[1] if ' - ' in path2 else path2)
+        # Maths spec points are short sentences from the specification: shown whole.
+        if self.key == 'maths':
+            return topic, clean_spec(MATHS_SPEC.get(topic) or text, full=True), None
         return topic, clean_spec(text), None
 
     def sessions(self):
@@ -199,7 +279,8 @@ class Unit:
         return '%s %d' % (MONTH_NAME[first['month']], first['year']), '%s %d' % (MONTH_NAME[last['month']], last['year'])
 
     def topics(self):
-        """[(topic name, [(path key, code, label, count)], items)] in specification order."""
+        """[(topic name, [(path key, code, label, count, spec code, notes link, items)], items)] in
+        specification order."""
         by_topic = collections.OrderedDict()
         for it in self.items:
             by_topic.setdefault(it['path'][1], []).append(it)
@@ -211,35 +292,16 @@ class Unit:
             rows = []
             for p2, pits in points.items():
                 code, label, notes = self.s.spec_label(pits[0]['topic'], p2)
-                rows.append((' > '.join([self.root, name, p2]), code, label, len(pits), pits[0]['topic'], notes))
+                rows.append((' > '.join([self.root, name, p2]), code, label, len(pits), pits[0]['topic'], notes, pits))
             rows.sort(key=lambda r: spec_order(r[4]))
             out.append((name, rows, its))
         out.sort(key=lambda t: spec_order(t[1][0][4]) if t[1] else [])
         return out
 
 
-def recent(items, n=3):
-    """The latest past-paper questions among these, one per paper."""
-    seen, out = set(), []
-    for it in sorted(items, key=lambda it: (it['year'], MONTH_ORDER.get(it['month'], 0), -(it.get('q') or 0)), reverse=True):
-        if it['paper'] in seen:
-            continue
-        seen.add(it['paper'])
-        out.append(it)
-        if len(out) == n:
-            break
-    return out
-
-
-def question_ref(it):
-    paper = it['paper'].split('_')[0]
-    part = '(%s)' % it['part'] if it.get('part') else ''
-    return '%s %s %d Q%s%s' % (paper, MONTH_NAME.get(it['month'], it['month']), it['year'], it['q'], part)
-
-
 # ---------------------------------------------------------------- page shell
 
-def page(depth, title, desc, canonical, crumbs, subject_key, body, v):
+def page(depth, title, desc, canonical, crumbs, subject_key, body, v, slug=None):
     up = '../' * depth
     trail = [{'@type': 'ListItem', 'position': i + 1, 'name': name, 'item': url} for i, (name, url) in enumerate(crumbs)]
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': trail}, ensure_ascii=False)
@@ -267,10 +329,11 @@ def page(depth, title, desc, canonical, crumbs, subject_key, body, v):
         '    <script src="%s%s" defer></script>' % (up, v['js/sitemap.js']),
         '    <script src="%s%s" defer></script>' % (up, v['js/nav.js']),
         '    <script src="%s%s" defer></script>' % (up, v['js/control.js']),
+        '    <script src="%s%s" defer></script>' % (up, v['js/units.js']),
         '</head>',
         '<!-- Written by tools/build-unit-pages.py from the question bank data. Edit that script, not this file. -->',
         '<body class="bank unit-page" data-subject="%s">' % subject_key,
-        '    <main class="up">',
+        '    <main class="up"%s>' % (' data-unit="%s"' % slug if slug else ''),
     ]) + '\n'
     # The bar under the site's navigation: a back arrow to the page above, then the trail.
     links = []
@@ -318,6 +381,7 @@ def unit_page(u, v):
     desc = 'Edexcel IAL %s %s (%s) %s: %s by topic with real mark schemes, and every past paper%s.' % (
         s.label, u.short, u.code, u.name, plural(len(u.items), 'past-paper question'),
         (' from %s to %s' % short_span) if short_span else '')
+    papers_href = qs(up + 'papers', s=s.key, unit=u.code)
 
     b = []
     b.append('        <header class="up-hero ctl-in">\n')
@@ -329,49 +393,48 @@ def unit_page(u, v):
     if u.ai:
         lede += ' Also %s written for the site.' % plural(len(u.ai), 'AI practice question')
     b.append('            <p class="up-lede">%s</p>\n' % e(lede))
+    # How much of the unit this browser has done (js/units.js); empty and hidden until then.
+    b.append('            <div class="up-mine" hidden></div>\n')
     b.append('            <div class="up-actions">\n')
     b.append('                %s\n' % button(qs(up + 'questions', s=s.key, unit=u.key), 'Practise %s questions' % u.short, solid=True, arrow=True))
-    b.append('                %s\n' % button(qs(up + 'papers', s=s.key, unit=u.code), '%s past papers' % u.short))
+    b.append('                %s\n' % button(papers_href, '%s past papers' % u.short))
     notes = unit_notes(u)
     if notes:
         b.append('                %s\n' % button('#notes', '%s notes' % u.short))
     b.append('            </div>\n')
-    n_marks = sum(it.get('marks') or 0 for it in u.items)
-    b.append('            <dl class="up-stats">%s%s%s%s</dl>\n' % (
-        stat(len(u.items), counted(len(u.items), 'past-paper question')), stat(n_marks, counted(n_marks, 'mark')),
+    b.append('            <dl class="up-stats">%s%s%s</dl>\n' % (
+        stat(len(u.items), counted(len(u.items), 'past-paper question')),
         stat(n_points, counted(n_points, 'spec point')), stat(len(u.papers), counted(len(u.papers), 'past paper'))))
     b.append('        </header>\n\n')
 
     # Two columns on a wide screen: the topics, and beside them the notes, papers and other units.
     b.append('        <div class="up-layout">\n')
     b.append('        <div class="up-col">\n')
-    # Topics and spec points
+    # Topics and spec points. Each spec point's number is the way in: it opens its questions.
+    has_notes = any(r[5] for _, rows, _ in topics for r in rows)
     b.append('        <section class="up-section ctl-in" aria-labelledby="topics">\n')
     b.append('            <h2 id="topics" class="ctl-label">Topics and spec points</h2>\n')
-    b.append('            <p class="up-note">The number beside each spec point is how many past-paper questions test it. Each spec point opens those questions in the question bank, with their mark schemes%s.</p>\n' % (
-        '; Notes opens that spec point in the notes' if any(r[5] for _, rows, _ in topics for r in rows) else ''))
+    b.append('            <p class="up-note">Each spec point opens its past-paper questions in the question bank, with their mark schemes; the number is how many there are%s. Questions you mark done there are counted here.</p>\n' % (
+        ', and Notes opens the spec point in the notes' if has_notes else ''))
+    n = 0
     for name, rows, its in topics:
         tkey = ' > '.join([u.root, name])
         b.append('            <article class="up-topic">\n')
-        b.append('                <h3><a href="%s">%s</a> <span class="up-count">%s</span></h3>\n' % (
-            e(qs(up + 'questions', s=s.key, t=tkey)), e(name), e(plural(len(its), 'question'))))
+        b.append('                <h3><a href="%s">%s</a> <span class="up-count" data-n="%d">%s</span></h3>\n' % (
+            e(qs(up + 'questions', s=s.key, t=tkey)), e(name), len(its), e(plural(len(its), 'question'))))
         b.append('                <ul class="up-points">\n')
-        for key, code, label, count, _, notes_href in rows:
+        for key, code, label, count, _, notes_href, _ in rows:
+            href = qs(up + 'questions', s=s.key, t=key)
             code_html = '<span class="up-pt-code">%s</span> ' % e(code) if code else ''
             notes_html = ('<a class="up-pt-notes" href="%s" aria-label="Notes: %s">Notes</a>' % (e(up + notes_href), e(label))) if notes_href else ''
-            b.append('                    <li><a class="up-pt" href="%s">%s<span class="up-pt-text">%s</span></a>%s<span class="up-pt-n" title="%s">%d</span></li>\n' % (
-                e(qs(up + 'questions', s=s.key, t=key)), code_html, e(label), notes_html, e(plural(count, 'question')), count))
+            # The count is a second way to the same questions, for the mouse and the finger; the
+            # row's own link is the one screen readers and the keyboard use.
+            tag = '<a class="up-pt-n" href="%s" tabindex="-1" aria-hidden="true" title="%s"><span class="up-pt-num" data-n="%d">%d</span>%s</a>' % (
+                e(href), e('Practise ' + plural(count, 'question')), count, count, ARROW)
+            b.append('                    <li data-pt="%d"><a class="up-pt" href="%s">%s<span class="up-pt-text">%s</span></a>%s%s</li>\n' % (
+                n, e(href), code_html, e(label), notes_html, tag))
+            n += 1
         b.append('                </ul>\n')
-        latest = recent(its)
-        if latest:
-            b.append('                <h4 class="up-recent-title">Latest questions on %s</h4>\n' % e(name.split(' ', 2)[-1] if name.startswith('Topic ') else name))
-            b.append('                <ul class="up-recent">\n')
-            for it in latest:
-                marks = plural(it.get('marks') or 0, 'mark')
-                b.append('                    <li><a href="%s">%s</a> <span class="up-ref"><span>%s</span> <span>%s</span></span>%s</li>\n' % (
-                    e(qs(up + 'questions', s=s.key, item=it['id'])), e(it['name']), e(question_ref(it)), e(marks),
-                    ('<p>%s</p>' % e(it['how'])) if it.get('how') else ''))
-            b.append('                </ul>\n')
         b.append('            </article>\n')
     b.append('        </section>\n')
     b.append('        </div>\n\n')
@@ -386,16 +449,22 @@ def unit_page(u, v):
         b.append('            </ul>\n')
         b.append('        </section>\n\n')
 
-    # Past papers
+    # Past papers: the latest sessions; the papers page lists them all.
     b.append('        <section class="up-section ctl-in" aria-labelledby="papers">\n')
     b.append('            <h2 id="papers" class="ctl-label">%s %s past papers and mark schemes</h2>\n' % (e(u.code), e(u.short)))
     if u.papers:
-        b.append('            <p class="up-note">Every %s %s paper on the current specification%s. They open as PDFs to read or save. The <a href="%s">past papers page</a> also keeps a list of the ones you have done, and its mock paper maker builds a new %s paper from past questions.</p>\n' % (
-            e(s.label), e(u.short), (', %s to %s' % span) if span else '', e(qs(up + 'papers', s=s.key, unit=u.code)), e(u.short)))
+        sessions = []
+        for p in u.papers:
+            if session_key(p) not in sessions:
+                sessions.append(session_key(p))
+        latest = [p for p in u.papers if session_key(p) in sessions[:LATEST_SESSIONS]]
+        b.append('            <p class="up-note">The latest %s, as PDFs to read or save. The <a href="%s">past papers page</a> has every %s paper%s, keeps a list of the ones you have done, and its <a href="%s#mock">mock paper maker</a> builds a new %s paper from past questions.</p>\n' % (
+            'session' if len(sessions[:LATEST_SESSIONS]) == 1 else '%s sessions' % ['one', 'two', 'three', 'four', 'five', 'six'][min(len(sessions), LATEST_SESSIONS) - 1],
+            e(papers_href), e(u.short), (' from %s to %s' % span) if span else '', e(papers_href), e(u.short)))
         b.append('            <table class="up-papers">\n')
         b.append('                <thead><tr><th scope="col">Session</th><th scope="col">Question paper</th><th scope="col">Mark scheme</th></tr></thead>\n')
         b.append('                <tbody>\n')
-        for p in u.papers:
+        for p in latest:
             label = '%s %d' % (SESSION_NAME.get(p['month'], p['month']), p['year'])
             if p.get('variant'):
                 label += ' (paper %s)' % p['variant']
@@ -411,6 +480,8 @@ def unit_page(u, v):
             b.append('                    <tr><th scope="row">%s</th>%s</tr>\n' % (e(label), ''.join(cells)))
         b.append('                </tbody>\n')
         b.append('            </table>\n')
+        b.append('            <p class="up-more"><a href="%s"><span>All %s %s papers</span>%s</a></p>\n' % (
+            e(papers_href), '{:,}'.format(len(u.papers)), e(u.short), ARROW))
     else:
         b.append('            <p class="up-note">No papers for this unit yet.</p>\n')
     b.append('        </section>\n\n')
@@ -431,7 +502,12 @@ def unit_page(u, v):
     b.append('        </div>\n')
 
     crumbs = [('IAL Prep', SITE), (s.label, SITE + s.key + '/'), (u.short, u.url)]
-    return page(1, title, desc, u.url, crumbs, s.key, ''.join(b), v)
+    return page(1, title, desc, u.url, crumbs, s.key, ''.join(b), v, slug=u.slug)
+
+
+def spec_ids(u):
+    """The question ids under each spec point row of the unit page, in the page's order."""
+    return [' '.join(it['id'] for it in r[6]) for _, rows, _ in u.topics() for r in rows]
 
 
 def unit_notes(u):
@@ -491,19 +567,18 @@ def subject_page(s, v):
         b.append('            <h2 id="%s" class="ctl-label">%s</h2>\n' % (gid, e(heading)))
         b.append('            <div class="up-unit-grid">\n')
         for u in units:
-            span = u.span()
             n_points = sum(len(r) for _, r, _ in u.topics())
-            # The panel names the Unit alone: "Unit 1" (with AS or A2 beside it), or "P1" in Maths.
-            # Its page has the full name.
+            # The panel names the Unit, "Unit 1" (with AS or A2 beside it) or "P1" in Maths, with its
+            # name under that. How much of it is done fills in under the figures (js/units.js).
             b.append('                <article class="up-unit ctl-panel">\n')
             b.append('                    <span class="ctl-frame" aria-hidden="true"></span>\n')
-            b.append('                    <h3><a href="%s">%s</a>%s</h3>\n' % (
+            b.append('                    <h3><a href="%s">%s<span class="up-sr">:</span></a>%s</h3>\n' % (
                 e(u.slug), e(u.short), (' <span class="up-level">%s</span>' % e(u.level)) if u.level else ''))
+            b.append('                    <p class="up-unit-name">%s</p>\n' % e(u.name))
             b.append('                    <dl class="up-unit-facts">%s%s%s</dl>\n' % (
                 stat(len(u.items), counted(len(u.items), 'question')), stat(n_points, counted(n_points, 'spec point')),
                 stat(len(u.papers), counted(len(u.papers), 'paper'))))
-            if span:
-                b.append('                    <p class="up-span">Papers from %s to %s</p>\n' % span)
+            b.append('                    <div class="up-unit-prog" data-unit-key="%s" hidden></div>\n' % e(u.key))
             b.append('                    <div class="up-unit-links">\n')
             b.append('                        %s\n' % button(u.slug, '%s topics and papers' % u.short, solid=True, arrow=True))
             b.append('                        %s\n' % button(qs(up + 'questions', s=s.key, unit=u.key), 'Practise questions', arrow=True))
@@ -553,12 +628,15 @@ def main():
     for s in subjects:
         changed += write('%s/index.html' % s.key, subject_page(s, v))
         total += 1
+        ids = collections.OrderedDict()
         for u in s.units:
             if not u.items:
                 print('  skipped %s %s: no questions' % (s.key, u.short))
                 continue
             changed += write('%s/%s.html' % (s.key, u.slug), unit_page(u, v))
+            ids[u.slug] = spec_ids(u)
             total += 1
+        changed += write('data/specids-%s.json' % s.key, json.dumps(ids, ensure_ascii=False, separators=(',', ':')) + '\n')
 
     home = io.open('index.html', encoding='utf-8', newline='').read()
     nl = '\r\n' if '\r\n' in home else '\n'

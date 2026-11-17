@@ -15,16 +15,17 @@
     <meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/control.css?v=20261114-d5">
-    <link rel="stylesheet" href="css/styles.css?v=20261114-d5">
-    <link rel="stylesheet" href="css/bank.css?v=20261114-d5">
-    <link rel="stylesheet" href="css/topicbank.css?v=20261115-w1">
-    <link rel="stylesheet" href="css/nav.css?v=20261114-d7">
-    <script src="js/theme.js?v=20261114-d7"></script>
+    <link rel="stylesheet" href="css/control.css?v=20261116-r1">
+    <link rel="stylesheet" href="css/styles.css?v=20261116-r1">
+    <link rel="stylesheet" href="css/bank.css?v=20261116-r1">
+    <link rel="stylesheet" href="css/topicbank.css?v=20261116-r1">
+    <link rel="stylesheet" href="css/ink.css?v=20261116-r1">
+    <link rel="stylesheet" href="css/nav.css?v=20261116-r1">
+    <script src="js/theme.js?v=20261116-r1"></script>
     <script src="js/motion.js?v=20261114-d5"></script>
     <script src="js/sitemap.js?v=20261105-4" defer></script>
-    <script src="js/nav.js?v=20261114-d7" defer></script>
-    <script src="js/control.js?v=20261114-d5" defer></script>
+    <script src="js/nav.js?v=20261116-r1" defer></script>
+    <script src="js/control.js?v=20261116-r1" defer></script>
 </head>
 <body class="bank topicbank" data-subject="physics">
     <main class="tb-main">
@@ -41,20 +42,13 @@
                 <kbd class="ctl-key is-hint" aria-hidden="true">E</kbd>
             </div>
             <h1 id="subject-title" class="tb-title">Question bank</h1>
-            <p id="subject-blurb" class="tb-lede"><span id="blurb-count">Loading the question bank.</span> Pick a topic or spec point to see its questions. Tick <em>Select for download</em> to save questions as a PDF, or open a whole topic as a <em>prebuilt topical paper</em>. Whole papers are on the <a id="papers-link" href="papers">past papers page</a>.</p>
+            <p id="subject-blurb" class="tb-lede"><span id="blurb-count">Loading the question bank.</span></p>
             <div id="views" class="ctl-tabs tb-views" role="group" aria-label="What to browse" hidden>
                 <span class="ctl-ink" aria-hidden="true"></span>
                 <button id="view-q" class="ctl-tab tb-view" type="button" aria-pressed="true">Practice questions</button>
+                <button id="view-due" class="ctl-tab tb-view" type="button" aria-pressed="false" hidden>Due for review <span id="due-n"></span></button>
                 <button id="view-p" class="ctl-tab tb-view tb-view-pb" type="button" aria-pressed="false">Prebuilt topical papers</button>
             </div>
-            <a id="pb-cta" class="tb-pb-cta" href="questions?view=papers" hidden>
-                <span class="tb-pb-cta-icon" aria-hidden="true"><svg class="ctl-icon" viewBox="0 0 20 20"><path d="M10 3.5v9m0 0-3.5-3.5M10 12.5l3.5-3.5M4.5 16h11"/></svg></span>
-                <span class="tb-pb-cta-text">
-                    <strong>Prebuilt topical papers, ready to download</strong>
-                    <small id="pb-cta-sub">Every topic as a ready-made PDF of its questions, with a matching mark scheme PDF.</small>
-                </span>
-                <span class="tb-pb-cta-go">Open the PDFs</span>
-            </a>
         </section>
         <div id="loading" class="tb-status tb-loading" role="status"><span class="tb-loading-bar" aria-hidden="true"></span>Loading questions…</div>
         <p id="soon" class="tb-status" hidden></p>
@@ -79,14 +73,23 @@
                     </div>
                     <p class="tb-tree-key"><span class="is-fine">Tick to combine topics and spec points, or click a name for just that one.</span><span class="is-touch">Tick to combine topics and spec points, or tap a name for just that one.</span></p>
                     <div id="tree" class="tb-tree"></div>
-                    <button id="side-pb" class="tb-side-pb" type="button" hidden>
-                        <svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9m0 0-3.5-3.5M10 12.5l3.5-3.5M4.5 16h11"/></svg>
-                        <span><strong>Prebuilt topical papers</strong><small>Whole topics as ready-made PDFs, with mark schemes</small></span>
-                    </button>
                     <button id="topics-done" class="ctl-btn ctl-btn-solid tb-topics-done" type="button">Show the questions</button>
                 </aside>
 
                 <section id="work" class="tb-content ctl-in" aria-labelledby="point-name" tabindex="-1">
+                    <div id="mockbar" class="tb-mock" role="region" aria-label="Mock paper timer" hidden>
+                        <div class="tb-mock-row">
+                            <p class="tb-mock-what"><b id="mock-title"></b><span id="mock-facts"></span></p>
+                            <p class="tb-mock-time"><span id="mock-left" class="tb-mock-left">0:00</span> <span id="mock-state" class="tb-mock-state">left</span></p>
+                            <div class="tb-mock-actions">
+                                <button id="mock-run" class="ctl-btn ctl-btn-solid" type="button">Start the timer</button>
+                                <button id="mock-finish" class="ctl-btn" type="button">Finish</button>
+                                <a id="mock-leave" class="ctl-btn" href="questions">Leave the mock</a>
+                            </div>
+                        </div>
+                        <div id="mock-meter" class="ctl-meter tb-mock-meter" aria-hidden="true"><span></span></div>
+                        <p id="mock-note" class="tb-mock-note" hidden></p>
+                    </div>
                     <div id="resume" class="tb-resume" hidden>
                         <p id="resume-text"></p>
                         <div class="tb-resume-actions">
@@ -169,6 +172,7 @@
                                 <option value="todo">Not done yet</option>
                                 <option value="done">Done</option>
                                 <option value="later">Review later</option>
+                                <option value="due" hidden>Due for review today</option>
                                 <option value="sel">Selected for download</option>
                             </select>
                         </label>
@@ -199,28 +203,42 @@
                 </aside>
             </div>
 
-            <div class="tb-dl" role="region" aria-label="Download selected questions, and whiteboard mode">
-                <p id="dl-count" class="tb-dl-count" aria-live="polite"></p>
+            <div class="tb-dl is-empty" role="region" aria-label="Answer spaces, whiteboard mode and downloads">
+                <!-- The download row: hidden until a question is selected, then it slides in. -->
+                <div id="dl-sel" class="tb-dl-sel" hidden>
+                    <p id="dl-count" class="tb-dl-count"></p>
+                    <div class="tb-dl-actions">
+                        <button id="dl-clear" class="ctl-btn" type="button">Clear</button>
+                        <button id="dl-pdf" class="ctl-btn" type="button" hidden>Prebuilt PDF instead</button>
+                        <button id="dl-qp" class="ctl-btn ctl-btn-solid tb-dl-btn" type="button" title="The selected questions as a PDF">Download QP</button>
+                        <button id="dl-ms" class="ctl-btn ctl-btn-solid tb-dl-btn" type="button" title="What the mark scheme rewards for each selected question, as a PDF">Download MS</button>
+                    </div>
+                </div>
                 <div class="tb-dl-mid">
-                <button id="ink-btn" class="tb-ink-btn" type="button" aria-pressed="true" title="Show or hide the answer space under each question (W)">
+                <button id="dl-all" class="ctl-btn tb-all-btn" type="button" title="Select every question in the list, to download them as a PDF"><span class="tb-all-long">Select all</span><span class="tb-all-short">All</span></button>
+                <button id="ink-btn" class="ctl-btn tb-ink-btn" type="button" aria-pressed="true" title="Show or hide the answer space under each question (W)">
                     <svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 16 1-4 8.5-8.5a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8 15z"/><path d="m12 5 3 3"/></svg>
-                    <span class="tb-ink-t">Answer spaces</span>
+                    <span class="tb-ink-t">Answer spaces</span><span class="tb-ink-short">Spaces</span>
                     <span class="tb-ink-state">On</span>
                 </button>
-                <button id="focus-btn" class="tb-focus-btn" type="button" aria-pressed="false" title="Only the questions, their answer spaces and their mark schemes, and write anywhere on the screen (F)">
+                <button id="focus-btn" class="ctl-btn tb-focus-btn" type="button" aria-pressed="false" title="Only the questions, their answer spaces and their mark schemes, and write anywhere on the screen (F)">
                     <svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10.5"/><path d="M5.5 10.5c1.4-3.2 2.8-3.2 3.8-.6s2.6 2.6 4-.9M7 17.5l3-3.5 3 3.5"/></svg>
                     <span class="tb-focus-t">Whiteboard mode</span>
                     <kbd class="ctl-key is-hint" aria-hidden="true">F</kbd>
                 </button>
                 </div>
                 <div id="dl-ready" class="tb-dl-ready" aria-live="polite" hidden></div>
-                <div class="tb-dl-actions">
-                    <button id="dl-all" class="ctl-btn" type="button">Select all shown</button>
-                    <button id="dl-clear" class="ctl-btn" type="button">Clear</button>
-                    <button id="dl-qp" class="ctl-btn ctl-btn-solid tb-dl-btn" type="button" title="The selected questions as a PDF">Download QP</button>
-                    <button id="dl-ms" class="ctl-btn ctl-btn-solid tb-dl-btn" type="button" title="What the mark scheme rewards for each selected question, as a PDF">Download MS</button>
-                </div>
+                <p class="tb-sr" id="dl-say" aria-live="polite"></p>
             </div>
+            <!-- Edge tabs: the spec points and the filters when they are sheets off the side of a wide screen. -->
+            <button id="side-tab" class="tb-tab tb-tab-l" type="button" aria-controls="sidebar" hidden>
+                <svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+                <span>Spec points</span>
+            </button>
+            <button id="filters-tab" class="tb-tab tb-tab-r" type="button" aria-controls="filters">
+                <svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>
+                <span>Filters</span>
+            </button>
             <div class="tb-scrim" hidden></div>
             <button id="focus-left" class="tb-edge tb-edge-l" type="button" hidden aria-label="Leave whiteboard mode: bring back the spec points and filters">
                 <svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
@@ -235,7 +253,7 @@
         <section id="prebuilt" class="tb-prebuilt" aria-labelledby="pb-title" hidden>
             <header class="pb-head">
                 <h2 id="pb-title" class="tb-pb-title">Prebuilt topical papers</h2>
-                <p id="pb-blurb" class="pb-blurb">Every topic as one ready-made PDF: all of its past-paper questions, or all of its mark schemes. They open in your browser to read; save or print from there.</p>
+                <p id="pb-blurb" class="pb-blurb">Every topic as one ready-made PDF: all of its past-paper questions, or all of its mark schemes. They open in your browser to read; save or print from there. For a whole exam, <a id="pb-mock" class="pb-mock" href="papers#mock">make a mock paper</a>.</p>
                 <div class="pb-tools">
                     <label class="pb-find"><span class="tb-sr">Find a topic</span>
                         <input id="pb-find" class="ctl-field" type="search" placeholder="Find a topic or unit, for example “Mechanics”" autocomplete="off">
@@ -258,7 +276,7 @@
             <div><dt><kbd class="ctl-key">M</kbd></dt><dd>Show or hide the mark scheme</dd></div>
             <div><dt><kbd class="ctl-key">F</kbd></dt><dd>Whiteboard mode on or off (Escape leaves it)</dd></div>
             <div><dt><kbd class="ctl-key">B</kbd></dt><dd>Whiteboard: pen or pointer</dd></div>
-            <div><dt><kbd class="ctl-key">Ctrl</kbd> <kbd class="ctl-key">Z</kbd></dt><dd>Whiteboard: undo (Ctrl Y redoes)</dd></div>
+            <div><dt><kbd class="ctl-key">Ctrl</kbd> <kbd class="ctl-key">Z</kbd></dt><dd>Undo the last writing (Ctrl Y redoes)</dd></div>
             <div><dt><kbd class="ctl-key">W</kbd></dt><dd>Answer spaces on or off</dd></div>
             <div><dt><kbd class="ctl-key">Q</kbd> <kbd class="ctl-key">E</kbd></dt><dd>Previous and next subject</dd></div>
             <div><dt><kbd class="ctl-key">[</kbd> <kbd class="ctl-key">]</kbd></dt><dd>Previous and next unit</dd></div>
@@ -268,8 +286,19 @@
         <p>They work on the question with the corner marks; <kbd class="ctl-key">J</kbd> picks the first one on screen. They are switched off while you type in the search box.</p>
         <form method="dialog"><button class="ctl-btn ctl-btn-solid" type="submit">Close</button></form>
     </dialog>
-    <script src="js/ink.js?v=20261115-w1"></script>
-    <script src="js/board.js?v=20261115-w1"></script>
-    <script src="js/topicbank.js?v=20261115-w1"></script>
+    <!-- A question picture or mark scheme, full screen on a white sheet (js/topicbank.js openZoom). -->
+    <dialog id="zoom" class="tb-zoom" aria-labelledby="zoom-title">
+        <div class="tb-zoom-head">
+            <h2 id="zoom-title" class="tb-zoom-title"></h2>
+            <p class="tb-zoom-hint"><span class="is-fine">Ctrl and scroll to zoom</span><span class="is-touch">Pinch to zoom</span></p>
+            <button class="tb-zoom-x" type="button" aria-label="Close">
+                <svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+            </button>
+        </div>
+        <div class="tb-zoom-body"><div class="tb-zoom-sheet"></div></div>
+    </dialog>
+    <script src="js/ink.js?v=20261116-r1"></script>
+    <script src="js/board.js?v=20261116-r1"></script>
+    <script src="js/topicbank.js?v=20261116-r1"></script>
 </body>
 </html>

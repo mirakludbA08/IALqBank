@@ -1,4 +1,5 @@
-/* IAL Prep landing page: "Pick up where you left off" and each subject's progress.
+/* IAL Prep landing page: "Pick up where you left off", the questions due for review today and
+   each subject's progress.
    Both come from this browser's storage, written by the question bank (js/topicbank.js):
    ialqb_last is the last topic and question used, ialqb_tb_done_<subject> the questions
    marked done and ialqb_tb_total_<subject> how many questions the subject has. */
@@ -42,6 +43,35 @@
     const box = document.getElementById('resume');
     box.dataset.subject = last.s;    // the subject's accent (css/control.css)
     box.hidden = false;
+    // The bar's own Continue button would go to the same place: it steps aside here (css/nav.css).
+    document.body.classList.add('has-resume');
+  }
+
+  /* Due for review today: the question bank keeps each subject's review queue in
+     ialqb_review_<subject> as {"<item id>": {"due": "YYYY-MM-DD", "step": 0..4}}; a question is due
+     on or after its date. One line per subject with any due, to that subject's due questions. */
+  function due() {
+    const d = new Date();
+    const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const list = document.getElementById('due-list');
+    if (!list) return;
+    let any = false;
+    Object.keys(LABELS).forEach((s) => {
+      const queue = read('ialqb_review_' + s);
+      if (!queue || typeof queue !== 'object') return;
+      const n = Object.keys(queue).filter((id) => queue[id] && typeof queue[id].due === 'string' && queue[id].due <= today).length;
+      if (!n) return;
+      any = true;
+      const li = el('li');
+      li.dataset.subject = s;    // the subject's accent
+      const a = el('a', 'due-row');
+      a.href = 'questions?s=' + s + '&due=1';
+      a.append(el('span', 'due-s', LABELS[s]), el('span', 'due-n', n.toLocaleString() + (n === 1 ? ' question' : ' questions')));
+      a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5m0 0-5-5m5 5-5 5"/></svg>');
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    if (any) document.getElementById('due').hidden = false;
   }
 
   // Questions done in each subject, on its card: the count, its share and a thin bar that fills.
@@ -72,5 +102,6 @@
   }
 
   resume();
+  due();
   progress();
 })();

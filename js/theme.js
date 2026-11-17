@@ -61,32 +61,81 @@
 (function () {
   'use strict';
 
-  // Dark is the site's look; light mode is the reader's choice, kept in localStorage. The switch
-  // is the "Light mode" / "Dark mode" button in the top bar (js/nav.js).
+  // Dark is the site's look; light mode is the reader's choice, kept in localStorage
+  // (ialqb_theme: 'dark', 'light', or 'system' to follow the device, live). The top bar's
+  // "Light mode" / "Dark mode" button (js/nav.js) always switches to a plain light or dark;
+  // Settings (js/settings.js) can also choose 'system'.
+  // Text size (ialqb_textsize: 'normal' or 'large') is html[data-textsize="large"], set here before
+  // the page is drawn; each page's stylesheet makes its reading text larger under it.
   const KEY = 'ialqb_theme';
+  const KEY_TEXT = 'ialqb_textsize';
   const root = document.documentElement;
   const listeners = [];
+  const device = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  let chosen = null;      // the choice made on this page, if storage is blocked
 
-  function saved() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  const pref = () => { const v = chosen || read(KEY); return v === 'light' || v === 'system' ? v : 'dark'; };
+  const resolve = (p) => (p === 'system' ? (device && device.matches ? 'light' : 'dark') : p);
+
+  // Draws the page in the theme chosen; tells the listeners when it changed (or always, if asked).
+  function apply(always) {
+    const theme = resolve(pref());
+    const changed = root.dataset.theme !== theme;
+    root.dataset.theme = theme;
+    if (changed || always) listeners.forEach((f) => f(theme));
+  }
+  function applyText() {
+    if (read(KEY_TEXT) === 'large') root.dataset.textsize = 'large';
+    else delete root.dataset.textsize;
   }
 
-  function apply(theme) {
-    root.dataset.theme = theme === 'light' ? 'light' : 'dark';
-    listeners.forEach((f) => f(root.dataset.theme));
-  }
+  root.dataset.theme = resolve(pref());
+  applyText();
 
-  apply(saved() || 'dark');
+  // The device's own setting changes (at sunset, say): follow it while 'system' is chosen.
+  const onDevice = () => { if (pref() === 'system') apply(); };
+  if (device && device.addEventListener) device.addEventListener('change', onDevice);
+  else if (device && device.addListener) device.addListener(onDevice);
+  // A setting changed on this page (js/settings.js sends 'ialqb:settings') or in another tab.
+  const onSetting = (key) => {
+    if (key === KEY || key == null) { chosen = null; apply(); }
+    if (key === KEY_TEXT || key == null) applyText();
+  };
+  window.addEventListener('ialqb:settings', (e) => onSetting(e.detail ? e.detail.key : null));
+  window.addEventListener('storage', (e) => onSetting(e.key));
 
   window.IALQB_THEME = {
-    get: () => root.dataset.theme,
+    get: () => root.dataset.theme,          // the theme showing: 'light' or 'dark'
+    pref: pref,                             // the choice saved: 'dark', 'light' or 'system'
     set(theme) {
-      try { localStorage.setItem(KEY, theme); } catch (e) { /* storage blocked: the switch still works on this page */ }
-      apply(theme);
+      const v = theme === 'light' || theme === 'system' ? theme : 'dark';
+      try { localStorage.setItem(KEY, v); chosen = null; } catch (e) { chosen = v; /* storage blocked: the choice lasts on this page */ }
+      apply(true);
     },
     toggle() { this.set(root.dataset.theme === 'light' ? 'dark' : 'light'); },
-    onChange(f) { listeners.push(f); }
+    onChange(f) { listeners.push(f); },
+    textSize: () => (read(KEY_TEXT) === 'large' ? 'large' : 'normal'),
+    setTextSize(v) {
+      try { if (v === 'large') localStorage.setItem(KEY_TEXT, 'large'); else localStorage.setItem(KEY_TEXT, 'normal'); } catch (e) { /* storage blocked */ }
+      if (v === 'large') root.dataset.textsize = 'large'; else delete root.dataset.textsize;
+    }
   };
+})();
+
+/* The entrance plays once a visit: the typed-in title and the blocks drawing in come only on the
+   first page opened in this tab; later pages just slide in (css/control.css). html.ctl-again marks
+   a later page, and window.IALQB_ENTRANCE says whether this page plays it (js/control.js). */
+(function () {
+  let first = true;
+  try {
+    first = !sessionStorage.getItem('ialqb_entered');
+    sessionStorage.setItem('ialqb_entered', '1');
+  } catch (e) { /* storage blocked: every page plays it, as before */ }
+  window.IALQB_ENTRANCE = first;
+  if (!first) document.documentElement.classList.add('ctl-again');
 })();
 
 /* Notes pages: a topics sidebar the reader hid (its Hide button, js/script.js) stays hidden. It is

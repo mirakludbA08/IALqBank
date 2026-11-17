@@ -725,7 +725,13 @@
       input.max = c.max == null ? 1 : c.max;
       input.step = c.step == null ? 'any' : c.step;
       input.value = c.value == null ? input.min : c.value;
-      const show = (v) => { out.textContent = (c.format ? c.format(v) : fmt(v, c.sig || 3)) + (c.unit ? ' ' + c.unit : ''); };
+      // The line fills in the subject colour up to the handle (--fill, css/styles.css).
+      const fill = () => {
+        const lo = parseFloat(input.min), hi = parseFloat(input.max);
+        const f = hi > lo ? (parseFloat(input.value) - lo) / (hi - lo) : 0;
+        input.style.setProperty('--fill', (Math.min(1, Math.max(0, f)) * 100).toFixed(2) + '%');
+      };
+      const show = (v) => { out.textContent = (c.format ? c.format(v) : fmt(v, c.sig || 3)) + (c.unit ? ' ' + c.unit : ''); fill(); };
       s.p[c.key] = parseFloat(input.value);
       show(s.p[c.key]);
       input.addEventListener('input', () => {

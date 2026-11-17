@@ -93,23 +93,27 @@
       nav.appendChild(group);
     });
 
-    // Mobile toggle + scrim
-    const ICON_LIST = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg>';
-    const ICON_CLOSE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>';
-    const toggle = el('button', 'menu-toggle', ICON_LIST + '<span>Topics</span>');
-    toggle.type = 'button';
-    toggle.setAttribute('aria-controls', 'site-nav');
-    toggle.setAttribute('aria-expanded', 'false');
+    // The Topics bar under the site's bar (styles.css shows it at 900px and under, and on wide
+    // screens once the reader has hidden the sidebar). It names the section being read; on narrow
+    // screens it opens the sidebar as a drawer, on wide ones it brings the hidden sidebar back.
+    // Its icon is a side panel, not the three lines of the site's Menu button.
+    const ICON_PANEL = '<svg class="notes-topicbar-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.75 3.75h14.5v12.5H2.75zM7.75 3.75v12.5M4.6 7h1.3M4.6 10h1.3"/></svg>';
+    const CHEV = '<svg class="notes-topicbar-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const bar = el('button', 'notes-topicbar', ICON_PANEL + '<span class="notes-topicbar-label">Topics</span><span class="notes-topicbar-now"></span>' + CHEV);
+    bar.type = 'button';
+    bar.setAttribute('aria-controls', 'site-nav');
+    bar.setAttribute('aria-expanded', 'false');
+    topicBar = bar;
+    setNow(null);
     const scrim = el('div', 'nav-scrim');
     const setOpen = (open) => {
       document.body.classList.toggle('nav-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.innerHTML = open ? ICON_CLOSE + '<span>Close</span>' : ICON_LIST + '<span>Topics</span>';
+      bar.setAttribute('aria-expanded', String(open));
     };
     // Wide screens: the Hide button at the top of the sidebar puts it away so the notes get the
-    // whole width, and the Topics button brings it back. Remembered in this browser; js/theme.js
-    // applies it in <head> so the page is drawn that way from the start. (Phones keep the sidebar
-    // behind the Topics button as before.)
+    // whole width, and the Topics bar brings it back. Remembered in this browser; js/theme.js
+    // applies it in <head> so the page is drawn that way from the start. (Narrow screens keep the
+    // sidebar behind the Topics bar.)
     const KEY_HIDDEN = 'ialqb_notes_nav_hidden';
     const wide = window.matchMedia('(min-width: 901px)');
     const hide = el('button', 'nav-hide', '<span aria-hidden="true">«</span> Hide');
@@ -122,21 +126,37 @@
       document.documentElement.classList.toggle('notes-nav-hidden', on);
       try { localStorage.setItem(KEY_HIDDEN, on ? '1' : ''); } catch (e) { /* storage blocked: lasts until the page is left */ }
       // Keyboard users carry on from the button that does the opposite.
-      (on ? toggle : hide).focus({ preventScroll: true });
+      (on ? bar : hide).focus({ preventScroll: true });
     };
     hide.addEventListener('click', () => setHidden(true));
 
-    toggle.addEventListener('click', () => {
-      if (wide.matches) setHidden(false);
-      else setOpen(!document.body.classList.contains('nav-open'));
+    bar.addEventListener('click', () => {
+      if (wide.matches) { setHidden(false); return; }
+      const open = !document.body.classList.contains('nav-open');
+      setOpen(open);
+      // Opened: the list starts at the section being read, and the keyboard carries on from there.
+      if (!open) return;
+      const at = nav.querySelector('.nav-sections a.current') || nav.querySelector('a.active') || nav.querySelector('a');
+      if (at) {
+        nav.scrollTop += at.getBoundingClientRect().top - nav.getBoundingClientRect().top - nav.clientHeight / 3;
+        // The sidebar may still be turning visible (a short transition): if so, try again a moment later.
+        at.focus({ preventScroll: true });
+        if (document.activeElement !== at) setTimeout(() => at.focus({ preventScroll: true }), 60);
+      }
     });
     scrim.addEventListener('click', () => setOpen(false));
     nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-    document.body.append(toggle, scrim);
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !document.body.classList.contains('nav-open')) return;
+      setOpen(false);
+      if (!wide.matches) bar.focus({ preventScroll: true });
+    });
+    document.body.append(scrim);
+    const main = document.querySelector('main.content');
+    if (main) main.before(bar); else document.body.prepend(bar);
 
     const active = nav.querySelector('a.active');
-    if (active) nav.scrollTop = Math.max(0, active.offsetTop - nav.clientHeight / 2);
+    if (active) nav.scrollTop = Math.max(0, active.getBoundingClientRect().top - nav.getBoundingClientRect().top - nav.clientHeight / 2);
   }
 
   /* ---------- Each page's sections, as a drop-down in the sidebar ----------
@@ -248,16 +268,41 @@
 
     const links = Array.from(sub.querySelectorAll('a'));
     let ticking = false;
+    let shown = null;
     const mark = () => {
       ticking = false;
-      let at = 0;
-      heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) at = i; });
-      links.forEach((a, i) => a.classList.toggle('current', i === at));
+      // A heading counts as reached once it is near the top, under the site's bar (and the
+      // Topics bar on narrow screens).
+      const line = readLine();
+      let at = -1;
+      heads.forEach((h, i) => { if (h.getBoundingClientRect().top < line) at = i; });
+      links.forEach((a, i) => a.classList.toggle('current', i === Math.max(at, 0)));
+      if (at !== shown) { shown = at; setNow(at < 0 ? null : heads[at]); }
     };
     window.addEventListener('scroll', () => {
       if (!ticking) { ticking = true; requestAnimationFrame(mark); }
     }, { passive: true });
     mark();
+  }
+
+  /* ---------- The Topics bar's words: the section being read ---------- */
+  let topicBar = null;
+  function setNow(head) {
+    const now = topicBar && topicBar.querySelector('.notes-topicbar-now');
+    if (!now) return;
+    now.innerHTML = '';
+    let code = '';
+    let words = current ? current.title : document.title.replace(/ · .*$/, '');
+    if (head) [words, code] = headParts(head);
+    if (code) now.appendChild(el('span', 'notes-topicbar-code')).textContent = code;
+    now.appendChild(el('span', 'notes-topicbar-words')).textContent = words;
+    topicBar.setAttribute('aria-label', 'Topics. Now reading: ' + (code ? code + ' ' : '') + words);
+  }
+  // How far down the window a heading must come to count as the one being read.
+  function readLine() {
+    const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-nav-h')) || 58;
+    const barH = topicBar && topicBar.offsetParent ? topicBar.offsetHeight : 0;
+    return navH + barH + 40;
   }
 
   /* ---------- Topic chips, prev/next ---------- */
@@ -269,7 +314,7 @@
   // left out, so "<small>Spec</small>1.4 Water" reads "1.4 Water".
   function headText(h) {
     const c = h.cloneNode(true);
-    c.querySelectorAll('.spec-badge small').forEach((s) => s.remove());
+    c.querySelectorAll('.spec-badge small, .sp-qlink').forEach((s) => s.remove());
     c.querySelectorAll('.spec-badge').forEach((b) => b.append(' '));
     return c.textContent.replace(/\s+/g, ' ').trim();
   }
@@ -286,7 +331,7 @@
     const badge = h.querySelector('.spec-badge');
     if (!badge) return [headText(h), ''];
     const c = h.cloneNode(true);
-    c.querySelector('.spec-badge').remove();
+    c.querySelectorAll('.spec-badge, .sp-qlink').forEach((s) => s.remove());
     return [c.textContent.replace(/\s+/g, ' ').trim(), specCode(badge)];
   }
 
@@ -302,17 +347,48 @@
     h.classList.add('has-code');
   }
 
+  /* ---------- The trail at the top, and the Unit pages ----------
+     IAL Prep / Physics / Unit 1 / Motion. The Units link to the subject's Unit pages
+     (physics/unit-1, written by tools/build-unit-pages.py); "Units 3 & 6" is two links. */
+  const SUBJECT = window.NOTES_SUBJECT || 'physics';
+  const subjectLabel = () => (window.IALQB_SITE && window.IALQB_SITE[SUBJECT] && window.IALQB_SITE[SUBJECT].label) ||
+    SUBJECT[0].toUpperCase() + SUBJECT.slice(1);
+  const unitLinks = (g) => (g.unit.match(/\d+/g) || []).map((n) => '<a class="chip-link" href="' +
+    clean(new URL(SUBJECT + '/unit-' + n + '.html', ROOT).href) + '">Unit ' + n + '</a>');
+  function buildCrumbs(page) {
+    if (!page || page.querySelector('.notes-crumbs')) return;
+    const sep = '<span class="crumb-sep" aria-hidden="true">/</span>';
+    const nav = el('nav', 'notes-crumbs ctl-in');
+    nav.setAttribute('aria-label', 'Breadcrumb');
+    let html = '<a href="' + clean(new URL('index.html', ROOT).href) + '">IAL Prep</a>' + sep +
+      '<a href="' + clean(new URL(SUBJECT + '/index.html', ROOT).href) + '">' + subjectLabel() + '</a>' + sep;
+    if (current) {
+      const units = unitLinks(current.group).map((a) => a.replace(' class="chip-link"', ''));
+      if (units.length) html += units.join(' <span class="crumb-and">&amp;</span> ') + sep;
+      html += '<span aria-current="page"></span>';
+    } else {
+      html += '<span aria-current="page">Notes</span>';
+    }
+    nav.innerHTML = html;
+    if (current) nav.querySelector('[aria-current]').textContent = current.title;
+    page.prepend(nav);
+  }
+
   function buildTopicChrome() {
     const page = document.querySelector('.content .page') || document.querySelector('.content');
-    if (!page || !current) return;
+    if (!page) return;
+    buildCrumbs(page);
+    if (!current) return;
     const title = page.querySelector('.main-title');
 
     if (!page.querySelector('.topic-meta') && title) {
-      // Plain facts side by side (the gaps come from the layout): level, Unit, paper code, Unit name.
+      // Plain facts side by side (the gaps come from the layout): level, Unit (a link to the
+      // Unit's page), paper code, Unit name.
+      const units = unitLinks(current.group);
       const meta = el('div', 'topic-meta ctl-in');
       meta.innerHTML =
         '<span class="chip ' + levelClass(current.group.level) + '"><b>' + current.group.level + '</b></span>' +
-        '<span class="chip">' + current.group.unit + '</span>' +
+        '<span class="chip">' + (units.length ? units.join(' &amp; ') : current.group.unit) + '</span>' +
         '<span class="chip">' + current.group.code + '</span>' +
         '<span class="chip">' + current.group.name + '</span>';
       title.before(meta);
@@ -346,6 +422,7 @@
     const oldToc = page.querySelector('nav.toc');
     if (oldToc) oldToc.remove();
     buildSectionMenu(heads);
+    addQuestionLinks(heads);
 
     const i = flat.indexOf(current);
     const prev = flat[i - 1];
@@ -359,6 +436,47 @@
     pn.innerHTML =
       (prev ? '<a class="prev" href="' + href(prev.file) + '"><small>‹ Previous</small><strong>' + prev.title + '</strong></a>' : '') +
       (next ? '<a class="next" href="' + href(next.file) + '"><small>Next ›</small><strong>' + next.title + '</strong></a>' : '');
+  }
+
+  /* ---------- Each spec point's questions in the bank ----------
+     "41 questions →" at the right of a spec point's heading opens that spec point in the
+     question bank (questions?s=<subject>&code=<code>). The counts come from the small
+     data/notes-links-<subject>.json (tools/build-notes-links.py), never from the bank's own
+     multi-MB files. They follow the bank's choice of past papers, AI practice or both. */
+  function bankCode(shown, links) {
+    const cp = /^CP\d+/.exec(shown);
+    if (cp) return (links.cp || {})[cp[0]] || null;
+    if (SUBJECT === 'physics') return /^S\d+$/.test(shown) ? shown : null;
+    const prefix = { chemistry: 'C', biology: 'B' }[SUBJECT];
+    return prefix && /^\d+\.\d+$/.test(shown) ? prefix + shown : null;
+  }
+  function addQuestionLinks(heads) {
+    const spec = heads.filter((h) => h.querySelector(':scope > .spec-badge'));
+    if (!spec.length || location.protocol === 'file:') return;   // the PDF builder opens files
+    fetch(new URL('data/notes-links-' + SUBJECT + '.json', ROOT).href, { cache: 'no-cache' })   // rebuilt with the bank
+      .then((r) => (r.ok ? r.json() : null))
+      .then((links) => {
+        if (!links || !links.codes) return;
+        let source = '';
+        try { source = localStorage.getItem('ialqb_tb_source') || ''; } catch (e) { /* storage blocked: both */ }
+        spec.forEach((h) => {
+          if (h.querySelector('.sp-qlink')) return;
+          const shown = specCode(h.querySelector(':scope > .spec-badge'));
+          const code = bankCode(shown, links);
+          const c = code && links.codes[code];
+          if (!c) return;
+          const n = source === 'past' ? c[0] : source === 'ai' ? c[1] : c[0] + c[1];
+          if (!n) return;
+          const words = n + (n === 1 ? ' question' : ' questions');
+          const a = el('a', 'sp-qlink');
+          a.href = new URL('questions?s=' + SUBJECT + '&code=' + encodeURIComponent(code), ROOT).href;
+          a.innerHTML = '<span></span><span class="sp-qlink-arrow" aria-hidden="true">→</span>';
+          a.firstChild.textContent = words;
+          a.setAttribute('aria-label', words + ' on ' + shown + ' in the question bank');
+          h.appendChild(a);
+        });
+      })
+      .catch(() => { /* no counts: the headings stay as they are */ });
   }
 
   /* ---------- A whole unit's notes as one PDF ----------

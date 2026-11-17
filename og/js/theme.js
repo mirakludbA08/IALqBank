@@ -71,7 +71,8 @@
   };
 
   function saved() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    // The newer Settings page can also store 'system' (follow the device): treat it as no choice.
+    try { const v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : null; } catch (e) { return null; }
   }
 
   function current() {

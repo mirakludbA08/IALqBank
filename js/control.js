@@ -6,7 +6,7 @@
      seal(subject)                    draws the subject's seal behind the page
      leave(dir) / enter()             the slide out and in of a change of subject inside a page
    Each page also gets its seal and a Back to top button, and the blocks it marks .ctl-in draw in
-   as it comes up.
+   as it comes up: on the first page of a visit only (js/theme.js), as do titles typed in then.
    Load with defer on every page. */
 (function () {
   'use strict';
@@ -38,12 +38,19 @@
      The full text sits in a hidden copy for screen readers; the letters not yet typed keep their
      place, so nothing below moves. */
   const typing = new WeakMap();
+  // The entrance plays once a visit (js/theme.js): on a later page a title typed in as the page
+  // comes up just shows. Words typed in after the reader has done something still type.
+  const entrance = window.IALQB_ENTRANCE !== false;
+  let acted = false;
+  const act = () => { acted = true; };
+  ['pointerdown', 'keydown'].forEach((t) => window.addEventListener(t, act, { capture: true, passive: true, once: true }));
   function typeIn(node, text, delay) {
     if (!node) return;
     const old = typing.get(node);
     if (old) { cancelAnimationFrame(old.raf); clearTimeout(old.t); }
     node.textContent = text;
     if (reduce.matches || !text) return;
+    if (!entrance && !acted && node.closest && node.closest('h1')) return;
     const sr = el('span', 'ctl-sr', text);
     const vis = el('span', 'ctl-typing');
     vis.setAttribute('aria-hidden', 'true');
@@ -143,8 +150,11 @@
       '<g transform="translate(-95,95) scale(0.62) translate(306,306)" stroke-width="9">' + glyph('biology') + '</g>' +
       '<g transform="translate(95,95) scale(0.62) translate(306,306)" stroke-width="9">' + glyph('maths') + '</g>';
   }
+  let sealNow = null;
   function seal(subject) {
     const s = SEAL[subject] ? subject : 'home';
+    if (sealHost && s === sealNow) return;     // already this subject's seal
+    sealNow = s;
     if (!sealHost) {
       sealHost = el('div', 'ctl-seal');
       sealHost.setAttribute('aria-hidden', 'true');
@@ -190,18 +200,20 @@
   }
 
   /* ---------- The page coming up ---------- */
+  // A page that takes its subject from the address (?s=biology: the question bank, past papers and
+  // study report) may not have set it on the body yet when this runs, so the address comes first.
   function pageSubject() {
-    const b = document.body.dataset.subject || document.documentElement.dataset.subject || window.NOTES_SUBJECT;
-    if (SUBJECTS.includes(b)) return b;
     const s = new URLSearchParams(location.search).get('s');
-    return SUBJECTS.includes(s) ? s : 'home';
+    if (SUBJECTS.includes(s)) return s;
+    const b = document.body.dataset.subject || document.documentElement.dataset.subject || window.NOTES_SUBJECT;
+    return SUBJECTS.includes(b) ? b : 'home';
   }
   function boot() {
     seal(pageSubject());
     const blocks = document.querySelectorAll('.ctl-in');
     blocks.forEach((b, i) => { if (!b.style.getPropertyValue('--n')) b.style.setProperty('--n', i); });
     document.querySelectorAll('.ctl-shift').forEach((b, i) => { if (!b.style.getPropertyValue('--n')) b.style.setProperty('--n', i); });
-    if (blocks.length && !reduce.matches) {
+    if (blocks.length && !reduce.matches && entrance) {
       document.body.classList.add('ctl-boot');
       setTimeout(() => document.body.classList.remove('ctl-boot'), 1000);
     }
@@ -255,6 +267,6 @@
     });
   }
 
-  window.CTL = { typeIn: typeIn, toast: toast, placeInk: placeInk, seal: seal, leave: leave, enter: enter, reduce: reduce, pageSubject: pageSubject };
+  window.CTL = { typeIn: typeIn, toast: toast, placeInk: placeInk, seal: seal, leave: leave, enter: enter, reduce: reduce, pageSubject: pageSubject, entrance: entrance };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
