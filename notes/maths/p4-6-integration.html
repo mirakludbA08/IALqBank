@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P4 Topic 6: Integration · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/p4-6-integration">
+<meta name="description" content="Edexcel IAL Maths P4 (WMA14) Topic 6, Integration, spec point by spec point: Volumes of revolution; Integration by substitution and by parts; Integration using partial fractions; Solving first-order differential equations by separating variables; Areas under parametric curves.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="P4 Topic 6: Integration · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths P4 (WMA14) Topic 6, Integration, spec point by spec point: Volumes of revolution; Integration by substitution and by parts; Integration using partial fractions; Solving first-order differential equations by separating variables; Areas under parametric curves.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/p4-6-integration">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Integration</h1>
+<p class="IntroductionText">P4 Topic 6, spec point by spec point (Integration). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="P4.6.1" id="sp-6-1"><span class="spec-badge"><small>Spec</small>6.1</span>Volumes of revolution</h2>
+<div class="callout spec">
+
+<p>Find the volume when a region is rotated \(2\pi\) about the \(x\)-axis, \(V = \pi\displaystyle\int y^2\,dx\), including from parametric equations.</p>
+</div>
+<h3 class="sub-title">Where the formula comes from</h3>
+<p class="explanation">Slice the solid into thin discs perpendicular to the \(x\)-axis. A disc at \(x\) has radius \(y\) and thickness \(dx\), so volume \(\pi y^2\,dx\). Adding them up:</p>
+<p class="eq-display">\[V = \pi\int_a^b y^2\,dx\]</p>
+<p class="explanation"><b>Square \(y\) first, then integrate.</b> \(\int y^2\,dx\) is not \(\left(\int y\,dx\right)^2\).</p>
+<h3 class="sub-title">Parametric form</h3>
+<p class="explanation">Change the variable to \(t\): \(dx = \frac{dx}{dt}\,dt\), and use the \(t\) limits:</p>
+<p class="eq-display">\[V = \pi\int_{t_1}^{t_2} y^2\,\frac{dx}{dt}\,dt\]</p>
+<h3 class="sub-title">Composite solids</h3>
+<p class="explanation">A solid between two curves (a "hollow" solid) is the outer volume minus the inner. A cone or cylinder part can be found from its formula.</p>
+<div class="callout example"><h4>Cartesian</h4>
+
+<p>The region under \(y = 1 + \dfrac1x\) from \(x = 1\) to \(x = 2\) is rotated \(2\pi\) about the \(x\)-axis. Find the exact volume.</p><p>\(y^2 = 1 + \dfrac2x + \dfrac{1}{x^2}\).</p><p>\(V = \pi\Big[x + 2\ln x - \dfrac1x\Big]_1^2 = \pi\left[\left(2 + 2\ln 2 - \tfrac12\right) - (1 + 0 - 1)\right] = \pi\left(\tfrac32 + 2\ln 2\right)\).</p>
+</div>
+<div class="callout example"><h4>parametric</h4>
+
+<p>\(x = 3t^2\), \(y = 2t\) for \(0 \leqslant t \leqslant 1\). Find the volume when the region under the curve is rotated about the \(x\)-axis.</p><p>\(V = \pi\displaystyle\int_0^1 (2t)^2(6t)\,dt = 24\pi\int_0^1 t^3\,dt = 6\pi\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for \(\pi\int y^2\,dx\) with limits, M1 for integrating \(y^2\) to the right form, A1 correct, M1 for applying limits, A1 for the exact answer (WMA14 Oct 2022 Q5).</li>
+<li>When an earlier part gives \(\int y^2\,dx\), the volume is just \(\pi\) times it (WMA14A Jan 2026 Q6).</li>
+</ul>
+<p>Often asked as: exact volume of a paperweight, vase or doorknob made by rotating a curve, often combined with integration by parts or substitution (WMA14 Jun 2025 Q9).</p>
+</div>
+<div class="callout warn">
+
+<p>Forgetting \(\pi\), or squaring after integrating.</p><p>Using \(x\) limits with a \(t\) integral.</p>
+</div>
+<h2 class="section-title" data-code="P4.6.2" id="sp-6-2"><span class="spec-badge"><small>Spec</small>6.2</span>Integration by substitution and by parts</h2>
+<div class="callout spec">
+
+<p>Integrate by substitution and by parts, understanding them as the reverse of the chain rule and product rule; integrate \(\ln x\); use parts more than once.</p>
+</div>
+<h3 class="sub-title">Substitution: change the variable</h3>
+<ol class="key-concepts">
+<li>Choose \(u\) (usually given in harder cases). Find \(\frac{du}{dx}\) and write \(dx\) in terms of \(du\).</li>
+<li>Replace <b>every</b> \(x\) with \(u\): the integrand, the \(dx\), and the limits.</li>
+<li>Integrate in \(u\). For a definite integral use the new \(u\) limits; for an indefinite one, substitute back.</li>
+</ol>
+<p class="explanation"><b>Why it works:</b> it is the chain rule backwards. You undo the "inside function".</p>
+<h3 class="sub-title">Parts: undo the product rule</h3>
+<p class="eq-display">\[\int u\frac{dv}{dx}\,dx = uv - \int v\frac{du}{dx}\,dx\]</p>
+<p class="explanation">Choose \(u\) to be the part that gets <b>simpler</b> when differentiated (a power of \(x\)), and \(\frac{dv}{dx}\) the part you can integrate (\(e^x\), \(\sin x\)). <b>Exception:</b> with \(\ln x\), always let \(u = \ln x\), because you can differentiate it but not easily integrate it.</p>
+<ul class="key-concepts">
+<li>\(\int x^2 e^x\,dx\): parts twice (the power drops by one each time).</li>
+<li>\(\int e^x\sin x\,dx\): parts twice, and the original integral comes back. Call it \(I\) and solve for \(I\).</li>
+<li>\(\int\ln x\,dx\): write it as \(\int 1 \times \ln x\,dx\) with \(u = \ln x\).</li>
+</ul>
+<div class="callout example"><h4>substitution with limits</h4>
+
+<p>Use \(u = x - 2\) to find \(\displaystyle\int_2^6 x\sqrt{x - 2}\,dx\).</p><p>\(x = u + 2\), \(dx = du\). Limits: \(x = 2 \to u = 0\), \(x = 6 \to u = 4\).</p><p>\(\displaystyle\int_0^4 (u + 2)u^{\frac12}\,du = \Big[\tfrac25 u^{\frac52} + \tfrac43 u^{\frac32}\Big]_0^4 = \frac{64}{5} + \frac{32}{3} = \frac{352}{15}\).</p>
+</div>
+<div class="callout example"><h4>parts with ln x</h4>
+
+<p>Find \(\displaystyle\int_1^e x\ln x\,dx\) exactly.</p><p>\(u = \ln x\), \(\frac{dv}{dx} = x\): \(\frac{du}{dx} = \frac1x\), \(v = \frac12 x^2\).</p><p>\(\Big[\tfrac12 x^2\ln x\Big]_1^e - \displaystyle\int_1^e \tfrac12 x\,dx = \tfrac12 e^2 - \Big[\tfrac14 x^2\Big]_1^e = \tfrac12 e^2 - \tfrac14 e^2 + \tfrac14 = \tfrac14(e^2 + 1)\).</p>
+</div>
+<div class="callout example"><h4>the integral comes back</h4>
+
+<p>Find \(I = \displaystyle\int e^x\sin x\,dx\).</p><p>Parts (\(u = \sin x\)): \(I = e^x\sin x - \int e^x\cos x\,dx\).</p><p>Parts again (\(u = \cos x\)): \(\int e^x\cos x\,dx = e^x\cos x + \int e^x\sin x\,dx = e^x\cos x + I\).</p><p>So \(I = e^x\sin x - e^x\cos x - I\), giving \(I = \frac12 e^x(\sin x - \cos x) + c\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>Substitution: B1 for \(\frac{du}{d\theta}\), M1 for the integrand fully in \(u\), A1 correct, dM1 for integrating, then A1 for limits and the exact answer (WMA14 Oct 2025 Q6).</li>
+<li>Parts: M1 for the correct structure \(uv - \int v\frac{du}{dx}\), A1 for correct terms, then dM1 for the second integration and limits.</li>
+<li>When integrating \(\sin t\cos^n t\) by recognition, the M mark can't be implied from a correct answer: show the form \(-\frac{\cos^{n+1}t}{n + 1}\) (WMA14A Jan 2026 Q7).</li>
+</ul>
+<p>Often asked as: given substitutions with trig (\(u = 3 + \cos\theta\)); exact areas and volumes; \(\int x^2 e^{2x}\,dx\) in a doorknob volume (WMA14 Jan 2022 Q7).</p>
+</div>
+<div class="callout warn">
+
+<p>Forgetting to change \(dx\) to \(du\), or keeping \(x\) limits after substituting.</p><p>Choosing \(u = e^x\) and \(\frac{dv}{dx} = x\): it gets worse, not better.</p><p>Sign errors in the second application of parts.</p>
+</div>
+<h2 class="section-title" data-code="P4.6.3" id="sp-6-3"><span class="spec-badge"><small>Spec</small>6.3</span>Integration using partial fractions</h2>
+<div class="callout spec">
+
+<p>Integrate rational functions by splitting them into partial fractions.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Each partial fraction integrates to a log (or a power for repeated factors):</p>
+<p class="eq-display">\[\int\frac{A}{ax + b}\,dx = \frac{A}{a}\ln|ax + b| + c \qquad \int\frac{C}{(ax + b)^2}\,dx = -\frac{C}{a(ax + b)} + c\]</p>
+<p class="explanation">Then use log laws to combine into the form asked for (e.g. \(p\ln 2 + q\ln\frac35\)).</p>
+<div class="callout example"><h4>improper fraction to an exact answer</h4>
+
+<p>Find \(\displaystyle\int_1^3 \frac{3x^2 + 8}{x^2 - 4x}\,dx\) in the form \(a + b\ln 3\).</p><p>Divide: \(\dfrac{3x^2 + 8}{x(x - 4)} = 3 + \dfrac{12x + 8}{x(x - 4)}\).</p><p>\(12x + 8 \equiv A(x - 4) + Bx\): \(x = 0\) gives \(A = -2\); \(x = 4\) gives \(B = 14\).</p><p>\(\displaystyle\int_1^3\left(3 - \frac2x + \frac{14}{x - 4}\right)dx = \Big[3x - 2\ln x + 14\ln|x - 4|\Big]_1^3\)</p><p>\(= (9 - 2\ln 3 + 0) - (3 - 0 + 14\ln 3) = 6 - 16\ln 3\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 A1 for the partial fractions, B1ft for the improper fraction rewritten, M1 A1ft for integrating to logs, dM1 for limits and simplifying, A1 for the exact form (WMA14A Jan 2026 Q4).</li>
+<li>Each log coefficient must be divided by the \(x\) coefficient inside: \(\int\frac{A}{2x - 1}dx = \frac{A}{2}\ln|2x - 1|\) (WMA14 Jun 2023 Q3).</li>
+</ul>
+<p>Often asked as: partial fractions then integrate; areas or volumes ending in logs; solving a differential equation that needs partial fractions (6.4).</p>
+</div>
+<div class="callout warn">
+
+<p>\(\ln|x - 4|\) with \(x = 1\) or 3 is \(\ln 3\) or \(\ln 1\): keep the modulus so the log of a negative doesn't appear.</p><p>Forgetting the \(\frac1a\) factor.</p>
+</div>
+<h2 class="section-title" data-code="P4.6.4" id="sp-6-4"><span class="spec-badge"><small>Spec</small>6.4</span>Solving first-order differential equations by separating variables</h2>
+<div class="callout spec">
+
+<p>Find general and particular solutions of first-order differential equations with separable variables.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">If \(\dfrac{dy}{dx} = f(x)g(y)\), gather all the \(y\)'s with \(dy\) and all the \(x\)'s with \(dx\):</p>
+<p class="eq-display">\[\int\frac{1}{g(y)}\,dy = \int f(x)\,dx\]</p>
+<p class="explanation">Integrate both sides and add <b>one</b> constant. That is the <b>general solution</b> (a family of curves). Use a given condition to find the constant: the <b>particular solution</b>.</p>
+<p class="explanation">With logs on both sides, write the constant as \(\ln A\) to combine neatly: \(\ln y = 2x + \ln A \Rightarrow y = Ae^{2x}\).</p>
+<h3 class="sub-title">In context</h3>
+<p class="explanation">After solving, use the model: find a time, a limit as \(t \to \infty\), or comment on whether the model is sensible.</p>
+<div class="callout example"><h4>a melting sphere</h4>
+
+<p>The radius of a melting sphere decreases at a rate inversely proportional to \(r^2\). \(r = 12\) cm when \(t = 0\) and \(r = 6\) cm when \(t = 15\) minutes. Find \(r^3\) in terms of \(t\) and when the sphere has melted.</p><p>\(\dfrac{dr}{dt} = -\dfrac{k}{r^2} \Rightarrow \int r^2\,dr = -\int k\,dt \Rightarrow \frac13 r^3 = -kt + c\).</p><p>\(t = 0\): \(c = 576\). \(t = 15\): \(72 = -15k + 576 \Rightarrow k = 33.6\).</p><p>\(r^3 = 1728 - 100.8t\). Melted when \(r = 0\): \(t = 17.1\) minutes.</p>
+</div>
+<div class="callout example"><h4>a trig equation</h4>
+
+<p>Solve \(y\cos^2 2x\,\dfrac{dy}{dx} = 3\sin 2x\) given \(y = 4\) at \(x = \frac{\pi}{6}\).</p><p>\(\int y\,dy = \int\frac{3\sin 2x}{\cos^2 2x}dx = \int 3\sec 2x\tan 2x\,dx\).</p><p>\(\frac12 y^2 = \frac32\sec 2x + c\). At \(x = \frac{\pi}{6}\), \(\sec\frac{\pi}{3} = 2\): \(8 = 3 + c\), so \(c = 5\).</p><p>\(y^2 = 3\sec 2x + 10\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for separating correctly, A1 for the correct separated form, M1 for integrating each side to the right form, A1 for correct integration, M1 for using the condition, A1 for the solution in the form asked (WMA14 Jun 2025 Q3).</li>
+<li>Context: B1 for the equation with the right sign, then M1 for using both conditions to find both constants (WMA14 Oct 2022 Q10a); limits as \(t \to \infty\) (WMA14A Jan 2026 Q3b).</li>
+</ul>
+<p>Often asked as: population, shrub height, cooling, draining tanks, melting; solve, then predict, find a limit or a time.</p>
+</div>
+<div class="callout warn">
+
+<p>Forgetting the constant, or adding it on both sides.</p><p>Writing \(\ln y = 2x + c\) then \(y = e^{2x} + c\) (it should be \(y = Ae^{2x}\)).</p><p>Separating wrongly: \(\frac{dy}{dx} = x + y\) is <b>not</b> separable.</p>
+</div>
+<h2 class="section-title" data-code="P4.6.5" id="sp-6-5"><span class="spec-badge"><small>Spec</small>6.5</span>Areas under parametric curves</h2>
+<div class="callout spec">
+
+<p>Find the area under a curve given parametrically.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Area \(= \int y\,dx\). Change to the parameter: \(dx = \frac{dx}{dt}\,dt\).</p>
+<p class="eq-display">\[\text{Area} = \int_{t_1}^{t_2} y\,\frac{dx}{dt}\,dt\]</p>
+<p class="explanation">The limits are the values of \(t\) at the ends of the region: solve \(x(t) = a\) and \(x(t) = b\).</p>
+<div class="callout example"><h4>area under a parametric curve</h4>
+
+<p>\(x = 3t^2\), \(y = 2t\). Find the area between the curve, the \(x\)-axis and \(x = 3\).</p><p>\(x = 0\) at \(t = 0\) and \(x = 3\) at \(t = 1\). \(\frac{dx}{dt} = 6t\).</p><p>Area \(= \displaystyle\int_0^1 2t \times 6t\,dt = \Big[4t^3\Big]_0^1 = 4\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for \(\int y\frac{dx}{dt}\,dt\) with their \(\frac{dx}{dt}\), M1 for simplifying (often with \(\sin 2\theta = 2\sin\theta\cos\theta\)), M1 for integrating, M1 for the correct limits (and for adding or subtracting a triangle or rectangle if the region needs it), A1 for the exact answer (WMA14A Jun 2026 Q10b).</li>
+<li>"Show that the area is \(\int \ldots dt\)": the given integrand and constants must come out from correct working (WMA14 May 2024 Q5b).</li>
+</ul>
+<p>Often asked as: show the area is a given integral, then evaluate it; regions bounded by a parametric curve and a normal or line.</p>
+</div>
+<div class="callout warn">
+
+<p>Using \(x\) limits instead of \(t\) limits.</p><p>Forgetting \(\frac{dx}{dt}\).</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

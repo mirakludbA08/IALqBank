@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S2 Topic 2: Continuous random variables · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/s2-2-continuous-random-variables">
+<meta name="description" content="Edexcel IAL Maths S2 (WST02) Topic 2, Continuous random variables, spec point by spec point: Continuous random variables; The probability density function and cumulative distribution function; The relationship between f(x) and F(x); Mean and variance of continuous random variables; Mode, median…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="S2 Topic 2: Continuous random variables · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths S2 (WST02) Topic 2, Continuous random variables, spec point by spec point: Continuous random variables; The probability density function and cumulative distribution function; The relationship between f(x) and F(x); Mean and variance of continuous random variables; Mode, median…">
+<meta property="og:url" content="https://ialprep.com/notes/maths/s2-2-continuous-random-variables">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Continuous random variables</h1>
+<p class="IntroductionText">S2 Topic 2, spec point by spec point (Continuous random variables). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="S2.2.1" id="sp-2-1"><span class="spec-badge"><small>Spec</small>2.1</span>Continuous random variables</h2>
+<div class="callout spec">
+
+<p>Understand the concept of a continuous random variable.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">A continuous random variable can take any value in a range (a time, a length, a mass). There are infinitely many possible values, so the probability of any <b>one exact</b> value is 0:</p>
+<p class="eq-display">\[P(X = a) = 0\]</p>
+<p class="explanation">Probabilities come from <b>areas</b> under a curve (the probability density function, 2.2). So \(P(X &lt; a) = P(X \leqslant a)\): the end point doesn't matter.</p>
+<div class="callout example"><h4>one exact value</h4>
+
+<p>\(X\) is continuous. \(P(X = 5) = 0\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for 0 (WST02 Jan 2026 Q2b).</li>
+<li>Model comments: e.g. "a model with \(f(x) = 0\) for \(x &gt; 4\) says no component lasts longer than 4000 hours, which may not be realistic" (WST02 Jan 2017 Q4c).</li>
+</ul>
+<p>Often asked as: one-mark parts inside a pdf question.</p>
+</div>
+<div class="callout warn">
+
+<p>Using "\(\leqslant\)" vs "\(&lt;\)" corrections from discrete distributions.</p>
+</div>
+<h2 class="section-title" data-code="S2.2.2" id="sp-2-2"><span class="spec-badge"><small>Spec</small>2.2</span>The probability density function and cumulative distribution function</h2>
+<div class="callout spec">
+
+<p>Use the probability density function \(f(x)\), with \(P(a &lt; X \leqslant b) = \int_a^b f(x)\,dx\), and the cumulative distribution function \(F(x_0) = P(X \leqslant x_0) = \int_{-\infty}^{x_0} f(x)\,dx\), for simple (possibly piecewise) polynomials.</p>
+</div>
+<h3 class="sub-title">The pdf</h3>
+<p class="explanation">A function \(f(x)\) is a pdf if:</p>
+<ol class="key-concepts">
+<li>\(f(x) \geqslant 0\) for all \(x\);</li>
+<li>the total area is 1: \(\int_{-\infty}^{\infty} f(x)\,dx = 1\).</li>
+</ol>
+<p class="eq-display">\[P(a &lt; X &lt; b) = \int_a^b f(x)\,dx\]</p>
+<p class="explanation">Unknown constants come from "area \(= 1\)" (and any other condition). Sketch the pdf: it shows the shape, the mode and the skew.</p>
+<h3 class="sub-title">The cdf</h3>
+<p class="explanation">\(F(x) = P(X \leqslant x)\) is the area to the left of \(x\). It rises from 0 to 1. Write it <b>for all \(x\)</b>, piece by piece:</p>
+<p class="eq-display">\[F(x) = \begin{cases} 0 &amp; x &lt; a \\ \int_a^x f(t)\,dt &amp; a \leqslant x \leqslant b \\ 1 &amp; x &gt; b \end{cases}\]</p>
+<p class="explanation">For a piecewise pdf, each later piece of \(F\) must start from the value \(F\) has already reached, so \(F\) is continuous where the pieces join.</p>
+<p class="explanation">\(P(a &lt; X &lt; b) = F(b) - F(a)\).</p>
+<div class="callout example"><h4>constant, probability and cdf</h4>
+
+<p>\(f(x) = kx^2(4 - x)\) for \(0 \leqslant x \leqslant 4\), 0 otherwise. Find \(k\), \(P(X &lt; 2)\) and \(F(x)\).</p><p>\(\displaystyle\int_0^4 k(4x^2 - x^3)\,dx = k\Big[\frac43x^3 - \frac14x^4\Big]_0^4 = k\left(\frac{256}{3} - 64\right) = \frac{64k}{3} = 1\), so \(k = \frac{3}{64}\).</p><p>\(F(x) = \frac{3}{64}\left(\frac43x^3 - \frac14x^4\right) = \frac{x^3}{16} - \frac{3x^4}{256}\) for \(0 \leqslant x \leqslant 4\) (0 below, 1 above).</p><p>\(P(X &lt; 2) = F(2) = \frac12 - \frac{3}{16} = \frac{5}{16}\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for integrating with one term correct, A1 for the integral, A1 cso for substituting limits and equating to 1 (WST02 Jan 2021 Q4a).</li>
+<li>Piecewise pdfs: M1 for an area equation, M1 for a condition like \(f(1) = 0\), dM1 for solving, A1 A1 (WST02 Jun 2017 Q3b).</li>
+<li>Finding \(a\) with \(P(X &gt; a) = 0.4\): M1 for \(F(a) = 0.6\), M1 for solving the quadratic, A1 with the invalid root rejected (WST02A Jan 2026 Q3a).</li>
+</ul>
+<p>Often asked as: the second most examined S2 point (97 questions). Find constants; probabilities; the cdf for all values; sketch the pdf (WST02 May 2024 Q6c).</p>
+</div>
+<div class="callout warn">
+
+<p>Leaving out the "0" and "1" parts of the cdf, or their ranges.</p><p>Forgetting to add the earlier area for later pieces of a piecewise cdf.</p>
+</div>
+<h2 class="section-title" data-code="S2.2.3" id="sp-2-3"><span class="spec-badge"><small>Spec</small>2.3</span>The relationship between f(x) and F(x)</h2>
+<div class="callout spec">
+
+<p>Use \(f(x) = \dfrac{dF(x)}{dx}\).</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Integrating \(f\) gives \(F\); differentiating \(F\) gives \(f\). So from a given cdf you can get the pdf (and then the mean, variance and mode).</p>
+<p class="explanation">At a join between pieces of \(F\), the two expressions must give the same value (continuity), which can be used to find an unknown.</p>
+<div class="callout example"><h4>pdf from cdf</h4>
+
+<p>\(F(x) = \dfrac{x^2 + x}{6}\) for \(0 \leqslant x \leqslant 2\) (0 below, 1 above). Find \(f(x)\) and \(a\) with \(P(X &gt; a) = 0.4\).</p><p>\(f(x) = F'(x) = \frac{x}{3} + \frac16\) for \(0 \leqslant x \leqslant 2\), 0 otherwise.</p><p>\(F(a) = 0.6\): \(a^2 + a - 3.6 = 0\), so \(a = \dfrac{-1 + \sqrt{15.4}}{2} = 1.46\) (the negative root is outside the range).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for differentiating \(F\), A1 for \(f\) with its range (WST02A Jan 2026 Q3b).</li>
+<li>Joining pieces: M1 for setting the two cdf expressions equal at the join, A1 for the quadratic, M1 solve, A1 (WST02 Oct 2023 Q6b).</li>
+<li>Finding the cdf from a piecewise pdf: M1 integrate with correct limits (or \(+c\) with \(F = 0\) or 1 at an end), B1 for the 0 and 1 lines, A1 A1 for the middle lines (WST02 Jan 2019 Q7c).</li>
+</ul>
+<p>Often asked as: given \(F\), find \(f\), then \(E(X)\), the mode or a probability.</p>
+</div>
+<div class="callout warn">
+
+<p>Forgetting to state \(f(x) = 0\) outside the range.</p>
+</div>
+<h2 class="section-title" data-code="S2.2.4" id="sp-2-4"><span class="spec-badge"><small>Spec</small>2.4</span>Mean and variance of continuous random variables</h2>
+<div class="callout spec">
+
+<p>Find the mean and variance of a continuous random variable.</p>
+</div>
+<h3 class="sub-title">The formulas</h3>
+<p class="eq-display">\[E(X) = \int x f(x)\,dx \qquad E(X^2) = \int x^2 f(x)\,dx \qquad \text{Var}(X) = E(X^2) - [E(X)]^2\]</p>
+<p class="explanation">Integrate over the range where \(f(x) \neq 0\). They're the continuous versions of \(\sum xp\) and \(\sum x^2p\). The rules \(E(aX + b) = aE(X) + b\) and \(\text{Var}(aX + b) = a^2\text{Var}(X)\) still hold.</p>
+<p class="explanation">For a symmetric pdf, the mean is the line of symmetry.</p>
+<div class="callout example"><h4>mean and variance</h4>
+
+<p>\(f(x) = \frac{x}{3} + \frac16\) on \([0, 2]\). Find \(E(X)\) and \(\text{Var}(X)\).</p><p>\(E(X) = \displaystyle\int_0^2\left(\frac{x^2}{3} + \frac{x}{6}\right)dx = \Big[\frac{x^3}{9} + \frac{x^2}{12}\Big]_0^2 = \frac89 + \frac13 = \frac{11}{9}\).</p><p>\(E(X^2) = \Big[\frac{x^4}{12} + \frac{x^3}{18}\Big]_0^2 = \frac43 + \frac49 = \frac{16}{9}\). \(\text{Var}(X) = \frac{16}{9} - \frac{121}{81} = \frac{23}{81}\).</p>
+</div>
+<div class="callout example"><h4>units in context</h4>
+
+<p>Lifetimes in thousands of hours have \(f(x) = \frac{3}{64}x^2(4 - x)\) on \([0, 4]\). \(E(X) = \frac{3}{64}\Big[x^4 - \frac{x^5}{5}\Big]_0^4 = 2.4\), so the mean lifetime is 2400 hours.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for integrating \(xf(x)\) (powers up), A1 for the integral, A1 for the value; M1 for \(\int x^2f(x)\), A1ft, A1 for the variance (WST02A Jan 2026 Q3b).</li>
+<li>Forgetting to convert "thousands of hours" loses the last mark (WST02 Jan 2017 Q4a).</li>
+<li>Unknown constants from given \(E(X)\) or \(E(X^2)\): form equations and solve (WST02 Jan 2021 Q4b, WST02 May 2024 Q6).</li>
+</ul>
+<p>Often asked as: mean and variance; constants from a given mean; \(E(3X - 2)\) etc.</p>
+</div>
+<div class="callout warn">
+
+<p>\(\text{Var}(X) = \int x^2f(x)\,dx\) without subtracting \([E(X)]^2\).</p>
+</div>
+<h2 class="section-title" data-code="S2.2.5" id="sp-2-5"><span class="spec-badge"><small>Spec</small>2.5</span>Mode, median and quartiles</h2>
+<div class="callout spec">
+
+<p>Find the mode, median and quartiles of a continuous random variable.</p>
+</div>
+<h3 class="sub-title">The definitions</h3>
+<ul class="key-concepts">
+<li><b>Mode</b>: where \(f(x)\) is greatest. Differentiate \(f\) and set to 0, or read from a sketch (it may be at an end point).</li>
+<li><b>Median</b> \(m\): \(F(m) = 0.5\).</li>
+<li><b>Quartiles</b>: \(F(Q_1) = 0.25\), \(F(Q_3) = 0.75\). Percentiles likewise.</li>
+</ul>
+<p class="explanation">Choose the root that lies in the range of the variable.</p>
+<h3 class="sub-title">Skewness</h3>
+<p class="explanation">Compare the mean, median and mode: mean \(&lt;\) median \(&lt;\) mode means negative skew; mean \(&gt;\) median \(&gt;\) mode means positive skew.</p>
+<div class="callout example"><h4>mode, median, skew</h4>
+
+<p>\(f(x) = \frac{3}{64}(4x^2 - x^3)\) on \([0, 4]\), with \(E(X) = 2.4\). Find the mode and median, and describe the skew.</p><p>\(f'(x) = \frac{3}{64}(8x - 3x^2) = 0 \Rightarrow x = \frac83\): mode \(= 2.67\).</p><p>Median: \(\frac{m^3}{16} - \frac{3m^4}{256} = 0.5\). Solving numerically, \(m = 2.46\).</p><p>Mean \(2.4 &lt;\) median \(2.46 &lt;\) mode \(2.67\): negative skew.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>Mode: B1 from a sketch or M1 A1 by differentiating (WST02A Jan 2026 Q6b); pdfs from cdfs must be differentiated first (WST02 Oct 2021 Q3d).</li>
+<li>Skewness: M1 for a justification comparing mean, median and/or mode (comparing with 0.5 is M0), A1ft (WST02 Jun 2025 Q1e).</li>
+<li>Quartiles read from \(F\): e.g. if \(F(1) = \frac14\), then \(Q_1 = 1\) (WST02 Jan 2016 Q4c).</li>
+</ul>
+<p>Often asked as: mode, median, quartiles, and skewness; show the median lies between two values (sign change).</p>
+</div>
+<div class="callout warn">
+
+<p>Taking the mode as where \(F\) is greatest.</p><p>Solving \(f(m) = 0.5\) instead of \(F(m) = 0.5\).</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

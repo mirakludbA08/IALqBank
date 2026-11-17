@@ -226,10 +226,13 @@ class Subject:
                 if not os.path.exists(path):
                     continue
                 page = re.sub(r'\.html$', '', path)
-                for m in re.finditer(r'<h2[^>]*\sid="([^"]+)"><span class="spec-badge"><small>Spec</small>([^<]+)</span>(.*?)</h2>',
+                for m in re.finditer(r'<h2([^>]*)\sid="([^"]+)"><span class="spec-badge"><small>Spec</small>([^<]+)</span>(.*?)</h2>',
                                      io.open(path, encoding='utf-8').read(), re.S):
-                    title = html.unescape(re.sub(r'<[^>]+>', '', m.group(3))).strip()
-                    out.setdefault(m.group(2).strip(), (title, page + '#' + m.group(1)))
+                    title = html.unescape(re.sub(r'<[^>]+>', '', m.group(4))).strip()
+                    # Maths numbers repeat in every unit (each has a 1.1), so its headings carry
+                    # the bank code itself: data-code="P1.1.1" (tools/build-maths-notes.py).
+                    code = re.search(r'data-code="([^"]+)"', m.group(1))
+                    out.setdefault(code.group(1) if code else m.group(3).strip(), (title, page + '#' + m.group(2)))
         return out
 
     def spec_label(self, topic, path2):
@@ -237,7 +240,7 @@ class Subject:
         if topic and '.' in topic and topic.split('.')[-1] in PRACTICAL and topic.startswith('P'):
             return None, PRACTICAL[topic.split('.')[-1]], None
         # Physics S17, Chemistry C2.4 and Biology B1.20 are Spec 17, 2.4 and 1.20 in the notes.
-        notes = self.notes_spec.get(topic[1:]) if topic else None
+        notes = (self.notes_spec.get(topic) if self.key == 'maths' else self.notes_spec.get(topic[1:])) if topic else None
         if notes:
             return topic, notes[0], notes[1]
         text = self.spec.get(topic) or (path2.split(' - ', 1)[1] if ' - ' in path2 else path2)
@@ -401,6 +404,9 @@ def unit_page(u, v):
     notes = unit_notes(u)
     if notes:
         b.append('                %s\n' % button('#notes', '%s notes' % u.short))
+    sheet = formula_sheet(u)
+    if sheet:
+        b.append('                %s\n' % button('#formulae', sheet['label']))
     b.append('            </div>\n')
     b.append('            <dl class="up-stats">%s%s%s</dl>\n' % (
         stat(len(u.items), counted(len(u.items), 'past-paper question')),
@@ -446,6 +452,26 @@ def unit_page(u, v):
         b.append('            <ul class="up-notes">\n')
         for href, name, blurb in notes:
             b.append('                <li><a href="%s"><span class="up-notes-t">%s</span><span class="up-notes-b">%s</span>%s</a></li>\n' % (e(up + href), e(name), e(blurb), ARROW))
+        b.append('            </ul>\n')
+        b.append('        </section>\n\n')
+
+    # The formula sheet given in the exam, with the other course materials (notes, past papers).
+    if sheet:
+        word = sheet['label'][0].lower() + sheet['label'][1:]
+        b.append('        <section class="up-section ctl-in" aria-labelledby="formulae">\n')
+        b.append('            <h2 id="formulae" class="ctl-label">%s %s</h2>\n' % (e(u.short), e(word)))
+        b.append('            <p class="up-note">%s In the <a href="%s">question bank</a>, the %s button at the foot of the screen opens it beside the questions.</p>\n' % (
+            e(sheet['about']), e(qs(up + 'questions', s=s.key, unit=u.key)), e(sheet['label'])))
+        b.append('            <ul class="up-notes">\n')
+        n = sheet.get('pdfPages') or len(sheet.get('pages') or [])
+        blurb = 'PDF, %s, %s' % (plural(n, 'page'), kb(sheet['bytes']))
+        if sheet.get('alsoUnits'):
+            blurb = 'The %s pages, then the %s formulae it also uses. %s' % (u.short, sheet['alsoUnits'], blurb)
+        b.append('                <li><a href="%s" target="_blank" rel="noopener"><span class="up-notes-t">%s</span><span class="up-notes-b">%s</span>%s</a></li>\n' % (
+            e(up + sheet['pdf']), e(sheet['title']), e(blurb), ARROW))
+        if sheet.get('whole'):
+            b.append('                <li><a href="%s" target="_blank" rel="noopener"><span class="up-notes-t">The whole booklet</span><span class="up-notes-b">Every unit, as given in the exam. PDF, %s, %s</span>%s</a></li>\n' % (
+                e(up + sheet['whole']), plural(sheet.get('wholePages') or 34, 'page'), kb(sheet['wholeBytes']), ARROW))
         b.append('            </ul>\n')
         b.append('        </section>\n\n')
 
@@ -508,6 +534,21 @@ def unit_page(u, v):
 def spec_ids(u):
     """The question ids under each spec point row of the unit page, in the page's order."""
     return [' '.join(it['id'] for it in r[6]) for _, rows, _ in u.topics() for r in rows]
+
+
+_FORMULAE = None
+
+
+def formula_sheet(u):
+    """The sheet given in this unit's exam (data/formulae.json, tools/build-formula-sheets.py), or None."""
+    global _FORMULAE
+    if _FORMULAE is None:
+        _FORMULAE = load('data/formulae.json') if os.path.exists('data/formulae.json') else {}
+    return ((_FORMULAE.get(u.s.key) or {}).get('units') or {}).get(u.key)
+
+
+def kb(n):
+    return '%.1f MB' % (n / 1048576) if n >= 1048576 else '%d KB' % max(1, round(n / 1024))
 
 
 def unit_notes(u):

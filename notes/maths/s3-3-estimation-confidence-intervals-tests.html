@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S3 Topic 3: Estimation, confidence intervals and tests · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/s3-3-estimation-confidence-intervals-tests">
+<meta name="description" content="Edexcel IAL Maths S3 (WST03) Topic 3, Estimation, confidence intervals and tests, spec point by spec point: Estimators, bias and standard error; The distribution of the sample mean; Confidence intervals: the concept; Confidence intervals for a Normal mean (variance known); Hypothesis tests for a…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="S3 Topic 3: Estimation, confidence intervals and tests · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths S3 (WST03) Topic 3, Estimation, confidence intervals and tests, spec point by spec point: Estimators, bias and standard error; The distribution of the sample mean; Confidence intervals: the concept; Confidence intervals for a Normal mean (variance known); Hypothesis tests for a…">
+<meta property="og:url" content="https://ialprep.com/notes/maths/s3-3-estimation-confidence-intervals-tests">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Estimation, confidence intervals and tests</h1>
+<p class="IntroductionText">S3 Topic 3, spec point by spec point (Estimation, confidence intervals and tests). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="S3.3.1" id="sp-3-1"><span class="spec-badge"><small>Spec</small>3.1</span>Estimators, bias and standard error</h2>
+<div class="callout spec">
+
+<p>Concepts of standard error, estimator and bias. The sample mean \(\bar{x}\) and the sample variance \(s^2 = \frac{1}{n - 1}\sum(x_i - \bar{x})^2\) as unbiased estimates of the corresponding population parameters.</p>
+</div>
+<h3 class="sub-title">The vocabulary</h3>
+<ul class="key-concepts">
+<li>An <b>estimator</b> is a statistic used to estimate a population parameter (e.g. \(\bar{X}\) for \(\mu\)).</li>
+<li>It is <b>unbiased</b> if its expected value equals the parameter: \(E(T) = \theta\).</li>
+<li><b>Bias</b> \(= E(T) - \theta\).</li>
+<li>The <b>standard error</b> of an estimator is its standard deviation. For the sample mean it's \(\frac{\sigma}{\sqrt{n}}\) (or \(\frac{s}{\sqrt{n}}\) if \(\sigma\) is unknown).</li>
+</ul>
+<h3 class="sub-title">Unbiased estimates of mean and variance</h3>
+<p class="eq-display">\[\bar{x} = \frac{\sum x}{n} \qquad s^2 = \frac{\sum x^2 - n\bar{x}^2}{n - 1}\]</p>
+<p class="explanation"><b>Why divide by \(n - 1\)</b>: deviations are measured from \(\bar{x}\), which is closer to the data than \(\mu\) is, so dividing by \(n\) would underestimate \(\sigma^2\) on average.</p>
+<h3 class="sub-title">Showing bias, and choosing between estimators</h3>
+<ol class="key-concepts">
+<li>Find \(E(T)\) using \(E(aX + b) = aE(X) + b\) and the known \(E(X)\).</li>
+<li>Compare with the parameter. If not equal, it's biased; the difference is the bias.</li>
+<li>Of two unbiased estimators, the <b>better</b> one has the <b>smaller variance</b>.</li>
+</ol>
+<div class="callout example"><h4>bias</h4>
+
+<p>\(X \sim U[\alpha - 3, 2\alpha + 3]\). Show that \(\bar{X}\) is a biased estimator of \(\alpha\), state the bias and find an unbiased estimator.</p><p>\(E(\bar{X}) = E(X) = \frac{(\alpha - 3) + (2\alpha + 3)}{2} = \frac{3\alpha}{2} \neq \alpha\), so biased. Bias \(= \frac{3\alpha}{2} - \alpha = \frac{\alpha}{2}\).</p><p>\(E\left(\frac23\bar{X}\right) = \alpha\), so \(\frac23\bar{X}\) is unbiased.</p>
+</div>
+<div class="callout example"><h4>unbiased variance estimate</h4>
+
+<p>\(n = 10\), \(\sum x = 52\), \(\sum x^2 = 300\). \(\bar{x} = 5.2\), \(s^2 = \frac{300 - 10(5.2)^2}{9} = \frac{29.6}{9} = 3.29\).</p>
+</div>
+<div class="callout example"><h4>the better estimator</h4>
+
+<p>\(Y = aX_1 + (1 - a)X_2\) for independent \(X_1, X_2\) with mean \(\mu\) and variance \(\sigma^2\). \(E(Y) = a\mu + (1 - a)\mu = \mu\), so unbiased for any \(a\).</p><p>\(\text{Var}(Y) = a^2\sigma^2 + (1 - a)^2\sigma^2 = (2a^2 - 2a + 1)\sigma^2\), which is least when \(a = \frac12\). So the ordinary mean is the best of these.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for using \(E(X) = \frac{a + b}{2}\), A1 for \(E(\bar{X}) = \frac{3\alpha}{2} \neq \alpha\) with a conclusion, B1 for the bias \(\frac{\alpha}{2}\) (WST03A Jan 2026 Q2a).</li>
+<li>Making an estimator unbiased: choose \(c\) and \(d\) in \(c\bar{X} + d\) so its expectation equals the parameter (WST03 Jan 2025 Q6c).</li>
+<li>Variance estimates: M1 for \(\frac{1}{n - 1}(\sum x^2 - n\bar{x}^2)\); dividing by \(n\) loses the marks (WST03 Oct 2020 Q5a).</li>
+</ul>
+<p>Often asked as: very common (42 questions). Show an estimator is (un)biased; find the bias; compare estimators by their variances; compute \(\bar{x}\) and \(s^2\).</p>
+</div>
+<div class="callout warn">
+
+<p>Saying an estimator is "better" because it's unbiased, without comparing variances when both are unbiased.</p>
+</div>
+<h2 class="section-title" data-code="S3.3.2" id="sp-3-2"><span class="spec-badge"><small>Spec</small>3.2</span>The distribution of the sample mean</h2>
+<div class="callout spec">
+
+<p>\(\bar{X}\) has mean \(\mu\) and variance \(\frac{\sigma^2}{n}\). If \(X \sim N(\mu, \sigma^2)\) then \(\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)\). No proofs required.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Averages vary less than single values: the mean of \(n\) observations has the same centre but its variance is divided by \(n\). (This follows from 1.1: \(\bar{X} = \frac1n(X_1 + \ldots + X_n)\), variance \(\frac{1}{n^2} \times n\sigma^2\).)</p>
+<p class="eq-display">\[\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right) \qquad Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}}\]</p>
+<h3 class="sub-title">Finding \(n\)</h3>
+<p class="explanation">Standardise with \(\frac{\sigma}{\sqrt{n}}\), set equal to the \(z\) value from the table, and solve for \(\sqrt{n}\). Round <b>up</b> if the condition is an inequality.</p>
+<div class="callout example"><h4>finding n from a probability</h4>
+
+<p>Bags weigh \(T \sim N(5, 0.3^2)\) kg. For \(n\) bags, \(P(\bar{T} &lt; 5.07) = 0.8829\). Find \(n\).</p><p>\(\frac{0.07}{0.3/\sqrt{n}} = 1.19\), so \(\sqrt{n} = \frac{1.19 \times 0.3}{0.07} = 5.1\), \(n = 26\).</p>
+</div>
+<div class="callout example"><h4>the smallest n</h4>
+
+<p>\(\bar{X} \sim N\left(1.96, \frac{0.003}{n}\right)\). Find the least \(n\) with \(P(\bar{X} &gt; 2) &lt; 0.01\).</p><p>Need \(\frac{0.04}{\sqrt{0.003/n}} &gt; 2.3263\), so \(\sqrt{n} &gt; 3.186\), \(n &gt; 10.15\). Least \(n = 11\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for standardising with \(\frac{0.3}{\sqrt{n}}\) and equating to a \(z\) value, B1 \(z = 1.19\), dM1 rearrange, A1 \(n = 26\) (WST03A Jun 2026 Q4d).</li>
+<li>B1 for the standard error, M1 standardise, A1 (WST03 Jun 2025 Q7c).</li>
+<li>B1 for \(N\left(1.96, \frac{0.003}{n}\right)\), B1 \(z = 2.3263\), A1 \(n = 11\) (WST03 Oct 2021 Q7b).</li>
+</ul>
+<p>Often asked as: probabilities about a sample mean; find \(n\).</p>
+</div>
+<div class="callout warn">
+
+<p>Dividing the standard deviation by \(n\) instead of \(\sqrt{n}\).</p>
+</div>
+<h2 class="section-title" data-code="S3.3.3" id="sp-3-3"><span class="spec-badge"><small>Spec</small>3.3</span>Confidence intervals: the concept</h2>
+<div class="callout spec">
+
+<p>Concept of a confidence interval and its interpretation, and its link with hypothesis tests.</p>
+</div>
+<h3 class="sub-title">What a 95% confidence interval means</h3>
+<p class="explanation">If you took <b>many samples</b> and built a 95% interval from each, about <b>95% of the intervals</b> would contain the true \(\mu\). The interval is random; \(\mu\) is fixed.</p>
+<p class="explanation">So for a given interval, don't say "there's a 95% probability that \(\mu\) is in it". Say "95% of intervals constructed this way contain \(\mu\)".</p>
+<h3 class="sub-title">Counting intervals</h3>
+<p class="explanation">Each 95% interval independently contains \(\mu\) with probability 0.95. So the number of intervals out of \(k\) that <b>miss</b> \(\mu\) is \(B(k, 0.05)\).</p>
+<h3 class="sub-title">Link with hypothesis tests</h3>
+<p class="explanation">A value \(\mu_0\) lies <b>outside</b> a 95% confidence interval exactly when a <b>two-tailed</b> 5% test would reject \(H_0: \mu = \mu_0\). So you can comment on a claim by checking whether it lies in the interval.</p>
+<div class="callout example"><h4>many intervals</h4>
+
+<p>20 independent 95% intervals are formed. Find the probability that more than 3 do not contain \(\mu\).</p><p>\(X \sim B(20, 0.05)\). \(P(X &gt; 3) = 1 - P(X \leqslant 3) = 0.0159\).</p>
+</div>
+<div class="callout example"><h4>two intervals</h4>
+
+<p>Two independent 99% intervals. \(P(\text{exactly one contains } \lambda) = 2(0.99)(0.01) = 0.0198\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for \(B(20, 0.05)\) or \(B(20, 0.95)\), A1 for the right probability statement, A1 (WST03A Jan 2026 Q4b).</li>
+<li>Comment on a claim: B1ft the value lies inside the interval, dB1ft so there's no reason to doubt the claim (WST03 Jan 2023 Q6).</li>
+<li>M1 for \(2p(1 - p)\), A1 (WST03 Oct 2020 Q6c).</li>
+</ul>
+<p>Often asked as: interpretation; binomial counts of intervals; comment on a claim using an interval.</p>
+</div>
+<div class="callout warn">
+
+<p>"There is a 95% chance \(\mu\) lies in (229.4, 231.6)."</p>
+</div>
+<h2 class="section-title" data-code="S3.3.4" id="sp-3-4"><span class="spec-badge"><small>Spec</small>3.4</span>Confidence intervals for a Normal mean (variance known)</h2>
+<div class="callout spec">
+
+<p>Confidence limits for a Normal mean, with variance known.</p>
+</div>
+<h3 class="sub-title">The formula</h3>
+<p class="eq-display">\[\bar{x} \pm z \times \frac{\sigma}{\sqrt{n}}\]</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Confidence</th>
+<th>\(z\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90%</td>
+<td>1.6449</td>
+</tr>
+<tr>
+<td>95%</td>
+<td>1.96</td>
+</tr>
+<tr>
+<td>98%</td>
+<td>2.3263</td>
+</tr>
+<tr>
+<td>99%</td>
+<td>2.5758</td>
+</tr>
+</tbody>
+</table></div>
+<p class="explanation">The interval is centred on \(\bar{x}\). Its <b>width</b> is \(2z\frac{\sigma}{\sqrt{n}}\): more confidence → wider; bigger sample → narrower.</p>
+<h3 class="sub-title">Working backwards</h3>
+<ul class="key-concepts">
+<li>From an interval: the centre is \(\bar{x}\); the half-width \(= z\frac{\sigma}{\sqrt{n}}\), which gives the standard error.</li>
+<li>From a width: solve \(2z\frac{\sigma}{\sqrt{n}} = w\) for \(z\) (then the confidence level) or for \(n\).</li>
+</ul>
+<div class="callout example"><h4>an interval</h4>
+
+<p>5 mugs have mean mass 230.5 g; \(\sigma = 1.2\) g. Find a 95% confidence interval for \(\mu\).</p><p>\(230.5 \pm 1.96 \times \frac{1.2}{\sqrt5} = 230.5 \pm 1.05\), giving \((229.4, 231.6)\).</p>
+</div>
+<div class="callout example"><h4>from one interval to another</h4>
+
+<p>A 95% interval is \((11.52, 13.75)\). Find the 90% interval from the same sample.</p><p>\(\bar{x} = 12.635\). Half-width \(1.115 = 1.96 \times \text{SE}\), so \(\text{SE} = 0.5689\).</p><p>90%: \(12.635 \pm 1.6449 \times 0.5689 = 12.635 \pm 0.936\), giving \((11.7, 13.6)\).</p>
+</div>
+<div class="callout example"><h4>finding the confidence level</h4>
+
+<p>An \(r\)% interval has width 0.04 and the standard error is 0.0124. \(2z(0.0124) = 0.04 \Rightarrow z = 1.61\). \(P(Z &gt; 1.61) = 0.0537\), so \(r = 100(1 - 2 \times 0.0537) = 89.3\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for \(\bar{x} \pm z\frac{\sigma}{\sqrt{n}}\), B1 \(z = 1.96\), A1 one end, A1 both ends (WST03A Jan 2026 Q4a).</li>
+<li>B1 for the midpoint, M1 for the standard error from the half-width, B1 \(z = 1.6449\) (1.64 or 1.65 is B0), A1 (WST03 Jun 2021 Q3a).</li>
+<li>Confidence level from a width: M1 for setting \(2z \times \text{SE}\) equal to the width, A1 \(z\), M1 M1 to get \(r\), A1 awrt 89.3 (WST03 Jan 2025 Q4c).</li>
+</ul>
+<p>Often asked as: calculate an interval; widths; minimum sample size for a given width; convert between levels.</p>
+</div>
+<div class="callout warn">
+
+<p>Using \(z = 1.645\) for 95%, or \(z = 1.96\) for a one-sided 5% condition.</p><p>Forgetting the \(\sqrt{n}\).</p>
+</div>
+<h2 class="section-title" data-code="S3.3.5" id="sp-3-5"><span class="spec-badge"><small>Spec</small>3.5</span>Hypothesis tests for a Normal mean (variance known)</h2>
+<div class="callout spec">
+
+<p>Hypothesis tests for the mean of a Normal distribution with variance known, using \(\frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0, 1)\).</p>
+</div>
+<h3 class="sub-title">Method</h3>
+<ol class="key-concepts">
+<li>\(H_0: \mu = \mu_0\); \(H_1: \mu &lt; \mu_0\), \(\mu &gt; \mu_0\) or \(\mu \neq \mu_0\).</li>
+<li>Test statistic: \(z = \dfrac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}\).</li>
+<li>Compare with the <b>critical value</b> (1.6449 for one tail at 5%, \(\pm1.96\) for two tails at 5%, and so on), <b>or</b> find the \(p\)-value \(P(Z &lt; z)\) and compare with the level.</li>
+<li>Conclude statistically, then in context.</li>
+</ol>
+<div class="callout example"><h4>lower tail</h4>
+
+<p>A manager claims screws have mean length 30 mm; it's suspected they're shorter. A sample of 80 has \(\bar{x} = 29.5\); \(\sigma = 2.5\). Test at 5%.</p><p>\(H_0: \mu = 30\), \(H_1: \mu &lt; 30\).</p><p>\(z = \frac{29.5 - 30}{2.5/\sqrt{80}} = -1.79\). Critical value \(-1.6449\) (or \(p\)-value 0.0367 &lt; 0.05).</p><p>Reject \(H_0\): there is evidence that the mean length of the screws is less than 30 mm.</p>
+</div>
+<div class="callout example"><h4>not significant</h4>
+
+<p>\(H_0: \mu = 280\), \(H_1: \mu &gt; 280\), \(\sigma = 70\), \(n = 125\), \(\bar{x} = 290\). \(z = \frac{10}{70/\sqrt{125}} = 1.60 &lt; 1.6449\). Not significant: insufficient evidence that the mean yield is higher than 280 g.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for hypotheses in terms of \(\mu\), M1 for the test statistic, A1 awrt the \(z\) value, B1 for the critical value (or \(p\)-value), A1 for a contextual conclusion (WST03 Oct 2021 Q1).</li>
+<li>M1 for a non-contradictory statement, A1 cso for the contextual conclusion (WST03 Jun 2019 Q6a).</li>
+<li>Reverse questions: find the largest \(\mu\) for which a result is not significant, by solving \(\frac{\bar{x} - \mu}{\sigma/\sqrt{n}} &gt; -1.6449\) (WST03 Jan 2021 Q4c).</li>
+</ul>
+<p>Often asked as: a full test, often after a confidence interval on the same data.</p>
+</div>
+<div class="callout warn">
+
+<p>Hypotheses in terms of \(\bar{x}\).</p><p>A conclusion that "proves" the claim.</p>
+</div>
+<h2 class="section-title" data-code="S3.3.6" id="sp-3-6"><span class="spec-badge"><small>Spec</small>3.6</span>The Central Limit Theorem</h2>
+<div class="callout spec">
+
+<p>Use of the Central Limit Theorem to extend hypothesis tests and confidence intervals to samples from non-Normal distributions. Use of large sample results when the variance is unknown: \(\frac{\bar{X} - \mu}{S/\sqrt{n}}\) can be treated as \(N(0, 1)\) when \(n\) is large.</p>
+</div>
+<h3 class="sub-title">The theorem</h3>
+<p class="explanation">For a <b>large</b> sample (\(n \geqslant 30\) as a guide) from <b>any</b> distribution with mean \(\mu\) and variance \(\sigma^2\):</p>
+<p class="eq-display">\[\bar{X} \approx N\left(\mu, \frac{\sigma^2}{n}\right)\]</p>
+<p class="explanation">So the methods in 3.4 and 3.5 work for non-Normal populations too. If \(\sigma\) is unknown, use \(s\) from the sample (large samples make \(s\) a good estimate). The \(t\)-distribution is not needed.</p>
+<h3 class="sub-title">Using it</h3>
+<ol class="key-concepts">
+<li>Find the population mean and variance (e.g. from a uniform, Poisson or binomial model).</li>
+<li>Divide the variance by \(n\).</li>
+<li>State that \(\bar{X}\) is <b>approximately</b> Normal by the CLT.</li>
+</ol>
+<div class="callout example"><h4>a uniform population</h4>
+
+<p>Waiting times are \(U[0, 7]\) minutes. Estimate the probability that the mean of 46 waiting times is between 3.4 and 3.6.</p><p>\(\mu = 3.5\), \(\sigma^2 = \frac{49}{12}\). By the CLT, \(\bar{T} \approx N\left(3.5, \frac{49}{12 \times 46}\right)\), standard error 0.298.</p><p>\(z = \pm\frac{0.1}{0.298} = \pm0.34\). \(P = 2(0.6331 - 0.5) = 0.266\).</p>
+</div>
+<div class="callout example"><h4>a test with s</h4>
+
+<p>A claim says the mean customer age is 30. A sample of 75 has \(\bar{x} = 28.2\), \(s = 8.5\). Test at 10%.</p><p>\(H_0: \mu = 30\), \(H_1: \mu \neq 30\). \(z = \frac{28.2 - 30}{8.5/\sqrt{75}} = -1.83\). Critical values \(\pm1.6449\).</p><p>Reject \(H_0\): there is evidence that the mean customer age is not 30.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for the mean, M1 for the variance divided by \(n\), A1ft for the Normal (WST03A Jun 2026 Q7a).</li>
+<li>M1 for the CLT distribution, M1 standardise, A1, M1 for \(p - (1 - p)\), A1 (WST03 Jun 2022 Q4c).</li>
+<li>B1 hypotheses, M1 A1 for \(z\), B1 the critical value, A1 contextual conclusion (WST03 Jun 2017 Q3a).</li>
+</ul>
+<p>Often asked as: very common (19 questions). Approximate distributions of \(\bar{X}\); tests and intervals from large samples; "explain why the CLT was needed" (the population isn't Normal).</p>
+</div>
+<div class="callout warn">
+
+<p>Saying the CLT makes the <b>population</b> Normal; it's the sample <b>mean</b> that's approximately Normal.</p>
+</div>
+<h2 class="section-title" data-code="S3.3.7" id="sp-3-7"><span class="spec-badge"><small>Spec</small>3.7</span>Testing the difference between two means (variances known)</h2>
+<div class="callout spec">
+
+<p>Hypothesis test for the difference between the means of two Normal distributions with variances known, using \(\frac{(\bar{X} - \bar{Y}) - (\mu_x - \mu_y)}{\sqrt{\sigma_x^2/n_x + \sigma_y^2/n_y}} \sim N(0, 1)\).</p>
+</div>
+<h3 class="sub-title">Why the formula looks like that</h3>
+<p class="explanation">From 1.1 and 3.2: \(\bar{X} - \bar{Y}\) is Normal with mean \(\mu_x - \mu_y\) and variance \(\frac{\sigma_x^2}{n_x} + \frac{\sigma_y^2}{n_y}\) (variances add).</p>
+<h3 class="sub-title">Method</h3>
+<ol class="key-concepts">
+<li>\(H_0: \mu_x = \mu_y\) (or \(\mu_x - \mu_y = d\)); \(H_1\) one- or two-tailed.</li>
+<li>Test statistic:</li>
+</ol>
+<p class="eq-display">\[z = \frac{(\bar{x} - \bar{y}) - (\mu_x - \mu_y)}{\sqrt{\frac{\sigma_x^2}{n_x} + \frac{\sigma_y^2}{n_y}}}\]</p>
+<ol class="key-concepts" start="3">
+<li>Compare with the critical value; conclude in context.</li>
+</ol>
+<div class="callout example"><h4>two towns</h4>
+
+<p>Town A: \(n = 25\), \(\bar{x} = 52.4\). Town B: \(n = 30\), \(\bar{y} = 57.8\). Both have \(\sigma = 18\). Test at 5% whether town B's mean is greater.</p><p>\(H_0: \mu_A = \mu_B\), \(H_1: \mu_B &gt; \mu_A\).</p><p>\(z = \frac{57.8 - 52.4}{18\sqrt{\frac{1}{25} + \frac{1}{30}}} = 1.11 &lt; 1.6449\).</p><p>Not significant: insufficient evidence that the mean score in town B is greater than in town A.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 hypotheses, M1 correct denominator, dM1 correct statistic, A1 awrt 1.11, B1 critical value (or \(p\)-value 0.134), A1 conclusion (WST03 Jan 2021 Q4b).</li>
+<li>B1 for \(H_1: \mu_A &lt; \mu_B\), M1 for \(\sqrt{\frac{0.07}{50} + \frac{0.05}{40}}\), A1 for \(z = -5.83\), B1 1.6449, M1 decision, A1 context (WST03 Jan 2025 Q3b).</li>
+<li>Combining two tests: interpret the two conclusions together in context (WST03A Jan 2026 Q6).</li>
+</ul>
+<p>Often asked as: full tests, sometimes with a non-zero difference ("at least 2 kg heavier").</p>
+</div>
+<div class="callout warn">
+
+<p>Using \(\frac{\sigma_x}{n_x}\) inside the square root instead of \(\frac{\sigma_x^2}{n_x}\).</p>
+</div>
+<h2 class="section-title" data-code="S3.3.8" id="sp-3-8"><span class="spec-badge"><small>Spec</small>3.8</span>Large samples with unknown population variances</h2>
+<div class="callout spec">
+
+<p>Use of large sample results to extend to the case in which the population variances are unknown, using \(\frac{(\bar{X} - \bar{Y}) - (\mu_x - \mu_y)}{\sqrt{S_x^2/n_x + S_y^2/n_y}} \sim N(0, 1)\).</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">With large samples, replace each \(\sigma^2\) by its unbiased estimate \(s^2\) and use the same test as 3.7. The CLT also means the populations need not be Normal.</p>
+<h3 class="sub-title">Assumptions (often asked)</h3>
+<ul class="key-concepts">
+<li>The samples are <b>independent</b> of each other.</li>
+<li>The samples are large enough that \(s_x^2 \approx \sigma_x^2\) and \(s_y^2 \approx \sigma_y^2\).</li>
+<li>(By the CLT) the sample means are approximately Normal.</li>
+</ul>
+<div class="callout example"><h4>two regions</h4>
+
+<p>Region A: \(n = 80\), \(\bar{x} = 24.3\), \(s^2 = 16.2\). Region B: \(n = 100\), \(\bar{y} = 22.9\), \(s^2 = 20.5\). Test at 5% whether the mean in A is greater.</p><p>\(H_0: \mu_A = \mu_B\), \(H_1: \mu_A &gt; \mu_B\).</p><p>\(z = \frac{1.4}{\sqrt{\frac{16.2}{80} + \frac{20.5}{100}}} = \frac{1.4}{0.638} = 2.19 &gt; 1.6449\).</p><p>Reject \(H_0\): there is evidence that the mean in region A is greater than in region B.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for the assumption that the sample variances can be used as the population variances (WST03A Jun 2026 Q2c, WST03 Jun 2023 Q6d).</li>
+<li>Two assumptions: independence of the samples, and \(s^2 = \sigma^2\) because the samples are large (WST03 Oct 2021 Q6d).</li>
+</ul>
+<p>Often asked as: a test from summary statistics, followed by an assumption.</p>
+</div>
+<div class="callout warn">
+
+<p>Stating "the populations are Normal" as the assumption: with large samples the CLT covers that.</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

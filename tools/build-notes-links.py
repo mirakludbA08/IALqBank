@@ -13,7 +13,8 @@ The file holds
     cp:    {"CP1": "S11", ...}, the spec point each core practical is (from the spec text), so the
            practical-skills pages' "CP1" headings link to it too.
 A notes heading's badge becomes a bank code in js/script.js: physics "7" -> "S7", chemistry
-"3.5" -> "C3.5", biology "1.4" -> "B1.4", "CP1" through cp.
+"3.5" -> "C3.5", biology "1.4" -> "B1.4", "CP1" through cp; a maths heading carries its code
+(data-code="P1.1.1", tools/build-maths-notes.py).
 """
 import json
 import re
@@ -23,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
-SUBJECTS = ['physics', 'chemistry', 'biology']
+SUBJECTS = ['physics', 'chemistry', 'biology', 'maths']
 
 
 def items(path):

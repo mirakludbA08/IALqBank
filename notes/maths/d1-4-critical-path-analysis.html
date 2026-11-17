@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D1 Topic 4: Critical path analysis · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/d1-4-critical-path-analysis">
+<meta name="description" content="Edexcel IAL Maths D1 (WDM11) Topic 4, Critical path analysis, spec point by spec point: Activity networks from a precedence table; Completing a precedence table from a network; The critical path; Float, Gantt charts and scheduling.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="D1 Topic 4: Critical path analysis · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths D1 (WDM11) Topic 4, Critical path analysis, spec point by spec point: Activity networks from a precedence table; Completing a precedence table from a network; The critical path; Float, Gantt charts and scheduling.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/d1-4-critical-path-analysis">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Critical path analysis</h1>
+<p class="IntroductionText">D1 Topic 4, spec point by spec point (Critical path analysis). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="D1.4.1" id="sp-4-1"><span class="spec-badge"><small>Spec</small>4.1</span>Activity networks from a precedence table</h2>
+<div class="callout spec">
+
+<p>Modelling a project by an activity network from a precedence table. Activity on arc is used, including dummies. Precedence tables show only immediate predecessors.</p>
+</div>
+<h3 class="sub-title">Activity on arc</h3>
+<ul class="key-concepts">
+<li>Each <b>activity</b> is an <b>arc</b> (an arrow), labelled with its letter and duration.</li>
+<li>Each <b>node</b> is an <b>event</b>: the moment when all activities into it are finished and those out of it can start.</li>
+<li>There is <b>one start</b> event and <b>one finish</b> event.</li>
+</ul>
+<h3 class="sub-title">Dummies</h3>
+<p class="explanation">A <b>dummy</b> is a dashed arc with duration 0. It carries a dependency but takes no time. You need one in two situations:</p>
+<ol class="key-concepts">
+<li><b>Shared predecessors that aren't identical.</b> If D depends on A and B but C depends only on A, then C can start at the end of A, and a dummy from the end of A to the end of B lets D wait for both.</li>
+<li><b>Uniqueness.</b> Two activities can't share both the same start event and the same end event (each activity must be identified by its pair of events). Add a dummy so they end at different events.</li>
+</ol>
+<p class="explanation">Use the <b>minimum</b> number of dummies the question asks for. Don't add one where an activity could simply start from an existing event.</p>
+<h3 class="sub-title">Drawing a network: a routine</h3>
+<ol class="key-concepts">
+<li>Activities with no predecessors start from the start event.</li>
+<li>For each activity in turn, find the event where <b>all</b> its predecessors (and only those) have finished. If no such event exists, create one with dummies.</li>
+<li>Join everything that has no successor to the finish event.</li>
+<li>Check every row of the table against the drawing.</li>
+</ol>
+<div class="callout example"><h4>where dummies are needed</h4>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Depends on</th>
+<th>Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>–</td>
+<td>5</td>
+</tr>
+<tr>
+<td>B</td>
+<td>–</td>
+<td>3</td>
+</tr>
+<tr>
+<td>C</td>
+<td>A</td>
+<td>4</td>
+</tr>
+<tr>
+<td>D</td>
+<td>A, B</td>
+<td>6</td>
+</tr>
+<tr>
+<td>E</td>
+<td>C</td>
+<td>3</td>
+</tr>
+<tr>
+<td>F</td>
+<td>C, D</td>
+<td>5</td>
+</tr>
+<tr>
+<td>G</td>
+<td>E, F</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Events: A from 0 to 1, B from 0 to 2, dummy from 1 to 2 (D needs A and B; C needs only A).</p><p>C from 1 to 3, D from 2 to 4, dummy from 3 to 4 (F needs C and D; E needs only C).</p><p>E from 3 to 5, F from 4 to 5, G from 5 to 6 (finish). Two dummies.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for most activities on arcs with one start and at least the right number of dummies; A1 A1 A1 for groups of activities correct; A1 cso with arrows, one finish and the dummies in the right places (WDM11A Jan 2026 Q4, WDM11 Jun 2021 Q6a).</li>
+</ul>
+<p>Often asked as: draw the network (usually 5 marks) using the minimum number of dummies; explain why a particular dummy is needed.</p>
+</div>
+<div class="callout warn">
+
+<p>Missing arrows, or more than one finish event.</p><p>Dummies pointing the wrong way (the dependency flows along the arrow).</p>
+</div>
+<h2 class="section-title" data-code="D1.4.2" id="sp-4-2"><span class="spec-badge"><small>Spec</small>4.2</span>Completing a precedence table from a network</h2>
+<div class="callout spec">
+
+<p>Completion of the precedence table for a given activity network.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">This is 4.1 in reverse. An activity's <b>immediate predecessors</b> are all the activities that arrive at its start event, <b>including those that arrive through dummies</b> (follow each dummy back to the activity at its tail).</p>
+<h3 class="sub-title">Method</h3>
+<ol class="key-concepts">
+<li>For each activity, look at the event it starts from.</li>
+<li>List every activity arriving there.</li>
+<li>For each dummy arriving there, go back along it and list what arrives at <b>its</b> start (and keep following any further dummies).</li>
+</ol>
+<div class="callout example"><h4>reading through dummies</h4>
+
+<p>In the network from 4.1: D starts at event 2. Arriving at event 2: B, and a dummy from event 1, where A arrives. So D depends on A and B.</p><p>F starts at event 4: D arrives, and a dummy from event 3, where C arrives. So F depends on C and D.</p><p>E starts at event 3: only C arrives. E depends on C.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for some rows correct, B1, B1 for the rest, in groups (WDM11 Jan 2026 Q7a, WDM11 Jun 2025 Q7a).</li>
+<li>Dummies must be read through (WDM11 Oct 2021 Q4a).</li>
+</ul>
+<p>Often asked as: a 2–3 mark start to a critical path question.</p>
+</div>
+<div class="callout warn">
+
+<p>Listing only the activities directly attached, ignoring what comes through a dummy.</p><p>Listing all earlier activities rather than just the <b>immediate</b> ones.</p>
+</div>
+<h2 class="section-title" data-code="D1.4.3" id="sp-4-3"><span class="spec-badge"><small>Spec</small>4.3</span>The critical path</h2>
+<div class="callout spec">
+
+<p>The algorithm for finding the critical path; earliest and latest event times; earliest and latest start and finish times for activities.</p>
+</div>
+<h3 class="sub-title">Forward pass: early event times</h3>
+<p class="explanation">Write each event's <b>early time</b> (top box). Start with 0. Moving <b>along</b> the arrows:</p>
+<p class="eq-display">\[\text{early time of an event} = \max(\text{early time at tail} + \text{duration}) \text{ over all arcs into it}\]</p>
+<p class="explanation">Take the <b>largest</b> because everything arriving must be finished. The early time of the finish event is the <b>minimum project duration</b>.</p>
+<h3 class="sub-title">Backward pass: late event times</h3>
+<p class="explanation">Write each event's <b>late time</b> (bottom box). The finish event's late time equals its early time. Moving <b>against</b> the arrows:</p>
+<p class="eq-display">\[\text{late time of an event} = \min(\text{late time at head} - \text{duration}) \text{ over all arcs out of it}\]</p>
+<p class="explanation">Take the <b>smallest</b> so that no later activity is delayed.</p>
+<h3 class="sub-title">Critical activities</h3>
+<p class="explanation">An activity from event \(i\) to event \(j\) is <b>critical</b> if</p>
+<ul class="key-concepts">
+<li>the early and late times are equal at both ends, <b>and</b></li>
+<li>\(\text{late}_j - \text{early}_i = \text{duration}\).</li>
+</ul>
+<p class="explanation">(The second check matters: equal times at both ends isn't always enough.) A <b>critical path</b> is a route of critical activities from start to finish. Delaying any critical activity delays the whole project.</p>
+<p class="explanation">For an activity: earliest start \(= \text{early}_i\); latest finish \(= \text{late}_j\); earliest finish \(=\) earliest start \(+\) duration; latest start \(=\) latest finish \(-\) duration.</p>
+<div class="callout example"><h4>event times and the critical path</h4>
+
+<p>The project in 4.1:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early</td>
+<td>0</td>
+<td>5</td>
+<td>5</td>
+<td>9</td>
+<td>11</td>
+<td>16</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Late</td>
+<td>0</td>
+<td>5</td>
+<td>5</td>
+<td>11</td>
+<td>11</td>
+<td>16</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+<p>Event 2: \(\max(0 + 3, 5 + 0) = 5\). Event 4: \(\max(5 + 6, 9 + 0) = 11\). Event 5: \(\max(9 + 3, 11 + 5) = 16\).</p><p>Event 3 late: \(\min(16 - 3, 11 - 0) = 11\). Event 1 late: \(\min(11 - 4, 5 - 0) = 5\).</p><p>Critical path: A, D, F, G (through the first dummy). Minimum duration 18.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 all top boxes complete and generally increasing along the arrows (one rogue value allowed), A1 all correct; M1 all bottom boxes complete and generally decreasing, A1 all correct (WDM11A Jan 2026 Q6a, WDM11 Jun 2025 Q7b).</li>
+<li>A change to one duration: find the new time and critical path (WDM11 Oct 2021 Q4e).</li>
+<li>Missing values from given floats: form an equation from float = late − early − duration (WDM11 Jun 2022 Q2a).</li>
+</ul>
+<p>Often asked as: very common (48 questions). Event times in the answer book's boxes; list the critical activities; effect of a delay.</p>
+</div>
+<div class="callout warn">
+
+<p>Taking the minimum on the forward pass or the maximum on the backward pass.</p><p>Ignoring dummies when computing times (they count, with duration 0).</p>
+</div>
+<h2 class="section-title" data-code="D1.4.4" id="sp-4-4"><span class="spec-badge"><small>Spec</small>4.4</span>Float, Gantt charts and scheduling</h2>
+<div class="callout spec">
+
+<p>Total float, Gantt (cascade) charts and scheduling.</p>
+</div>
+<h3 class="sub-title">Total float</h3>
+<p class="eq-display">\[\text{total float of activity } (i, j) = \text{late}_j - \text{early}_i - \text{duration}\]</p>
+<p class="explanation">It's how long the activity can be delayed (or extended) <b>without delaying the project</b>. Critical activities have zero float.</p>
+<h3 class="sub-title">Gantt (cascade) charts</h3>
+<p class="explanation">A time axis across the top. Each activity is a bar starting at its <b>earliest start time</b> with length equal to its duration; its float is shown as a dotted box after the bar. Critical activities are usually drawn on one row. Reading down a vertical line at time \(t\) shows which activities <b>must</b> or <b>might</b> be happening at that time.</p>
+<h3 class="sub-title">Scheduling workers</h3>
+<ul class="key-concepts">
+<li><b>Lower bound</b> for the number of workers (to finish in the minimum time):</li>
+</ul>
+<p class="eq-display">\[\left\lceil \frac{\text{sum of all durations}}{\text{critical (minimum) project time}} \right\rceil\]</p>
+<ul class="key-concepts">
+<li>Assign each worker the next available activity (in order of earliest start, and within float); a worker must not start an activity before all its predecessors finish.</li>
+<li>From a Gantt chart: if at some time several activities <b>must</b> be happening (their bars overlap with no float to move), that number is also a lower bound.</li>
+</ul>
+<div class="callout example"><h4>floats and a schedule</h4>
+
+<p>The project in 4.1 (minimum time 18).</p><p>Floats: B: \(5 - 0 - 3 = 2\). C: \(11 - 5 - 4 = 2\). E: \(16 - 9 - 3 = 4\). A, D, F, G: 0.</p><p>Lower bound for workers: \(\frac{5 + 3 + 4 + 6 + 3 + 5 + 2}{18} = \frac{28}{18} = 1.6\), so 2.</p><p>A schedule with 2 workers: Worker 1: A (0–5), D (5–11), F (11–16), G (16–18). Worker 2: B (0–3), C (5–9), E (9–12). Every activity starts after its predecessors, and the project ends at 18.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>Float: B1ft for late − early − duration with <b>all three numbers shown</b> (the answer alone is B0) (WDM11 Jun 2023 Q1b).</li>
+<li>Lower bound: M1 for the sum of durations ÷ the critical time, A1 for the rounded-up value with no wrong working; a bare answer is M0 (WDM11A Jan 2026 Q6c).</li>
+<li>From a Gantt chart: name the number of workers, the activities that must be happening, and a specific time (e.g. "at time 12.5, D, E, F, G and H must all be happening, so 5 workers are needed") (WDM11 Jan 2025 Q7e+f).</li>
+</ul>
+<p>Often asked as: very common (39 questions). Floats; draw a cascade chart; lower bound for workers; a schedule on a grid; can it be done with fewer workers?</p>
+</div>
+<div class="callout warn">
+
+<p>Float as late start − early start of the <b>events</b> without subtracting the duration.</p><p>Rounding the worker lower bound down.</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

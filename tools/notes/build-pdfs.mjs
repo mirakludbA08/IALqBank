@@ -32,7 +32,9 @@ const CHROME = process.env.CHROME || [
 ].find((p) => fs.existsSync(p));
 
 // [folder of the notes pages, subject]; the PDFs go in pdf/<subject>/.
-const SOURCES = [['pages', 'physics'], ['notes/chemistry', 'chemistry'], ['notes/biology', 'biology']];
+// SUBJECT=maths node build-pdfs.mjs [--units] keeps to one subject.
+const SOURCES = [['pages', 'physics'], ['notes/chemistry', 'chemistry'], ['notes/biology', 'biology'], ['notes/maths', 'maths']]
+  .filter(([, s]) => !process.env.SUBJECT || s === process.env.SUBJECT);
 const unitsOnly = process.argv[2] === '--units';
 const only = unitsOnly ? null : process.argv[2];
 

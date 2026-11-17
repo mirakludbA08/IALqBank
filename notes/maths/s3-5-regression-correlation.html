@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S3 Topic 5: Regression and correlation · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/s3-5-regression-correlation">
+<meta name="description" content="Edexcel IAL Maths S3 (WST03) Topic 5, Regression and correlation, spec point by spec point: Spearman&#x27;s rank correlation coefficient; Testing whether a correlation is zero.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="S3 Topic 5: Regression and correlation · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths S3 (WST03) Topic 5, Regression and correlation, spec point by spec point: Spearman&#x27;s rank correlation coefficient; Testing whether a correlation is zero.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/s3-5-regression-correlation">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Regression and correlation</h1>
+<p class="IntroductionText">S3 Topic 5, spec point by spec point (Regression and correlation). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="S3.5.1" id="sp-5-1"><span class="spec-badge"><small>Spec</small>5.1</span>Spearman's rank correlation coefficient</h2>
+<div class="callout spec">
+
+<p>Spearman's rank correlation coefficient: its use, interpretation and limitations. Numerical questions with ties won't be set, but some understanding of how to deal with ties is expected.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Spearman's coefficient \(r_s\) measures how well the <b>ranks</b> of two variables agree. It is just the product moment correlation coefficient (PMCC) of the ranks, which simplifies to:</p>
+<p class="eq-display">\[r_s = 1 - \frac{6\sum d^2}{n(n^2 - 1)}\]</p>
+<p class="explanation">where \(d\) is the difference in ranks for each item.</p>
+<ul class="key-concepts">
+<li>\(r_s = 1\): the rankings agree perfectly. \(r_s = -1\): one is the reverse of the other. Near 0: no agreement.</li>
+<li>It measures <b>monotonic</b> association (as one goes up, the other tends to go up), not just linear.</li>
+</ul>
+<h3 class="sub-title">Method</h3>
+<ol class="key-concepts">
+<li>Rank each variable separately (1 = largest, or 1 = smallest, but the <b>same direction</b> for both).</li>
+<li>Find \(d\) for each item, then \(\sum d^2\). (Check: \(\sum d = 0\).)</li>
+<li>Use the formula.</li>
+</ol>
+<h3 class="sub-title">Spearman or PMCC?</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Use Spearman when</th>
+<th>Use PMCC when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the data are ranks or ordinal (e.g. judges' placings)</td>
+<td>the data are measurements</td>
+</tr>
+<tr>
+<td>the relationship looks non-linear but monotonic</td>
+<td>the relationship looks linear</td>
+</tr>
+<tr>
+<td>the data don't look bivariate Normal</td>
+<td>the data could be bivariate Normal (needed for the test)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="explanation"><b>Ties</b>: tied values get the <b>mean</b> of the ranks they would occupy (e.g. two equal 3rd places both get 3.5). The formula is then only approximate; strictly you'd find the PMCC of the ranks.</p>
+<p class="explanation"><b>Limitation</b>: ranking throws away information about how far apart the values are.</p>
+<div class="callout example"><h4>ranking raw data</h4>
+
+<p>Seven students' marks:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Maths</th>
+<th>72</th>
+<th>65</th>
+<th>80</th>
+<th>58</th>
+<th>91</th>
+<th>69</th>
+<th>77</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physics</td>
+<td>68</td>
+<td>70</td>
+<td>75</td>
+<td>52</td>
+<td>88</td>
+<td>61</td>
+<td>80</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ranks (1 = highest): maths 4, 6, 2, 7, 1, 5, 3; physics 5, 4, 3, 7, 1, 6, 2.</p><p>\(d = -1, 2, -1, 0, 0, -1, 1\), so \(\sum d^2 = 8\).</p><p>\(r_s = 1 - \frac{6 \times 8}{7 \times 48} = 1 - \frac17 = 0.857\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for ranking at least one variable, M1 for \(d\) and \(\sum d^2\), dM1 for the formula with their \(\sum d^2\), A1 awrt the value (WST03A Jan 2026 Q1a).</li>
+<li>M1 for ranking, A1 both rankings correct, A1 \(\sum d^2\), dM1 formula, A1 (WST03 Oct 2020 Q3a).</li>
+</ul>
+<p>Often asked as: very common (33 questions). Calculate \(r_s\); interpret; say why Spearman suits the data better than the PMCC; explain how ties are handled.</p>
+</div>
+<div class="callout warn">
+
+<p>Ranking one variable from the largest and the other from the smallest.</p><p>Using \(n^2 - 1\) where \(n(n^2 - 1)\) is needed.</p>
+</div>
+<h2 class="section-title" data-code="S3.5.2" id="sp-5-2"><span class="spec-badge"><small>Spec</small>5.2</span>Testing whether a correlation is zero</h2>
+<div class="callout spec">
+
+<p>Testing the hypothesis that a correlation is zero, using tables for Spearman's and the product moment correlation coefficients.</p>
+</div>
+<h3 class="sub-title">Method</h3>
+<ol class="key-concepts">
+<li>Hypotheses on the <b>population</b> coefficient \(\rho\):<ul>
+<li>\(H_0: \rho = 0\)</li>
+<li>\(H_1: \rho &gt; 0\) (positive correlation), \(\rho &lt; 0\), or \(\rho \neq 0\) (two-tailed).</li>
+</ul>
+</li>
+<li>Look up the critical value for \(n\) and the significance level in the <b>right table</b> (Spearman's or PMCC). For two tails, use half the level.</li>
+<li>If \(\lvert r \rvert\) is at least the critical value (in the direction of \(H_1\)), reject \(H_0\).</li>
+<li>Conclude in context.</li>
+</ol>
+<h3 class="sub-title">Some Spearman critical values (one tail)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>\(n\)</th>
+<th>5%</th>
+<th>2.5%</th>
+<th>1%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>0.7143</td>
+<td>0.7857</td>
+<td>0.8929</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.6429</td>
+<td>0.7381</td>
+<td>0.8333</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0.6000</td>
+<td>0.7000</td>
+<td>0.7833</td>
+</tr>
+</tbody>
+</table></div>
+<p class="explanation">(Always read from the formula booklet tables in the exam.)</p>
+<h3 class="sub-title">Assumptions</h3>
+<ul class="key-concepts">
+<li><b>PMCC test</b>: the data come from a <b>bivariate Normal</b> distribution.</li>
+<li><b>Spearman test</b>: no distribution assumption; the data just need to be rankable.</li>
+</ul>
+<div class="callout example"><h4>Spearman test</h4>
+
+<p>Using \(r_s = 0.857\) from 5.1 (\(n = 7\)), test at 5% for positive correlation between maths and physics marks.</p><p>\(H_0: \rho = 0\), \(H_1: \rho &gt; 0\). Critical value 0.7143.</p><p>\(0.857 &gt; 0.7143\): reject \(H_0\). There is evidence of a positive correlation between maths and physics marks.</p>
+</div>
+<div class="callout example"><h4>PMCC test</h4>
+
+<p>For 10 pairs, \(r = 0.62\). Test at 5% for positive correlation.</p><p>PMCC critical value (\(n = 10\), 5% one tail) is 0.5494. \(0.62 &gt; 0.5494\): reject \(H_0\); there is evidence of positive correlation.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for \(H_0: \rho = 0\), \(H_1: \rho &gt; 0\) (attached to \(\rho\)), B1 for the critical value 0.6429, M1 correct comparison, A1ft conclusion in context (WST03A Jan 2026 Q1b).</li>
+<li>Not reaching the critical value: "do not reject \(H_0\); there is no evidence of positive correlation" (WST03 Jan 2023 Q2b).</li>
+<li>Assumption for a PMCC test: bivariate Normal (WST03 Jan 2022 Q3c).</li>
+</ul>
+<p>Often asked as: a test straight after calculating \(r_s\); a choice of which coefficient (and table) to use.</p>
+</div>
+<div class="callout warn">
+
+<p>Using the PMCC table for a Spearman coefficient, or the other way round.</p><p>Hypotheses about \(r_s\) instead of \(\rho\).</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

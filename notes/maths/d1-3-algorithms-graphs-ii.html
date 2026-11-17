@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D1 Topic 3: Algorithms on graphs II · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/d1-3-algorithms-graphs-ii">
+<meta name="description" content="Edexcel IAL Maths D1 (WDM11) Topic 3, Algorithms on graphs II, spec point by spec point: Route inspection (the Chinese postman problem); The travelling salesman problem; Upper and lower bounds using minimum spanning trees; The nearest neighbour algorithm.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="D1 Topic 3: Algorithms on graphs II · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths D1 (WDM11) Topic 3, Algorithms on graphs II, spec point by spec point: Route inspection (the Chinese postman problem); The travelling salesman problem; Upper and lower bounds using minimum spanning trees; The nearest neighbour algorithm.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/d1-3-algorithms-graphs-ii">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Algorithms on graphs II</h1>
+<p class="IntroductionText">D1 Topic 3, spec point by spec point (Algorithms on graphs II). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="D1.3.1" id="sp-3-1"><span class="spec-badge"><small>Spec</small>3.1</span>Route inspection (the Chinese postman problem)</h2>
+<div class="callout spec">
+
+<p>The algorithm for the shortest route around a network that travels along every edge at least once and ends at the start vertex. Networks have up to four odd nodes, and all pairings of odd nodes are considered by inspection.</p>
+</div>
+<h3 class="sub-title">Why odd nodes matter</h3>
+<p class="explanation">Each time a route passes <b>through</b> a vertex, it uses two edges (one in, one out). So a closed route using every edge exactly once is possible only if <b>every vertex has even degree</b>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Odd nodes</th>
+<th>What's possible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>a closed route using every edge exactly once (length = total weight)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>every edge exactly once, but starting at one odd node and finishing at the other</td>
+</tr>
+<tr>
+<td>4</td>
+<td>some edges must be repeated</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="sub-title">The algorithm</h3>
+<ol class="key-concepts">
+<li>Find the odd nodes.</li>
+<li>List <b>every</b> pairing of them. With four odd nodes P, Q, R, S there are three: PQ + RS, PR + QS, PS + QR.</li>
+<li>For each pairing, find the shortest distances (by inspection or Dijkstra) and add them.</li>
+<li>Choose the pairing with the <b>smallest total</b>. Those shortest paths are repeated.</li>
+<li>Length of route \(=\) total weight of the network \(+\) smallest pairing total.</li>
+</ol>
+<h3 class="sub-title">If the route needn't end where it started</h3>
+<p class="explanation">Start and finish at two of the odd nodes, and repeat the shortest path between the <b>other two</b>. Choose the start and finish so that the repeated path is as short as possible (or as the question fixes).</p>
+<div class="callout example"><h4>four odd nodes</h4>
+
+<p>Arcs: AB 7, AC 5, AD 9, BC 4, BE 8, CD 6, CE 11, DF 11, EF 3. Total weight 64.</p><p>Degrees: A 3, B 3, C 4, D 3, E 3, F 2. Odd nodes: A, B, D, E.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pairing</th>
+<th>Shortest distances</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AB + DE</td>
+<td>7 + 14 (DFE)</td>
+<td>21</td>
+</tr>
+<tr>
+<td>AD + BE</td>
+<td>9 + 8</td>
+<td>17</td>
+</tr>
+<tr>
+<td>AE + BD</td>
+<td>15 (ABE) + 10 (BCD)</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></div>
+<p>Repeat AD and BE. Shortest route \(= 64 + 17 = 81\).</p><p>If the route may start at A and finish anywhere: finish at D and repeat only BE (the shortest path between the other two odd nodes), giving \(64 + 8 = 72\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for the three pairings of the four odd nodes, A1ft two rows correct, A1 all three rows, A1 for the repeated arcs <b>named as arcs</b>, A1ft for the length (WDM11A Jan 2026 Q3b, WDM11 Jun 2021 Q4e).</li>
+<li>Changing from "start and finish at A" to a fixed different finish: compare the two repeated paths (WDM11 Jun 2023 Q6d).</li>
+</ul>
+<p>Often asked as: very common (48 questions), usually right after Dijkstra on the same network. Variants: a different start and finish; a new edge added; the edges traversed twice; the number of times a vertex is passed through.</p>
+</div>
+<div class="callout warn">
+
+<p>Missing one of the three pairings.</p><p>Giving the repeated arcs as a path like "ABE" when the scheme wants the arcs AB, BE.</p>
+</div>
+<h2 class="section-title" data-code="D1.3.2" id="sp-3-2"><span class="spec-badge"><small>Spec</small>3.2</span>The travelling salesman problem</h2>
+<div class="callout spec">
+
+<p>The practical and classical travelling salesman problems; the classical problem for complete graphs satisfying the triangle inequality; short cuts to improve an upper bound.</p>
+</div>
+<h3 class="sub-title">Classical vs practical</h3>
+<p class="explanation">The travelling salesman problem (TSP) asks for the shortest route that <b>visits every vertex</b> and returns to the start. (Compare route inspection, which covers every <b>edge</b>.)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Classical</th>
+<th>Practical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>each vertex visited <b>exactly once</b></td>
+<td>each vertex visited <b>at least once</b> (revisits allowed)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="sub-title">Turning a practical problem into a classical one</h3>
+<p class="explanation">Make a <b>complete network of shortest distances</b>: replace each entry with the shortest distance between the two vertices (found by inspection or Dijkstra). This table satisfies the <b>triangle inequality</b> (the direct route is never longer than going via another vertex: \(AB \leqslant AC + CB\)), so a classical tour on it solves the practical problem.</p>
+<p class="explanation">When you interpret a tour from that table, <b>expand</b> each leg into the actual roads used (some vertices then appear twice).</p>
+<h3 class="sub-title">Bounds</h3>
+<p class="explanation">There's no efficient algorithm for the optimal tour, so you find bounds:</p>
+<p class="eq-display">\[\text{best lower bound} \leqslant \text{optimal tour} \leqslant \text{best upper bound}\]</p>
+<p class="explanation">The <b>best</b> upper bound is the <b>smallest</b>; the <b>best</b> lower bound is the <b>largest</b> (3.3, 3.4).</p>
+<div class="callout example"><h4>least distances and interpreting a tour</h4>
+
+<p>Roads: AB 5, BC 4, CD 6, DA 12, BD 3.</p><p>Table of least distances: AB 5, AC 9 (via B), AD 8 (via B, shorter than the direct 12), BC 4, BD 3, CD 6.</p><p>The tour A, B, C, D, A on this table has length \(5 + 4 + 6 + 8 = 23\).</p><p>The leg D to A really goes D–B–A, so the actual route is A–B–C–D–B–A (23), visiting B twice. Using the direct road DA would give 27.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 classical: every vertex exactly once and back to the start; B1 practical: every vertex at least once and back to the start. Any mention of travelling along every arc is B0 (WDM11 Jan 2025 Q6a, WDM11 Jan 2021 Q4a).</li>
+<li>Interpreting a route: B1 for the full route with each leg expanded into actual roads (WDM11 Jun 2021 Q4b+c).</li>
+</ul>
+<p>Often asked as: definitions; complete a table of least distances; interpret a route.</p>
+</div>
+<div class="callout warn">
+
+<p>"Practical: vertices can be visited more than once" without making clear that revisiting is allowed, not required.</p><p>Confusing TSP (every vertex) with route inspection (every edge).</p>
+</div>
+<h2 class="section-title" data-code="D1.3.3" id="sp-3-3"><span class="spec-badge"><small>Spec</small>3.3</span>Upper and lower bounds using minimum spanning trees</h2>
+<div class="callout spec">
+
+<p>Determination of upper and lower bounds using minimum spanning tree methods, including converting a network into a complete network of shortest distances.</p>
+</div>
+<h3 class="sub-title">Upper bound: the MST method</h3>
+<ol class="key-concepts">
+<li>Find the MST (Prim on the matrix is usual).</li>
+<li>Initial upper bound \(= 2 \times\) MST weight (walk "round" the tree, using each arc twice).</li>
+<li>Improve it with <b>short cuts</b>: replace part of the doubled walk by a direct arc, as long as the result is shorter and still visits every vertex.</li>
+</ol>
+<h3 class="sub-title">Lower bound: deleted vertex method</h3>
+<ol class="key-concepts">
+<li>Delete a vertex and all its arcs.</li>
+<li>Find the MST of the remaining vertices.</li>
+<li>Add the <b>two shortest arcs</b> from the deleted vertex.</li>
+</ol>
+<p class="explanation">Any tour must contain two arcs at the deleted vertex plus a path joining the rest, which can't be lighter than an MST. Repeat with different deleted vertices; the <b>largest</b> result is the best lower bound.</p>
+<div class="callout example"><h4>both bounds (5 towns)</h4>
+
+<p>Using the matrix in 2.1 (MST AB, BC, CD, DE, weight 47):</p><p>Initial upper bound \(= 2 \times 47 = 94\).</p><p>Short cut: the doubled walk A–B–C–D–E–D–C–B–A ends with E–D–C–B–A (47). Replace it with EA (18): tour ABCDEA \(= 12 + 10 + 14 + 11 + 18 = 65\).</p><p>Lower bound, deleting A: MST of B, C, D, E is BC, DE, CD \(= 35\); two shortest arcs from A: 12, 15. Lower bound \(= 62\).</p><p>Deleting D: MST of A, B, C, E is AB, BC, CE \(= 38\); two shortest from D: 11, 14. Lower bound \(= 63\).</p><p>So far: \(63 \leqslant\) optimal \(\leqslant 65\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for doubling their MST weight, A1ft. Further wrong calculations after the answer are not ignored (WDM11 Jun 2025 Q2a+b).</li>
+<li>Short cut: M1 for stating which arcs are replaced (or the calculation), A1 cao for the arcs and the new bound (WDM11A Jun 2026 Q7d).</li>
+<li>Comparing bounds: "better because 203 is smaller than 206", dependent on a correct bound (WDM11 Jan 2021 Q4b+c).</li>
+</ul>
+<p>Often asked as: very common (34 questions). Usually with the nearest neighbour algorithm (3.4) in the same question.</p>
+</div>
+<div class="callout warn">
+
+<p>Saying a larger upper bound is better.</p><p>In the lower bound, using the MST of <b>all</b> vertices, or adding only one arc from the deleted vertex.</p>
+</div>
+<h2 class="section-title" data-code="D1.3.4" id="sp-3-4"><span class="spec-badge"><small>Spec</small>3.4</span>The nearest neighbour algorithm</h2>
+<div class="callout spec">
+
+<p>The nearest neighbour algorithm.</p>
+</div>
+<h3 class="sub-title">The method</h3>
+<ol class="key-concepts">
+<li>Start at a given vertex.</li>
+<li>Travel to the <b>nearest vertex not yet visited</b>.</li>
+<li>Repeat until all vertices are visited, then <b>return to the start</b>.</li>
+</ol>
+<p class="explanation">The length of the tour is an <b>upper bound</b>. Starting from different vertices can give different tours; the shortest is the best upper bound.</p>
+<p class="explanation">The nearest neighbour route is quick to find but not guaranteed to be optimal. If it ever equals the best lower bound, it is optimal.</p>
+<div class="callout example"><h4>nearest neighbour (5 towns)</h4>
+
+<p>Same matrix. From A: nearest is B (12), then C (10), then D (14), then E (11), then back to A (18). ABCDEA \(= 65\).</p><p>From C: B (10), A (12), D (15), E (11), back to C (16). CBADEC \(= 64\).</p><p>Best upper bound 64, best lower bound 63 (from 3.3): \(63 \leqslant \text{optimal} \leqslant 64\). (The optimal tour here is in fact 64.)</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for nearest neighbour with the first few vertices right, A1 for one complete route <b>including the return</b>, with its length, A1 for both routes and lengths when there's a tie (WDM11A Jun 2026 Q7e).</li>
+<li>Algebraic versions: the choices at each step give inequalities in \(x\); combine with "the bound is better than…" to find \(x\) (WDM11 Jun 2026 Q4).</li>
+<li>Choosing the better of two routes with a reason based on the lengths (WDM11 Jun 2023 Q7c+d).</li>
+</ul>
+<p>Often asked as: find tours from given starts; state the best upper bound; write down an interval for the optimal length.</p>
+</div>
+<div class="callout warn">
+
+<p>Forgetting to return to the start.</p><p>Going to a vertex already visited because it's nearest.</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

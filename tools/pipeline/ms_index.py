@@ -219,6 +219,12 @@ def index_ms(path, strict=False):
     # Question numbers only go up. Take each full label (with its number) as the current question;
     # a label without a number (b, (ii)) belongs to the current question.
     ordered = sorted(labels, key=lambda c: (c["page"], c["y0"]))
+    if strict:
+        # Numbered marking guidance before the first table row ("1.", "2." on pages without table
+        # borders) can never start a question (see below), but it can win the run of numbers
+        # below and push out the real question 1 (WMA11 01R June 2024).
+        first_tbl = next((i for i, c in enumerate(ordered) if c["tbl"]), len(ordered))
+        ordered = [c for i, c in enumerate(ordered) if i >= first_tbl or c["q"] == 0]
     # Keep the longest run of question numbers that never goes down: a stray number in a table
     # body ("22" between questions 13 and 14) is then dropped instead of ending the sequence.
     prov, cur_q = [], 0

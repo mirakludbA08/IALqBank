@@ -13,7 +13,11 @@
      paper, in both themes.
 
    Both have the same tools: pen and eraser (the eraser takes out whole strokes it touches), three
-   colours, three sizes, undo, redo and clear (all of them can be undone). The tools are shared: a
+   colours, three sizes, undo, redo and clear (all of them can be undone). An answer space also has
+   Type: click or tap a line and type on it, at a size that fits the lines; text too long for the
+   line goes on to the next one, Enter starts the next line, and clicking typed text edits it. Typed
+   text is kept with the strokes as { t: 'text', x, y (its baseline), h (letter size), s, w (width),
+   c, z } in page units, and the eraser, undo and redo treat it like a stroke. The tools are shared: a
    colour picked on one answer space is the pen on every one. Their bars stick under the site's bar
    while the page they belong to is on screen.
 
@@ -42,6 +46,8 @@
   const SIZES = [2.2, 4, 7];
   const ERASE = 16;        // how near the eraser has to come to a stroke, in page units
   const PAPER_WK = 1.25;   // pens are a little bolder on a question picture
+  const TEXT_H = [0.5, 0.6, 0.72];   // typed letters' size for the three sizes, as a share of the line gap
+  const TEXT_DROP = 0.24;  // typed text's baseline sits this share of the line gap above the ruled line
   const COLOURS = {
     dark: { ink: '#f1f1ee', blue: '#6cc4ff', red: '#ff6a5e', ground: '#141415', rule: 'rgba(255,255,255,0.2)', margin: 'rgba(255,255,255,0.1)' },
     light: { ink: '#141414', blue: '#0b5fd6', red: '#c4141c', ground: '#fbfbf8', rule: 'rgba(0,0,0,0.2)', margin: 'rgba(0,0,0,0.1)' }
@@ -258,6 +264,9 @@
       data.s = back ? step.all.slice() : [];
     } else if (step.t === 'size') {
       data.extra = back ? step.from : step.to;
+    } else if (step.t === 'edit') {
+      step.st.s = back ? step.from : step.to;
+      step.st.w = back ? step.fw : step.tw;
     }
     save(o.key);
     if (o.live) o.live.refresh();
@@ -284,7 +293,26 @@
   /* ---------- Drawing ---------- */
   // A stroke: { c: colour name, z: size 0-2, p: [x, y, pressure 0-100, ...] } in page units.
   // k is CSS pixels per unit; wk makes the pen bolder (an answer space's line gap over 40 units).
+  // Typed text: drawn in the site's text font, its baseline on the line it was typed on.
+  let textFont = '';
+  const fontOf = () => textFont || (textFont = (getComputedStyle(root).getPropertyValue('--f-text') || '').trim() || 'system-ui, sans-serif');
+  function drawText(ctx, st, k, pal) {
+    ctx.fillStyle = pal[st.c] || pal.ink;
+    ctx.font = '500 ' + (st.h * k).toFixed(2) + 'px ' + fontOf();
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(st.s, st.x * k, st.y * k);
+  }
+  let measurer = null;
+  // The width of a line of typed text, in page units, at letter size h.
+  function textWidth(text, h) {
+    if (!measurer) measurer = document.createElement('canvas').getContext('2d');
+    measurer.font = '500 100px ' + fontOf();
+    return Math.round(measurer.measureText(text).width * h / 100 * 10) / 10;
+  }
+  const isText = (st) => st && st.t === 'text';
+
   function drawStroke(ctx, st, k, pal, wk) {
+    if (isText(st)) { drawText(ctx, st, k, pal); return; }
     const p = st.p;
     const base = SIZES[st.z] * k * (wk || 1);
     ctx.strokeStyle = pal[st.c] || pal.ink;
@@ -324,6 +352,7 @@
   const ICON = {
     pen: '<path d="m4 16 1-4 8.5-8.5a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8 15z"/><path d="m12 5 3 3"/>',
     eraser: '<path d="m8.5 16.5 8-8a1.6 1.6 0 0 0 0-2.3l-2.7-2.7a1.6 1.6 0 0 0-2.3 0L3.5 11.5a1.6 1.6 0 0 0 0 2.3l2.7 2.7zM8.5 16.5H17M6.5 8.5l5 5"/>',
+    text: '<path d="M4.5 6V4h9v2M9 4v11.5M7 15.5h4M13 17h4"/>',
     undo: '<path d="M7.5 5 4 8.5 7.5 12"/><path d="M4 8.5h8a4 4 0 0 1 0 8H9"/>',
     redo: '<path d="M12.5 5 16 8.5 12.5 12"/><path d="M16 8.5H8a4 4 0 0 0 0 8h3"/>',
     clear: '<path d="M4.5 6h11M8 6V4.5h4V6M6 6l.8 10h6.4L14 6"/>',
@@ -340,7 +369,7 @@
     '<button type="button" class="ink-finger' + (cls ? ' ' + cls : '') + '" aria-pressed="false" title="Ticked: a finger writes (two fingers scroll). Not ticked: a finger scrolls and zooms the page as usual, and a stylus or mouse writes.">' +
       '<span class="ink-box" aria-hidden="true">' + svg('check') + '</span><span class="ink-finger-t">Finger writes</span></button>';
 
-  function barHTML(label) {
+  function barHTML(label, typing) {
     const b = (attrs, inner, title, aria) => '<button type="button" class="ink-btn"' + attrs + ' title="' + title + '" aria-label="' + (aria || title) + '">' + inner + '</button>';
     const sep = '<span class="ink-sep" aria-hidden="true"></span>';
     return '<div class="ink-row">' +
@@ -350,6 +379,7 @@
         '<div class="ink-grp">' +
           b(' data-tool="pen" aria-pressed="true"', svg('pen'), 'Pen') +
           b(' data-tool="eraser" aria-pressed="false"', svg('eraser'), 'Eraser: takes out whole strokes', 'Eraser') +
+          (typing ? b(' data-tool="text" aria-pressed="false"', svg('text'), 'Type: click or tap a line and type on it', 'Type') : '') +
         '</div>' + sep +
         '<div class="ink-grp">' +
           b(' data-colour="ink" aria-pressed="false"', '<i></i>', 'Ink', 'Ink colour') +
@@ -435,8 +465,9 @@
       ctx.restore();
       if (cfg.ground) cfg.ground(ctx, S);
       const p = pal();
-      S.data.s.forEach((st) => drawStroke(ctx, st, S.k, p, S.wk));
+      S.data.s.forEach((st) => { if (st !== editing) drawStroke(ctx, st, S.k, p, S.wk); });
       if (stroke) drawStroke(ctx, stroke, S.k, p, S.wk);
+      if (ed) placeEditor();
     }
     function paintBar() {
       const c = cur();
@@ -447,6 +478,8 @@
       q('[data-ink="clear"]').disabled = !S.data || !S.data.s.length;
       if (cfg.paintExtra) cfg.paintExtra(S);
       cfg.el.classList.toggle('is-eraser', c.tool === 'eraser');
+      cfg.el.classList.toggle('is-text', !!cfg.text && c.tool === 'text');
+      if (ed && c.tool !== 'text') closeEditor();
     }
     function refresh() {
       if (!S.ready) return;
@@ -499,6 +532,10 @@
     function eraseAt(x, y, gone) {
       const keep = [];
       S.data.s.forEach((st, i) => {
+        if (isText(st)) {
+          if (hitText(st, x, y, ERASE * S.wk * 0.5)) gone.push([i + gone.length, st]); else keep.push(st);
+          return;
+        }
         const p = st.p;
         const reach = (ERASE + SIZES[st.z]) * S.wk;
         let hit = false;
@@ -533,6 +570,7 @@
     canvas.addEventListener('touchmove', holdTouch, { passive: false });
     canvas.addEventListener('pointerdown', (e) => {
       if (!S.ready || !S.ctx) return;      // not set up, or no size yet (a picture still loading)
+      if (cfg.text && cur().tool === 'text') return;   // Type works on the click (a tap, too)
       const type = e.pointerType;
       if (type === 'touch') {
         if (!prefs.finger) { fingerHint(); return; }        // the browser scrolls
@@ -617,6 +655,139 @@
     canvas.addEventListener('lostpointercapture', (e) => { if (e.pointerId === drawId) end(e); });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
+    /* Type: a one-line box on the line clicked, where the text will be drawn. */
+    let ed = null;           // the box open now: { input, st (text being edited, or null), x, y, h, line, c, z }
+    let editing = null;      // the text item being edited, left out of the drawing meanwhile
+    function hitText(st, x, y, pad) {
+      return x >= st.x - pad && x <= st.x + st.w + pad && y >= st.y - st.h - pad && y <= st.y + 0.3 * st.h + pad;
+    }
+    function placeEditor() {
+      const E = ed;
+      const k = S.k;
+      const p = pal();
+      E.input.style.left = (E.x * k) + 'px';
+      E.input.style.top = ((E.y - E.h * 1.05) * k) + 'px';
+      E.input.style.width = Math.max(40, (W - E.x - 0.3 * cfg.text.gap(S)) * k) + 'px';
+      E.input.style.height = (E.h * 1.4 * k) + 'px';
+      E.input.style.font = '500 ' + (E.h * k).toFixed(2) + 'px ' + fontOf();
+      E.input.style.color = p[E.c] || p.ink;
+    }
+    // Opens the box on the line at (x, y) in page units, or on a text item to edit it.
+    function openEditor(x, y, st) {
+      closeEditor();
+      const T = cfg.text;
+      const g = T.gap(S);
+      const n = T.lines(S);
+      let line, tx, by, h;
+      if (st) {
+        tx = st.x; by = st.y; h = st.h;
+        line = Math.max(1, Math.round((st.y + TEXT_DROP * g) / g));
+      } else {
+        line = Math.min(n, Math.max(1, Math.floor(y / g) + 1));
+        tx = Math.max(T.left(S), Math.min(Math.round(x), W - 3 * g));
+        by = Math.round((line * g - TEXT_DROP * g) * 10) / 10;
+        h = Math.round(TEXT_H[cur().size] * g * 10) / 10;
+      }
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'ink-type';
+      input.autocomplete = 'off';
+      input.setAttribute('aria-label', 'Type on line ' + line + ' of the answer space');
+      input.value = st ? st.s : '';
+      ed = { input: input, st: st || null, x: tx, y: by, h: h, line: line, c: st ? st.c : cur().colour, z: st ? st.z : cur().size };
+      editing = st || null;
+      cfg.sizeEl.appendChild(input);
+      placeEditor();
+      render();
+      input.focus({ preventScroll: true });
+      const end = input.value.length;
+      try { input.setSelectionRange(end, end); } catch (err) { /* not a text box */ }
+      input.addEventListener('keydown', onEdKey);
+      input.addEventListener('input', wrapEditor);
+      input.addEventListener('blur', () => { if (ed && ed.input === input) closeEditor(); });
+    }
+    // Text too long for the line goes on to the next line, from its last space.
+    function wrapEditor() {
+      const E = ed;
+      if (!E) return;
+      const g = cfg.text.gap(S);
+      const room = W - E.x - 0.3 * g;
+      const v = E.input.value;
+      if (textWidth(v, E.h) <= room || E.line >= cfg.text.lines(S)) return;
+      let cut = v.length;
+      while (cut > 1 && textWidth(v.slice(0, cut), E.h) > room) cut--;
+      const sp = v.lastIndexOf(' ', cut);
+      if (sp > 0) cut = sp;
+      const rest = v.slice(cut).replace(/^ /, '');
+      E.input.value = v.slice(0, cut);
+      const next = E.line + 1;
+      closeEditor();
+      openEditor(cfg.text.left(S), (next - 0.5) * g);
+      ed.input.value = rest;
+      ed.input.setSelectionRange(rest.length, rest.length);
+      wrapEditor();   // a long paste goes on over as many lines as it needs
+    }
+    function onEdKey(e) {
+      const E = ed;
+      if (!E) return;
+      const g = cfg.text.gap(S);
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const next = E.line + 1;
+        closeEditor();
+        if (next <= cfg.text.lines(S)) openEditor(cfg.text.left(S), (next - 0.5) * g);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeEditor();
+      } else if (e.key === 'Backspace' && !E.input.value && E.line > 1) {
+        // Back up to the end of the line above.
+        e.preventDefault();
+        const prev = S.data.s.filter((st) => isText(st) && st !== E.st && Math.abs(st.y - (E.line - 1) * g + TEXT_DROP * g) < g / 2);
+        closeEditor();
+        if (prev.length) openEditor(0, 0, prev.reduce((a, b) => (b.x > a.x ? b : a)));
+      }
+    }
+    function closeEditor() {
+      const E = ed;
+      if (!E) return;
+      ed = null;
+      editing = null;
+      E.input.remove();
+      const text = E.input.value.replace(/\s+$/, '');
+      if (E.st) {
+        const i = S.data.s.indexOf(E.st);
+        if (!text.trim() && i >= 0) {
+          S.data.s.splice(i, 1);
+          owner.push({ t: 'erase', g: [[i, E.st]] });
+          record(owner);
+        } else if (text !== E.st.s) {
+          const step = { t: 'edit', st: E.st, from: E.st.s, to: text, fw: E.st.w, tw: textWidth(text, E.st.h) };
+          E.st.s = text;
+          E.st.w = step.tw;
+          owner.push(step);
+          record(owner);
+        }
+      } else if (text.trim()) {
+        const st = { t: 'text', c: E.c, z: E.z, x: E.x, y: E.y, h: E.h, s: text, w: textWidth(text, E.h) };
+        if (!S.data.s.length && cfg.firstStroke) cfg.firstStroke(S);
+        S.data.s.push(st);
+        owner.push({ t: 'add', st: st });
+        if (cfg.layout) cfg.layout(S);
+        record(owner);
+      }
+      render();
+      paintBar();
+    }
+    if (cfg.text) {
+      canvas.addEventListener('click', (e) => {
+        if (!S.ready || !S.ctx || cur().tool !== 'text') return;
+        const [x, y] = at(e);
+        const hit = S.data.s.slice().reverse().find((st) => isText(st) && hitText(st, x, y, 4));
+        openEditor(x, y, hit || null);
+      });
+    }
+
     cfg.bar.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b || b.disabled) return;
@@ -629,6 +800,7 @@
       else if (b.dataset.ink === 'undo') undoOne(owner);
       else if (b.dataset.ink === 'redo') redoOne(owner);
       else if (b.dataset.ink === 'clear' && S.data.s.length) {
+        closeEditor();
         const step = { t: 'clear', all: S.data.s.slice() };
         S.data.s = [];
         owner.push(step);
@@ -647,7 +819,7 @@
     const box = document.createElement('div');
     box.className = 'ink';
     box.innerHTML =
-      '<div class="ink-bar" role="toolbar" aria-label="Answer space tools">' + barHTML('Answer space') + '</div>' +
+      '<div class="ink-bar" role="toolbar" aria-label="Answer space tools">' + barHTML('Answer space', true) + '</div>' +
       '<div class="ink-page"><canvas role="img"></canvas></div>' +
       // The foot: more lines, fewer lines again (only those without writing), and on a narrow page
       // the Finger writes tick that has no room in the bar.
@@ -670,7 +842,10 @@
     // more than there are now. null when nothing would go.
     function keepLines(S) {
       let low = 0;
-      S.data.s.forEach((st) => { for (let j = 1; j < st.p.length; j += 3) if (st.p[j] > low) low = st.p[j]; });
+      S.data.s.forEach((st) => {
+        if (isText(st)) { low = Math.max(low, st.y + 0.3 * st.h); return; }
+        for (let j = 1; j < st.p.length; j += 3) if (st.p[j] > low) low = st.p[j];
+      });
       const need = Math.max(0, Math.ceil((low + 0.35 * S.gap) / S.gap) - base);
       return need < S.data.extra ? need : null;
     }
@@ -700,6 +875,12 @@
         return S.gap / LINE;
       },
       firstStroke(S) { S.data.g = Math.round(S.gap * 100) / 100; },
+      // Type: the line gap and the number of lines, and where a line's text starts (past the margin).
+      text: {
+        gap: (S) => S.gap,
+        lines: (S) => lines(S),
+        left: (S) => Math.round(1.7 * S.gap)
+      },
       ground(ctx, S) {
         const pal = COLOURS[theme()];
         const k = S.k;
@@ -802,12 +983,15 @@
   // Ink follows light and dark mode.
   const redrawAll = () => eachLive((s) => s.render());
   if (window.IALQB_THEME) window.IALQB_THEME.onChange(() => requestAnimationFrame(redrawAll));
+  // Typed text is drawn again once the site's text font has loaded.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { textFont = ''; redrawAll(); });
 
   // The whiteboard (js/board.js) draws, saves, keeps its undo and tells a stylus from a finger here.
   window.IALQB_INK = {
     pad: pad,
     paper: paper,
     draw: drawStroke,
+    textWidth: textWidth,
     palette: () => COLOURS[theme()],
     paperPalette: () => PAPER,
     icon: svg,

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D1 Topic 2: Algorithms on graphs · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/d1-2-algorithms-graphs">
+<meta name="description" content="Edexcel IAL Maths D1 (WDM11) Topic 2, Algorithms on graphs, spec point by spec point: Minimum spanning trees: Prim&#x27;s and Kruskal&#x27;s algorithms; Dijkstra&#x27;s algorithm.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="D1 Topic 2: Algorithms on graphs · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths D1 (WDM11) Topic 2, Algorithms on graphs, spec point by spec point: Minimum spanning trees: Prim&#x27;s and Kruskal&#x27;s algorithms; Dijkstra&#x27;s algorithm.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/d1-2-algorithms-graphs">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Algorithms on graphs</h1>
+<p class="IntroductionText">D1 Topic 2, spec point by spec point (Algorithms on graphs). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="D1.2.1" id="sp-2-1"><span class="spec-badge"><small>Spec</small>2.1</span>Minimum spanning trees: Prim's and Kruskal's algorithms</h2>
+<div class="callout spec">
+
+<p>The minimum spanning tree (minimum connector) problem, using Prim's and Kruskal's algorithms. Matrix representation for Prim's algorithm is expected, as is drawing a network from a matrix and writing the matrix for a network.</p>
+</div>
+<h3 class="sub-title">The vocabulary</h3>
+<ul class="key-concepts">
+<li>A <b>tree</b> is a connected graph with no cycles. With \(n\) vertices it has \(n - 1\) arcs.</li>
+<li>A <b>spanning tree</b> connects every vertex of a network.</li>
+<li>A <b>minimum spanning tree</b> (MST) is a spanning tree with the smallest total weight. Use: connecting places as cheaply as possible (cables, pipes, roads).</li>
+</ul>
+<h3 class="sub-title">Kruskal's algorithm</h3>
+<ol class="key-concepts">
+<li>List the arcs in order of weight, smallest first.</li>
+<li>Add each arc in turn <b>unless it makes a cycle</b> (then reject it and say so).</li>
+<li>Stop when you have \(n - 1\) arcs.</li>
+</ol>
+<h3 class="sub-title">Prim's algorithm</h3>
+<ol class="key-concepts">
+<li>Start at any vertex (the question will usually say which).</li>
+<li>Add the <b>shortest arc joining a vertex in the tree to a vertex not yet in the tree</b>.</li>
+<li>Repeat until every vertex is in the tree.</li>
+</ol>
+<p class="explanation">Prim never needs to check for cycles, because it only ever joins a new vertex.</p>
+<h3 class="sub-title">Prim's algorithm on a matrix</h3>
+<ol class="key-concepts">
+<li>Choose the start vertex. <b>Delete its row</b> and <b>number its column</b> 1.</li>
+<li>Look down <b>all numbered columns</b> for the smallest undeleted entry. Circle it: that arc joins the new vertex (its row).</li>
+<li>Delete that new vertex's row and number its column with the next number.</li>
+<li>Repeat until every column is numbered.</li>
+</ol>
+<div class="callout example"><h4>Kruskal and Prim on a network</h4>
+
+<p>Arcs: AB 7, AC 5, AD 9, BC 4, BE 8, CD 6, CE 11, DF 11, EF 3.</p><p>Kruskal: EF 3 ✓, BC 4 ✓, AC 5 ✓, CD 6 ✓, AB 7 ✗ (cycle ABC), BE 8 ✓. That's 5 arcs for 6 vertices, so stop. Weight 26.</p><p>Prim from A: AC 5, CB 4, CD 6, BE 8, EF 3. Same tree, weight 26.</p>
+</div>
+<div class="callout example"><h4>Prim's on a matrix</h4>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>–</td>
+<td>12</td>
+<td>20</td>
+<td>15</td>
+<td>18</td>
+</tr>
+<tr>
+<td>B</td>
+<td>12</td>
+<td>–</td>
+<td>10</td>
+<td>17</td>
+<td>24</td>
+</tr>
+<tr>
+<td>C</td>
+<td>20</td>
+<td>10</td>
+<td>–</td>
+<td>14</td>
+<td>16</td>
+</tr>
+<tr>
+<td>D</td>
+<td>15</td>
+<td>17</td>
+<td>14</td>
+<td>–</td>
+<td>11</td>
+</tr>
+<tr>
+<td>E</td>
+<td>18</td>
+<td>24</td>
+<td>16</td>
+<td>11</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start at A: delete row A, number column A.</p><p>Smallest in column A: 12 (row B). Arc AB. Delete row B, number column B.</p><p>Smallest in columns A and B: 10 (row C). Arc BC. Delete row C, number column C.</p><p>Smallest in columns A, B, C: 14 (row D). Arc CD. Then 11 (row E): arc DE.</p><p>Order: AB, BC, CD, DE. Weight 47.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>Prim: M1 for the first few arcs (or vertices) in the right order, A1 for more, A1 cso for all arcs in order. Weights alone are not accepted; showing rejections or starting elsewhere limits you to M1 (WDM11A Jan 2026 Q2a, WDM11 Jan 2023 Q11c).</li>
+<li>Kruskal: the arcs in order <b>with rejections shown</b> at the right points.</li>
+<li>Algebraic versions: if Prim from A picks AB first, then AB is lighter than every other arc at A, which gives inequalities in \(x\) and \(y\) (WDM11 Jun 2021 Q7b).</li>
+</ul>
+<p>Often asked as: very common (40 questions). Apply Prim (often on a matrix) or Kruskal; state the weight; draw the tree; explain the difference between the two.</p>
+</div>
+<div class="callout warn">
+
+<p>Listing arcs without the order.</p><p>Using Kruskal's method when Prim's was asked (or the reverse).</p><p>In Prim, choosing the shortest arc from the <b>latest</b> vertex only rather than from the whole tree.</p>
+</div>
+<h2 class="section-title" data-code="D1.2.2" id="sp-2-2"><span class="spec-badge"><small>Spec</small>2.2</span>Dijkstra's algorithm</h2>
+<div class="callout spec">
+
+<p>Dijkstra's algorithm for finding the shortest path.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Dijkstra finds the shortest route from a start vertex to every other vertex by <b>permanently labelling</b> vertices in order of their distance from the start.</p>
+<h3 class="sub-title">The labelling boxes</h3>
+<p class="explanation">Each vertex gets a box: <b>vertex | order labelled | final value</b>, with a row of <b>working values</b> underneath.</p>
+<h3 class="sub-title">Method</h3>
+<ol class="key-concepts">
+<li>Give the start vertex final value 0, order 1.</li>
+<li>For each vertex joined to the vertex <b>just labelled</b>, work out (its final value + arc weight). Write this as a working value if it's <b>smaller</b> than the vertex's current working value (or if it has none). Never cross out a smaller value with a larger one.</li>
+<li>Among all vertices without a final label, choose the <b>smallest working value</b>. Make it final and give it the next order number.</li>
+<li>Repeat steps 2 and 3 until the destination is labelled.</li>
+<li><b>Trace back</b> the route: from the end, step back along an arc whose weight equals the difference between the two final values.</li>
+</ol>
+<div class="callout example"><h4>shortest route from A to F</h4>
+
+<p>Arcs: AB 7, AC 5, AD 9, BC 4, BE 8, CD 6, CE 11, DF 11, EF 3.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Vertex</th>
+<th>Order</th>
+<th>Final</th>
+<th>Working values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>C</td>
+<td>2</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>B</td>
+<td>3</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td>D</td>
+<td>4</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<td>E</td>
+<td>5</td>
+<td>15</td>
+<td>16, 15</td>
+</tr>
+<tr>
+<td>F</td>
+<td>6</td>
+<td>18</td>
+<td>20, 18</td>
+</tr>
+</tbody>
+</table></div>
+<p>After labelling C, E gets 16 (via C). After labelling B, E gets 15 (via B), which replaces 16. F gets 20 via D, then 18 via E.</p><p>Trace back: \(18 - 3 = 15\) (E), \(15 - 8 = 7\) (B), \(7 - 7 = 0\) (A). Route ABEF, length 18.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for a larger working value replaced by a smaller one at least twice; A1 for the first few vertices with working values in the right order; A1 for more; A1ft for the last; A1 for the route and length (WDM11A Jan 2026 Q3a).</li>
+<li>The <b>order</b> of the working values and of the labelling must be strictly right (WDM11 Jun 2021 Q5b).</li>
+</ul>
+<p>Often asked as: very common (31 questions). Usually 6–8 marks in the answer book's boxes, followed by "state the shortest route" and then a route inspection question on the same network (3.1).</p>
+</div>
+<div class="callout warn">
+
+<p>Writing every possible working value, including larger ones.</p><p>Labelling the next vertex by its nearest neighbour rather than the smallest working value overall.</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

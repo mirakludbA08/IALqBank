@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FP2 Topic 6: Maclaurin and Taylor series · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/fp2-6-maclaurin-taylor-series">
+<meta name="description" content="Edexcel IAL Maths FP2 (WFM02) Topic 6, Maclaurin and Taylor series, spec point by spec point: Third and higher derivatives; Maclaurin series; Taylor series; Series solutions of differential equations.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="FP2 Topic 6: Maclaurin and Taylor series · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths FP2 (WFM02) Topic 6, Maclaurin and Taylor series, spec point by spec point: Third and higher derivatives; Maclaurin series; Taylor series; Series solutions of differential equations.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/fp2-6-maclaurin-taylor-series">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Maclaurin and Taylor series</h1>
+<p class="IntroductionText">FP2 Topic 6, spec point by spec point (Maclaurin and Taylor series). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="FP2.6.1" id="sp-6-1"><span class="spec-badge"><small>Spec</small>6.1</span>Third and higher derivatives</h2>
+<div class="callout spec">
+
+<p>Find third and higher derivatives, including by repeatedly differentiating a differential equation.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Keep differentiating. When \(y\) is defined by a differential equation, differentiate the <b>whole equation</b> with respect to \(x\), using:</p>
+<ul class="key-concepts">
+<li>the product rule on terms like \(x\frac{dy}{dx}\) or \(y\frac{dy}{dx}\);</li>
+<li>the chain rule on powers: \(\frac{d}{dx}\left(\frac{dy}{dx}\right)^2 = 2\frac{dy}{dx}\frac{d^2y}{dx^2}\), \(\frac{d}{dx}(y^2) = 2y\frac{dy}{dx}\).</li>
+</ul>
+<p class="explanation">These derivatives are the ingredients for series solutions (6.4).</p>
+<div class="callout example"><h4>repeated implicit differentiation</h4>
+
+<p>\(\dfrac{dy}{dx} = y^2 - x\). Show \(\dfrac{d^4y}{dx^4} = 2y\dfrac{d^3y}{dx^3} + 6\dfrac{dy}{dx}\dfrac{d^2y}{dx^2}\).</p><p>\(\dfrac{d^2y}{dx^2} = 2y\dfrac{dy}{dx} - 1\).</p><p>\(\dfrac{d^3y}{dx^3} = 2y\dfrac{d^2y}{dx^2} + 2\left(\dfrac{dy}{dx}\right)^2\).</p><p>\(\dfrac{d^4y}{dx^4} = 2y\dfrac{d^3y}{dx^3} + 2\dfrac{dy}{dx}\dfrac{d^2y}{dx^2} + 4\dfrac{dy}{dx}\dfrac{d^2y}{dx^2} = 2y\dfrac{d^3y}{dx^3} + 6\dfrac{dy}{dx}\dfrac{d^2y}{dx^2}\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for the second derivative, M1 A1 for the product rule giving the third, A1 for the fourth with the correct constants; slips in the product rule or a missing term cost marks (WFM02 Jan 2023 Q4a).</li>
+<li>With a coefficient like \((2 - x^2)\): M1 for the product rule on that term, dM1 for all terms, A1 correct, ddM1 for rearranging, A1* (WFM02A Jan 2026 Q5a).</li>
+</ul>
+<p>Often asked as: the first part of a series-solution question.</p>
+</div>
+<div class="callout warn">
+
+<p>Differentiating \(y^2\) as \(2y\) (missing \(\frac{dy}{dx}\)).</p><p>Forgetting that \(\left(\frac{dy}{dx}\right)^2\) needs the chain rule.</p>
+</div>
+<h2 class="section-title" data-code="FP2.6.2" id="sp-6-2"><span class="spec-badge"><small>Spec</small>6.2</span>Maclaurin series</h2>
+<div class="callout spec">
+
+<p>Derive and use Maclaurin series, including those of \(e^x\), \(\sin x\), \(\cos x\) and \(\ln(1 + x)\).</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Build a polynomial that matches \(f\) and all its derivatives at \(x = 0\):</p>
+<p class="eq-display">\[f(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \frac{f'''(0)}{3!}x^3 + \cdots\]</p>
+<p class="explanation">Each term is chosen so that differentiating \(r\) times and putting \(x = 0\) gives \(f^{(r)}(0)\): the \(\frac{1}{r!}\) cancels the \(r!\) from differentiating \(x^r\).</p>
+<h3 class="sub-title">Standard series (in the formula booklet)</h3>
+<p class="eq-display">\[e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots \qquad \ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots \;\; (-1 &lt; x \leqslant 1)\]</p>
+<p class="eq-display">\[\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots \qquad \cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots\]</p>
+<h3 class="sub-title">Compound functions: don't differentiate if you don't need to</h3>
+<ul class="key-concepts">
+<li>Substitute: \(e^{2x}\) uses \(2x\) in the \(e^x\) series; \(\ln(1 - 3x)\) uses \(-3x\).</li>
+<li>Multiply series: \(e^x\cos x\), keeping terms up to the power asked.</li>
+</ul>
+<div class="callout example"><h4>derive a series</h4>
+
+<p>Derive the Maclaurin series of \(\ln(1 + x)\) up to \(x^4\).</p><p>\(f = \ln(1 + x)\), \(f' = (1 + x)^{-1}\), \(f'' = -(1 + x)^{-2}\), \(f''' = 2(1 + x)^{-3}\), \(f'''' = -6(1 + x)^{-4}\).</p><p>At 0: \(0, 1, -1, 2, -6\). So \(\ln(1 + x) = x - \frac{x^2}{2} + \frac{2x^3}{6} - \frac{6x^4}{24} = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4}\).</p>
+</div>
+<div class="callout example"><h4>multiply series</h4>
+
+<p>Find the series for \(e^x\cos x\) up to \(x^3\).</p><p>\(\left(1 + x + \frac{x^2}{2} + \frac{x^3}{6}\right)\left(1 - \frac{x^2}{2}\right) = 1 + x + \frac{x^2}{2} - \frac{x^2}{2} + \frac{x^3}{6} - \frac{x^3}{2} = 1 + x - \frac{x^3}{3}\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for values of \(y\) and its derivatives at 0, M1 for Maclaurin's theorem with the right factorials, A1 for the simplified series (WFM02 May 2024 Q7).</li>
+<li>"Hence write down the coefficient of \(x^2\)": B1ft for \(\frac{f''(0)}{2}\) (WFM02 Jun 2026 Q2).</li>
+</ul>
+<p>Often asked as: derive a series by differentiating; use standard series to expand a compound function; find the first few non-zero terms.</p>
+</div>
+<div class="callout warn">
+
+<p>Forgetting the factorials.</p><p>Stopping before the required number of <b>non-zero</b> terms.</p>
+</div>
+<h2 class="section-title" data-code="FP2.6.3" id="sp-6-3"><span class="spec-badge"><small>Spec</small>6.3</span>Taylor series</h2>
+<div class="callout spec">
+
+<p>Derive and use Taylor series, e.g. \(\sin x\) in powers of \((x - \pi)\).</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">The same idea as Maclaurin, but centred at \(x = a\) instead of 0:</p>
+<p class="eq-display">\[f(x) = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \frac{f'''(a)}{3!}(x - a)^3 + \cdots\]</p>
+<p class="explanation">It gives good approximations near \(x = a\). Use it to estimate values like \(\sec\frac{7\pi}{24}\) by choosing \(a\) close by where values are known exactly.</p>
+<div class="callout example"><h4>sin x about π</h4>
+
+<p>Find the Taylor series of \(\sin x\) in powers of \((x - \pi)\) up to \((x - \pi)^3\), and estimate \(\sin 3\).</p><p>\(f(\pi) = 0\), \(f'(\pi) = \cos\pi = -1\), \(f''(\pi) = -\sin\pi = 0\), \(f'''(\pi) = -\cos\pi = 1\).</p><p>\(\sin x \approx -(x - \pi) + \frac{(x - \pi)^3}{6}\).</p><p>\(x = 3\): \(x - \pi = -0.14159\), so \(\sin 3 \approx 0.14159 - 0.00047 = 0.14112\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for Taylor's formula with their values and correct factorials, A1 for the series written as "\(y = \ldots\)" ("\(f(x) = \ldots\)" can lose the mark when \(y\) is asked for) (WFM02 Jan 2025 Q3).</li>
+<li>Approximations: M1 for substituting the right value of \(x - a\), A1 for the value to the accuracy asked (WFM02 Jun 2023 Q6).</li>
+</ul>
+<p>Often asked as: a series about \(x = 2\) or \(x = \frac{\pi}{3}\); a series solution of a differential equation about a point other than 0 (6.4).</p>
+</div>
+<div class="callout warn">
+
+<p>Expanding \((x - a)^2\) out: leave it in powers of \((x - a)\).</p>
+</div>
+<h2 class="section-title" data-code="FP2.6.4" id="sp-6-4"><span class="spec-badge"><small>Spec</small>6.4</span>Series solutions of differential equations</h2>
+<div class="callout spec">
+
+<p>Use the Taylor series method to find a series solution of a differential equation.</p>
+</div>
+<h3 class="sub-title">Method</h3>
+<ol class="key-concepts">
+<li>Use the given conditions for \(y\) and \(\frac{dy}{dx}\) at the point.</li>
+<li>Put those into the differential equation to get \(\frac{d^2y}{dx^2}\) there.</li>
+<li>Differentiate the equation (6.1) and substitute again for \(\frac{d^3y}{dx^3}\), and so on.</li>
+<li>Put the values into the Maclaurin or Taylor formula.</li>
+</ol>
+<div class="callout example"><h4>a series solution</h4>
+
+<p>\(\dfrac{d^2y}{dx^2} + x\dfrac{dy}{dx} + y = 0\) with \(y = 1\), \(\dfrac{dy}{dx} = 0\) at \(x = 0\). Find \(y\) as far as the \(x^4\) term.</p><p>\(y''(0) = -0 - 1 = -1\).</p><p>Differentiate: \(y''' + xy'' + 2y' = 0\), so \(y'''(0) = 0\).</p><p>Again: \(y'''' + xy''' + 3y'' = 0\), so \(y''''(0) = 3\).</p><p>\(y = 1 - \frac{x^2}{2} + \frac{3x^4}{24} = 1 - \frac{x^2}{2} + \frac{x^4}{8}\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for \(y''\) at the point, M1 for finding \(y'''\) there using the earlier part, M1 for the series with \(2!\) and \(3!\), A1 for the simplified series (WFM02A Jan 2026 Q5b, WFM02 Jun 2021 Q4b).</li>
+<li>About \(x = -1\): write the series in powers of \((x + 1)\) (WFM02 Jan 2023 Q4b).</li>
+</ul>
+<p>Often asked as: always paired with 6.1: show a higher-derivative result, then use it.</p>
+</div>
+<div class="callout warn">
+
+<p>Using the derivative values at the wrong point.</p><p>Arithmetic slips with fractions in the derivative values: check each one.</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

@@ -102,6 +102,49 @@
     return col;
   }
 
+  /* Maths has 14 Units, too many for a column each: one column per strand (Pure, Further Pure,
+     Mechanics, Statistics, Decision), and under each Unit its questions and its notes (the notes
+     open at the Unit's first topic; the notes sidebar lists the rest). */
+  function mathsColumns(s, prog) {
+    const notesOf = {};
+    (s.notes || []).forEach((g) => { notesOf[g.unit.replace(/^Unit\s+/, '')] = g; });
+    return s.bank.map((group, gi) => {
+      const col = el('section', 'site-nav-col');
+      const head = el('span', 'site-nav-col-title', group.name);
+      head.id = 'site-nav-maths-strand-' + gi;
+      const ul = el('ul', 'site-nav-links');
+      ul.setAttribute('aria-labelledby', head.id);
+      group.units.forEach((u) => {
+        const li = el('li', 'site-nav-unit');
+        const name = el('span', 'site-nav-unit-name');
+        name.append(el('b', null, u[0]), ' ' + u[1]);
+        name.id = 'site-nav-maths-' + u[0];
+        const row = el('div', 'site-nav-unit-links');
+        row.setAttribute('role', 'group');
+        row.setAttribute('aria-labelledby', name.id);
+        const q = el('a', 'site-nav-link');
+        q.href = bankUrl('maths', u[0]);
+        q.appendChild(el('span', 'site-nav-link-title', 'Questions'));
+        const done = doneNote((prog.units || {})[u[0]]);
+        if (done) q.appendChild(el('span', 'site-nav-link-note', done));
+        row.appendChild(q);
+        const g = notesOf[u[0]];
+        if (g && g.pages.length) {
+          const n = el('a', 'site-nav-link');
+          n.href = link(s.notesDir + g.pages[0][0]);
+          n.appendChild(el('span', 'site-nav-link-title', 'Notes'));
+          n.appendChild(el('span', 'site-nav-link-note site-nav-link-count', g.pages.length + ' topics'));
+          if (g.pages.some((p) => isHere(link(s.notesDir + p[0])))) n.setAttribute('aria-current', 'page');
+          row.appendChild(n);
+        }
+        li.append(name, row);
+        ul.appendChild(li);
+      });
+      col.append(head, ul);
+      return col;
+    });
+  }
+
   // Questions marked done, per Unit, as the question bank last saved them.
   function progressOf(key) {
     return readJson('ialqb_tb_progress_' + key) || { units: {}, all: null };
@@ -118,7 +161,10 @@
     box.hidden = true;
 
     const cols = el('div', 'site-nav-cols');
-    s.bank.forEach((group, gi) => {
+    if (key === 'maths') {
+      box.classList.add('is-strands');
+      mathsColumns(s, prog).forEach((c) => cols.appendChild(c));
+    } else s.bank.forEach((group, gi) => {
       const isMaths = key === 'maths';
       cols.appendChild(column('site-nav-' + key + '-bank-' + gi, group.name, group.units.map((u) => item(
         bankUrl(key, u[0]),
@@ -129,7 +175,7 @@
 
     // Every link is listed by its title alone. The practical notes page joins "Papers and more".
     const practical = [];
-    (s.notes || []).forEach((g, gi) => {
+    (key === 'maths' ? [] : s.notes || []).forEach((g, gi) => {
       const pages = g.pages.map((p) => item(link(s.notesDir + p[0]), p[1]));
       if (/practical/i.test(g.name)) { practical.push(...pages); return; }
       cols.appendChild(column('site-nav-' + key + '-notes-' + gi, g.unit, pages, 'notes'));

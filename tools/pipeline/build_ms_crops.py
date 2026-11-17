@@ -16,10 +16,12 @@ real mark scheme on the site: the bank shows a mark scheme written for the site 
 format instead.
 
 The PDFs come from the release staging folders (tools/papers/build-manifest.mjs sorts out which
-file in each session folder is the mark scheme).
+file in each session folder is the mark scheme), except for a paper whose bank questions were cut
+from a different question paper than the staged one (see ms_pdf).
 
 Usage: python -E build_ms_crops.py <subject> [paper_id ... | --new]
 """
+import filecmp
 import json
 import os
 import re
@@ -34,6 +36,12 @@ import ms_crop as mc  # noqa: E402
 SITE = os.environ.get("IALQ_SITE", r"D:\IALqBank")
 RELEASE = r"D:\IALqBank_D\_release"
 RAW = r"D:\IAL-drive-papers\bank"
+SOURCES = {        # where the "qp"/"msf" paths in data/<subject>.json point (export_site.py ROOTS)
+    "physics": r"D:\IALqBank_D\Physics",
+    "chemistry": r"D:\IALqBank_D\Chem",
+    "biology": r"D:\IALqBank_D\Bio\Biology",
+    "maths": r"D:\IALqBank_D\Maths\Math",
+}
 OUT_WIDTH = 900
 MAXH = 12000          # tallest packed picture (WebP stops at 16383)
 TOO_TALL = 9000       # a single question taller than this is not a real crop
@@ -41,9 +49,28 @@ QUALITY = 50
 OLD_SPEC = re.compile(r"^(WPH0\d|WCH0\d|WBI0\d|WMA0[12]|WDM01)")
 
 
-def ms_pdf(subject, paper):
-    name = paper.replace("_May", "_Jun").replace("May2024", "Jun2024") + "_MS.pdf"
-    return os.path.join(RELEASE, subject, name)
+def source_file(subject, rel):
+    """An item's "qp"/"msf" path ("Maths/2024 May June/...") in the raw session folders, or None."""
+    if not rel or "/" not in rel:
+        return None
+    path = os.path.join(SOURCES[subject], rel.split("/", 1)[1])
+    return path if os.path.exists(path) else None
+
+
+def ms_pdf(subject, paper, its=()):
+    """The mark scheme for the paper the bank's questions were cut from. That is the release copy,
+    unless the questions came from another paper of the same session: in May 2024 Pearson sat a
+    "01R" paper beside "01" (WMA11, WMA12, WCH12, WCH13), the release folder holds the 01 paper and
+    the bank was cut from 01R. Then the scheme that came with the bank's own question paper is used."""
+    name = paper.replace("_May", "_Jun").replace("May2024", "Jun2024")
+    staged = os.path.join(RELEASE, subject, name + "_MS.pdf")
+    staged_qp = os.path.join(RELEASE, subject, name + "_QP.pdf")
+    if its and subject in SOURCES:
+        qp = source_file(subject, its[0].get("qp"))
+        msf = source_file(subject, its[0].get("msf"))
+        if qp and msf and os.path.exists(staged_qp) and not filecmp.cmp(qp, staged_qp, shallow=False):
+            return msf
+    return staged
 
 
 def item_parts(item):
@@ -122,7 +149,7 @@ def main():
     t0 = time.time()
     strict = subject == "maths"
     for n, (paper, its) in enumerate(sorted(by_paper.items()), 1):
-        path = ms_pdf(subject, paper)
+        path = ms_pdf(subject, paper, its)
         if not os.path.exists(path):
             report["no_file"].append(paper)
             continue

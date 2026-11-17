@@ -214,8 +214,8 @@ window.IALQB_SITE = {
   maths: {
     label: 'Maths',
     code: 'WMA11',
-    notesHome: null,
-    notesDir: null,
+    notesHome: 'notes/maths/index.html',
+    notesDir: 'notes/maths/',
     report: 'reports/Maths%20-%20Exam%20Study%20Report.md',
     paperYears: '2014 to 2026',   // the sessions on the past papers page
     bank: [
@@ -225,6 +225,160 @@ window.IALQB_SITE = {
       { name: 'Statistics', units: [['S1', 'Statistics 1'], ['S2', 'Statistics 2'], ['S3', 'Statistics 3']] },
       { name: 'Decision', units: [['D1', 'Decision Mathematics 1']] }
     ],
-    notes: []
+    notes: [
+      {
+        level: "AS", unit: "Unit P1", code: "WMA11", name: "Pure Mathematics 1",
+        pages: [
+          ["p1-1-algebra-functions.html", "Topic 1: Algebra and functions", "Laws of indices, Surds, Quadratic functions and their graphs, …"],
+          ["p1-2-coordinate-geometry-x-y.html", "Topic 2: Coordinate geometry in the (x, y) plane", "Equations of straight lines, Parallel and perpendicular lines"],
+          ["p1-3-trigonometry.html", "Topic 3: Trigonometry", "The sine rule, cosine rule and area of a triangle, Radians, arc length and sector area, Graphs of sine…"],
+          ["p1-4-differentiation.html", "Topic 4: Differentiation", "The derivative as a gradient and a rate of change, Differentiating powers of x, Tangents and normals"],
+          ["p1-5-integration.html", "Topic 5: Integration", "Integration as the reverse of differentiation, Integrating powers of x"]
+        ]
+      },
+      {
+        level: "AS", unit: "Unit P2", code: "WMA12", name: "Pure Mathematics 2",
+        pages: [
+          ["p2-1-proof.html", "Topic 1: Proof", "The structure of a proof, Proof by exhaustion, Disproof by counterexample"],
+          ["p2-2-algebra-functions.html", "Topic 2: Algebra and functions", "Algebraic division, the factor theorem and the remainder theorem"],
+          ["p2-3-coordinate-geometry-x-y.html", "Topic 3: Coordinate geometry in the (x, y) plane", "The equation of a circle and circle properties"],
+          ["p2-4-sequences-series.html", "Topic 4: Sequences and series", "Sequences from a formula or a recurrence relation, Arithmetic sequences and series, Increasing, decreasing…"],
+          ["p2-5-exponentials-logarithms.html", "Topic 5: Exponentials and logarithms", "The graph of y = aˣ, Laws of logarithms, Solving aˣ = b"],
+          ["p2-6-trigonometry.html", "Topic 6: Trigonometry", "The identities tan θ = sin θ / cos θ and sin²θ + cos²θ = 1, Solving trigonometric equations in an interval"],
+          ["p2-7-differentiation.html", "Topic 7: Differentiation", "Stationary points, maxima and minima, increasing and decreasing functions"],
+          ["p2-8-integration.html", "Topic 8: Integration", "Definite integrals, Areas under and between curves, The trapezium rule"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit P3", code: "WMA13", name: "Pure Mathematics 3",
+        pages: [
+          ["p3-1-algebra-functions.html", "Topic 1: Algebra and functions", "Algebraic fractions and algebraic division, Functions: domain, range, composites and inverses, The modulus…"],
+          ["p3-2-trigonometry.html", "Topic 2: Trigonometry", "Sec, cosec, cot and the inverse trig functions, The identities sec²θ = 1 + tan²θ and cosec²θ = 1 + cot²θ…"],
+          ["p3-3-exponentials-logarithms.html", "Topic 3: Exponentials and logarithms", "The function eˣ and its graph, The function ln x and solving exponential equations, Using logarithmic…"],
+          ["p3-4-differentiation.html", "Topic 4: Differentiation", "Differentiating eᵏˣ, ln kx, sin kx, cos kx and tan kx, The chain, product and quotient rules, Using dy/dx…"],
+          ["p3-5-integration.html", "Topic 5: Integration", "Integrating eᵏˣ, 1/x, sin kx and cos kx, Integration by recognising derivatives"],
+          ["p3-6-numerical-methods.html", "Topic 6: Numerical methods", "Locating roots by a change of sign, Iteration: solving x = g(x)"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit P4", code: "WMA14", name: "Pure Mathematics 4",
+        pages: [
+          ["p4-1-proof.html", "Topic 1: Proof", "Proof by contradiction"],
+          ["p4-2-algebra-functions.html", "Topic 2: Algebra and functions", "Partial fractions"],
+          ["p4-3-coordinate-geometry-x-y.html", "Topic 3: Coordinate geometry in the (x, y) plane", "Parametric equations"],
+          ["p4-4-binomial-expansion.html", "Topic 4: Binomial expansion", "The binomial series for any rational n"],
+          ["p4-5-differentiation.html", "Topic 5: Differentiation", "Implicit and parametric differentiation, Forming differential equations and connected rates of change"],
+          ["p4-6-integration.html", "Topic 6: Integration", "Volumes of revolution, Integration by substitution and by parts, Integration using partial fractions, …"],
+          ["p4-7-vectors.html", "Topic 7: Vectors", "Vectors in two and three dimensions, Magnitude of a vector, Adding vectors and multiplying by scalars, …"]
+        ]
+      },
+      {
+        level: "AS", unit: "Unit FP1", code: "WFM01", name: "Further Pure Mathematics 1",
+        pages: [
+          ["fp1-1-complex-numbers.html", "Topic 1: Complex numbers", "Complex numbers: a + ib and modulus–argument form, Adding, multiplying and dividing complex numbers, The…"],
+          ["fp1-2-roots-quadratic-equations.html", "Topic 2: Roots of quadratic equations", "Sum and product of roots, Expressions in α + β and αβ, Forming quadratics with new roots"],
+          ["fp1-3-numerical-solution-equations.html", "Topic 3: Numerical solution of equations", "Interval bisection, linear interpolation and Newton–Raphson"],
+          ["fp1-4-coordinate-systems.html", "Topic 4: Coordinate systems", "The parabola and the rectangular hyperbola, Parametric forms, The focus–directrix property of the parabola, …"],
+          ["fp1-5-matrix-algebra.html", "Topic 5: Matrix algebra", "Adding and subtracting matrices, Multiplying a matrix by a scalar, Matrix multiplication, …"],
+          ["fp1-6-transformations-using-matrices.html", "Topic 6: Transformations using matrices", "Linear transformations and their matrices, Standard transformation matrices, Combining transformations, …"],
+          ["fp1-7-series.html", "Topic 7: Series", "Sums of simple finite series"],
+          ["fp1-8-proof.html", "Topic 8: Proof", "Proof by mathematical induction"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit FP2", code: "WFM02", name: "Further Pure Mathematics 2",
+        pages: [
+          ["fp2-1-inequalities.html", "Topic 1: Inequalities", "Algebraic inequalities, including the modulus"],
+          ["fp2-2-series.html", "Topic 2: Series", "The method of differences"],
+          ["fp2-3-further-complex-numbers.html", "Topic 3: Further complex numbers", "Euler's relation, De Moivre's theorem: identities and roots, Loci and regions in the Argand diagram, …"],
+          ["fp2-4-first-order-differential-equations.html", "Topic 4: First order differential equations", "Separable equations and families of solution curves, First-order linear equations: the integrating factor…"],
+          ["fp2-5-second-order-differential-equations.html", "Topic 5: Second order differential equations", "Linear second-order equations with constant coefficients, Second-order equations reduced by a given…"],
+          ["fp2-6-maclaurin-taylor-series.html", "Topic 6: Maclaurin and Taylor series", "Third and higher derivatives, Maclaurin series, Taylor series, …"],
+          ["fp2-7-polar-coordinates.html", "Topic 7: Polar coordinates", "Polar curves, areas and tangents"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit FP3", code: "WFM03", name: "Further Pure Mathematics 3",
+        pages: [
+          ["fp3-1-hyperbolic-functions.html", "Topic 1: Hyperbolic functions", "The hyperbolic functions, their graphs and identities, Inverse hyperbolic functions and their logarithmic…"],
+          ["fp3-2-further-coordinate-systems.html", "Topic 2: Further coordinate systems", "The ellipse and hyperbola: Cartesian and parametric equations, Focus–directrix properties and…"],
+          ["fp3-3-differentiation.html", "Topic 3: Differentiation", "Differentiating hyperbolic functions, Differentiating inverse trigonometric and hyperbolic functions"],
+          ["fp3-4-integration.html", "Topic 4: Integration", "Integrating hyperbolic functions, Integrating inverse trigonometric and hyperbolic functions, Hyperbolic…"],
+          ["fp3-5-vectors.html", "Topic 5: Vectors", "The vector product and the triple scalar product, Lines and planes: points, distances and intersections…"],
+          ["fp3-6-further-matrix-algebra.html", "Topic 6: Further matrix algebra", "Linear transformations in two and three dimensions, Combining transformations, The transpose, …"]
+        ]
+      },
+      {
+        level: "AS", unit: "Unit M1", code: "WME01", name: "Mechanics 1",
+        pages: [
+          ["m1-1-mathematical-models-mechanics.html", "Topic 1: Mathematical models in mechanics", "Modelling assumptions"],
+          ["m1-2-vectors-mechanics.html", "Topic 2: Vectors in mechanics", "Magnitude, direction and resultants, Vectors for displacement, velocity, acceleration and force"],
+          ["m1-3-kinematics-particle-moving-straight.html", "Topic 3: Kinematics of a particle moving in a straight line", "Motion with constant acceleration, and motion graphs"],
+          ["m1-4-dynamics-particle-moving-straight.html", "Topic 4: Dynamics of a particle moving in a straight line or plane", "Forces and Newton's laws of motion, Connected particles, Momentum and impulse, …"],
+          ["m1-5-statics-particle.html", "Topic 5: Statics of a particle", "Forces as vectors: resolving, Equilibrium of a particle, Friction in equilibrium"],
+          ["m1-6-moments.html", "Topic 6: Moments", "Moments and equilibrium of a rigid body"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit M2", code: "WME02", name: "Mechanics 2",
+        pages: [
+          ["m2-1-kinematics-particle-moving-straight.html", "Topic 1: Kinematics of a particle moving in a straight line or plane", "Motion in a vertical plane with constant acceleration, Projectiles, Velocity and acceleration when…"],
+          ["m2-2-centres-mass.html", "Topic 2: Centres of mass", "Centre of mass of particles, Centres of mass of laminas and composite shapes, Equilibrium of a lamina"],
+          ["m2-3-work-energy.html", "Topic 3: Work and energy", "Work, energy and power"],
+          ["m2-4-collisions.html", "Topic 4: Collisions", "Momentum and impulse as vectors, Direct impact and Newton's law of restitution, Successive impacts"],
+          ["m2-5-statics-rigid-bodies.html", "Topic 5: Statics of rigid bodies", "Moment of a force, Equilibrium of rigid bodies"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit M3", code: "WME03", name: "Mechanics 3",
+        pages: [
+          ["m3-1-further-kinematics.html", "Topic 1: Further kinematics", "Acceleration as a function of displacement or time"],
+          ["m3-2-elastic-strings-springs.html", "Topic 2: Elastic strings and springs", "Hooke's law, Elastic potential energy"],
+          ["m3-3-further-dynamics.html", "Topic 3: Further dynamics", "Newton's laws with a variable force, Simple harmonic motion, Oscillations on elastic strings and springs"],
+          ["m3-4-motion-circle.html", "Topic 4: Motion in a circle", "Angular speed, Radial acceleration, Horizontal circles, …"],
+          ["m3-5-statics-rigid-bodies.html", "Topic 5: Statics of rigid bodies", "Centres of mass by integration and of composite bodies, Equilibrium of rigid bodies"]
+        ]
+      },
+      {
+        level: "AS", unit: "Unit S1", code: "WST01", name: "Statistics 1",
+        pages: [
+          ["s1-1-mathematical-models-probability-statistics.html", "Topic 1: Mathematical models in probability and statistics", "Statistical modelling"],
+          ["s1-2-representation-summary-data.html", "Topic 2: Representation and summary of data", "Histograms, stem and leaf diagrams and box plots, Measures of location: mean, median, mode, Measures of…"],
+          ["s1-3-probability.html", "Topic 3: Probability", "Elementary probability, Sample spaces, exclusive and complementary events, conditional probability…"],
+          ["s1-4-correlation-regression.html", "Topic 4: Correlation and regression", "Scatter diagrams and the least squares regression line, Explanatory and response variables; using and…"],
+          ["s1-5-discrete-random-variables.html", "Topic 5: Discrete random variables", "Discrete random variables, Probability functions and cumulative distribution functions, Mean and variance…"],
+          ["s1-6-normal-distribution.html", "Topic 6: The Normal distribution", "The Normal distribution"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit S2", code: "WST02", name: "Statistics 2",
+        pages: [
+          ["s2-1-binomial-poisson-distributions.html", "Topic 1: The Binomial and Poisson distributions", "The binomial and Poisson distributions, Mean and variance of the binomial and Poisson distributions, The…"],
+          ["s2-2-continuous-random-variables.html", "Topic 2: Continuous random variables", "Continuous random variables, The probability density function and cumulative distribution function, The…"],
+          ["s2-3-continuous-distributions.html", "Topic 3: Continuous distributions", "The continuous uniform (rectangular) distribution, The Normal approximation to the binomial and Poisson"],
+          ["s2-4-hypothesis-tests.html", "Topic 4: Hypothesis tests", "Populations, censuses and samples, Statistics and sampling distributions, The idea of a hypothesis test, …"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit S3", code: "WST03", name: "Statistics 3",
+        pages: [
+          ["s3-1-combinations-random-variables.html", "Topic 1: Combinations of random variables", "Linear combinations of independent Normal variables"],
+          ["s3-2-sampling.html", "Topic 2: Sampling", "Simple random sampling, Stratified, systematic and quota sampling"],
+          ["s3-3-estimation-confidence-intervals-tests.html", "Topic 3: Estimation, confidence intervals and tests", "Estimators, bias and standard error, The distribution of the sample mean, Confidence intervals: the concept, …"],
+          ["s3-4-goodness-fit-contingency-tables.html", "Topic 4: Goodness of fit and contingency tables", "Goodness of fit and contingency table tests, Degrees of freedom"],
+          ["s3-5-regression-correlation.html", "Topic 5: Regression and correlation", "Spearman's rank correlation coefficient, Testing whether a correlation is zero"]
+        ]
+      },
+      {
+        level: "AS", unit: "Unit D1", code: "WDM11", name: "Decision Mathematics 1",
+        pages: [
+          ["d1-1-algorithms.html", "Topic 1: Algorithms", "Algorithms and flowcharts, Sorting, searching and bin packing"],
+          ["d1-2-algorithms-graphs.html", "Topic 2: Algorithms on graphs", "Minimum spanning trees: Prim's and Kruskal's algorithms, Dijkstra's algorithm"],
+          ["d1-3-algorithms-graphs-ii.html", "Topic 3: Algorithms on graphs II", "Route inspection (the Chinese postman problem), The travelling salesman problem, Upper and lower bounds…"],
+          ["d1-4-critical-path-analysis.html", "Topic 4: Critical path analysis", "Activity networks from a precedence table, Completing a precedence table from a network, The critical path, …"],
+          ["d1-5-linear-programming.html", "Topic 5: Linear programming", "Formulating a linear program, Graphical solution: ruler and vertex methods, Integer solutions"]
+        ]
+      }
+    ]
   }
 };

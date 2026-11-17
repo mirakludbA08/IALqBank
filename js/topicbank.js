@@ -3,7 +3,7 @@
    screenshot with notes on how it is asked, what the mark scheme rewards, where the paper is, and which
    earlier questions it depends on. Questions are chosen from a tree of Units, topics and spec
    points (as on the site before the new look), with a tab for each Unit over it; a row shows how much of it
-   is done. Any number of Units, topics and spec points can be combined. Search, paper, year, marks and
+   is done. In Maths each spec point opens into its sub concepts (data/subspec-maths.json). Any number of Units, topics and spec points can be combined. Search, paper, year, marks and
    "show" filters narrow the list. "Hence" parts are shown bundled with the part they build on.
    Keyboard shortcuts move between questions and mark them; the topics are kept in the address, and
    where you left off is saved for "Continue" in the navigation bar and on the landing page.
@@ -90,7 +90,8 @@
   // The filters are a sheet (the Filters button, or the tab on the right edge) below 1380px, and
   // while a mark scheme is beside its question: body.tb-fsheet (css/topicbank.css).
   const filtersSheet = window.matchMedia('(max-width: 1380px)');
-  const paintFsheet = () => document.body.classList.toggle('tb-fsheet', filtersSheet.matches || document.body.classList.contains('tb-reading'));
+  // The formula sheet docked on the right (js/formulae.js, body.fx-docked) takes the filters' place too.
+  const paintFsheet = () => document.body.classList.toggle('tb-fsheet', filtersSheet.matches || document.body.classList.contains('tb-reading') || document.body.classList.contains('fx-docked'));
   paintFsheet();
 
   let data = null;
@@ -199,8 +200,46 @@
   const itemPath = (it) => it.path || ['Unmapped', 'Unmapped', 'none'];
   const keysOf = (it) => {
     const p = itemPath(it);
-    return ['', p[0], pathKey([p[0], p[1]]), pathKey(p)];
+    return ['', p[0], pathKey([p[0], p[1]]), pathKey(p)].concat(subKeys(it));
   };
+
+  /* ---------- Sub concepts (Maths) ----------
+     Each Maths spec point is split into sub concepts, one technique each (data/subspec-maths.json,
+     made by tools/build-subspec.py), shown as one more level of the tree. A question is filed under
+     one or more of its spec point's sub concepts. A sub concept's key is its spec point's key and its
+     code ("... > P1.4.3 - Applications... > P1.4.3b"); ?code=P1.4.3b in the address opens it.
+     subList: spec code -> [[letter, name], ...]; subOf: question id -> its letters. A question under a
+     split spec point that is not filed yet goes under "Other questions" (letter "?"), so none is lost. */
+  let subList = new Map();
+  let subOf = new Map();
+  const OTHER = '?';
+  function subKeys(it) {
+    if (it._subs) return it._subs;
+    const list = it.path ? subList.get(it.topic) : null;
+    let out = [];
+    if (list) {
+      const pk = pathKey(itemPath(it));
+      const mine = (subOf.get(it.id) || []).filter((x) => list.some((s) => s[0] === x));
+      out = (mine.length ? mine : [OTHER]).map((x) => pk + ' > ' + it.topic + x);
+    }
+    it._subs = out;
+    return out;
+  }
+  // The rows of the tree a question is in at the bottom level: its sub concepts, or its spec point
+  // when that is not split in the tree (splitPoints: the spec points shown with two or more sub
+  // concepts; with the AI questions left out, say, a spec point can be down to one).
+  let splitPoints = new Set();
+  const itemLeaves = (it) => { const pk = pathKey(itemPath(it)); return splitPoints.has(pk) ? subKeys(it) : [pk]; };
+  // A sub concept's code ("P1.4.3b"), name and spec point key; null for any other row.
+  function subInfo(key) {
+    const p = key.split(' > ');
+    if (p.length < 4) return null;
+    const code = p[3].slice(0, -1);
+    const letter = p[3].slice(-1);
+    const s = (subList.get(code) || []).find((x) => x[0] === letter);
+    return { code: p[3], letter: letter, point: p.slice(0, 3).join(' > '), text: s ? s[1] : 'Other questions' };
+  }
+  const subNames = (it) => subKeys(it).map((k) => subInfo(k).text).join(' ');
 
   // A node's row in the tree shows its progress: its number is the questions in it ("937"), or
   // those done of them once started ("12/937"); --p, the part done, fills a Unit's line.
@@ -247,6 +286,8 @@
   const leaves = new Map();
   const ticks = new Map();
   const rowOf = new Map();
+  let allPoints = [];          // every spec point's key, in the tree's order
+  let subCodeKey = new Map();  // a sub concept's code (P1.4.3b) -> its key
 
   // The tick box sits in a label that is its hit area: the 16px square on a mouse, 44px on touch.
   function tickBox(key, name) {
@@ -312,8 +353,16 @@
       if (!u) { u = { name: p[0], kids: new Map() }; tree.set(p[0], u); }
       let t = u.kids.get(p[1]);
       if (!t) { t = { name: p[1], kids: new Map() }; u.kids.set(p[1], t); }
-      if (!t.kids.has(p[2])) t.kids.set(p[2], { name: p[2] });
+      let s = t.kids.get(p[2]);
+      if (!s) { s = { name: p[2], kids: new Map() }; t.kids.set(p[2], s); }
+      subKeys(it).forEach((k) => { const c = k.split(' > ')[3]; if (!s.kids.has(c)) s.kids.set(c, { name: c }); });
     });
+    // Sub concepts in the order of their list, "Other questions" last.
+    const subOrder = (s) => {
+      const list = subList.get(s.name.split(' - ')[0]) || [];
+      const at = (x) => { const i = list.findIndex((r) => r[0] === x.name.slice(-1)); return i < 0 ? 99 : i; };
+      return [...s.kids.values()].sort((a, b) => at(a) - at(b));
+    };
     const unitKey = (name) => {
       if (subject !== 'maths') return null;
       const m = /^Unit (\S+)/.exec(name);
@@ -332,11 +381,14 @@
     }).map((u) => ({
       name: u.name,
       // Topics in specification order (by their first spec point: Mechanics S1 before Materials S23).
-      kids: [...u.kids.values()].map((t) => ({ name: t.name, kids: [...t.kids.values()].sort(byName) }))
+      kids: [...u.kids.values()].map((t) => ({ name: t.name, kids: [...t.kids.values()].sort(byName).map((s) => ({ name: s.name, kids: s.kids.size > 1 ? subOrder(s) : [] })) }))
         .sort((a, b) => /^Topic \d/.test(a.name) && /^Topic \d/.test(b.name) ? byName(a, b) : byName(a.kids[0], b.kids[0]))
     }));
     leaves.clear();
     leaves.set('', []);
+    allPoints = [];
+    subCodeKey = new Map();
+    splitPoints = new Set();
     treeData.forEach((u) => {
       leaves.set(u.name, []);
       u.kids.forEach((t) => {
@@ -344,7 +396,14 @@
         leaves.set(tk, []);
         t.kids.forEach((s) => {
           const sk = pathKey([tk, s.name]);
-          [sk, tk, u.name, ''].forEach((k) => { if (!leaves.has(k)) leaves.set(k, []); leaves.get(k).push(sk); });
+          allPoints.push(sk);
+          // A split spec point's leaves are its sub concepts; any other spec point is its own leaf.
+          const ls = s.kids.length ? s.kids.map((x) => pathKey([sk, x.name])) : [sk];
+          if (s.kids.length) splitPoints.add(sk);
+          ls.forEach((lk) => {
+            if (lk !== sk) subCodeKey.set(lk.split(' > ')[3], lk);
+            [...new Set([lk, sk, tk, u.name, ''])].forEach((k) => { if (!leaves.has(k)) leaves.set(k, []); leaves.get(k).push(lk); });
+          });
         });
       });
     });
@@ -445,6 +504,7 @@
     const mk = el('a', 'tb-unit-mock', 'Make a mock paper');
     mk.href = 'papers?s=' + subject + '#mock';
     line.appendChild(mk);
+    followSheet();
   }
 
   // The Unit tabs scroll sideways when they do not fit (Maths has 16): a fade at the edge that has
@@ -523,6 +583,35 @@
           const info = pointInfo(sk);
           const code = rowCode(info.code);
           treeCodes.add(code);
+          // A spec point split into sub concepts opens like a topic: its name chooses the whole spec
+          // point, and its sub concepts are rows of their own under it.
+          if (s.kids.length) {
+            const d3 = el('details', 'tree-point');
+            d3.open = wasOpen.has(sk);
+            const s3 = el('summary', 'tree-row');
+            s3.dataset.path = sk;
+            s3.insertAdjacentHTML('beforeend', CHEVRON);
+            s3.appendChild(tickBox(sk, info.code + ' ' + info.text));
+            rowParts(s3, sk, info.text, code, false);
+            rowOf.set(sk, s3);
+            const subs = el('div', 'tree-kids');
+            s.kids.forEach((x) => {
+              const xk = pathKey([sk, x.name]);
+              const sub = subInfo(xk);
+              const row = el('div', 'tree-leaf tree-sub');
+              row.appendChild(tickBox(xk, sub.text));
+              const b = el('button', 'tree-go');
+              b.type = 'button';
+              b.dataset.path = xk;
+              rowParts(b, xk, sub.text, null, false);
+              rowOf.set(xk, b);
+              row.appendChild(b);
+              subs.appendChild(row);
+            });
+            d3.append(s3, subs);
+            points.appendChild(d3);
+            return;
+          }
           const row = el('div', 'tree-leaf');
           row.appendChild(tickBox(sk, info.code + ' ' + info.text));
           const b = el('button', 'tree-go');
@@ -564,7 +653,7 @@
 
   // "4/174": spec points with every question done, of all of them.
   function paintGridCount() {
-    const keys = leaves.get('') || [];
+    const keys = allPoints;
     const full = keys.filter((k) => { const n = nodes.get(k); return n && n.total && n.done === n.total; }).length;
     $('#grid-n').textContent = full + '/' + keys.length;
   }
@@ -804,7 +893,7 @@
      Any number of Units, topics and spec points can be ticked, and the questions shown are the
      ones in any of them. The choice is kept as the spec points it covers (state.sel), so a Unit
      ticked as a whole and the same Unit's topics ticked one by one are the same choice. */
-  const nameOf = (key) => key.split(' > ').pop();
+  const nameOf = (key) => { const s = subInfo(key); return s ? s.text : key.split(' > ').pop(); };
   const countIn = (key) => (leaves.get(key) || []).reduce((n, k) => n + (state.sel.has(k) ? 1 : 0), 0);
   const wholeIn = (key) => { const l = leaves.get(key) || []; return l.length > 0 && countIn(key) === l.length; };
   const sameSet = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
@@ -814,7 +903,8 @@
     keys.forEach((k) => (leaves.get(k) || []).forEach((l) => state.sel.add(l)));
   }
 
-  // The fewest rows that make up the choice: a whole Unit as the Unit, a whole topic as the topic.
+  // The fewest rows that make up the choice: a whole Unit as the Unit, a whole topic as the topic,
+  // a whole spec point as the spec point.
   function chosen() {
     if (!state.sel.size) return [];
     const out = [];
@@ -823,7 +913,11 @@
       u.kids.forEach((t) => {
         const tk = pathKey([u.name, t.name]);
         if (wholeIn(tk)) { out.push(tk); return; }
-        t.kids.forEach((s) => { const sk = pathKey([tk, s.name]); if (state.sel.has(sk)) out.push(sk); });
+        t.kids.forEach((s) => {
+          const sk = pathKey([tk, s.name]);
+          if (wholeIn(sk)) { out.push(sk); return; }
+          s.kids.forEach((x) => { const xk = pathKey([sk, x.name]); if (state.sel.has(xk)) out.push(xk); });
+        });
       });
     });
     return out;
@@ -869,7 +963,7 @@
         if (!countIn(tk)) return;
         out.add(tk);
         if (wholeIn(tk)) return;
-        t.kids.forEach((s) => { const sk = pathKey([tk, s.name]); if (state.sel.has(sk)) out.add(sk); });
+        t.kids.forEach((s) => { const sk = pathKey([tk, s.name]); if (countIn(sk)) out.add(sk); });
       });
     });
     return out;
@@ -883,7 +977,7 @@
       (ts.length ? ts : u.kids).forEach((t) => {
         const tk = pathKey([u.name, t.name]);
         const ps = t.kids.filter((s) => menuKeys.has(pathKey([tk, s.name])));
-        (ps.length ? ps : t.kids).forEach((s) => sel.add(pathKey([tk, s.name])));
+        (ps.length ? ps : t.kids).forEach((s) => (leaves.get(pathKey([tk, s.name])) || []).forEach((l) => sel.add(l)));
       });
     });
     return sel;
@@ -975,7 +1069,7 @@
       if (!isDue(it.id)) return false;
     } else {
       if (!inSource(it)) return false;
-      if (state.sel.size && !state.sel.has(pathKey(itemPath(it)))) return false;
+      if (state.sel.size && !itemLeaves(it).some((k) => state.sel.has(k))) return false;
     }
     if (state.years.size && !state.years.has(String(it.year))) return false;
     if (state.unit && state.unit.split(',').indexOf(it.unit) === -1) return false;
@@ -992,7 +1086,7 @@
     if (state.show === 'sel' && !selected.has(it.id)) return false;
     if (state.q) {
       const ui = unitInfo(it.unit);
-      const hay = (it.id + ' ' + (it.name || '') + ' ' + (it.how || '') + ' ' + (it.ms || '') + ' ' + (it.topic || '') + ' ' + (it.also || []).join(' ') + ' ' + (it.question || '') + ' ' + (it.keywords || []).join(' ') + ' ' + ui.short + ' ' + ui.name + ' ' + sessionLabel(it)).toLowerCase();
+      const hay = (it.id + ' ' + (it.name || '') + ' ' + (it.how || '') + ' ' + (it.ms || '') + ' ' + (it.topic || '') + ' ' + (it.also || []).join(' ') + ' ' + subNames(it) + ' ' + (it.question || '') + ' ' + (it.keywords || []).join(' ') + ' ' + ui.short + ' ' + ui.name + ' ' + sessionLabel(it)).toLowerCase();
       return state.q.split(/\s+/).every((w) => hay.includes(w));
     }
     return true;
@@ -1162,8 +1256,64 @@
     };
     actions.append(act('done', done.has(it.id), 'Mark done', 'D'), act('later', later.has(it.id), 'Review later', 'R'),
       act('sel', selected.has(it.id), 'Select for download', 'S'));
+    // Mark with AI (js/aimark.js): a picture of the question, the answer and the mark scheme, and a
+    // prompt, to paste into any AI chat. Not in a mock until Finish, since it shows the mark scheme.
+    if (window.IALQB_AIMARK && (!mock || mockFinished)) {
+      const b = el('button', 'act act-aim');
+      b.type = 'button';
+      b.dataset.aimark = it.id;
+      b.title = 'A picture of the question, your answer and the mark scheme, and a prompt, to paste into an AI to mark it';
+      b.innerHTML = ICON_MARK;
+      b.appendChild(el('span', null, 'Mark with AI'));
+      actions.appendChild(b);
+    }
     art.appendChild(actions);
     return art;
+  }
+  const ICON_MARK = '<svg class="act-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h8.5M4 8.5h6M4 12.5h4"/><path d="m11 14 2.2 2.2 4.3-5"/></svg>';
+
+  // What js/aimark.js needs to put the question, the answer and the mark scheme in one picture.
+  function openAiMark(id) {
+    const it = byId.get(id);
+    if (!it || !window.IALQB_AIMARK) return;
+    const c = !it.ai && msIndex[it.id];
+    let msText = null;
+    if (!c && !it.msc) {
+      const m = msModel(it);
+      msText = m.lines.map((l) => l.t + (l.m ? ' ' + l.m : '')).concat(m.guide).join('\n');
+    }
+    let question = null;
+    if (it.ai && !it.img) {
+      const q = aiParts(it);
+      question = q.stem + (q.options.length ? '\n' + q.options.map((o, i) => 'ABCD'[i] + ' ' + o).join('\n') : '');
+    }
+    window.IALQB_AIMARK.open({
+      id: it.id,
+      subject: SUBJECTS[subject].label,
+      title: (it.ai ? paperLabel(it) + (msLabel(it) ? ', Q' + msLabel(it) : '') : paperLabel(it) + ', ' + partLabel(it)).split(' · ').join(', '),
+      name: it.name || '',
+      marks: it.marks,
+      img: it.img || null,
+      question: question,
+      mcq: mcqAnswer(it) ? (mcqPicked.get(it.id) || '') : null,
+      msPicture: c ? () => msPicture(it, c) : it.msc ? () => msCropPicture(it.msc) : null,
+      msText: msText,
+      maths: subject === 'maths'
+    });
+  }
+  // A predicted question's mark scheme, cut from its sheet ([sheet, top, height, width] in the
+  // sheet's own pixels at that width).
+  async function msCropPicture(msc) {
+    const sheet = await loadImage(msc[0]);
+    const s = sheet.naturalWidth / msc[3];
+    const cv = document.createElement('canvas');
+    cv.width = sheet.naturalWidth;
+    cv.height = Math.round(msc[2] * s);
+    const g = cv.getContext('2d');
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, cv.width, cv.height);
+    g.drawImage(sheet, 0, Math.round(msc[1] * s), cv.width, cv.height, 0, 0, cv.width, cv.height);
+    return cv;
   }
   const ICON_CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>';
   const ICON_CLOCK = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5V10l2.5 1.5"/></svg>';
@@ -1191,6 +1341,8 @@
   // A spec point's address: ?code= where that finds this very spec point, else its full key (?t=).
   let codeKey = new Map();
   function specHref(key) {
+    const sub = subInfo(key);
+    if (sub) return 'questions?s=' + subject + '&code=' + encodeURIComponent(sub.code);
     const code = pointInfo(key).code;
     return 'questions?s=' + subject + (codeKey.get(code) === key ? '&code=' + encodeURIComponent(code) : '&t=' + encodeURIComponent(key));
   }
@@ -1222,6 +1374,21 @@
       a.appendChild(el('span', 'qcard-learn-t', 'All ' + code + ' questions' + (n ? ' (' + n.total.toLocaleString() + ')' : '')));
       row.appendChild(a);
     }
+    // Maths: the sub concepts the question is filed under, each a list of its own questions.
+    const shown = !state.only && state.show !== 'due' && !state.q ? chosen() : [];
+    if (splitPoints.has(key)) subKeys(it).forEach((k) => {
+      const s = subInfo(k);
+      if (s.letter === OTHER || (shown.length === 1 && shown[0] === k)) return;
+      const n = nodes.get(k);
+      const a = el('a', 'qcard-learn-a qcard-learn-list qcard-learn-sub');
+      a.href = specHref(k);
+      a.dataset.spec = k;
+      a.innerHTML = ICON_LIST;
+      a.appendChild(el('span', 'qcard-learn-t', s.text + (n ? ' (' + n.total.toLocaleString() + ')' : '')));
+      a.title = 'All ' + code + ' questions on ' + s.text.charAt(0).toLowerCase() + s.text.slice(1);
+      row.appendChild(a);
+    });
+    if (!row.firstChild) return null;
     return row;
   }
 
@@ -1673,10 +1840,11 @@
       const depth = k.split(' > ').length;
       if (depth === 1) { c = unitTab(k); t = unitTitle(k).replace(/^[^:]+:\s*/, ''); }
       else if (depth === 2) { const name = k.split(' > ')[1]; const m = /^Topic (\d+)\s+(.*)$/.exec(name); c = m ? 'Topic ' + m[1] : ''; t = m ? m[2] : name; }
+      else if (depth === 4) { const s = subInfo(k); c = s.code; t = s.text; notes = pointInfo(s.point).notes; }
       else { const info = pointInfo(k); c = info.code; t = info.text; notes = info.notes; }
     } else {
       c = String(keys.length);
-      const names = keys.map((k) => { const d = k.split(' > '); return d.length === 1 ? unitTab(k) : d.length === 2 ? topicName(d[1]) : pointInfo(k).code; });
+      const names = keys.map((k) => { const d = k.split(' > '); return d.length === 1 ? unitTab(k) : d.length === 2 ? topicName(d[1]) : d.length === 4 ? subInfo(k).text : pointInfo(k).code; });
       t = 'combined: ' + (names.length <= 5 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names.slice(0, 4).join(', ') + ' and ' + (names.length - 4) + ' more');
     }
     const sig = c + '|' + t;
@@ -1691,11 +1859,20 @@
     if (mock) facts.appendChild(el('span', null, mock.unit));
     else if (state.show === 'due') facts.appendChild(el('span', null, 'Every unit'));
     else if (keys.length === 1 && keys[0].split(' > ').length === 3) facts.appendChild(el('span', null, topicName(keys[0].split(' > ')[1])));
+    else if (keys.length === 1 && keys[0].split(' > ').length === 4) {
+      // A sub concept: its spec point, which links to the whole spec point.
+      const pk = subInfo(keys[0]).point;
+      const pi = pointInfo(pk);
+      const a = el('a', 'tb-point-up', pi.code + ' ' + pi.text);
+      a.href = specHref(pk);
+      a.dataset.spec = pk;
+      facts.appendChild(a);
+    }
     bit(list.length.toLocaleString(), list.length === 1 ? ' question' : ' questions');
     bit(marks.toLocaleString(), ' marks');
     bit(doneHere.toLocaleString(), ' of ' + list.length.toLocaleString() + ' done');
     if (notes) {
-      const a = el('a', null, 'Notes on ' + c);
+      const a = el('a', null, 'Notes on ' + (keys.length === 1 && subInfo(keys[0]) ? pointInfo(subInfo(keys[0]).point).code : c));
       a.href = notes.replace(/\.html(?=#|$)/, '');
       facts.appendChild(a);
     }
@@ -1859,7 +2036,36 @@
     art.classList.add('is-current');
     if (scroll) art.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
     if (scroll || focus) art.focus({ preventScroll: true });
+    followSheet();
     return art;
+  }
+
+  /* ---------- Formula sheet (js/formulae.js) ----------
+     The sheet given in the exam, in a panel beside the questions: the Formula sheet button on the
+     bottom bar, or L. It shows the unit of the question being worked on (its paper's unit, else the
+     Unit it is filed under), else the Unit tab lit. */
+  const unitKeyOf = (name) => { const m = /^Unit (\S+)/.exec(name || ''); return m ? m[1] : ''; };
+  function followSheet() {
+    if (!window.IALQB_FORMULA) return;
+    const it = currentId && byId.get(currentId);
+    const keys = [];
+    if (it) {
+      const info = unitInfo(it.unit);
+      keys.push(subject === 'maths' ? info.label : (info.n >= 1 && info.n <= 6 ? String(info.n) : ''));
+      keys.push(unitKeyOf(it.path && it.path[0]));
+    }
+    if (gridUnit >= 0 && treeData[gridUnit]) keys.push(unitKeyOf(treeData[gridUnit].name));
+    window.IALQB_FORMULA.follow(keys);
+  }
+  function toggleSheet() {
+    if (window.IALQB_FORMULA) window.IALQB_FORMULA.toggle();
+  }
+  function sheetChanged() {
+    const filtersOpen = $('#filters').classList.contains('is-open');
+    paintFsheet();
+    if (filtersOpen && !document.body.classList.contains('tb-fsheet')) showSheet('filters', false);
+    CTL.placeInk($('#units'), false);
+    CTL.placeInk($('#views'), false);
   }
 
   /* ---------- Answer spaces on or off ----------
@@ -1982,6 +2188,10 @@
   function canSplit() {
     const cw = document.documentElement.clientWidth;
     if (cw < 1100) return false;
+    // Never on a touch-only screen (an iPad): Safari's page zoom can report an iPad as wide enough,
+    // and there the mark scheme beside the question did not show at all (a student's iPad, 2026-11-17),
+    // so tablets keep it under the question, which works everywhere.
+    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return false;
     const coarse = window.matchMedia('(pointer: coarse)').matches;
     const page = cw - (focusMode ? 116 : coarse ? 104 : 88);   // the page's side padding in that mode
     return (page - 38 - 18) * 1.25 / 2.25 >= SPLIT_MIN;   // less the card's padding and the gap
@@ -2117,6 +2327,7 @@
     if (key === '?') { e.preventDefault(); openKeys(); return; }
     if (key === 'f') { e.preventDefault(); setFocus(!focusMode); return; }
     if (key === 'w') { e.preventDefault(); setInk(!inkOn()); return; }
+    if (key === 'l') { e.preventDefault(); toggleSheet(); return; }
     if (key === 'q' || key === 'e') {
       e.preventDefault();
       const order = Object.keys(SUBJECTS);
@@ -2201,10 +2412,14 @@
       if (hit) keys.push(hit);
     }
     // A spec code (S25, C6.5, P1.2.3), as the study reports link to it: open its spec point.
+    // A sub concept's code (P1.4.3b) opens that sub concept.
     const code = q.get('code');
     if (!keys.length && code) {
-      const hit = data.items.find((it) => it.topic === code);
-      if (hit) keys.push(pathKey(itemPath(hit)));
+      // A sub concept not in the tree just now (its spec point is not split) opens its spec point.
+      const base = subCodeKey.has(code) ? code : code.replace(/^(.*\d)[a-z]$/, '$1');
+      const hit = data.items.find((it) => it.topic === base);
+      if (subCodeKey.has(code)) keys.push(subCodeKey.get(code));
+      else if (hit) keys.push(pathKey(itemPath(hit)));
     }
     const item = q.get('item');
     return { keys: keys, only: item && byId.has(item) ? item : null, at: q.get('at'), view: q.get('view') === 'papers' ? 'papers' : 'questions', due: q.get('due') === '1' };
@@ -2220,7 +2435,11 @@
     u.searchParams.delete('t');
     if (view === 'papers') u.searchParams.set('view', 'papers'); else u.searchParams.delete('view');
     if (state.show === 'due') u.searchParams.set('due', '1'); else u.searchParams.delete('due');
-    chosen().forEach((k) => u.searchParams.append('t', k));
+    // One sub concept has a short address of its own (?code=P1.4.3b); any other choice is its rows.
+    const keys = chosen();
+    const one = keys.length === 1 && subInfo(keys[0]);
+    if (one && subCodeKey.get(one.code) === keys[0]) u.searchParams.set('code', one.code);
+    else keys.forEach((k) => u.searchParams.append('t', k));
     if (state.only) u.searchParams.set('item', state.only); else u.searchParams.delete('item');
     if (push) u.hash = '';
     if (u.href === location.href) return;
@@ -2489,7 +2708,26 @@
     p.hidden = false;
   }
 
+  // A link to a spec point or sub concept (a card's "All S3 questions", the heading's spec point):
+  // that row here, without loading the page again. true when it was one.
+  function openSpecLink(e) {
+    const sp = e.target.closest('[data-spec]');
+    if (!sp || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !leaves.has(sp.dataset.spec)) return false;
+    e.preventDefault();
+    setView('questions', null);
+    if (state.show === 'due') { state.show = ''; $('#f-show').value = ''; paintViews(true); }
+    setChoice([sp.dataset.spec]);
+    state.only = null;
+    showChoice(true);
+    render(true);
+    syncUrl(true);
+    remember();
+    scrollToList();
+    return true;
+  }
+
   function bind() {
+    $('#point-facts').addEventListener('click', openSpecLink);
     // A tick box adds its row to the choice or takes it out; a name chooses just that row (Ctrl or
     // Shift with it adds it or takes it out, like its tick box). A Unit or topic's name also opens
     // it, and a second click on it closes it again; its arrow only opens or closes it.
@@ -2636,6 +2874,8 @@
       // closes the other one, so the page does not change layout twice under the pointer.
       const art = e.target.closest('.qcard');
       if (art) setCurrent(art.id.slice(2), false, false, !e.target.closest('.qcard-notes > summary'));
+      const am = e.target.closest('[data-aimark]');
+      if (am) { openAiMark(am.dataset.aimark); return; }
       const a = e.target.closest('[data-act]');
       if (a) { toggle(a.dataset.act, a.dataset.id); return; }
       const o = e.target.closest('[data-mcq]');
@@ -2643,20 +2883,7 @@
       const r = e.target.closest('[data-room]');
       if (r) { moreRoom(r.dataset.room); return; }
       // "All S3 questions": that spec point here, without loading the page again.
-      const sp = e.target.closest('[data-spec]');
-      if (sp && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && leaves.has(sp.dataset.spec)) {
-        e.preventDefault();
-        setView('questions', null);
-        if (state.show === 'due') { state.show = ''; $('#f-show').value = ''; paintViews(true); }
-        setChoice([sp.dataset.spec]);
-        state.only = null;
-        showChoice(true);
-        render(true);
-        syncUrl(true);
-        remember();
-        scrollToList();
-        return;
-      }
+      if (openSpecLink(e)) return;
       // Enlarge: the button on a picture, or (not in whiteboard mode, and not on a picture you can
       // write on) a tap on the picture or the mark scheme itself.
       const z = e.target.closest('.qcard-zoom');
@@ -2763,6 +2990,7 @@
     $('#focus-btn').addEventListener('click', () => setFocus(!focusMode));
     $('#ink-btn').addEventListener('click', () => setInk(!inkOn()));
     paintInkBtn();
+    $('#fx-btn').addEventListener('click', toggleSheet);
     $('#focus-left').addEventListener('click', () => setFocus(false));
     $('#focus-right').addEventListener('click', () => setFocus(false));
     $('#dl-qp').addEventListener('click', (e) => download('qp', e.currentTarget));
@@ -3435,12 +3663,23 @@
     row.append(open, keep);
   }
 
-  function init(json, ai, ready, msi, names, lines) {
+  function init(json, ai, ready, msi, names, lines, subs) {
     data = json;
     specNames = names || {};
     msIndex = msi || {};
     readyMade = ready && ready.topics ? ready : null;
     paperIds = new Set(Array.isArray(lines) ? lines : []);
+    // Maths' sub concepts: { "P1.4.3": [[letter, name, "<id> <id> ..."], ...] }.
+    subList = new Map();
+    subOf = new Map();
+    Object.keys(subs && typeof subs === 'object' ? subs : {}).forEach((code) => {
+      if (!Array.isArray(subs[code])) return;
+      subList.set(code, subs[code].map((r) => [r[0], r[1]]));
+      subs[code].forEach((r) => String(r[2] || '').split(' ').filter(Boolean).forEach((id) => {
+        if (!subOf.has(id)) subOf.set(id, []);
+        subOf.get(id).push(r[0]);
+      }));
+    });
     // The AI practice questions: their mark-scheme text, for search and the MS download.
     // (A predicted question's mark scheme is a picture; its "ms" is already its text, for search.)
     (ai && ai.items || []).forEach((it) => {
@@ -3455,6 +3694,8 @@
       data.count = data.items.length;
     }
     byId = new Map(data.items.map((i) => [i.id, i]));
+    // The subject's formula sheet, if its exams give one (Biology's do not): the button shows then.
+    if (window.IALQB_FORMULA) window.IALQB_FORMULA.setup(subject, { onChange: sheetChanged }).then(followSheet);
     // Which spec point ?code= opens (the first question with that code, as readUrl finds it).
     codeKey = new Map();
     data.items.forEach((it) => { if (it.topic && it.path && !codeKey.has(it.topic)) codeKey.set(it.topic, pathKey(it.path)); });
@@ -3555,8 +3796,9 @@
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   Promise.all([getJson('data/' + subject + '.json'), getJson('data/ai-' + subject + '.json').catch(() => null),
     getJson('data/bank-pdfs-' + subject + '.json').catch(() => null), getJson('data/ms-' + subject + '.json').catch(() => null),
-    getJson('data/specnames-' + subject + '.json').catch(() => null), getJson('data/answerlines-' + subject + '.json').catch(() => null)])
-    .then(([bank, ai, ready, msi, names, lines]) => init(bank, ai, ready, msi, names, lines))
+    getJson('data/specnames-' + subject + '.json').catch(() => null), getJson('data/answerlines-' + subject + '.json').catch(() => null),
+    subject === 'maths' ? getJson('data/subspec-maths.json').catch(() => null) : null])
+    .then(([bank, ai, ready, msi, names, lines, subs]) => init(bank, ai, ready, msi, names, lines, subs))
     .catch((err) => {
       $('#loading').hidden = true;
       const s = $('#soon');

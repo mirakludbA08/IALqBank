@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FP3 Topic 4: Integration · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/fp3-4-integration">
+<meta name="description" content="Edexcel IAL Maths FP3 (WFM03) Topic 4, Integration, spec point by spec point: Integrating hyperbolic functions; Integrating inverse trigonometric and hyperbolic functions; Hyperbolic and trigonometric substitutions; Substitutions for integrals involving quadratic surds; Reduction formulae; Arc…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="FP3 Topic 4: Integration · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths FP3 (WFM03) Topic 4, Integration, spec point by spec point: Integrating hyperbolic functions; Integrating inverse trigonometric and hyperbolic functions; Hyperbolic and trigonometric substitutions; Substitutions for integrals involving quadratic surds; Reduction formulae; Arc…">
+<meta property="og:url" content="https://ialprep.com/notes/maths/fp3-4-integration">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Integration</h1>
+<p class="IntroductionText">FP3 Topic 4, spec point by spec point (Integration). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="FP3.4.1" id="sp-4-1"><span class="spec-badge"><small>Spec</small>4.1</span>Integrating hyperbolic functions</h2>
+<div class="callout spec">
+
+<p>Integrate hyperbolic functions and expressions involving them.</p>
+</div>
+<h3 class="sub-title">The results</h3>
+<p class="eq-display">\[\int\sinh x\,dx = \cosh x + c \qquad \int\cosh x\,dx = \sinh x + c \qquad \int\operatorname{sech}^2 x\,dx = \tanh x + c\]</p>
+<p class="eq-display">\[\int\tanh x\,dx = \ln\cosh x + c \qquad \int\coth x\,dx = \ln|\sinh x| + c\]</p>
+<p class="explanation">For powers, use identities: \(\cosh^2 x = \frac12(\cosh 2x + 1)\) and \(\sinh^2 x = \frac12(\cosh 2x - 1)\). Or rewrite in exponentials.</p>
+<div class="callout example"><h4>an exact log</h4>
+
+<p>Show \(\displaystyle\int_1^2\coth x\,dx = \ln\left(e + \frac1e\right)\).</p><p>\(\Big[\ln\sinh x\Big]_1^2 = \ln\dfrac{\sinh 2}{\sinh 1} = \ln\dfrac{2\sinh 1\cosh 1}{\sinh 1} = \ln(2\cosh 1) = \ln\left(e + e^{-1}\right)\).</p>
+</div>
+<div class="callout example"><h4>a squared function</h4>
+
+<p>\(\displaystyle\int\sinh^2 x\,dx = \int\frac12(\cosh 2x - 1)\,dx = \frac14\sinh 2x - \frac12 x + c\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for \(\int\coth x\,dx = \ln\sinh x\), M1 for limits combined into one log, dM1 for using \(\sinh 2 = 2\sinh 1\cosh 1\) or exponentials, A1* for the result (WFM03 May 2024 Q7).</li>
+</ul>
+<p>Often asked as: inside arc length and surface area questions (4.6).</p>
+</div>
+<div class="callout warn">
+
+<p>\(\int\cosh x\,dx = -\sinh x\).</p>
+</div>
+<h2 class="section-title" data-code="FP3.4.2" id="sp-4-2"><span class="spec-badge"><small>Spec</small>4.2</span>Integrating inverse trigonometric and hyperbolic functions</h2>
+<div class="callout spec">
+
+<p>Integrate inverse trig and inverse hyperbolic functions, e.g. \(\int\operatorname{arsinh} x\,dx\), \(\int\arctan x\,dx\).</p>
+</div>
+<h3 class="sub-title">The idea: parts with \(\frac{dv}{dx} = 1\)</h3>
+<p class="explanation">You can differentiate \(\arctan x\) but not integrate it directly. Write it as \(1 \times \arctan x\) and use parts with \(u = \arctan x\):</p>
+<p class="eq-display">\[\int\arctan x\,dx = x\arctan x - \int\frac{x}{1 + x^2}\,dx = x\arctan x - \frac12\ln(1 + x^2) + c\]</p>
+<p class="explanation">The new integral is usually a "recognise the derivative" one (P3 5.2).</p>
+<h3 class="sub-title">Integrals that give inverse functions (formula booklet)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>\(\displaystyle\int\)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(\dfrac{1}{a^2 + x^2}\)</td>
+<td>\(\dfrac1a\arctan\dfrac{x}{a}\)</td>
+</tr>
+<tr>
+<td>\(\dfrac{1}{\sqrt{a^2 - x^2}}\)</td>
+<td>\(\arcsin\dfrac{x}{a}\)</td>
+</tr>
+<tr>
+<td>\(\dfrac{1}{\sqrt{a^2 + x^2}}\)</td>
+<td>\(\operatorname{arsinh}\dfrac{x}{a}\)</td>
+</tr>
+<tr>
+<td>\(\dfrac{1}{\sqrt{x^2 - a^2}}\)</td>
+<td>\(\operatorname{arcosh}\dfrac{x}{a}\)</td>
+</tr>
+<tr>
+<td>\(\dfrac{1}{a^2 - x^2}\)</td>
+<td>\(\dfrac1a\operatorname{artanh}\dfrac{x}{a}\)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="explanation">With a quadratic, complete the square first (4.4).</p>
+<div class="callout example"><h4>parts</h4>
+
+<p>Find \(\displaystyle\int\operatorname{arcosh} 3x\,dx\).</p><p>\(u = \operatorname{arcosh} 3x\), \(\frac{dv}{dx} = 1\): \(\frac{du}{dx} = \frac{3}{\sqrt{9x^2 - 1}}\), \(v = x\).</p><p>\(x\operatorname{arcosh} 3x - \displaystyle\int\frac{3x}{\sqrt{9x^2 - 1}}\,dx = x\operatorname{arcosh} 3x - \frac13\sqrt{9x^2 - 1} + c\).</p>
+</div>
+<div class="callout example"><h4>an arctan from a quadratic</h4>
+
+<p>Find \(\displaystyle\int_{-2}^{1}\frac{1}{x^2 + 4x + 13}\,dx\).</p><p>\(x^2 + 4x + 13 = (x + 2)^2 + 9\). So \(\Big[\frac13\arctan\frac{x + 2}{3}\Big]_{-2}^{1} = \frac13\left(\frac{\pi}{4} - 0\right) = \frac{\pi}{12}\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>Parts: M1 for \(u = \operatorname{arcosh} 3x\), \(\frac{dv}{dx} = 1\), A1 for the first stage, M1 for the second integral, A1 for the answer (WFM03 Jun 2025 Q2).</li>
+<li>Arctan: B1 for completing the square, M1 for \(k\arctan(ax + b)\), A1 correct, dM1 limits, A1 (WFM03A Jan 2026 Q2a).</li>
+</ul>
+<p>Often asked as: integrate an inverse function by parts; exact values like \(\frac{\pi}{12}\); areas involving \(\arccos(2\sqrt x)\) via a trig substitution (WFM03 Oct 2021 Q8).</p>
+</div>
+<div class="callout warn">
+
+<p>Writing arsin for arsinh (the "h" matters).</p><p>Missing the \(\frac1a\) in the arctan result.</p>
+</div>
+<h2 class="section-title" data-code="FP3.4.3" id="sp-4-3"><span class="spec-badge"><small>Spec</small>4.3</span>Hyperbolic and trigonometric substitutions</h2>
+<div class="callout spec">
+
+<p>Use hyperbolic and trigonometric substitutions, including for \(\displaystyle\int\frac{dx}{\sqrt{a^2 + x^2}}\), \(\int\frac{dx}{\sqrt{a^2 - x^2}}\), \(\int\frac{dx}{a^2 + x^2}\), \(\int\frac{dx}{\sqrt{x^2 - a^2}}\).</p>
+</div>
+<h3 class="sub-title">Which substitution?</h3>
+<p class="explanation">The aim is an identity that removes the square root.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Substitute</th>
+<th>Because</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(a^2 - x^2\)</td>
+<td>\(x = a\sin\theta\)</td>
+<td>\(1 - \sin^2\theta = \cos^2\theta\)</td>
+</tr>
+<tr>
+<td>\(a^2 + x^2\)</td>
+<td>\(x = a\sinh u\) (or \(a\tan\theta\))</td>
+<td>\(1 + \sinh^2 u = \cosh^2 u\)</td>
+</tr>
+<tr>
+<td>\(x^2 - a^2\)</td>
+<td>\(x = a\cosh u\) (or \(a\sec\theta\))</td>
+<td>\(\cosh^2 u - 1 = \sinh^2 u\)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="explanation">Change \(dx\), the limits and every \(x\). For definite integrals, use the new limits.</p>
+<div class="callout example"><h4>derive a standard result</h4>
+
+<p>Use \(x = \tanh u\) to show \(\displaystyle\int\frac{1}{1 - x^2}\,dx = \operatorname{artanh} x + c\) for \(|x| &lt; 1\).</p><p>\(dx = \operatorname{sech}^2 u\,du\) and \(1 - \tanh^2 u = \operatorname{sech}^2 u\).</p><p>\(\displaystyle\int\frac{\operatorname{sech}^2 u}{\operatorname{sech}^2 u}\,du = u + c = \operatorname{artanh} x + c\).</p>
+</div>
+<div class="callout example"><h4>a quarter circle</h4>
+
+<p>Use \(x = 2\sin\theta\) to find \(\displaystyle\int_0^2\sqrt{4 - x^2}\,dx\).</p><p>\(dx = 2\cos\theta\,d\theta\); limits \(0\) to \(\frac{\pi}{2}\); \(\sqrt{4 - 4\sin^2\theta} = 2\cos\theta\).</p><p>\(\displaystyle\int_0^{\frac{\pi}{2}} 4\cos^2\theta\,d\theta = 2\Big[\theta + \frac12\sin 2\theta\Big]_0^{\frac{\pi}{2}} = \pi\). (A quarter of a circle of radius 2.)</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for \(\frac{dx}{du}\), M1 for a full substitution and integration, A1* with an intermediate step. Quoting the formula booklet result scores nothing when "use integration to show" is asked (WFM03A Jun 2026 Q2a).</li>
+<li>Given substitutions in surface areas: B1 for \(\frac{dx}{d\theta}\), M1 for an integral in \(\theta\) only, then the identity and limits (WFM03 Jun 2025 Q7).</li>
+</ul>
+<p>Often asked as: derive a standard integral; evaluate with \(x = 3\sec\theta\) and exact limits (WFM03 Jun 2022 Q2).</p>
+</div>
+<div class="callout warn">
+
+<p>Forgetting to change the limits.</p><p>Leaving \(dx\) unconverted.</p>
+</div>
+<h2 class="section-title" data-code="FP3.4.4" id="sp-4-4"><span class="spec-badge"><small>Spec</small>4.4</span>Substitutions for integrals involving quadratic surds</h2>
+<div class="callout spec">
+
+<p>Integrate expressions involving the square root of a quadratic, using substitutions (given in harder cases).</p>
+</div>
+<h3 class="sub-title">Method: complete the square, then match a standard form</h3>
+<ol class="key-concepts">
+<li>Complete the square inside the root: \(4x^2 + 8x + 9 = 4(x + 1)^2 + 5\).</li>
+<li>Identify the form: "\(+\) square" means arsinh; "constant \(-\) square" means arcsin; "square \(-\) constant" means arcosh.</li>
+<li>Take care with a coefficient on \(x^2\): \(\sqrt{4(x + 1)^2 + 5} = \sqrt{(2x + 2)^2 + 5}\); let \(u = 2x + 2\), \(du = 2\,dx\).</li>
+</ol>
+<div class="callout example"><h4>arsinh</h4>
+
+<p>Find \(\displaystyle\int\frac{1}{\sqrt{4x^2 + 8x + 9}}\,dx\).</p><p>\(= \displaystyle\int\frac{1}{\sqrt{(2x + 2)^2 + 5}}\,dx = \frac12\operatorname{arsinh}\left(\frac{2(x + 1)}{\sqrt5}\right) + c\).</p>
+</div>
+<div class="callout example"><h4>arcsin</h4>
+
+<p>Find \(\displaystyle\int\frac{1}{\sqrt{5 + 4x - x^2}}\,dx\).</p><p>\(5 + 4x - x^2 = 9 - (x - 2)^2\). So the integral is \(\arcsin\left(\dfrac{x - 2}{3}\right) + c\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for the completed square, M1 for the correct inverse function form, A1 for the coefficients (WFM03 Jan 2022 Q5).</li>
+<li>Numerators with \(x\) in them: split into a "derivative of the inside" part and a constant part (WFM03 Jun 2017 Q7).</li>
+</ul>
+<p>Often asked as: two short integrals in one question; definite versions with exact answers.</p>
+</div>
+<div class="callout warn">
+
+<p>Errors completing the square when the \(x^2\) coefficient isn't 1 or is negative.</p>
+</div>
+<h2 class="section-title" data-code="FP3.4.5" id="sp-4-5"><span class="spec-badge"><small>Spec</small>4.5</span>Reduction formulae</h2>
+<div class="callout spec">
+
+<p>Derive and use simple reduction formulae.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">\(I_n\) is a family of integrals, one for each \(n\). A reduction formula links \(I_n\) to a lower one (often \(I_{n-2}\)), so you can step down to an easy integral like \(I_0\) or \(I_1\).</p>
+<p class="explanation"><b>Deriving</b>: almost always integration by parts. Split off a factor you can integrate, and afterwards use an identity (\(\cos^2 = 1 - \sin^2\), \(\sec^2 = 1 + \tan^2\)) to write the leftover integral in terms of \(I_n\) and \(I_{n-2}\).</p>
+<p class="explanation"><b>Using</b>: apply the formula repeatedly, then evaluate the base case directly.</p>
+<div class="callout example"><h4>derive and use</h4>
+
+<p>\(I_n = \displaystyle\int_0^{\frac{\pi}{2}}\sin^n x\,dx\). Show \(nI_n = (n - 1)I_{n-2}\) for \(n \geqslant 2\), and find \(I_5\).</p><p>\(I_n = \displaystyle\int_0^{\frac{\pi}{2}}\sin^{n-1}x\sin x\,dx\). Parts with \(u = \sin^{n-1}x\), \(v = -\cos x\):</p><p>\(I_n = \Big[-\sin^{n-1}x\cos x\Big]_0^{\frac{\pi}{2}} + (n - 1)\displaystyle\int_0^{\frac{\pi}{2}}\sin^{n-2}x\cos^2 x\,dx\).</p><p>The bracket is 0. Use \(\cos^2 x = 1 - \sin^2 x\): \(I_n = (n - 1)(I_{n-2} - I_n)\), so \(nI_n = (n - 1)I_{n-2}\).</p><p>\(I_1 = 1\), so \(I_5 = \frac45 I_3 = \frac45 \cdot \frac23 I_1 = \frac{8}{15}\).</p>
+</div>
+<div class="callout example"><h4>using a given formula</h4>
+
+<p>\(I_n = \displaystyle\int_0^{\frac{\pi}{4}}\sec^n x\,dx\) satisfies \((n - 1)I_n = 2^{\frac{n-2}{2}} + (n - 2)I_{n-2}\). Find \(I_6\).</p><p>\(I_2 = \Big[\tan x\Big]_0^{\frac{\pi}{4}} = 1\). \(3I_4 = 2 + 2I_2 = 4\), so \(I_4 = \frac43\).</p><p>\(5I_6 = 4 + 4I_4 = \frac{28}{3}\), so \(I_6 = \frac{28}{15}\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>Deriving: M1 for parts with the right split, A1 for the first stage, M1 for the identity, A1* for the formula with the bracket evaluated.</li>
+<li>Using: B1 for the base case (\(I_2 = 1\)), M1 for applying the formula once, dM1 for applying it again with limits, A1 for the exact value. The given formula must be used: other methods score nothing (WFM03A Jan 2026 Q4, WFM03 Jun 2021 Q5).</li>
+<li>Reduction with an unknown limit \(k\): step down to \(I_0\), then solve for \(k\) (WFM03 May 2024 Q8).</li>
+</ul>
+<p>Often asked as: derive then use; usually about 10 marks.</p>
+</div>
+<div class="callout warn">
+
+<p>Not evaluating the bracket term at the limits.</p><p>Arithmetic slips stepping down.</p>
+</div>
+<h2 class="section-title" data-code="FP3.4.6" id="sp-4-6"><span class="spec-badge"><small>Spec</small>4.6</span>Arc length and area of a surface of revolution</h2>
+<div class="callout spec">
+
+<p>Find arc lengths and surface areas of revolution for curves given in Cartesian or parametric form.</p>
+</div>
+<h3 class="sub-title">The formulas</h3>
+<p class="explanation">A tiny piece of curve has length \(ds\) with \(ds^2 = dx^2 + dy^2\) (Pythagoras). So:</p>
+<p class="eq-display">\[s = \int\sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx = \int\sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt\]</p>
+<p class="explanation">Rotating that piece about the \(x\)-axis sweeps a thin band of radius \(y\), area \(2\pi y\,ds\):</p>
+<p class="eq-display">\[S = 2\pi\int y\,ds\]</p>
+<p class="explanation">The questions are designed so the expression under the root becomes a perfect square, often via \(1 + \sinh^2 t = \cosh^2 t\) or \(1 + \tan^2 t = \sec^2 t\).</p>
+<div class="callout example"><h4>parametric arc length</h4>
+
+<p>\(C\): \(x = \cosh t + t\), \(y = \cosh t - t\), \(0 \leqslant t \leqslant \ln 3\). Find the length of \(C\).</p><p>\(\frac{dx}{dt} = \sinh t + 1\), \(\frac{dy}{dt} = \sinh t - 1\). Sum of squares \(= 2\sinh^2 t + 2 = 2\cosh^2 t\).</p><p>\(s = \displaystyle\int_0^{\ln 3}\sqrt2\cosh t\,dt = \sqrt2\sinh(\ln 3) = \sqrt2 \cdot \frac{3 - \frac13}{2} = \frac{4\sqrt2}{3}\).</p>
+</div>
+<div class="callout example"><h4>surface area of a hemisphere</h4>
+
+<p>Find the surface area when \(y = \sqrt{9 - x^2}\), \(0 \leqslant x \leqslant 3\), is rotated about the \(x\)-axis.</p><p>\(\frac{dy}{dx} = \frac{-x}{\sqrt{9 - x^2}}\), so \(1 + \left(\frac{dy}{dx}\right)^2 = \frac{9}{9 - x^2}\) and \(y\sqrt{\ldots} = 3\).</p><p>\(S = 2\pi\displaystyle\int_0^3 3\,dx = 18\pi\) (half of \(4\pi r^2\), as expected).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>"Show \((\dot x)^2 + (\dot y)^2 = 2\cosh^2 t\)": B1 for both derivatives, M1 for squaring and adding, A1* with an intermediate step (writing sin for sinh is A0) (WFM03A Jan 2026 Q6a).</li>
+<li>Surface area: M1 (or B1ft) for \(2\pi\int y\,ds\) with correct limits, M1 for simplifying and integrating, A1 for the exact answer (WFM03 Jun 2021 Q2b, WFM03 Jan 2025 Q5).</li>
+</ul>
+<p>Often asked as: show the integrand simplifies, then find the exact length or area; parametric curves with hyperbolic or trig functions.</p>
+</div>
+<div class="callout warn">
+
+<p>Forgetting \(2\pi\), or using \(x\) instead of \(y\) as the radius.</p><p>Using \(t\) limits with an \(x\) integral.</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

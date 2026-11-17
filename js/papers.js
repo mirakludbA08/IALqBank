@@ -199,6 +199,37 @@
     list.appendChild(frag);
     $('#count').textContent = shown.length + ' of ' + data.papers.length + ' papers';
     $('#empty').hidden = shown.length > 0;
+    paintSheet();
+  }
+
+  // The chosen unit's formula sheet, under the filters: the sheet given with its papers in the exam
+  // (data/formulae.json, tools/build-formula-sheets.py). Nothing for All units, or for a unit whose
+  // exams give none (Biology, D1, the previous specification's papers).
+  let sheets = null;
+  fetch('data/formulae.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => {
+    const units = d && d[subject] && d[subject].units;
+    sheets = {};
+    Object.keys(units || {}).forEach((k) => { sheets[units[k].code] = units[k]; });
+    if (data) paintSheet();
+  });
+  function paintSheet() {
+    let box = $('#pp-sheet');
+    if (!box) {
+      box = el('div', 'pp-sheet');
+      box.id = 'pp-sheet';
+      $('#count').after(box);
+    }
+    const s = sheets && state.unit && sheets[state.unit];
+    box.hidden = !s;
+    box.textContent = '';
+    if (!s) return;
+    box.appendChild(el('p', 'pp-sheet-t', s.about));
+    const a = newTab(el('a', 'ctl-btn'));
+    a.href = s.pdf;
+    const kb = s.bytes >= 1048576 ? (s.bytes / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(s.bytes / 1024)) + ' KB';
+    a.append(el('span', null, s.label), el('small', null, 'PDF, ' + kb));
+    a.title = s.title + ': open it to read, save or print beside the paper';
+    box.appendChild(a);
   }
 
   // A session's "3 of 12 done" and its bar, counted over all its papers, not just those shown.

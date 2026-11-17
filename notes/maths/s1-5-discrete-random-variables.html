@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S1 Topic 5: Discrete random variables · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/s1-5-discrete-random-variables">
+<meta name="description" content="Edexcel IAL Maths S1 (WST01) Topic 5, Discrete random variables, spec point by spec point: Discrete random variables; Probability functions and cumulative distribution functions; Mean and variance of a discrete random variable; The discrete uniform distribution.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="S1 Topic 5: Discrete random variables · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths S1 (WST01) Topic 5, Discrete random variables, spec point by spec point: Discrete random variables; Probability functions and cumulative distribution functions; Mean and variance of a discrete random variable; The discrete uniform distribution.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/s1-5-discrete-random-variables">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Discrete random variables</h1>
+<p class="IntroductionText">S1 Topic 5, spec point by spec point (Discrete random variables). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="S1.5.1" id="sp-5-1"><span class="spec-badge"><small>Spec</small>5.1</span>Discrete random variables</h2>
+<div class="callout spec">
+
+<p>Understand the concept of a discrete random variable.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">A <b>random variable</b> \(X\) is a quantity whose value depends on chance. It's <b>discrete</b> if it takes separate values (usually whole numbers: a score, a count). Its <b>probability distribution</b> lists each value with its probability, and the probabilities add to 1.</p>
+<p class="explanation">Capital \(X\) is the random variable; lower-case \(x\) is a particular value.</p>
+<div class="callout example"><h4>building a distribution</h4>
+
+<p>A coin with \(P(\text{head}) = 0.4\) is spun until a head appears, up to a maximum of 4 spins. \(X\) is the number of spins. Find the distribution.</p><p>\(P(X = 1) = 0.4\), \(P(X = 2) = 0.6 \times 0.4 = 0.24\), \(P(X = 3) = 0.6^2 \times 0.4 = 0.144\).</p><p>\(P(X = 4) = 0.6^3 = 0.216\) (three tails means the fourth spin happens, whatever it shows).</p><p>Check: \(0.4 + 0.24 + 0.144 + 0.216 = 1\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 cso for showing a probability with the full product visible (\(0.6^2 \times 0.4\); "\(0.6 \times 0.24\)" alone is not enough) (WST01 Jun 2017 Q6a).</li>
+<li>Events from inequalities: e.g. \(Y = 5 - 3X &gt; 0\) means \(X &lt; \frac53\); then add the relevant probabilities (WST01 Jun 2014 Q5f).</li>
+</ul>
+<p>Often asked as: build a distribution from a game or experiment; then the mean and variance (5.3).</p>
+</div>
+<div class="callout warn">
+
+<p>Forgetting the "last" case (here \(P(X = 4)\) includes four tails).</p>
+</div>
+<h2 class="section-title" data-code="S1.5.2" id="sp-5-2"><span class="spec-badge"><small>Spec</small>5.2</span>Probability functions and cumulative distribution functions</h2>
+<div class="callout spec">
+
+<p>Use the probability function \(p(x) = P(X = x)\) and the cumulative distribution function \(F(x_0) = P(X \leqslant x_0) = \sum_{x \leqslant x_0} p(x)\).</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<ul class="key-concepts">
+<li>The <b>probability function</b> gives \(P(X = x)\), either as a table or a formula such as \(P(X = x) = kx\).</li>
+<li>The <b>cumulative distribution function</b> \(F(x) = P(X \leqslant x)\) adds up the probabilities so far. It increases and reaches 1.</li>
+<li>From \(F\) to \(p\): \(P(X = x) = F(x) - F(x - 1)\).</li>
+</ul>
+<p class="explanation">To find an unknown constant, use "probabilities add to 1" (and any other given condition, such as the mean).</p>
+<div class="callout example"><h4>finding k and using F</h4>
+
+<p>\(P(X = x) = kx\) for \(x = 1, 2, 3, 4\). Find \(k\), \(F(3)\) and \(P(X &gt; 1)\).</p><p>\(k(1 + 2 + 3 + 4) = 1\), so \(k = \frac{1}{10}\).</p><p>\(F(3) = \frac{1 + 2 + 3}{10} = 0.6\). \(P(X &gt; 1) = 1 - F(1) = 0.9\).</p>
+</div>
+<div class="callout example"><h4>from F to p</h4>
+
+<p>\(F(1) = 0.1\), \(F(2) = 0.2\), \(F(3) = 0.3\), \(F(4) = 0.5\), \(F(5) = 0.7\), \(F(6) = 1\).</p><p>\(P(X = x)\): 0.1, 0.1, 0.1, 0.2, 0.2, 0.3 for \(x = 1, \ldots, 6\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for reading \(F(x)\) (WST01A Jan 2026 Q1a); B1, M1, A1 for a distribution from \(F\) by differences (WST01 Oct 2024 Q6b).</li>
+<li>Distributions in terms of \(p\): B1 for the right values of the variable, M1 for most probabilities, A1 (WST01 Jan 2020 Q6e).</li>
+</ul>
+<p>Often asked as: find constants; write down \(F(x)\); probability tables from context.</p>
+</div>
+<div class="callout warn">
+
+<p>\(P(X &lt; 3) = F(3)\) (it's \(F(2)\) for whole-number values).</p>
+</div>
+<h2 class="section-title" data-code="S1.5.3" id="sp-5-3"><span class="spec-badge"><small>Spec</small>5.3</span>Mean and variance of a discrete random variable</h2>
+<div class="callout spec">
+
+<p>Find \(E(X)\) and \(\text{Var}(X)\) using \(E(X)\) and \(E(X^2)\), and use \(E(aX + b) = aE(X) + b\) and \(\text{Var}(aX + b) = a^2\text{Var}(X)\).</p>
+</div>
+<h3 class="sub-title">The formulas</h3>
+<p class="eq-display">\[E(X) = \sum x\,P(X = x) \qquad E(X^2) = \sum x^2\,P(X = x) \qquad \text{Var}(X) = E(X^2) - [E(X)]^2\]</p>
+<p class="explanation">\(E(X)\) is the long-run average value. <b>Don't divide by the number of values</b>: the probabilities already do the averaging.</p>
+<h3 class="sub-title">Linear functions</h3>
+<p class="eq-display">\[E(aX + b) = aE(X) + b \qquad \text{Var}(aX + b) = a^2\text{Var}(X)\]</p>
+<p class="explanation">Adding \(b\) shifts the values but doesn't spread them, so it doesn't change the variance. Multiplying by \(a\) multiplies the variance by \(a^2\) (even if \(a\) is negative).</p>
+<div class="callout example"><h4>mean, variance and a linear function</h4>
+
+<p>For the coin distribution in 5.1, find \(E(X)\), \(\text{Var}(X)\), and the mean and variance of \(Y = 5 - 8X\).</p><p>\(E(X) = 1(0.4) + 2(0.24) + 3(0.144) + 4(0.216) = 2.176\).</p><p>\(E(X^2) = 1(0.4) + 4(0.24) + 9(0.144) + 16(0.216) = 6.112\).</p><p>\(\text{Var}(X) = 6.112 - 2.176^2 = 1.377\).</p><p>\(E(Y) = 5 - 8(2.176) = -12.4\). \(\text{Var}(Y) = 64 \times 1.377 = 88.1\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for \(E(X)\) with at least three correct products (dividing by \(n\) is M0), A1 (WST01A Jan 2026 Q1b).</li>
+<li>Variance: M1 for \(E(X^2)\), M1 for \(E(X^2) - [E(X)]^2\), A1 (WST01 Jun 2017 Q6d).</li>
+<li>Linear functions: B1 for \(E(Y)\), M1 for \(a^2\text{Var}(X)\), A1 (WST01 Jun 2021 Q5c).</li>
+</ul>
+<p>Often asked as: the most examined S1 point (104 questions). Find unknown probabilities from a given mean; \(E(X^2)\) "show that"; variance; linear functions; set \(E(Y)\) equal to a given value to find a constant.</p>
+</div>
+<div class="callout warn">
+
+<p>\(\text{Var}(5 - 8X) = -8\text{Var}(X)\) or \(5 - 64\text{Var}(X)\).</p><p>\(E(X^2) = [E(X)]^2\).</p>
+</div>
+<h2 class="section-title" data-code="S1.5.4" id="sp-5-4"><span class="spec-badge"><small>Spec</small>5.4</span>The discrete uniform distribution</h2>
+<div class="callout spec">
+
+<p>Use the discrete uniform distribution, with its mean and variance.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Every value \(1, 2, \ldots, n\) is equally likely: \(P(X = x) = \frac1n\). Example: the score on a fair die.</p>
+<p class="eq-display">\[E(X) = \frac{n + 1}{2} \qquad \text{Var}(X) = \frac{n^2 - 1}{12}\]</p>
+<p class="explanation">(These are for values \(1\) to \(n\). For other equally spaced values, use a linear function: if \(Y = 2X + 3\), then \(E(Y) = 2E(X) + 3\).)</p>
+<div class="callout example"><h4>a die and an inequality</h4>
+
+<p>(a) A fair six-sided die: \(E(X) = 3.5\), \(\text{Var}(X) = \frac{35}{12}\).</p><p>(b) \(X\) is uniform on \(1, \ldots, 5\). Find \(P(X + 2 &lt; 3X - 4)\).</p><p>\(6 &lt; 2X\), so \(X &gt; 3\): \(X = 4\) or \(5\). Probability \(\frac25\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for rearranging to the right inequality, A1. A probability for the wrong inequality scores 0 (WST01 Jan 2026 Q6a).</li>
+<li>Name the distribution: "(discrete) uniform"; "continuous uniform" is wrong (WST01 Oct 2017 Q6a).</li>
+</ul>
+<p>Often asked as: name the distribution; probabilities of ranges like \(P(2 \leqslant W &lt; 3.5)\) (WST01 Jan 2022 Q4a); mean and variance.</p>
+</div>
+<div class="callout warn">
+
+<p>Using the continuous uniform formulas.</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

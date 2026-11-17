@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D1 Topic 5: Linear programming · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/d1-5-linear-programming">
+<meta name="description" content="Edexcel IAL Maths D1 (WDM11) Topic 5, Linear programming, spec point by spec point: Formulating a linear program; Graphical solution: ruler and vertex methods; Integer solutions.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="D1 Topic 5: Linear programming · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths D1 (WDM11) Topic 5, Linear programming, spec point by spec point: Formulating a linear program; Graphical solution: ruler and vertex methods; Integer solutions.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/d1-5-linear-programming">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Linear programming</h1>
+<p class="IntroductionText">D1 Topic 5, spec point by spec point (Linear programming). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="D1.5.1" id="sp-5-1"><span class="spec-badge"><small>Spec</small>5.1</span>Formulating a linear program</h2>
+<div class="callout spec">
+
+<p>Formulation of problems as linear programs.</p>
+</div>
+<h3 class="sub-title">The three parts</h3>
+<ol class="key-concepts">
+<li><b>Decision variables</b>: say exactly what each letter stands for, with units ("\(x\) = the number of tables made per week").</li>
+<li><b>Objective</b>: "maximise" or "minimise" an expression (\(P = 30x + 20y\)).</li>
+<li><b>Constraints</b>: inequalities, including <b>non-negativity</b> (\(x, y \geqslant 0\)).</li>
+</ol>
+<h3 class="sub-title">Translating the wording</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Words</th>
+<th>Inequality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>at most 10 items</td>
+<td>\(x + y \leqslant 10\)</td>
+</tr>
+<tr>
+<td>at least 40 in total</td>
+<td>\(x + y + z \geqslant 40\)</td>
+</tr>
+<tr>
+<td>at least twice as many \(x\) as \(y\)</td>
+<td>\(x \geqslant 2y\)</td>
+</tr>
+<tr>
+<td>no more than three times as many \(y\) as \(x\)</td>
+<td>\(y \leqslant 3x\)</td>
+</tr>
+<tr>
+<td>at least 30% of the items are \(y\)</td>
+<td>\(y \geqslant 0.3(x + y)\), i.e. \(7y \geqslant 3x\)</td>
+</tr>
+<tr>
+<td>at most 60% of the containers are small</td>
+<td>\(x \leqslant 0.6(x + y + z)\), i.e. \(2x \leqslant 3y + 3z\)</td>
+</tr>
+<tr>
+<td>each \(x\) uses 3 units, each \(y\) 5, with 1000 available</td>
+<td>\(3x + 5y \leqslant 1000\)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="explanation"><b>Check "twice as many"</b>: test numbers. If \(x = 10\) and \(y = 5\), there are twice as many \(x\), and \(x \geqslant 2y\) holds.</p>
+<p class="explanation">Simplify constraints to integer coefficients where you can; the scheme often asks for that.</p>
+<div class="callout example"><h4>formulation</h4>
+
+<p>A carpenter makes \(x\) tables and \(y\) chairs per week. At most 10 items in total. Finishing takes 1 hour per table and 3 per chair, with 18 hours available. At most 8 tables. Profit is £30 per table and £20 per chair.</p><p>Maximise \(P = 30x + 20y\)</p><p>subject to \(x + y \leqslant 10\), \(x + 3y \leqslant 18\), \(x \leqslant 8\), \(x, y \geqslant 0\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 cao for a constraint like \(3x + 5y \leqslant 1000\) (WDM11A Jan 2026 Q5a).</li>
+<li>Three-variable formulation: B1 for "minimise \(9x + 12y + 16z\)" (write "minimise", not "min"), B1s for simple constraints, M1 A1 for each percentage constraint simplified (WDM11 Jan 2022 Q14a).</li>
+<li>Reading constraints off a graph: B1 for two correct, B1 for all; using strict inequalities throughout loses a mark (WDM11 Jun 2025 Q8a).</li>
+</ul>
+<p>Often asked as: very common (34 questions). Write constraints from words; define variables; read inequalities from a given feasible region.</p>
+</div>
+<div class="callout warn">
+
+<p>Reversing "at least twice as many": writing \(2x \geqslant y\) instead of \(x \geqslant 2y\).</p><p>Leaving out non-negativity, or not defining the variables.</p>
+</div>
+<h2 class="section-title" data-code="D1.5.2" id="sp-5-2"><span class="spec-badge"><small>Spec</small>5.2</span>Graphical solution: ruler and vertex methods</h2>
+<div class="callout spec">
+
+<p>Graphical solution of two-variable problems using the ruler (objective line) and vertex methods.</p>
+</div>
+<h3 class="sub-title">Drawing the feasible region</h3>
+<ol class="key-concepts">
+<li>Draw each constraint's boundary line (find two points, e.g. the intercepts).</li>
+<li>Shade the side you <b>don't</b> want (the Edexcel convention), leaving the <b>feasible region</b> \(R\) unshaded, and label it \(R\).</li>
+</ol>
+<h3 class="sub-title">Vertex method</h3>
+<p class="explanation">The optimum of a linear objective is always at a <b>vertex</b> of the feasible region.</p>
+<ol class="key-concepts">
+<li>Find the coordinates of every vertex (solve the simultaneous equations of the two lines meeting there).</li>
+<li>Evaluate the objective at each.</li>
+<li>Choose the largest (maximise) or smallest (minimise).</li>
+</ol>
+<h3 class="sub-title">Ruler (objective line) method</h3>
+<ol class="key-concepts">
+<li>Draw a line \(P = k\) for a convenient \(k\) (it has the gradient of the objective).</li>
+<li>Slide it parallel, <b>away from the origin</b> to maximise (or towards it to minimise).</li>
+<li>The <b>last</b> point of \(R\) it touches is optimal. Then find that vertex's exact coordinates by solving equations.</li>
+</ol>
+<div class="callout example"><h4>the carpenter (from 5.1)</h4>
+
+<p>Vertices of \(R\): \((0, 0)\), \((8, 0)\), \((8, 2)\) (from \(x = 8\) and \(x + y = 10\)), \((6, 4)\) (from \(x + y = 10\) and \(x + 3y = 18\)), \((0, 6)\).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Vertex</th>
+<th>\((0,0)\)</th>
+<th>\((8,0)\)</th>
+<th>\((8,2)\)</th>
+<th>\((6,4)\)</th>
+<th>\((0,6)\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(P = 30x + 20y\)</td>
+<td>0</td>
+<td>240</td>
+<td>280</td>
+<td>260</td>
+<td>120</td>
+</tr>
+</tbody>
+</table></div>
+<p>Make 8 tables and 2 chairs for a profit of £280.</p><p>Ruler check: the objective line has gradient \(-\frac32\), steeper than \(x + y = 10\) (gradient \(-1\)), so sliding it out it leaves \(R\) at the corner where \(x = 8\) meets \(x + y = 10\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for each line drawn accurately (within half a small square) and long enough to define \(R\), with \(R\) labelled (WDM11A Jan 2026 Q5b).</li>
+<li>Lines, objective, vertex: M1 A1 A1 for lines, then an objective line or vertex testing, then the exact optimum and its value, in context (WDM11 Jun 2025 Q5).</li>
+<li>Leftover resources: substitute the optimal values back into the constraints, with units (WDM11 Jan 2023 Q12e).</li>
+</ul>
+<p>Often asked as: very common (42 questions). Draw constraints and find \(R\); find the optimum by either method; interpret in context; how much of a resource is left over.</p>
+</div>
+<div class="callout warn">
+
+<p>Reading vertex coordinates from the graph when they should be calculated exactly.</p><p>Shading the feasible region instead of leaving it clear (follow the question's instruction).</p>
+</div>
+<h2 class="section-title" data-code="D1.5.3" id="sp-5-3"><span class="spec-badge"><small>Spec</small>5.3</span>Integer solutions</h2>
+<div class="callout spec">
+
+<p>Consideration of problems where solutions must have integer values.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">If the variables are counts (tables, people), the optimal vertex may not have whole-number coordinates. You can't just round it, because the rounded point may be <b>outside</b> \(R\) or not the best.</p>
+<h3 class="sub-title">Method</h3>
+<ol class="key-concepts">
+<li>Find the exact optimal vertex.</li>
+<li>List the integer points <b>near</b> it (all the combinations of rounding each coordinate up and down, and others nearby along the boundary).</li>
+<li><b>Check each in every constraint</b> and discard the infeasible ones.</li>
+<li>Evaluate the objective at the feasible ones and choose the best.</li>
+</ol>
+<div class="callout example"><h4>rounding fails</h4>
+
+<p>Maximise \(P = 3x + 4y\) subject to \(5x + 3y \leqslant 150\), \(x \geqslant 2y\), \(x, y \geqslant 0\), with \(x, y\) integers.</p><p>Optimal vertex: \(x = 2y\) meets \(5x + 3y = 150\) at \(13y = 150\): \((23.08, 11.54)\), \(P = 115.4\).</p><p>Test: \((23, 12)\) fails \(x \geqslant 2y\). \((24, 11)\) fails: \(5(24) + 3(11) = 153\). \((24, 12)\) fails: 156. \((23, 11)\): \(148 \leqslant 150\) and \(23 \geqslant 22\), feasible, \(P = 113\).</p><p>Nearby \((24, 10)\): feasible, \(P = 112\). So the integer optimum is \((23, 11)\) with \(P = 113\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>dM1 for testing integer points near the optimum in the right inequalities (at least two or three points), A1 for identifying the optimal point with the infeasible ones shown to fail, and the objective value (WDM11A Jun 2026 Q8d, WDM11 Jan 2026 Q8c).</li>
+<li>B1 cao for the integer solution (WDM11 Jan 2025 Q8c).</li>
+</ul>
+<p>Often asked as: the last part of an LP question.</p>
+</div>
+<div class="callout warn">
+
+<p>Rounding the vertex to the nearest integers without checking the constraints.</p><p>Checking feasibility in only one constraint.</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

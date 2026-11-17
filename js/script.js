@@ -353,8 +353,12 @@
   const SUBJECT = window.NOTES_SUBJECT || 'physics';
   const subjectLabel = () => (window.IALQB_SITE && window.IALQB_SITE[SUBJECT] && window.IALQB_SITE[SUBJECT].label) ||
     SUBJECT[0].toUpperCase() + SUBJECT.slice(1);
-  const unitLinks = (g) => (g.unit.match(/\d+/g) || []).map((n) => '<a class="chip-link" href="' +
-    clean(new URL(SUBJECT + '/unit-' + n + '.html', ROOT).href) + '">Unit ' + n + '</a>');
+  // Maths Units are named by letters and number ("Unit P2"), and their pages are maths/p2.
+  const unitLinks = (g) => SUBJECT === 'maths'
+    ? [g.unit.replace(/^Unit\s+/, '')].map((u) => '<a class="chip-link" href="' +
+        clean(new URL('maths/' + u.toLowerCase() + '.html', ROOT).href) + '">Unit ' + u + '</a>')
+    : (g.unit.match(/\d+/g) || []).map((n) => '<a class="chip-link" href="' +
+        clean(new URL(SUBJECT + '/unit-' + n + '.html', ROOT).href) + '">Unit ' + n + '</a>');
   function buildCrumbs(page) {
     if (!page || page.querySelector('.notes-crumbs')) return;
     const sep = '<span class="crumb-sep" aria-hidden="true">/</span>';
@@ -443,7 +447,9 @@
      question bank (questions?s=<subject>&code=<code>). The counts come from the small
      data/notes-links-<subject>.json (tools/build-notes-links.py), never from the bank's own
      multi-MB files. They follow the bank's choice of past papers, AI practice or both. */
-  function bankCode(shown, links) {
+  function bankCode(shown, links, h) {
+    // Maths numbers repeat in every unit, so its headings carry the bank code: data-code="P1.1.1".
+    if (SUBJECT === 'maths') return (h && h.dataset.code) || null;
     const cp = /^CP\d+/.exec(shown);
     if (cp) return (links.cp || {})[cp[0]] || null;
     if (SUBJECT === 'physics') return /^S\d+$/.test(shown) ? shown : null;
@@ -462,7 +468,7 @@
         spec.forEach((h) => {
           if (h.querySelector('.sp-qlink')) return;
           const shown = specCode(h.querySelector(':scope > .spec-badge'));
-          const code = bankCode(shown, links);
+          const code = bankCode(shown, links, h);
           const c = code && links.codes[code];
           if (!c) return;
           const n = source === 'past' ? c[0] : source === 'ai' ? c[1] : c[0] + c[1];

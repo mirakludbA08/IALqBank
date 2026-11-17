@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P3 Topic 6: Numerical methods · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/p3-6-numerical-methods">
+<meta name="description" content="Edexcel IAL Maths P3 (WMA13) Topic 6, Numerical methods, spec point by spec point: Locating roots by a change of sign; Iteration: solving x = g(x).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="P3 Topic 6: Numerical methods · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths P3 (WMA13) Topic 6, Numerical methods, spec point by spec point: Locating roots by a change of sign; Iteration: solving x = g(x).">
+<meta property="og:url" content="https://ialprep.com/notes/maths/p3-6-numerical-methods">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Numerical methods</h1>
+<p class="IntroductionText">P3 Topic 6, spec point by spec point (Numerical methods). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="P3.6.1" id="sp-6-1"><span class="spec-badge"><small>Spec</small>6.1</span>Locating roots by a change of sign</h2>
+<div class="callout spec">
+
+<p>Show that \(f(x) = 0\) has a root in an interval by showing \(f(x)\) changes sign there and is continuous.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">If a curve is <b>continuous</b> (no gaps or jumps) and is below the axis at \(x = a\) and above it at \(x = b\), it must cross the axis somewhere in between.</p>
+<p class="explanation">So: if \(f\) is continuous on \([a, b]\) and \(f(a)\) and \(f(b)\) have opposite signs, there is a root between \(a\) and \(b\).</p>
+<h3 class="sub-title">When it goes wrong</h3>
+<ul class="key-concepts">
+<li><b>Discontinuity</b>: \(f(x) = \frac1x\) changes sign between \(-1\) and \(1\) but has no root (it jumps at \(x = 0\)).</li>
+<li><b>Even number of roots</b> or a touching root: no sign change, but there are roots.</li>
+</ul>
+<h3 class="sub-title">Showing a root is correct to a given accuracy</h3>
+<p class="explanation">To show \(\alpha = 2.28\) to 2 d.p., check the sign change over \([2.275, 2.285]\): the root lies in that interval, and everything in it rounds to 2.28.</p>
+<div class="callout example"><h4>a sign change</h4>
+
+<p>Show that \(g(x) = 3x - 5 + 5\sin(x^2)\) has a root between 0.7 and 0.8.</p><p>\(g(0.7) = -0.547 &lt; 0\) and \(g(0.8) = 0.386 &gt; 0\) (radians).</p><p>There is a change of sign and \(g\) is continuous on \([0.7, 0.8]\), so there is a root in this interval.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for evaluating at both ends with one correct to 1 s.f., A1 for both correct <b>plus</b> "sign change", "continuous" and a conclusion (WMA13 Jan 2026 Q1a, WMA13 Oct 2022 Q5b).</li>
+</ul>
+<p>Often asked as: the first part of every numerical methods question; then iteration; then "show the root is \(\alpha\) to 3 d.p." with a tighter interval.</p>
+</div>
+<div class="callout warn">
+
+<p>Leaving out "continuous" or the conclusion.</p><p>Calculator in degrees when the function uses radians.</p>
+</div>
+<h2 class="section-title" data-code="P3.6.2" id="sp-6-2"><span class="spec-badge"><small>Spec</small>6.2</span>Iteration: solving x = g(x)</h2>
+<div class="callout spec">
+
+<p>Rearrange \(f(x) = 0\) into \(x = g(x)\) and use the iteration \(x_{n+1} = g(x_n)\) to approximate a root.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Rearrange \(f(x) = 0\) to \(x = g(x)\). A root is where the line \(y = x\) meets the curve \(y = g(x)\). Start with a guess \(x_1\), put it into \(g\) to get \(x_2\), and repeat. If it works, the values settle down to the root.</p>
+<p class="explanation">On a diagram, iterations make a <b>staircase</b> (values approach from one side) or a <b>cobweb</b> (values alternate either side). They converge when the curve \(y = g(x)\) is not too steep near the root (\(|g'(x)| &lt; 1\)); if it is steep, the values move away.</p>
+<p class="explanation">Different rearrangements of the same equation can converge to different roots or not at all.</p>
+<h3 class="sub-title">Calculator tip</h3>
+<p class="explanation">Type \(x_1\), press =, then type the formula with "Ans" in place of \(x_n\) and press = repeatedly. Record the values to the accuracy asked.</p>
+<div class="callout example"><h4>iterating</h4>
+
+<p>\(f(x) = x^3 - 3x - 5\). (a) Show \(f(x) = 0\) can be written as \(x = \sqrt[3]{3x + 5}\). (b) Use \(x_{n+1} = \sqrt[3]{3x_n + 5}\) with \(x_1 = 2\) to find \(x_2\), \(x_3\), \(x_4\) to 4 d.p. (c) Show the root is 2.28 to 2 d.p.</p><p>(a) \(x^3 = 3x + 5 \Rightarrow x = \sqrt[3]{3x + 5}\).</p><p>(b) \(x_2 = 2.2240\), \(x_3 = 2.2684\), \(x_4 = 2.2770\).</p><p>(c) \(f(2.275) = -0.0505 &lt; 0\) and \(f(2.285) = 0.0755 &gt; 0\). Sign change and \(f\) is continuous, so \(2.275 &lt; \alpha &lt; 2.285\) and \(\alpha = 2.28\) to 2 d.p.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>Rearranging: B1* (or M1 A1*) for a clear route to the given form (WMA13 Jan 2023 Q9).</li>
+<li>Iterating: M1 for substituting \(x_1\), A1 for \(x_2\), A1 for \(x_4\) to the accuracy asked; correct values with no working get full marks (WMA13 Jun 2025 Q7b).</li>
+</ul>
+<p>Often asked as: show a root lies in an interval, rearrange, iterate, then confirm accuracy by a sign change; combined with sketching \(\arctan x\) or other P3 functions (WMA13A Jan 2026 Q9).</p>
+</div>
+<div class="callout warn">
+
+<p>Rounding each iterate before using it.</p><p>Giving \(x_3\) when \(x_4\) was asked for.</p><p>Using an interval like \([2.27, 2.29]\) to show 2 d.p. accuracy (it must be \(\pm 0.005\)).</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FP1 Topic 6: Transformations using matrices · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/fp1-6-transformations-using-matrices">
+<meta name="description" content="Edexcel IAL Maths FP1 (WFM01) Topic 6, Transformations using matrices, spec point by spec point: Linear transformations and their matrices; Standard transformation matrices; Combining transformations; Inverse transformations.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="FP1 Topic 6: Transformations using matrices · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths FP1 (WFM01) Topic 6, Transformations using matrices, spec point by spec point: Linear transformations and their matrices; Standard transformation matrices; Combining transformations; Inverse transformations.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/fp1-6-transformations-using-matrices">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Transformations using matrices</h1>
+<p class="IntroductionText">FP1 Topic 6, spec point by spec point (Transformations using matrices). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="FP1.6.1" id="sp-6-1"><span class="spec-badge"><small>Spec</small>6.1</span>Linear transformations and their matrices</h2>
+<div class="callout spec">
+
+<p>Represent linear transformations of 2D column vectors by \(2 \times 2\) matrices, knowing that \(\mathbf{AB}\) means \(\mathbf{B}\) first, then \(\mathbf{A}\).</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">A matrix \(\mathbf{A}\) moves every point: \(\begin{pmatrix} x' \\ y' \end{pmatrix} = \mathbf{A}\begin{pmatrix} x \\ y \end{pmatrix}\). The origin never moves.</p>
+<p class="explanation"><b>The key fact: the columns of the matrix are the images of the unit vectors.</b></p>
+<p class="eq-display">\[\mathbf{A}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \text{first column}, \qquad \mathbf{A}\begin{pmatrix} 0 \\ 1 \end{pmatrix} = \text{second column}\]</p>
+<p class="explanation">So to <b>find</b> a matrix, work out where \((1, 0)\) and \((0, 1)\) go and write them as columns. To <b>recognise</b> a matrix, read its columns as images.</p>
+<div class="callout example"><h4>finding an unknown point</h4>
+
+<p>\(\mathbf{A} = \begin{pmatrix} 2 &amp; 3 \\ 1 &amp; -4 \end{pmatrix}\) maps \(R(3p - 13, p - 4)\) to \((7, -2)\). Find \(p\).</p><p>First row: \(2(3p - 13) + 3(p - 4) = 9p - 38 = 7 \Rightarrow p = 5\).</p><p>Check the second row: \(R = (2, 1)\) and \(2 - 4 = -2\) ✓.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for multiplying the matrix by the position vector to get expressions in \(p\), dM1 for solving, A1 for \(p\) (WFM01 Jan 2020 Q6a).</li>
+<li>Images of points: B1 for the coordinates, from multiplying by the correct matrix (WFM01 Jun 2025 Q2d).</li>
+</ul>
+<p>Often asked as: images of points; finding an unknown in a point or matrix.</p>
+</div>
+<div class="callout warn">
+
+<p>Multiplying the vector by the matrix the wrong way round (a \(2 \times 1\) times a \(2 \times 2\) isn't defined).</p>
+</div>
+<h2 class="section-title" data-code="FP1.6.2" id="sp-6-2"><span class="spec-badge"><small>Spec</small>6.2</span>Standard transformation matrices</h2>
+<div class="callout spec">
+
+<p>Identify and use matrices for reflections in the axes and in \(y = \pm x\), rotations about the origin, stretches parallel to the axes and enlargements about the origin; know the determinant is the area scale factor.</p>
+</div>
+<h3 class="sub-title">The standard matrices</h3>
+<p class="explanation">Use the columns rule from 6.1 to rebuild any of these.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Transformation</th>
+<th>Matrix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflection in the \(x\)-axis</td>
+<td>\(\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\)</td>
+</tr>
+<tr>
+<td>Reflection in the \(y\)-axis</td>
+<td>\(\begin{pmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\)</td>
+</tr>
+<tr>
+<td>Reflection in \(y = x\)</td>
+<td>\(\begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\)</td>
+</tr>
+<tr>
+<td>Reflection in \(y = -x\)</td>
+<td>\(\begin{pmatrix} 0 &amp; -1 \\ -1 &amp; 0 \end{pmatrix}\)</td>
+</tr>
+<tr>
+<td>Rotation \(\theta\) anticlockwise about \(O\)</td>
+<td>\(\begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix}\)</td>
+</tr>
+<tr>
+<td>Stretch parallel to the \(x\)-axis, factor \(k\)</td>
+<td>\(\begin{pmatrix} k &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\)</td>
+</tr>
+<tr>
+<td>Stretch parallel to the \(y\)-axis, factor \(k\)</td>
+<td>\(\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; k \end{pmatrix}\)</td>
+</tr>
+<tr>
+<td>Enlargement about \(O\), scale factor \(k\)</td>
+<td>\(\begin{pmatrix} k &amp; 0 \\ 0 &amp; k \end{pmatrix}\)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="explanation"><b>Rotation matrix</b>: \((1, 0)\) rotates to \((\cos\theta, \sin\theta)\) and \((0, 1)\) rotates to \((-\sin\theta, \cos\theta)\).</p>
+<h3 class="sub-title">Determinant as area scale factor</h3>
+<p class="explanation">Image area \(= |\det\mathbf{A}| \times\) original area. A negative determinant means the shape is also flipped over (orientation reversed), as in a reflection.</p>
+<h3 class="sub-title">Describing a transformation "fully"</h3>
+<p class="explanation">Rotation: angle, direction and centre. Reflection: the mirror line. Enlargement: scale factor and centre. Stretch: factor and direction.</p>
+<div class="callout example"><h4>write down and describe</h4>
+
+<p>(a) Write down the matrix for a rotation of \(210°\) anticlockwise about \(O\). (b) Describe \(\begin{pmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{pmatrix}\).</p><p>(a) \(\cos 210° = -\frac{\sqrt3}{2}\), \(\sin 210° = -\frac12\): \(\begin{pmatrix} -\frac{\sqrt3}{2} &amp; \frac12 \\ -\frac12 &amp; -\frac{\sqrt3}{2} \end{pmatrix}\).</p><p>(b) \((1, 0) \to (0, -1)\) and \((0, 1) \to (1, 0)\): a rotation of \(90°\) clockwise about the origin.</p>
+</div>
+<div class="callout example"><h4>area</h4>
+
+<p>Triangle \(R\) has area 10 and \(\mathbf{A} = \begin{pmatrix} 6 &amp; 4 \\ 1 &amp; 1 \end{pmatrix}\). Find the area of the image.</p><p>\(\det\mathbf{A} = 2\), so the image has area \(2 \times 10 = 20\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for the exact matrix with trig evaluated (WFM01 Jan 2024 Q4b).</li>
+<li>Describe fully: B1 for the type, B1 for the angle, direction and centre (WFM01 Jun 2021 Q3b); enlargements need the centre and scale factor (WFM01 Jun 2018 Q2b).</li>
+<li>Areas: M1 for \(\det \times\) area (dividing is M0), A1 (WFM01A Jan 2026 Q9b).</li>
+</ul>
+<p>Often asked as: write down a standard matrix; describe a given matrix; area of an image; find \(k\) from an area condition.</p>
+</div>
+<div class="callout warn">
+
+<p>Rotation matrix with the minus sign in the wrong place (that's clockwise).</p><p>"Describe" answers missing the centre or direction.</p>
+</div>
+<h2 class="section-title" data-code="FP1.6.3" id="sp-6-3"><span class="spec-badge"><small>Spec</small>6.3</span>Combining transformations</h2>
+<div class="callout spec">
+
+<p>Find and use the matrix for a combination of transformations.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">To do \(\mathbf{P}\) first, then \(\mathbf{Q}\), the matrix is \(\mathbf{QP}\): the first transformation sits next to the vector, on the right.</p>
+<p class="eq-display">\[\mathbf{Q}(\mathbf{P}\mathbf{v}) = (\mathbf{QP})\mathbf{v}\]</p>
+<p class="explanation">Repeated transformations are powers: rotating by \(60°\) six times is \(\mathbf{A}^6 = \mathbf{I}\).</p>
+<p class="explanation">Areas combine by multiplying determinants: \(\det(\mathbf{A}^4) = (\det\mathbf{A})^4\).</p>
+<div class="callout example"><h4>a combination that's a single transformation</h4>
+
+<p>Find the single transformation equivalent to a reflection in \(y = x\) followed by a rotation of \(90°\) anticlockwise about \(O\).</p><p>\(\mathbf{M} = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\), \(\mathbf{R} = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\). Reflection first, so \(\mathbf{RM} = \begin{pmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\).</p><p>This is a reflection in the \(y\)-axis.</p>
+</div>
+<div class="callout example"><h4>area under a power</h4>
+
+<p>With \(\det\mathbf{A} = 2\) and triangle \(R\) of area 10, the image under \(\mathbf{A}^4\) has area \(2^4 \times 10 = 160\), without working out \(\mathbf{A}^4\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for multiplying in either order with an element found, A1 for three correct exact elements, A1 for the matrix in the correct order (WFM01 Jun 2017 Q10).</li>
+<li>Areas of powers: M1 for \((\det\mathbf{A})^4 \times 10\); evaluating \(\mathbf{A}^4\) directly gets no credit when told not to (WFM01A Jan 2026 Q9c).</li>
+</ul>
+<p>Often asked as: find the matrix for "U followed by V"; identify the combined transformation; powers of rotation matrices.</p>
+</div>
+<div class="callout warn">
+
+<p>Writing \(\mathbf{PQ}\) for "P then Q".</p>
+</div>
+<h2 class="section-title" data-code="FP1.6.4" id="sp-6-4"><span class="spec-badge"><small>Spec</small>6.4</span>Inverse transformations</h2>
+<div class="callout spec">
+
+<p>Find the inverse of a transformation or a combination of transformations, and use the determinant as an area scale factor.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">\(\mathbf{A}^{-1}\) undoes \(\mathbf{A}\). Use it to find an <b>original</b> point from its image: \(\mathbf{v} = \mathbf{A}^{-1}\mathbf{v}'\). Or solve \(\mathbf{A}\mathbf{v} = \mathbf{v}'\) as simultaneous equations.</p>
+<p class="explanation">For a combination "\(\mathbf{P}\) then \(\mathbf{Q}\)" (matrix \(\mathbf{QP}\)), the inverse is \((\mathbf{QP})^{-1} = \mathbf{P}^{-1}\mathbf{Q}^{-1}\).</p>
+<p class="explanation">A singular matrix has no inverse: it squashes the plane onto a line (area factor 0), so you can't recover the original.</p>
+<div class="callout example"><h4>original point</h4>
+
+<p>\(\mathbf{A} = \begin{pmatrix} 2 &amp; 3 \\ 1 &amp; -4 \end{pmatrix}\) maps \(P\) to \((7, -2)\). Find \(P\).</p><p>\(\det\mathbf{A} = -11\). \(\mathbf{A}^{-1} = -\dfrac{1}{11}\begin{pmatrix} -4 &amp; -3 \\ -1 &amp; 2 \end{pmatrix}\).</p><p>\(P = -\dfrac{1}{11}\begin{pmatrix} -28 + 6 \\ -7 - 4 \end{pmatrix} = -\dfrac{1}{11}\begin{pmatrix} -22 \\ -11 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for multiplying the image by the inverse (or solving simultaneously), A1 for the point in simplest form (WFM01A Jun 2026 Q3d).</li>
+<li>Working from the image, not the original point, is essential: e.g. B from A under "P followed by Q" (WFM01 Jun 2025 Q2e).</li>
+<li>Inverse of \(3\mathbf{R}\): note \(\det(3\mathbf{R}) = 9\det\mathbf{R}\) (WFM01 Jan 2022 Q5d).</li>
+</ul>
+<p>Often asked as: the point that maps to a given image; the matrix that maps the image back.</p>
+</div>
+<div class="callout warn">
+
+<p>Multiplying by \(\mathbf{A}\) again instead of \(\mathbf{A}^{-1}\).</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

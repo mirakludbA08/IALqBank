@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S2 Topic 3: Continuous distributions · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/s2-3-continuous-distributions">
+<meta name="description" content="Edexcel IAL Maths S2 (WST02) Topic 3, Continuous distributions, spec point by spec point: The continuous uniform (rectangular) distribution; The Normal approximation to the binomial and Poisson.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="S2 Topic 3: Continuous distributions · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths S2 (WST02) Topic 3, Continuous distributions, spec point by spec point: The continuous uniform (rectangular) distribution; The Normal approximation to the binomial and Poisson.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/s2-3-continuous-distributions">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Continuous distributions</h1>
+<p class="IntroductionText">S2 Topic 3, spec point by spec point (Continuous distributions). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="S2.3.1" id="sp-3-1"><span class="spec-badge"><small>Spec</small>3.1</span>The continuous uniform (rectangular) distribution</h2>
+<div class="callout spec">
+
+<p>Use the continuous uniform distribution, including deriving its mean, variance and cumulative distribution function.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Every value between \(a\) and \(b\) is equally likely, so the pdf is flat:</p>
+<p class="eq-display">\[f(x) = \frac{1}{b - a}, \quad a \leqslant x \leqslant b \qquad E(X) = \frac{a + b}{2} \qquad \text{Var}(X) = \frac{(b - a)^2}{12} \qquad F(x) = \frac{x - a}{b - a}\]</p>
+<p class="explanation">Probabilities are just lengths: \(P(c &lt; X &lt; d) = \frac{d - c}{b - a}\).</p>
+<h3 class="sub-title">Deriving the variance (you may be asked)</h3>
+<p class="explanation">\(E(X^2) = \displaystyle\int_a^b\frac{x^2}{b - a}\,dx = \frac{b^3 - a^3}{3(b - a)} = \frac{a^2 + ab + b^2}{3}\).</p>
+<p class="explanation">\(\text{Var}(X) = \dfrac{a^2 + ab + b^2}{3} - \dfrac{(a + b)^2}{4} = \dfrac{a^2 - 2ab + b^2}{12} = \dfrac{(b - a)^2}{12}\).</p>
+<h3 class="sub-title">Typical uses</h3>
+<p class="explanation">Rounding errors, a random cut point, arrival times within an interval. If a condition is an inequality in \(X\) (e.g. a quadratic), solve it first and then find the length of the region.</p>
+<div class="callout example"><h4>cutting a string</h4>
+
+<p>A 40 cm string is cut at a random point. \(L\) is the length of the longer piece. Find the distribution of \(L\) and the probability the longer piece is more than three times the shorter.</p><p>\(L \sim U[20, 40]\).</p><p>\(L &gt; 3(40 - L) \Rightarrow L &gt; 30\), so \(P = \frac{40 - 30}{20} = \frac12\).</p>
+</div>
+<div class="callout example"><h4>an unknown end point</h4>
+
+<p>\(W \sim U[-6, a]\) and \(\text{Var}(W) = 27\). Show \(a = 12\).</p><p>\(\dfrac{(a + 6)^2}{12} = 27 \Rightarrow (a + 6)^2 = 324 \Rightarrow a + 6 = 18 \Rightarrow a = 12\) (positive, since \(a &gt; -6\)).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for "uniform" or "rectangular", dB1 for the interval (WST02A Jan 2026 Q5a).</li>
+<li>M1 for the variance equation, A1* cso; verifying by substituting 12 is not allowed for a "show that" (WST02 Jan 2024 Q5a).</li>
+<li>Inequalities: M1 form, M1 solve, dM1 add the right regions, A1 (WST02 Jan 2021 Q5d).</li>
+<li>\(E(3 - 2X) = 3 - 2E(X) = 3 - a - b\) (WST02 Jun 2017 Q7a).</li>
+</ul>
+<p>Often asked as: very common (108 questions). Probabilities; mean and variance; unknown end points; derive \(E(X)\) or \(\text{Var}(X)\); functions of a uniform variable.</p>
+</div>
+<div class="callout warn">
+
+<p>\(\text{Var}(X) = \frac{(b - a)^2}{2}\) or \(\frac{b - a}{12}\).</p>
+</div>
+<h2 class="section-title" data-code="S2.3.2" id="sp-3-2"><span class="spec-badge"><small>Spec</small>3.2</span>The Normal approximation to the binomial and Poisson</h2>
+<div class="callout spec">
+
+<p>Use the Normal distribution as an approximation to the binomial and Poisson distributions, with a continuity correction.</p>
+</div>
+<h3 class="sub-title">When</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Exact</th>
+<th>Approximation</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(B(n, p)\)</td>
+<td>\(N(np, np(1 - p))\)</td>
+<td>\(n\) large, \(p\) close to 0.5 (e.g. \(np &gt; 5\) and \(n(1 - p) &gt; 5\))</td>
+</tr>
+<tr>
+<td>\(\text{Po}(\lambda)\)</td>
+<td>\(N(\lambda, \lambda)\)</td>
+<td>\(\lambda\) large (e.g. \(\lambda &gt; 10\))</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="sub-title">The continuity correction</h3>
+<p class="explanation">The binomial and Poisson are discrete (whole numbers); the Normal is continuous. Each whole number \(k\) is represented by the interval from \(k - 0.5\) to \(k + 0.5\).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Discrete</th>
+<th>Continuous (with correction)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(P(X \leqslant 47)\)</td>
+<td>\(P(Y &lt; 47.5)\)</td>
+</tr>
+<tr>
+<td>\(P(X &lt; 47)\)</td>
+<td>\(P(Y &lt; 46.5)\)</td>
+</tr>
+<tr>
+<td>\(P(X \geqslant 35)\)</td>
+<td>\(P(Y &gt; 34.5)\)</td>
+</tr>
+<tr>
+<td>\(P(X &gt; 35)\)</td>
+<td>\(P(Y &gt; 35.5)\)</td>
+</tr>
+<tr>
+<td>\(P(X = 40)\)</td>
+<td>\(P(39.5 &lt; Y &lt; 40.5)\)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="explanation">Then standardise as in S1: \(Z = \frac{Y - \mu}{\sigma}\), using \(\sigma = \sqrt{\text{variance}}\).</p>
+<div class="callout example"><h4>binomial</h4>
+
+<p>\(J \sim B(150, 0.4)\). Use a Normal approximation to find \(P(J \leqslant 47)\).</p><p>\(\mu = 60\), \(\sigma^2 = 36\), so \(J \approx N(60, 6^2)\).</p><p>\(P(J \leqslant 47) \approx P(Y &lt; 47.5) = P\left(Z &lt; \frac{47.5 - 60}{6}\right) = P(Z &lt; -2.08) = 1 - 0.9812 = 0.0188\).</p>
+</div>
+<div class="callout example"><h4>Poisson</h4>
+
+<p>\(X \sim \text{Po}(30)\). Approximate \(P(X \geqslant 35)\).</p><p>\(X \approx N(30, 30)\). \(P(Y &gt; 34.5) = P\left(Z &gt; \frac{4.5}{\sqrt{30}}\right) = P(Z &gt; 0.82) = 1 - 0.7939 = 0.206\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 (or M1 A1) for the Normal with the right mean and variance, M1 for standardising (with a continuity correction value), M1 for the <b>right</b> continuity correction, A1 for the probability (WST02 May 2024 Q3f).</li>
+<li>Unknown \(n\): standardise with the continuity correction in terms of \(n\), equate to a \(z\) value, and solve the quadratic in \(\sqrt{n}\) (WST02 Jan 2021 Q3).</li>
+</ul>
+<p>Often asked as: very common (161 questions, including S1 Normal questions filed here). Approximate a probability; use it inside a hypothesis test (4.6); choose between Poisson and Normal approximations with a reason.</p>
+</div>
+<div class="callout warn">
+
+<p>No continuity correction, or the wrong direction.</p><p>Using the variance instead of the standard deviation.</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

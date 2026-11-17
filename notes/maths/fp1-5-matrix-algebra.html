@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FP1 Topic 5: Matrix algebra · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/fp1-5-matrix-algebra">
+<meta name="description" content="Edexcel IAL Maths FP1 (WFM01) Topic 5, Matrix algebra, spec point by spec point: Adding and subtracting matrices; Multiplying a matrix by a scalar; Matrix multiplication; Determinants of 2 × 2 matrices; Inverses of 2 × 2 matrices.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="FP1 Topic 5: Matrix algebra · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths FP1 (WFM01) Topic 5, Matrix algebra, spec point by spec point: Adding and subtracting matrices; Multiplying a matrix by a scalar; Matrix multiplication; Determinants of 2 × 2 matrices; Inverses of 2 × 2 matrices.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/fp1-5-matrix-algebra">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Matrix algebra</h1>
+<p class="IntroductionText">FP1 Topic 5, spec point by spec point (Matrix algebra). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="FP1.5.1" id="sp-5-1"><span class="spec-badge"><small>Spec</small>5.1</span>Adding and subtracting matrices</h2>
+<div class="callout spec">
+
+<p>Add and subtract matrices.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">A matrix is a rectangular grid of numbers. Its <b>order</b> is rows × columns: a \(2 \times 3\) matrix has 2 rows and 3 columns.</p>
+<p class="explanation">You can only add or subtract matrices of the <b>same order</b>: add matching entries.</p>
+<p class="eq-display">\[\begin{pmatrix} 1 &amp; 4 \\ -2 &amp; 0 \end{pmatrix} + \begin{pmatrix} 3 &amp; -1 \\ 5 &amp; 2 \end{pmatrix} = \begin{pmatrix} 4 &amp; 3 \\ 3 &amp; 2 \end{pmatrix}\]</p>
+<p class="explanation">The <b>zero matrix</b> \(\mathbf{0}\) has every entry 0. The <b>identity</b> \(\mathbf{I} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\) acts like the number 1: \(\mathbf{AI} = \mathbf{IA} = \mathbf{A}\).</p>
+<div class="callout tip">
+
+<p>These skills are never examined on their own, but they appear inside nearly every matrix question, e.g. \(\mathbf{A}^2 + 3\mathbf{A}^{-1}\) (WFM01 Jan 2018 Q7).</p>
+</div>
+<h2 class="section-title" data-code="FP1.5.2" id="sp-5-2"><span class="spec-badge"><small>Spec</small>5.2</span>Multiplying a matrix by a scalar</h2>
+<div class="callout spec">
+
+<p>Multiply a matrix by a number.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Multiply every entry by the number: \(3\begin{pmatrix} 1 &amp; -2 \\ 0 &amp; 4 \end{pmatrix} = \begin{pmatrix} 3 &amp; -6 \\ 0 &amp; 12 \end{pmatrix}\).</p>
+<p class="explanation">Going backwards, you can take a common factor out of every entry: this tidies inverses like \(\frac{1}{pq}\begin{pmatrix} 5q &amp; -3q \\ -3p &amp; 2p \end{pmatrix}\).</p>
+<div class="callout warn">
+
+<p>Multiplying only one row or one entry.</p><p>For a \(2 \times 2\) matrix, \(\det(3\mathbf{R}) = 9\det\mathbf{R}\), not \(3\det\mathbf{R}\), because both rows are scaled (WFM01 Jan 2022 Q5d).</p>
+</div>
+<h2 class="section-title" data-code="FP1.5.3" id="sp-5-3"><span class="spec-badge"><small>Spec</small>5.3</span>Matrix multiplication</h2>
+<div class="callout spec">
+
+<p>Find products of matrices.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">Each entry of \(\mathbf{AB}\) is a <b>row of \(\mathbf{A}\) times a column of \(\mathbf{B}\)</b>: multiply matching entries and add. The entry in row \(i\), column \(j\) uses row \(i\) of \(\mathbf{A}\) and column \(j\) of \(\mathbf{B}\).</p>
+<p class="eq-display">\[\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\begin{pmatrix} 0 &amp; 1 \\ -1 &amp; 2 \end{pmatrix} = \begin{pmatrix} 1(0) + 2(-1) &amp; 1(1) + 2(2) \\ 3(0) + 4(-1) &amp; 3(1) + 4(2) \end{pmatrix} = \begin{pmatrix} -2 &amp; 5 \\ -4 &amp; 11 \end{pmatrix}\]</p>
+<ul class="key-concepts">
+<li>An \(m \times n\) matrix times an \(n \times p\) matrix gives \(m \times p\). The middle numbers must match.</li>
+<li><b>Order matters</b>: usually \(\mathbf{AB} \neq \mathbf{BA}\). (Above, \(\mathbf{BA} = \begin{pmatrix} 3 &amp; 4 \\ 5 &amp; 6 \end{pmatrix}\).)</li>
+<li>Powers: \(\mathbf{A}^2 = \mathbf{AA}\). If \(\mathbf{A}^3 = k\mathbf{I}\), then high powers are easy: \(\mathbf{A}^{35} = (\mathbf{A}^3)^{11}\mathbf{A}^2 = k^{11}\mathbf{A}^2\).</li>
+</ul>
+<h3 class="sub-title">Solving matrix equations</h3>
+<ul class="key-concepts">
+<li>\(\mathbf{AX} = \mathbf{B} \Rightarrow \mathbf{X} = \mathbf{A}^{-1}\mathbf{B}\) (multiply on the <b>left</b>).</li>
+<li>\(\mathbf{XA} = \mathbf{B} \Rightarrow \mathbf{X} = \mathbf{BA}^{-1}\) (multiply on the <b>right</b>).</li>
+</ul>
+<div class="callout example"><h4>a product with an unknown</h4>
+
+<p>\(\mathbf{A} = \begin{pmatrix} 1 &amp; k \\ 2 &amp; 3 \end{pmatrix}\) and \(\mathbf{B} = \begin{pmatrix} 2 &amp; 0 \\ 1 &amp; 1 \end{pmatrix}\). Find \(\mathbf{AB}\) and the value of \(k\) for which \(\mathbf{AB}\) is singular.</p><p>\(\mathbf{AB} = \begin{pmatrix} 2 + k &amp; k \\ 7 &amp; 3 \end{pmatrix}\). \(\det = 3(2 + k) - 7k = 6 - 4k = 0 \Rightarrow k = \frac32\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for a product of the right order with at least two entries correct, A1 for all (WFM01 Jan 2023 Q1).</li>
+<li>\(\mathbf{XA} = \mathbf{B}\): M1 for \(\mathbf{X} = \mathbf{BA}^{-1}\) (not \(\mathbf{A}^{-1}\mathbf{B}\)), A1 for four correct entries, dM1 for the full matrix, A1 simplified (WFM01A Jan 2026 Q6b).</li>
+</ul>
+<p>Often asked as: products with unknowns, then a determinant condition; solve a matrix equation; high powers (WFM01 Jan 2019 Q7c).</p>
+</div>
+<div class="callout warn">
+
+<p>Multiplying entry by entry.</p><p>Pre-multiplying when you should post-multiply.</p>
+</div>
+<h2 class="section-title" data-code="FP1.5.4" id="sp-5-4"><span class="spec-badge"><small>Spec</small>5.4</span>Determinants of 2 × 2 matrices</h2>
+<div class="callout spec">
+
+<p>Evaluate \(2 \times 2\) determinants, and know singular and non-singular matrices.</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="eq-display">\[\det\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = ad - bc\]</p>
+<ul class="key-concepts">
+<li>\(\det \mathbf{A} = 0\): <b>singular</b> (no inverse).</li>
+<li>\(\det \mathbf{A} \neq 0\): <b>non-singular</b> (has an inverse).</li>
+<li>Geometrically, \(|\det\mathbf{A}|\) is the area scale factor of the transformation (6.2), and \(\det(\mathbf{AB}) = \det\mathbf{A}\det\mathbf{B}\).</li>
+</ul>
+<div class="callout example"><h4>never singular</h4>
+
+<p>Show that \(\mathbf{M} = \begin{pmatrix} 2k + 1 &amp; k \\ k + 7 &amp; k + 4 \end{pmatrix}\) is non-singular for all real \(k\).</p><p>\(\det\mathbf{M} = (2k + 1)(k + 4) - k(k + 7) = k^2 + 2k + 4 = (k + 1)^2 + 3\).</p><p>\((k + 1)^2 \geqslant 0\), so \(\det\mathbf{M} \geqslant 3 &gt; 0\). It is never 0, so \(\mathbf{M}\) is non-singular for all \(k\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for \(ad - bc\) seen, A1 for the value <b>with a statement that it is non-zero</b> ("positive" alone isn't enough) (WFM01A Jan 2026 Q9a).</li>
+<li>For all \(k\): M1 for the determinant, M1 for a valid argument (completing the square, discriminant), A1 for the conclusion (WFM01 Jan 2024 Q1).</li>
+<li>Area conditions: set \(\det = \pm\) (scale factor) and solve; both signs may give answers (WFM01 Jun 2023 Q4).</li>
+</ul>
+<p>Often asked as: show non-singular; find \(k\) for singular; use \(\det\) as an area scale factor.</p>
+</div>
+<div class="callout warn">
+
+<p>\(ad + bc\) or \(ab - cd\).</p><p>Forgetting \(\det = -3\) also gives an area factor of 3.</p>
+</div>
+<h2 class="section-title" data-code="FP1.5.5" id="sp-5-5"><span class="spec-badge"><small>Spec</small>5.5</span>Inverses of 2 × 2 matrices</h2>
+<div class="callout spec">
+
+<p>Find the inverse of a \(2 \times 2\) matrix and use \((\mathbf{AB})^{-1} = \mathbf{B}^{-1}\mathbf{A}^{-1}\).</p>
+</div>
+<h3 class="sub-title">The formula</h3>
+<p class="eq-display">\[\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}\]</p>
+<p class="explanation">Swap the leading diagonal, change the signs of the other two, divide by the determinant. Check with \(\mathbf{AA}^{-1} = \mathbf{I}\).</p>
+<p class="explanation"><b>Why \((\mathbf{AB})^{-1} = \mathbf{B}^{-1}\mathbf{A}^{-1}\)</b>: to undo "do \(\mathbf{B}\) then \(\mathbf{A}\)", undo \(\mathbf{A}\) first, then \(\mathbf{B}\), like taking off shoes then socks.</p>
+<div class="callout example"><h4>inverse with letters</h4>
+
+<p>Find \(\mathbf{A}^{-1}\) for \(\mathbf{A} = \begin{pmatrix} 2p &amp; 3q \\ 3p &amp; 5q \end{pmatrix}\), \(p, q \neq 0\).</p><p>\(\det\mathbf{A} = 10pq - 9pq = pq\).</p><p>\(\mathbf{A}^{-1} = \dfrac{1}{pq}\begin{pmatrix} 5q &amp; -3q \\ -3p &amp; 2p \end{pmatrix} = \begin{pmatrix} \frac5p &amp; -\frac3p \\ -\frac3q &amp; \frac2q \end{pmatrix}\).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>B1 for the determinant, M1 for swapping and negating correctly, A1 for the inverse in any correct form (WFM01A Jan 2026 Q6a).</li>
+<li>Equations like \(\mathbf{A}^2 + 3\mathbf{A}^{-1} = \mathbf{C}\): M1 for comparing corresponding entries, dM1 for solving (WFM01 Jan 2018 Q7c).</li>
+</ul>
+<p>Often asked as: find an inverse, then solve a matrix equation or reverse a transformation (6.4).</p>
+</div>
+<div class="callout warn">
+
+<p>Changing the signs of the leading diagonal instead of the other one.</p><p>Writing \((\mathbf{AB})^{-1} = \mathbf{A}^{-1}\mathbf{B}^{-1}\).</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

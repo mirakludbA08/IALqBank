@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D1 Topic 1: Algorithms · Edexcel IAL Maths notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/maths/d1-1-algorithms">
+<meta name="description" content="Edexcel IAL Maths D1 (WDM11) Topic 1, Algorithms, spec point by spec point: Algorithms and flowcharts; Sorting, searching and bin packing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="D1 Topic 1: Algorithms · Edexcel IAL Maths notes">
+<meta property="og:description" content="Edexcel IAL Maths D1 (WDM11) Topic 1, Algorithms, spec point by spec point: Algorithms and flowcharts; Sorting, searching and bin packing.">
+<meta property="og:url" content="https://ialprep.com/notes/maths/d1-1-algorithms">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261116-r1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261117-m2">
+<script src="../../js/sitemap.js?v=20261117-m1"></script>
+<script src="../../js/notes-maths.js?v=20261116-r1"></script>
+<script src="../../js/script.js?v=20261117-m1" defer></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../js/theme.js?v=20261116-r1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261117-m2" defer></script>
+<script src="../../js/control.js?v=20261116-r1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Algorithms</h1>
+<p class="IntroductionText">D1 Topic 1, spec point by spec point (Algorithms). Each spec point has the method, worked examples written the way the mark scheme wants them, how the marks go and the mistakes that cost the most marks.</p>
+<p class="explanation">The D1 paper (WDM11) is 1 hour 30 minutes and 75 marks, with an answer book that has the diagrams and tables printed for you. Method marks depend on showing the algorithm working (the order you choose arcs, the working values, each pass of a sort), not just the final answer.</p>
+<div class="callout key"><h4>How maths marks work</h4>
+
+<p><b>M</b> marks are for a correct method, even with a slip in the numbers. <b>A</b> marks are for accurate answers and need the M mark before them. <b>B</b> marks stand alone (a value or a statement). <b>dM</b> means the method mark depends on an earlier M mark.</p><p><b>ft</b> (follow through) lets a later mark be earned from your own earlier wrong value. <b>cso</b> (correct solution only) means every step must be right, which is common on "show that" answers. <b>awrt</b> means "answers which round to", so keep extra figures and round at the end. <b>isw</b> means extra working after a correct answer is ignored.</p><p>When a question says "use algebra", "show all stages of your working" or "solutions relying on calculator technology are not acceptable", an answer with no method scores nothing, even if it is right.</p>
+</div>
+<p class="explanation">Each spec point below has the idea behind it first, then the method, worked examples written the way a mark scheme would want, how the marks go, and the mistakes that cost the most marks. The paper references, such as (WMA11 Jan 2022 Q4), are past questions from the IAL Prep question bank that use the point.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" data-code="D1.1.1" id="sp-1-1"><span class="spec-badge"><small>Spec</small>1.1</span>Algorithms and flowcharts</h2>
+<div class="callout spec">
+
+<p>The general ideas of algorithms, and carrying out an algorithm given as a flowchart or as text. (The order of an algorithm is not expected.)</p>
+</div>
+<h3 class="sub-title">The idea</h3>
+<p class="explanation">An <b>algorithm</b> is a finite list of precise instructions that solves a problem. In D1 you'll be given one (as numbered steps or a flowchart) and asked to <b>carry it out exactly</b>, recording every value in a <b>trace table</b>, then say what it does.</p>
+<h3 class="sub-title">How to trace an algorithm</h3>
+<ol class="key-concepts">
+<li>Make a column for every variable (and one for the output or any yes/no decision).</li>
+<li>Work line by line. Write a new value only when a step changes it.</li>
+<li>At a decision box, write the answer (yes or no) and follow the right arrow.</li>
+<li>Stop when the algorithm says stop, and state the output.</li>
+</ol>
+<p class="explanation"><b>The middle item rule</b> (used in every D1 algorithm that needs a "middle"): in a list of \(N\) items, the middle is position \(\frac{N + 1}{2}\) if \(N\) is odd and \(\frac{N + 2}{2}\) if \(N\) is even. In other words, <b>round up</b>. So for \(N = 9\) it's the 5th, and for \(N = 6\) it's the 4th.</p>
+<div class="callout example"><h4>trace and interpret</h4>
+
+<p>Algorithm: 1. Input \(A\). 2. Let \(x = \frac{A}{2}\). 3. Let \(y = \frac12\left(x + \frac{A}{x}\right)\). 4. If \(\lvert y - x \rvert &lt; 0.01\), output \(y\) and stop. 5. Let \(x = y\) and go to step 3.</p><p>Trace with \(A = 20\) (to 4 d.p.):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>\(x\)</th>
+<th>\(y\)</th>
+<th>\(\lvert y - x \rvert &lt; 0.01\)?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>6</td>
+<td>no</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4.6667</td>
+<td>no</td>
+</tr>
+<tr>
+<td>4.6667</td>
+<td>4.4762</td>
+<td>no</td>
+</tr>
+<tr>
+<td>4.4762</td>
+<td>4.4721</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Output 4.472. The algorithm finds \(\sqrt{A}\) (here \(\sqrt{20} = 4.472\)).</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>M1 for completing the first row, A1 first three rows correct, A1ft the next rows, A1 cso the output (WDM11 Jun 2026 Q2a). Leaving out the "no" entries at a decision can lose the final mark.</li>
+<li>"Explain what the algorithm does": state it precisely, e.g. "\(h\) is the lowest common multiple of \(a\) and \(b\)". "The product of \(a\) and \(b\)" is wrong (WDM11 Jan 2025 Q3b).</li>
+</ul>
+<p>Often asked as: complete a trace table; state the output; say what the algorithm does; say what happens with a different input.</p>
+</div>
+<div class="callout warn">
+
+<p>Skipping rows or overwriting values, so the examiner can't follow your working.</p><p>Rounding to fewer decimal places than the question asks for.</p>
+</div>
+<h2 class="section-title" data-code="D1.1.2" id="sp-1-2"><span class="spec-badge"><small>Spec</small>1.2</span>Sorting, searching and bin packing</h2>
+<div class="callout spec">
+
+<p>Bin packing, bubble sort, quick sort and binary search. For quick sort, the pivot is the middle item of the list.</p>
+</div>
+<h3 class="sub-title">Bubble sort</h3>
+<p class="explanation">Work from the left. Compare each <b>adjacent pair</b> and swap if they're in the wrong order. After one pass, the last item is fixed. Repeat until a pass makes <b>no swaps</b>: that final pass must be shown.</p>
+<h3 class="sub-title">Quick sort</h3>
+<ol class="key-concepts">
+<li>Choose the <b>middle item</b> as the pivot.</li>
+<li>Write the items that belong before it (larger, for descending) <b>in their original order</b>, then the pivot, then the rest (in original order).</li>
+<li>Each sublist then gets its own pivot (its middle item) in the next pass. Continue until every item has been a pivot or is alone.</li>
+</ol>
+<p class="explanation">Show the list after <b>every pass</b> and mark the pivots (e.g. underline or circle them).</p>
+<h3 class="sub-title">Binary search (on an ordered list)</h3>
+<ol class="key-concepts">
+<li>Find the middle item of the current list (round up: \(\left[\frac{\text{first} + \text{last}}{2}\right]\)).</li>
+<li>If it's the target, stop. If the target comes <b>before</b> it, discard the middle item and everything after; otherwise discard it and everything before.</li>
+<li>Repeat on what's left. If the list becomes empty, the item isn't there.</li>
+</ol>
+<h3 class="sub-title">Bin packing</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First fit</td>
+<td>take items in the given order; put each in the <b>first</b> bin it fits</td>
+</tr>
+<tr>
+<td>First fit decreasing</td>
+<td>sort into <b>descending</b> order first, then first fit</td>
+</tr>
+<tr>
+<td>Full bin</td>
+<td>look for combinations that fill bins exactly, then first fit the rest</td>
+</tr>
+</tbody>
+</table></div>
+<p class="explanation"><b>Lower bound</b> for the number of bins \(= \dfrac{\text{total size}}{\text{bin capacity}}\), <b>rounded up</b>. If a method reaches the lower bound, it's optimal.</p>
+<p class="explanation">First fit is quick but usually not optimal. First fit decreasing usually does better. Full bin often gives good solutions but is hard with many items.</p>
+<div class="callout example"><h4>bubble sort (descending)</h4>
+
+<p>14, 27, 8, 19, 31, 12.</p><p>Pass 1: 27, 14, 19, 31, 12, 8</p><p>Pass 2: 27, 19, 31, 14, 12, 8</p><p>Pass 3: 27, 31, 19, 14, 12, 8</p><p>Pass 4: 31, 27, 19, 14, 12, 8</p><p>Pass 5: no swaps, so the list is sorted.</p>
+</div>
+<div class="callout example"><h4>quick sort (descending)</h4>
+
+<p>22, 37, 15, 41, 28, 9, 33, 17, 25. Nine items, so the first pivot is the 5th: 28.</p><p>Pass 1 (pivot 28): 37, 41, 33, <b>28</b>, 22, 15, 9, 17, 25</p><p>Pass 2 (pivots 41 and 9): <b>41</b>, 37, 33, <b>28</b>, 22, 15, 17, 25, <b>9</b></p><p>Pass 3 (pivots 33 and 17): <b>41</b>, 37, <b>33</b>, <b>28</b>, 22, 25, <b>17</b>, 15, <b>9</b></p><p>Pass 4 (pivot 25): 41, 37, 33, 28, 25, 22, 17, 15, 9. Sorted.</p>
+</div>
+<div class="callout example"><h4>binary search</h4>
+
+<p>Find Jade in: 1 Ahmed, 2 Bella, 3 Chen, 4 Dara, 5 Ella, 6 Farid, 7 Grace, 8 Hana, 9 Ivan, 10 Jade, 11 Kofi.</p><p>\(\left[\frac{1 + 11}{2}\right] = 6\): Farid. Jade is after it, so keep 7 to 11.</p><p>\(\left[\frac{7 + 11}{2}\right] = 9\): Ivan. Keep 10 to 11.</p><p>\(\left[\frac{10 + 11}{2}\right] = 11\) (10.5 rounded up): Kofi. Jade is before it, so keep 10.</p><p>Middle of a one-item list is 10: Jade. Found.</p>
+</div>
+<div class="callout example"><h4>bin packing</h4>
+
+<p>Bins of size 20; items 8, 7, 14, 9, 6, 9, 5, 15, 6, 7, 8.</p><p>Lower bound: \(\frac{94}{20} = 4.7\), so 5 bins.</p><p>First fit: [8, 7, 5], [14, 6], [9, 9], [15], [6, 7], [8]: 6 bins.</p><p>First fit decreasing (15, 14, 9, 9, 8, 8, 7, 7, 6, 6, 5): [15, 5], [14, 6], [9, 9], [8, 8], [7, 7, 6]: 5 bins, which equals the lower bound, so this is optimal.</p>
+</div>
+<div class="callout ms" data-badge="How the marks go">
+
+<ul>
+<li>Lower bound: M1 for total ÷ capacity, A1 for the rounded-up answer <b>with the calculation seen</b>. A bare answer scores M0 (WDM11A Jan 2026 Q1a).</li>
+<li>Quick sort: M1 for the middle item as pivot and a correct first pass, A1 first and second passes, A1ft later passes, A1 cso. Using the first or last item as pivot, or a bubble sort, is M0 (WDM11 Jan 2025 Q1b).</li>
+<li>Bubble sort: M1 consistent direction with the right first pass, A1 A1ft for the passes, A1 cso including a final pass with no swaps (WDM11 Jun 2021 Q1c).</li>
+<li>Identifying a pivot after one pass needs a two-sided reason: larger items all on one side <b>and</b> smaller all on the other (WDM11 Jun 2023 Q2a).</li>
+</ul>
+<p>Often asked as: the most examined D1 point (69 questions). Nearly every paper opens with a sort, a search or bin packing.</p>
+</div>
+<div class="callout warn">
+
+<p>Taking the pivot as the first item, or rounding the middle position down.</p><p>Reordering items within a sublist during quick sort.</p><p>Stopping a bubble sort without showing the pass with no swaps.</p>
+</div>
+    </div>
+</main>
+</body>
+</html>

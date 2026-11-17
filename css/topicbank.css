@@ -211,6 +211,15 @@
 .topicbank .tree-leaf .tree-hit { margin-top: 10px; }
 .topicbank .tree-go { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding-left: 8px; font-size: 13px; }
 .topicbank .tree-go .tree-name { display: grid; grid-template-columns: var(--code-w) minmax(0, 1fr); column-gap: 8px; }
+/* Maths: a spec point split into sub concepts opens like a topic. Its arrow sits in the indent and its
+   tick box in line with the other spec points' boxes; its sub concepts are one level further in. */
+.topicbank .tree-point > .tree-row { align-items: start; padding-left: 38px; font-size: 13px; }
+.topicbank .tree-point > .tree-row .tree-chev { margin-top: -6px; }
+.topicbank .tree-point > .tree-row .tree-hit { margin-top: 1px; }
+.topicbank .tree-point > .tree-row .tree-name { display: grid; grid-template-columns: var(--code-w) minmax(0, 1fr); column-gap: 8px; margin-left: 2px; }
+.topicbank .tree-point > .tree-row .tree-code { margin-right: 0; font-family: inherit; font-size: inherit; }
+.topicbank .tree-sub { padding-left: 84px; }
+.topicbank .tree-sub .tree-go .tree-name { display: block; }
 .topicbank .tree-code { color: var(--ink-3); font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 .topicbank .tree-row .tree-code { margin-right: 2px; font-family: var(--f-text); font-size: 12.5px; }
 .topicbank .tree-text { min-width: 0; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; text-wrap: pretty; }
@@ -1232,10 +1241,14 @@
 @media (min-width: 861px) and (pointer: fine) {
   .topicbank.tb-fsheet:not(.tb-reading) .tree-topic > .tree-row { padding-left: 16px; }
   .topicbank.tb-fsheet:not(.tb-reading) .tree-leaf { padding-left: 44px; }
+  .topicbank.tb-fsheet:not(.tb-reading) .tree-point > .tree-row { padding-left: 24px; }
+  .topicbank.tb-fsheet:not(.tb-reading) .tree-sub { padding-left: 66px; }
 }
 @media (min-width: 861px) and (pointer: coarse) {
   .topicbank.tb-fsheet:not(.tb-reading) .tree-topic > .tree-row { padding-left: 6px; }
   .topicbank.tb-fsheet:not(.tb-reading) .tree-leaf { padding-left: 22px; }
+  .topicbank.tb-fsheet:not(.tb-reading) .tree-point > .tree-row { padding-left: 8px; }
+  .topicbank.tb-fsheet:not(.tb-reading) .tree-sub { padding-left: 44px; }
 }
 /* While reading side by side the questions take the whole width (the spec points are a sheet too). */
 @media (min-width: 861px) {
@@ -1314,6 +1327,10 @@
   .topicbank .tree-leaf { grid-template-columns: 44px minmax(0, 1fr); padding-left: 44px; }
   .topicbank .tree-leaf .tree-hit { margin: 0; }
   .topicbank .tree-chev { padding: 8px 2px 8px 8px; }
+  .topicbank .tree-point > .tree-row { padding-left: 30px; }
+  .topicbank .tree-point > .tree-row .tree-hit { margin: -9px 0; }
+  .topicbank .tree-point > .tree-row .tree-chev { margin-top: -2px; }
+  .topicbank .tree-sub { padding-left: 66px; }
   /* The bank's own controls are at least 44px to a finger. */
   .topicbank .tb-dl .ctl-btn,
   .topicbank .pb-btn,
