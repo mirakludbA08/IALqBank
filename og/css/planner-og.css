@@ -1,0 +1,226 @@
+/* CRAZY AIDZ mode (the old design): the study planner in the old look. Loaded after the new look's
+   ../css/planner.css, which lays the planner out from a handful of tokens and the new look's parts
+   (.ctl-btn, .ctl-seg, .ctl-meter ...). Here those tokens point at the old palette (styles.css,
+   bank.css: white cards, navy headings, each subject's accent) and the parts are drawn the old
+   way: rounded cards with a soft shadow, solid rounded buttons, plain bold headings.
+   Used by og/planner.html, the home page's Today's plan band, the question bank's plan strip and
+   the unit pages' exam line. */
+
+:root {
+  --panel: var(--card);
+  --panel-solid: var(--card);
+  --field: var(--surface-2);
+  --field-2: var(--line);
+  --line-2: var(--line-strong);
+  --line-3: #8b97aa;
+  --ink-3: var(--muted);
+  --tab-on: var(--accent-strong, #0056b3);
+  --tab-on-ink: #fff;
+  --red: #c92a2a;
+  --red-tint: #fff0f0;
+  /* Real names, not inherit: ../css/planner.css sets type with the font shorthand. */
+  --f-display: bryant-web, system-ui, sans-serif;
+  --f-text: bryant-web, system-ui, sans-serif;
+  --radius: 8px;
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+}
+:root[data-theme="dark"] {
+  --line-3: #6b7890;
+  --red: #ff7b7b;
+  --red-tint: rgba(255, 107, 107, 0.12);
+}
+@keyframes ctl-fade { from { opacity: 0; } to { opacity: 1; } }
+/* ../css/planner.css sizes boxes border-box, as the new look does everywhere. */
+.og-planner *, .og-planner *::before, .og-planner *::after,
+.plan-home, .plan-home *, .plan-home *::before, .plan-home *::after,
+.pl-strip, .pl-strip *, .up-plan, .up-plan * { box-sizing: border-box; }
+
+/* ---------- The parts, drawn the old way ---------- */
+.ctl-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.ctl-panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-soft); }
+.ctl-label {
+  margin: 0;
+  color: var(--accent-deep, var(--navy));
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-theme="dark"] .ctl-label { color: var(--ink); }
+.ctl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--accent-strong);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.ctl-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.ctl-btn svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ctl-btn-solid { background: var(--accent-strong); color: #fff; }
+.ctl-btn:disabled { opacity: 0.45; cursor: default; }
+.ctl-btn:focus-visible { outline: 3px solid var(--accent-tint); outline-offset: 2px; }
+.ctl-check { width: 20px; height: 20px; margin: 0; accent-color: var(--accent-strong); cursor: pointer; }
+.ctl-field,
+.ctl-select {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.ctl-field:focus, .ctl-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (pointer: coarse) { .ctl-field, .ctl-select { font-size: 16px; } }
+/* Choice squares, as the old Settings page's toggles: a tray with the chosen one filled. */
+.ctl-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface-2);
+}
+.ctl-seg > button {
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctl-seg > button:hover { background: var(--card); }
+.ctl-seg > button[aria-checked="true"],
+.ctl-seg > button[aria-pressed="true"] { background: var(--accent-strong); color: #fff; box-shadow: none; }
+.ctl-seg > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ctl-seg > button[aria-checked="true"] .pl-series-t,
+.ctl-seg > button[aria-checked="true"] .pl-series-d { color: #fff; }
+.ctl-seg > button[aria-checked="true"] .pl-series-d { opacity: 0.85; }
+@media (pointer: coarse) { .ctl-seg > button { min-height: 44px; } }
+/* Progress: a rounded bar (no words inside, so round ends are fine). */
+.ctl-meter { position: relative; height: 8px; overflow: hidden; border-radius: 999px; background: var(--accent-tint); }
+.ctl-meter > span { position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform 0.6s var(--ease); }
+/* Tabs: underlined in the subject colour. */
+.ctl-tabs { position: relative; display: flex; gap: 4px; min-width: 0; }
+.ctl-ink { display: none; }
+.ctl-tab {
+  flex: none;
+  min-height: 42px;
+  padding: 10px 16px 9px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ctl-tab:hover { color: var(--accent-deep, var(--ink)); }
+.ctl-tab[aria-selected="true"],
+.ctl-tab[aria-pressed="true"] { color: var(--accent-deep, var(--ink)); border-bottom-color: var(--accent-strong); }
+[data-theme="dark"] .ctl-tab[aria-selected="true"],
+[data-theme="dark"] .ctl-tab[aria-pressed="true"] { color: var(--ink); }
+.ctl-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ---------- The planner page ---------- */
+.og-planner .pl-main { max-width: 1000px; padding: 0 20px 60px; }
+.og-planner .landing-hero { max-width: none; padding: 44px 0 6px; }
+.og-planner .pl-lede { max-width: 66ch; }
+.og-planner .pl-tabs-row { margin-top: 18px; border-bottom-color: var(--line-strong); }
+.og-planner .pl-panel { padding: 20px 22px 22px; border-radius: 12px; box-shadow: var(--shadow-soft); }
+.og-planner .pl-panel > .ctl-label { margin-bottom: 12px; }
+.og-planner .pl-today,
+.og-planner .pl-setup-wrap { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 16px; }
+.og-planner .pl-note { color: var(--muted); }
+.og-planner .pl-callout { border-radius: 8px; border-color: var(--accent-tint); background: var(--accent-tint); }
+.og-planner .pl-day-head .ctl-label { font-size: 20px; }
+.og-planner .pl-wday { border-radius: 10px; background: var(--surface-2); }
+.og-planner .pl-wday.is-rest { background: transparent; }
+.og-planner .pl-wtask a { border-radius: 8px; background: var(--card); }
+.og-planner .pl-run-track { border-radius: 999px; overflow: hidden; }
+.og-planner .pl-rb-bar { border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.og-planner .pl-rb.is-now .pl-rb-bar,
+.og-planner .pl-rb:hover .pl-rb-bar { background: var(--accent); }
+.og-planner .pl-act i { border-radius: 2px; }
+.og-planner .pl-act i.is-today { outline-color: var(--accent); }
+.og-planner .pl-run-tick.is-now { color: var(--accent-strong); border-left-color: var(--accent-strong); }
+.og-planner .pl-step-h { color: var(--accent-deep, var(--navy)); font-size: 20px; }
+[data-theme="dark"] .og-planner .pl-step-h { color: var(--ink); }
+.og-planner .pl-chosen-x { border-radius: 6px; }
+.og-planner .pl-tests { border-top-style: solid; border-top-color: var(--line); }
+.og-planner .pl-conf > button[aria-checked="true"][data-v="1"] { background: var(--red); box-shadow: none; }
+@media (max-width: 960px) {
+  .og-planner .pl-today,
+  .og-planner .pl-setup-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .og-planner .pl-main { padding: 0 16px 48px; }
+  .og-planner .landing-hero { padding-top: 28px; }
+  .og-planner .pl-panel { padding: 16px; }
+}
+
+/* ---------- Shared pieces: tags, task rows, the exam countdown ---------- */
+.pl-tag { border: 0; border-radius: 6px; background: var(--accent-tint); color: var(--accent-strong); padding: 2px 7px 1px; }
+[data-theme="dark"] .pl-tag { color: var(--accent-deep); }
+.pl-task-title { font-size: 16.5px; }
+.pl-count-n b { color: var(--accent-strong); font-size: 32px; }
+[data-theme="dark"] .pl-count-n b { color: var(--accent-deep); }
+.pl-tick-exam { border-radius: 4px; }
+
+/* ---------- The home page's band (og/index.html) ---------- */
+.landing .plan-home {
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+  max-width: 960px;
+  margin: 18px auto 0;
+  border: 1px solid var(--card-line, var(--line));
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 4px 14px rgba(0, 32, 96, 0.08);
+}
+.landing .plan-home .ctl-label { font-size: 18px; }
+.landing .pl-home-next b { color: var(--accent-strong); }
+[data-theme="dark"] .landing .pl-home-next b { color: var(--accent-deep); }
+.landing .pl-home-next { font-size: 19px; }
+.landing .plan-home + .subject-grid { padding-top: 18px; }
+@media (max-width: 640px) {
+  .landing .plan-home { width: calc(100% - 32px); }
+}
+
+/* ---------- The question bank's plan strip (og/questions.html) ---------- */
+.pl-strip { border: 1px solid var(--card-line, var(--line)); border-radius: 12px; background: var(--card); box-shadow: 0 4px 14px rgba(0, 32, 96, 0.08); }
+.pl-strip-k { color: var(--accent-deep, var(--navy)); font-size: 14px; letter-spacing: 0; text-transform: none; }
+[data-theme="dark"] .pl-strip-k { color: var(--ink); }
+
+/* ---------- The unit pages' exam line (og/<subject>/<unit>.html) ---------- */
+.unit-page .up-plan { border-top-color: var(--line); }
+.unit-page .up-plan-k { color: var(--accent-strong); }
+[data-theme="dark"] .unit-page .up-plan-k { color: var(--accent-deep); }
+.unit-page .up-plan-mine b { color: var(--accent-strong); }
+[data-theme="dark"] .unit-page .up-plan-mine b { color: var(--accent-deep); }

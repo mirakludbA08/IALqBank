@@ -175,6 +175,28 @@
   };
   window.IALQB_PLACE = PLACE;
 
+  // Today's planner tasks not yet done: the same rule as IALQB_PLAN.progress in ../js/plan.js.
+  function plannerLeft() {
+    const day = readJson('ialqb_plan_day');
+    const d = new Date();
+    const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if (!day || day.date !== today || !Array.isArray(day.tasks) || !readJson('ialqb_plan')) return null;
+    const act = ((readJson('ialqb_activity') || {})[today]) || {};
+    const ticked = Array.isArray(day.ticked) ? day.ticked : [];
+    return day.tasks.filter((t) => {
+      if (t.type === 'exam' || ticked.indexOf(t.id) >= 0) return false;
+      const a = act[t.s] || {};
+      if (t.type === 'review') {
+        if ((a._r || 0) >= t.n) return false;
+        const q = readJson('ialqb_review_' + t.s) || {};
+        const left = Object.keys(q).filter((id) => q[id] && String(q[id].due) <= today).length;
+        return !(a._r > 0 && !left);
+      }
+      if (t.type === 'paper') return !((a._m || []).indexOf(t.u) >= 0 || (a._p || []).some((p) => String(p).indexOf(t.u) === 0));
+      return (t.pts || []).reduce((n, c) => n + (a[c] > 0 ? a[c] : 0), 0) < t.n;
+    }).length;
+  }
+
   function continueLink() {
     const last = readJson('ialqb_last');
     if (!last || !SITE[last.s]) return null;
@@ -248,7 +270,13 @@
       li.append(btn, panel(key));
       list.appendChild(li);
     });
-    // Settings in the phone menu (on a wide screen it is the small link beside About).
+    // The study planner and Settings in the phone menu (on a wide screen they are the small links
+    // beside About).
+    const planLi = el('li', 'site-nav-item site-nav-setitem');
+    const planA = el('a', 'site-nav-setlink', 'Study planner');
+    planA.href = link('planner.html');
+    planLi.appendChild(planA);
+    list.appendChild(planLi);
     const setLi = el('li', 'site-nav-item site-nav-setitem');
     const setA = el('a', 'site-nav-setlink', 'Settings');
     setA.href = link('settings.html');
@@ -263,6 +291,23 @@
     contact.append('Feedback and Queries: ', el('strong', null, 'support@ialprep.com'));
 
     const end = el('div', 'site-nav-end');
+    // The study planner (added with the newer site): a small, quiet link like About, with how many
+    // of today's tasks are left, counted as ../js/plan.js counts them (ialqb_plan_day, ialqb_activity).
+    const planner = el('a', 'site-nav-about site-nav-planner', 'Planner');
+    planner.href = link('planner.html');
+    if (file === 'planner.html') planner.setAttribute('aria-current', 'page');
+    const paintPlanner = () => {
+      const left = plannerLeft();
+      planner.textContent = left ? 'Planner (' + left + ' left)' : 'Planner';
+      planner.setAttribute('aria-label', left ? 'Study planner, ' + left + (left === 1 ? ' task' : ' tasks') + ' left today' : 'Study planner');
+    };
+    paintPlanner();
+    let planT = 0;
+    const planLater = () => { clearTimeout(planT); planT = setTimeout(paintPlanner, 60); };
+    window.addEventListener('ialqb:planday', planLater);
+    window.addEventListener('ialqb:mark', planLater);
+    window.addEventListener('storage', (e) => { if (!e.key || /^ialqb_(plan|activity)/.test(e.key)) planLater(); });
+    end.appendChild(planner);
     const about = el('a', 'site-nav-about', 'About');
     about.href = link('index.html#about');
     end.appendChild(about);

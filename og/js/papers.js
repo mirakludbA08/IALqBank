@@ -183,9 +183,22 @@
     $('#empty').hidden = shown.length > 0;
   }
 
-  function setDone(id, on) {
+  // byHand: ticked in its box (opening a paper also marks it done, but only a tick counts as
+  // sitting it for the study planner, ../js/plan.js).
+  function setDone(id, on, byHand) {
     if (on) done.add(id); else done.delete(id);
     save();
+    if (on && byHand) {
+      try {
+        const act = JSON.parse(localStorage.getItem('ialqb_activity') || '{}') || {};
+        const d = new Date();
+        const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const per = ((act[day] = act[day] || {})[subject] = act[day][subject] || {});
+        per._p = Array.isArray(per._p) ? per._p : [];
+        if (per._p.indexOf(id) < 0) per._p.push(id);
+        localStorage.setItem('ialqb_activity', JSON.stringify(act));
+      } catch (e) { /* storage blocked: the planner cannot see it */ }
+    }
     // Redraw just this paper (and its session's count) so the list does not jump.
     const li = $('#list .pp-row[data-id="' + id + '"]');
     const p = data.papers.find((x) => x.id === id);
@@ -208,7 +221,7 @@
       // so a redraw cannot get in the way of the tap.
       if (qp) { setTimeout(() => setDone(qp.dataset.qp, true), 0); return; }
       const b = e.target.closest('[data-done]');
-      if (b) setDone(b.dataset.done, !done.has(b.dataset.done));
+      if (b) setDone(b.dataset.done, !done.has(b.dataset.done), true);
     });
   }
 

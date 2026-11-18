@@ -61,6 +61,32 @@
   const readJson = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } };
   const writeJson = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* storage blocked */ } };
 
+  /* The review queue and the study planner's log, shared with the new look (js/topicbank.js there),
+     so a question marked here counts in both designs and in the planner (../js/plan.js).
+     ialqb_review_<subject>: { id: { due: "YYYY-MM-DD", step: 0-4 } }. Review later puts a question in
+     it for tomorrow; Done on a question that is due moves it on to the next gap (1, 3, 7, 14, 30 days).
+     ialqb_activity: { "YYYY-MM-DD": { <subject>: { <spec code>: n, _r: reviews } } }. */
+  const KEY_REVIEW = 'ialqb_review_' + subject;
+  const REVIEW_DAYS = [1, 3, 7, 14, 30];
+  const dayStr = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const today = () => dayStr(new Date());
+  const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return dayStr(d); };
+  let review = (() => { const r = readJson(KEY_REVIEW); return r && typeof r === 'object' && !Array.isArray(r) ? r : {}; })();
+  const saveReview = () => writeJson(KEY_REVIEW, review);
+  const isDue = (id) => !!review[id] && String(review[id].due) <= today();
+  function logActivity(code, delta) {
+    if (!code) return;
+    const act = readJson('ialqb_activity') || {};
+    const d = today();
+    const day = act[d] = act[d] || {};
+    const per = day[subject] = day[subject] || {};
+    per[code] = Math.max(0, (per[code] || 0) + delta);
+    const keys = Object.keys(act).sort();
+    keys.slice(0, Math.max(0, keys.length - 400)).forEach((k) => { delete act[k]; });
+    writeJson('ialqb_activity', act);
+  }
+  const tell = (name, detail) => { try { window.dispatchEvent(new CustomEvent(name, { detail: detail })); } catch (e) { /* very old browser */ } };
+
   let data = null;
   let byId = new Map();
   // sel: the spec points ticked, as "Unit > Topic > point" keys; empty means all topics.
@@ -694,6 +720,7 @@
     if (state.show === 'todo' && done.has(it.id)) return false;
     if (state.show === 'done' && !done.has(it.id)) return false;
     if (state.show === 'later' && !later.has(it.id)) return false;
+    if (state.show === 'due' && !isDue(it.id)) return false;
     if (state.show === 'sel' && !selected.has(it.id)) return false;
     if (state.q) {
       const ui = unitInfo(it.unit);
@@ -1103,10 +1130,28 @@
     const it = byId.get(id);
     if (!it) return;
     const set = act === 'done' ? done : act === 'sel' ? selected : later;
-    const on = !set.has(id);
+    // A question due for review that is already done: Done means "reviewed it", so it stays done
+    // and moves on in the review queue.
+    const reviewing = act === 'done' && isDue(id);   // as in the new look
+    const on = reviewing || !set.has(id);
+    const changed = on !== set.has(id);
     if (on) set.add(id); else set.delete(id);
     store.set(act === 'done' ? KEY_DONE : act === 'sel' ? KEY_SEL : KEY_LATER, [...set]);
-    if (act === 'done') bumpProgress(it, on ? 1 : -1);
+    if (act === 'done' && changed) bumpProgress(it, on ? 1 : -1);
+    if (act === 'later') {
+      if (on) review[id] = { due: inDays(REVIEW_DAYS[0]), step: 0 }; else delete review[id];
+      saveReview();
+    } else if (reviewing) {
+      const step = (+review[id].step || 0) + 1;
+      if (step >= REVIEW_DAYS.length) delete review[id]; else review[id] = { due: inDays(REVIEW_DAYS[step]), step: step };
+      saveReview();
+    }
+    // The planner's log: a question done (or reviewed) counts for its spec point today.
+    if (act === 'done' && (changed || reviewing)) {
+      logActivity(it.topic, on ? 1 : -1);
+      if (reviewing) logActivity('_r', 1);
+    }
+    if (act !== 'sel') tell('ialqb:mark', { s: subject, id: id, act: act, on: on, code: it.topic });
     const art = document.getElementById('q-' + id);
     if (art) {
       if (!matches(it)) {
@@ -1123,7 +1168,7 @@
     remember(currentId || id);
     // A note for a moment at the bottom of the screen (js/og-extras.js).
     if (on && window.OGX && act === 'done') window.OGX.toast('Question done', it.name || it.id, '');
-    else if (on && window.OGX && act === 'later') window.OGX.toast('Review later', it.name || it.id, 'Set Show to Review later to bring it back.');
+    else if (on && window.OGX && act === 'later') window.OGX.toast('Review later', it.name || it.id, 'It comes back tomorrow: Show, Due for review.');
   }
 
   function redraw(art, it) {
@@ -1414,16 +1459,33 @@
       if (hit) keys.push(hit);
     }
     // A spec code (S25, C6.5, P1.2.3), as the study reports link to it: open its spec point.
-    const code = q.get('code');
-    if (!keys.length && code) {
-      const hit = data.items.find((it) => it.topic === code);
-      if (hit) keys.push(pathKey(itemPath(hit)));
+    // Several (?code=S81&code=S86, the study planner's mixed practice) open them together.
+    const codes = q.getAll('code').filter(Boolean);
+    if (!keys.length && codes.length) {
+      codes.forEach((code) => {
+        const base = code.replace(/^(.*\d)[a-z]$/, '$1');
+        const hit = data.items.find((it) => it.topic === code) || data.items.find((it) => it.topic === base);
+        const key = hit ? pathKey(itemPath(hit)) : null;
+        if (key && keys.indexOf(key) < 0) keys.push(key);
+      });
     }
     const item = q.get('item');
-    return { keys: keys, only: item && byId.has(item) ? item : null, at: q.get('at'), view: q.get('view') === 'papers' ? 'papers' : 'questions' };
+    return { keys: keys, only: item && byId.has(item) ? item : null, at: q.get('at'), view: q.get('view') === 'papers' ? 'papers' : 'questions', due: q.get('due') === '1' };
+  }
+
+  /* The study planner's strip over the questions (../js/plan.js) shows today's task for the spec
+     points in view: it is told their codes (up to 8; a whole Unit is none) and whether Due for
+     review is shown. */
+  function announceView() {
+    const codes = new Set();
+    if (state.sel.size && state.sel.size <= 8) data.items.forEach((it) => { if (it.topic && state.sel.has(pathKey(itemPath(it)))) codes.add(it.topic); });
+    const detail = { s: subject, codes: codes.size <= 8 ? Array.from(codes) : [], due: state.show === 'due', mock: false };
+    window.IALQB_BANKVIEW = detail;
+    tell('ialqb:bankview', detail);
   }
 
   function syncUrl(push) {
+    if (data) announceView();
     const u = new URL(location.href);
     u.searchParams.set('s', subject);
     u.searchParams.delete('unit');
@@ -1431,6 +1493,7 @@
     u.searchParams.delete('at');
     u.searchParams.delete('t');
     if (view === 'papers') u.searchParams.set('view', 'papers'); else u.searchParams.delete('view');
+    if (state.show === 'due') u.searchParams.set('due', '1'); else u.searchParams.delete('due');
     chosen().forEach((k) => u.searchParams.append('t', k));
     if (state.only) u.searchParams.set('item', state.only); else u.searchParams.delete('item');
     if (push) u.hash = '';
@@ -1561,7 +1624,7 @@
     $('#f-unit').addEventListener('change', (e) => { state.unit = e.target.value; render(true); });
     $('#f-marks').addEventListener('change', (e) => { state.marks = e.target.value; render(true); });
     $('#f-sort').addEventListener('change', (e) => { state.sort = e.target.value; render(true); });
-    $('#f-show').addEventListener('change', (e) => { state.show = e.target.value; render(true); });
+    $('#f-show').addEventListener('change', (e) => { state.show = e.target.value; render(true); syncUrl(false); });
     // "Include AI practice questions", and once it is ticked, "Only AI practice questions".
     const syncSource = () => {
       const on = $('#f-ai').checked;
@@ -2582,6 +2645,7 @@
     const u = readUrl();
     setChoice(u.keys);
     state.only = u.only;
+    if (u.due) { state.show = 'due'; const show = $('#f-show'); if (show) show.value = 'due'; }
     showChoice(true);
     render(true);
     $('#loading').hidden = true;
