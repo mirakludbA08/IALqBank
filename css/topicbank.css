@@ -422,7 +422,9 @@
 .topicbank .tb-more[hidden] { display: none; }
 
 /* ---------- Question cards ---------- */
-.topicbank .tb-list { display: grid; gap: 18px; }
+/* minmax(0, 1fr), not the implicit auto column: that one grows to the widest card's min-content
+   (a long "Learn about" title is nowrap), pushing every card past a phone's edge. */
+.topicbank .tb-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .topicbank .tb-list.is-swap { animation: tb-list-in 0.36s var(--ease) both; }
 @keyframes tb-list-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
 
@@ -1048,7 +1050,11 @@
 .topicbank.tb-focus .tb-sidebar,
 .topicbank.tb-focus .tb-filters { display: none; }
 .topicbank.tb-focus .tb-main { max-width: none; padding: 18px 58px calc(var(--dl-h) + 40px); }
-.topicbank.tb-focus .tb-cols { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+/* One column even while the filters are a sheet (body.tb-fsheet: below 1380px, or with the formula
+   sheet docked): that rule, further down, would otherwise keep an empty 260px spec point column and
+   squeeze the questions into it. */
+.topicbank.tb-focus .tb-cols,
+.topicbank.tb-focus.tb-fsheet .tb-cols { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
 .topicbank.tb-focus .tb-list { animation: tb-focus-in 0.42s var(--ease) both; }
 @keyframes tb-focus-in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
 
@@ -1270,6 +1276,8 @@
   .topicbank .tb-keys-open { display: none; }
   .topicbank #subjects { flex: 1; }
   .topicbank #subjects .ctl-tab { flex: 1; padding-left: 4px; padding-right: 4px; text-align: center; font-size: 15px; }
+  /* The view tabs may shrink on a narrow phone: a label goes onto two lines rather than past the edge. */
+  .topicbank .tb-views .ctl-tab { flex: 0 1 auto; line-height: 1.15; }
   .topicbank .tb-title { margin-top: 18px; }
   .topicbank .tb-lede { font-size: 15px; }
   .topicbank .tb-units-row { margin-top: 20px; }

@@ -36,7 +36,8 @@
   const TAP = 6;                     // a press that moves less than this (pixels) is a tap
   const CONTROL = 'button, a[href], summary, label, input, select, textarea, [role="button"], [contenteditable="true"]';
   // Places the whiteboard leaves alone: the site's bar, its own bar, the edge arrows and the like.
-  const OUTSIDE = '.site-nav, .site-foot, .wb-bar, .tb-edge, .ctl-top, .ctl-toasts, dialog, .tb-dl, .tb-scrim';
+  // The formula sheet panel (.fx, js/formulae.js) too: it scrolls and zooms as usual, and no stroke starts on it.
+  const OUTSIDE = '.site-nav, .site-foot, .wb-bar, .tb-edge, .ctl-top, .ctl-toasts, dialog, .tb-dl, .tb-scrim, .fx';
   const SURFACE = '.ink-page canvas, .inkp-layer canvas';
   const KEY = 'ialqb_wb';
   const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
@@ -474,6 +475,12 @@
         '<span class="wb-title">Whiteboard</span>' +
         '<button type="button" class="wb-exit" title="Leave Whiteboard mode (F or Escape). Your writing is kept.">' + INK.icon('exit') +
           '<span class="wb-exit-l">Exit whiteboard</span><span class="wb-exit-s" aria-hidden="true">Exit</span></button>' +
+        // The unit's formula sheet, data booklet or periodic table (js/formulae.js names it and
+        // hides it for Biology, whose exams give none), as the Formula sheet button does below the
+        // questions when the whiteboard is off.
+        '<button type="button" class="wb-fx" aria-controls="formula" aria-expanded="false" aria-pressed="false" hidden>' +
+          '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7.5l3 3v12H5z"/><path d="M12.5 2.5v3h3M8 9.5h1.6l1.4 4.5 1.5-6.5H14M7.5 15.5h2"/></svg>' +
+          '<span class="wb-fx-t">Formula sheet</span></button>' +
         INK.fingerTick('wb-finger') +
       '</div>' +
       '<div class="wb-tools">' +
@@ -507,6 +514,7 @@
       const t = e.target.closest('button');
       if (!t || t.disabled) return;
       if (t.classList.contains('wb-exit')) { const f = document.getElementById('focus-btn'); if (f) f.click(); return; }
+      if (t.classList.contains('wb-fx')) { if (window.IALQB_FORMULA) window.IALQB_FORMULA.toggle(); return; }
       if (t.classList.contains('ink-finger')) { INK.setFinger(!INK.prefs().finger); return; }
       if (t.dataset.ask === 'yes') { const list = Array.from(cards()); ask(false); clearCards(list); return; }
       if (t.dataset.ask === 'no') { ask(false); return; }
@@ -597,6 +605,7 @@
       ask(false);
       document.body.append(canvas, bar);
       document.body.classList.add('tb-board');
+      if (window.IALQB_FORMULA && window.IALQB_FORMULA.paint) window.IALQB_FORMULA.paint();   // names the formula sheet button
       paintBody();
       lift();
       fit();

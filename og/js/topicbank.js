@@ -1840,6 +1840,184 @@
   const RELEASES = 'https://github.com/mirakludbA08/IALqBank/releases/download/';
   const PAPER_VIEW = 'https://ialprep.com/paper-pdf/';   // functions/paper-pdf: opens in the browser
 
+  /* ---------- Keeping questions and mark schemes whole in the PDFs ----------
+     A picture that fits on a page is never split: it moves to the next page with its heading, or,
+     if it is only a little taller than the room on a fresh page, it is drawn up to SHRINK smaller,
+     whole. Only one taller than a whole page goes over a page break, and only where nothing is cut
+     (findBreak). The PDF had cut questions through graphs, tables and lines of text (2026-11-17). */
+  const SHRINK = 0.8;
+  const pixCache = new WeakMap();
+  function pixelsOf(im) {
+    let g = pixCache.get(im);
+    if (g) return g;
+    if (im instanceof HTMLCanvasElement) g = im.getContext('2d', { willReadFrequently: true });
+    else {
+      const cv = document.createElement('canvas');
+      cv.width = im.naturalWidth;
+      cv.height = im.naturalHeight;
+      g = cv.getContext('2d', { willReadFrequently: true });
+      g.fillStyle = '#fff';
+      g.fillRect(0, 0, cv.width, cv.height);
+      g.drawImage(im, 0, 0);
+    }
+    pixCache.set(im, g);
+    return g;
+  }
+  /* The row of a picture (in its own pixels) to end a page at: at most `limit`, at least 20 mm below
+     `from` and at most 150 mm above `limit`; 0 if there is none. The picture fills the 182 mm text width.
+     A question (bare): the lowest band of white right across the picture that no line runs down
+     through (that would be inside a table, a box or a graph) and that is not inside a figure (no
+     writing at the left margin just above it nor just below it), taking a wide gap, the kind between
+     two parts, over a narrow one between lines when there is one in the lower half of the room.
+     A mark scheme: just under one of its table's rules, else in the white between two lines of its
+     writing. */
+  function findBreak(im, from, limit, bare) {
+    const w = im.naturalWidth;
+    const mm = w / 182;
+    const lo = Math.max(Math.round(from + 20 * mm), Math.round(limit - 150 * mm));
+    const hi = Math.min(Math.floor(limit), im.naturalHeight - 1);
+    if (hi - lo < 4) return 0;
+    const pad = Math.round(12 * mm);
+    const y0 = Math.max(0, lo - pad);
+    const y1 = Math.min(im.naturalHeight, hi + pad);
+    const rows = y1 - y0;
+    const data = pixelsOf(im).getImageData(0, y0, w, rows).data;
+    const lm = Math.round(w * 0.16);
+    const ink = new Uint32Array(rows);      // dark pixels in the row
+    const left = new Uint32Array(rows);     // ...of them at the left margin
+    const line = new Uint32Array(rows);     // pixels of a drawn line (grey or black)
+    for (let r = 0; r < rows; r++) {
+      let n = 0;
+      let l = 0;
+      let d = 0;
+      for (let c = 0, i = r * w * 4; c < w; c++, i += 4) {
+        const a = data[i], b = data[i + 1], e = data[i + 2];
+        if (Math.min(a, b, e) < 160) { n++; if (c < lm) l++; }
+        if (Math.max(a, b, e) < 205) d++;
+      }
+      ink[r] = n;
+      left[r] = l;
+      line[r] = d;
+    }
+    const at = (r) => r - y0;               // picture row -> row in the arrays
+    if (!bare) {
+      for (let r = hi; r >= lo; r--) {
+        if (line[at(r)] < w * 0.8) continue;
+        let s = r;                          // under the whole of a thick rule
+        while (at(s + 1) < rows && line[at(s + 1)] >= w * 0.8) s++;
+        if (s + 1 <= hi) return s + 1;
+      }
+      const clear = w * 0.015;              // column lines may run through
+      for (let r = hi; r >= lo + 2; r--) {
+        if (ink[at(r)] <= clear && ink[at(r - 1)] <= clear && ink[at(r - 2)] <= clear) return r - 1;
+      }
+      return 0;
+    }
+    const white = Math.max(2, Math.round(w * 0.002));
+    const minBand = Math.max(5, Math.round(1.2 * mm));
+    const wide = Math.round(3.5 * mm);
+    const dark = (r, c) => { const i = (r * w + c) * 4; return Math.min(data[i], data[i + 1], data[i + 2]) < 160; };
+    const crossed = (a, b) => {
+      for (let c = 1; c < w - 1; c++) {
+        let all = true;
+        for (let r = a; r < b && all; r++) if (!dark(r, c) && !dark(r, c - 1) && !dark(r, c + 1)) all = false;
+        if (all) return true;
+      }
+      return false;
+    };
+    // Writing at the left margin in the nearest few millimetres of ink above (dir -1) or below (1).
+    const textBy = (r, dir) => {
+      let k = r;
+      while (k >= 0 && k < rows && ink[k] <= white) k += dir;
+      if (k < 0 || k >= rows) return true;  // white as far as was read: not inside a figure
+      for (let j = 0; j < Math.round(5 * mm) && k >= 0 && k < rows; j++, k += dir) if (left[k]) return true;
+      return false;
+    };
+    let narrow = 0;
+    let b = at(hi) + 1;
+    while (b < rows && ink[b] <= white) b++;   // the lowest band may run on below the limit
+    while (b > at(lo)) {
+      // the white band [a, b)
+      let a = b;
+      while (a > 0 && ink[a - 1] <= white) a--;
+      if (a === b) { b--; continue; }
+      const cut = y0 + a + Math.min(Math.round(mm), (b - a) >> 1);
+      if (b - a >= minBand && cut >= lo && cut <= hi && !crossed(a, b) && (textBy(a - 1, -1) || textBy(b, 1))) {
+        if (b - a >= wide && (!narrow || cut >= lo + (hi - lo) / 2)) return cut;
+        if (!narrow) narrow = cut;
+      }
+      b = a - 1;
+    }
+    return narrow;
+  }
+  // A question picture with every very tall white gap (the paper's blank "rough working" space: over
+  // 40 mm, right across, with no box round it) cut down to 20 mm. Used only for a question that would
+  // not fit on a page otherwise, so it can stay whole.
+  function squeeze(im) {
+    const w = im.naturalWidth;
+    const h = im.naturalHeight;
+    const mm = w / 182;
+    const data = pixelsOf(im).getImageData(0, 0, w, h).data;
+    const white = Math.max(2, Math.round(w * 0.002));
+    const dark = (r, c) => { const i = (r * w + c) * 4; return Math.min(data[i], data[i + 1], data[i + 2]) < 160; };
+    const blank = new Uint8Array(h);
+    for (let r = 0; r < h; r++) {
+      let n = 0;
+      for (let i = r * w * 4, e = i + w * 4; i < e && n <= white; i += 4) if (Math.min(data[i], data[i + 1], data[i + 2]) < 160) n++;
+      blank[r] = n <= white ? 1 : 0;
+    }
+    const boxed = (a, b) => {
+      for (let c = 1; c < w - 1; c++) {
+        let all = true;
+        for (let r = a; r < b && all; r++) if (!dark(r, c) && !dark(r, c - 1) && !dark(r, c + 1)) all = false;
+        if (all) return true;
+      }
+      return false;
+    };
+    const most = Math.round(40 * mm);
+    const left = Math.round(20 * mm);
+    const keep = [];
+    let start = 0;
+    for (let r = 0; r < h; ) {
+      if (!blank[r]) { r++; continue; }
+      let e = r;
+      while (e < h && blank[e]) e++;
+      if (e - r > most && !boxed(r, e)) {
+        keep.push([start, r + (left >> 1)]);
+        start = e - (left >> 1);
+      }
+      r = e;
+    }
+    if (!keep.length) return im;
+    keep.push([start, h]);
+    const cv = document.createElement('canvas');
+    cv.width = w;
+    cv.height = keep.reduce((t, s) => t + s[1] - s[0], 0);
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, cv.width, cv.height);
+    let yy = 0;
+    keep.forEach((s) => { g.drawImage(im, 0, s[0], w, s[1] - s[0], 0, yy, w, s[1] - s[0]); yy += s[1] - s[0]; });
+    cv.naturalWidth = cv.width;
+    cv.naturalHeight = cv.height;
+    return cv;
+  }
+  // The first row at or below `from` with writing on it (at most 25 mm on), so a page that carries a
+  // picture on does not open with the white of the gap it was broken in.
+  function nextInk(im, from) {
+    const w = im.naturalWidth;
+    const n = Math.min(im.naturalHeight - from, Math.round(25 * w / 182));
+    if (n <= 0) return from;
+    const data = pixelsOf(im).getImageData(0, from, w, n).data;
+    const white = Math.max(2, Math.round(w * 0.002));
+    for (let r = 0; r < n; r++) {
+      let k = 0;
+      for (let i = r * w * 4; i < (r + 1) * w * 4; i += 4) if (Math.min(data[i], data[i + 1], data[i + 2]) < 160) k++;
+      if (k > white) return from + Math.max(0, r - 2);
+    }
+    return from;
+  }
+
   // Lays out one A4 page at a time on a canvas, then adds it to the PDF.
   function composer(doc, quality) {
     const canvas = document.createElement('canvas');
@@ -1889,9 +2067,25 @@
       measure: (str, o) => wrap(str, o).length * lineH(o) + (o.after || 0),
       // Height of a picture drawn at the full page width.
       fit: (im) => Math.round(im.naturalHeight * W / im.naturalWidth),
-      // Room for a heading plus a picture of height h: the whole picture if it fits on
-      // one page, otherwise a good first slice of it.
-      room: (head, h) => head + (head + h <= BOTTOM - MARGIN ? h : Math.round((BOTTOM - MARGIN) / 4)),
+      // Does a heading, the picture (up to SHRINK smaller) and tail fit on one page?
+      fits(head, im, tail) { return head + Math.ceil(this.fit(im) * SHRINK) + (tail || 0) <= BOTTOM - MARGIN; },
+      // The room to ask for (with need) before a heading of height head, a picture and tail (a line
+      // under it): all of it when it fits on a page (the picture a little smaller if need be), so
+      // they move to the next page together. A picture taller than a page starts here only if a
+      // clean place to break it (findBreak) leaves a good part of it on this page.
+      room(head, im, bare, tail) {
+        tail = tail || 0;
+        if (!im) return head + tail;
+        const fresh = BOTTOM - MARGIN;
+        const H = this.fit(im);
+        if (head + H + tail <= fresh) return head + H + tail;
+        if (this.fits(head, im, tail)) return head + Math.ceil(H * SHRINK) + tail;
+        const space = BOTTOM - y - head;
+        if (!used || space < fresh * 0.3) return fresh + 1;
+        const k = W / im.naturalWidth;
+        const cut = findBreak(im, 0, Math.floor(space / k), bare);
+        return cut ? head + Math.ceil(cut * k) : fresh + 1;
+      },
       // Start a new page unless h more pixels fit on this one.
       need(h) { if (used && y + h > BOTTOM) flush(); },
       text(str, o) {
@@ -1971,24 +2165,42 @@
         const rows = Math.max.apply(null, colsText.map((c) => c.reduce((n, x) => n + (x.gap ? 0.45 : 1), 0)));
         const headH = lh + 2 * pad;
         const bodyH = Math.round(rows * lh) + 2 * pad;
-        this.need(headH + Math.min(bodyH, px(60)));
-        // header
-        ctx.fillStyle = '#d9d9d9';
-        ctx.fillRect(MARGIN, y, W, headH);
-        ctx.strokeStyle = '#6b6b6b';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(MARGIN, y, W, headH);
-        ctx.fillStyle = '#000';
-        ctx.textBaseline = 'top';
-        setFont({ pt: pt });
-        cols.forEach((c, k) => { if (c) ctx.fillText(c, xs[k] + pad, y + pad); });
-        y += headH;
-        // body (a row too tall for the rest of the page continues on the next one)
-        this.need(Math.min(bodyH, px(80)));
-        const top = y;
+        // The whole table on one page when it fits on one; a longer one goes on over the page
+        // under its header again (it used to stop at the foot of the page, leaving rows out).
+        this.need(Math.min(headH + bodyH, BOTTOM - MARGIN));
+        const drawHead = () => {
+          ctx.fillStyle = '#d9d9d9';
+          ctx.fillRect(MARGIN, y, W, headH);
+          ctx.strokeStyle = '#6b6b6b';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(MARGIN, y, W, headH);
+          ctx.fillStyle = '#000';
+          ctx.textBaseline = 'top';
+          setFont({ pt: pt });
+          cols.forEach((c, k) => { if (c) ctx.fillText(c, xs[k] + pad, y + pad); });
+          y += headH;
+          used = true;
+        };
+        // The box round this page's rows, and the column lines down from the header.
+        const closeBox = (from, to) => {
+          ctx.strokeStyle = '#6b6b6b';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(MARGIN, from, W, to - from);
+          xs.forEach((x, k) => { if (k > 0 && widths[k]) { ctx.beginPath(); ctx.moveTo(x, from - headH); ctx.lineTo(x, to); ctx.stroke(); } });
+        };
+        drawHead();
+        let top = y;
         let yy = top + pad;
         const maxLines = Math.max.apply(null, colsText.map((c) => c.length));
         for (let r = 0; r < maxLines; r++) {
+          const gapRow = colsText.every((c) => !c[r] || c[r].gap);
+          if (!gapRow && yy + lh > BOTTOM - pad) {
+            closeBox(top, Math.min(yy + pad, BOTTOM));
+            flush();
+            drawHead();
+            top = y;
+            yy = top + pad;
+          }
           colsText.forEach((c, k) => {
             const x = c[r];
             if (!x || x.gap) return;
@@ -1998,32 +2210,51 @@
             if (x.u) ctx.fillRect(xs[k] + pad, yy + px(pt) + 2, ctx.measureText(x.t).width, 2);
             if (x.m) { setFont({ pt: pt }); ctx.fillText(x.m, xs[k] + Math.round(W * widths[k]) - pad - ctx.measureText(x.m).width, yy); }
           });
-          const gapRow = colsText.every((c) => !c[r] || c[r].gap);
           yy += gapRow ? Math.round(lh * 0.45) : lh;
-          if (yy > BOTTOM - pad) break;
         }
-        const h = Math.min(yy + pad, BOTTOM) - top;
-        ctx.strokeRect(MARGIN, top, W, h);
-        xs.forEach((x, k) => { if (k > 0 && widths[k]) { ctx.beginPath(); ctx.moveTo(x, y - headH); ctx.lineTo(x, top + h); ctx.stroke(); } });
-        y = top + h;
+        const end = Math.min(yy + pad, BOTTOM);
+        closeBox(top, end);
+        y = end;
         used = true;
       },
-      // A picture at the full page width. One taller than the space left carries on
-      // at the top of the next page, like a question running over in the paper.
-      image(im) {
-        const scale = W / im.naturalWidth;
-        const H = im.naturalHeight * scale;
-        let drawn = 0;
-        ctx.strokeStyle = '#c7d2e3';
-        ctx.lineWidth = 2;
-        while (drawn < H - 0.5) {
-          if (BOTTOM - y < px(40)) flush();
-          const h = Math.min(BOTTOM - y, H - drawn);
-          ctx.drawImage(im, 0, drawn / scale, im.naturalWidth, h / scale, MARGIN, y, W, h);
-          ctx.strokeRect(MARGIN, y, W, h);
-          y += h;
-          drawn += h;
+      // A picture at the full page width, whole: here, or at the top of the next page, a little
+      // smaller (down to SHRINK) if that keeps it on one page. Only one taller than a page goes on
+      // over the page, broken where nothing is cut (findBreak), like a question running over in the
+      // paper. tail: room kept under it for a line that belongs with it. A question's picture (bare)
+      // has no border: it is only what was inside the paper's frame, so it reads as printed on this
+      // page; a mark scheme's keeps a thin one, round each page's part.
+      image(im, bare, tail) {
+        tail = tail || 0;
+        const nw = im.naturalWidth;
+        const nh = im.naturalHeight;
+        const k = W / nw;
+        const H = nh * k;
+        const fresh = BOTTOM - MARGIN;
+        const draw = (sy, sh, s) => {
+          ctx.drawImage(im, 0, sy, nw, sh, MARGIN, y, W * s, sh * k * s);
+          {                                 // (this style keeps a border round questions too)
+            ctx.strokeStyle = '#c7d2e3';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(MARGIN, y, W * s, sh * k * s);
+          }
+          y += sh * k * s;
           used = true;
+        };
+        if (H * SHRINK + tail <= fresh) {
+          if (used && H * SHRINK + tail > BOTTOM - y) flush();
+          draw(0, nh, Math.min(1, (BOTTOM - y - tail) / H));
+          return;
+        }
+        let from = 0;
+        while (from < nh - 0.5) {
+          const room = Math.floor((BOTTOM - y) / k);
+          if (nh - from <= room) { draw(from, nh - from, 1); break; }
+          let cut = findBreak(im, from, from + room, bare);
+          if (!cut && used) { flush(); continue; }   // try again on an empty page
+          if (!cut) cut = from + room;               // nowhere clean on a whole page: its foot
+          draw(from, cut - from, 1);
+          flush();
+          from = nextInk(im, cut);
         }
       },
       rule() {
@@ -2033,11 +2264,14 @@
         y += px(14);
       },
       space(pt) { y += px(pt); },
-      // n dotted lines to write an answer on, 8 mm apart, carrying on over the page if need be.
+      // n dotted lines to write an answer on, 8 mm apart, as many as fit under the question on its
+      // page: they never start a page of their own, away from it (the question's picture has the
+      // paper's own answer lines or space as well).
+      linesH: (n) => n * Math.round(8 * MM),
       lines(n) {
         const gap = Math.round(8 * MM);
         for (let i = 0; i < n; i++) {
-          this.need(gap);
+          if (y + gap > BOTTOM) break;
           y += gap;
           dotted(ctx, MARGIN + W * 0.1, MARGIN + W * 0.94, y - Math.round(1.5 * MM), MM);
           used = true;
@@ -2164,7 +2398,7 @@
           const q = aiParts(it);
           const text = q.stem + (q.options.length ? '\n' + q.options.map((o, k) => 'ABCD'[k] + '   ' + o).join('\n') : '');
           const body = { pt: 10.5, after: 4 };
-          page.need(page.measure(head, title) + page.measure(sub, meta) + page.measure(text, body));
+          page.need(page.measure(head, title) + page.measure(sub, meta) + page.measure(text, body) + (opts.lines ? page.linesH(writingLines(it)) : 0));
           page.text(head, title);
           page.text(sub, meta);
           page.text(text, body);
@@ -2172,11 +2406,14 @@
         } else if (kind === 'qp') {
           let im = null;
           try { im = it.img ? await (opts.lines && it.pred ? predPicture(it) : loadImage(it.img)) : null; } catch (err) { im = null; }
-          // Keep each heading on the same page as its question.
-          page.need(page.room(page.measure(head, title) + page.measure(sub, meta), im ? page.fit(im) : 0));
+          // Keep each heading on the same page as its question, and the question whole: one too tall
+          // for a page loses some of its blank rough working space first.
+          const headH = page.measure(head, title) + page.measure(sub, meta);
+          if (im && !page.fits(headH, im)) im = squeeze(im);
+          page.need(page.room(headH, im, true));
           page.text(head, title);
           page.text(sub, meta);
-          if (im) page.image(im);
+          if (im) page.image(im, true);
           else page.text('The screenshot for this question could not be loaded.', { pt: 10, color: '#e03131' });
           if (opts.lines) page.lines(writingLines(it));
         } else {
@@ -2188,12 +2425,24 @@
           } else if (it.msc) {
             try { pic = await predMsPicture(it); } catch (err) { pic = null; }
           }
+          // The link to the whole Pearson mark scheme, under it. The bank calls the May/June session
+          // "May", the papers list "Jun".
+          const hit = paperIndex && (paperIndex.get(it.paper) || paperIndex.get(it.paper.replace(/_May(\d{4})$/, '_Jun$1')));
+          const full = hit && hit.paper.ms
+            ? { t: 'Full mark scheme: ' + paperLabel(it) + ' (' + it.unit + ')', o: { pt: 9.5, color: '#0044cc', url: PAPER_VIEW + hit.tag + '/' + hit.paper.ms.file } }
+            : it.msf ? { t: 'Full mark scheme: ' + it.msf.split('/').pop(), o: { pt: 9.5, color: '#5b6573' } } : null;
           if (pic) {
-            page.need(page.room(page.measure(head, title) + page.measure(sub, meta), page.fit(pic)));
+            // The heading, the mark scheme and the lines under it (whose it is, the link to the whole
+            // one) stay together, with a little white between the picture's border and those lines.
+            const cap = real ? 'Pearson mark scheme, ' + sessionLabel(it) : 'Written for IAL Prep in the Edexcel layout. Not a Pearson mark scheme.';
+            const capO = { pt: 8.5, color: '#5b6573', after: 2 };
+            const capH = Math.round(5 * DPI / 72) + page.measure(cap, capO) + (full ? page.measure(full.t, full.o) : 0);
+            page.need(page.room(page.measure(head, title) + page.measure(sub, meta), pic, false, capH));
             page.text(head, title);
             page.text(sub, meta);
-            page.image(pic);
-            page.text(real ? 'Pearson mark scheme, ' + sessionLabel(it) : 'Written for IAL Prep in the Edexcel layout. Not a Pearson mark scheme.', { pt: 8.5, color: '#5b6573', after: 2 });
+            page.image(pic, false, capH);
+            page.space(5);
+            page.text(cap, capO);
           } else if (it.msc) {
             page.need(page.measure(head, title) + page.measure(sub, meta) + Math.round(30 * DPI / 72));
             page.text(head, title);
@@ -2208,13 +2457,7 @@
               ? 'Written for IAL Prep in the Edexcel layout. Not a Pearson mark scheme.'
               : 'The Pearson mark scheme for this paper could not be found: this one was written for IAL Prep from the question, in the Edexcel layout. Not a Pearson mark scheme.', { pt: 8.5, color: '#5b6573', after: 2 });
           }
-          // The bank calls the May/June session "May", the papers list "Jun".
-          const hit = paperIndex && (paperIndex.get(it.paper) || paperIndex.get(it.paper.replace(/_May(\d{4})$/, '_Jun$1')));
-          if (hit && hit.paper.ms) {
-            page.text('Full mark scheme: ' + paperLabel(it) + ' (' + it.unit + ')', { pt: 9.5, color: '#0044cc', url: PAPER_VIEW + hit.tag + '/' + hit.paper.ms.file });
-          } else if (it.msf) {
-            page.text('Full mark scheme: ' + it.msf.split('/').pop(), { pt: 9.5, color: '#5b6573' });
-          }
+          if (full) page.text(full.t, full.o);
         }
         page.space(10);
         page.rule();

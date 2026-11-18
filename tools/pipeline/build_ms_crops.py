@@ -19,6 +19,9 @@ The PDFs come from the release staging folders (tools/papers/build-manifest.mjs 
 file in each session folder is the mark scheme), except for a paper whose bank questions were cut
 from a different question paper than the staged one (see ms_pdf).
 
+After writing data/ms-<subject>.json it runs tidy_ms_crops.py, which drops a header row the crop
+already has and cuts off text under the table ("TOTAL FOR SECTION A", "Section B", footers).
+
 Usage: python -E build_ms_crops.py <subject> [paper_id ... | --new]
 """
 import filecmp
@@ -227,6 +230,9 @@ def main():
     with open(rep_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=0, ensure_ascii=False)
     print(subject, {k: (len(v) if isinstance(v, list) else v) for k, v in report.items()}, "| items with a real mark scheme:", len(result))
+    # One header per crop and nothing under the table (tidy_ms_crops.py says why).
+    import tidy_ms_crops  # noqa: E402
+    tidy_ms_crops.tidy(subject)
 
 
 if __name__ == "__main__":

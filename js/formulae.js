@@ -7,7 +7,8 @@
 
    The Formula sheet button on the bank's bottom bar (or L) opens it as a panel on the right, the
    way the sheet sits beside the paper in the exam: docked beside the questions on a wide screen
-   (body.fx-docked, which moves the questions over), over them on a tablet or phone. It shows the
+   (body.fx-docked, which moves the questions over), over them on a tablet or phone and in
+   Whiteboard mode (where its button is on the whiteboard's bar, js/board.js). It shows the
    sheet for the unit of the question being worked on, or of the Unit tab lit (js/topicbank.js calls
    follow()), and a row of the subject's units to look at another. Maths shows the unit's own pages
    first, then the other units' pages the booklet says it may also use. */
@@ -46,18 +47,19 @@
 
   let zoom = (() => { const z = parseFloat(read('localStorage', KEY_ZOOM)); return ZOOMS.indexOf(z) >= 0 ? z : 1; })();
 
-  /* ---------- The button on the bottom bar ---------- */
-  function btn() { return $('#fx-btn'); }
+  /* ---------- The buttons: on the bottom bar, and on the whiteboard's bar (js/board.js) ---------- */
   function paintBtn() {
-    const b = btn();
-    if (!b) return;
-    b.hidden = !sheets;
-    if (!sheets) return;
-    const s = sheets[unit] || sheets[Object.keys(sheets)[0]];
-    b.querySelector('.tb-fx-t').textContent = s.label;
-    b.setAttribute('aria-expanded', String(open));
-    b.setAttribute('aria-pressed', String(open));
-    b.title = 'The ' + s.label.toLowerCase() + ' you get in the ' + s.code + ' exam, beside the questions (L)';
+    document.querySelectorAll('#fx-btn, .wb-fx').forEach((b) => {
+      b.hidden = !sheets;
+      if (!sheets) return;
+      const s = sheets[unit] || sheets[Object.keys(sheets)[0]];
+      b.querySelector('.tb-fx-t, .wb-fx-t').textContent = s.label;
+      b.setAttribute('aria-expanded', String(open));
+      b.setAttribute('aria-pressed', String(open));
+      b.title = 'The ' + s.label.toLowerCase() + ' you get in the ' + s.code + ' exam, beside the questions (L)';
+      // The whiteboard's button shows only its icon on a narrow screen, so it keeps its name here.
+      if (b.classList.contains('wb-fx')) b.setAttribute('aria-label', s.label);
+    });
   }
 
   /* ---------- The panel ---------- */
@@ -177,9 +179,12 @@
     host.scrollLeft = 0;
   }
 
+  // Docked on a wide screen, except in the bank's Whiteboard mode (body.tb-focus): there it floats over
+  // the page. The whiteboard's writing is kept against each card's width (js/board.js), so docking,
+  // which narrows the cards, moved the writing off what it was written over (and shrank the questions).
   function layout() {
     document.body.classList.toggle('fx-open', open);
-    document.body.classList.toggle('fx-docked', open && docked.matches);
+    document.body.classList.toggle('fx-docked', open && docked.matches && !document.body.classList.contains('tb-focus'));
     changed(open);
   }
 
@@ -240,5 +245,5 @@
 
   docked.addEventListener('change', layout);
 
-  window.IALQB_FORMULA = { setup: setup, follow: follow, toggle: toggle, isOpen: () => open };
+  window.IALQB_FORMULA = { setup: setup, follow: follow, toggle: toggle, isOpen: () => open, paint: paintBtn, layout: layout };
 })();
