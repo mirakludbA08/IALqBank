@@ -51,6 +51,8 @@
     node.textContent = text;
     if (reduce.matches || !text) return;
     if (!entrance && !acted && node.closest && node.closest('h1')) return;
+    // zizi mode (js/zizi.js): titles get a marker sweep instead of typing in.
+    if (document.documentElement.hasAttribute('data-zizi') && node.closest && node.closest('h1')) return;
     const sr = el('span', 'ctl-sr', text);
     const vis = el('span', 'ctl-typing');
     vis.setAttribute('aria-hidden', 'true');

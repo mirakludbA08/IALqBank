@@ -58,6 +58,53 @@
   }
 })();
 
+/* zizi 💋 mode ('ialqb_zizi' = '1', a tick box in Settings; off unless chosen): html[data-zizi], and
+   css/zizi.css and js/zizi.js, which load only while it is on. The stylesheet is written into <head>
+   here, so the page is drawn in the mode from the start. Settings turns it on and off without a
+   reload ('ialqb:settings'), and so does another tab (the browser's storage event). */
+(function () {
+  'use strict';
+  const KEY = 'ialqb_zizi';
+  const V = '20261118-z2';
+  const root = document.documentElement;
+  const src = document.currentScript && document.currentScript.src;
+  const url = (path) => (src ? new URL('../' + path, src).href : '/' + path);
+  const chosen = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  let loaded = false;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    const href = url('css/zizi.css?v=' + V);
+    if (document.readyState === 'loading' && !document.body) {
+      document.write('<link rel="stylesheet" href="' + href + '" data-zizi>');
+    } else {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = href;
+      l.setAttribute('data-zizi', '');
+      document.head.appendChild(l);
+    }
+    const s = document.createElement('script');
+    s.src = url('js/zizi.js?v=' + V);
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  function apply() {
+    const Z = window.IALQB_ZIZI;
+    if (chosen()) {
+      root.setAttribute('data-zizi', '');
+      load();
+      if (Z) Z.start();
+    } else {
+      root.removeAttribute('data-zizi');
+      if (Z) Z.stop();
+    }
+  }
+  apply();
+  window.addEventListener('ialqb:settings', (e) => { const k = e.detail ? e.detail.key : null; if (k === KEY || k == null) apply(); });
+  window.addEventListener('storage', (e) => { if (e.key === KEY || e.key == null) apply(); });
+})();
+
 (function () {
   'use strict';
 

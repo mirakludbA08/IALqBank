@@ -1,0 +1,552 @@
+/* IAL Prep — zizi 💋 mode: an extra look, off unless chosen in Settings ('ialqb_zizi' = '1').
+   js/theme.js sets html[data-zizi] before the page is drawn and loads this file and js/zizi.js;
+   every rule here hangs on html[data-zizi], so the usual look is untouched while it is off.
+   The look: a soft charcoal page (white in light mode), Inter type, words picked out in blue, mint
+   and yellow marker with ragged edges, section labels as scribbled marker tags, round buttons,
+   dashed underlines, handwritten column titles and chalk doodles round the home page's title.
+   It reuses the tokens of css/control.css, so every page takes it without a stylesheet of its own;
+   the few page parts that need more are at the end. */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@300;400;500;600;700;800&family=Nunito:wght@800;900&family=Permanent+Marker&display=swap');
+
+/* ---------- Tokens ---------- */
+html[data-zizi] {
+  --f-display: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --f-text: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --f-marker: 'Permanent Marker', 'Segoe Print', 'Comic Sans MS', cursive;
+  --f-hand: 'Caveat', 'Segoe Print', cursive;
+  --f-logo: 'Nunito', 'Inter', system-ui, sans-serif;
+
+  --zz-blue: #2f5fd0;
+  --zz-blue-ink: #ffffff;
+  --zz-mint: #74fca1;
+  --zz-yellow: #fefe31;
+  --zz-lilac: #c8a6ff;
+  --zz-lips: #ff3d8b;
+  --zz-squig: #9b5de5;
+  --zz-ring: #b5703a;
+  --zz-dark: #1a1a1a;
+  --zz-btn: #74fca1;
+  --zz-mk: var(--zz-blue);
+  --zz-mk-ink: var(--zz-blue-ink); /* the words on the marker: white on blue, dark on the light markers */
+  --zz-ease: cubic-bezier(0.65, 0, 0.25, 1);
+
+  --ground: #1b1b1d;
+  --ground-2: #1b1b1d;
+  --panel: rgba(27, 27, 29, 0.88);
+  --panel-solid: #1f1f21;
+  --field: #262628;
+  --field-2: #303032;
+  --line: rgba(236, 236, 236, 0.13);
+  --line-2: rgba(236, 236, 236, 0.24);
+  --line-3: rgba(236, 236, 236, 0.55);
+  --ink: #ececec;
+  --ink-2: #c4c4c4;
+  --ink-3: #9b9b9b;
+  --tab-on: var(--zz-btn);
+  --tab-on-ink: #1a1a1a;
+  --key-bg: #303032;
+  --key-ink: #ececec;
+  --red: #7fa6ff;
+  --red-tint: rgba(127, 166, 255, 0.13);
+  --paper-frame: #262628;
+  --seal-a: 0;
+  --scrim: rgba(0, 0, 0, 0.62);
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  --accent: #7fa6ff;
+  --accent-ink: #1a1a1a;
+
+  /* Ragged marker shapes (white = painted), stretched over whatever they sit behind. */
+  --zz-mask-word: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 32' preserveAspectRatio='none'%3E%3Cfilter id='m' x='-10' y='-30' width='120' height='92' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.09 0.03' numOctaves='4' seed='11'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5.5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='4' y='3.5' width='92' height='25' rx='4' fill='%23fff' filter='url(%23m)'/%3E%3C/svg%3E");
+  --zz-mask-tag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 32' preserveAspectRatio='none'%3E%3Cfilter id='m' x='-10' y='-30' width='120' height='92' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06 0.05' numOctaves='4' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='9' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath d='M5 6 L95 3.5 L96 27 L4 29 Z' fill='%23fff' filter='url(%23m)'/%3E%3C/svg%3E");
+  --zz-mask-blob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cfilter id='m' x='-10' y='-30' width='120' height='100' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08 0.035' numOctaves='4' seed='23'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='3.5' y='4' width='93' height='32' rx='6' fill='%23fff' filter='url(%23m)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+html[data-zizi][data-theme="light"] {
+  --zz-blue: #2550c0;
+  --zz-mint: #32ffa8;
+  --zz-btn: #32ffa8;
+  --zz-yellow: #ffe65f;
+  --zz-lilac: #d6c4ff;
+  --zz-squig: #7b3fc4;
+  --zz-ring: #9a5420;
+  --ground: #ffffff;
+  --ground-2: #ffffff;
+  --panel: rgba(255, 255, 255, 0.9);
+  --panel-solid: #ffffff;
+  --field: #f4f4f5;
+  --field-2: #e9e9eb;
+  --line: rgba(26, 26, 26, 0.12);
+  --line-2: rgba(26, 26, 26, 0.24);
+  --line-3: rgba(26, 26, 26, 0.5);
+  --ink: #1a1a1a;
+  --ink-2: #464646;
+  --ink-3: #6a6a6a;
+  --tab-on: var(--zz-btn);
+  --tab-on-ink: #1a1a1a;
+  --seal-a: 0;
+  --key-bg: #1a1a1a;
+  --key-ink: #ffffff;
+  --red: #1f4fbf;
+  --red-tint: rgba(31, 79, 191, 0.08);
+  --paper-frame: #f4f4f5;
+  --scrim: rgba(26, 26, 26, 0.4);
+  --shadow: 0 16px 38px rgba(26, 26, 26, 0.12);
+  --accent: #1f4fbf;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+/* Each subject keeps a colour of its own: the marker behind its words and tags (--zz-mk) and a
+   text colour (--accent) that reads on the page. Buttons and chosen controls are mint on every
+   page (--zz-btn, through --tab-on): the user asked for no pink buttons. */
+html[data-zizi] [data-subject="physics"],   html[data-zizi][data-subject="physics"]   { --zz-mk: var(--zz-blue); --zz-mk-ink: var(--zz-blue-ink); --accent: #7fa6ff; --accent-ink: #1a1a1a; }
+html[data-zizi] [data-subject="chemistry"], html[data-zizi][data-subject="chemistry"] { --zz-mk: var(--zz-mint); --zz-mk-ink: #1a1a1a; --accent: #74fca1; --accent-ink: #1a1a1a; }
+html[data-zizi] [data-subject="biology"],   html[data-zizi][data-subject="biology"]   { --zz-mk: var(--zz-yellow); --zz-mk-ink: #1a1a1a; --accent: #fefe31; --accent-ink: #1a1a1a; }
+html[data-zizi] [data-subject="maths"],     html[data-zizi][data-subject="maths"]     { --zz-mk: var(--zz-lilac); --zz-mk-ink: #1a1a1a; --accent: #c8a6ff; --accent-ink: #1a1a1a; }
+html[data-zizi][data-theme="light"] [data-subject="physics"],   html[data-zizi][data-theme="light"][data-subject="physics"]   { --accent: #1f4fbf; --accent-ink: #fff; }
+html[data-zizi][data-theme="light"] [data-subject="chemistry"], html[data-zizi][data-theme="light"][data-subject="chemistry"] { --accent: #087747; --accent-ink: #fff; }
+html[data-zizi][data-theme="light"] [data-subject="biology"],   html[data-zizi][data-theme="light"][data-subject="biology"]   { --accent: #6f6100; --accent-ink: #fff; }
+html[data-zizi][data-theme="light"] [data-subject="maths"],     html[data-zizi][data-theme="light"][data-subject="maths"]     { --accent: #5b38b3; --accent-ink: #fff; }
+
+/* ---------- Base ---------- */
+html[data-zizi],
+html[data-zizi] body { background-image: none; background-color: var(--ground); }
+html[data-zizi] body {
+  font-family: var(--f-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html[data-zizi] :is(h1, h2) { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.03em; }
+html[data-zizi] :is(h3, h4) { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.015em; }
+html[data-zizi] ::selection { background: var(--zz-mk); color: var(--zz-mk-ink); }
+html[data-zizi] a { text-decoration-style: dashed; text-underline-offset: 4px; }
+html[data-zizi] :focus-visible { outline: 2px solid var(--zz-mk); outline-offset: 2px; border-radius: 6px; }
+html[data-zizi] input,
+html[data-zizi] textarea { caret-color: var(--zz-mk); }
+html[data-zizi] .ctl-seal,
+html[data-zizi] .ctl-frame { display: none; }
+
+/* ---------- Marker on a word (js/zizi.js wraps it: .zz-mark > .zz-mark-t) ----------
+   The marker sweeps in from the left as the word comes into view, and the word's colour turns
+   dark behind it. */
+html[data-zizi] .zz-mark {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  margin: 0 -0.02em;
+  padding: 0 0.1em;
+  line-height: 1.08;
+  text-decoration: none;
+}
+html[data-zizi] .zz-mark::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0.03em -0.05em -0.01em;
+  background: var(--zz-c, var(--zz-mk));
+  -webkit-mask: var(--zz-mask-word) 0 0 / 100% 100% no-repeat;
+  mask: var(--zz-mask-word) 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+}
+html[data-zizi] .zz-mark-t {
+  background: linear-gradient(90deg, var(--zz-c-ink, var(--zz-mk-ink)) 50%, currentColor 50%) 100% 0 / 200% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-zizi] .zz-mark.is-on::before { animation: zz-sweep 0.75s var(--zz-ease) 0.12s forwards; }
+html[data-zizi] .zz-mark.is-on .zz-mark-t { animation: zz-ink 0.75s var(--zz-ease) 0.12s forwards; }
+html[data-zizi] .zz-c-blue { --zz-c: var(--zz-blue); --zz-c-ink: var(--zz-blue-ink); }
+html[data-zizi] .zz-c-mint { --zz-c: var(--zz-mint); --zz-c-ink: #1a1a1a; }
+html[data-zizi] .zz-c-yellow { --zz-c: var(--zz-yellow); --zz-c-ink: #1a1a1a; }
+html[data-zizi] .zz-c-lilac { --zz-c: var(--zz-lilac); --zz-c-ink: #1a1a1a; }
+@keyframes zz-sweep { to { clip-path: inset(0 0 0 0); } }
+@keyframes zz-ink { to { background-position: 0 0; } }
+
+/* ---------- Section labels: scribbled marker tags ---------- */
+html[data-zizi] .ctl-label {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 9px 3px;
+  color: var(--zz-c-ink, var(--zz-mk-ink));
+  font: 400 12.5px/1.25 var(--f-marker);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: rotate(var(--zz-tilt, -2deg));
+  transform-origin: left center;
+}
+html[data-zizi] .ctl-label::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px -3px;
+  background: var(--zz-c, var(--zz-mk));
+  -webkit-mask: var(--zz-mask-tag) 0 0 / 100% 100% no-repeat;
+  mask: var(--zz-mask-tag) 0 0 / 100% 100% no-repeat;
+}
+html[data-zizi] .ctl-label .ctl-label-n { color: inherit; opacity: 0.7; }
+html[data-zizi] .zz-tilt-b { --zz-tilt: 1.5deg; }
+html[data-zizi] .fx-head .ctl-label { flex: 0 1 auto; }
+html[data-zizi] .landing-about > .ctl-label { justify-self: start; align-self: start; }
+
+/* ---------- Parts ---------- */
+html[data-zizi] .ctl-panel {
+  border-radius: 14px;
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+}
+html[data-zizi] .ctl-btn {
+  min-height: 38px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 14px/1.1 var(--f-text);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, filter 0.15s ease;
+}
+html[data-zizi] .ctl-btn:hover { border-color: var(--line-3); background: var(--field); color: var(--ink); }
+html[data-zizi] .ctl-btn svg { stroke-linecap: round; stroke-linejoin: round; }
+html[data-zizi] .ctl-btn-solid,
+html[data-zizi] .ctl-btn-solid:hover {
+  border-color: #1a1a1a;
+  background: var(--tab-on);
+  color: #1a1a1a;
+}
+html[data-zizi] .ctl-btn-solid:hover { filter: brightness(1.06); transform: translateY(-1px); }
+html[data-zizi] .ctl-btn-solid:active { transform: none; filter: none; }
+html[data-zizi] .ctl-btn-solid:disabled,
+html[data-zizi] .ctl-btn-solid:disabled:hover { background: transparent; border-color: var(--line-2); color: var(--ink-2); transform: none; filter: none; }
+
+html[data-zizi] .ctl-check { border-radius: 6px; border-color: var(--line-3); background: transparent; }
+html[data-zizi] .ctl-check::after { border-color: #1a1a1a; border-width: 0 2.4px 2.4px 0; }
+html[data-zizi] .ctl-check:checked,
+html[data-zizi] .ctl-check:indeterminate { background: var(--tab-on); border-color: var(--tab-on); }
+
+html[data-zizi] .ctl-field { border-radius: 12px; background: transparent; }
+html[data-zizi] .ctl-select { border-radius: 999px; padding-left: 14px; background-color: transparent; }
+html[data-zizi] .ctl-field:focus,
+html[data-zizi] .ctl-select:focus { border-color: var(--zz-mk); }
+
+html[data-zizi] .ctl-seg {
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+html[data-zizi] .ctl-seg > button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 500;
+}
+html[data-zizi] .ctl-seg > button[aria-checked="true"],
+html[data-zizi] .ctl-seg > button[aria-pressed="true"] { background: var(--tab-on); color: #1a1a1a; box-shadow: none; }
+
+html[data-zizi] .ctl-tab { font: 600 15px/1 var(--f-text); letter-spacing: -0.01em; }
+html[data-zizi] .ctl-ink {
+  background: var(--tab-on);
+  -webkit-mask: var(--zz-mask-blob) 0 0 / 100% 100% no-repeat;
+  mask: var(--zz-mask-blob) 0 0 / 100% 100% no-repeat;
+}
+
+html[data-zizi] .ctl-meter { height: 6px; border-radius: 999px; overflow: hidden; }
+html[data-zizi] .ctl-meter > span { border-radius: 999px; background: var(--zz-mk); }
+html[data-zizi] .ctl-meter::after { display: none; }
+
+html[data-zizi] .ctl-key { border-radius: 6px; font-family: var(--f-text); }
+
+html[data-zizi] .ctl-toast { border-radius: 16px; background: var(--panel-solid); border-color: var(--line-2); }
+html[data-zizi] .ctl-toast-ic { border-radius: 50%; background: var(--zz-mk); color: var(--zz-mk-ink); }
+html[data-zizi] .ctl-toast .ctl-label { margin: 0 0 5px; }
+html[data-zizi] .ctl-toast-t { font-weight: 700; letter-spacing: -0.01em; }
+
+html[data-zizi] .ctl-top { overflow: hidden; border-radius: 999px; font: 500 14px/1 var(--f-text); }
+html[data-zizi] .ctl-top::after { background: var(--zz-mk); }
+html[data-zizi] .ctl-top:hover { border-color: var(--zz-mk); color: var(--ink); }
+
+/* No typing cursor block: a thin marker-coloured caret where words still type in. */
+html[data-zizi] .ctl-typed::after { width: 0.09em; margin-right: -0.09em; margin-left: 0.04em; background: var(--zz-mk); }
+
+/* ---------- The top bar ---------- */
+html[data-zizi] .site-nav { background: var(--panel); border-bottom-color: var(--line); }
+html[data-zizi] .site-nav-mark { display: none; }
+html[data-zizi] .site-nav-logo { position: relative; gap: 0; margin-right: 22px; color: var(--zz-blue-ink); }
+html[data-zizi] .site-nav-logo > span {
+  position: relative;
+  isolation: isolate;
+  padding: 3px 7px 4px;
+  color: var(--zz-blue-ink);
+  font: 900 22px/1 var(--f-logo);
+  letter-spacing: -0.03em;
+}
+html[data-zizi] .site-nav-logo > span::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -2px;
+  background: var(--zz-blue);
+  -webkit-mask: var(--zz-mask-blob) 0 0 / 100% 100% no-repeat;
+  mask: var(--zz-mask-blob) 0 0 / 100% 100% no-repeat;
+}
+html[data-zizi] .zz-lips-logo {
+  position: absolute;
+  top: -5px;
+  right: -15px;
+  width: 21px;
+  height: 13px;
+  transform: rotate(16deg);
+  transition: transform 0.3s var(--zz-ease);
+  pointer-events: none;
+}
+html[data-zizi] .site-nav-logo:hover .zz-lips-logo { transform: rotate(-8deg) scale(1.2); }
+
+html[data-zizi] .site-nav-trigger { border-radius: 999px; font: 600 15px/1 var(--f-text); letter-spacing: -0.01em; }
+html[data-zizi] .site-nav-trigger.is-current { background: var(--tab-on); color: #1a1a1a; }
+html[data-zizi] .site-nav-item.is-open > .site-nav-trigger.is-current { box-shadow: none; }
+
+html[data-zizi] .site-nav-continue,
+html[data-zizi] .site-nav-theme,
+html[data-zizi] .site-nav-settings,
+html[data-zizi] .site-nav-planner,
+html[data-zizi] .site-nav-burger {
+  min-height: 40px;
+  border-color: var(--line-3);
+  border-radius: 999px;
+  font: 500 14px/1.1 var(--f-text);
+}
+html[data-zizi] .site-nav-settings,
+html[data-zizi] .site-nav-theme,
+html[data-zizi] .site-nav-planner { justify-content: center; min-width: 40px; }
+html[data-zizi] .site-nav-planner-t { font-family: var(--f-text); font-weight: 600; }
+html[data-zizi] .site-nav-continue,
+html[data-zizi] .site-nav-continue:hover {
+  border-color: #1a1a1a;
+  background: var(--zz-btn);
+  color: #1a1a1a;
+}
+html[data-zizi] .site-nav-continue:hover { filter: brightness(1.06); }
+html[data-zizi] .site-nav-continue-label { font-family: var(--f-text); font-weight: 600; }
+html[data-zizi] .site-nav-settings[aria-current="page"],
+html[data-zizi] .site-nav-planner[aria-current="page"] { border-color: var(--zz-btn); box-shadow: inset 0 0 0 1px var(--zz-btn); }
+html[data-zizi] .site-nav-about { font-weight: 500; }
+
+html[data-zizi] .site-nav-panel { border-radius: 0 0 18px 18px; }
+html[data-zizi] .site-nav-col-title { font: 700 25px/26px var(--f-hand); letter-spacing: 0; }
+html[data-zizi] .site-nav-col-kind { font: 500 13px/1 var(--f-text); }
+html[data-zizi] .site-nav-link { border-radius: 10px; }
+html[data-zizi] .site-nav-link[aria-current="page"] { box-shadow: inset 0 0 0 1px var(--zz-mk); }
+html[data-zizi] .site-nav-unit-name b { font-family: var(--f-text); font-weight: 800; }
+html[data-zizi] .site-nav-all:hover { color: var(--ink); text-decoration-style: dashed; }
+@media (max-width: 900px) {
+  html[data-zizi] .site-nav-trigger { border-radius: 0; }
+  html[data-zizi] .site-nav-trigger.is-current { background: transparent; color: var(--ink); }
+  html[data-zizi] .site-nav-logo { margin-right: 18px; }
+}
+html[data-zizi] .nav-hide { border-radius: 999px; }
+
+html[data-zizi] .site-foot a { font-weight: 500; text-decoration-style: dashed; text-underline-offset: 4px; }
+
+/* ---------- Doodles (js/zizi.js) ----------
+   Chalk drawings round the home page's title. They pop in one after another and never take a
+   click. */
+html[data-zizi] .zz-doodles {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100vw, 1480px);
+  transform: translateX(-50%);
+  overflow: hidden;
+  color: var(--ink);
+  pointer-events: none;
+}
+html[data-zizi] .zz-dd {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  opacity: 0;
+  transform: rotate(var(--r, 0deg)) scale(0.6);
+  animation: zz-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: calc(0.25s + var(--i, 0) * 0.07s);
+}
+html[data-zizi] .zz-dd svg { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+html[data-zizi] .zz-dd .zz-thin { stroke-width: 2; opacity: 0.55; }
+html[data-zizi] .zz-dd .zz-solid { fill: currentColor; stroke: none; }
+html[data-zizi] .zz-dd .zz-lips-fill { fill: var(--zz-lips); stroke: none; }
+html[data-zizi] .zz-dd svg text { fill: currentColor; stroke: none; font-family: var(--f-marker); }
+html[data-zizi] .zz-big {
+  font: 400 32px/1 var(--f-marker);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+html[data-zizi] .zz-small {
+  margin-top: 4px;
+  font: 700 21px/1 var(--f-hand);
+  white-space: nowrap;
+}
+html[data-zizi] .zz-word {
+  font: 400 22px/1.1 var(--f-marker);
+  white-space: nowrap;
+}
+@keyframes zz-pop {
+  to { opacity: 1; transform: rotate(var(--r, 0deg)) scale(1); }
+}
+
+/* The marker squiggle and ring drawn under or round a phrase (js/zizi.js). */
+html[data-zizi] .zz-dashed {
+  text-decoration: underline dashed;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--ink-3);
+}
+
+/* ---------- The home page's first screen ---------- */
+html[data-zizi] main.lp:not(.privacy-page):not(.lp-missing) .lp-top {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 40px;
+  padding: clamp(150px, 20vh, 190px) 0 64px;
+  text-align: center;
+}
+html[data-zizi] main.lp:not(.privacy-page):not(.lp-missing) .landing-hero {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+html[data-zizi] main.lp:not(.privacy-page):not(.lp-missing) .landing-hero h1 {
+  font-size: clamp(56px, 7.6vw, 100px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+html[data-zizi] main.lp:not(.privacy-page):not(.lp-missing) .landing-hero p {
+  max-width: 640px;
+  margin: 26px auto 0;
+  color: var(--ink-2);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+html[data-zizi] main.lp:not(.privacy-page):not(.lp-missing) .lp-side {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  width: min(100%, 860px);
+  text-align: left;
+}
+html[data-zizi] .zz-cta {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+html[data-zizi] .zz-cta .ctl-btn.zz-cta-btn {
+  min-height: 48px;
+  padding: 0 30px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 15px;
+}
+html[data-zizi] .zz-cta .ctl-btn.zz-cta-btn:hover { background: var(--ink); color: var(--ground); transform: translateY(-1px); }
+html[data-zizi] .zz-burst { width: 46px; color: var(--ink); }
+html[data-zizi] .zz-burst svg { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+html[data-zizi] .zz-burst-r svg { transform: scaleX(-1); }
+html[data-zizi] .landing-hero .zz-cta-note { grid-column: 1 / -1; max-width: none; margin: 0; color: var(--ink-3); font-size: 12px; font-weight: 400; line-height: 1.3; }
+
+/* The subject cards: plain hairline cards, their name in marker as they come into view. */
+html[data-zizi] .subject-card { border-radius: 16px; border-top-color: var(--line); }
+html[data-zizi] .subject-card:hover,
+html[data-zizi] .subject-card:focus-within { border-color: var(--line-3); border-top-color: var(--line-3); }
+html[data-zizi] .subject-card h2 { font-size: 30px; }
+html[data-zizi] .subject-card h2 a:hover { color: var(--ink); }
+html[data-zizi] .resume { border-top-color: var(--line); }
+html[data-zizi] .lu-col h3 { font: 700 28px/1 var(--f-hand); letter-spacing: 0; }
+
+/* Unit pages: the Unit's name in marker; the headline numbers heavy. */
+html[data-zizi] .up-h1-key { color: inherit; }
+
+/* Back buttons beside the breadcrumbs: round. */
+html[data-zizi] :is(.up-back, .st-back, .pl-back) { border-radius: 50%; }
+html[data-zizi] .up-level { border-radius: 6px; }
+
+/* The question bank: rounded cards, side panels and buttons; chosen states in the button mint. */
+html[data-zizi] :is(.tb-sidebar, .tb-filters, .pp-side) { border-radius: 16px; }
+html[data-zizi] .qcard { border-radius: 16px; }
+html[data-zizi] .qcard-pic { overflow: hidden; border-radius: 10px; }
+html[data-zizi] .qcard-mcq-opt { border-radius: 10px; }
+html[data-zizi] .qcard-learn-a,
+html[data-zizi] .qcard-actions .act { border-radius: 999px; }
+html[data-zizi] .act-box { border-radius: 6px; }
+html[data-zizi] .qcard-actions .act[aria-pressed="true"] .act-box { background: var(--zz-btn); border-color: var(--zz-btn); color: #1a1a1a; }
+html[data-zizi] .tb-ink-state { border-radius: 999px; }
+html[data-zizi] .tb-ink-btn[aria-pressed="true"] .tb-ink-state { border-color: var(--zz-btn); background: var(--zz-btn); color: #1a1a1a; }
+html[data-zizi] .tb-years button { border-radius: 10px; }
+html[data-zizi] .tb-years button[aria-pressed="true"] { border-color: var(--zz-btn); background: var(--zz-btn); color: #1a1a1a; box-shadow: none; }
+html[data-zizi] .tb-edge span,
+html[data-zizi] .tb-tab span { font-family: var(--f-marker); font-weight: 400; color: var(--ink); }
+html[data-zizi] .tb-tab-r,
+html[data-zizi] .tb-edge-r { border-radius: 14px 0 0 14px; }
+html[data-zizi] .tb-tab-l,
+html[data-zizi] .tb-edge-l { border-radius: 0 14px 14px 0; }
+html[data-zizi] .ink-btn { border-radius: 8px; }
+html[data-zizi] .qcard-pad { border-radius: 12px; }
+html[data-zizi] .qcard-pad .ink-bar { border-radius: 11px 11px 0 0; }
+html[data-zizi] .qcard-pad .ink-foot,
+html[data-zizi] .qcard-pad .ink-more { border-radius: 0 0 11px 11px; }
+
+/* Settings, planner, papers. */
+html[data-zizi] :is(.st-options, .st-info, .pl-panel) { border-radius: 16px; }
+html[data-zizi] .st-row.is-hot { border-radius: 10px; }
+html[data-zizi] .mk-src-note { border-radius: 12px; }
+
+/* Notes pages: rounded boxes, round buttons. */
+html[data-zizi] .content .page { border-radius: 16px; }
+html[data-zizi] :is(.callout, .eq-card, .mcq, .derive, figure.sim, figure.diagram) { border-radius: 14px; }
+html[data-zizi] .sim-stage { border-radius: 10px; }
+html[data-zizi] video.animations { border-radius: 12px; }
+html[data-zizi] .ro { border-radius: 6px; }
+html[data-zizi] :is(figure.sim, .mcq) button,
+html[data-zizi] a.next { border-radius: 999px; }
+html[data-zizi] .content select { border-radius: 999px; }
+html[data-zizi] :is(a.nav-link, .sidebar a.current) { border-radius: 8px; }
+
+/* ---------- Phones and narrow windows ---------- */
+@media (max-width: 1100px) {
+  html[data-zizi] .zz-dd.zz-wide { display: none; }
+}
+@media (max-width: 720px) {
+  html[data-zizi] .zz-dd:not(.zz-keep) { display: none; }
+  html[data-zizi] main.lp:not(.privacy-page):not(.lp-missing) .lp-top { padding-top: 132px; }
+  html[data-zizi] .zz-big { font-size: 25px; }
+  html[data-zizi] .zz-small { font-size: 18px; }
+  html[data-zizi] .zz-burst { width: 30px; }
+  html[data-zizi] .zz-cta { gap: 8px; }
+  html[data-zizi] .zz-cta .ctl-btn.zz-cta-btn { padding: 0 22px; }
+}
+
+/* ---------- Less motion, forced colours, print ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-zizi] .zz-mark::before { clip-path: none; animation: none !important; }
+  html[data-zizi] .zz-mark-t { background-position: 0 0; animation: none !important; }
+  html[data-zizi] .zz-dd { opacity: 1; transform: rotate(var(--r, 0deg)); animation: none; }
+  html[data-zizi] .ctl-btn-solid:hover,
+  html[data-zizi] .zz-cta .ctl-btn.zz-cta-btn:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  html[data-zizi] .zz-mark-t { background: none; -webkit-text-fill-color: currentColor; }
+  html[data-zizi] .zz-mark::before,
+  html[data-zizi] .ctl-label::before,
+  html[data-zizi] .site-nav-logo > span::before { display: none; }
+}
+@media print {
+  html[data-zizi] .zz-doodles,
+  html[data-zizi] .zz-cta { display: none !important; }
+  html[data-zizi] .zz-mark-t { background: none; -webkit-text-fill-color: currentColor; }
+}

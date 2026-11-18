@@ -2,6 +2,10 @@
 
 What's changed on IAL Prep, newest first.
 
+## 18 November 2026
+
+- zizi 💋 mode in Settings gives the site another look: marker highlights, scribbled labels, round buttons and doodles on the home page. It's off until you turn it on.
+
 ## 17 November 2026
 
 - On a tablet, your finger scrolls and a stylus writes. If you'd rather write with your finger, there's a switch in Settings.
