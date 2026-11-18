@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study planner · Edexcel IAL exam dates and revision plan · IAL Prep</title>
+    <link rel="canonical" href="https://ialprep.com/planner">
+    <meta name="description" content="A free revision planner for Edexcel International AS and A Level Physics, Chemistry, Biology and Maths: pick your units and the January or May/June 2027 exam dates, and get a daily list of past-paper practice worked out from what you have done.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="IAL Prep">
+    <meta property="og:title" content="Study planner · Edexcel IAL exam dates and revision plan">
+    <meta property="og:description" content="A free revision planner for Edexcel International AS and A Level Physics, Chemistry, Biology and Maths: pick your units and the January or May/June 2027 exam dates, and get a daily list of past-paper practice worked out from what you have done.">
+    <meta property="og:url" content="https://ialprep.com/planner">
+    <meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="IAL Prep: Edexcel International AS and A Level revision">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/control.css?v=20261116-r1">
+    <link rel="stylesheet" href="css/styles.css?v=20261116-r1">
+    <link rel="stylesheet" href="css/nav.css?v=20261118-p1">
+    <link rel="stylesheet" href="css/planner.css?v=20261118-p1">
+    <script src="js/theme.js?v=20261116-r1"></script>
+    <script src="js/motion.js?v=20261114-d5"></script>
+    <script src="js/sitemap.js?v=20261117-m1" defer></script>
+    <script src="js/nav.js?v=20261118-p1" defer></script>
+    <script src="js/control.js?v=20261116-r1" defer></script>
+    <script src="js/plan.js?v=20261118-p1" defer></script>
+    <script src="js/planner.js?v=20261118-p1" defer></script>
+</head>
+<body class="planner-page">
+    <main class="pl-main">
+        <nav class="pl-bar ctl-in" aria-label="Breadcrumb">
+            <a class="pl-back" href="./" aria-label="Back to the IAL Prep home page">
+                <svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5m0 0 5-5m-5 5 5 5"/></svg>
+            </a>
+            <a href="./">IAL Prep</a>
+            <span class="pl-sep" aria-hidden="true">/</span>
+            <span aria-current="page">Planner</span>
+        </nav>
+
+        <header class="pl-head ctl-in">
+            <h1 class="pl-title" data-type-in>Planner</h1>
+            <p id="pl-lede" class="pl-lede">Pick your exams and how much time you have. Each day you get a short list of what to practise, worked out from what you have done in the question bank.</p>
+        </header>
+
+        <div id="pl-tabs-row" class="pl-tabs-row ctl-in" hidden>
+            <div id="pl-tabs" class="ctl-tabs pl-tabs" role="tablist" aria-label="Planner">
+                <span class="ctl-ink" aria-hidden="true"></span>
+                <button class="ctl-tab" type="button" role="tab" id="tab-today" data-view="today" aria-controls="v-today" aria-selected="true">Today</button>
+                <button class="ctl-tab" type="button" role="tab" id="tab-week" data-view="week" aria-controls="v-week" aria-selected="false" tabindex="-1">Week</button>
+                <button class="ctl-tab" type="button" role="tab" id="tab-topics" data-view="topics" aria-controls="v-topics" aria-selected="false" tabindex="-1">Topics</button>
+                <button class="ctl-tab" type="button" role="tab" id="tab-setup" data-view="setup" aria-controls="v-setup" aria-selected="false" tabindex="-1">Set up</button>
+            </div>
+        </div>
+
+        <p id="pl-status" class="pl-status" role="status">Loading the planner…</p>
+
+        <!-- Today: the list, the exams counting down, the weeks studied -->
+        <section id="v-today" class="pl-view" role="tabpanel" aria-labelledby="tab-today" hidden>
+            <div class="pl-today">
+                <section class="pl-panel pl-day" aria-labelledby="day-h">
+                    <div class="pl-day-head">
+                        <h2 id="day-h" class="ctl-label">Today</h2>
+                        <p id="day-time" class="pl-day-time"></p>
+                    </div>
+                    <div id="day-time-meter" class="ctl-meter pl-day-meter" aria-hidden="true"><span></span></div>
+                    <p id="day-step" class="pl-step-line" hidden></p>
+                    <p id="day-back" class="pl-callout" hidden></p>
+                    <ul id="day-tasks" class="pl-tasks"></ul>
+                    <div id="day-foot" class="pl-day-foot"></div>
+                </section>
+                <aside class="pl-side">
+                    <section class="pl-panel" aria-labelledby="exams-h">
+                        <h2 id="exams-h" class="ctl-label">Your exams</h2>
+                        <ul id="exam-list" class="pl-exams"></ul>
+                    </section>
+                    <section class="pl-panel" aria-labelledby="act-h">
+                        <h2 id="act-h" class="ctl-label">Your weeks</h2>
+                        <p id="act-line" class="pl-act-line"></p>
+                        <div id="act-grid" class="pl-act" role="img"></div>
+                        <p class="pl-act-key" aria-hidden="true"><span>Less</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>More</span></p>
+                    </section>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Week: the next seven days, and the run up to each exam -->
+        <section id="v-week" class="pl-view" role="tabpanel" aria-labelledby="tab-week" hidden>
+            <section class="pl-panel" aria-labelledby="week-h">
+                <h2 id="week-h" class="ctl-label">The next seven days</h2>
+                <p class="pl-note">As planned now, if you do each day's list. It changes as you go: a missed day moves things along, it never piles them up.</p>
+                <ol id="week-days" class="pl-week"></ol>
+            </section>
+            <section class="pl-panel" aria-labelledby="run-h">
+                <h2 id="run-h" class="ctl-label">Until your exams</h2>
+                <p class="pl-note">Each unit has a stretch of practice, then timed papers and weak spots in its last weeks, then the exam.</p>
+                <figure id="ramp" class="pl-ramp-chart" hidden>
+                    <figcaption class="pl-ramp-cap"><b>Your study time each week</b><span id="ramp-say"></span></figcaption>
+                    <div id="ramp-bars" class="pl-ramp-bars" role="list"></div>
+                </figure>
+                <div id="run" class="pl-run"></div>
+                <ul id="run-forecast" class="pl-forecast"></ul>
+            </section>
+        </section>
+
+        <!-- Topics: every spec point of a unit, how much is done, how often it is examined, and how sure the student feels -->
+        <section id="v-topics" class="pl-view" role="tabpanel" aria-labelledby="tab-topics" hidden>
+            <section class="pl-panel" aria-labelledby="topics-h">
+                <div class="pl-topics-top">
+                    <div id="topic-units" class="ctl-tabs pl-utabs" role="group" aria-label="Unit"><span class="ctl-ink" aria-hidden="true"></span></div>
+                </div>
+                <h2 id="topics-h" class="pl-unit-h"></h2>
+                <p id="topics-sum" class="pl-topics-sum"></p>
+                <div class="pl-topics-bar">
+                    <p class="pl-note">Rate a spec point after you practise it. Shaky ones come back more often in your plan; Solid ones less.</p>
+                    <div id="topic-sort" class="ctl-seg pl-sort" role="radiogroup" aria-label="Order">
+                        <button type="button" role="radio" data-v="spec" aria-checked="true">Spec order</button>
+                        <button type="button" role="radio" data-v="exam" aria-checked="false" tabindex="-1">Most examined</button>
+                        <button type="button" role="radio" data-v="need" aria-checked="false" tabindex="-1">Needs work</button>
+                    </div>
+                </div>
+                <div id="topic-list" class="pl-topic-list"></div>
+            </section>
+        </section>
+
+        <!-- Set up: the exams, the week, the usual time; the calendar file; how the plan is worked out -->
+        <section id="v-setup" class="pl-view" role="tabpanel" aria-labelledby="tab-setup" hidden>
+            <div class="pl-setup-wrap">
+                <form id="setup" class="pl-panel pl-setup" novalidate>
+                    <section class="pl-step" aria-labelledby="step1-h">
+                        <h2 id="step1-h" class="pl-step-h"><span class="pl-step-n">1</span>Your weekend</h2>
+                        <p class="pl-note" id="wk-d">Which days are your weekend? Friday and Saturday are picked to start with; tap a day to change it. Weekends get their own study time below.</p>
+                        <div id="setup-weekend" class="ctl-seg pl-days" role="group" aria-labelledby="step1-h" aria-describedby="wk-d"></div>
+                    </section>
+                    <section class="pl-step" aria-labelledby="step2-h">
+                        <h2 id="step2-h" class="pl-step-h"><span class="pl-step-n">2</span>Your exams and tests</h2>
+                        <p class="pl-note">Tick each unit you are sitting and pick its exam series. The dates are from Pearson's final timetables.</p>
+                        <div id="setup-subjects" class="ctl-tabs pl-stabs" role="tablist" aria-label="Subject"><span class="ctl-ink" aria-hidden="true"></span></div>
+                        <ul id="setup-units" class="pl-units"></ul>
+                        <p id="setup-chosen" class="pl-chosen" aria-live="polite"></p>
+                        <div class="pl-tests" role="group" aria-labelledby="tests-l">
+                            <p class="pl-field-l" id="tests-l">Tests before then <span class="pl-opt">optional</span></p>
+                            <p class="pl-note">A school mock or class test on one of your units. The plan works towards it as well: a timed paper before it and a final look the day before.</p>
+                            <ul id="setup-tests" class="pl-test-list"></ul>
+                            <div class="pl-test-add">
+                                <label class="pl-test-f"><span>Unit</span><select id="test-u" class="ctl-select"></select></label>
+                                <label class="pl-test-f"><span>Date</span><input id="test-date" class="ctl-field" type="date"></label>
+                                <label class="pl-test-f pl-test-name"><span>Name</span><input id="test-name" class="ctl-field" type="text" maxlength="40" placeholder="School mock" autocomplete="off"></label>
+                                <button id="test-add" class="ctl-btn" type="button">Add the test</button>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="pl-step" aria-labelledby="step3-h">
+                        <h2 id="step3-h" class="pl-step-h"><span class="pl-step-n">3</span>Your study time</h2>
+                        <p class="pl-note">About how long you can study on a usual day. Be honest rather than hopeful: the plan never fills all of it.</p>
+                        <div class="pl-times">
+                            <div>
+                                <p class="pl-field-l" id="school-l">On school days</p>
+                                <div id="setup-school" class="ctl-seg pl-mins" role="radiogroup" aria-labelledby="school-l"></div>
+                            </div>
+                            <div>
+                                <p class="pl-field-l" id="wkend-l">On weekend days</p>
+                                <div id="setup-wkend" class="ctl-seg pl-mins" role="radiogroup" aria-labelledby="wkend-l"></div>
+                            </div>
+                        </div>
+                        <label class="pl-ramp" for="setup-ramp">
+                            <input id="setup-ramp" class="ctl-check" type="checkbox" checked aria-describedby="ramp-d">
+                            <span><b>Step up as the exams get closer</b><span id="ramp-d">Months out the plan uses part of your time in short 20-minute blocks spread over your units. It builds to all of it three weeks before an exam, and up to a fifth more in the last fortnight, with blocks of up to 45 minutes that go mostly to the next exam.</span></span>
+                        </label>
+                        <details id="setup-each" class="pl-each">
+                            <summary>Different times on different days</summary>
+                            <div id="setup-perday" class="pl-perday"></div>
+                        </details>
+                    </section>
+                    <section class="pl-step" aria-labelledby="step4-h">
+                        <h2 id="step4-h" class="pl-step-h"><span class="pl-step-n">4</span>When you usually start <span class="pl-opt">optional</span></h2>
+                        <p class="pl-note" id="at-d">Deciding when makes it more likely to happen. The time goes into the calendar file below, so your phone can remind you.</p>
+                        <label class="pl-at"><span class="ctl-sr">Usual start time</span>
+                            <select id="setup-at" class="ctl-select" aria-describedby="at-d"></select>
+                        </label>
+                    </section>
+                    <div class="pl-setup-go">
+                        <button id="setup-save" class="ctl-btn ctl-btn-solid" type="submit">Make my plan</button>
+                        <p id="setup-msg" class="pl-msg" role="alert"></p>
+                    </div>
+                </form>
+                <aside class="pl-side">
+                    <section id="cal" class="pl-panel" aria-labelledby="cal-h" hidden>
+                        <h2 id="cal-h" class="ctl-label">Your calendar</h2>
+                        <p class="pl-note">A file for Google Calendar, Apple Calendar or Outlook with your exam days and, if you set a start time, your study times each week until your last exam.</p>
+                        <button id="cal-get" class="ctl-btn" type="button">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9m0 0-3.5-3.5M10 12.5l3.5-3.5M4.5 16h11"/></svg>
+                            Download the calendar file
+                        </button>
+                    </section>
+                    <section class="pl-panel pl-how" aria-labelledby="how-h">
+                        <h2 id="how-h" class="ctl-label">How the plan is worked out</h2>
+                        <ul class="pl-how-list">
+                            <li><b>Questions first.</b> Each task is past-paper questions, with the notes beside them for when you are stuck. Recalling an answer fixes it far better than reading it again.</li>
+                            <li><b>New, then spaced.</b> New spec points come in spec order. One you have practised comes back after a gap that grows the further away the exam is.</li>
+                            <li><b>Mixed.</b> Earlier spec points come back mixed together, as an exam mixes them, so you learn to spot which one a question is about.</li>
+                            <li><b>Weak spots and what is examined most.</b> As the exam gets close, spec points rated Shaky, marked Review later or barely started come first, and the ones Pearson asks about most often.</li>
+                            <li><b>Timed papers at the end.</b> In each unit's last weeks a full paper goes on your longest days: a past paper you have not done, or a mock.</li>
+                            <li><b>Stepping up.</b> Months out, part of your time in short blocks over several units; three weeks out, all of it; in the last fortnight a little more, in longer blocks that go mostly to the next exam. Your own tests count as well.</li>
+                            <li><b>Room to breathe.</b> Only 85% of your time is planned. Miss a day and tomorrow is worked out again from where you are: nothing piles up and there is no streak to lose.</li>
+                        </ul>
+                        <p class="pl-meta">Exam dates: Pearson Edexcel International Advanced Level timetables for <a id="src-jan" href="https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-International-Advanced-Levels/ial-january-2027-final.pdf" rel="noopener">January 2027</a> and <a id="src-jun" href="https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-International-Advanced-Levels/ial-summer-2027-final.pdf" rel="noopener">May/June 2027</a> (final). Morning and afternoon are Pearson's UK sessions; your exam centre gives the start time where you are.</p>
+                    </section>
+                    <section id="drop" class="pl-panel" aria-labelledby="drop-h" hidden>
+                        <h2 id="drop-h" class="ctl-label">Start again</h2>
+                        <p class="pl-note">Removes your exams and times. What you marked done in the question bank, and your Shaky, OK and Solid ratings, stay.</p>
+                        <button id="drop-go" class="ctl-btn" type="button">Remove this plan</button>
+                    </section>
+                </aside>
+            </div>
+        </section>
+
+        <noscript><p class="pl-status">The planner needs JavaScript to work out your days.</p></noscript>
+    </main>
+</body>
+</html>

@@ -82,6 +82,26 @@
   const saveReview = () => writeJson(KEY_REVIEW, review);
   const isDue = (id) => !!review[id] && String(review[id].due) <= today();
 
+  /* The study planner's log (js/plan.js reads it): questions marked done on each spec point each
+     day, reviews as "_r" and finished mocks as "_m", in 'ialqb_activity'
+     { "YYYY-MM-DD": { <subject>: { <spec code>: n, _r: n, _m: [unit codes] } } }. Planner tasks
+     tick themselves from it. Kept for 400 days. */
+  function logActivity(code, delta) {
+    if (!code) return;
+    const act = readJson('ialqb_activity') || {};
+    const d = today();
+    const day = act[d] = act[d] || {};
+    const per = day[subject] = day[subject] || {};
+    if (typeof delta === 'string') {
+      per[code] = Array.isArray(per[code]) ? per[code] : [];
+      if (per[code].indexOf(delta) < 0) per[code].push(delta);
+    } else per[code] = Math.max(0, (per[code] || 0) + delta);
+    const keys = Object.keys(act).sort();
+    keys.slice(0, Math.max(0, keys.length - 400)).forEach((k) => { delete act[k]; });
+    writeJson('ialqb_activity', act);
+  }
+  const tell = (name, detail) => { try { window.dispatchEvent(new CustomEvent(name, { detail: detail })); } catch (e) { /* very old browser */ } };
+
   // Single-key shortcuts can be turned off in Settings ('ialqb_keys' = '0'); read each time, so a
   // change in another tab counts at once.
   const keysOff = () => { try { return localStorage.getItem('ialqb_keys') === '0'; } catch (e) { return false; } };
@@ -1965,7 +1985,12 @@
       else { review[id] = { due: inDays(REVIEW_DAYS[step]), step: step }; reviewWord = 'Next review in ' + REVIEW_DAYS[step] + ' days.'; }
       saveReview();
     }
-    if (act !== 'sel') paintDue();
+    // The planner's log: a question done (or reviewed) counts for its spec point today.
+    if (act === 'done' && (changed || reviewing)) {
+      logActivity(it.topic, on ? 1 : -1);
+      if (reviewing) logActivity('_r', 1);
+    }
+    if (act !== 'sel') { paintDue(); tell('ialqb:mark', { s: subject, id: id, act: act, on: on, code: it.topic }); }
     const art = document.getElementById('q-' + id);
     if (art) {
       if (!matches(it)) {
@@ -2419,20 +2444,36 @@
       if (hit) keys.push(hit);
     }
     // A spec code (S25, C6.5, P1.2.3), as the study reports link to it: open its spec point.
-    // A sub concept's code (P1.4.3b) opens that sub concept.
-    const code = q.get('code');
-    if (!keys.length && code) {
-      // A sub concept not in the tree just now (its spec point is not split) opens its spec point.
-      const base = subCodeKey.has(code) ? code : code.replace(/^(.*\d)[a-z]$/, '$1');
-      const hit = data.items.find((it) => it.topic === base);
-      if (subCodeKey.has(code)) keys.push(subCodeKey.get(code));
-      else if (hit) keys.push(pathKey(itemPath(hit)));
+    // A sub concept's code (P1.4.3b) opens that sub concept. Several (?code=S81&code=S86, the
+    // planner's mixed practice) open them together.
+    const codes = q.getAll('code').filter(Boolean);
+    if (!keys.length && codes.length) {
+      codes.forEach((code) => {
+        // A sub concept not in the tree just now (its spec point is not split) opens its spec point.
+        const base = subCodeKey.has(code) ? code : code.replace(/^(.*\d)[a-z]$/, '$1');
+        const hit = data.items.find((it) => it.topic === base);
+        const key = subCodeKey.has(code) ? subCodeKey.get(code) : hit ? pathKey(itemPath(hit)) : null;
+        if (key && keys.indexOf(key) < 0) keys.push(key);
+      });
     }
     const item = q.get('item');
     return { keys: keys, only: item && byId.has(item) ? item : null, at: q.get('at'), view: q.get('view') === 'papers' ? 'papers' : 'questions', due: q.get('due') === '1' };
   }
 
+  /* The study planner's strip over the questions (js/plan.js) shows the progress of today's task
+     on the spec points in view: it is told the spec codes chosen (up to 8; a whole Unit is none),
+     whether Due for review is open, and whether a mock is being sat. */
+  function announceView() {
+    const specKeys = new Set(Array.from(state.sel).map((k) => k.split(' > ').slice(0, 3).join(' > ')));
+    const codes = new Set();
+    if (specKeys.size && specKeys.size <= 8) data.items.forEach((it) => { if (it.topic && specKeys.has(pathKey(itemPath(it)))) codes.add(it.topic); });
+    const detail = { s: subject, codes: codes.size <= 8 ? Array.from(codes) : [], due: state.show === 'due', mock: !!mock };
+    window.IALQB_BANKVIEW = detail;
+    tell('ialqb:bankview', detail);
+  }
+
   function syncUrl(push) {
+    if (data) announceView();
     if (mock) return;   // a mock keeps its own address
     const u = new URL(location.href);
     u.searchParams.set('s', subject);
@@ -2680,6 +2721,7 @@
     t.fin = true;
     saveMockTime(t);
     mockFinished = true;
+    logActivity('_m', String(mock.code || ''));   // a planner's timed paper for this unit is done
     clearInterval(mockTick);
     render(false);
     paintMock();

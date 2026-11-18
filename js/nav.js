@@ -48,6 +48,56 @@
   const SUN = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></svg>';
   const MOON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.2A6 6 0 0 1 7.8 4.5a6 6 0 1 0 7.7 7.7z"/></svg>';
   const SLIDERS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7.5M15.5 6H17M3 14h1.5M9.5 14H17"/><circle cx="13" cy="6" r="2.2"/><circle cx="7" cy="14" r="2.2"/></svg>';
+  const CALENDAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13v11h-13zM3.5 9h13M7 3.5v3.5M13 3.5v3.5"/><path d="m7.5 12.5 1.8 1.8 3.4-3.6"/></svg>';
+
+  /* The planner (planner.html): its link says how many of today's tasks are left, from the list
+     js/plan.js keeps for the day (ialqb_plan_day) and what has been marked since (ialqb_activity),
+     by the same rule as IALQB_PLAN.progress there. */
+  function plannerLeft() {
+    const day = readJson('ialqb_plan_day');
+    const d = new Date();
+    const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if (!day || day.date !== today || !Array.isArray(day.tasks) || !readJson('ialqb_plan')) return null;
+    const act = ((readJson('ialqb_activity') || {})[today]) || {};
+    const ticked = Array.isArray(day.ticked) ? day.ticked : [];
+    return day.tasks.filter((t) => {
+      if (t.type === 'exam' || ticked.indexOf(t.id) >= 0) return false;
+      const a = act[t.s] || {};
+      if (t.type === 'review') {
+        if ((a._r || 0) >= t.n) return false;
+        // Nothing left due after some reviewing counts as done, as in js/plan.js.
+        const q = readJson('ialqb_review_' + t.s) || {};
+        const left = Object.keys(q).filter((id) => q[id] && String(q[id].due) <= today).length;
+        return !(a._r > 0 && !left);
+      }
+      if (t.type === 'paper') return !((a._m || []).indexOf(t.u) >= 0 || (a._p || []).some((p) => String(p).indexOf(t.u) === 0));
+      return (t.pts || []).reduce((n, c) => n + (a[c] > 0 ? a[c] : 0), 0) < t.n;
+    }).length;
+  }
+  function plannerLink() {
+    const a = el('a', 'site-nav-planner');
+    a.href = link('planner.html');
+    a.innerHTML = CALENDAR + '<span class="site-nav-planner-t">Planner</span>';
+    const n = el('span', 'site-nav-planner-n');
+    a.appendChild(n);
+    const paint = () => {
+      const left = plannerLeft();
+      n.textContent = left ? left + ' left' : '';
+      n.hidden = !left;
+      a.setAttribute('aria-label', left ? 'Planner, ' + left + (left === 1 ? ' task' : ' tasks') + ' left today' : 'Planner');
+    };
+    paint();
+    // js/plan.js says when today's list is made or ticked; the question bank when a question is
+    // marked; another tab through the browser's storage event.
+    let t = 0;
+    const later = () => { clearTimeout(t); t = setTimeout(paint, 60); };
+    window.addEventListener('ialqb:planday', later);
+    window.addEventListener('ialqb:mark', later);
+    window.addEventListener('storage', (e) => { if (!e.key || /^ialqb_(plan|activity)/.test(e.key)) later(); });
+    a.title = 'Study planner';
+    if (file === 'planner.html') a.setAttribute('aria-current', 'page');
+    return a;
+  }
 
   function themeButton() {
     const T = window.IALQB_THEME;
@@ -324,6 +374,7 @@
     menu.appendChild(list);
 
     const end = el('div', 'site-nav-end');
+    end.appendChild(plannerLink());
     const about = el('a', 'site-nav-about', 'About');
     about.href = link('index.html#about');
     end.appendChild(about);

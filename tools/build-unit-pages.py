@@ -21,6 +21,7 @@ past papers change, then rebuild the sitemap:
     python tools/build-sitemap.py
 """
 import collections
+import datetime
 import html
 import io
 import json
@@ -140,7 +141,8 @@ def versions():
     """The ?v= strings the other pages load the shared files with, so all pages share one copy."""
     s = io.open('index.html', encoding='utf-8').read()
     out = {}
-    for name in ('css/control.css', 'css/styles.css', 'css/bank.css', 'css/nav.css', 'css/units.css', 'js/theme.js', 'js/motion.js', 'js/sitemap.js', 'js/nav.js', 'js/control.js'):
+    for name in ('css/control.css', 'css/styles.css', 'css/bank.css', 'css/nav.css', 'css/units.css', 'css/planner.css',
+                 'js/theme.js', 'js/motion.js', 'js/sitemap.js', 'js/nav.js', 'js/control.js', 'js/plan.js'):
         m = re.search(re.escape(name) + r'\?v=([^"]+)"', s)
         out[name] = name + ('?v=' + m.group(1) if m else '')
     # js/units.js is loaded by these pages alone: its version is kept from the pages already written.
@@ -327,12 +329,14 @@ def page(depth, title, desc, canonical, crumbs, subject_key, body, v, slug=None)
         '    <link rel="stylesheet" href="%s%s">' % (up, v['css/bank.css']),
         '    <link rel="stylesheet" href="%s%s">' % (up, v['css/nav.css']),
         '    <link rel="stylesheet" href="%s%s">' % (up, v['css/units.css']),
+        '    <link rel="stylesheet" href="%s%s">' % (up, v['css/planner.css']),
         '    <script src="%s%s"></script>' % (up, v['js/theme.js']),
         '    <script src="%s%s"></script>' % (up, v['js/motion.js']),
         '    <script src="%s%s" defer></script>' % (up, v['js/sitemap.js']),
         '    <script src="%s%s" defer></script>' % (up, v['js/nav.js']),
         '    <script src="%s%s" defer></script>' % (up, v['js/control.js']),
         '    <script src="%s%s" defer></script>' % (up, v['js/units.js']),
+        '    <script src="%s%s" defer></script>' % (up, v['js/plan.js']),
         '</head>',
         '<!-- Written by tools/build-unit-pages.py from the question bank data. Edit that script, not this file. -->',
         '<body class="bank unit-page" data-subject="%s">' % subject_key,
@@ -408,6 +412,7 @@ def unit_page(u, v):
     if sheet:
         b.append('                %s\n' % button('#formulae', sheet['label']))
     b.append('            </div>\n')
+    b.append(exam_line(u, up))
     b.append('            <dl class="up-stats">%s%s%s</dl>\n' % (
         stat(len(u.items), counted(len(u.items), 'past-paper question')),
         stat(n_points, counted(n_points, 'spec point')), stat(len(u.papers), counted(len(u.papers), 'past paper'))))
@@ -545,6 +550,47 @@ def formula_sheet(u):
     if _FORMULAE is None:
         _FORMULAE = load('data/formulae.json') if os.path.exists('data/formulae.json') else {}
     return ((_FORMULAE.get(u.s.key) or {}).get('units') or {}).get(u.key)
+
+
+_EXAMS = None
+
+
+def exam_dates(u):
+    """This unit's exams still to come, from Pearson's timetables (data/exams.json,
+    tools/build-exams.py): [(series label, 'YYYY-MM-DD', 'AM'/'PM', minutes)], soonest first."""
+    global _EXAMS
+    if _EXAMS is None:
+        _EXAMS = load('data/exams.json') if os.path.exists('data/exams.json') else {}
+    today = datetime.date.today().isoformat()
+    series = _EXAMS.get('series') or {}
+    mine = (_EXAMS.get('units') or {}).get(u.code) or {}
+    out = [((series.get(k) or {}).get('label', k), t[0], t[1], t[2]) for k, t in mine.items() if t[0] >= today]
+    return sorted(out, key=lambda x: x[1])
+
+
+def exam_line(u, up):
+    """Under the unit's buttons: its next exam dates and a way into the study planner. js/plan.js
+    turns it into the days left once the unit is in the student's plan, and hides a date once it
+    has passed."""
+    dates = exam_dates(u)
+    out = '            <div id="up-plan" class="up-plan" data-code="%s">\n' % e(u.code)
+    if dates:
+        parts = []
+        for label, day, sess, mins in dates:
+            d = datetime.date.fromisoformat(day)
+            when = '%s %d %s' % (d.strftime('%A'), d.day, d.strftime('%B'))
+            parts.append('<span data-date="%s"><b>%s</b> %s, %s, %s</span>' % (
+                e(day), e(label), e(when), 'morning' if sess == 'AM' else 'afternoon', e(duration(mins))))
+        out += '                <p class="up-plan-dates"><span class="up-plan-k">%s exam:</span>%s</p>\n' % (e(u.code), ''.join(parts))
+    out += '                <a class="ctl-btn up-plan-go" href="%s"><span>Plan for it</span>%s</a>\n' % (
+        e(up + 'planner?add=' + u.code + '#setup'), ARROW)
+    out += '            </div>\n'
+    return out
+
+
+def duration(mins):
+    h, m = divmod(int(mins), 60)
+    return ('%dh' % h if h else '') + (' ' if h and m else '') + ('%dm' % m if m else '')
 
 
 def kb(n):

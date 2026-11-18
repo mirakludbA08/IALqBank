@@ -206,6 +206,7 @@ body { padding-top: var(--site-nav-h); }
 .site-nav-continue,
 .site-nav-theme,
 .site-nav-settings,
+.site-nav-planner,
 .site-nav-burger {
   display: inline-flex;
   align-items: center;
@@ -227,10 +228,12 @@ body { padding-top: var(--site-nav-h); }
 .site-nav-continue:hover,
 .site-nav-theme:hover,
 .site-nav-settings:hover,
+.site-nav-planner:hover,
 .site-nav-burger:hover { border-color: var(--ink); background: var(--field); color: var(--ink); }
 .site-nav-continue:focus-visible,
 .site-nav-theme:focus-visible,
-.site-nav-settings:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.site-nav-settings:focus-visible,
+.site-nav-planner:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 /* Settings: the sliders alone, with its name only where the bar has room for it. */
 .site-nav-settings { padding: 7px 9px; }
 .site-nav-settings span { display: none; }
@@ -239,12 +242,25 @@ body { padding-top: var(--site-nav-h); }
   .site-nav-settings { padding: 7px 12px; }
   .site-nav-settings span { display: inline; }
 }
+/* Planner (planner.html): its name and how many of today's tasks are left, words dropped where the
+   bar is short of room. */
+.site-nav-planner[aria-current="page"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.site-nav-planner-t { font-family: var(--f-display); font-weight: 700; }
+.site-nav-planner-n { color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+@media (max-width: 1280px) {
+  .site-nav-planner-n { display: none; }
+}
+@media (max-width: 1100px) {
+  .site-nav-planner { padding: 7px 9px; }
+  .site-nav-planner-t { display: none; }
+}
 .site-nav-continue { max-width: 250px; background: var(--tab-on); border-color: var(--tab-on); color: var(--tab-on-ink); }
 .site-nav-continue:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .site-nav-continue-label { font-family: var(--f-display); font-weight: 700; }
 .site-nav-continue-where { overflow: hidden; font-weight: 500; text-overflow: ellipsis; opacity: 0.75; }
 .site-nav-theme svg,
 .site-nav-settings svg,
+.site-nav-planner svg,
 .site-nav-burger svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .site-nav-burger { display: none; }
 
@@ -357,8 +373,8 @@ body.has-resume .site-nav-continue { display: none; }
 
 /* Touch screens: everything in the bar and its panels is at least 44px to tap. */
 @media (pointer: coarse) {
-  .site-nav-continue, .site-nav-theme, .site-nav-settings, .site-nav-burger { min-height: 44px; }
-  .site-nav-theme, .site-nav-settings { min-width: 44px; justify-content: center; }
+  .site-nav-continue, .site-nav-theme, .site-nav-settings, .site-nav-planner, .site-nav-burger { min-height: 44px; }
+  .site-nav-theme, .site-nav-settings, .site-nav-planner { min-width: 44px; justify-content: center; }
   .site-nav-link { display: flex; flex-direction: column; justify-content: center; min-height: 44px; }
   .site-nav-all,
   .site-nav-foot-side a { display: inline-flex; align-items: center; min-height: 44px; }

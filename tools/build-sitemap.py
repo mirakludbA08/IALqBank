@@ -35,6 +35,8 @@ def url(path, query=''):
 
 
 entries = [(url('index.html'), changed('index.html'), '1.0'), (url('privacy.html'), changed('privacy.html') or None, '0.2')]
+# The study planner: its page and the exam dates it lists (data/exams.json).
+entries.append((url('planner.html'), max([d for d in (changed('planner.html'), changed('data/exams.json')) if d] or [None]) or None, '0.6'))
 for page, priority in (('questions.html', '0.9'), ('papers.html', '0.7'), ('report.html', '0.6')):
     # These pages draw their data from data/; a change there is a change to the page.
     data = {'questions.html': 'data/%s.json', 'papers.html': 'data/papers-%s.json', 'report.html': 'reports'}[page]
@@ -67,6 +69,8 @@ robots = [
     '# Build scripts and working notes, not pages for students.',
     'Disallow: /tools/',
     'Disallow: /docs/',
+    '# The old design, a setting (og/): the same pages as the site\'s own, kept out of search.',
+    'Disallow: /og/',
     '# Pearson past papers, opened from GitHub releases (functions/paper-pdf): the pages that list',
     '# them are what should come up in search, not the PDFs themselves.',
     'Disallow: /paper-pdf/',

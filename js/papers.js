@@ -240,9 +240,23 @@
     sec.querySelector('.pp-meter').style.setProperty('--p', all.length ? String(n / all.length) : '0');
   }
 
-  function setDone(id, on) {
+  // byHand: ticked in its box (opening a paper also marks it done, but only a tick counts as
+  // sitting it for the study planner).
+  function setDone(id, on, byHand) {
     if (on) done.add(id); else done.delete(id);
     save();
+    // The study planner's log (js/plan.js): a past paper ticked today does a timed paper task.
+    if (on && byHand) {
+      try {
+        const act = JSON.parse(localStorage.getItem('ialqb_activity') || '{}') || {};
+        const d = new Date();
+        const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const per = ((act[day] = act[day] || {})[subject] = act[day][subject] || {});
+        per._p = Array.isArray(per._p) ? per._p : [];
+        if (per._p.indexOf(id) < 0) per._p.push(id);
+        localStorage.setItem('ialqb_activity', JSON.stringify(act));
+      } catch (e) { /* storage blocked: the planner cannot see it */ }
+    }
     // Change just this paper (and its session's count) in place, so the list does not jump and
     // the tick box keeps the focus.
     const li = Array.from(document.querySelectorAll('#list .pp-row')).find((r) => r.dataset.id === id);
@@ -266,7 +280,7 @@
     });
     $('#list').addEventListener('change', (e) => {
       const box = e.target.closest('input[data-done]');
-      if (box) setDone(box.dataset.done, box.checked);
+      if (box) setDone(box.dataset.done, box.checked, true);
     });
   }
 

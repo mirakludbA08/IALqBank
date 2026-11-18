@@ -447,6 +447,7 @@
     const parse = (s, empty) => { try { const v = JSON.parse(s); return v == null ? empty : v; } catch (e) { return empty; } };
     let done = 0;
     let mocks = 0;
+    let plan = 0;   // exams in a study plan (js/plan.js)
     const later = new Set();
     Object.keys(local).forEach((k) => {
       let m;
@@ -454,9 +455,11 @@
       else if ((m = /^ialqb_tb_later_(.+)$/.exec(k))) { const a = parse(local[k], []); if (Array.isArray(a)) a.forEach((id) => later.add(m[1] + '|' + id)); }
       else if ((m = /^ialqb_review_(.+)$/.exec(k))) { const o = parse(local[k], {}); if (isObj(o)) Object.keys(o).forEach((id) => later.add(m[1] + '|' + id)); }
       else if (/^ialqb_mocks_/.test(k)) { const a = parse(local[k], []); if (Array.isArray(a)) mocks += a.length; }
+      else if (k === 'ialqb_plan') { const o = parse(local[k], null); if (isObj(o) && Array.isArray(o.exams)) plan = o.exams.length; }
     });
     const parts = [done + ' done', later.size + ' review later', writing ? plural(writing, 'page of writing', 'pages of writing') : 'no writing'];
     if (mocks) parts.push(plural(mocks, 'mock paper', 'mock papers'));
+    if (plan) parts.push('a study plan for ' + plural(plan, 'exam', 'exams'));
     return parts.join(', ');
   }
   const copyWriting = (copy) => {
