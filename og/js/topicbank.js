@@ -747,7 +747,7 @@
     const art = el('article', 'qcard' + (done.has(it.id) ? ' is-done' : '') + (later.has(it.id) ? ' is-later' : '') + (selected.has(it.id) ? ' is-selected' : '') + (it.id === currentId ? ' is-current' : ''));
     art.id = 'q-' + it.id;
     art.tabIndex = -1;   // the keyboard shortcuts move focus from card to card
-    if (focusMode && wideSplit.matches) art.classList.add('is-split');
+    if (focusMode && canSplit()) art.classList.add('is-split');
     const head = el('header', 'qcard-head');
     head.appendChild(el('h3', 'qcard-name', it.name || it.id));
     const meta = el('div', 'qcard-meta');
@@ -1343,10 +1343,16 @@
   // question, which stays in view while the question scrolls by; while any card is open like that
   // the page widens to the window's edges. Narrower, or with the setting off, it opens underneath.
   const wideSplit = window.matchMedia('(min-width: 1100px)');
+  // Never on a touch-only screen or any iPad or iPhone (iPad Safari calls itself a Mac but has touch
+  // points; with a trackpad case it hovers too). The column beside the question stays in view and
+  // scrolls by itself, and on an iPad a finger scrolling down past the end of an open one threw the
+  // page to the very bottom (a student's video, 2026-11-19). There it opens underneath.
+  const appleTouch = /iP(ad|hone|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
+  const canSplit = () => wideSplit.matches && !appleTouch && !window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const sideBySide = () => { try { return localStorage.getItem('ialqb_ms_side') !== '0'; } catch (e) { return true; } };
   function placeNotes(art) {
     const notes = art.querySelector('.qcard-notes');
-    const split = focusMode ? wideSplit.matches : !!(notes && notes.open && sideBySide() && wideSplit.matches);
+    const split = focusMode ? canSplit() : !!(notes && notes.open && sideBySide() && canSplit());
     if (art.classList.contains('is-split') === split) return;
     const top = art.isConnected ? art.getBoundingClientRect().top : null;
     const root = document.documentElement;

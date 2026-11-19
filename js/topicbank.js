@@ -2217,6 +2217,8 @@
   // .tb-reading) is worked out from the window, so a 1280 laptop or an iPad keeps the mark scheme
   // under the question. The question has 1.25 parts of the card to the mark scheme's 1.
   const SPLIT_MIN = 680;
+  // An iPad or iPhone. iPad Safari calls itself a Mac (its desktop mode) but has touch points.
+  const appleTouch = /iP(ad|hone|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
   function canSplit() {
     const cw = document.documentElement.clientWidth;
     if (cw < 1100) return false;
@@ -2224,6 +2226,11 @@
     // and there the mark scheme beside the question did not show at all (a student's iPad, 2026-11-17),
     // so tablets keep it under the question, which works everywhere.
     if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return false;
+    // Nor on any iPad or iPhone, even one whose keyboard case has a trackpad (it then hovers with a
+    // fine pointer). The column beside the question stays in view and scrolls by itself, and on an
+    // iPad a finger scrolling down past the end of an open one threw the page to the very bottom
+    // (a student's video, 2026-11-19).
+    if (appleTouch) return false;
     const coarse = window.matchMedia('(pointer: coarse)').matches;
     const page = cw - (focusMode ? 116 : coarse ? 104 : 88);   // the page's side padding in that mode
     return (page - 38 - 18) * 1.25 / 2.25 >= SPLIT_MIN;   // less the card's padding and the gap
