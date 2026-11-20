@@ -33,6 +33,7 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_head import tags as preview_tags  # noqa: E402
+from adsense_head import TAG as AD_TAG  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -337,6 +338,7 @@ def page(depth, title, desc, canonical, crumbs, subject_key, body, v, slug=None)
         '    <script src="%s%s" defer></script>' % (up, v['js/control.js']),
         '    <script src="%s%s" defer></script>' % (up, v['js/units.js']),
         '    <script src="%s%s" defer></script>' % (up, v['js/plan.js']),
+        '    ' + AD_TAG,
         '</head>',
         '<!-- Written by tools/build-unit-pages.py from the question bank data. Edit that script, not this file. -->',
         '<body class="bank unit-page" data-subject="%s">' % subject_key,

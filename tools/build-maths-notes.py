@@ -22,6 +22,9 @@ import sys
 import markdown
 from bs4 import BeautifulSoup, NavigableString
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from adsense_head import TAG as AD_TAG  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'D:/IALqBank_D/md/notes'
 OUT = os.path.join(ROOT, 'notes', 'maths')
@@ -187,12 +190,13 @@ def head(title, desc, canonical):
     <script src="../../js/motion.js?v=20261114-d5"></script>
     <script src="../../js/nav.js?v=20261120-c1" defer></script>
 <script src="../../js/control.js?v={v}" defer></script>
+{ad}
 </head>
 <body>
 <nav class="sidebar"></nav>
 <main class="content">
 <div class="page">
-'''.format(t=e(title), d=e(desc), c=canonical, v=V)
+'''.format(t=e(title), d=e(desc), c=canonical, v=V, ad=AD_TAG)
 
 
 FOOT = '''    </div>
