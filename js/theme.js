@@ -45,7 +45,7 @@
   } catch (e) { /* storage blocked */ }
 })();
 
-/* The old design: "CRAZY AIDZ mode" in Settings ('ialqb_style' = 'og'). A reader who chose it is
+/* The old design: "CRAZY mode" in Settings ('ialqb_style' = 'og'). A reader who chose it is
    sent to the same page under /og/, the site as it looked before the restyle (og/, made by
    tools/build-og.py). The page is hidden meanwhile, so the new look does not flash first. */
 (function () {

@@ -34,7 +34,7 @@
 
   const src = document.currentScript && document.currentScript.src;
   const ROOT = src ? new URL('../', src) : new URL('./', location.href);
-  // CRAZY AIDZ mode (the old design, og/) loads this same file: its links stay inside og/, so a
+  // CRAZY mode (the old design, og/) loads this same file: its links stay inside og/, so a
   // click does not go through the new look's redirect. Data always comes from the real data/.
   const OG = location.pathname.indexOf(ROOT.pathname + 'og/') === 0;
   const LINK = OG ? new URL('og/', ROOT) : ROOT;

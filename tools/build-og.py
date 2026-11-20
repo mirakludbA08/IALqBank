@@ -1,4 +1,4 @@
-"""Make og/: the site as it looked before the Control restyle, for the "CRAZY AIDZ mode" setting.
+"""Make og/: the site as it looked before the Control restyle, for the "CRAZY mode" setting.
 
     python tools/build-og.py           # writes og/ (refuses if og/ already exists)
     python tools/build-og.py --force   # overwrites og/ from the branch again

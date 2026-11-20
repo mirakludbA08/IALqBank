@@ -3,8 +3,8 @@
      ialqb_theme          'dark' (default) | 'light' | 'system' (follows the device)  js/theme.js
      ialqb_textsize       'normal' (default) | 'large' (reading text bigger).          js/theme.js sets
                           html[data-textsize="large"]; each stylesheet enlarges its own text under it
-     ialqb_style          'og' shows the old design ("CRAZY AIDZ mode", og/)           js/theme.js
-     ialqb_zizi           '1' turns on zizi 💋 mode (css/zizi.css, js/zizi.js); off unless chosen. js/theme.js
+     ialqb_style          'og' shows the old design ("CRAZY mode", og/)           js/theme.js
+     ialqb_zizi           '1' turns on 💋 mode, called zizi in the code (css/zizi.css, js/zizi.js); off unless chosen. js/theme.js
                           switches it live on this page and in other tabs
      ialqb_ms_side        '0' turns off the mark scheme beside the question            js/topicbank.js
      ialqb_tb_source      'past' leaves out the AI practice questions ('' or 'ai' keeps them)
@@ -81,11 +81,11 @@
       text: () => 'Large makes the reading text bigger across the site: the notes, the question bank’s lists and notes, and these settings. The question and mark scheme pictures stay the size they are.'
     },
     zizi: {
-      title: 'zizi 💋 mode',
+      title: '💋 mode',
       text: () => ($('#s-zizi').checked ? 'On. ' : 'Off. ') + 'An extra look for the whole site: a soft charcoal page (white in light mode), words picked out in blue, mint and yellow marker that sweeps in, section names as scribbled tags, round mint buttons, handwritten headings in the menus and chalk doodles round the home page’s title. Everything works as before, in dark and light mode. Untick it to go back to the usual look.'
     },
     og: {
-      title: 'CRAZY AIDZ mode',
+      title: 'CRAZY mode',
       text: () => 'The site as it looked before this design: the navy bar, white cards and the topic list down the side of the question bank. Everything added since comes too: the answer spaces, whiteboard mode, the mark scheme beside the question, back to top and these settings. Turn it off on the same Settings page to come back.'
     },
     side: {
@@ -217,7 +217,7 @@
     { id: '#s-left', key: 'left', name: 'Pen tools on the left', ls: 'ialqb_ink_left', read: (v) => v === '1', write: (on) => (on ? '1' : null) },
     { id: '#s-keys', key: 'keys', name: 'Single-key shortcuts', ls: 'ialqb_keys', read: (v) => v !== '0', write: (on) => (on ? null : '0') },
     // zizi mode: js/theme.js hears the change and switches the look on this page straight away.
-    { id: '#s-zizi', key: 'zizi', name: 'zizi 💋 mode', ls: 'ialqb_zizi', read: (v) => v === '1', write: (on) => (on ? '1' : null) }
+    { id: '#s-zizi', key: 'zizi', name: '💋 mode', ls: 'ialqb_zizi', read: (v) => v === '1', write: (on) => (on ? '1' : null) }
   ];
   // Every key a setting on this page writes, for the events after a copy is loaded.
   const SETTING_KEYS = ['ialqb_theme', 'ialqb_textsize', 'ialqb_ink_color'].concat(TICKS.map((t) => t.ls));

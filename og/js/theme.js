@@ -46,7 +46,7 @@
   } catch (e) { /* storage blocked */ }
 })();
 
-/* og/ is the old design, a setting ("CRAZY AIDZ mode", 'ialqb_style' = 'og'; tools/build-og.py).
+/* og/ is the old design, a setting ("CRAZY mode", 'ialqb_style' = 'og'; tools/build-og.py).
    Anyone who has not chosen it goes to the same page in the site's own look, hidden meanwhile. */
 (function () {
   'use strict';
