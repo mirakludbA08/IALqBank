@@ -10,8 +10,8 @@ without ".html" work in a local preview:
 - /pages/ serves pages/index.html, /pages redirects to /pages/, /pages/index.html to /pages/;
 - /pages/Motion/ redirects to /pages/Motion;
 - an address with no file gets 404.html with status 404;
-- /paper-pdf/<release>/<file>.pdf (a Cloudflare Pages Function on the live site) redirects to the
-  file on the repository's GitHub releases;
+- /paper-pdf/<release>/<file>.pdf (a Cloudflare Pages Function on the live site, reading the PDFs
+  from Cloudflare R2) redirects to the same address on ialprep.com;
 - the "200" rules in _redirects serve another folder's files (/og/img/... from img/), and a missing
   page under /og/ gets og/404.html.
 """
@@ -21,7 +21,7 @@ import sys
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RELEASES = 'https://github.com/mirakludbA08/IALqBank/releases/download/'
+PAPER_PDF = 'https://ialprep.com/paper-pdf/'
 
 
 def read_rewrites():
@@ -71,7 +71,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self.serve_file('404.html', 404)
 
         if path.startswith('/paper-pdf/'):
-            return self.redirect(RELEASES + path[len('/paper-pdf/'):], 302)
+            return self.redirect(PAPER_PDF + path[len('/paper-pdf/'):], 302)
 
         # _redirects: a "200" rule serves another path's file at this address, as Cloudflare does.
         for src, dest in REWRITES:

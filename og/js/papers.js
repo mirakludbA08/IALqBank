@@ -14,7 +14,7 @@
     biology: { label: 'Biology', notes: 'notes/biology/', bank: true },
     maths: { label: 'Maths', bank: true }
   };
-  const RELEASES = 'https://github.com/mirakludbA08/IALqBank/releases/download/';
+  const RELEASES = 'https://ialprep.com/paper-pdf/';   // functions/paper-pdf (the PDFs are in Cloudflare R2)
   const SESSIONS = { Jan: 'January', Jun: 'May/June', Oct: 'October' };
 
   const params = new URLSearchParams(location.search);

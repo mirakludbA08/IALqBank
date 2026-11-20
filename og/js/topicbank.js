@@ -1906,7 +1906,7 @@
         return paperIndex;
       });
   }
-  const RELEASES = 'https://github.com/mirakludbA08/IALqBank/releases/download/';
+  const RELEASES = 'https://ialprep.com/paper-pdf/';   // functions/paper-pdf (the PDFs are in Cloudflare R2)
   const PAPER_VIEW = 'https://ialprep.com/paper-pdf/';   // functions/paper-pdf: opens in the browser
 
   /* ---------- Keeping questions and mark schemes whole in the PDFs ----------
