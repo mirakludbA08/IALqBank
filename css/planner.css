@@ -1,5 +1,5 @@
 /* IAL Prep — the study planner (planner.html, js/planner.js, js/plan.js), in the site's Control
-   look: near-black panels with hairlines, red capital section labels used as the heading itself,
+   look: near-black panels with hairlines, capital section labels in the subject colour used as the heading itself,
    square tick boxes and choice squares, thin meters, each subject's accent from [data-subject].
    Builds on css/control.css. Also loaded by the home page (Today's plan), the question bank (the
    plan strip) and the unit pages (the exam line), so every rule hangs on a pl- or up-plan class. */
@@ -114,11 +114,11 @@
 .pl-tasks > .pl-task:first-child { border-top: 0; }
 .pl-task .pl-tick { margin-top: 2px; }
 .pl-tick:disabled { cursor: default; opacity: 1; }
-.pl-tick-exam { width: 20px; height: 20px; margin-top: 2px; border: 1px solid var(--red); background: var(--red-tint); }
+.pl-tick-exam { width: 20px; height: 20px; margin-top: 2px; border: 1px solid var(--ink); background: var(--field-2); }
 .pl-task-body { min-width: 0; }
 .pl-task-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 6px; }
 .pl-kind { color: var(--ink-3); font-size: 13px; }
-.pl-task.is-exam .pl-kind { color: var(--red); font-weight: 700; }
+.pl-task.is-exam .pl-kind { color: var(--ink); font-weight: 700; }
 .pl-task-title {
   display: block;
   color: var(--ink);
@@ -174,7 +174,7 @@
 .pl-act i[data-l="3"], .pl-act-key i[data-l="3"] { background: color-mix(in srgb, var(--ink) 70%, var(--field-2)); }
 .pl-act i[data-l="4"], .pl-act-key i[data-l="4"] { background: var(--ink); }
 .pl-act i[data-l="x"] { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
-.pl-act i.is-today { outline: 1px solid var(--red); outline-offset: 1px; }
+.pl-act i.is-today { outline: 1px solid var(--accent); outline-offset: 1px; }
 .pl-act-key { display: flex; align-items: center; gap: 3px; margin: 10px 0 0; color: var(--ink-3); font-size: 12px; }
 .pl-act-key i { width: 11px; }
 .pl-act-key span:first-child { margin-right: 4px; }
@@ -193,15 +193,15 @@
 .pl-wtask .pl-tag { justify-self: start; font-size: 11px; padding: 1px 5px 0; }
 .pl-wtask-t { overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .pl-wtask-m { color: var(--ink-3); font-size: 11.5px; }
-.pl-wtask.is-exam a { border-color: var(--red); background: var(--red-tint); }
-.pl-wtask.is-exam .pl-wtask-t { color: var(--red); font-weight: 700; }
+.pl-wtask.is-exam a { border-color: var(--ink); background: var(--field-2); }
+.pl-wtask.is-exam .pl-wtask-t { color: var(--ink); font-weight: 700; }
 .pl-wnone { color: var(--ink-3); font-size: 12.5px; }
 
 /* Until the exams: a bar per exam from today */
 .pl-run { position: relative; display: grid; gap: 10px; margin-top: 6px; }
 .pl-run-scale { position: relative; height: 18px; margin-left: 132px; border-bottom: 1px solid var(--line); }
 .pl-run-tick { position: absolute; bottom: 3px; transform: translateX(-1px); padding-left: 5px; border-left: 1px solid var(--line-2); color: var(--ink-3); font-size: 11.5px; line-height: 1; white-space: nowrap; }
-.pl-run-tick.is-now { color: var(--red); border-left-color: var(--red); }
+.pl-run-tick.is-now { color: var(--ink); border-left-color: var(--ink); }
 .pl-run-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; }
 .pl-run-l { display: grid; margin: 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.25; }
 .pl-run-l b { color: var(--accent); font: 700 14px var(--f-display); }
@@ -211,13 +211,13 @@
 .pl-run-exam { position: absolute; top: 0; bottom: 0; }
 .pl-run-learn { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 45%, transparent) 0 2px, transparent 2px 6px); }
 .pl-run-papers { background: var(--accent); }
-.pl-run-exam { width: 3px; margin-left: -1px; top: -4px; bottom: -4px; background: var(--red); }
+.pl-run-exam { width: 3px; margin-left: -1px; top: -4px; bottom: -4px; background: var(--ink); }
 .pl-run-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0 0 132px; color: var(--ink-3); font-size: 12.5px; }
 .pl-run-key i { display: inline-block; width: 14px; height: 10px; margin-left: 8px; }
 .pl-run-key i:first-child { margin-left: 0; }
 .pl-run-key .is-learn { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 50%, transparent) 0 2px, transparent 2px 6px); }
 .pl-run-key .is-papers { background: var(--ink-2); }
-.pl-run-key .is-exam { width: 3px; background: var(--red); }
+.pl-run-key .is-exam { width: 3px; background: var(--ink); }
 .pl-forecast { display: grid; gap: 8px; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); list-style: none; }
 .pl-forecast li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
 .pl-forecast b { color: var(--accent); font: 700 14px var(--f-display); }
@@ -343,7 +343,7 @@
 .pl-rb.is-now .pl-rb-bar { background: var(--ink-2); }
 .pl-rb:hover .pl-rb-bar { background: var(--ink); }
 .pl-rb:hover .pl-rb-v { color: var(--ink); }
-.pl-rb-exam { width: 3px; height: 6px; margin: 0 auto; background: var(--red); }
+.pl-rb-exam { width: 3px; height: 6px; margin: 0 auto; background: var(--ink); }
 .pl-rb-exam[hidden] { visibility: hidden; display: block; }
 .pl-rb-w { color: var(--ink-3); font-size: 11px; line-height: 16px; white-space: nowrap; overflow: visible; }
 
@@ -447,7 +447,7 @@
 }
 .pl-strip[hidden] { display: none; }
 .pl-strip-t { grid-area: t; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; margin: 0; }
-.pl-strip-k { color: var(--red); font: 700 12.5px/1.2 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.pl-strip-k { color: var(--accent); font: 700 12.5px/1.2 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; }
 .pl-strip-name { min-width: 0; color: var(--ink); font: 700 15px/1.3 var(--f-display); overflow-wrap: anywhere; }
 .pl-strip-n { grid-area: n; margin: 0; color: var(--ink-2); font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pl-strip-acts { grid-area: a; display: flex; gap: 8px; }

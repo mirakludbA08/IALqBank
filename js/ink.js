@@ -49,7 +49,7 @@
   const TEXT_H = [0.5, 0.6, 0.72];   // typed letters' size for the three sizes, as a share of the line gap
   const TEXT_DROP = 0.24;  // typed text's baseline sits this share of the line gap above the ruled line
   const COLOURS = {
-    dark: { ink: '#f1f1ee', blue: '#6cc4ff', red: '#ff6a5e', ground: '#141415', rule: 'rgba(255,255,255,0.2)', margin: 'rgba(255,255,255,0.1)' },
+    dark: { ink: '#f1f1ee', blue: '#6cc4ff', red: '#ff6a5e', ground: '#2e2e31', rule: 'rgba(255,255,255,0.2)', margin: 'rgba(255,255,255,0.1)' },
     light: { ink: '#141414', blue: '#0b5fd6', red: '#c4141c', ground: '#fbfbf8', rule: 'rgba(0,0,0,0.2)', margin: 'rgba(0,0,0,0.1)' }
   };
   const PAPER = COLOURS.light;   // ink on a white question picture, in either theme

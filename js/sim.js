@@ -445,7 +445,7 @@
     const root = document.documentElement;
     THEME.dark = root.dataset.theme !== 'light';
     const cs = getComputedStyle(root);
-    const bg = parseColor(cs.getPropertyValue('--panel-solid').trim() || (THEME.dark ? '#111112' : '#f6f6f3')) || [17, 17, 18, 1];
+    const bg = parseColor(cs.getPropertyValue('--panel-solid').trim() || (THEME.dark ? '#2a2a2d' : '#f6f6f3')) || [42, 42, 45, 1];
     const ink = parseColor(cs.getPropertyValue('--ink').trim() || (THEME.dark ? '#f1f1ee' : '#0d0d0d')) || [241, 241, 238, 1];
     THEME.bgRgb = bg.slice(0, 3);
     THEME.bgL = toHsl(bg[0], bg[1], bg[2])[2];

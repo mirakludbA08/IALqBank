@@ -347,10 +347,10 @@
     header.dataset.subject = pageSubject || 'home';
 
     const bar = el('div', 'site-nav-bar');
-    // The mark (red selection brackets round I P, as assets/favicon.svg) and the name.
+    // The mark (selection brackets round I P, one subject colour per corner, as assets/favicon.svg) and the name.
     const logo = el('a', 'site-nav-logo');
     logo.innerHTML = '<svg class="site-nav-mark" viewBox="0 0 64 64" aria-hidden="true">' +
-      '<path class="site-nav-mark-b" d="M6 18V6h12M46 6h12v12M58 46v12H46M18 58H6V46"/>' +
+      '<g class="site-nav-mark-b"><path d="M6 18V6h12"/><path d="M46 6h12v12"/><path d="M58 46v12H46"/><path d="M18 58H6V46"/></g>' +
       '<path class="site-nav-mark-l" d="M16 16h8v32h-8zM28 16h8v32h-8z"/><path class="site-nav-mark-p" d="M32 20h8a8 8 0 0 1 0 16h-8"/></svg>' +
       '<span>IAL Prep</span>';
     logo.href = link('index.html');

@@ -29,25 +29,32 @@
   --f-display: 'Adventor', 'Century Gothic', 'Avenir Next', sans-serif;
   --f-text: 'Overpass', 'Segoe UI', system-ui, sans-serif;
 
-  --ground: #0b0b0c;
-  --ground-2: #070708;
-  --panel: rgba(17, 17, 18, 0.92);
-  --panel-solid: #111112;
-  --field: #19191a;
-  --field-2: #222224;
+  /* Dark grey, not black (owner, 2026-11-20): on near-black the white type and bright colours glowed. */
+  --ground: #222225;
+  --ground-2: #1c1c1f;
+  --panel: rgba(42, 42, 45, 0.94);
+  --panel-solid: #2a2a2d;
+  --field: #333337;
+  --field-2: #3d3d41;
   --line: rgba(255, 255, 255, 0.13);
   --line-2: rgba(255, 255, 255, 0.26);
   --line-3: rgba(255, 255, 255, 0.5);
   --ink: #f1f1ee;
   --ink-2: #b9b9b4;
-  --ink-3: #8a8a85;
+  --ink-3: #acaca7;
   --tab-on: #f1f1ee;
   --tab-on-ink: #0b0b0c;
-  --key-bg: #2b2b2d;
+  --key-bg: #47474c;
   --key-ink: #e4e4e0;
-  --red: #ff4036;
-  --red-tint: rgba(255, 64, 54, 0.12);
-  --paper-frame: #1d1d1f;
+  /* Red is no longer a brand colour: it only marks a wrong answer, an error or a delete. */
+  --red: #ff6a60;
+  --red-tint: rgba(255, 106, 96, 0.13);
+  /* The four subject colours, as the logo's brackets use them on every page. */
+  --c-physics: #52b9ff;
+  --c-chemistry: #2fd4a5;
+  --c-biology: #b6e14b;
+  --c-maths: #b49cff;
+  --paper-frame: #37373b;
   --seal-a: 0.085;
   --scrim: rgba(0, 0, 0, 0.6);
   --shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
@@ -97,6 +104,10 @@
   --key-ink: #f6f6f3;
   --red: #a0101a;
   --red-tint: rgba(160, 16, 26, 0.08);
+  --c-physics: #004f8f;
+  --c-chemistry: #005c45;
+  --c-biology: #355400;
+  --c-maths: #5a37b5;
   --paper-frame: #e7e7e2;
   --seal-a: 0.07;
   --scrim: rgba(40, 40, 36, 0.45);
@@ -195,10 +206,11 @@ input, textarea { caret-color: var(--accent); }
 .ctl-btn svg,
 .ctl-act svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
 
-/* Section labels: Control's red capitals, used as the heading itself, never above another one. */
+/* Section labels: capitals in the page's subject colour, used as the heading itself, never above
+   another one. */
 .ctl-label {
   margin: 0;
-  color: var(--red);
+  color: var(--accent);
   font: 700 12.5px/1.2 var(--f-display);
   letter-spacing: 0.06em;
   text-transform: uppercase;
