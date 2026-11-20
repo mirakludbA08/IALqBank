@@ -3,17 +3,15 @@
 
    The PDFs are kept in a Cloudflare R2 bucket, bound to this Pages project as PDFS, under
    <release>/<file>.pdf (papers-physics/WPH11_Jun2026_QP.pdf, bank-maths/...; upload with
-   tools/upload-pdfs-r2.sh). They used to be assets on the repository's GitHub releases: a file
-   that is not in the bucket (or a deployment without the binding) is still fetched from there.
+   tools/upload-pdfs-r2.sh). A file that is not in the bucket gets a 404.
 
    This Cloudflare Pages Function serves /paper-pdf/<release>/<file>.pdf from ialprep.com as a PDF
    to show inline, so the browser opens it in its PDF viewer and the reader saves it from there (on
    an iPhone, Share > Save to Files). Each file is kept in Cloudflare's cache for a day. The
    question bank's links end in ?v=<the file's size>, which is part of the cache key, so a rebuilt
-   PDF (a new size) is read fresh straight away. X-PDF-Source says where a file came from (r2 or
-   github); a HEAD request that misses the cache asks the bucket for the file's size only. */
+   PDF (a new size) is read fresh straight away. X-PDF-Source: r2 and X-PDF-Size are for checking;
+   a HEAD request that misses the cache asks the bucket for the file's size only. */
 
-const GITHUB = 'https://github.com/mirakludbA08/IALqBank/releases/download/';
 // The past papers, and the question bank's ready-made topic PDFs (tools/notes/build-bank-pdfs.mjs).
 const RELEASES = new Set(['papers-physics', 'papers-chemistry', 'papers-biology', 'papers-maths',
   'bank-physics', 'bank-chemistry', 'bank-biology', 'bank-maths']);
@@ -53,13 +51,8 @@ export async function onRequest(context) {
   }
   if (!res) {
     const obj = bucket ? await bucket.get(name) : null;
-    if (obj) {
-      res = new Response(obj.body, { headers: pdfHeaders(parts[1], 'r2', obj.size, obj.httpEtag) });
-    } else {
-      const upstream = await fetch(GITHUB + name, { redirect: 'follow' });
-      if (!upstream.ok) return new Response('This paper could not be found.', { status: 404 });
-      res = new Response(upstream.body, { headers: pdfHeaders(parts[1], 'github') });
-    }
+    if (!obj) return new Response('This paper could not be found.', { status: 404 });
+    res = new Response(obj.body, { headers: pdfHeaders(parts[1], 'r2', obj.size, obj.httpEtag) });
     context.waitUntil(cache.put(key, res.clone()));
   }
   return request.method === 'HEAD' ? new Response(null, { headers: res.headers }) : res;

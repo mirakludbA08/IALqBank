@@ -3,8 +3,8 @@
    localStorage; until they choose, the page follows the device setting. The
    round button in the bottom corner switches between the two. */
 
-/* The site's home is ialprep.com. It used to be mirakludba08.github.io/IALqBank, and it can also
-   be reached at www.ialprep.com or a Cloudflare pages.dev address. Each address keeps its own
+/* The site's home is ialprep.com. It can also be reached at www.ialprep.com or a Cloudflare
+   pages.dev address. Each address keeps its own
    saved progress, so an old address sends the visitor to the same page on ialprep.com and takes
    their progress (every "ialqb" key) along in the # part of the address. ialprep.com adds it to
    anything saved there already and puts the address back as it was. */
@@ -13,8 +13,8 @@
   const HOME = 'ialprep.com';
   const TAG = '#ialqb-move=';
   const host = location.hostname;
-  if (host === 'www.' + HOME || host === 'mirakludba08.github.io' || /\.pages\.dev$/.test(host)) {
-    const path = host === 'mirakludba08.github.io' ? location.pathname.replace(/^\/IALqBank(\/|$)/, '/') : location.pathname;
+  if (host === 'www.' + HOME || /\.pages\.dev$/.test(host)) {
+    const path = location.pathname;
     const saved = {};
     try {
       for (let i = 0; i < localStorage.length; i++) {
