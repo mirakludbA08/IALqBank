@@ -21,6 +21,10 @@
                                               full run; the list in data/ is left as it is
      KINDS=qp node build-bank-pdfs.mjs        only the questions PDFs (the mark scheme ones stay as
                                               they are in the list), after the question pictures change
+     SIX_ONLY=1 PREVIEW=1 node build-bank-pdfs.mjs
+                                              only the 6-marker PDFs: per Unit, every question part
+                                              worth 6 marks on its own (isSixer in js/topicbank.js);
+                                              the topic and Unit entries in the list stay as they are
    then upload, for example:
      gh release upload bank-physics D:/claude-scratch/ialqbank/bankpdf/physics/*.pdf --clobber */
 import fs from 'node:fs';
@@ -33,6 +37,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = process.env.OUT || 'D:/claude-scratch/ialqbank/bankpdf';
 const ONLY = process.env.ONLY || '';
 const KINDS = (process.env.KINDS || 'qp,ms').split(',');
+const SIX_ONLY = !!process.env.SIX_ONLY;
 const CHROME = process.env.CHROME || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -114,6 +119,7 @@ for (const subject of SUBJECTS) {
   // (Both keys are set here, in this order, so the list keeps its order: undefined is left out.)
   const keep = (entry, was) => ['qp', 'ms'].forEach((k) => { entry[k] = !KINDS.includes(k) && was && was[k] ? was[k] : undefined; });
   for (const [key, t] of topics) {
+    if (SIX_ONLY) { if (old.topics && old.topics[key]) manifest.topics[key] = old.topics[key]; continue; }
     if (ONLY && key.indexOf(ONLY) < 0) continue;
     const unit = (/^Unit (\S+)/.exec(t.unit) || [])[1];
     const heading = (unit ? 'Unit ' + unit + ', ' : '') + t.topic.replace(/^Topic \d+\s+/, '');
@@ -139,6 +145,7 @@ for (const subject of SUBJECTS) {
   });
   manifest.units = {};
   for (const [unitName, ids] of units) {
+    if (SIX_ONLY) { if (old.units && old.units[unitName]) manifest.units[unitName] = old.units[unitName]; continue; }
     if (ONLY && unitName.indexOf(ONLY) < 0) continue;
     const unit = (/^Unit (\S+)/.exec(unitName) || [])[1];
     const heading = unitName;
@@ -156,10 +163,35 @@ for (const subject of SUBJECTS) {
     }
     manifest.units[unitName] = entry;
   }
+  // One PDF per Unit of its 6-markers (question parts worth 6 marks on their own), by topic and year.
+  const sixes = new Map();
+  all.filter((it) => it.six).forEach((it) => {
+    if (!sixes.has(it.path[0])) sixes.set(it.path[0], []);
+    sixes.get(it.path[0]).push(it.id);
+  });
+  manifest.six = {};
+  for (const [unitName, ids] of sixes) {
+    if (ONLY && unitName.indexOf(ONLY) < 0) continue;
+    const unit = (/^Unit (\S+)/.exec(unitName) || [])[1];
+    const heading = (unit ? 'Unit ' + unit : unitName) + ', 6-markers';
+    const stem = slug(subject + '-' + (unit ? 'unit-' + unit : unitName) + '-6-markers');
+    const entry = { n: ids.length };
+    keep(entry, (old.six || {})[unitName]);
+    for (const kind of KINDS) {
+      const started = Date.now();
+      const uri = await makePdf(kind, ids, heading, 'topic-year');
+      const file = stem + (kind === 'qp' ? '-questions' : '-mark-scheme') + '.pdf';
+      fs.writeFileSync(path.join(outDir, file), Buffer.from(uri.slice(uri.indexOf(',') + 1), 'base64'));
+      const bytes = fs.statSync(path.join(outDir, file)).size;
+      entry[kind] = { file, bytes };
+      console.log(subject, file, ids.length + ' questions', (bytes / 1048576).toFixed(1) + ' MB', ((Date.now() - started) / 1000).toFixed(0) + ' s');
+    }
+    manifest.six[unitName] = entry;
+  }
   if (process.env.PREVIEW) {
     const prev = path.join(ROOT, 'bank-pdfs-preview', 'bank-' + subject);
     fs.mkdirSync(prev, { recursive: true });
-    for (const f of fs.readdirSync(outDir)) if (f.endsWith('.pdf')) fs.copyFileSync(path.join(outDir, f), path.join(prev, f));
+    for (const f of fs.readdirSync(outDir)) if (f.endsWith('.pdf') && (!SIX_ONLY || f.includes('-6-markers-'))) fs.copyFileSync(path.join(outDir, f), path.join(prev, f));
   }
   if (!ONLY) fs.writeFileSync(listFile, JSON.stringify(manifest, null, 1) + '\n');
   console.log(subject + ': ' + topics.size + ' topics, ' + units.size + ' units');

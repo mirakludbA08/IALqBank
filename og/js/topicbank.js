@@ -716,6 +716,8 @@
       if (state.marks === '2-4' && (m < 2 || m > 4)) return false;
       if (state.marks === '5-8' && (m < 5 || m > 8)) return false;
       if (state.marks === '9+' && m < 9) return false;
+      // 6-markers: one part worth 6 marks on its own; parts the bank joined (a+b) are left out.
+      if (state.marks === '6' && (m !== 6 || (it.bundle && it.bundle.length) || /\+/.test(it.part || ''))) return false;
     }
     if (state.show === 'todo' && done.has(it.id)) return false;
     if (state.show === 'done' && !done.has(it.id)) return false;

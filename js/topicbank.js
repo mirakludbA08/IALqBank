@@ -326,6 +326,10 @@
      build-bank-pdfs.mjs), so they open at once. data/bank-pdfs-<subject>.json lists them; the
      files are on the GitHub release bank-<subject> and open in the browser on ialprep.com. */
   let readyMade = null;
+  // A 6-marker: one part of a question worth 6 marks on its own (usually an extended explain or a
+  // longer calculation). Parts the bank joined together (a+b, part "b+c") are left out, even when
+  // they add up to 6.
+  const isSixer = (it) => it.marks === 6 && !(it.bundle && it.bundle.length) && !/\+/.test(it.part || '');
   const FILE_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9m0 0-3.6-3.6M10 12.5l3.6-3.6M4 16h12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const mb = (bytes) => (bytes / 1048576 < 0.95 ? Math.max(0.1, bytes / 1048576).toFixed(1) : Math.round(bytes / 1048576)) + ' MB';
   function readyHref(f) {
@@ -751,12 +755,23 @@
       }
       title.appendChild(sub);
       head.appendChild(title);
+      const six = readyMade.six && readyMade.six[u.name];
+      const wholes = el('div', 'pb-wholes');
       if (whole) {
         const wrap = el('div', 'pb-whole');
-        if (multi) wrap.appendChild(el('span', null, 'Whole unit'));
+        if (multi || six) wrap.appendChild(el('span', null, multi ? 'Whole unit' : 'All questions'));
         wrap.appendChild(pdfButtons(whole, 'in ' + u.name));
-        head.appendChild(wrap);
+        wholes.appendChild(wrap);
       }
+      // The Unit's 6-markers: every question part worth 6 marks on its own, in one PDF.
+      if (six) {
+        const wrap = el('div', 'pb-whole pb-six');
+        wrap.title = 'Every part of a question worth 6 marks on its own (' + six.n + ' in this unit)';
+        wrap.appendChild(el('span', null, '6-markers (' + six.n + ')'));
+        wrap.appendChild(pdfButtons(six, 'worth 6 marks in ' + u.name));
+        wholes.appendChild(wrap);
+      }
+      if (wholes.firstChild) head.appendChild(wholes);
       box.appendChild(head);
       const rows = [];
       if (multi) {
@@ -1099,6 +1114,7 @@
       if (state.marks === '2-4' && (m < 2 || m > 4)) return false;
       if (state.marks === '5-8' && (m < 5 || m > 8)) return false;
       if (state.marks === '9+' && m < 9) return false;
+      if (state.marks === '6' && !isSixer(it)) return false;
     }
     if (state.show === 'todo' && done.has(it.id)) return false;
     if (state.show === 'done' && !done.has(it.id)) return false;
@@ -1792,8 +1808,35 @@
     // A whole Unit (with several topics) has its own PDF, with a divider between the topics.
     const unitKey = keys.length === 1 ? keys[0] : null;
     if (!ready && readyMade && readyMade.units && unitKey && readyMade.units[unitKey]) { ready = readyMade.units[unitKey]; scope = 'unit'; }
-    box.hidden = !ready;
-    if (ready) {
+    // With the 6-markers filter on, the PDF of the chosen Unit's 6-markers instead; with no one
+    // Unit chosen, a pointer to the list of them on the prebuilt papers page.
+    let sixUnit = null;
+    if (state.marks === '6' && readyMade && readyMade.six && !mock && state.show !== 'due') {
+      const units = Array.from(new Set(keys.map((k) => k.split(' > ')[0])));
+      sixUnit = units.length === 1 && readyMade.six[units[0]] ? units[0] : '';
+      ready = sixUnit ? readyMade.six[sixUnit] : null;
+      scope = 'six';
+    }
+    box.hidden = !ready && sixUnit !== '';
+    if (sixUnit === '') {
+      const text = el('p', 'tb-topic-pdfs-text');
+      text.appendChild(el('strong', null, '6-marker papers: '));
+      text.append('each Unit’s 6-mark question parts in one PDF, with its mark scheme. Pick a Unit, or ');
+      const all = el('button', 'link-btn', 'see them all on the prebuilt papers page');
+      all.type = 'button';
+      all.addEventListener('click', () => setView('papers', 'push'));
+      text.append(all, '.');
+      box.appendChild(text);
+    } else if (ready && scope === 'six') {
+      const text = el('p', 'tb-topic-pdfs-text');
+      text.appendChild(el('strong', null, '6-marker paper: ' + sixUnit));
+      text.append(ready.n.toLocaleString() + ' six-mark question parts in one PDF, ready to open. ');
+      const all = el('button', 'link-btn', 'See all 6-marker papers');
+      all.type = 'button';
+      all.addEventListener('click', () => setView('papers', 'push'));
+      text.appendChild(all);
+      box.append(text, pdfButtons(ready, 'worth 6 marks in ' + sixUnit));
+    } else if (ready) {
       const name = nameOf(keys[0]);
       const text = el('p', 'tb-topic-pdfs-text');
       text.appendChild(el('strong', null, (scope === 'unit' ? 'Prebuilt paper for the whole unit: ' : 'Prebuilt topical paper: ') + topicName(name)));
@@ -2865,6 +2908,12 @@
       bs[j].focus();
       pickMarks(bs[j]);
     });
+    // ?marks=6 (from a link) opens the bank with only the 6-markers.
+    const marksAt = seg.querySelector('[data-v="' + (params.get('marks') || '').replace(/[^0-9+-]/g, '') + '"]');
+    if (marksAt && marksAt.dataset.v) {
+      seg.querySelectorAll('button').forEach((x) => { const on = x === marksAt; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; });
+      state.marks = marksAt.dataset.v;
+    }
     // The filter under the pointer or in focus describes itself under the filters.
     const info = $('#info');
     const describe = (row) => {
@@ -3902,7 +3951,7 @@
   }
 
   window.IALQB_BANK = {
-    ids: () => data.items.map((it) => ({ id: it.id, path: itemPath(it), ai: !!it.ai })),
+    ids: () => data.items.map((it) => ({ id: it.id, path: itemPath(it), ai: !!it.ai, six: isSixer(it) })),
     // lines: give the questions PDF lines to write on, as "Download QP" does.
     pdf: async (kind, ids, heading, group, lines) => {
       const items = sorted(ids.map((id) => byId.get(id)).filter(Boolean));
