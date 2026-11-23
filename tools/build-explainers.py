@@ -15,12 +15,27 @@ that opens the player, the others a quiet "Explainer video: in progress" line. A
 YouTube when data/explainers-youtube.json gives it a YouTube id ({"bio-6.7": "dQw4w9WgXcQ"}; such a
 video counts as ready even if it was never uploaded to R2), otherwise from R2 through
 functions/explainer/[[path]].js. Adding a video is: make it, upload it (R2 or YouTube), run this, push.
+
+An R2 video's entry also carries a version: its uploaded size in base 36. The player asks for
+explainer/<id>.mp4?v=<version> (and the cover with the same ?v=), and Cloudflare caches each address
+separately for a day, so a remade video (a new size) gets a new address and shows at once instead of
+the old cached copy.
 """
 import json
 import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def base36(n):
+    digits = '0123456789abcdefghijklmnopqrstuvwxyz'
+    s = ''
+    while True:
+        n, r = divmod(n, 36)
+        s = digits[r] + s
+        if not n:
+            return s
 
 
 def main():
@@ -31,12 +46,13 @@ def main():
     src = args[0]
     manifest = json.load(open(os.path.join(src, 'manifest.json'), encoding='utf-8'))
     out = os.path.join(src, 'out')
-    uploaded = set()
+    uploaded = {}             # id -> size of its last upload (the copy R2 holds now)
     log = os.path.join(out, '.r2-uploaded.tsv')
     if os.path.exists(log):
         for line in open(log, encoding='utf-8'):
             if line.strip():
-                uploaded.add(line.split('\t')[0])
+                pid, size = line.rstrip('\n').split('\t')[:2]
+                uploaded[pid] = int(size)
 
     yt = {}
     ytfile = os.path.join(ROOT, 'data', 'explainers-youtube.json')
@@ -57,10 +73,16 @@ def main():
                 secs = 1          # length unknown: still ready, the button just shows no time
             ready += 1
         page = p['page'][:-5] if p['page'].endswith('.html') else p['page']
-        entry = [pid, secs] + ([yt[pid]] if pid in yt else [])
+        if pid in yt:
+            entry = [pid, secs, yt[pid]]
+        elif is_ready:
+            size = os.path.getsize(os.path.join(out, pid + '.mp4')) if local else uploaded[pid]
+            entry = [pid, secs, '', base36(size)]
+        else:
+            entry = [pid, secs]
         pages.setdefault(page, {})[p['anchor']] = entry
 
-    data = {'_': 'Built by tools/build-explainers.py. [video id, seconds, YouTube id if any]; 0 seconds = in progress.',
+    data = {'_': 'Built by tools/build-explainers.py. [video id, seconds, YouTube id or "", version for ?v=]; 0 seconds = in progress.',
             'base': 'explainer/', 'pages': pages}
     dest = os.path.join(ROOT, 'data', 'explainers.json')
     with open(dest, 'w', encoding='utf-8', newline='\n') as f:

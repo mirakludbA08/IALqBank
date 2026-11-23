@@ -576,7 +576,9 @@
     }));
   }
   function explainerBlock(v, base, shown) {
-    const id = v[0], secs = v[1], yt = v[2];
+    // [id, seconds, YouTube id or "", version]: the version (the upload's size) goes on the R2
+    // addresses as ?v=, so a remade video is a new address Cloudflare has not cached yet.
+    const id = v[0], secs = v[1], yt = v[2], ver = v[3] ? '?v=' + encodeURIComponent(v[3]) : '';
     const box = el('div', 'sp-video' + (secs ? '' : ' is-wip'));
     if (!secs) {
       box.innerHTML = '<p class="sp-video-wip"><span class="sp-video-mark" aria-hidden="true"></span>Explainer video: in progress</p>';
@@ -657,8 +659,8 @@
       vid.controls = true;
       vid.playsInline = true;
       vid.preload = 'none';
-      vid.poster = new URL(base + id + '.jpg', ROOT).href;
-      vid.src = new URL(base + id + '.mp4', ROOT).href;
+      vid.poster = new URL(base + id + '.jpg' + ver, ROOT).href;
+      vid.src = new URL(base + id + '.mp4' + ver, ROOT).href;
       vid.setAttribute('aria-label', what);
       vid.addEventListener('play', () => { vid.playbackRate = videoRate(); });
       vid.addEventListener('ended', () => { if (autoNext()) goToVideo(neighbour(box, 1), true); });
