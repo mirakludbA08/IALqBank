@@ -73,6 +73,8 @@ def main():
             subject = next((p.lower() for p in parts if p.lower() in subjects), None)
             if subject and parts[-1] in kinds:
                 release = kinds[parts[-1]] + '-' + subject
+            elif subject and '6-marker PDFs' in parts:      # 6-marker PDFs/<Subject>/<Unit>/<file>
+                release = 'bank-' + subject
         if not release or not row.get('name', '').lower().endswith('.pdf'):
             continue
         key = release + '/' + row['name']
