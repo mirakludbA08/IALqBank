@@ -83,10 +83,18 @@
     link(s.label + ' study report', 'report?s=' + subject);
   }
 
-  // On ialprep.com a paper opens in the browser (functions/paper-pdf turns GitHub's download into
-  // a PDF to show); anywhere else, such as a local preview, it comes straight from GitHub.
-  const VIEW = location.hostname === 'ialprep.com' ? '/paper-pdf/' : RELEASES;
-  const url = (file) => VIEW + data.tag + '/' + encodeURIComponent(file.file);
+  // On ialprep.com, and in a local preview (tools/serve.py copies its rules), a paper opens through
+  // functions/paper-pdf: its Google Drive page when data/drive-pdfs.json lists it, else the PDF from
+  // R2. Anywhere else (a pages.dev preview) it goes to ialprep.com's copy of the function.
+  const LOCAL = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  const VIEW = location.hostname === 'ialprep.com' || LOCAL ? '/paper-pdf/' : RELEASES;
+  // A paper with a Google Drive copy (data/drive-pdfs.json, tools/build-drive-pdfs.py) links straight
+  // to its Drive page: an address without ".pdf", so download managers leave it to the browser.
+  let drive = {};
+  const url = (file) => {
+    const id = drive[data.tag + '/' + file.file];
+    return id ? 'https://drive.google.com/file/d/' + id + '/view' : VIEW + data.tag + '/' + encodeURIComponent(file.file);
+  };
   const newTab = (a) => { a.target = '_blank'; a.rel = 'noopener'; return a; };
   const size = (file) => (file.bytes ? ' (' + (file.bytes / 1048576).toFixed(1) + ' MB)' : '');
   const sessionKey = (p) => p.year + '-' + p.month;
@@ -327,9 +335,11 @@
   }
 
   buildHeading();
+  const driveList = fetch('data/drive-pdfs.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : {})).catch(() => ({}));   // no list: the papers open through /paper-pdf/
   fetch('data/papers-' + subject + '.json', { cache: 'no-cache' })   // always check for a newer list
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(init)
+    .then((json) => driveList.then((d) => { drive = d || {}; init(json); }))
     .catch((err) => {
       $('#loading').hidden = true;
       const s = $('#soon');

@@ -10,7 +10,26 @@
    an iPhone, Share > Save to Files). Each file is kept in Cloudflare's cache for a day. The
    question bank's links end in ?v=<the file's size>, which is part of the cache key, so a rebuilt
    PDF (a new size) is read fresh straight away. X-PDF-Source: r2 and X-PDF-Size are for checking;
-   a HEAD request that misses the cache asks the bucket for the file's size only. */
+   a HEAD request that misses the cache asks the bucket for the file's size only.
+
+   Google Drive first: a file listed in data/drive-pdfs.json ({"<release>/<file>": "<Drive file id>"},
+   built by tools/build-drive-pdfs.py from the shared Drive folder) is sent to its Drive page instead
+   (302 to drive.google.com/file/d/<id>/view), so every link on the site, and the links inside the
+   question bank's own PDFs, open the Drive copy. A file not in the list is still served from R2. */
+
+// The Drive list is read once per worker from the site's own copy (env.ASSETS), so the function needs
+// no build step to see a new list; if it cannot be read, every file comes from R2 as before.
+let DRIVE = null;
+async function driveList(env, url) {
+  if (DRIVE) return DRIVE;
+  try {
+    const r = env && env.ASSETS ? await env.ASSETS.fetch(new URL('/data/drive-pdfs.json', url)) : null;
+    DRIVE = r && r.ok ? await r.json() : {};
+  } catch (e) {
+    DRIVE = {};
+  }
+  return DRIVE;
+}
 
 // The past papers, and the question bank's ready-made topic PDFs (tools/notes/build-bank-pdfs.mjs).
 const RELEASES = new Set(['papers-physics', 'papers-chemistry', 'papers-biology', 'papers-maths',
@@ -36,6 +55,15 @@ export async function onRequest(context) {
   const parts = Array.isArray(params.path) ? params.path : [];
   if (parts.length !== 2 || !RELEASES.has(parts[0]) || !FILE.test(parts[1])) return new Response('Not found', { status: 404 });
   const name = parts[0] + '/' + parts[1];
+  const drive = await driveList(env, request.url);
+  const driveId = Object.prototype.hasOwnProperty.call(drive, name) ? drive[name] : null;
+  if (driveId && /^[A-Za-z0-9_-]{10,}$/.test(driveId)) {
+    return new Response(null, { status: 302, headers: {
+      'Location': 'https://drive.google.com/file/d/' + driveId + '/view',
+      'Cache-Control': 'public, max-age=3600',
+      'X-PDF-Source': 'drive'
+    } });
+  }
   const bucket = env && env.PDFS;
 
   const url = new URL(request.url);

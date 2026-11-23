@@ -10,12 +10,14 @@ without ".html" work in a local preview:
 - /pages/ serves pages/index.html, /pages redirects to /pages/, /pages/index.html to /pages/;
 - /pages/Motion/ redirects to /pages/Motion;
 - an address with no file gets 404.html with status 404;
-- /paper-pdf/<release>/<file>.pdf (a Cloudflare Pages Function on the live site, reading the PDFs
-  from Cloudflare R2) redirects to the same address on ialprep.com;
+- /paper-pdf/<release>/<file>.pdf (a Cloudflare Pages Function on the live site) redirects to the
+  file's Google Drive page when data/drive-pdfs.json lists it, else to the same address on
+  ialprep.com (served from Cloudflare R2);
 - the "200" rules in _redirects serve another folder's files (/og/img/... from img/), and a missing
   page under /og/ gets og/404.html.
 """
 import http.server
+import json
 import os
 import sys
 import urllib.parse
@@ -71,7 +73,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self.serve_file('404.html', 404)
 
         if path.startswith('/paper-pdf/'):
-            return self.redirect(PAPER_PDF + path[len('/paper-pdf/'):], 302)
+            # As the live function: a file in data/drive-pdfs.json opens on Google Drive, the rest on ialprep.com (R2).
+            key = path[len('/paper-pdf/'):]
+            try:
+                with open(os.path.join(ROOT, 'data', 'drive-pdfs.json'), encoding='utf-8') as f:
+                    drive_id = json.load(f).get(key)
+            except (OSError, ValueError):
+                drive_id = None
+            if drive_id:
+                return self.redirect('https://drive.google.com/file/d/' + drive_id + '/view', 302)
+            return self.redirect(PAPER_PDF + key, 302)
 
         # _redirects: a "200" rule serves another path's file at this address, as Cloudflare does.
         for src, dest in REWRITES:

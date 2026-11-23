@@ -330,13 +330,22 @@
   // longer calculation). Parts the bank joined together (a+b, part "b+c") are left out, even when
   // they add up to 6.
   const isSixer = (it) => it.marks === 6 && !(it.bundle && it.bundle.length) && !/\+/.test(it.part || '');
+  // PDFs with a Google Drive copy (data/drive-pdfs.json, "<release>/<file>" -> Drive id) link straight
+  // to their Drive page: an address without ".pdf", so download managers leave it to the browser.
+  let driveIds = {};
+  const driveHref = (key) => (driveIds[key] ? 'https://drive.google.com/file/d/' + driveIds[key] + '/view' : null);
   const FILE_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9m0 0-3.6-3.6M10 12.5l3.6-3.6M4 16h12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const mb = (bytes) => (bytes / 1048576 < 0.95 ? Math.max(0.1, bytes / 1048576).toFixed(1) : Math.round(bytes / 1048576)) + ' MB';
   function readyHref(f) {
-    // On this computer (127.0.0.1 / localhost) the PDFs are read from bank-pdfs-preview/, where
-    // build-bank-pdfs.mjs --preview puts a copy, so they can be looked at before they are uploaded.
+    // On ialprep.com and in a local preview (tools/serve.py copies its rules) the PDFs open through
+    // functions/paper-pdf: the Google Drive copy (data/drive-pdfs.json), else R2. Add ?pdfpreview=1
+    // to a local address to read them from bank-pdfs-preview/ instead, where build-bank-pdfs.mjs
+    // --preview puts fresh copies to look at before they are uploaded.
     const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
-    const base = local ? 'bank-pdfs-preview/' : (location.hostname === 'ialprep.com' ? '/paper-pdf/' : RELEASES);
+    const preview = local && /[?&]pdfpreview=1\b/.test(location.search);
+    const drive = !preview && driveHref(readyMade.tag + '/' + f.file);
+    if (drive) return drive;
+    const base = preview ? 'bank-pdfs-preview/' : (location.hostname === 'ialprep.com' || local ? '/paper-pdf/' : RELEASES);
     // The file's size is on the link, so a rebuilt PDF has a new address: browsers and the
     // site's PDF cache (functions/paper-pdf) fetch it again instead of keeping the old one a day.
     return base + readyMade.tag + '/' + encodeURIComponent(f.file) + (f.bytes ? '?v=' + f.bytes : '');
@@ -3904,7 +3913,7 @@
           // "May", the papers list "Jun".
           const hit = paperIndex && (paperIndex.get(it.paper) || paperIndex.get(it.paper.replace(/_May(\d{4})$/, '_Jun$1')));
           const full = hit && hit.paper.ms
-            ? { t: 'Full mark scheme: ' + paperLabel(it) + ' (' + it.unit + ')', o: { pt: 9.5, color: '#0044cc', url: PAPER_VIEW + hit.tag + '/' + hit.paper.ms.file } }
+            ? { t: 'Full mark scheme: ' + paperLabel(it) + ' (' + it.unit + ')', o: { pt: 9.5, color: '#0044cc', url: driveHref(hit.tag + '/' + hit.paper.ms.file) || PAPER_VIEW + hit.tag + '/' + hit.paper.ms.file } }
             : it.msf ? { t: 'Full mark scheme: ' + it.msf.split('/').pop(), o: { pt: 9.5, color: '#5b6573' } } : null;
           if (pic) {
             // The heading, the mark scheme and the lines under it (whose it is, the link to the whole
@@ -4143,8 +4152,9 @@
   Promise.all([getJson('data/' + subject + '.json'), getJson('data/ai-' + subject + '.json').catch(() => null),
     getJson('data/bank-pdfs-' + subject + '.json').catch(() => null), getJson('data/ms-' + subject + '.json').catch(() => null),
     getJson('data/specnames-' + subject + '.json').catch(() => null), getJson('data/answerlines-' + subject + '.json').catch(() => null),
-    subject === 'maths' ? getJson('data/subspec-maths.json').catch(() => null) : null])
-    .then(([bank, ai, ready, msi, names, lines, subs]) => init(bank, ai, ready, msi, names, lines, subs))
+    subject === 'maths' ? getJson('data/subspec-maths.json').catch(() => null) : null,
+    getJson('data/drive-pdfs.json').catch(() => null)])
+    .then(([bank, ai, ready, msi, names, lines, subs, drive]) => { driveIds = drive || {}; init(bank, ai, ready, msi, names, lines, subs); })
     .catch((err) => {
       $('#loading').hidden = true;
       const s = $('#soon');

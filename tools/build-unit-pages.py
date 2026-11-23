@@ -38,6 +38,12 @@ from adsense_head import TAG as AD_TAG  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 SITE = 'https://ialprep.com/'
+# Google Drive copies of the papers ("<release>/<file>" -> Drive id, tools/build-drive-pdfs.py).
+try:
+    with open(os.path.join(ROOT, 'data', 'drive-pdfs.json'), encoding='utf-8') as _f:
+        DRIVE = json.load(_f)
+except (OSError, ValueError):
+    DRIVE = {}
 
 SUBJECTS = {
     'physics': {'label': 'Physics', 'prefix': 'WPH1', 'quals': 'International AS (XPH11) and International A Level (YPH11)'},
@@ -506,8 +512,13 @@ def unit_page(u, v):
                 f = p.get(kind)
                 if f and f.get('file'):
                     size = (' <small class="up-size">%.1f MB</small>' % (f['bytes'] / 1048576)) if f.get('bytes') else ''
-                    cells.append('<td><a class="ctl-btn up-pdf" href="/paper-pdf/%s/%s" rel="nofollow" target="_blank">PDF<span class="up-sr"> of the %s %s</span>%s</a></td>' % (
-                        e(s.release), e(urllib.parse.quote(f['file'])), e(label), e(word.lower()), size))
+                    # The Google Drive copy when there is one (data/drive-pdfs.json): an address without
+                    # ".pdf", so download managers leave it to the browser; else functions/paper-pdf.
+                    drive_id = DRIVE.get(s.release + '/' + f['file'])
+                    href = ('https://drive.google.com/file/d/%s/view' % drive_id) if drive_id else \
+                        '/paper-pdf/%s/%s' % (s.release, urllib.parse.quote(f['file']))
+                    cells.append('<td><a class="ctl-btn up-pdf" href="%s" rel="nofollow" target="_blank">PDF<span class="up-sr"> of the %s %s</span>%s</a></td>' % (
+                        e(href), e(label), e(word.lower()), size))
                 else:
                     cells.append('<td class="up-none">Not available</td>')
             b.append('                    <tr><th scope="row">%s</th>%s</tr>\n' % (e(label), ''.join(cells)))
