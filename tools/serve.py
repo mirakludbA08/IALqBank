@@ -14,16 +14,28 @@ without ".html" work in a local preview:
   file's Google Drive page when data/drive-pdfs.json lists it, else to the same address on
   ialprep.com (served from Cloudflare R2);
 - the "200" rules in _redirects serve another folder's files (/og/img/... from img/), and a missing
-  page under /og/ gets og/404.html.
+  page under /og/ gets og/404.html;
+- /explainer/<id>.mp4 and its cover /explainer/<id>.jpg (a Pages Function on the live site, reading
+  them from R2) come straight from the video maker's out/ folder (EXPLAINERS_OUT, or the usual
+  places below), the video with byte ranges so the player can seek; one that is not there redirects
+  to ialprep.com.
 """
 import http.server
 import json
 import os
+import re
 import sys
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAPER_PDF = 'https://ialprep.com/paper-pdf/'
+EXPLAINER = 'https://ialprep.com/explainer/'
+EXPLAINERS_OUT = next((d for d in [
+    os.environ.get('EXPLAINERS_OUT', ''),
+    os.path.join(ROOT, '..', 'IALqBank_D', 'explainers', 'out'),
+    os.path.join(ROOT, '..', 'IALqBank_Move', 'IALqBank_D', 'explainers', 'out'),
+    'D:/IALqBank_D/explainers/out',
+] if d and os.path.isdir(d)), None)
 
 
 def read_rewrites():
@@ -65,6 +77,45 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if self.command != 'HEAD':
             self.wfile.write(body)
 
+    def serve_video(self, full):
+        """An mp4 with byte ranges (206), as the live site's /explainer/ function gives it."""
+        size = os.path.getsize(full)
+        start, end = 0, size - 1
+        m = re.fullmatch(r'bytes=(\d*)-(\d*)', self.headers.get('Range', '') or '')
+        if m and (m.group(1) or m.group(2)):
+            if m.group(1):
+                start = int(m.group(1))
+                end = min(int(m.group(2)), size - 1) if m.group(2) else size - 1
+            else:
+                start = max(0, size - int(m.group(2)))
+            if start > end:
+                self.send_response(416)
+                self.send_header('Content-Range', 'bytes */%d' % size)
+                self.end_headers()
+                return
+            self.send_response(206)
+            self.send_header('Content-Range', 'bytes %d-%d/%d' % (start, end, size))
+        else:
+            self.send_response(200)
+        self.send_header('Content-Type', 'video/mp4')
+        self.send_header('Accept-Ranges', 'bytes')
+        self.send_header('Content-Length', str(end - start + 1))
+        self.end_headers()
+        if self.command == 'HEAD':
+            return
+        with open(full, 'rb') as f:
+            f.seek(start)
+            left = end - start + 1
+            try:
+                while left > 0:
+                    chunk = f.read(min(1 << 20, left))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    left -= len(chunk)
+            except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
+                pass      # the player moved on (seeking closes the old request)
+
     def route(self):
         parts = urllib.parse.urlsplit(self.path)
         path = urllib.parse.unquote(parts.path)
@@ -83,6 +134,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if drive_id:
                 return self.redirect('https://drive.google.com/file/d/' + drive_id + '/view', 302)
             return self.redirect(PAPER_PDF + key, 302)
+
+        if path.startswith('/explainer/'):
+            name = path[len('/explainer/'):]
+            local = EXPLAINERS_OUT and os.path.join(EXPLAINERS_OUT, name)
+            if re.fullmatch(r'[a-z]+-[A-Za-z0-9.-]+\.mp4', name) and local and os.path.isfile(local):
+                return self.serve_video(local)
+            if re.fullmatch(r'[a-z]+-[A-Za-z0-9.-]+\.jpg', name) and local and os.path.isfile(local):
+                with open(local, 'rb') as f:      # the video's cover picture
+                    body = f.read()
+                self.send_response(200)
+                self.send_header('Content-Type', 'image/jpeg')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                if self.command != 'HEAD':
+                    self.wfile.write(body)
+                return
+            return self.redirect(EXPLAINER + name, 302)
 
         # _redirects: a "200" rule serves another path's file at this address, as Cloudflare does.
         for src, dest in REWRITES:

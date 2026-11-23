@@ -427,6 +427,7 @@
     if (oldToc) oldToc.remove();
     buildSectionMenu(heads);
     addQuestionLinks(heads);
+    addExplainers(heads);
 
     const i = flat.indexOf(current);
     const prev = flat[i - 1];
@@ -483,6 +484,239 @@
         });
       })
       .catch(() => { /* no counts: the headings stay as they are */ });
+  }
+
+  /* ---------- Each spec point's explainer video ----------
+     data/explainers.json (tools/build-explainers.py) lists every spec point's video by page and
+     heading id. A finished one shows its player under the heading straight away, with a bar above
+     it: "Hide the explainer 1:53" (folds the player away and pauses it; "Show the explainer" brings
+     it back) and the speed, 0.5x to 2x (remembered in ialqb_video_rate, for every video). The player
+     shows the video's cover picture (explainer/<id>.jpg, its title card) and loads nothing more until
+     play is pressed, so a page with fifteen of them stays light. The video comes from R2 at
+     /explainer/<id>.mp4 (functions/explainer), or from YouTube when the entry carries a YouTube id
+     (the cover is then YouTube's, and the YouTube player only loads on the first press).
+     A spec point whose video is still being made gets a quiet "Explainer video: in progress" line;
+     it becomes the player as soon as the file says the video is ready. */
+  const PLAY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
+  const RATES = [0.5, 1, 1.5, 2];
+  const clock = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  function videoRate() {
+    let r = 1;
+    try { r = parseFloat(localStorage.getItem('ialqb_video_rate')) || 1; } catch (e) { /* storage blocked */ }
+    return RATES.indexOf(r) >= 0 ? r : 1;
+  }
+  function ytCommand(frame, func, args) {
+    const f = frame && frame.querySelector('iframe');
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*');
+  }
+  // One speed for every explainer on the page: pressing a speed on any of them sets them all.
+  function setVideoRate(rate) {
+    try { localStorage.setItem('ialqb_video_rate', String(rate)); } catch (e) { /* storage blocked */ }
+    document.querySelectorAll('.sp-video').forEach((box) => {
+      box.querySelectorAll('.sp-video-speed button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.rate === rate)));
+      const vid = box.querySelector('video');
+      if (vid) vid.playbackRate = rate;
+      ytCommand(box.querySelector('.sp-video-frame'), 'setPlaybackRate', [rate]);
+    });
+  }
+  /* Previous / next video and auto-next. The videos run in order through a unit: down this page,
+     then on to the unit's next topic page (the sidebar's order, NOTES_SITE), skipping spec points
+     whose video is not made yet. Auto-next (ialqb_video_auto, on unless '0') plays the next one when
+     a video ends, scrolling to it, and stops after the unit's last video. Going to another page
+     leaves a note in sessionStorage so that page scrolls to the video (and plays it if the browser
+     allows; otherwise its cover waits for a press). */
+  const SKIP_ICON = (dir) => '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (dir > 0
+    ? 'M3.5 3.2v9.6L10.4 8zM11.2 3.2h1.8v9.6h-1.8z' : 'M12.5 3.2v9.6L5.6 8zM3 3.2h1.8v9.6H3z') + '" fill="currentColor"/></svg>';
+  let explainerPages = null;   // data/explainers.json "pages", once loaded
+  const notesKey = (file) => (window.NOTES_DIR || 'pages/') + file.replace(/\.html$/, '');
+  function autoNext() {
+    try { return localStorage.getItem('ialqb_video_auto') !== '0'; } catch (e) { return true; }
+  }
+  function setAutoNext(on) {
+    try { localStorage.setItem('ialqb_video_auto', on ? '1' : '0'); } catch (e) { /* storage blocked */ }
+    document.querySelectorAll('.sp-video-auto').forEach((b) => b.setAttribute('aria-pressed', String(on)));
+  }
+  const readyBoxes = () => Array.from(document.querySelectorAll('.sp-video:not(.is-wip)'));
+  // The video before (dir -1) or after (+1) this one in its unit: { box } on this page,
+  // { href, anchor } on another topic page of the same unit, or null at the unit's ends.
+  function neighbour(box, dir) {
+    const boxes = readyBoxes();
+    const i = boxes.indexOf(box);
+    if (i >= 0 && boxes[i + dir]) return { box: boxes[i + dir] };
+    if (!current || !explainerPages) return null;
+    for (let j = flat.indexOf(current) + dir; flat[j] && flat[j].group === current.group; j += dir) {
+      const p = explainerPages[notesKey(flat[j].file)] || {};
+      const ready = Object.keys(p).filter((a) => p[a][1] > 0);
+      if (ready.length) return { href: href(flat[j].file), anchor: dir > 0 ? ready[0] : ready[ready.length - 1] };
+    }
+    return null;
+  }
+  function playBox(box, play) {
+    if (box.classList.contains('is-hidden')) box.querySelector('.sp-video-toggle').click();
+    const head = box.previousElementSibling || box;
+    const smooth = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    window.scrollTo({ top: head.getBoundingClientRect().top + window.scrollY - 84, behavior: smooth ? 'smooth' : 'auto' });
+    const vid = box.querySelector('video');
+    if (play && vid) vid.play().catch(() => { /* the browser wants a press first: the cover waits */ });
+  }
+  function goToVideo(n, play) {
+    if (!n) return;
+    readyBoxes().forEach((b) => {
+      const vid = b.querySelector('video');
+      if (vid && !vid.paused) vid.pause();
+      ytCommand(b.querySelector('.sp-video-frame'), 'pauseVideo');
+    });
+    if (n.box) return playBox(n.box, play);
+    try { sessionStorage.setItem('ialqb_video_go', JSON.stringify({ anchor: n.anchor, play: !!play })); } catch (e) { /* storage blocked */ }
+    location.href = n.href + '#' + n.anchor;
+  }
+  function refreshVideoNav() {
+    readyBoxes().forEach((box) => box.querySelectorAll('.sp-video-skip').forEach((b) => {
+      b.disabled = !neighbour(box, +b.dataset.dir);
+    }));
+  }
+  function explainerBlock(v, base, shown) {
+    const id = v[0], secs = v[1], yt = v[2];
+    const box = el('div', 'sp-video' + (secs ? '' : ' is-wip'));
+    if (!secs) {
+      box.innerHTML = '<p class="sp-video-wip"><span class="sp-video-mark" aria-hidden="true"></span>Explainer video: in progress</p>';
+      return box;
+    }
+    const time = secs > 1 ? clock(secs) : '';
+    const what = 'Explainer video: spec point ' + shown;
+    const bar = el('div', 'sp-video-bar');
+    const btn = el('button', 'sp-video-toggle',
+      '<span class="sp-video-play">' + PLAY_ICON + '</span><span class="sp-video-label">Hide the explainer</span>' +
+      (time ? '<span class="sp-video-time">' + time + '</span>' : ''));
+    btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'true');
+    const speed = el('div', 'sp-video-speed', '<span class="sp-video-speed-name">Speed</span><div class="ctl-seg"></div>');
+    speed.setAttribute('role', 'group');
+    speed.setAttribute('aria-label', 'Playback speed');
+    const rate = videoRate();
+    RATES.forEach((r) => {
+      const b = el('button');
+      b.type = 'button';
+      b.dataset.rate = String(r);
+      b.textContent = r + '×';
+      b.setAttribute('aria-pressed', String(r === rate));
+      b.setAttribute('aria-label', r + ' times speed');
+      b.addEventListener('click', () => setVideoRate(r));
+      speed.lastChild.appendChild(b);
+    });
+    // Previous, next and auto-next, beside the speed.
+    const nav = el('div', 'sp-video-nav');
+    nav.setAttribute('role', 'group');
+    nav.setAttribute('aria-label', 'Other videos in this unit');
+    [[-1, 'Previous video'], [1, 'Next video']].forEach(([dir, label]) => {
+      const b = el('button', 'sp-video-skip', SKIP_ICON(dir));
+      b.type = 'button';
+      b.dataset.dir = String(dir);
+      b.title = label;
+      b.setAttribute('aria-label', label);
+      b.addEventListener('click', () => goToVideo(neighbour(box, dir), true));
+      nav.appendChild(b);
+    });
+    const autoSeg = el('div', 'ctl-seg');
+    const auto = el('button', 'sp-video-auto', 'Auto-next');
+    auto.type = 'button';
+    auto.title = 'Play the next video in this unit when this one ends';
+    auto.setAttribute('aria-pressed', String(autoNext()));
+    auto.addEventListener('click', () => setAutoNext(auto.getAttribute('aria-pressed') !== 'true'));
+    autoSeg.appendChild(auto);
+    nav.appendChild(autoSeg);
+    const controls = el('div', 'sp-video-controls');
+    controls.appendChild(nav);
+    controls.appendChild(speed);
+    bar.appendChild(btn);
+    bar.appendChild(controls);
+    box.appendChild(bar);
+
+    const frame = el('div', 'sp-video-frame');
+    const frameId = 'spv-' + id.replace(/[^A-Za-z0-9-]/g, '-');
+    frame.id = frameId;
+    btn.setAttribute('aria-controls', frameId);
+    if (yt) {
+      // YouTube: its cover and a play button until pressed, then the YouTube player (speed by its API).
+      const cover = el('button', 'sp-video-cover', '<span class="sp-video-bigplay">' + PLAY_ICON + '</span>');
+      cover.type = 'button';
+      cover.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + encodeURIComponent(yt) + '/hqdefault.jpg")';
+      cover.setAttribute('aria-label', 'Play the ' + what.toLowerCase());
+      cover.addEventListener('click', () => {
+        const f = el('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0&enablejsapi=1';
+        f.title = what;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        f.addEventListener('load', () => setTimeout(() => ytCommand(frame, 'setPlaybackRate', [videoRate()]), 400));
+        frame.replaceChildren(f);
+      });
+      frame.appendChild(cover);
+    } else {
+      const vid = el('video');
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.preload = 'none';
+      vid.poster = new URL(base + id + '.jpg', ROOT).href;
+      vid.src = new URL(base + id + '.mp4', ROOT).href;
+      vid.setAttribute('aria-label', what);
+      vid.addEventListener('play', () => { vid.playbackRate = videoRate(); });
+      vid.addEventListener('ended', () => { if (autoNext()) goToVideo(neighbour(box, 1), true); });
+      // The player's own menu can change the speed too: keep the buttons in step.
+      vid.addEventListener('ratechange', () => {
+        if (RATES.indexOf(vid.playbackRate) >= 0 && vid.playbackRate !== videoRate()) setVideoRate(vid.playbackRate);
+      });
+      frame.appendChild(vid);
+    }
+    box.appendChild(frame);
+
+    btn.addEventListener('click', () => {
+      const open = frame.hidden;
+      frame.hidden = !open;
+      controls.hidden = !open;
+      box.classList.toggle('is-hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('.sp-video-label').textContent = open ? 'Hide the explainer' : 'Show the explainer';
+      if (!open) {
+        const vid = frame.querySelector('video');
+        if (vid) vid.pause();
+        ytCommand(frame, 'pauseVideo');
+      }
+    });
+    return box;
+  }
+  function addExplainers(heads) {
+    const spec = heads.filter((h) => h.id && h.querySelector(':scope > .spec-badge'));
+    if (!spec.length || location.protocol === 'file:') return;   // the PDF builder opens files
+    // This page as data/explainers.json names it: its path from the site root, without ".html".
+    const page = decodeURIComponent(location.pathname).slice(decodeURIComponent(ROOT.pathname).length).replace(/\.html$/, '');
+    fetch(new URL('data/explainers.json', ROOT).href, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const here = data && data.pages && data.pages[page];
+        if (!here) return;
+        if (!document.querySelector('link[href*="css/explainer.css"]')) {
+          const css = el('link');
+          css.rel = 'stylesheet';
+          css.href = new URL('css/explainer.css?v=20261123-v3', ROOT).href;
+          document.head.appendChild(css);
+        }
+        explainerPages = data.pages;
+        spec.forEach((h) => {
+          const v = here[h.id];
+          const after = h.nextElementSibling;
+          if (!v || (after && after.classList.contains('sp-video'))) return;
+          h.insertAdjacentElement('afterend', explainerBlock(v, data.base || 'explainer/', specCode(h.querySelector(':scope > .spec-badge'))));
+        });
+        refreshVideoNav();
+        // Arrived from the previous or next topic page's video buttons (or auto-next): go to that video.
+        let go = null;
+        try { go = JSON.parse(sessionStorage.getItem('ialqb_video_go') || 'null'); sessionStorage.removeItem('ialqb_video_go'); } catch (e) { /* storage blocked */ }
+        const target = go && document.getElementById(go.anchor);
+        const box = target && target.nextElementSibling;
+        if (box && box.classList.contains('sp-video') && !box.classList.contains('is-wip')) setTimeout(() => playBox(box, go.play), 300);
+      })
+      .catch(() => { /* no list: no video blocks */ });
   }
 
   /* ---------- A whole unit's notes as one PDF ----------

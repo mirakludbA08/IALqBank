@@ -1,0 +1,127 @@
+/* Explainer videos under the notes' spec point headings (js/script.js explainerBlock, list in
+   data/explainers.json). Loaded by script.js only on pages that have them.
+   A bar, then the player: the bar holds a squared hairline button in the notes' own style
+   ("Hide the explainer 1:53", no pill, sentence case, a small play tile in the subject colour) and
+   the speed buttons (the site's .ctl-seg). The player takes the content column's full width, like
+   a table or figure, so the video's small text stays readable. A video still being made shows one
+   quiet grey line instead. */
+.is-notes .sp-video { margin: -4px 0 26px; }
+.is-notes .sp-video-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.is-notes .sp-video-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 40px;
+  padding: 6px 15px 5px 7px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 600 15px/1.2 var(--f-text);
+  letter-spacing: normal;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.is-notes .sp-video-toggle:hover { border-color: var(--accent); background: var(--field); }
+.is-notes .sp-video-toggle:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.is-notes .sp-video-play {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: var(--field-2);
+  color: var(--ink);
+}
+.is-notes .sp-video-play svg { width: 13px; height: 13px; margin-left: 1px; }
+/* Folded away: the play tile turns to the subject colour, inviting a press. */
+.is-notes .sp-video.is-hidden .sp-video-play { background: var(--accent); color: var(--accent-ink); }
+.is-notes .sp-video-time { color: var(--ink-3); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* Right of the bar: previous / next / auto-next, then the speed. */
+.is-notes .sp-video-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.is-notes .sp-video-controls[hidden] { display: none; }
+.is-notes .sp-video-nav { display: flex; align-items: center; gap: 4px; }
+.is-notes .sp-video-skip {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.is-notes .sp-video-skip svg { width: 14px; height: 14px; }
+.is-notes .sp-video-skip:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.is-notes .sp-video-skip:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.is-notes .sp-video-skip:disabled { opacity: 0.35; cursor: default; }
+.is-notes .sp-video-nav .ctl-seg { margin-left: 6px; }
+.is-notes .sp-video-nav .ctl-seg > button { min-height: 32px; padding: 5px 11px 4px; }
+@media (pointer: coarse) { .is-notes .sp-video-skip { width: 44px; height: 44px; } }
+.is-notes .sp-video-speed { display: flex; align-items: center; gap: 10px; }
+.is-notes .sp-video-speed[hidden] { display: none; }
+.is-notes .sp-video-speed-name { color: var(--ink-3); font: 400 14px/1.2 var(--f-text); }
+.is-notes .sp-video-speed .ctl-seg > button { min-width: 50px; min-height: 32px; padding: 5px 8px 4px; }
+
+.is-notes .sp-video-frame {
+  position: relative;
+  margin-top: 12px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--line);
+}
+.is-notes .sp-video-frame[hidden] { display: none; }
+.is-notes .sp-video-frame video,
+.is-notes .sp-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* YouTube: the cover with a play button until pressed. */
+.is-notes .sp-video-cover {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000 center / cover no-repeat;
+  cursor: pointer;
+}
+.is-notes .sp-video-bigplay {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease;
+}
+.is-notes .sp-video-cover:hover .sp-video-bigplay { transform: scale(1.06); }
+.is-notes .sp-video-bigplay svg { width: 30px; height: 30px; margin-left: 3px; }
+
+.is-notes .sp-video-wip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--ink-3);
+  font: 400 14.5px/1.4 var(--f-text);
+}
+.is-notes .sp-video-mark {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--ink-3);
+  border-radius: 2px;
+}
+@media print {
+  .is-notes .sp-video { display: none; }
+}
