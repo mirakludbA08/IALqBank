@@ -528,6 +528,8 @@
   const SKIP_ICON = (dir) => '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (dir > 0
     ? 'M3.5 3.2v9.6L10.4 8zM11.2 3.2h1.8v9.6h-1.8z' : 'M12.5 3.2v9.6L5.6 8zM3 3.2h1.8v9.6H3z') + '" fill="currentColor"/></svg>';
   let explainerPages = null;   // data/explainers.json "pages", once loaded
+  let explainerPage = '';      // this page as both lists name it ("notes/chemistry/11-kinetics")
+  const unitVideos = {};       // data/unit-videos.json's units by key ("chem-4")
   const notesKey = (file) => (window.NOTES_DIR || 'pages/') + file.replace(/\.html$/, '');
   function autoNext() {
     try { return localStorage.getItem('ialqb_video_auto') !== '0'; } catch (e) { return true; }
@@ -537,10 +539,22 @@
     document.querySelectorAll('.sp-video-auto').forEach((b) => b.setAttribute('aria-pressed', String(on)));
   }
   const readyBoxes = () => Array.from(document.querySelectorAll('.sp-video:not(.is-wip)'));
+  // A unit video's chapters follow the unit video's own order: the chapter before or after, here or
+  // on another topic page (the intro has no spec point, so the first chapter has nothing before it).
+  function unitNeighbour(box, dir) {
+    const u = unitVideos[box.dataset.unit];
+    const c = u && u.chapters[+box.dataset.chapter + dir];
+    if (!c || !c[3] || !c[4]) return null;
+    if (c[3] !== explainerPage) return { href: new URL(c[3], ROOT).href, anchor: c[4] };
+    const head = document.getElementById(c[4]);
+    const b = head && head.nextElementSibling;
+    return b && b.classList.contains('sp-video') && !b.classList.contains('is-wip') ? { box: b } : null;
+  }
   // The video before (dir -1) or after (+1) this one in its unit: { box } on this page,
   // { href, anchor } on another topic page of the same unit, or null at the unit's ends.
   function neighbour(box, dir) {
-    const boxes = readyBoxes();
+    if (box.dataset.unit) return unitNeighbour(box, dir);
+    const boxes = readyBoxes().filter((b) => !b.dataset.unit);
     const i = boxes.indexOf(box);
     if (i >= 0 && boxes[i + dir]) return { box: boxes[i + dir] };
     if (!current || !explainerPages) return null;
@@ -575,20 +589,36 @@
       b.disabled = !neighbour(box, +b.dataset.dir);
     }));
   }
-  function explainerBlock(v, base, shown) {
+  /* A unit video's chapter (data/unit-videos.json) gets the same block, built from
+     unitChapter(): its cover is the chapter card, it plays the chapter's file from the chapter's
+     start and stops at its end (or, with auto-next, goes on to the next chapter's block, as an
+     explainer goes on to the next video). Seeking outside the chapter in the player lets the
+     video play on freely. "Whole unit" opens videos.html at this chapter. */
+  function unitChapter(u, i) {
+    const c = u.chapters[i], f = u.files[c[5]];
+    return { unit: u, i: i, code: c[0], file: f[0], start: c[6], end: c[7], v: [c[9], Math.max(1, Math.round(c[7] - c[6])), '', f[2]] };
+  }
+  function explainerBlock(v, base, shown, chap) {
     // [id, seconds, YouTube id or "", version]: the version (the upload's size) goes on the R2
     // addresses as ?v=, so a remade video is a new address Cloudflare has not cached yet.
     const id = v[0], secs = v[1], yt = v[2], ver = v[3] ? '?v=' + encodeURIComponent(v[3]) : '';
     const box = el('div', 'sp-video' + (secs ? '' : ' is-wip'));
     if (!secs) {
-      box.innerHTML = '<p class="sp-video-wip"><span class="sp-video-mark" aria-hidden="true"></span>Explainer video: in progress</p>';
+      box.innerHTML = '<p class="sp-video-wip"><span class="sp-video-mark" aria-hidden="true"></span>' +
+        (SUBJECT === 'chemistry' ? 'Unit video' : 'Explainer video') + ': in progress</p>';
       return box;
     }
+    const noun = chap ? 'video' : 'explainer';
+    if (chap) {
+      box.dataset.unit = chap.unit.key;
+      box.dataset.chapter = String(chap.i);
+    }
     const time = secs > 1 ? clock(secs) : '';
-    const what = 'Explainer video: spec point ' + shown;
+    const what = chap ? chap.unit.subject.replace(/^./, (s) => s.toUpperCase()) + ' ' + chap.unit.unit + ' video: spec point ' + shown
+      : 'Explainer video: spec point ' + shown;
     const bar = el('div', 'sp-video-bar');
     const btn = el('button', 'sp-video-toggle',
-      '<span class="sp-video-play">' + PLAY_ICON + '</span><span class="sp-video-label">Hide the explainer</span>' +
+      '<span class="sp-video-play">' + PLAY_ICON + '</span><span class="sp-video-label">Hide the ' + noun + '</span>' +
       (time ? '<span class="sp-video-time">' + time + '</span>' : ''));
     btn.type = 'button';
     btn.setAttribute('aria-expanded', 'true');
@@ -630,12 +660,18 @@
     const controls = el('div', 'sp-video-controls');
     controls.appendChild(nav);
     controls.appendChild(speed);
+    if (chap) {
+      const whole = el('a', 'sp-video-unit', 'Whole unit');
+      whole.href = new URL('videos?u=' + encodeURIComponent(chap.unit.key) + '&c=' + encodeURIComponent(chap.code), ROOT).href;
+      whole.title = 'The whole ' + chap.unit.unit + ' video, from this spec point, with every chapter listed';
+      controls.appendChild(whole);
+    }
     bar.appendChild(btn);
     bar.appendChild(controls);
     box.appendChild(bar);
 
     const frame = el('div', 'sp-video-frame');
-    const frameId = 'spv-' + id.replace(/[^A-Za-z0-9-]/g, '-');
+    const frameId = 'spv-' + id.replace(/[^A-Za-z0-9-]/g, '-') + (chap ? '-u' : '');
     frame.id = frameId;
     btn.setAttribute('aria-controls', frameId);
     if (yt) {
@@ -660,10 +696,30 @@
       vid.playsInline = true;
       vid.preload = 'none';
       vid.poster = new URL(base + id + '.jpg' + ver, ROOT).href;
-      vid.src = new URL(base + id + '.mp4' + ver, ROOT).href;
+      // A chapter: its file from the chapter's start (#t= is where the browser begins).
+      vid.src = new URL(base + (chap ? chap.file : id) + '.mp4' + ver, ROOT).href + (chap ? '#t=' + chap.start : '');
       vid.setAttribute('aria-label', what);
       vid.addEventListener('play', () => { vid.playbackRate = videoRate(); });
       vid.addEventListener('ended', () => { if (autoNext()) goToVideo(neighbour(box, 1), true); });
+      if (chap) {
+        let free = false, own = false, last = 0;
+        const toStart = () => { own = true; vid.currentTime = chap.start; };
+        vid.addEventListener('play', () => {
+          if (!free && (vid.currentTime < chap.start - 0.5 || vid.currentTime >= chap.end - 0.3)) toStart();
+        });
+        vid.addEventListener('seeked', () => {
+          if (own) { own = false; return; }
+          free = vid.currentTime < chap.start - 0.5 || vid.currentTime > chap.end;
+        });
+        vid.addEventListener('timeupdate', () => {
+          const t = vid.currentTime;
+          if (!free && last < chap.end - 0.15 && t >= chap.end - 0.15 && t - chap.end < 3) {
+            vid.pause();
+            if (autoNext()) goToVideo(neighbour(box, 1), true);
+          }
+          last = t;
+        });
+      }
       // The player's own menu can change the speed too: keep the buttons in step.
       vid.addEventListener('ratechange', () => {
         if (RATES.indexOf(vid.playbackRate) >= 0 && vid.playbackRate !== videoRate()) setVideoRate(vid.playbackRate);
@@ -678,7 +734,7 @@
       controls.hidden = !open;
       box.classList.toggle('is-hidden', !open);
       btn.setAttribute('aria-expanded', String(open));
-      btn.querySelector('.sp-video-label').textContent = open ? 'Hide the explainer' : 'Show the explainer';
+      btn.querySelector('.sp-video-label').textContent = (open ? 'Hide the ' : 'Show the ') + noun;
       if (!open) {
         const vid = frame.querySelector('video');
         if (vid) vid.pause();
@@ -692,23 +748,33 @@
     if (!spec.length || location.protocol === 'file:') return;   // the PDF builder opens files
     // This page as data/explainers.json names it: its path from the site root, without ".html".
     const page = decodeURIComponent(location.pathname).slice(decodeURIComponent(ROOT.pathname).length).replace(/\.html$/, '');
-    fetch(new URL('data/explainers.json', ROOT).href, { cache: 'no-cache' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        const here = data && data.pages && data.pages[page];
-        if (!here) return;
+    explainerPage = page;
+    const getJson = (file) => fetch(new URL(file, ROOT).href, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    Promise.all([getJson('data/explainers.json'), getJson('data/unit-videos.json')])
+      .then(([data, uv]) => {
+        const here = (data && data.pages && data.pages[page]) || {};
+        // This page's spec points that are a unit video's chapter: heading id -> unitChapter().
+        const chapters = {};
+        ((uv && uv.units) || []).forEach((u) => {
+          unitVideos[u.key] = u;
+          u.chapters.forEach((c, i) => { if (c[3] === page && c[4]) chapters[c[4]] = unitChapter(u, i); });
+        });
+        if (!Object.keys(here).length && !Object.keys(chapters).length) return;
         if (!document.querySelector('link[href*="css/explainer.css"]')) {
           const css = el('link');
           css.rel = 'stylesheet';
-          css.href = new URL('css/explainer.css?v=20261123-v3', ROOT).href;
+          css.href = new URL('css/explainer.css?v=20261202-u1', ROOT).href;
           document.head.appendChild(css);
         }
-        explainerPages = data.pages;
+        explainerPages = (data && data.pages) || {};
         spec.forEach((h) => {
-          const v = here[h.id];
+          const chap = chapters[h.id];
+          const v = chap ? chap.v : here[h.id];
           const after = h.nextElementSibling;
           if (!v || (after && after.classList.contains('sp-video'))) return;
-          h.insertAdjacentElement('afterend', explainerBlock(v, data.base || 'explainer/', specCode(h.querySelector(':scope > .spec-badge'))));
+          const base = chap ? uv.base || 'explainer/' : data.base || 'explainer/';
+          h.insertAdjacentElement('afterend', explainerBlock(v, base, specCode(h.querySelector(':scope > .spec-badge')), chap));
         });
         refreshVideoNav();
         // Arrived from the previous or next topic page's video buttons (or auto-next): go to that video.

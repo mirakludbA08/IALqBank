@@ -26,6 +26,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UNIT_VIDEO_SUBJECTS = {'chemistry'}      # subjects whose spec point videos gave way to unit videos
 
 
 def base36(n):
@@ -62,6 +63,12 @@ def main():
     pages, ready = {}, 0
     for p in manifest:
         pid = p['id']
+        # Chemistry's spec point videos were taken down for the long unit videos (the owner's call,
+        # 2026-12-02): its points show "in progress" here, and js/script.js puts a unit video's chapter
+        # under every spec point it covers (data/unit-videos.json, tools/build-unit-videos.py).
+        if p['subject'] in UNIT_VIDEO_SUBJECTS:
+            pages.setdefault(p['page'].removesuffix('.html'), {})[p['anchor']] = [pid, 0]
+            continue
         made = os.path.exists(os.path.join(out, pid + '.mp4'))
         is_ready = (made and (local or pid in uploaded)) or pid in yt
         secs = 0

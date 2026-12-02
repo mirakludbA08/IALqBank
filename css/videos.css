@@ -1,0 +1,122 @@
+/* IAL Prep — the unit videos page (videos.html, js/videos.js). Builds on css/control.css and the
+   planner's page frame (css/planner.css .pl-main, .pl-bar, .pl-head). The player on the left, the
+   unit's spec points on the right (stacked on a phone); the subject colour comes from the unit. */
+
+.uv-app { margin-top: 26px; }
+.uv-app[hidden] { display: none; }
+
+/* The units: squared hairline choices, the chosen one outlined in the subject colour. */
+.uv-units { display: flex; flex-wrap: wrap; gap: 8px; }
+.uv-unit {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 14px 9px;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.uv-unit:hover { border-color: var(--line-3); }
+.uv-unit[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.uv-unit-n { font: 700 16px/1.2 var(--f-display); }
+.uv-unit-t { color: var(--ink-2); font: 400 14px/1.3 var(--f-text); }
+
+.uv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  gap: 22px;
+  margin-top: 18px;
+  align-items: start;
+}
+.uv-stage { position: sticky; top: 76px; min-width: 0; }
+.uv-frame { aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); }
+.uv-frame video { display: block; width: 100%; height: 100%; }
+
+.uv-now { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-top: 14px; }
+.uv-now-t { margin: 0; font: 700 clamp(18px, 1.6vw, 22px)/1.25 var(--f-display); }
+.uv-now-code { color: var(--accent); }
+.uv-now-notes,
+.uv-more a { color: var(--ink-2); font-size: 14px; text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; }
+.uv-now-notes:hover { color: var(--ink); text-decoration-color: currentColor; }
+.uv-now-notes[hidden] { display: none; }
+
+/* Previous / next / auto-next and the speed, as under a notes page's video. */
+.uv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-top: 12px; }
+.uv-nav { display: flex; align-items: center; gap: 4px; }
+.uv-skip {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.uv-skip svg { width: 14px; height: 14px; }
+.uv-skip:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.uv-skip:disabled { opacity: 0.35; cursor: default; }
+.uv-nav .ctl-seg { margin-left: 6px; }
+.uv-nav .ctl-seg > button { min-height: 32px; padding: 5px 11px 4px; }
+.uv-speed { display: flex; align-items: center; gap: 10px; }
+.uv-speed-name { color: var(--ink-3); font: 400 14px/1.2 var(--f-text); }
+.uv-speed .ctl-seg > button { min-width: 50px; min-height: 32px; padding: 5px 8px 4px; }
+@media (pointer: coarse) { .uv-skip { width: 44px; height: 44px; } }
+
+/* The spec points: grouped by topic, a row each (where it starts, the code, the title). */
+.uv-list-col { min-width: 0; background: var(--panel); border: 1px solid var(--line); }
+.uv-list-head { display: grid; gap: 10px; padding: 14px 14px 12px; border-bottom: 1px solid var(--line); }
+.uv-find { min-height: 40px; padding: 8px 11px 7px; font-size: 15px; }
+.uv-list {
+  position: relative;      /* the rows' offsetTop counts from the list (js/videos.js keepInView) */
+  max-height: calc(100vh - 230px);
+  min-height: 320px;
+  margin: 0;
+  padding: 4px 0 10px;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+.uv-topic { padding: 0; }
+.uv-topic[hidden] { display: none; }
+.uv-topic-t { margin: 0; padding: 14px 14px 6px; color: var(--ink-2); font: 700 13.5px/1.3 var(--f-display); }
+.uv-rows { margin: 0; padding: 0; list-style: none; }
+.uv-rows > li[hidden] { display: none; }
+.uv-row {
+  display: grid;
+  grid-template-columns: 58px 42px minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  padding: 7px 14px 6px 11px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font: 400 14.5px/1.35 var(--f-text);
+  cursor: pointer;
+}
+.uv-row:hover { background: var(--field); }
+.uv-row:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.uv-row[aria-current] { border-left-color: var(--accent); background: var(--field); }
+.uv-row-at { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.uv-row-code { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.uv-row[aria-current] .uv-row-code { color: var(--accent); }
+.uv-none { margin: 0; padding: 14px; color: var(--ink-3); }
+.uv-none[hidden] { display: none; }
+.uv-more { margin: 22px 0 0; color: var(--ink-3); font-size: 14.5px; }
+
+@media (max-width: 900px) {
+  .uv-grid { grid-template-columns: minmax(0, 1fr); }
+  .uv-stage { position: static; }
+  .uv-list { max-height: 60vh; }
+}
+@media (max-width: 560px) {
+  .uv-row { grid-template-columns: 52px 40px minmax(0, 1fr); padding-left: 9px; padding-right: 10px; font-size: 14px; }
+}

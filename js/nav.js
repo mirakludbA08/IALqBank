@@ -12,6 +12,8 @@
   const SITE = window.IALQB_SITE;
   if (!SITE) return;
   const ORDER = ['physics', 'chemistry', 'biology', 'maths'];
+  // Subjects with a unit video on videos.html, and the unit it opens at (add one as each goes live).
+  const UNIT_VIDEOS = { chemistry: 'chem-4' };
   const src = document.currentScript && document.currentScript.src;
   const ROOT = src ? new URL('../', src) : new URL('./', location.href);
   // Links use the address ialprep.com serves a page at (/questions, /pages/, /pages/Motion), so
@@ -235,7 +237,11 @@
       item(link(key + '/'), 'Units at a glance'),
       item(link('papers.html?s=' + key), 'Past papers'),
       item(link('report.html?s=' + key), 'Study report')
-    ].concat(practical);
+    ];
+    // The unit videos page (videos.html), for subjects that have a unit video so far.
+    const unitVideo = UNIT_VIDEOS[key];
+    if (unitVideo) more.push(item(link('videos.html?u=' + unitVideo), 'Unit videos'));
+    more.push(...practical);
     cols.appendChild(column('site-nav-' + key + '-more', 'Papers and more', more));
     box.appendChild(cols);
 
