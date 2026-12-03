@@ -60,13 +60,22 @@ def main():
     if os.path.exists(ytfile):
         yt = {k: v for k, v in json.load(open(ytfile, encoding='utf-8')).items() if not k.startswith('_')}
 
+    # Spec points a unit video covers (data/unit-videos.json: run tools/build-unit-videos.py first).
+    # Their old spec point videos come off the site and R2 when the unit video goes up (the owner's
+    # rule, 2026-12-03), so they are listed as "in progress" like chemistry's.
+    covered = set()
+    uvfile = os.path.join(ROOT, 'data', 'unit-videos.json')
+    if os.path.exists(uvfile):
+        for u in json.load(open(uvfile, encoding='utf-8')).get('units', []):
+            covered.update((c[3], c[4]) for c in u['chapters'] if c[3] and c[4])
+
     pages, ready = {}, 0
     for p in manifest:
         pid = p['id']
         # Chemistry's spec point videos were taken down for the long unit videos (the owner's call,
         # 2026-12-02): its points show "in progress" here, and js/script.js puts a unit video's chapter
         # under every spec point it covers (data/unit-videos.json, tools/build-unit-videos.py).
-        if p['subject'] in UNIT_VIDEO_SUBJECTS:
+        if p['subject'] in UNIT_VIDEO_SUBJECTS or (p['page'].removesuffix('.html'), p['anchor']) in covered:
             pages.setdefault(p['page'].removesuffix('.html'), {})[p['anchor']] = [pid, 0]
             continue
         made = os.path.exists(os.path.join(out, pid + '.mp4'))

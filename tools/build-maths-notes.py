@@ -188,7 +188,7 @@ def head(title, desc, canonical):
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../js/theme.js?v={v}"></script>
     <script src="../../js/motion.js?v=20261114-d5"></script>
-    <script src="../../js/nav.js?v=20261202-u1" defer></script>
+    <script src="../../js/nav.js?v=20261203-u1" defer></script>
 <script src="../../js/control.js?v={v}" defer></script>
 {ad}
 </head>
