@@ -29,6 +29,13 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORDER = {'physics': 0, 'chemistry': 1, 'biology': 2, 'maths': 3}
+# Maths units in the site's own order (maths/index.html), not alphabetical.
+MATHS = ['P1', 'P2', 'P3', 'P4', 'FP1', 'FP2', 'M1', 'M2', 'S1', 'S2', 'D1']
+
+
+def unit_rank(unit):
+    code = unit.split()[-1]
+    return (MATHS.index(code) if code in MATHS else len(MATHS), unit)
 
 
 def base36(n):
@@ -73,7 +80,7 @@ def main():
         units.append({'key': u['key'], 'subject': u['subject'], 'unit': u['unit'], 'name': u['name'], 'files': files,
                       'chapters': [[c['code'], c['title'], c['topic'], c.get('page', ''), c.get('anchor', ''),
                                     c['file'], c['start'], c['end'], c['at'], c['cover']] for c in u['chapters']]})
-    units.sort(key=lambda u: (ORDER.get(u['subject'], 9), u['unit']))
+    units.sort(key=lambda u: (ORDER.get(u['subject'], 9), unit_rank(u['unit'])))
 
     data = {'_': 'Built by tools/build-unit-videos.py. files: [name, seconds, version]; chapters: [code, title, topic, '
                  'page, heading id, file, start, end, at (in the whole unit), cover].',

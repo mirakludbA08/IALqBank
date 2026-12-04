@@ -13,7 +13,7 @@
   if (!SITE) return;
   const ORDER = ['physics', 'chemistry', 'biology', 'maths'];
   // Subjects with a unit video on videos.html, and the unit it opens at (add one as each goes live).
-  const UNIT_VIDEOS = { physics: 'phys-1', chemistry: 'chem-4', biology: 'biol-4', maths: 'math-P1' };
+  const UNIT_VIDEOS = { physics: 'phys-1', chemistry: 'chem-1', biology: 'biol-1', maths: 'math-P1' };
   const src = document.currentScript && document.currentScript.src;
   const ROOT = src ? new URL('../', src) : new URL('./', location.href);
   // Links use the address ialprep.com serves a page at (/questions, /pages/, /pages/Motion), so
