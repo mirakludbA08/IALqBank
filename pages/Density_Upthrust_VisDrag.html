@@ -18,11 +18,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/control.css?v=20261120-c1">
-    <link rel="stylesheet" href="../css/styles.css?v=20261120-c1">
+    <link rel="stylesheet" href="../css/styles.css?v=20261205-w1">
     <link rel="stylesheet" href="../css/nav.css?v=20261120-c1">
     <script src="../js/sitemap.js?v=20261117-m1"></script>
     <script src="../js/notes-physics.js?v=20261114-d5"></script>
-    <script src="../js/script.js?v=20261202-u1" defer></script>
+    <script src="../js/script.js?v=20261205-w1" defer></script>
     <script src="../js/sim.js?v=20261120-c1" defer></script>
     <script src="../js/topics/density_upthrust_visdrag.js?v=20261105-2" defer></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -235,60 +235,60 @@
         <div class="mcq">
             <p class="mcq-q">A block floats in water (density 1000 kg m⁻³) with three-quarters of its volume below the surface. What is the density of the block?</p>
             <div class="mcq-options">
-                <button>250 kg m⁻³</button>
+                <button data-why="Uses the fraction above the surface, one quarter; the fraction submerged, three-quarters, equals block density ÷ water density.">250 kg m⁻³</button>
                 <button data-correct>750 kg m⁻³</button>
-                <button>1000 kg m⁻³</button>
-                <button>1333 kg m⁻³</button>
+                <button data-why="A block as dense as water would float completely submerged; this one has a quarter above the surface, so it is less dense.">1000 kg m⁻³</button>
+                <button data-why="Divides the wrong way (1000 ÷ 0.75); a floating object cannot be denser than the liquid it floats in.">1333 kg m⁻³</button>
             </div>
             <div class="mcq-why"><p>For a floating object \(V_\text{sub}/V = \rho_\text{obj}/\rho_\text{f}\), so \(\rho_\text{obj} = 0.75 \times 1000 = 750\ \text{kg m}^{-3}\). 1333 comes from dividing the wrong way round; a floating object can't be denser than the liquid.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A steel ball is fully submerged in water and then lowered deeper. What happens to the upthrust on it?</p>
             <div class="mcq-options">
-                <button>It increases, because the pressure is greater deeper down.</button>
-                <button>It decreases, because there is more water above the ball pushing down.</button>
+                <button data-why="The pressure is greater on both the top and the bottom of the ball, so the pressure difference, and the upthrust, stays the same.">It increases, because the pressure is greater deeper down.</button>
+                <button data-why="The extra water above is matched by extra pressure below; upthrust equals the weight of water displaced, which does not change.">It decreases, because there is more water above the ball pushing down.</button>
                 <button data-correct>It stays the same, because the volume of water displaced is unchanged.</button>
-                <button>It is zero, because steel is denser than water.</button>
+                <button data-why="Every submerged object feels an upthrust equal to the weight of fluid displaced; for steel it is less than the weight, so the ball sinks.">It is zero, because steel is denser than water.</button>
             </div>
             <div class="mcq-why"><p>Upthrust is the weight of fluid displaced, and a fully submerged ball always displaces its own volume. The pressure is bigger on both its top and its bottom, but the <i>difference</i> between them stays the same. A sinking object still feels upthrust; it just isn't enough to balance its weight.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">Which of these is a correct unit for viscosity?</p>
             <div class="mcq-options">
-                <button>N m s⁻¹</button>
-                <button>kg m s⁻¹</button>
+                <button data-why="N m s⁻¹ is J s⁻¹, the watt; from η = F/6πrv the unit is N ÷ (m × m s⁻¹) = N s m⁻².">N m s⁻¹</button>
+                <button data-why="Kg m s⁻¹ is the unit of momentum; viscosity is in N s m⁻², which works out as kg m⁻¹ s⁻¹.">kg m s⁻¹</button>
                 <button data-correct>kg m⁻¹ s⁻¹</button>
-                <button>N m⁻¹</button>
+                <button data-why="N m⁻¹ is the unit of a spring constant; η = F/6πrv has an extra speed in the denominator, giving N s m⁻².">N m⁻¹</button>
             </div>
             <div class="mcq-why"><p>\(\eta = F/6\pi r v\) has units N/(m × m s⁻¹) = N s m⁻² = Pa s. Writing N as kg m s⁻² gives kg m s⁻² × s × m⁻² = kg m⁻¹ s⁻¹.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">Two steel balls fall through the same glycerol. Ball Q has twice the radius of ball P. Stokes' law applies to both. What is the ratio (terminal velocity of Q) / (terminal velocity of P)?</p>
             <div class="mcq-options">
-                <button>2</button>
+                <button data-why="Treats terminal velocity as proportional to r; weight minus upthrust goes as r³ and drag as rv, so v ∝ r², giving 4.">2</button>
                 <button data-correct>4</button>
-                <button>8</button>
-                <button>1, because all objects fall at the same rate</button>
+                <button data-why="Scales the weight by r³ but forgets that the drag also grows with r, so v ∝ r³/r = r², giving 4 rather than 8.">8</button>
+                <button data-why="Equal falling rates apply only with no drag and no upthrust; in glycerol v ∝ r², so the larger ball falls 4 times faster.">1, because all objects fall at the same rate</button>
             </div>
             <div class="mcq-why"><p>\(v_\text{t} \propto r^2\). Doubling \(r\) makes the weight minus upthrust 8 times bigger (it goes as \(r^3\)), but the drag at a given speed only doubles (it goes as \(r\)), so the speed must be 4 times bigger for the forces to balance. "Everything falls at the same rate" is only true with no drag and no upthrust.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">The glycerol in a falling-ball experiment warms up from 18 °C to 25 °C during the lesson. What happens to the terminal velocity of a ball bearing?</p>
             <div class="mcq-options">
-                <button>It decreases, because warm liquids are more viscous.</button>
+                <button data-why="Liquids become less viscous as they warm, not more; a lower η gives a higher terminal velocity, since v ∝ 1/η.">It decreases, because warm liquids are more viscous.</button>
                 <button data-correct>It increases, because the viscosity of the glycerol decreases.</button>
-                <button>It stays the same, because the densities have not changed.</button>
-                <button>It increases, because the upthrust on the ball decreases a lot.</button>
+                <button data-why="Terminal velocity also depends on viscosity, which falls noticeably as glycerol warms, so v increases.">It stays the same, because the densities have not changed.</button>
+                <button data-why="Glycerol&#x27;s density, and so the upthrust, changes very little; the large effect is the drop in viscosity.">It increases, because the upthrust on the ball decreases a lot.</button>
             </div>
             <div class="mcq-why"><p>The viscosity of a liquid falls as its temperature rises, and \(v_\text{t} \propto 1/\eta\). The density of glycerol does fall very slightly when it warms, but that effect is tiny compared with the large drop in viscosity.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A small sphere is falling through oil at its terminal velocity. Which statement is correct?</p>
             <div class="mcq-options">
-                <button>The viscous drag equals the weight of the sphere.</button>
-                <button>The resultant force is downwards but too small to notice.</button>
+                <button data-why="Leaves out the upthrust; at terminal velocity drag and upthrust together balance the weight, so drag = W − U.">The viscous drag equals the weight of the sphere.</button>
+                <button data-why="At terminal velocity the velocity is constant, so the acceleration and the resultant force are exactly zero.">The resultant force is downwards but too small to notice.</button>
                 <button data-correct>The viscous drag equals the weight minus the upthrust.</button>
-                <button>The upthrust equals the weight of the sphere.</button>
+                <button data-why="If the upthrust equalled the weight, the sphere would float or hang still; the drag supplies the rest of the upward force.">The upthrust equals the weight of the sphere.</button>
             </div>
             <div class="mcq-why"><p>At terminal velocity the resultant force is exactly zero: \(W = U + F\), so \(F = W - U\). If the upthrust equalled the weight, the sphere would not be falling at all.</p></div>
         </div>

@@ -180,11 +180,11 @@ def head(title, desc, canonical):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/control.css?v=20261120-c1">
-<link rel="stylesheet" href="../../css/styles.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
 <link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
 <script src="../../js/sitemap.js?v=20261117-m1"></script>
 <script src="../../js/notes-maths.js?v={v}"></script>
-<script src="../../js/script.js?v=20261202-u1" defer></script>
+<script src="../../js/script.js?v=20261205-w1" defer></script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../js/theme.js?v={v}"></script>
     <script src="../../js/motion.js?v=20261114-d5"></script>

@@ -18,11 +18,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/control.css?v=20261120-c1">
-    <link rel="stylesheet" href="../css/styles.css?v=20261120-c1">
+    <link rel="stylesheet" href="../css/styles.css?v=20261205-w1">
     <link rel="stylesheet" href="../css/nav.css?v=20261120-c1">
     <script src="../js/sitemap.js?v=20261117-m1"></script>
     <script src="../js/notes-physics.js?v=20261114-d5"></script>
-    <script src="../js/script.js?v=20261202-u1" defer></script>
+    <script src="../js/script.js?v=20261205-w1" defer></script>
     <script src="../js/sim.js?v=20261120-c1" defer></script>
     <script src="../js/topics/capacitors.js?v=20261105-2" defer></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -210,60 +210,60 @@
         <div class="mcq">
             <p class="mcq-q">A charged capacitor discharges through a resistor. What fraction of its original charge is left after a time 2RC?</p>
             <div class="mcq-options">
-                <button>0.25</button>
-                <button>0.37</button>
+                <button data-why="This is the fraction left after two half-lives; the half-life is 0.69RC, shorter than RC, so two time constants leave e⁻² = 0.14.">0.25</button>
+                <button data-why="This is e⁻¹, the fraction left after one time constant; after 2RC it is e⁻² = 0.37² ≈ 0.14.">0.37</button>
                 <button data-correct>0.14</button>
-                <button>0.63</button>
+                <button data-why="This is 1 − e⁻¹, the fraction of the charge lost after one time constant, not the fraction left after two.">0.63</button>
             </div>
             <div class="mcq-why"><p>\(Q/Q_0 = e^{-2} = 0.135\). Each time constant multiplies the charge by 0.37, so two of them give \(0.37^2 \approx 0.14\). 0.25 would be two <b>half-lives</b>, and a half-life is shorter than \(RC\).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">The p.d. across a capacitor is doubled. What happens to the energy stored?</p>
             <div class="mcq-options">
-                <button>It stays the same</button>
-                <button>It doubles</button>
+                <button data-why="The capacitance is fixed, so a larger p.d. stores more charge and more energy: W = ½CV² rises with V.">It stays the same</button>
+                <button data-why="Assumes the charge stays the same in W = ½QV; doubling V also doubles Q, so the energy goes up by 2 × 2 = 4.">It doubles</button>
                 <button data-correct>It increases by a factor of 4</button>
-                <button>It halves</button>
+                <button data-why="Energy rises with p.d., not falls; W = ½CV² with C fixed, so doubling V quadruples the energy.">It halves</button>
             </div>
             <div class="mcq-why"><p>\(W = \tfrac12 CV^2\) and \(C\) is fixed, so \(W \propto V^2\). Doubling \(V\) also doubles \(Q\), and \(W = \tfrac12 QV\) gives the same factor of 4.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">Which of these is equivalent to the unit of the time constant, Ω × F?</p>
             <div class="mcq-options">
-                <button>A s⁻¹</button>
+                <button data-why="A s⁻¹ is a rate of change of current; Ω × F = (V A⁻¹)(C V⁻¹) = C A⁻¹, and since C = A s this is s.">A s⁻¹</button>
                 <button data-correct>s</button>
-                <button>C V</button>
-                <button>J s⁻¹</button>
+                <button data-why="C V equals the joule, the unit of QV and so of energy; a time constant must come out in seconds.">C V</button>
+                <button data-why="J s⁻¹ is the watt, a unit of power; RC is a time, and its unit reduces to C A⁻¹ = s.">J s⁻¹</button>
             </div>
             <div class="mcq-why"><p>\(\Omega = \text{V A}^{-1}\) and \(\text{F} = \text{C V}^{-1}\), so \(\Omega\,\text{F} = \text{C A}^{-1} = \text{(A s) A}^{-1} = \text{s}\).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">An uncharged capacitor is connected in series with a resistor and a battery. At the instant the switch is closed, which statement is correct?</p>
             <div class="mcq-options">
-                <button>The current is zero because the capacitor has no charge.</button>
+                <button data-why="Zero charge means zero p.d. across the capacitor, not zero current; the whole e.m.f. is across the resistor, so the current is largest.">The current is zero because the capacitor has no charge.</button>
                 <button data-correct>The current is at its maximum, V₀/R.</button>
-                <button>The p.d. across the capacitor is V₀.</button>
-                <button>The p.d. across the resistor is zero.</button>
+                <button data-why="The capacitor has no charge yet, so V = Q/C = 0; its p.d. reaches V₀ only when it is fully charged.">The p.d. across the capacitor is V₀.</button>
+                <button data-why="With no p.d. across the uncharged capacitor, the whole e.m.f. V₀ is across the resistor at that instant.">The p.d. across the resistor is zero.</button>
             </div>
             <div class="mcq-why"><p>With no charge on it, the capacitor has no p.d. across it, so the whole e.m.f. is across the resistor. The current is \(V_0/R\), its largest value. It falls as \(V_C\) builds up.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A student plots ln I against t for a capacitor discharging through a resistor. What is the gradient of the line?</p>
             <div class="mcq-options">
-                <button>−RC</button>
-                <button>ln I₀</button>
+                <button data-why="Takes the time constant instead of its reciprocal; in ln I = ln I₀ − t/RC the coefficient of t is −1/RC.">−RC</button>
+                <button data-why="Ln I₀ is the y-intercept, the value of ln I when t = 0, not the gradient of the line.">ln I₀</button>
                 <button data-correct>−1/RC</button>
-                <button>1/RC</button>
+                <button data-why="Misses the minus sign: the current falls during discharge, so ln I decreases with t and the gradient is negative.">1/RC</button>
             </div>
             <div class="mcq-why"><p>\(\ln I = \ln I_0 - t/RC\) has the form \(y = c + mx\) with \(m = -1/RC\). The intercept is \(\ln I_0\).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A capacitor is charged to a fixed p.d. and discharged through a resistor. The resistor is replaced with one of half the resistance and the experiment is repeated. Which statement is correct?</p>
             <div class="mcq-options">
-                <button>The initial current halves and the total charge that flows doubles.</button>
-                <button>The time constant doubles.</button>
+                <button data-why="I₀ = V₀/R, so halving R doubles the initial current; the total charge that flows is Q₀ = CV₀, which does not depend on R.">The initial current halves and the total charge that flows doubles.</button>
+                <button data-why="The time constant is RC, so halving R halves it and the discharge becomes twice as fast.">The time constant doubles.</button>
                 <button data-correct>The initial current doubles and the total charge that flows is unchanged.</button>
-                <button>The energy dissipated in the resistor halves.</button>
+                <button data-why="All the stored energy, ½CV₀², is still dissipated in the resistor; a smaller R only transfers it more quickly.">The energy dissipated in the resistor halves.</button>
             </div>
             <div class="mcq-why"><p>\(I_0 = V_0/R\) doubles and \(RC\) halves, so the discharge is twice as fast. But the capacitor started with the same \(Q_0 = CV_0\) and energy \(\tfrac12 CV_0^2\), and all of it still flows through the resistor (the area under the \(I\)–\(t\) graph is unchanged).</p></div>
         </div>

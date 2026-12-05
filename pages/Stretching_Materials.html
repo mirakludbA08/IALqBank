@@ -18,11 +18,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/control.css?v=20261120-c1">
-    <link rel="stylesheet" href="../css/styles.css?v=20261120-c1">
+    <link rel="stylesheet" href="../css/styles.css?v=20261205-w1">
     <link rel="stylesheet" href="../css/nav.css?v=20261120-c1">
     <script src="../js/sitemap.js?v=20261117-m1"></script>
     <script src="../js/notes-physics.js?v=20261114-d5"></script>
-    <script src="../js/script.js?v=20261202-u1" defer></script>
+    <script src="../js/script.js?v=20261205-w1" defer></script>
     <script src="../js/sim.js?v=20261120-c1" defer></script>
     <script src="../js/topics/stretching_materials.js?v=20261105-3" defer></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -294,20 +294,20 @@
         <div class="mcq">
             <p class="mcq-q">Wires P and Q are made of the same metal. P is twice as long as Q and has twice the diameter. The same force is applied to each, within the limit of proportionality. What is (extension of P) / (extension of Q)?</p>
             <div class="mcq-options">
-                <button>4</button>
-                <button>1</button>
+                <button data-why="A thicker wire stretches less, not more; the area is four times bigger, which divides the extension by 4, giving 2/4 = 0.5.">4</button>
+                <button data-why="Treats area as proportional to diameter so that the factors of 2 cancel; area depends on d², so it is four times bigger.">1</button>
                 <button data-correct>0.5</button>
-                <button>0.25</button>
+                <button data-why="Allows for the four times bigger area but ignores the length; P is twice as long, which doubles its extension.">0.25</button>
             </div>
             <div class="mcq-why"><p>\(\Delta x = Fx/(AE)\). Doubling \(x\) doubles the extension, but doubling the diameter makes the area four times bigger, which divides it by 4. Overall \(2/4 = 0.5\).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">Which statement describes the elastic limit?</p>
             <div class="mcq-options">
-                <button>The point beyond which force is no longer proportional to extension.</button>
+                <button data-why="Describes the limit of proportionality, where Hooke&#x27;s law stops applying; the elastic limit is usually a little beyond it.">The point beyond which force is no longer proportional to extension.</button>
                 <button data-correct>The largest force for which the object returns to its original length when the force is removed.</button>
-                <button>The force at which the material breaks.</button>
-                <button>The point where the material stretches with no increase in force.</button>
+                <button data-why="A material passes its elastic limit, and deforms plastically, well before it breaks; breaking relates to the breaking stress, not the elastic limit.">The force at which the material breaks.</button>
+                <button data-why="Describes the yield point, where plastic flow begins; the elastic limit is about whether the object returns to its original length.">The point where the material stretches with no increase in force.</button>
             </div>
             <div class="mcq-why"><p>The first option is the limit of proportionality, the third is (related to) the breaking stress and the fourth describes the yield point.</p></div>
         </div>
@@ -315,39 +315,39 @@
             <p class="mcq-q">A spring of stiffness 200 N m⁻¹ is stretched by 5.0 cm, within its limit of proportionality. How much elastic strain energy does it store?</p>
             <div class="mcq-options">
                 <button data-correct>0.25 J</button>
-                <button>0.50 J</button>
-                <button>5.0 J</button>
-                <button>250 J</button>
+                <button data-why="Leaves out the ½ in ½kΔx²: 200 × 0.050² = 0.50 J, twice the stored energy.">0.50 J</button>
+                <button data-why="Forgets to square the extension: ½ × 200 × 0.050 = 5.0, which has the unit of force, N, not energy.">5.0 J</button>
+                <button data-why="Mishandles the unit conversion: the extension must be 0.050 m before squaring, and ½ × 200 × 0.050² gives 0.25 J, a thousandth of this.">250 J</button>
             </div>
             <div class="mcq-why"><p>\(E_\text{el} = \tfrac{1}{2}k\Delta x^2 = \tfrac{1}{2} \times 200 \times 0.050^2 = 0.25\ \text{J}\). 0.50 J forgets the ½; 250 J forgets to convert 5.0 cm into metres.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">Which of these is a correct unit for the Young modulus?</p>
             <div class="mcq-options">
-                <button>N m⁻¹</button>
+                <button data-why="N m⁻¹ is the unit of stiffness k, force per extension, which belongs to an object rather than a material.">N m⁻¹</button>
                 <button data-correct>N m⁻²</button>
-                <button>It has no unit, because strain has no unit.</button>
-                <button>N m</button>
+                <button data-why="Strain has no unit, but stress does, so stress ÷ strain keeps the unit of stress, N m⁻² or Pa.">It has no unit, because strain has no unit.</button>
+                <button data-why="N m is the unit of a moment; the Young modulus is stress ÷ strain, so its unit is N m⁻².">N m</button>
             </div>
             <div class="mcq-why"><p>Stress is in N m⁻² (Pa) and strain has no unit, so stress/strain is in N m⁻². N m⁻¹ is the unit of stiffness \(k\), which belongs to an object, not a material.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A wire is loaded beyond its elastic limit and then the load is removed. Which best describes the unloading part of its force–extension graph?</p>
             <div class="mcq-options">
-                <button>It retraces the loading curve back to the origin.</button>
+                <button data-why="Retracing the whole loading curve would mean the deformation was elastic; plastic deformation is not undone when the load is removed.">It retraces the loading curve back to the origin.</button>
                 <button data-correct>It is a straight line parallel to the initial straight part, ending at a positive extension.</button>
-                <button>It drops vertically to zero force at the maximum extension.</button>
-                <button>It is a straight line back to the origin.</button>
+                <button data-why="As the load comes off, the wire contracts elastically, so its extension falls with the force instead of staying at its maximum.">It drops vertically to zero force at the maximum extension.</button>
+                <button data-why="A line to the origin would leave no permanent extension and would have a different slope from the elastic region, but the wire is now permanently longer.">It is a straight line back to the origin.</button>
             </div>
             <div class="mcq-why"><p>The wire contracts with the same stiffness as it had in the elastic region, so the unloading line is parallel to the original straight line, but it doesn't get back to its original length: there is a permanent extension.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A rubber band's force–extension graph curves so that it lies below the straight line joining the origin to its final point (\(\Delta x\), \(F\)). The energy stored is</p>
             <div class="mcq-options">
-                <button>exactly \(\tfrac{1}{2}F\Delta x\)</button>
-                <button>exactly \(F\Delta x\)</button>
+                <button data-why="½FΔx is the area under a straight line to (Δx, F); the curve sags below that line, so the area under it is less.">exactly \(\tfrac{1}{2}F\Delta x\)</button>
+                <button data-why="FΔx is the area of the whole rectangle, twice the triangle, so it is even further above the area under the sagging curve.">exactly \(F\Delta x\)</button>
                 <button data-correct>less than \(\tfrac{1}{2}F\Delta x\), found from the area under the curve</button>
-                <button>more than \(\tfrac{1}{2}F\Delta x\), because rubber is elastic</button>
+                <button data-why="Elasticity does not add energy; the curve lies below the straight line, so the area under it is less than ½FΔx.">more than \(\tfrac{1}{2}F\Delta x\), because rubber is elastic</button>
             </div>
             <div class="mcq-why"><p>The energy is always the area under the graph. If the curve sags below the straight line, the area under it is less than the triangle \(\tfrac{1}{2}F\Delta x\). Estimate it by counting squares.</p></div>
         </div>

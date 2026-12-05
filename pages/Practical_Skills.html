@@ -18,11 +18,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/control.css?v=20261120-c1">
-    <link rel="stylesheet" href="../css/styles.css?v=20261120-c1">
+    <link rel="stylesheet" href="../css/styles.css?v=20261205-w1">
     <link rel="stylesheet" href="../css/nav.css?v=20261120-c1">
     <script src="../js/sitemap.js?v=20261117-m1"></script>
     <script src="../js/notes-physics.js?v=20261114-d5"></script>
-    <script src="../js/script.js?v=20261202-u1" defer></script>
+    <script src="../js/script.js?v=20261205-w1" defer></script>
     <script src="../js/sim.js?v=20261120-c1" defer></script>
     <script src="../js/topics/practical_skills.js?v=20261114-d5" defer></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -2512,50 +2512,50 @@
         <div class="mcq">
             <p class="mcq-q">A student times 10 oscillations of a pendulum four times: 15.2 s, 15.6 s, 15.3 s and 15.5 s. What is the period, with its uncertainty?</p>
             <div class="mcq-options">
-                <button>1.54 s ± 0.4 s</button>
-                <button>15.4 s ± 0.2 s</button>
+                <button data-why="Takes the full range of the 10T readings, 0.4 s, as the uncertainty in T; halving it and dividing by 10 gives 0.02 s.">1.54 s ± 0.4 s</button>
+                <button data-why="Gives the time for 10 oscillations, not the period; both the mean and its uncertainty must be divided by 10.">15.4 s ± 0.2 s</button>
                 <button data-correct>1.54 s ± 0.02 s</button>
-                <button>1.540 s ± 0.005 s</button>
+                <button data-why="Claims too much precision: half the range of 10T is 0.2 s, so the uncertainty in T is 0.02 s, and 1.540 has an unjustified extra figure.">1.540 s ± 0.005 s</button>
             </div>
             <div class="mcq-why"><p>Mean of 10T = 15.4 s with half-range uncertainty (15.6 − 15.2)/2 = 0.2 s. Dividing by 10 gives T = 1.54 s ± 0.02 s. Timing 10 oscillations divides the reaction-time uncertainty by 10, which is exactly why we do it.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A metre rule has a zero error: it reads 2 mm when it should read zero. What kind of error is this, and what should you do?</p>
             <div class="mcq-options">
-                <button>Random error: take more repeats and average.</button>
+                <button data-why="A zero error adds the same 2 mm to every reading, so it is systematic, and taking repeats does nothing to remove it.">Random error: take more repeats and average.</button>
                 <button data-correct>Systematic error: subtract 2 mm from every reading.</button>
-                <button>Systematic error: add 2 mm to the uncertainty.</button>
-                <button>Random error: it cancels when you average.</button>
+                <button data-why="A zero error of known size is removed by subtracting 2 mm from each reading; adding it to the uncertainty leaves every value 2 mm too big.">Systematic error: add 2 mm to the uncertainty.</button>
+                <button data-why="Averaging cancels only errors that scatter both ways; every reading here is 2 mm too big, so the mean is 2 mm too big as well.">Random error: it cancels when you average.</button>
             </div>
             <div class="mcq-why"><p>A zero error shifts every reading by the same amount in the same direction, so it is systematic. You correct each reading. Repeating can't remove it.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A wire's diameter is measured as 0.50 mm ± 0.01 mm. What is the percentage uncertainty in its cross-sectional area?</p>
             <div class="mcq-options">
-                <button>1%</button>
-                <button>2% × π</button>
+                <button data-why="Halves the 2% instead of doubling it; area depends on d², so the percentage uncertainty in d is multiplied by 2, giving 4%.">1%</button>
+                <button data-why="Π is an exact number and carries no uncertainty; the 2% in d must instead be doubled because area depends on d².">2% × π</button>
                 <button data-correct>4%</button>
-                <button>0.02%</button>
+                <button data-why="Writes the fraction 0.01/0.50 = 0.02 as a percentage without multiplying by 100, and does not double it for d².">0.02%</button>
             </div>
             <div class="mcq-why"><p>% uncertainty in \(d\) = 0.01/0.50 × 100% = 2%. Area \(= \pi d^2/4\), so the percentage doubles to 4%. π and the 4 are exact numbers with no uncertainty.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">The intensity of a source falls with distance as \(I = k d^n\). Which graph gives \(n\) as its gradient?</p>
             <div class="mcq-options">
-                <button>\(I\) against \(d\)</button>
-                <button>\(\ln I\) against \(d\)</button>
+                <button data-why="I against d curves for any n other than 1, so it has no single gradient to read n from.">\(I\) against \(d\)</button>
+                <button data-why="Ln I against d is a straight line for exponential decay, I = I₀e^(−μd), not for a power law such as kdⁿ.">\(\ln I\) against \(d\)</button>
                 <button data-correct>\(\log I\) against \(\log d\)</button>
-                <button>\(I\) against \(1/d^2\)</button>
+                <button data-why="I against 1/d² is straight only if n is already known to be −2, and its gradient is then k, not n.">\(I\) against \(1/d^2\)</button>
             </div>
             <div class="mcq-why"><p>\(\log I = n\log d + \log k\), a straight line with gradient \(n\). Plotting \(I\) against \(1/d^2\) only works if you already know that \(n = -2\).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A student repeats a measurement many times and gets very similar values, but they are all well away from the accepted value. The results are best described as:</p>
             <div class="mcq-options">
-                <button>accurate and precise</button>
+                <button data-why="Values well away from the accepted value are not accurate, however closely they agree with each other.">accurate and precise</button>
                 <button data-correct>precise but not accurate</button>
-                <button>accurate but not precise</button>
-                <button>valid and reproducible</button>
+                <button data-why="Has the two terms swapped: close agreement between repeats means precise, and distance from the accepted value means not accurate.">accurate but not precise</button>
+                <button data-why="Repeats by one student show repeatability; reproducibility needs others or other methods, which are not described, and the key fault here is poor accuracy.">valid and reproducible</button>
             </div>
             <div class="mcq-why"><p>Close agreement between repeats means precise. Being far from the true value means not accurate, which points to a systematic error.</p></div>
         </div>

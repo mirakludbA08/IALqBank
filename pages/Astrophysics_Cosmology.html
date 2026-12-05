@@ -18,11 +18,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/control.css?v=20261120-c1">
-    <link rel="stylesheet" href="../css/styles.css?v=20261120-c1">
+    <link rel="stylesheet" href="../css/styles.css?v=20261205-w1">
     <link rel="stylesheet" href="../css/nav.css?v=20261120-c1">
     <script src="../js/sitemap.js?v=20261117-m1"></script>
     <script src="../js/notes-physics.js?v=20261114-d5"></script>
-    <script src="../js/script.js?v=20261202-u1" defer></script>
+    <script src="../js/script.js?v=20261205-w1" defer></script>
     <script src="../js/sim.js?v=20261120-c1" defer></script>
     <script src="../js/topics/astrophysics_cosmology.js?v=20261105-2" defer></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -530,9 +530,9 @@
         <div class="mcq">
             <p class="mcq-q">Star X has the same radius as star Y but twice the surface temperature. What is the luminosity of X divided by the luminosity of Y?</p>
             <div class="mcq-options">
-                <button>2</button>
-                <button>4</button>
-                <button>8</button>
+                <button data-why="Treats luminosity as proportional to temperature; Stefan&#x27;s law gives L ∝ T⁴ for stars of equal radius.">2</button>
+                <button data-why="Squares the temperature ratio; with r fixed, L = 4πr²σT⁴ goes as T⁴, so the factor is 2⁴ = 16.">4</button>
+                <button data-why="Cubes the temperature ratio; luminosity depends on the fourth power of temperature, not the third, so the answer is 2⁴ = 16.">8</button>
                 <button data-correct>16</button>
             </div>
             <div class="mcq-why"><p>\(L = \sigma 4\pi r^2T^4\) with the same \(r\), so \(L \propto T^4 = 2^4 = 16\).</p></div>
@@ -540,20 +540,20 @@
         <div class="mcq">
             <p class="mcq-q">The spectrum of star P peaks at 300 nm and that of star Q peaks at 600 nm. Which statement is correct?</p>
             <div class="mcq-options">
-                <button>P is cooler than Q and looks redder.</button>
+                <button data-why="A shorter peak wavelength means a hotter star, so P is hotter than Q and looks bluer, not redder.">P is cooler than Q and looks redder.</button>
                 <button data-correct>P has twice the surface temperature of Q.</button>
-                <button>P has half the surface temperature of Q.</button>
-                <button>P must be more luminous than Q.</button>
+                <button data-why="Inverts Wien&#x27;s law: λ(max) ∝ 1/T, so halving the peak wavelength doubles the temperature rather than halving it.">P has half the surface temperature of Q.</button>
+                <button data-why="Luminosity depends on radius as well as temperature (L = 4πr²σT⁴), and the radii of the two stars are not given.">P must be more luminous than Q.</button>
             </div>
             <div class="mcq-why"><p>Wien's law: \(\lambda_\text{max} \propto 1/T\), so half the peak wavelength means twice the temperature. You can't say which is more luminous without knowing their radii.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A star appears in the top right-hand corner of a Hertzsprung–Russell diagram. What can you say about it?</p>
             <div class="mcq-options">
-                <button>It is hot and small.</button>
-                <button>It is hot and large.</button>
+                <button data-why="Hot stars are on the left and small stars lie low down; hot and small describes a white dwarf at the bottom left.">It is hot and small.</button>
+                <button data-why="Hot and large stars sit at the top left; the temperature axis runs from hot on the left to cool on the right.">It is hot and large.</button>
                 <button data-correct>It is cool and very large.</button>
-                <button>It is cool and small.</button>
+                <button data-why="Cool, small stars (red dwarfs) are at the bottom right; the top means high luminosity, which at low temperature needs a huge radius.">It is cool and small.</button>
             </div>
             <div class="mcq-why"><p>The temperature axis runs from hot on the left to cool on the right, so the top right means low \(T\) but high \(L\). From \(L = 4\pi r^2\sigma T^4\), that needs a huge radius: a red giant or supergiant.</p></div>
         </div>
@@ -561,29 +561,29 @@
             <p class="mcq-q">Star A has a parallax angle of 0.05 arcseconds and star B has a parallax angle of 0.10 arcseconds. Which statement is correct?</p>
             <div class="mcq-options">
                 <button data-correct>A is twice as far away as B.</button>
-                <button>B is twice as far away as A.</button>
-                <button>A is four times as far away as B.</button>
-                <button>They are the same distance away.</button>
+                <button data-why="Reverses the relationship: d = 1/p, so B, with the larger parallax angle, is the closer star at 10 pc.">B is twice as far away as A.</button>
+                <button data-why="Treats distance as proportional to 1/p², but d = 1/p, so halving the parallax angle only doubles the distance: 20 pc against 10 pc.">A is four times as far away as B.</button>
+                <button data-why="Different parallax angles mean different distances; d = 1/p gives 20 pc for A and 10 pc for B.">They are the same distance away.</button>
             </div>
             <div class="mcq-why"><p>\(d = 1/p\): A is at 20 pc and B at 10 pc. A smaller parallax angle means a more distant star.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A spectral line at 486 nm in the laboratory is observed at 491 nm in light from a galaxy. What is the galaxy's velocity?</p>
             <div class="mcq-options">
-                <button>\(3.1\times10^6\ \text{m s}^{-1}\) towards us</button>
+                <button data-why="The observed wavelength is longer than the laboratory value, a redshift, so the galaxy is moving away from us.">\(3.1\times10^6\ \text{m s}^{-1}\) towards us</button>
                 <button data-correct>\(3.1\times10^6\ \text{m s}^{-1}\) away from us</button>
-                <button>\(3.1\times10^5\ \text{m s}^{-1}\) away from us</button>
-                <button>\(3.0\times10^8\ \text{m s}^{-1}\) away from us</button>
+                <button data-why="Right direction, but a power of ten is lost: z = 5/486 = 0.0103, and 0.0103 × 3.00 × 10⁸ = 3.1 × 10⁶ m s⁻¹.">\(3.1\times10^5\ \text{m s}^{-1}\) away from us</button>
+                <button data-why="This is the speed of light; the galaxy&#x27;s velocity is v = zc, with z = Δλ/λ = 0.0103 multiplying c.">\(3.0\times10^8\ \text{m s}^{-1}\) away from us</button>
             </div>
             <div class="mcq-why"><p>\(z = 5/486 = 0.0103\), so \(v = zc = 3.1\times10^6\ \text{m s}^{-1}\). The wavelength got longer (redshift), so the galaxy is receding.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A new measurement gives a larger value of the Hubble constant than before. What does this suggest about the universe?</p>
             <div class="mcq-options">
-                <button>It is older than previously thought.</button>
+                <button data-why="Reverses the relationship: the age is about 1/H₀, so a larger Hubble constant gives a smaller age.">It is older than previously thought.</button>
                 <button data-correct>It is younger than previously thought.</button>
-                <button>Its age is unchanged; only distances change.</button>
-                <button>It must be closed and will end in a Big Crunch.</button>
+                <button data-why="The age estimate is t ≈ 1/H₀, so a new value of H₀ changes the estimated age as well as the distances.">Its age is unchanged; only distances change.</button>
+                <button data-why="Whether the universe is closed depends on its density compared with the critical density; a larger H₀ raises the critical density, so it does not point to a Big Crunch.">It must be closed and will end in a Big Crunch.</button>
             </div>
             <div class="mcq-why"><p>The age is about \(1/H_0\), so a bigger \(H_0\) means a younger universe: galaxies are moving apart faster, so it took less time to reach their present separations.</p></div>
         </div>

@@ -985,6 +985,15 @@ html[data-textsize="large"].is-notes .content { --notes-fs: 18px; }
 .is-notes .mcq-why > :first-child { margin-top: 0; }
 .is-notes .mcq-why > :last-child { margin-bottom: 0; }
 .is-notes .mcq.done .mcq-why { display: block; animation: notes-open 0.32s var(--ease) both; }
+/* Why the answer just tried is wrong (js/script.js); gone once the right answer is found. */
+.is-notes .mcq-miss { max-width: 75ch; margin: 10px 0 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.is-notes .mcq-miss:empty,
+.is-notes .mcq.done .mcq-miss { display: none; }
+/* Every wrong answer and why, at the end of the explanation. */
+.is-notes .mcq-others-h { margin: 14px 0 6px; color: var(--ink); font-weight: 600; }
+.is-notes .mcq-others { margin: 0; padding: 0; list-style: none; }
+.is-notes .mcq-others li + li { margin-top: 8px; }
+.is-notes .mcq-others-o { display: block; color: var(--ink); font-weight: 600; }
 @keyframes notes-shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-5px); }
@@ -1176,6 +1185,7 @@ html[data-textsize="large"].is-notes .eq-legend,
 html[data-textsize="large"].is-notes .page figure:not(.sim) > figcaption,
 html[data-textsize="large"].is-notes .diagram figcaption { font-size: 16.5px; }
 html[data-textsize="large"].is-notes .mcq-options button { font-size: 17.5px; }
+html[data-textsize="large"].is-notes .mcq-miss { font-size: 17px; }
 html[data-textsize="large"].is-notes .sim-about,
 html[data-textsize="large"].is-notes .sim figcaption,
 html[data-textsize="large"].is-notes .legend .card p,
@@ -1283,6 +1293,7 @@ button, summary, [role="button"], .btn, .nav-links li a, .page-nav a, .unit-card
   .is-notes .page { max-width: none; margin: 0 !important; padding: 0 2px 0 0; }
   .is-notes .derive.js .step.hidden { display: block; }
   .is-notes .mcq-why { display: block; }
+  .is-notes .mcq-miss { display: none; }
   .is-notes .mcq-options button { min-height: 0; padding: 5px 12px 5px 40px; font-size: 13.5px; }
   .is-notes .mcq-options button::before { top: 6px; left: 12px; width: 16px; height: 16px; font-size: 12px; }
   .is-notes .mcq-options button[data-correct] { border-color: var(--ink-3); background: var(--field); }

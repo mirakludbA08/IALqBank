@@ -18,11 +18,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/control.css?v=20261120-c1">
-    <link rel="stylesheet" href="../css/styles.css?v=20261120-c1">
+    <link rel="stylesheet" href="../css/styles.css?v=20261205-w1">
     <link rel="stylesheet" href="../css/nav.css?v=20261120-c1">
     <script src="../js/sitemap.js?v=20261117-m1"></script>
     <script src="../js/notes-physics.js?v=20261114-d5"></script>
-    <script src="../js/script.js?v=20261202-u1" defer></script>
+    <script src="../js/script.js?v=20261205-w1" defer></script>
     <script src="../js/sim.js?v=20261120-c1" defer></script>
     <script src="../js/topics/dc_circuits.js?v=20261105-2" defer></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -308,20 +308,20 @@
         <div class="mcq">
             <p class="mcq-q">A current of 5.0 A flows into a junction. One wire leaving it carries 2.0 A. What is the current in the only other wire leaving the junction, and what principle tells you?</p>
             <div class="mcq-options">
-                <button>7.0 A, conservation of energy</button>
+                <button data-why="Adds the currents instead of subtracting; the 5.0 A in must equal the total out, and the law rests on conservation of charge.">7.0 A, conservation of energy</button>
                 <button data-correct>3.0 A, conservation of charge</button>
-                <button>3.0 A, conservation of energy</button>
-                <button>2.5 A, conservation of charge</button>
+                <button data-why="The current is right, but Kirchhoff&#x27;s first law comes from conservation of charge; conservation of energy gives the second law, about p.d.s.">3.0 A, conservation of energy</button>
+                <button data-why="Splits the 5.0 A equally between two wires; one already carries 2.0 A, so the other must carry 5.0 − 2.0 = 3.0 A.">2.5 A, conservation of charge</button>
             </div>
             <div class="mcq-why"><p>Charge flowing into a point per second equals charge flowing out: \(5.0 = 2.0 + I\), so \(I = 3.0\ \text{A}\). That is conservation of charge.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">Two 6.0 Ω resistors in parallel are connected in series with a 3.0 Ω resistor. What is the total resistance?</p>
             <div class="mcq-options">
-                <button>2.0 Ω</button>
+                <button data-why="Too small: the total must be more than the 3.0 Ω series resistor alone, because the parallel pair&#x27;s 3.0 Ω adds to it.">2.0 Ω</button>
                 <button data-correct>6.0 Ω</button>
-                <button>7.5 Ω</button>
-                <button>15 Ω</button>
+                <button data-why="Halves the all-series total of 15 Ω; only the 6.0 Ω pair is in parallel, giving 3.0 Ω, and the 3.0 Ω then adds in series.">7.5 Ω</button>
+                <button data-why="Adds all three as if in series; the two 6.0 Ω resistors are in parallel and combine to 3.0 Ω first.">15 Ω</button>
             </div>
             <div class="mcq-why"><p>The parallel pair is \(6.0/2 = 3.0\ \Omega\); add the series 3.0 Ω to get 6.0 Ω. (15 Ω treats all three as series; 2.0 Ω treats all three as parallel.)</p></div>
         </div>
@@ -329,39 +329,39 @@
             <p class="mcq-q">A potential divider uses \(R_1 = 3.0\ \text{k}\Omega\) and \(R_2 = 1.0\ \text{k}\Omega\) across 12 V. What is the p.d. across \(R_2\)?</p>
             <div class="mcq-options">
                 <button data-correct>3.0 V</button>
-                <button>4.0 V</button>
-                <button>9.0 V</button>
-                <button>36 V</button>
+                <button data-why="Uses the ratio R₂/R₁ = 1/3 instead of R₂/(R₁ + R₂) = 1/4, so finds 12 ÷ 3 rather than 12 ÷ 4.">4.0 V</button>
+                <button data-why="This is the p.d. across R₁; the larger resistor takes the larger share, leaving 12 − 9.0 = 3.0 V across R₂.">9.0 V</button>
+                <button data-why="Multiplies the supply by R₁/R₂ = 3; the output of a potential divider can never exceed the 12 V supply.">36 V</button>
             </div>
             <div class="mcq-why"><p>\(V_{\text{out}} = 12 \times \dfrac{1.0}{3.0 + 1.0} = 3.0\ \text{V}\). The larger resistor, \(R_1\), takes the larger share (9.0 V).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">An LDR and a fixed resistor form a potential divider, with the output across the LDR. The room gets brighter. What happens to the output p.d.?</p>
             <div class="mcq-options">
-                <button>It increases, because the LDR's resistance increases.</button>
-                <button>It increases, because the current increases.</button>
+                <button data-why="An LDR&#x27;s resistance falls as the light gets brighter, because more conduction electrons are released; it does not increase.">It increases, because the LDR's resistance increases.</button>
+                <button data-why="The current does rise, but more of the supply p.d. now goes across the fixed resistor (V = IR), so the LDR&#x27;s share falls.">It increases, because the current increases.</button>
                 <button data-correct>It decreases, because the LDR's resistance falls and it takes a smaller share of the p.d.</button>
-                <button>It stays the same, because the supply p.d. hasn't changed.</button>
+                <button data-why="The supply p.d. is fixed, but how it is shared between the two components changes as the LDR&#x27;s resistance falls.">It stays the same, because the supply p.d. hasn't changed.</button>
             </div>
             <div class="mcq-why"><p>More light releases more conduction electrons in the LDR, so its resistance falls. Its share of the total resistance, and so its share of the supply p.d., gets smaller. The current does increase, but the p.d. across the fixed resistor increases while the LDR's falls.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">Why is the terminal p.d. of a cell less than its e.m.f. when it supplies a current?</p>
             <div class="mcq-options">
-                <button>Some of the charge is used up inside the cell.</button>
+                <button data-why="Charge is conserved and is never used up; the same current flows all the way round the circuit, including through the cell.">Some of the charge is used up inside the cell.</button>
                 <button data-correct>Some energy per coulomb is dissipated in the cell's internal resistance.</button>
-                <button>The e.m.f. falls whenever a current flows.</button>
-                <button>The connecting wires have resistance.</button>
+                <button data-why="The e.m.f. is a property of the cell and stays the same; the terminal p.d. falls because of the lost volts Ir.">The e.m.f. falls whenever a current flows.</button>
+                <button data-why="Terminal p.d. is measured across the cell&#x27;s own terminals, so the external wires play no part; the drop is Ir inside the cell.">The connecting wires have resistance.</button>
             </div>
             <div class="mcq-why"><p>\(V = \varepsilon - Ir\): the "lost volts" \(Ir\) are the energy per coulomb transferred to thermal energy inside the cell. Charge is never used up.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">In Core Practical 8, a graph of terminal p.d. \(V\) (y-axis) against current \(I\) (x-axis) is plotted. Which is correct?</p>
             <div class="mcq-options">
-                <button>The gradient is the e.m.f. and the intercept is \(-r\).</button>
-                <button>The gradient is \(r\) and the line passes through the origin.</button>
+                <button data-why="Swaps the roles: in V = −rI + ε the e.m.f. is the constant term, the y-intercept, and −r is the gradient.">The gradient is the e.m.f. and the intercept is \(-r\).</button>
+                <button data-why="The gradient is −r, negative because V falls as I rises, and the line meets the y-axis at ε, not at the origin.">The gradient is \(r\) and the line passes through the origin.</button>
                 <button data-correct>The y-intercept is the e.m.f. and the gradient is \(-r\).</button>
-                <button>The x-intercept is the e.m.f.</button>
+                <button data-why="The x-intercept is where V = 0, which gives the short-circuit current ε/r, not the e.m.f.">The x-intercept is the e.m.f.</button>
             </div>
             <div class="mcq-why"><p>\(V = -rI + \varepsilon\) is \(y = mx + c\) with \(m = -r\) and \(c = \varepsilon\). The x-intercept is the short-circuit current \(\varepsilon / r\).</p></div>
         </div>

@@ -1488,7 +1488,62 @@
       say.textContent = 'Answer ' + picked + ' kept. You see if it is right when you finish.';
     }
     box.append(row, say);
+    // A wrong answer says why that option is wrong, under the squares.
+    if (show && picked !== letter) {
+      const why = el('p', 'qcard-mcq-why');
+      box.appendChild(why);
+      const fill = (list) => {
+        const one = list && list.length === 1 ? list[0] : (list || []).find((w) => !w.part);
+        const r = one && one.answer === letter && one.why && one.why[picked];
+        if (!r) { why.remove(); return; }
+        why.append(el('strong', null, 'Why not ' + picked + ': '), r);
+      };
+      const now = wrongNow(it);
+      if (now !== undefined) fill(now);
+      else wrongLater(it).then(fill);
+    }
     return box;
+  }
+
+  /* ---------- Why the other options are wrong ----------
+     For every multiple-choice question, a reason for each wrong option, written for the site. An AI
+     question carries its own (it.wrong); a past-paper question's are in data/mcq-why-<subject>.json,
+     loaded when first needed. Each entry: {part: "(ii)" or "", answer: "B", why: {A: "...", ...}}. */
+  let whyMap = null;
+  let whyLoad = null;
+  function loadWhy() {
+    if (!whyLoad) {
+      whyLoad = fetch('data/mcq-why-' + subject + '.json', { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : { items: {} }))
+        .then((d) => { whyMap = (d && d.items) || {}; return whyMap; }, () => { whyMap = {}; return whyMap; });
+    }
+    return whyLoad;
+  }
+  // The item's entries now, or undefined while the past-paper file is still loading.
+  function wrongNow(it) {
+    if (it.ai) return it.wrong || null;
+    return whyMap ? whyMap[it.id] || null : undefined;
+  }
+  function wrongLater(it) {
+    return it.ai ? Promise.resolve(it.wrong || null) : loadWhy().then((m) => m[it.id] || null);
+  }
+  // The list of reasons, one block per multiple-choice question in the item.
+  function wrongBlock(list) {
+    const box = el('div', 'ms-others');
+    list.forEach((w) => {
+      const keys = Object.keys(w.why || {}).sort();
+      if (!keys.length) return;
+      box.appendChild(el('p', 'ms-others-h', 'Why the other options are wrong' + (w.part && list.length > 1 ? ' in ' + w.part : '')
+        + (w.part && list.length === 1 ? ' (' + w.part + ')' : '')));
+      const ul = el('ul');
+      keys.forEach((L) => {
+        const li = el('li');
+        li.append(el('b', null, L), ' ' + w.why[L]);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    });
+    return box.firstChild ? box : null;
   }
   function answerMcq(id, L) {
     const it = byId.get(id);
@@ -1622,6 +1677,13 @@
       if (letter) {
         lines.push({ t: 'The only correct answer is ' + letter, b: true, m: '(1)' });
         steps.forEach((x) => lines.push({ t: x.t }));
+        // Why each other option is wrong, one line each (also in the mark scheme PDF).
+        const w = (it.wrong || []).find((x) => x.answer === letter && !x.part);
+        const keys = w ? Object.keys(w.why || {}).sort() : [];
+        if (keys.length) {
+          lines.push({ t: 'Why the other options are wrong', u: true });
+          keys.forEach((L) => lines.push({ t: L + ': ' + w.why[L] }));
+        }
       } else if (it.scheme) {
         if (it.answer) lines.push({ t: it.answer, b: true });
         steps.forEach((x) => lines.push({ t: x.t, m: x.m || '(1)' }));
@@ -1688,6 +1750,7 @@
       box.textContent = '';
       box.appendChild(emulatedMs(it));
       note(why);
+      addOthers(null);
     };
     // A predicted question: its mark scheme is a picture, cut from a sheet of them (it.msc: sheet, top,
     // height, width), with why the question was predicted under it.
@@ -1705,6 +1768,9 @@
       fig.append(d, zoomButton('Enlarge the mark scheme'));
       box.appendChild(fig);
       note('Mark scheme written for IAL Prep in the Edexcel layout. It is not a Pearson mark scheme.');
+      // Reasons for the wrong options that the picture leaves out.
+      const others = it.wrong && wrongBlock(it.wrong);
+      if (others) box.appendChild(others);
       if (it.why) {
         const p = el('p', 'ms-why');
         p.appendChild(el('strong', null, 'Why it is predicted: '));
@@ -1713,6 +1779,20 @@
       }
       return box;
     }
+    // A past-paper question's reasons for the wrong options go after its brief (or, with no Pearson
+    // rows, after the written mark scheme), once data/mcq-why-<subject>.json is in.
+    const addOthers = (before) => {
+      if (it.ai) return;
+      const put = (list) => {
+        const b = list && wrongBlock(list);
+        if (!b) return;
+        if (before && before.parentNode === box) box.insertBefore(b, before);
+        else box.insertBefore(b, box.querySelector(':scope > .ms-cap'));
+      };
+      const now = wrongNow(it);
+      if (now !== undefined) put(now);
+      else wrongLater(it).then(put);
+    };
     if (!c) {
       written(it.ai
         ? 'Mark scheme written for IAL Prep in the Edexcel layout. It is not a Pearson mark scheme.'
@@ -1749,6 +1829,7 @@
     });
     fig.appendChild(zoomButton('Enlarge the mark scheme'));
     box.appendChild(fig);
+    addOthers(fig);
     note('Pearson mark scheme, ' + sessionLabel(it) + (c[5] && it.part ? ' (the whole question is shown)' : '') + '.' + (it.ms ? ' The summary over it is written for IAL Prep.' : ''));
     return box;
   }

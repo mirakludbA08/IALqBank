@@ -18,11 +18,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/control.css?v=20261120-c1">
-    <link rel="stylesheet" href="../css/styles.css?v=20261120-c1">
+    <link rel="stylesheet" href="../css/styles.css?v=20261205-w1">
     <link rel="stylesheet" href="../css/nav.css?v=20261120-c1">
     <script src="../js/sitemap.js?v=20261117-m1"></script>
     <script src="../js/notes-physics.js?v=20261114-d5"></script>
-    <script src="../js/script.js?v=20261202-u1" defer></script>
+    <script src="../js/script.js?v=20261205-w1" defer></script>
     <script src="../js/sim.js?v=20261120-c1" defer></script>
     <script src="../js/topics/current_resistance.js?v=20261105-2" defer></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -287,39 +287,39 @@
         <div class="mcq">
             <p class="mcq-q">A current of 0.40 A flows for 2.0 minutes. How much charge passes a point?</p>
             <div class="mcq-options">
-                <button>0.80 C</button>
-                <button>5.0 C</button>
+                <button data-why="Uses the time in minutes; it must be in seconds, 120 s, giving ΔQ = 0.40 × 120 = 48 C.">0.80 C</button>
+                <button data-why="Divides the time in minutes by the current (2.0 ÷ 0.40); charge is the product of current and time in seconds.">5.0 C</button>
                 <button data-correct>48 C</button>
-                <button>300 C</button>
+                <button data-why="Divides the time in seconds by the current (120 ÷ 0.40); charge is ΔQ = IΔt, a product, not a quotient.">300 C</button>
             </div>
             <div class="mcq-why"><p>\(\Delta Q = I\Delta t = 0.40 \times 120 = 48\ \text{C}\). The first option forgets to convert minutes to seconds.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A copper wire has a thin section with half the cross-sectional area of the rest. How does the drift velocity in the thin section compare with that in the thick section?</p>
             <div class="mcq-options">
-                <button>Half as big</button>
-                <button>The same</button>
+                <button data-why="Inverts I = nqvA: with the same current in both sections, a smaller area needs a larger drift velocity, not a smaller one.">Half as big</button>
+                <button data-why="The current is the same, but with I = nqvA fixed and A halved, v must double to carry the same charge per second.">The same</button>
                 <button data-correct>Twice as big</button>
-                <button>Four times as big</button>
+                <button data-why="Would be right if the diameter halved, which quarters the area; here the area itself halves, so v ∝ 1/A only doubles.">Four times as big</button>
             </div>
             <div class="mcq-why"><p>The sections are in series, so the current is the same in both (charge is conserved), and \(n\) and \(q\) are the same. With \(I = nqvA\) fixed, halving \(A\) doubles \(v\).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A wire is stretched until it is twice as long. Its volume stays the same. What happens to its resistance?</p>
             <div class="mcq-options">
-                <button>It doubles.</button>
+                <button data-why="Allows for the doubled length but forgets that the area halves at constant volume; R = ρl/A rises by 2 × 2 = 4.">It doubles.</button>
                 <button data-correct>It becomes four times as big.</button>
-                <button>It stays the same.</button>
-                <button>It halves.</button>
+                <button data-why="Same material and volume, but resistance depends on shape: R = ρl/A with l doubled and A halved.">It stays the same.</button>
+                <button data-why="A longer, thinner wire has more resistance, not less; doubling l and halving A both increase R = ρl/A.">It halves.</button>
             </div>
             <div class="mcq-why"><p>Same volume, twice the length, so the area halves. \(R = \rho l/A\) has \(l\) doubled <i>and</i> \(A\) halved, so \(R\) goes up by \(2 \times 2 = 4\).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">At one point on the I–V graph of a component, \(V = 4.0\ \text{V}\) and \(I = 0.20\ \text{A}\). The tangent to the curve there has a gradient of \(0.10\ \text{A V}^{-1}\). What is the resistance of the component at this point?</p>
             <div class="mcq-options">
-                <button>0.050 Ω</button>
-                <button>0.80 Ω</button>
-                <button>10 Ω</button>
+                <button data-why="Divides I by V (0.20 ÷ 4.0), which gives the conductance in siemens; resistance is V/I = 20 Ω.">0.050 Ω</button>
+                <button data-why="Multiplies V by I (4.0 × 0.20 = 0.80), which is the power in watts, not the resistance.">0.80 Ω</button>
+                <button data-why="Uses 1/gradient of the tangent; resistance is V/I at the point, which equals 1/gradient only for a straight line through the origin.">10 Ω</button>
                 <button data-correct>20 Ω</button>
             </div>
             <div class="mcq-why"><p>Resistance is defined as \(R = V/I = 4.0/0.20 = 20\ \Omega\). The 10 Ω option is 1/gradient, which is not the resistance unless the graph is a straight line through the origin.</p></div>
@@ -327,20 +327,20 @@
         <div class="mcq">
             <p class="mcq-q">Why does the resistance of an NTC thermistor decrease as its temperature increases?</p>
             <div class="mcq-options">
-                <button>The lattice ions vibrate less, so there are fewer collisions.</button>
+                <button data-why="Heating makes the lattice ions vibrate more, not less; on its own that would raise the resistance, as in a metal.">The lattice ions vibrate less, so there are fewer collisions.</button>
                 <button data-correct>More conduction electrons are released, and this outweighs the effect of the increased lattice vibrations.</button>
-                <button>The electrons move faster, so there are fewer collisions.</button>
-                <button>The thermistor expands, so its cross-sectional area increases.</button>
+                <button data-why="Higher thermal speeds do not reduce collisions; the resistance falls because the number of conduction electrons, n, rises greatly.">The electrons move faster, so there are fewer collisions.</button>
+                <button data-why="Thermal expansion is tiny and would barely change R; the large fall comes from the increase in the number of charge carriers.">The thermistor expands, so its cross-sectional area increases.</button>
             </div>
             <div class="mcq-why"><p>Heating makes the lattice vibrate <i>more</i>, which on its own would raise the resistance (as in a metal). In a semiconductor the number of conduction electrons \(n\) increases enormously, which wins.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A 60 W lamp and a 100 W lamp are both designed for the 230 V mains. Which statement is correct when they are working normally?</p>
             <div class="mcq-options">
-                <button>The 100 W lamp has the larger resistance.</button>
+                <button data-why="R = V²/P, so at the same p.d. the higher-power lamp has the smaller resistance: 530 Ω against 880 Ω.">The 100 W lamp has the larger resistance.</button>
                 <button data-correct>The 60 W lamp has the larger resistance.</button>
-                <button>They have the same resistance because the p.d. is the same.</button>
-                <button>The 60 W lamp carries the larger current.</button>
+                <button data-why="The same p.d. with different powers means different currents and so different resistances: R = V²/P gives 880 Ω and 530 Ω.">They have the same resistance because the p.d. is the same.</button>
+                <button data-why="I = P/V, so at the same p.d. the 60 W lamp carries the smaller current, 0.26 A against 0.43 A.">The 60 W lamp carries the larger current.</button>
             </div>
             <div class="mcq-why"><p>\(R = V^2/P\). Same \(V\), so a smaller power means a larger resistance: \(230^2/60 = 880\ \Omega\) against \(230^2/100 = 530\ \Omega\). The 100 W lamp carries more current (\(I = P/V\)).</p></div>
         </div>

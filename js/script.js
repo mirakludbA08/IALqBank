@@ -897,14 +897,34 @@
 
   /* ---------- Quick-check multiple choice ----------
      <div class="mcq"><p class="mcq-q">..</p><div class="mcq-options">
-       <button>..</button><button data-correct>..</button></div>
-       <div class="mcq-why">..</div></div> */
+       <button data-why="why it is wrong">..</button><button data-correct>..</button></div>
+       <div class="mcq-why">..</div></div>
+     A wrong answer shows its data-why under the options. The explanation that opens with the right
+     answer (and in print) ends with every wrong option and why it is wrong. */
   function buildQuizzes() {
     document.querySelectorAll('.mcq').forEach((q) => {
       if (q.dataset.ready) return;
       q.dataset.ready = '1';
       if (!q.querySelector('.mcq-label')) q.prepend(el('span', 'mcq-label', q.dataset.label || 'Quick check'));
       const options = Array.from(q.querySelectorAll('.mcq-options button'));
+      const wrong = options.filter((b) => !b.hasAttribute('data-correct') && b.dataset.why);
+      const box = q.querySelector('.mcq-options');
+      const miss = el('p', 'mcq-miss');
+      miss.setAttribute('aria-live', 'polite');
+      if (box) box.after(miss);
+      const why = q.querySelector('.mcq-why');
+      if (why && wrong.length && !why.querySelector('.mcq-others')) {
+        why.appendChild(el('p', 'mcq-others-h', 'Why the other answers are wrong'));
+        const ul = el('ul', 'mcq-others');
+        wrong.forEach((b) => {
+          const li = document.createElement('li');
+          const o = el('span', 'mcq-others-o');
+          b.childNodes.forEach((n) => o.appendChild(n.cloneNode(true)));
+          li.append(o, ' ' + b.dataset.why);
+          ul.appendChild(li);
+        });
+        why.appendChild(ul);
+      }
       options.forEach((b) => {
         b.type = 'button';
         b.addEventListener('click', () => {
@@ -916,6 +936,7 @@
             b.classList.remove('wrong');
             void b.offsetWidth;
             b.classList.add('wrong');
+            miss.textContent = b.dataset.why || '';
           }
         });
       });

@@ -581,6 +581,9 @@
 .topicbank .qcard-mcq-say:empty { display: none; }
 .topicbank .qcard-mcq-say.is-right { color: var(--ink); font-weight: 600; }
 .topicbank .qcard-mcq-say.is-wrong { color: var(--red); font-weight: 600; }
+/* Why the option picked is wrong, on a line of its own under the squares. */
+.topicbank .qcard-mcq-why { flex: 1 1 100%; max-width: 75ch; margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.topicbank .qcard-mcq-why strong { font-weight: 700; }
 
 /* "More room to write", under a picture you can write on. */
 .topicbank .qcard-room { margin-top: 10px; min-height: 40px; }
@@ -636,6 +639,16 @@
 /* The answer in a line or two, in the site's own words, over Pearson's rows. */
 .topicbank .ms-brief { max-width: 75ch; margin: 2px 0 10px; color: var(--ink); font: 400 15px/1.5 var(--f-text); }
 .topicbank .ms-brief strong { font-weight: 700; }
+/* Why each other option of a multiple-choice question is wrong, in the site's own words. */
+.topicbank .ms-others { max-width: 75ch; margin: 2px 0 12px; color: var(--ink); font: 400 15px/1.5 var(--f-text); }
+.topicbank .ms-others-h { margin: 0 0 4px; font-weight: 700; }
+.topicbank .ms-others ul { margin: 0 0 8px; padding: 0; list-style: none; }
+.topicbank .ms-others li { display: grid; grid-template-columns: 1.4em 1fr; gap: 0 4px; }
+.topicbank .ms-others li + li { margin-top: 3px; }
+.topicbank .ms-others li > b { font-weight: 700; }
+.topicbank .ms-real + .ms-others,
+.topicbank .ms-emulated + .ms-others,
+.topicbank .ms-cap + .ms-others { margin-top: 12px; }
 .topicbank .ms-real { position: relative; background: #fff; border: 1px solid var(--line); cursor: zoom-in; }
 .topicbank.tb-focus .ms-real { cursor: default; }
 .topicbank .ms-crop { position: relative; width: 100%; height: 0; overflow: hidden; background: #fff; }
@@ -1494,7 +1507,9 @@ html.tb-zoom-open body { overflow: hidden; }
 :root[data-textsize="large"] .topicbank .qcard-mcq-say,
 :root[data-textsize="large"] .topicbank .qcard-notes > summary { font-size: 16.5px; }
 :root[data-textsize="large"] .topicbank .qcard-notes > p,
-:root[data-textsize="large"] .topicbank .ms-brief { font-size: 17px; }
+:root[data-textsize="large"] .topicbank .ms-brief,
+:root[data-textsize="large"] .topicbank .ms-others,
+:root[data-textsize="large"] .topicbank .qcard-mcq-why { font-size: 17px; }
 :root[data-textsize="large"] .topicbank .ms-cap,
 :root[data-textsize="large"] .topicbank .ms-why { font-size: 15px; }
 :root[data-textsize="large"] .topicbank .ms-table { font-size: 16px; }

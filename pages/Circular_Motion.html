@@ -18,11 +18,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/control.css?v=20261120-c1">
-    <link rel="stylesheet" href="../css/styles.css?v=20261120-c1">
+    <link rel="stylesheet" href="../css/styles.css?v=20261205-w1">
     <link rel="stylesheet" href="../css/nav.css?v=20261120-c1">
     <script src="../js/sitemap.js?v=20261117-m1"></script>
     <script src="../js/notes-physics.js?v=20261114-d5"></script>
-    <script src="../js/script.js?v=20261202-u1" defer></script>
+    <script src="../js/script.js?v=20261205-w1" defer></script>
     <script src="../js/sim.js?v=20261120-c1" defer></script>
     <script src="../js/topics/circular_motion.js?v=20261114-d5" defer></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -243,20 +243,20 @@
         <div class="mcq">
             <p class="mcq-q">What is 1.5 rad in degrees?</p>
             <div class="mcq-options">
-                <button>27°</button>
+                <button data-why="Too small: 1 rad is about 57°, so 1.5 rad is about 86°; 27° comes from dividing by an extra factor of π.">27°</button>
                 <button data-correct>86°</button>
-                <button>270°</button>
-                <button>0.026°</button>
+                <button data-why="270° is 1.5π rad, not 1.5 rad; this treats the angle as if it were given in multiples of π.">270°</button>
+                <button data-why="Converts the wrong way by multiplying by π/180; to go from radians to degrees, multiply by 180/π.">0.026°</button>
             </div>
             <div class="mcq-why"><p>\(1.5 \times \dfrac{180}{\pi} = 85.9^\circ\). Quick check: 1 rad is about 57°, so 1.5 rad is a bit less than 90°. 0.026 is what you get converting the wrong way.</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A car drives round a roundabout at a constant speed. Which statement is correct?</p>
             <div class="mcq-options">
-                <button>Its velocity is constant.</button>
-                <button>Its acceleration is zero.</button>
+                <button data-why="Velocity is a vector, and its direction changes continuously round the roundabout even though the speed is constant.">Its velocity is constant.</button>
+                <button data-why="A changing direction of velocity is an acceleration; the car accelerates towards the centre with a = v²/r.">Its acceleration is zero.</button>
                 <button data-correct>Its acceleration is directed towards the centre of the roundabout.</button>
-                <button>The resultant force on it is directed away from the centre.</button>
+                <button data-why="The resultant force points the same way as the acceleration, towards the centre; there is no outward resultant force on the car.">The resultant force on it is directed away from the centre.</button>
             </div>
             <div class="mcq-why"><p>The direction of the velocity keeps changing, so the car accelerates, towards the centre, with \(a = v^2/r\). The resultant force points the same way as the acceleration: inwards.</p></div>
         </div>
@@ -264,39 +264,39 @@
             <p class="mcq-q">Two children sit on a spinning roundabout, one 1.0 m from the centre and one 2.0 m from the centre. Compared with the inner child, the outer child has</p>
             <div class="mcq-options">
                 <button data-correct>the same angular velocity and twice the speed.</button>
-                <button>twice the angular velocity and the same speed.</button>
-                <button>the same speed and the same acceleration.</button>
-                <button>half the centripetal acceleration.</button>
+                <button data-why="Both children complete each turn in the same time, so ω is the same; it is v = ωr that doubles, not ω.">twice the angular velocity and the same speed.</button>
+                <button data-why="With the same ω, v = ωr and a = rω² both grow with r, so the outer child has twice the speed and twice the acceleration.">the same speed and the same acceleration.</button>
+                <button data-why="A = rω² with ω the same, so doubling r doubles the acceleration; halving comes from using a = v²/r with v wrongly held fixed.">half the centripetal acceleration.</button>
             </div>
             <div class="mcq-why"><p>They go round together, so \(\omega\) is the same. \(v = \omega r\) doubles, and \(a = r\omega^2\) also doubles (not halves).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A car goes round a bend of fixed radius. If its speed doubles, the friction force needed</p>
             <div class="mcq-options">
-                <button>doubles.</button>
+                <button data-why="Treats the force as proportional to speed, but F = mv²/r, so doubling v gives 2² = 4 times the force.">doubles.</button>
                 <button data-correct>becomes four times bigger.</button>
-                <button>halves.</button>
-                <button>stays the same.</button>
+                <button data-why="A faster car needs more centripetal force, not less; F = mv²/r has v in the numerator.">halves.</button>
+                <button data-why="The centripetal force depends on speed through F = mv²/r, so a faster car needs more friction on the same bend.">stays the same.</button>
             </div>
             <div class="mcq-why"><p>\(F = mv^2/r\), so \(F \propto v^2\): \(2^2 = 4\).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A ball on a string is swung in a vertical circle. Where is the tension in the string greatest?</p>
             <div class="mcq-options">
-                <button>At the top</button>
+                <button data-why="At the top the weight helps provide the centripetal force and the ball is slowest, so T = mv²/r − mg is smallest there.">At the top</button>
                 <button data-correct>At the bottom</button>
-                <button>Halfway up the sides</button>
-                <button>It is the same everywhere</button>
+                <button data-why="At the sides the weight is tangential, so T = mv²/r; the ball is slower than at the bottom, where the string must also support mg.">Halfway up the sides</button>
+                <button data-why="Both the speed and the part played by the weight change round a vertical circle, so T varies from mv²/r − mg at the top to mg + mv²/r at the bottom.">It is the same everywhere</button>
             </div>
             <div class="mcq-why"><p>At the bottom the ball is fastest, so it needs the most centripetal force, and the string must also cancel the weight: \(T = mg + mv^2/r\).</p></div>
         </div>
         <div class="mcq">
             <p class="mcq-q">A puck whirled in a horizontal circle on a frictionless table is moving due north when the string breaks. Which way does it move next?</p>
             <div class="mcq-options">
-                <button>Radially outwards, away from the centre</button>
+                <button data-why="There is no outward force; once the string breaks no horizontal force acts, so the puck keeps its tangential velocity, due north.">Radially outwards, away from the centre</button>
                 <button data-correct>Due north, in a straight line</button>
-                <button>In a curve that gradually straightens</button>
-                <button>Towards the centre</button>
+                <button data-why="A curved path needs a resultant force; with the string gone and no friction, the path is straight from the start.">In a curve that gradually straightens</button>
+                <button data-why="The inward force came from the string; without it nothing pulls the puck towards the centre, so it moves along the tangent.">Towards the centre</button>
             </div>
             <div class="mcq-why"><p>Once the string breaks there is no horizontal force, so by Newton's first law it carries on in a straight line with the velocity it had at that instant, which was along the tangent.</p></div>
         </div>
