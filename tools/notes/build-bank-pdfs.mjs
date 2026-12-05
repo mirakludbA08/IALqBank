@@ -7,8 +7,8 @@
    window.IALQB_BANK) in headless Chrome, so they look like "Select for download", and the
    questions PDFs have the same lines to write on under each question that needs a written answer.
 
-   The PDFs go to OUT/<subject>/ (default D:/claude-scratch/ialqbank/bankpdf) to be uploaded to the
-   GitHub release bank-<subject>; data/bank-pdfs-<subject>.json lists them for the question bank.
+   The PDFs go to OUT/<subject>/ (default D:/claude-scratch/ialqbank/bankpdf) to be uploaded to R2
+   as bank-<subject>; data/bank-pdfs-<subject>.json lists them for the question bank.
 
    Run from this folder after the bank data changes:
      node build-bank-pdfs.mjs                 every subject
@@ -25,19 +25,36 @@
                                               only the 6-marker PDFs: per Unit, every question part
                                               worth 6 marks on its own (isSixer in js/topicbank.js);
                                               the topic and Unit entries in the list stay as they are
+     WHY_ONLY=1 KINDS=ms node build-bank-pdfs.mjs
+                                              only the PDFs with a multiple-choice question that says
+                                              why each wrong option is wrong (data/mcq-why-<subject>.json,
+                                              or an AI question's "wrong"); the others stay in the list
+     HAS="^WCH12_May2024" KINDS=ms node build-bank-pdfs.mjs chemistry
+                                              only the PDFs with a question whose id matches HAS (a
+                                              regular expression), after those pictures change
    then upload, for example:
-     gh release upload bank-physics D:/claude-scratch/ialqbank/bankpdf/physics/*.pdf --clobber */
+     tools/upload-pdfs-r2.sh bank-physics D:/claude-scratch/ialqbank/bankpdf/physics */
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
+import { serveRoot } from './serve-root.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = process.env.OUT || 'D:/claude-scratch/ialqbank/bankpdf';
 const ONLY = process.env.ONLY || '';
 const KINDS = (process.env.KINDS || 'qp,ms').split(',');
 const SIX_ONLY = !!process.env.SIX_ONLY;
+const WHY_ONLY = !!process.env.WHY_ONLY;
+const HAS = process.env.HAS ? new RegExp(process.env.HAS) : null;
+// The ids of a subject's multiple-choice questions with a reason for each wrong option.
+function whyIds(subject) {
+  const read = (f) => { const p = path.join(ROOT, 'data', f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : {}; };
+  const ids = new Set(Object.keys(read('mcq-why-' + subject + '.json').items || {}));
+  const ai = read('ai-' + subject + '.json');
+  (Array.isArray(ai) ? ai : ai.items || []).forEach((it) => { if (it.wrong && it.wrong.length) ids.add(it.id); });
+  return ids;
+}
 const CHROME = process.env.CHROME || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -45,18 +62,11 @@ const CHROME = process.env.CHROME || [
   '/usr/bin/google-chrome'
 ].find((p) => fs.existsSync(p));
 const SUBJECTS = process.argv[2] ? [process.argv[2]] : ['physics', 'chemistry', 'biology', 'maths'];
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.md': 'text/plain' };
 
-// The site, served from this folder, so the page can load its data and screenshots.
-const server = http.createServer((req, res) => {
-  const file = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
-  fs.createReadStream(file).pipe(res);
-});
-await new Promise((r) => server.listen(0, r));
-const base = 'http://localhost:' + server.address().port + '/';
+// The site, served from the repo folder (pictures not checked out come from git), so the page can
+// load its data and screenshots.
+const site = await serveRoot(ROOT);
+const base = site.base;
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Chrome keeps its profile and cache on D: (CHROME_PROFILE to change it), not in the user's temp
@@ -92,7 +102,10 @@ async function makePdf(kind, ids, heading, group) {
     if (attempt > 0 || made % 6 === 0) await openBank();
     made++;
     const job = page.evaluate((k, i, h, g) => window.IALQB_BANK.pdf(k, i, h, g, true), kind, ids, heading, group).catch((e) => { console.log('error:', String(e).slice(0, 120)); return null; });
-    const uri = await Promise.race([job, new Promise((r) => setTimeout(() => r(null), PDF_TIMEOUT_MS))]);
+    let timer;
+    const late = new Promise((r) => { timer = setTimeout(() => r(null), PDF_TIMEOUT_MS); });
+    const uri = await Promise.race([job, late]);
+    clearTimeout(timer);   // (a timer left running keeps the run open for PDF_TIMEOUT_MS after the last PDF)
     if (uri) return uri;
     console.log('error: the PDF (' + heading + ', ' + kind + ') did not come back; opening a new page and trying again');
   }
@@ -113,13 +126,16 @@ for (const subject of SUBJECTS) {
     topics.get(key).ids.push(it.id);
   });
   const manifest = { subject, tag: 'bank-' + subject, topics: {} };
+  const why = WHY_ONLY ? whyIds(subject) : null;
+  // With WHY_ONLY or HAS, a PDF none of whose questions they ask for keeps its entry in the list.
+  const skip = (ids) => (WHY_ONLY && !ids.some((id) => why.has(id))) || (HAS && !ids.some((id) => HAS.test(id)));
   // With KINDS=qp (or ms) the other kind's PDFs are not made again: the list keeps their entries.
   const listFile = path.join(ROOT, 'data', 'bank-pdfs-' + subject + '.json');
   const old = fs.existsSync(listFile) ? JSON.parse(fs.readFileSync(listFile, 'utf8')) : {};
   // (Both keys are set here, in this order, so the list keeps its order: undefined is left out.)
   const keep = (entry, was) => ['qp', 'ms'].forEach((k) => { entry[k] = !KINDS.includes(k) && was && was[k] ? was[k] : undefined; });
   for (const [key, t] of topics) {
-    if (SIX_ONLY) { if (old.topics && old.topics[key]) manifest.topics[key] = old.topics[key]; continue; }
+    if (SIX_ONLY || skip(t.ids)) { if (old.topics && old.topics[key]) manifest.topics[key] = old.topics[key]; continue; }
     if (ONLY && key.indexOf(ONLY) < 0) continue;
     const unit = (/^Unit (\S+)/.exec(t.unit) || [])[1];
     const heading = (unit ? 'Unit ' + unit + ', ' : '') + t.topic.replace(/^Topic \d+\s+/, '');
@@ -145,7 +161,7 @@ for (const subject of SUBJECTS) {
   });
   manifest.units = {};
   for (const [unitName, ids] of units) {
-    if (SIX_ONLY) { if (old.units && old.units[unitName]) manifest.units[unitName] = old.units[unitName]; continue; }
+    if (SIX_ONLY || skip(ids)) { if (old.units && old.units[unitName]) manifest.units[unitName] = old.units[unitName]; continue; }
     if (ONLY && unitName.indexOf(ONLY) < 0) continue;
     const unit = (/^Unit (\S+)/.exec(unitName) || [])[1];
     const heading = unitName;
@@ -171,6 +187,7 @@ for (const subject of SUBJECTS) {
   });
   manifest.six = {};
   for (const [unitName, ids] of sixes) {
+    if (skip(ids)) { if (old.six && old.six[unitName]) manifest.six[unitName] = old.six[unitName]; continue; }
     if (ONLY && unitName.indexOf(ONLY) < 0) continue;
     const unit = (/^Unit (\S+)/.exec(unitName) || [])[1];
     const heading = (unit ? 'Unit ' + unit : unitName) + ', 6-markers';
@@ -197,4 +214,4 @@ for (const subject of SUBJECTS) {
   console.log(subject + ': ' + topics.size + ' topics, ' + units.size + ' units');
 }
 await browser.close();
-server.close();
+site.close();

@@ -1545,6 +1545,22 @@
     });
     return box.firstChild ? box : null;
   }
+  // The same reasons in a mark scheme PDF, under the mark scheme.
+  function wrongPdf(page, list) {
+    const h = { pt: 10, bold: true, after: 2 };
+    const body = { pt: 9.5, after: 2 };
+    list.forEach((w) => {
+      const keys = Object.keys(w.why || {}).sort();
+      if (!keys.length) return;
+      const head = 'Why the other options are wrong' + (w.part && list.length > 1 ? ' in ' + w.part : '')
+        + (w.part && list.length === 1 ? ' (' + w.part + ')' : '');
+      const line = (L) => L + ': ' + w.why[L];
+      page.space(6);
+      page.need(page.measure(head, h) + page.measure(line(keys[0]), body));
+      page.text(head, h);
+      keys.forEach((L) => page.text(line(L), body));
+    });
+  }
   function answerMcq(id, L) {
     const it = byId.get(id);
     const letter = it && mcqAnswer(it);
@@ -3853,7 +3869,7 @@
     opts = opts || {};
     setDpi(opts.dpi || 200);
     await loadScript(JSPDF_URL, () => !!(window.jspdf && window.jspdf.jsPDF));
-    if (kind === 'ms') await loadPaperIndex();
+    if (kind === 'ms') await Promise.all([loadPaperIndex(), loadWhy()]);
     const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
     const page = composer(doc, opts.quality || (items.length > BIG_DOWNLOAD ? 0.7 : 0.82));
     const name = SUBJECTS[subject].label;
@@ -3864,7 +3880,7 @@
       page.text(heading, { pt: 20, bold: true, color: '#002b80', after: 4 });
       page.text(items.length + (items.length === 1 ? ' question' : ' questions') + ', ' + marks + ' marks · made on IAL Prep, ' + today, { pt: 10, color: '#5b6573', after: 6 });
       if (kind === 'ms') {
-        page.text('For each question: the Pearson mark scheme for its part, cut from the published mark scheme. Where there is no Pearson mark scheme (the AI practice questions, and papers whose mark scheme could not be found), the mark scheme is written for IAL Prep in the same layout and says so.', { pt: 9.5, color: '#5b6573', after: 6 });
+        page.text('For each question: the Pearson mark scheme for its part, cut from the published mark scheme, and for a multiple-choice question why each other option is wrong. Where there is no Pearson mark scheme (the AI practice questions, and papers whose mark scheme could not be found), the mark scheme is written for IAL Prep in the same layout and says so.', { pt: 9.5, color: '#5b6573', after: 6 });
       }
       page.rule();
 
@@ -4023,6 +4039,10 @@
               : 'The Pearson mark scheme for this paper could not be found: this one was written for IAL Prep from the question, in the Edexcel layout. Not a Pearson mark scheme.', { pt: 8.5, color: '#5b6573', after: 2 });
           }
           if (full) page.text(full.t, full.o);
+          // Why each other option is wrong, as on the page. An AI question written out in a table
+          // above already has them in its rows.
+          const wl = !it.ai || it.msc ? wrongNow(it) : null;
+          if (wl && wl.length) wrongPdf(page, wl);
         }
         page.space(10);
         page.rule();

@@ -18,10 +18,11 @@
    loaded from its CDN, so this needs an internet connection. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import puppeteer from 'puppeteer-core';
 import { PDFDocument } from 'pdf-lib';
+import { serveRoot } from './serve-root.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const CHROME = process.env.CHROME || [
@@ -42,6 +43,8 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>'
 
 if (!unitsOnly) {
 if (!CHROME) throw new Error('Chrome not found: set CHROME to its path.');
+// The pages are served from the repo folder (pictures not checked out come from git).
+const site = await serveRoot(ROOT);
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
 const page = await browser.newPage();
 await page.emulateMediaFeatures([
@@ -60,12 +63,16 @@ for (const [dir, subject] of SOURCES) {
   const files = fs.readdirSync(path.join(ROOT, dir))
     .filter((f) => f.endsWith('.html') && f !== 'index.html' && (!only || f.includes(only)));
   for (const file of files) {
-    await page.goto(pathToFileURL(path.join(ROOT, dir, file)).href, { waitUntil: 'networkidle0', timeout: 120000 });
-    await page.evaluate(async () => {
+    await page.goto(site.base + dir + '/' + file, { waitUntil: 'networkidle0', timeout: 120000 });
+    await page.evaluate(async (base) => {
       if (window.MathJax && MathJax.startup && MathJax.startup.promise) await MathJax.startup.promise;
       await document.fonts.ready;
       window.dispatchEvent(new Event('beforeprint'));
-    });
+      // A link to another page of the site goes to ialprep.com in the PDF.
+      document.querySelectorAll('a[href]').forEach((a) => {
+        if (a.href.indexOf(base) === 0) a.setAttribute('href', 'https://ialprep.com/' + a.href.slice(base.length));
+      });
+    }, site.base);
     const title = (await page.title()).replace(/ · .*$/, '');
     const label = subject[0].toUpperCase() + subject.slice(1) + ' notes';
     const out = path.join(outDir, file.replace(/\.html$/, '.pdf'));
@@ -86,6 +93,7 @@ for (const [dir, subject] of SOURCES) {
   }
 }
 await browser.close();
+site.close();
 console.log(made + ' PDFs');
 }
 
