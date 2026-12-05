@@ -1,0 +1,266 @@
+/* CRAZY mode (the old design, html[data-style="og"]): what the old stylesheets in css/og/ do not
+   cover, loaded last on every page by js/theme.js. First the tokens the newer parts are laid out
+   from (css/planner.css, css/ink.css, css/settings.css ...) pointed at the old palette, and the new
+   look's parts (.ctl-btn, .ctl-seg, .ctl-meter ...) drawn the old way: rounded cards with a soft
+   shadow, solid rounded buttons, plain bold headings. Then the newer features in the old look. */
+
+:root {
+  --panel: var(--card);
+  --panel-solid: var(--card);
+  --field: var(--surface-2);
+  --field-2: var(--line);
+  --line-2: var(--line-strong);
+  --line-3: #8b97aa;
+  --ink-3: var(--muted);
+  --tab-on: var(--accent-strong, #0056b3);
+  --tab-on-ink: #fff;
+  --red: #c92a2a;
+  --red-tint: #fff0f0;
+  /* Real names, not inherit: ../css/planner.css sets type with the font shorthand. */
+  --f-display: bryant-web, system-ui, sans-serif;
+  --f-text: bryant-web, system-ui, sans-serif;
+  --radius: 8px;
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+}
+:root[data-theme="dark"] {
+  --line-3: #6b7890;
+  --red: #ff7b7b;
+  --red-tint: rgba(255, 107, 107, 0.12);
+}
+@keyframes ctl-fade { from { opacity: 0; } to { opacity: 1; } }
+/* ../css/planner.css sizes boxes border-box, as the new look does everywhere. */
+.og-planner *, .og-planner *::before, .og-planner *::after,
+.plan-home, .plan-home *, .plan-home *::before, .plan-home *::after,
+.pl-strip, .pl-strip *, .up-plan, .up-plan * { box-sizing: border-box; }
+
+/* ---------- The parts, drawn the old way ---------- */
+.ctl-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.ctl-panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-soft); }
+.ctl-label {
+  margin: 0;
+  color: var(--accent-deep, var(--navy));
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-theme="dark"] .ctl-label { color: var(--ink); }
+.ctl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--accent-strong);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.ctl-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+/* A part the page has hidden stays hidden (display above would beat the hidden attribute). */
+.ctl-btn[hidden], .ctl-seg[hidden], .ctl-panel[hidden], .ctl-tabs[hidden], .ctl-meter[hidden] { display: none; }
+.ctl-btn svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ctl-btn-solid { background: var(--accent-strong); color: #fff; }
+.ctl-btn:disabled { opacity: 0.45; cursor: default; }
+.ctl-btn:focus-visible { outline: 3px solid var(--accent-tint); outline-offset: 2px; }
+.ctl-check { width: 20px; height: 20px; margin: 0; accent-color: var(--accent-strong); cursor: pointer; }
+.ctl-field,
+.ctl-select {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.ctl-field:focus, .ctl-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (pointer: coarse) { .ctl-field, .ctl-select { font-size: 16px; } }
+/* Choice squares, as the old Settings page's toggles: a tray with the chosen one filled. */
+.ctl-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface-2);
+}
+.ctl-seg > button {
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctl-seg > button:hover { background: var(--card); }
+.ctl-seg > button[aria-checked="true"],
+.ctl-seg > button[aria-pressed="true"] { background: var(--accent-strong); color: #fff; box-shadow: none; }
+.ctl-seg > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ctl-seg > button[aria-checked="true"] .pl-series-t,
+.ctl-seg > button[aria-checked="true"] .pl-series-d { color: #fff; }
+.ctl-seg > button[aria-checked="true"] .pl-series-d { opacity: 0.85; }
+@media (pointer: coarse) { .ctl-seg > button { min-height: 44px; } }
+/* Progress: a rounded bar (no words inside, so round ends are fine). */
+.ctl-meter { position: relative; height: 8px; overflow: hidden; border-radius: 999px; background: var(--accent-tint); }
+.ctl-meter > span { position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform 0.6s var(--ease); }
+/* Tabs: underlined in the subject colour. */
+.ctl-tabs { position: relative; display: flex; gap: 4px; min-width: 0; }
+.ctl-ink { display: none; }
+.ctl-tab {
+  flex: none;
+  min-height: 42px;
+  padding: 10px 16px 9px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ctl-tab:hover { color: var(--accent-deep, var(--ink)); }
+.ctl-tab[aria-selected="true"],
+.ctl-tab[aria-pressed="true"] { color: var(--accent-deep, var(--ink)); border-bottom-color: var(--accent-strong); }
+[data-theme="dark"] .ctl-tab[aria-selected="true"],
+[data-theme="dark"] .ctl-tab[aria-pressed="true"] { color: var(--ink); }
+.ctl-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+
+/* ---------- Back to top: above the light/dark button ---------- */
+.og-top {
+  position: fixed;
+  right: 16px;
+  bottom: 70px;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s 0.18s, border-color 0.15s ease;
+}
+.og-top.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s, border-color 0.15s ease; }
+.og-top:hover { border-color: var(--muted); }
+.og-top:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.og-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.topicbank .og-top { bottom: calc(70px + var(--dl-h, 0px)); }
+
+/* ---------- Settings in the top bar (js/nav.js) ----------
+   Beside About on a wide screen; on a phone the bar stays as it was and Settings is the last row of
+   the Menu list instead. */
+.site-nav-setitem { display: none; }
+@media (max-width: 900px) {
+  .site-nav-settings { display: none; }
+  .site-nav-setitem { display: block; }
+  /* The same row as a subject in the Menu list. */
+  .site-nav-setlink {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .site-nav-setlink:hover { background: var(--surface-2); }
+  .site-nav-setlink:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+}
+
+/* ---------- Pop-up notes ---------- */
+.og-toasts { position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: min(360px, calc(100vw - 92px)); pointer-events: none; }
+.topicbank .og-toasts { bottom: calc(16px + var(--dl-h, 0px)); }
+.og-toast {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease);
+}
+.og-toast.is-on { opacity: 1; transform: none; }
+.og-toast strong { color: var(--navy); font-size: 15px; }
+.og-toast span { font-size: 14px; }
+.og-toast small { color: var(--muted); font-size: 12.5px; }
+[data-theme="dark"] .og-toast strong { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .og-top, .og-top.is-on, .og-toast { transition: none; transform: none; }
+}
+@media print { .og-top, .og-toasts { display: none !important; } }
+
+/* ---------- The new markup on the old parts ----------
+   The pages carry the new look's classes beside the old ones (.ctl-panel on a subject card, .ctl-btn
+   on its links, an arrow in a button, a frame span): the old part's own rules draw it, and these take
+   back what the new parts above would add. */
+.ctl-frame { display: none; }
+.subject-links .ctl-btn,
+.subject-links .ctl-btn:hover { display: block; min-height: 0; line-height: inherit; white-space: normal; gap: 0; }
+.subject-links .ctl-btn svg { display: none; }
+
+/* ---------- Home (index.html) ---------- */
+.sc-facts span + span::before { content: " · "; }
+.subject-links .sc-more { display: contents; }
+
+/* ---------- The foot of every page (js/nav.js) ----------
+   The support address, the AI notice and Privacy, in the old About section's small grey type,
+   under a hairline. Notes pages: at the end of their content column. */
+.site-foot { --foot-clear: 0px; margin-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.5; }
+.site-foot-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px calc(18px + var(--foot-clear) + env(safe-area-inset-bottom));
+}
+.site-foot p { margin: 0; }
+.site-foot-note { flex: 1 1 100%; order: 3; }
+.site-foot a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.site-foot a:hover { color: var(--ink); }
+.site-foot a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+main.content > .site-foot { margin-top: 40px; }
+main.content > .site-foot .site-foot-in { max-width: none; padding-left: 0; padding-right: 0; }
+.topicbank .site-foot { --foot-clear: var(--dl-h, 64px); margin-top: 0; }
+@media print { .site-foot { display: none !important; } }
+/* The Google Drive button: an outlined button, as the old unit pages' own. */
+.landing-about .ctl-btn { min-height: 0; padding: 9px 16px; color: var(--accent-strong); font-size: 15px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.landing-about .ctl-btn:hover { color: #fff; }

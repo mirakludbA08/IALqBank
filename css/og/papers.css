@@ -1,0 +1,379 @@
+/* IAL Prep past papers (papers.html). Builds on topicbank.css for the controls and buttons. */
+.pp-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 10px 0 0; }
+.pp-links a { color: var(--accent-strong); font-weight: 600; }
+
+.pp-progress {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+.pp-progress p { margin: 0 0 8px; font-weight: 700; color: var(--ink); }
+.pp-bar { height: 10px; border-radius: 999px; background: var(--accent-tint); overflow: hidden; }
+.pp-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: inherit; transition: width 0.4s var(--ease, ease); }
+
+.pp-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.pp-session { margin-top: 22px; }
+.pp-session h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 1.2rem;
+  color: var(--accent-deep, var(--navy));
+}
+.pp-session-count { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.pp-session ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+
+.pp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.pp-row.is-done { border-color: var(--accent); }
+.pp-row.is-done .pp-name::after { content: " ✓"; color: var(--accent); }
+.pp-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 260px; }
+.pp-name { color: var(--ink); font-size: 15.5px; line-height: 1.35; }
+.pp-code { color: var(--muted); font-size: 13px; }
+.pp-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.pp-dl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--accent-strong);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-strong);
+  background: var(--card);
+  text-decoration: none;
+}
+.pp-dl:hover { background: var(--accent-tint); }
+.pp-dl.pp-qp { background: var(--accent-strong); color: #fff; }
+.pp-dl.pp-qp:hover { background: var(--accent-hover); }
+
+@media (pointer: coarse) {
+  .pp-dl, .pp-done { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .pp-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-controls .tb-field:last-child { grid-column: 1 / -1; }
+  .pp-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .pp-dl, .pp-done { justify-content: center; text-align: center; }
+}
+
+/* The mock paper maker, above the list of papers. */
+.mk {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 2px solid var(--accent-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+.mk[hidden] { display: none; }
+.mk h2 { margin: 0 0 6px; font-size: 22px; color: var(--accent-deep, var(--navy)); }
+.mk-head p { margin: 0 0 14px; max-width: 72ch; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.mk-head a { color: var(--accent-strong); font-weight: 600; }
+:root[data-theme="dark"] .mk-head a { color: var(--accent-deep); }
+.mk-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
+.mk-form .tb-field { flex: 1 1 280px; max-width: 460px; }
+.mk-form .tb-field[hidden] { display: none; }
+/* Under the form when "AI predicted questions only" is chosen: what those questions are. */
+.mk-src-note { margin: 10px 0 0; max-width: 72ch; padding: 8px 12px; border: 1px solid #d0bfff; border-radius: 8px; background: #f3f0ff; color: #4b2aa8; font-size: 14px; line-height: 1.45; }
+.mk-src-note[hidden] { display: none; }
+:root[data-theme="dark"] .mk-src-note { background: #2b2350; border-color: #5f3dc4; color: #d0bfff; }
+.mk-form .tb-dl-btn { padding: 11px 20px; font-size: 15px; }
+.mk-form .tb-dl-btn:disabled { opacity: 0.55; cursor: default; }
+.mk-status { margin: 12px 0 0; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.mk-status[hidden] { display: none; }
+.mk-status.is-bad { color: #c92a2a; }
+:root[data-theme="dark"] .mk-status.is-bad { color: #ff8787; }
+.mk-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.mk-list[hidden] { display: none; }
+.mk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  background: var(--accent-tint);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.mk-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 300px; }
+.mk-name { color: var(--ink); font-size: 15.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.mk-meta { color: var(--muted); font-size: 13px; }
+.mk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mk-actions .act:disabled { opacity: 0.5; cursor: default; }
+.mk-del { color: #c92a2a; border-color: #e3a0a0; font-weight: 600; }
+:root[data-theme="dark"] .mk-del { color: #ff8787; border-color: #6e3a3a; }
+.mk-topics { margin-top: 4px; font-size: 13.5px; color: var(--ink); }
+.mk-topics summary { cursor: pointer; font-weight: 600; color: var(--accent-strong); }
+:root[data-theme="dark"] .mk-topics summary { color: var(--accent-deep); }
+.mk-topics table { width: 100%; max-width: 560px; margin-top: 6px; border-collapse: collapse; }
+.mk-topics th { text-align: left; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+.mk-topics th, .mk-topics td { padding: 3px 10px 3px 0; border-bottom: 1px solid var(--line); }
+.mk-topics th + th, .mk-topics td + td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mk-note { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+.mk-note[hidden] { display: none; }
+
+/* ---------- CRAZY mode: the new markup in the old look ----------
+   papers.html now carries the new look's markup (a head, the maker folded into a <details>, the
+   filters in a side panel) and does not load topicbank.css, whose column, filter boxes and buttons
+   the old page was built from. These rules draw the new markup as the old page was: the title and
+   plain links, the maker as an open card with a blue border, the three filters in one white box
+   with the count under it, then the sessions. The .ctl-* buttons are taken back to the old ones,
+   so these rules start with .papers to win over css/og/extras.css, which loads after this file. */
+.papers .pp-main { max-width: 1240px; margin: 0 auto; padding: 28px 20px 70px; }
+.papers .pp-status { margin: 24px 0; color: var(--muted); font-size: 16px; }
+.papers .pp-status[hidden] { display: none; }
+
+/* The title, then the subject's other pages and the Google Drive folder as one row of plain links
+   (the Drive link's own paragraph is set in the page, so its margin needs !important). */
+.papers .pp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin: 0 0 22px; color: var(--muted); line-height: 1.55; }
+.papers .pp-head h1 { flex: 1 1 100%; margin: 0; color: var(--accent-deep); font-size: 32px; line-height: normal; }
+.papers .pp-head > p { margin: 0 !important; }
+.papers .pp-head .ctl-btn,
+.papers .pp-head .ctl-btn:hover {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--accent-strong);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  text-decoration: underline;
+  white-space: normal;
+}
+.papers .pp-head .ctl-btn svg { display: none; }
+.papers .pp-head .ctl-btn { transition: none; }
+
+/* The mock paper maker: the old card. Its heading folds it away; js/mock.js opens it to start
+   with in CRAZY mode, as the old card was always open. The short line under the heading is for
+   when it is folded: open, the full paragraph says the same and more. */
+.papers .mk { margin: 0 0 22px; padding: 18px 20px; border: 2px solid var(--accent-strong); border-radius: 12px; box-shadow: var(--shadow-soft); }
+.papers .mk-sum { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding-right: 30px; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.papers .mk-sum::-webkit-details-marker { display: none; }
+.papers .mk-sum-t { flex: 0 1 auto; }
+.papers .mk-sum-n { order: 1; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.papers .mk-sum-n[hidden] { display: none; }
+.papers .mk-sum-s { order: 2; flex: 1 1 100%; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.papers .mk[open] .mk-sum-s { display: none; }
+.papers .mk-sum-chev { position: absolute; top: 6px; right: 0; width: 18px; height: 18px; color: var(--accent-strong); transition: transform 0.2s ease; }
+.papers .mk[open] .mk-sum-chev { transform: rotate(180deg); }
+.papers .mk-sum:hover .mk-sum-t { text-decoration: underline; }
+.papers .mk-sum:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+:root[data-theme="dark"] .papers .mk-sum-chev { color: var(--accent-deep); }
+
+/* Its fields and button, as the old topic bank's (css/og/topicbank.css .tb-field, .tb-dl-btn). */
+.papers .mk-field,
+.papers .pp-opt { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--muted); font-size: 13px; }
+.papers .mk-form .mk-field { flex: 1 1 280px; max-width: 460px; }
+.papers .mk-field[hidden] { display: none; }
+.papers .mk-field select,
+.papers .pp-opt select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.papers .mk-field select:focus,
+.papers .pp-opt select:focus { outline: none; }
+.papers .mk-field select:focus-visible,
+.papers .pp-opt select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.papers .mk-form .mk-make {
+  min-height: 0;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: normal;
+  transition: none;
+}
+.papers .mk-form .mk-make:hover { background: var(--accent-hover); }
+.papers .mk-form .mk-make:disabled { opacity: 0.55; background: var(--accent-strong); }
+/* While a mock is being made: a short bar runs under the status line. */
+.papers .mk.is-busy .mk-status::after {
+  content: '';
+  display: block;
+  width: min(100%, 420px);
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent)) 0 0 / 30% 100% no-repeat var(--accent-tint);
+  animation: og-mk-run 1.1s ease-in-out infinite;
+}
+@keyframes og-mk-run { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+/* The mocks made so far: the old rows, their facts run together with dots as they were. */
+.papers .mk-id::before,
+.papers .mk-meta > span + span::before { content: " · "; }
+.papers .mk-actions .ctl-btn { min-height: 0; transition: none; }
+/* The two PDFs: the old download buttons (css/og/topicbank.css .pb-btn), Paper filled. */
+.papers .mk-actions .mk-dl {
+  gap: 8px;
+  padding: 9px 14px;
+  border: 2px solid var(--accent-strong);
+  border-radius: 8px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.papers .mk-actions .mk-dl:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.papers .mk-actions .mk-dl small { font-size: 12px; font-weight: 600; opacity: 0.85; }
+.papers .mk-actions .mk-dl.is-ms { background: var(--card); color: var(--accent-strong); }
+.papers .mk-actions .mk-dl.is-ms:hover { background: var(--accent-tint); border-color: var(--accent-strong); color: var(--accent-strong); }
+:root[data-theme="dark"] .papers .mk-actions .mk-dl.is-ms { color: var(--accent-deep); }
+/* Make the PDFs again: the old filled button. */
+.papers .mk-actions .mk-remake { padding: 8px 16px; border: 0; background: var(--accent-strong); color: #fff; font-size: 14px; font-weight: 700; line-height: normal; }
+.papers .mk-actions .mk-remake:hover { background: var(--accent-hover); }
+/* Sit it here, Delete and Keep: the old plain buttons (css/og/topicbank.css .act). */
+.papers .mk-actions .mk-sit,
+.papers .mk-actions .mk-del,
+.papers .mk-actions .mk-keep {
+  padding: 7px 14px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+}
+.papers .mk-actions .mk-sit:hover,
+.papers .mk-actions .mk-keep:hover { background: var(--accent-tint); color: var(--ink); border-color: var(--line-strong, var(--line)); }
+.papers .mk-actions .mk-del { color: #c92a2a; border-color: #e3a0a0; font-weight: 600; }
+.papers .mk-actions .mk-del:hover { background: var(--accent-tint); color: #c92a2a; border-color: #e3a0a0; }
+:root[data-theme="dark"] .papers .mk-actions .mk-del { color: #ff8787; border-color: #6e3a3a; }
+/* Asking first: "Delete?" filled red, Keep beside it. */
+.papers .mk-actions .mk-del.is-asking,
+.papers .mk-actions .mk-del.is-asking:hover { border-color: #c92a2a; background: #c92a2a; color: #fff; }
+.papers .mk-actions .mk-keep[hidden] { display: none; }
+.papers .mk-actions .ctl-btn:disabled { opacity: 0.5; }
+
+/* The filters: their heading is for screen readers (the old page had none), the three boxes sit
+   in one white box (css/og/topicbank.css .tb-controls), the count under it. */
+.papers .pp-app { display: block; }
+.papers .pp-app[hidden] { display: none; }
+.papers .pp-side .ctl-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.papers .pp-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.papers .pp-count { margin: 0; color: var(--muted); font-size: 14px; }
+/* How much of a session is done: a tinted shelf under its heading's line that fills in. */
+.papers .pp-session h2 { margin-bottom: 0; }
+.papers .pp-meter { height: 6px; margin: 0 0 10px; border-radius: 0 0 6px 6px; }
+.papers .pp-sheet .ctl-btn:hover small { color: inherit; }
+
+/* The PDFs: the old buttons, Question paper filled. */
+.papers .pp-actions .pp-dl {
+  min-height: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--accent-strong);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--accent-strong);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+  white-space: normal;
+  transition: none;
+}
+.papers .pp-actions .pp-dl:hover { background: var(--accent-tint); border-color: var(--accent-strong); color: var(--accent-strong); }
+.papers .pp-actions .pp-dl.pp-qp { background: var(--accent-strong); color: #fff; }
+.papers .pp-actions .pp-dl.pp-qp:hover { background: var(--accent-hover); }
+/* Done: the old Mark done button, with its tick box inside; filled once the paper is done. */
+.papers .pp-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.papers .pp-done:hover { background: var(--accent-tint); }
+.papers .pp-done .ctl-check { width: 15px; height: 15px; }
+.papers .pp-row.is-done .pp-done { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
+.papers .pp-row.is-done .pp-done .ctl-check { accent-color: #fff; }
+.papers .pp-done:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.papers .pp-done .ctl-check:focus-visible { outline: none; }
+
+@media (max-width: 640px) {
+  .papers .pp-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .papers .pp-filters .pp-opt:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .papers .pp-main { padding: 20px 12px 60px; }
+}
+@media (pointer: coarse) {
+  .papers .pp-actions .pp-dl,
+  .papers .pp-done,
+  .papers .mk-actions .ctl-btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .papers .mk.is-busy .mk-status::after { animation: none; background: var(--accent); opacity: 0.6; }
+}
+@media (max-width: 640px) {
+  .papers .pp-head h1 { font-size: 26px; }
+}
+/* Larger text (Settings, html[data-textsize="large"], js/theme.js): the small type grows, as in
+   the new look's css/papers.css. */
+html[data-textsize="large"] .papers .pp-name { font-size: 17.5px; }
+html[data-textsize="large"] .papers .pp-session-count,
+html[data-textsize="large"] .papers .pp-count,
+html[data-textsize="large"] .papers .pp-done { font-size: 16px; }
+html[data-textsize="large"] .papers .pp-opt,
+html[data-textsize="large"] .papers .mk-field { font-size: 15.5px; }
+html[data-textsize="large"] .papers .pp-actions .pp-dl { font-size: 15.5px; }
+html[data-textsize="large"] .papers .mk-sum-s,
+html[data-textsize="large"] .papers .mk-src-note { font-size: 16px; }
+html[data-textsize="large"] .papers .mk-head p { font-size: 17px; }
+html[data-textsize="large"] .papers .mk-meta,
+html[data-textsize="large"] .papers .mk-topics,
+html[data-textsize="large"] .papers .mk-note,
+html[data-textsize="large"] .papers .mk-sum-n { font-size: 15px; }
+html[data-textsize="large"] .papers .pp-status { font-size: 18px; }

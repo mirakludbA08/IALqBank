@@ -1,0 +1,164 @@
+/* CRAZY mode (the old design): the study planner in the old look, loaded after css/planner.css on
+   the pages that have it (js/theme.js). The tokens, and the new look's parts (.ctl-btn, .ctl-seg,
+   .ctl-meter ...) drawn the old way, are in css/og/extras.css, which every page loads.
+   Used by planner.html, the home page's Today's plan band, the question bank's plan strip and
+   the unit pages' exam line; videos.html loads it too (it shares the planner's page frame). */
+
+/* ---------- The planner and videos pages: type and colours ----------
+   planner.html and videos.html do not load bank.css, which gave the old pages their type and each
+   subject's colours (body.bank, [data-subject]): those rules, for these two pages only. The planner
+   is in physics' colours (js/theme.js), with each unit's own; the videos page in its unit's. */
+body:is(.og-planner, .og-videos) { font-family: bryant-web, system-ui, sans-serif; --card-line: #dfe5ee; }
+:is(.og-planner, .og-videos)[data-subject="physics"],
+:is(.og-planner, .og-videos) [data-subject="physics"] {
+  --accent: #007bff; --accent-strong: #0056b3; --accent-deep: #002b80; --accent-hover: #003f88; --accent-tint: #e7f1ff;
+}
+:is(.og-planner, .og-videos)[data-subject="chemistry"],
+:is(.og-planner, .og-videos) [data-subject="chemistry"] {
+  --accent: #0f9d7a; --accent-strong: #0b6e55; --accent-deep: #063f33; --accent-hover: #084f40; --accent-tint: #e3f6f0;
+}
+:is(.og-planner, .og-videos)[data-subject="biology"],
+:is(.og-planner, .og-videos) [data-subject="biology"] {
+  --accent: #3d9a3d; --accent-strong: #2a6f2a; --accent-deep: #173d17; --accent-hover: #1f5a1f; --accent-tint: #e9f5e9;
+}
+:is(.og-planner, .og-videos)[data-subject="maths"],
+:is(.og-planner, .og-videos) [data-subject="maths"] {
+  --accent: #7b4fd1; --accent-strong: #5f32b0; --accent-deep: #2e1a5c; --accent-hover: #4a2490; --accent-tint: #f0eaff;
+}
+/* The old planner's body.bank gave its buttons a brighter hover than physics' own. */
+body.og-planner[data-subject="physics"] { --accent-hover: #0044cc; }
+:root[data-theme="dark"] body:is(.og-planner, .og-videos) { --card-line: #273246; --accent-deep: #b4cdff; --accent-bar: #002b80; --accent-tint: #18263f; }
+:root[data-theme="dark"] :is(.og-planner, .og-videos)[data-subject="physics"],
+:root[data-theme="dark"] :is(.og-planner, .og-videos) [data-subject="physics"] {
+  --accent: #4c8dff; --accent-strong: #3b7ff0; --accent-deep: #b4cdff; --accent-bar: #002b80; --accent-hover: #2f6fd6; --accent-tint: #18263f;
+}
+:root[data-theme="dark"] :is(.og-planner, .og-videos)[data-subject="chemistry"],
+:root[data-theme="dark"] :is(.og-planner, .og-videos) [data-subject="chemistry"] {
+  --accent: #1fb38c; --accent-strong: #14936f; --accent-deep: #a6ebd7; --accent-bar: #063f33; --accent-hover: #0f7a5c; --accent-tint: #0f2c26;
+}
+:root[data-theme="dark"] :is(.og-planner, .og-videos)[data-subject="biology"],
+:root[data-theme="dark"] :is(.og-planner, .og-videos) [data-subject="biology"] {
+  --accent: #4cae4c; --accent-strong: #3c943c; --accent-deep: #bfe8bf; --accent-bar: #173d17; --accent-hover: #2f7a2f; --accent-tint: #162d18;
+}
+:root[data-theme="dark"] :is(.og-planner, .og-videos)[data-subject="maths"],
+:root[data-theme="dark"] :is(.og-planner, .og-videos) [data-subject="maths"] {
+  --accent: #9672ec; --accent-strong: #8358e6; --accent-deep: #d8c8ff; --accent-bar: #2e1a5c; --accent-hover: #6d43cf; --accent-tint: #251b40;
+}
+
+/* ---------- The planner and videos pages: the top ----------
+   The breadcrumb as a small grey line with the links in the subject colour, as on the old unit
+   pages (its arrow button goes where "IAL Prep" does, so it is left out); then the heading as the
+   old home page's (.landing-hero). */
+:is(.og-planner, .og-videos) .pl-bar {
+  gap: 6px;
+  padding: 12px 0 0;
+  border-bottom: 0;
+  color: var(--muted);
+  font: 400 14px/20px var(--f-text);
+}
+:is(.og-planner, .og-videos) .pl-bar a { color: var(--accent-strong); font-weight: 600; }
+:is(.og-planner, .og-videos) .pl-bar [aria-current],
+:is(.og-planner, .og-videos) .pl-sep { color: var(--muted); }
+:is(.og-planner, .og-videos) .pl-back { display: none; }
+:is(.og-planner, .og-videos) .pl-head { margin-top: 12px; padding-bottom: 6px; }
+:is(.og-planner, .og-videos) .pl-title {
+  margin: 0 0 10px;
+  color: var(--accent-deep);
+  font: 700 40px/normal var(--f-display);
+  letter-spacing: -0.5px;
+}
+:is(.og-planner, .og-videos) .pl-lede { max-width: 640px; margin: 0; color: var(--ink-2); font-size: 18px; line-height: 1.55; }
+/* A phone: the old planner's heading sat 28px down, so the breadcrumb sits tighter. */
+@media (max-width: 640px) {
+  :is(.og-planner, .og-videos) .pl-bar { padding-top: 6px; }
+  :is(.og-planner, .og-videos) .pl-head { margin-top: 2px; }
+  :is(.og-planner, .og-videos) .pl-title { font-size: 32px; }
+  :is(.og-planner, .og-videos) .pl-lede { font-size: 16px; }
+}
+/* Touch screens: the breadcrumb's links are 44px tall (css/planner.css), so the space above the
+   heading is theirs. */
+@media (pointer: coarse) {
+  :is(.og-planner, .og-videos) .pl-bar { padding-top: 0; padding-bottom: 0; }
+  :is(.og-planner, .og-videos) .pl-head { margin-top: 0; }
+}
+/* Large text (Settings: Text size) */
+:root[data-textsize="large"] :is(.og-planner, .og-videos) .pl-bar { font-size: 16px; }
+:root[data-textsize="large"] :is(.og-planner, .og-videos) .pl-lede { font-size: 20px; }
+@media (max-width: 640px) {
+  :root[data-textsize="large"] :is(.og-planner, .og-videos) .pl-lede { font-size: 18px; }
+}
+
+/* ---------- The planner page ---------- */
+.og-planner .pl-main { max-width: 1000px; padding: 0 20px 60px; }
+.og-planner .pl-tabs-row { margin-top: 18px; border-bottom-color: var(--line-strong); }
+.og-planner .pl-panel { padding: 20px 22px 22px; border-radius: 12px; box-shadow: var(--shadow-soft); }
+.og-planner .pl-panel > .ctl-label { margin-bottom: 12px; }
+.og-planner .pl-today,
+.og-planner .pl-setup-wrap { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 16px; }
+.og-planner .pl-note { color: var(--muted); }
+.og-planner .pl-callout { border-radius: 8px; border-color: var(--accent-tint); background: var(--accent-tint); }
+.og-planner .pl-day-head .ctl-label { font-size: 20px; }
+.og-planner .pl-wday { border-radius: 10px; background: var(--surface-2); }
+.og-planner .pl-wday.is-rest { background: transparent; }
+.og-planner .pl-wtask a { border-radius: 8px; background: var(--card); }
+.og-planner .pl-run-track { border-radius: 999px; overflow: hidden; }
+.og-planner .pl-rb-bar { border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.og-planner .pl-rb.is-now .pl-rb-bar,
+.og-planner .pl-rb:hover .pl-rb-bar { background: var(--accent); }
+.og-planner .pl-act i { border-radius: 2px; }
+.og-planner .pl-act i.is-today { outline-color: var(--accent); }
+.og-planner .pl-run-tick.is-now { color: var(--accent-strong); border-left-color: var(--accent-strong); }
+.og-planner .pl-step-h { color: var(--accent-deep, var(--navy)); font-size: 20px; }
+[data-theme="dark"] .og-planner .pl-step-h { color: var(--ink); }
+.og-planner .pl-chosen-x { border-radius: 6px; }
+.og-planner .pl-tests { border-top-style: solid; border-top-color: var(--line); }
+.og-planner .pl-conf > button[aria-checked="true"][data-v="1"] { background: var(--red); box-shadow: none; }
+@media (max-width: 960px) {
+  .og-planner .pl-today,
+  .og-planner .pl-setup-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .og-planner .pl-main { padding: 0 16px 48px; }
+  .og-planner .pl-panel { padding: 16px; }
+}
+
+/* ---------- Shared pieces: tags, task rows, the exam countdown ---------- */
+.pl-tag { border: 0; border-radius: 6px; background: var(--accent-tint); color: var(--accent-strong); padding: 2px 7px 1px; }
+[data-theme="dark"] .pl-tag { color: var(--accent-deep); }
+.pl-task-title { font-size: 16.5px; }
+.pl-count-n b { color: var(--accent-strong); font-size: 32px; }
+[data-theme="dark"] .pl-count-n b { color: var(--accent-deep); }
+.pl-tick-exam { border-radius: 4px; }
+
+/* ---------- The home page's band (og/index.html) ---------- */
+.landing .plan-home {
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+  max-width: 960px;
+  margin: 18px auto 0;
+  border: 1px solid var(--card-line, var(--line));
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 4px 14px rgba(0, 32, 96, 0.08);
+}
+.landing .plan-home .ctl-label { font-size: 18px; }
+.landing .pl-home-next b { color: var(--accent-strong); }
+[data-theme="dark"] .landing .pl-home-next b { color: var(--accent-deep); }
+.landing .pl-home-next { font-size: 19px; }
+.landing .plan-home + .subject-grid { padding-top: 18px; }
+@media (max-width: 640px) {
+  .landing .plan-home { width: calc(100% - 32px); }
+}
+
+/* ---------- The question bank's plan strip (og/questions.html) ---------- */
+.pl-strip { border: 1px solid var(--card-line, var(--line)); border-radius: 12px; background: var(--card); box-shadow: 0 4px 14px rgba(0, 32, 96, 0.08); }
+.pl-strip-k { color: var(--accent-deep, var(--navy)); font-size: 14px; letter-spacing: 0; text-transform: none; }
+[data-theme="dark"] .pl-strip-k { color: var(--ink); }
+
+/* ---------- The unit pages' exam line (og/<subject>/<unit>.html) ---------- */
+.unit-page .up-plan { border-top-color: var(--line); }
+.unit-page .up-plan-k { color: var(--accent-strong); }
+[data-theme="dark"] .unit-page .up-plan-k { color: var(--accent-deep); }
+.unit-page .up-plan-mine b { color: var(--accent-strong); }
+[data-theme="dark"] .unit-page .up-plan-mine b { color: var(--accent-deep); }

@@ -53,6 +53,13 @@
     light: { ink: '#141414', blue: '#0b5fd6', red: '#c4141c', ground: '#fbfbf8', rule: 'rgba(0,0,0,0.2)', margin: 'rgba(0,0,0,0.1)' }
   };
   const PAPER = COLOURS.light;   // ink on a white question picture, in either theme
+  // CRAZY mode (the old design) draws the answer spaces and the whiteboard in the old page's
+  // colours: navy or white paper, faint blue lines, a red margin and its pens. Writing on a
+  // question picture keeps PAPER. The new look is unchanged.
+  if (window.IALQB_OG === true) {
+    COLOURS.dark = { ink: '#e2e7ef', blue: '#7fb2ff', red: '#ff7b72', ground: '#161d2a', rule: 'rgba(255,255,255,0.09)', margin: 'rgba(255,120,120,0.12)' };
+    COLOURS.light = { ink: '#1f2733', blue: '#1c64f2', red: '#d6262f', ground: '#ffffff', rule: 'rgba(0,43,128,0.13)', margin: 'rgba(214,38,47,0.22)' };
+  }
   const root = document.documentElement;
   const theme = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
   const linesFor = (marks) => Math.min(30, 4 + 3 * Math.max(1, marks || 1));

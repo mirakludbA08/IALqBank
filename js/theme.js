@@ -45,16 +45,51 @@
   } catch (e) { /* storage blocked */ }
 })();
 
-/* The old design: "CRAZY mode" in Settings ('ialqb_style' = 'og'). A reader who chose it is
-   sent to the same page under /og/, the site as it looked before the restyle (og/, made by
-   tools/build-og.py). The page is hidden meanwhile, so the new look does not flash first. */
+/* The old design: "CRAZY mode" in Settings ('ialqb_style' = 'og'). It is a skin over the same pages:
+   html[data-style="og"], and each page's stylesheets swapped for the old design's (css/og/) before
+   the page is drawn. control.css goes; styles, bank, nav, units, topicbank, papers and report each
+   become their css/og/ copy; the newer parts the old design never had (planner, answer spaces,
+   formulae, settings, videos ...) keep their own stylesheet, with css/og/planner.css and
+   css/og/extras.css after them to draw those in the old look. The scripts are the site's own: the
+   few that build a part differently in the old look (js/nav.js, js/control.js) ask IALQB_OG. */
 (function () {
   'use strict';
+  const V = '20261205-og2';
   let og = false;
   try { og = localStorage.getItem('ialqb_style') === 'og'; } catch (e) { /* storage blocked: the new look */ }
-  if (og && location.pathname.indexOf('/og/') !== 0) {
-    document.documentElement.style.visibility = 'hidden';
-    location.replace('/og' + location.pathname + location.search + location.hash);
+  window.IALQB_OG = og;
+  if (!og) return;
+  const root = document.documentElement;
+  root.dataset.style = 'og';
+  const src = document.currentScript && document.currentScript.src;
+  const base = src ? new URL('../css/', src).href : new URL('/css/', location.href).href;
+  const SWAP = ['styles', 'bank', 'nav', 'units', 'topicbank', 'papers', 'report'];
+  const AFTER = ['planner', 'settings', 'videos'];     // the newer pages' own stylesheets, kept, then their css/og/ part
+  const after = [];
+  document.querySelectorAll('link[rel="stylesheet"]').forEach((l) => {
+    if (l.href.indexOf(base) !== 0) return;
+    const name = l.href.slice(base.length).split('?')[0].replace(/\.css$/, '');
+    if (name === 'control') l.remove();
+    else if (SWAP.indexOf(name) >= 0) l.href = base + 'og/' + name + '.css?v=' + V;
+    else if (AFTER.indexOf(name) >= 0) after.push(name);
+  });
+  const add = (name) => document.write('<link rel="stylesheet" href="' + base + 'og/' + name + '.css?v=' + V + '" data-og>');
+  after.forEach(add);
+  add('extras');
+  // The old design's pages with no subject of their own (home, privacy, not found) were in physics'
+  // colours, and it drew the pages made after it (planner, settings, videos) as its home page:
+  // body.bank.landing. Added as <body> is parsed, before the page is first drawn; a page that picks
+  // its subject later (?s=, a video's unit) still sets its own.
+  const PAGES = { 'planner-page': 'og-planner', 'settings-page': 'og-settings-page', 'videos-page': 'og-videos' };
+  const dress = (body) => {
+    const page = Object.keys(PAGES).find((c) => body.classList.contains(c));
+    if (page) body.classList.add('bank', 'landing', PAGES[page]);
+    if (body.classList.contains('bank') && !body.dataset.subject) body.dataset.subject = 'physics';
+  };
+  if (document.body) dress(document.body);
+  else {
+    const watch = new MutationObserver(() => { if (document.body) { watch.disconnect(); dress(document.body); } });
+    watch.observe(root, { childList: true });
   }
 })();
 
@@ -69,7 +104,8 @@
   const root = document.documentElement;
   const src = document.currentScript && document.currentScript.src;
   const url = (path) => (src ? new URL('../' + path, src).href : '/' + path);
-  const chosen = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  // Not over CRAZY mode (the old design), which has no 💋 look.
+  const chosen = () => { try { return localStorage.getItem(KEY) === '1' && !window.IALQB_OG; } catch (e) { return false; } };
   let loaded = false;
   function load() {
     if (loaded) return;

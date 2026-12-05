@@ -1,0 +1,109 @@
+/* CRAZY mode (the old design): the unit videos page in the old look, loaded after css/videos.css by
+   js/theme.js. The old design had no videos page; this draws it with the old parts: the heading as
+   the planner page's (css/og/planner.css, with the subject colours), the units as the question
+   bank's switch buttons (the chosen one filled in its subject's colour), the player and the spec
+   points as white rounded cards with a soft shadow, and the spec point rows as the question bank's
+   topic list (tinted under the pointer, the one playing tinted and outlined). */
+
+/* ---------- The page ---------- */
+.og-videos .pl-main, .og-videos .pl-main *, .og-videos .pl-main *::before, .og-videos .pl-main *::after { box-sizing: border-box; }
+.og-videos .pl-main { max-width: 1240px; padding: 0 20px 60px; }
+.og-videos .pl-status { color: var(--ink-2); }
+.og-videos .uv-app { margin-top: 22px; }
+
+/* ---------- The units: the old switch buttons ---------- */
+.og-videos .uv-units { gap: 10px; }
+.og-videos .uv-unit {
+  gap: 2px;
+  padding: 9px 16px 10px;
+  border: 2px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.og-videos .uv-unit:hover { border-color: var(--line-strong); background: var(--accent-tint); }
+.og-videos .uv-unit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.og-videos .uv-unit[aria-pressed="true"] { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; box-shadow: none; }
+.og-videos .uv-unit[aria-pressed="true"]:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+.og-videos .uv-unit-n { font: 700 16px/1.25 var(--f-display); }
+.og-videos .uv-unit-t { color: var(--muted); font: 400 13.5px/1.3 var(--f-text); }
+.og-videos .uv-unit[aria-pressed="true"] .uv-unit-t { color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- The player ---------- */
+.og-videos .uv-grid { gap: 20px; margin-top: 20px; }
+.og-videos .uv-stage { top: calc(var(--site-nav-h, 56px) + 16px); }
+.og-videos .uv-frame { overflow: hidden; border: 0; border-radius: 12px; box-shadow: var(--shadow-soft); }
+.og-videos .uv-now-t { color: var(--ink); font: 700 20px/1.3 var(--f-display); }
+.og-videos .uv-now-code { color: var(--accent-strong); }
+[data-theme="dark"] .og-videos .uv-now-code { color: var(--accent-deep); }
+.og-videos .uv-now-notes,
+.og-videos .uv-more a { color: var(--accent-strong); font-size: 14.5px; font-weight: 600; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 2px; }
+[data-theme="dark"] .og-videos .uv-now-notes,
+[data-theme="dark"] .og-videos .uv-more a { color: var(--accent-deep); }
+.og-videos .uv-now-notes:hover { color: var(--accent-hover); }
+[data-theme="dark"] .og-videos .uv-now-notes:hover { color: var(--ink); }
+
+/* Previous and next: small outlined buttons, as the old pages' own; auto-next and the speed in the
+   tray of squares (css/og/extras.css .ctl-seg), all the same height. */
+.og-videos .uv-nav { gap: 6px; }
+.og-videos .uv-skip {
+  width: 44px;
+  height: 40px;
+  border: 1.5px solid var(--accent-strong);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--accent-strong);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+[data-theme="dark"] .og-videos .uv-skip { color: var(--accent-deep); }
+.og-videos .uv-skip:hover:not(:disabled) { border-color: var(--accent-hover); background: var(--accent-hover); color: #fff; }
+.og-videos .uv-skip:focus-visible { outline: 3px solid var(--accent-tint); outline-offset: 2px; }
+.og-videos .uv-skip:disabled { opacity: 0.4; }
+.og-videos .uv-nav .ctl-seg { margin-left: 4px; }
+.og-videos .uv-nav .ctl-seg > button,
+.og-videos .uv-speed .ctl-seg > button { min-height: 32px; padding: 5px 12px; }
+.og-videos .uv-speed .ctl-seg > button { min-width: 50px; }
+.og-videos .uv-speed-name { color: var(--muted); font: 600 14px/1.2 var(--f-text); }
+
+/* ---------- The spec points: a card, with the question bank's topic list ---------- */
+.og-videos .uv-list-col {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+.og-videos .uv-list-head { gap: 10px; padding: 16px 16px 14px; border-bottom: 1px solid var(--line); }
+.og-videos .uv-find { min-height: 40px; font-size: 15px; }
+.og-videos .uv-list { padding: 6px 8px 10px; }
+.og-videos .uv-topic-t { padding: 12px 8px 4px; color: var(--accent-deep, var(--navy)); font: 700 14px/1.35 var(--f-display); }
+[data-theme="dark"] .og-videos .uv-topic-t { color: var(--ink); }
+.og-videos .uv-row {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  font: 400 14px/1.35 var(--f-text);
+}
+.og-videos .uv-row:hover { background: var(--accent-tint); }
+.og-videos .uv-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.og-videos .uv-row[aria-current] { background: var(--accent-tint); outline: 2px solid var(--accent); outline-offset: -2px; }
+.og-videos .uv-row-at { color: var(--muted); }
+.og-videos .uv-row-code { color: var(--accent-strong); }
+[data-theme="dark"] .og-videos .uv-row-code { color: var(--accent-deep); }
+.og-videos .uv-row[aria-current] .uv-row-code { color: var(--accent-strong); }
+[data-theme="dark"] .og-videos .uv-row[aria-current] .uv-row-code { color: var(--accent-deep); }
+.og-videos .uv-none { color: var(--muted); }
+.og-videos .uv-more { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .og-videos .pl-main { padding: 0 16px 48px; }
+  .og-videos .uv-unit { padding: 8px 12px 9px; }
+}
+@media (max-width: 560px) {
+  .og-videos .uv-row { grid-template-columns: 52px 40px minmax(0, 1fr); padding-left: 6px; padding-right: 6px; font-size: 14px; }
+}
+@media (pointer: coarse) {
+  .og-videos .uv-skip { width: 44px; height: 44px; }
+}

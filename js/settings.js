@@ -3,7 +3,7 @@
      ialqb_theme          'dark' (default) | 'light' | 'system' (follows the device)  js/theme.js
      ialqb_textsize       'normal' (default) | 'large' (reading text bigger).          js/theme.js sets
                           html[data-textsize="large"]; each stylesheet enlarges its own text under it
-     ialqb_style          'og' shows the old design ("CRAZY mode", og/)           js/theme.js
+     ialqb_style          'og' puts the old design on every page ("CRAZY mode", a skin: css/og/)  js/theme.js
      ialqb_zizi           '1' turns on 💋 mode, called zizi in the code (css/zizi.css, js/zizi.js); off unless chosen. js/theme.js
                           switches it live on this page and in other tabs
      ialqb_ms_side        '0' turns off the mark scheme beside the question            js/topicbank.js
@@ -86,7 +86,7 @@
     },
     og: {
       title: 'CRAZY mode',
-      text: () => 'The site as it looked before this design: the navy bar, white cards and the topic list down the side of the question bank. Everything added since comes too: the answer spaces, whiteboard mode, the mark scheme beside the question, back to top and these settings. Turn it off on the same Settings page to come back.'
+      text: () => ($('#s-og').checked ? 'On. ' : 'Off. ') + 'The site in the look it had before this design: the navy bar, white cards and round buttons. It is the same site underneath, so every page and everything added since comes too, in the old look. Untick it on this Settings page to come back.'
     },
     side: {
       title: 'Mark scheme beside the question',
@@ -246,14 +246,14 @@
       saved('Default pen colour', label);
     }));
 
-    // The old design: saved, then the same page in it (js/theme.js sends every page there from now on).
+    // The old design: a skin over every page (js/theme.js puts it on before a page is drawn), so the
+    // choice is saved and this page drawn again in it, or back in the new look.
     const og = $('#s-og');
-    og.checked = false;
+    og.checked = get('ialqb_style') === 'og';
     og.addEventListener('change', () => {
-      if (!og.checked) return;
-      store('ialqb_style', 'og');
+      store('ialqb_style', og.checked ? 'og' : null);
       describe('og', true);
-      setTimeout(() => { location.href = '/og' + location.pathname + location.search; }, 250);
+      setTimeout(() => { location.reload(); }, 250);
     });
 
     TICKS.forEach((t) => {

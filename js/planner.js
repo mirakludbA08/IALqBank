@@ -25,7 +25,7 @@
   const PER_DAY = [0, 15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240];
   const MATHS = { P1: 'WMA11', P2: 'WMA12', P3: 'WMA13', P4: 'WMA14', FP1: 'WFM01', FP2: 'WFM02', FP3: 'WFM03', M1: 'WME01', M2: 'WME02', M3: 'WME03', S1: 'WST01', S2: 'WST02', S3: 'WST03', D1: 'WDM11' };
   const PREFIX = { physics: 'WPH1', chemistry: 'WCH1', biology: 'WBI1' };
-  const CTL = P.ui;   // js/control.js in the new look, the old design's notes in og/
+  const CTL = P.ui;   // js/control.js (in CRAZY mode its notes are the old design's)
   const ARROW = P.ARROW;
 
   let ctx = null;          // IALQB_PLAN.load()

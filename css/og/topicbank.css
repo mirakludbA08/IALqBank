@@ -1,0 +1,2118 @@
+/* IAL Prep topic bank. Uses the site's colour variables so light and dark mode both work. */
+.tb-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 20px 70px;
+}
+
+.tb-status {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 24px 0;
+}
+
+.tb-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.tb-layout[hidden] { display: none; }   /* not shown, download bar included, until the questions load */
+
+.tb-sidebar {
+  position: sticky;
+  top: calc(var(--site-nav-h, 0px) + 16px);
+  max-height: calc(100vh - var(--site-nav-h, 0px) - 32px);
+  max-height: calc(100dvh - var(--site-nav-h, 0px) - 32px);
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.tb-sidebar h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tb-tree details { margin: 2px 0; }
+.tb-tree summary {
+  cursor: pointer;
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.tb-tree summary:hover,
+.tb-tree .tree-leaf:hover,
+.tb-tree .tree-all:hover { background: var(--accent-tint); }
+.tb-tree .tree-unit > summary { font-weight: 700; color: var(--accent-deep, var(--navy)); }
+.tb-tree .tree-topic { margin-left: 8px; }
+.tb-tree .tree-topic > summary { font-weight: 600; }
+.tb-tree .active { background: var(--accent-tint); outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.tree-go,
+.tree-all {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tree-all { font-weight: 700; margin-bottom: 6px; }
+/* Prebuilt topical papers. The two download buttons used everywhere they appear: Questions
+   (filled) and Mark scheme (outlined), each with its file size. */
+.pb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 2px solid var(--accent-strong);
+  border-radius: 8px;
+  background: var(--accent-strong);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pb-btn svg { flex: none; width: 16px; height: 16px; }
+.pb-btn small { font-size: 12px; font-weight: 600; opacity: 0.85; }
+.pb-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.pb-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pb-btn.is-ms { background: var(--card); color: var(--accent-strong); }
+.pb-btn.is-ms:hover { background: var(--accent-tint); border-color: var(--accent-strong); }
+:root[data-theme="dark"] .pb-btn.is-ms { color: var(--accent-deep); }
+.pb-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* The switch between the questions and the prebuilt papers, under the page heading. */
+.tb-views { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; scroll-margin-top: calc(var(--site-nav-h, 0px) + 14px); }
+.tb-views[hidden] { display: none; }
+.tb-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border: 2px solid var(--line-strong, var(--line));
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tb-view svg { flex: none; width: 18px; height: 18px; }
+.tb-view:hover { background: var(--accent-tint); }
+.tb-view:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tb-view[aria-pressed="true"] { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.tb-view[aria-pressed="true"]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+/* The papers button is coloured even when it is not the one chosen, so it is not missed. */
+.tb-view-pb[aria-pressed="false"] { border-color: var(--accent-strong); color: var(--accent-strong); background: var(--accent-tint); }
+:root[data-theme="dark"] .tb-view-pb[aria-pressed="false"] { color: var(--accent-deep); }
+.tb-view-tag {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: normal;
+}
+.tb-view[aria-pressed="true"] .tb-view-tag { background: rgba(255, 255, 255, 0.24); }
+
+/* Under the page heading: the prebuilt papers announced as a download, so a first visit sees them.
+   Hidden while the prebuilt papers are open. */
+.tb-pb-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 860px;
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  border: 2px solid var(--accent-strong);
+  border-radius: 12px;
+  background: var(--accent-tint);
+  color: var(--ink);
+  text-decoration: none;
+}
+.tb-pb-cta[hidden] { display: none; }
+.tb-pb-cta-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--accent-strong);
+  color: #fff;
+}
+.tb-pb-cta-icon svg { width: 22px; height: 22px; }
+.tb-pb-cta-text { flex: 1 1 auto; min-width: 0; }
+.tb-pb-cta-text strong { display: block; font-size: 17px; line-height: 1.3; color: var(--accent-deep, var(--navy)); }
+.tb-pb-cta-text small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.tb-pb-cta-go {
+  flex: none;
+  padding: 9px 16px;
+  border-radius: 9px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tb-pb-cta:hover .tb-pb-cta-go { background: var(--accent-hover); }
+.tb-pb-cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+:root[data-theme="dark"] .tb-pb-cta-text strong { color: var(--accent-deep); }
+@media (max-width: 560px) {
+  .tb-pb-cta { flex-wrap: wrap; }
+  .tb-pb-cta-text { flex-basis: calc(100% - 56px); }
+  .tb-pb-cta-go { flex: 1 1 100%; text-align: center; }
+}
+
+/* Top of the topic list: a way into the prebuilt papers. */
+.tb-side-pb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 2px solid var(--accent-strong);
+  border-radius: 10px;
+  background: var(--accent-tint);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tb-side-pb[hidden] { display: none; }
+.tb-side-pb svg { flex: none; width: 22px; height: 22px; color: var(--accent-strong); }
+:root[data-theme="dark"] .tb-side-pb svg { color: var(--accent-deep); }
+.tb-side-pb strong { display: block; font-size: 14.5px; color: var(--accent-deep, var(--navy)); }
+.tb-side-pb small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+.tb-side-pb:hover { background: var(--card); }
+.tb-side-pb:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* With one topic or Unit chosen: its prebuilt paper, above the count. */
+.tb-topic-pdfs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border: 2px solid var(--accent-strong);
+  border-radius: 12px;
+  background: var(--accent-tint);
+}
+.tb-topic-pdfs[hidden] { display: none; }
+.tb-topic-pdfs-text { flex: 1 1 260px; min-width: 0; margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.4; }
+.tb-topic-pdfs-text strong { display: block; font-size: 16px; color: var(--accent-deep, var(--navy)); overflow-wrap: anywhere; }
+.tb-topic-pdfs-text button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-strong);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+:root[data-theme="dark"] .tb-topic-pdfs-text button { color: var(--accent-deep); }
+
+/* The prebuilt papers page: every Unit, with its topics. */
+.tb-prebuilt[hidden] { display: none; }
+.pb-head { margin: 0 0 18px; }
+.pb-head h2 { margin: 0 0 6px; font-size: 24px; color: var(--accent-deep, var(--navy)); }
+.pb-blurb { margin: 0 0 14px; max-width: 70ch; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.pb-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
+.pb-find { flex: 1 1 320px; max-width: 480px; }
+.pb-list { display: grid; gap: 14px; }
+.pb-unit {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+.pb-unit[hidden], .pb-row[hidden] { display: none; }
+.pb-unit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 16px;
+  list-style: none;
+}
+.pb-unit-head::-webkit-details-marker { display: none; }
+details.pb-unit > .pb-unit-head { cursor: pointer; border-radius: 12px; }
+details.pb-unit[open] > .pb-unit-head { border-radius: 12px 12px 0 0; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+details.pb-unit > .pb-unit-head:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.pb-unit-title { flex: 1 1 280px; min-width: 0; margin: 0; }
+.pb-unit-title strong { display: block; font-size: 17px; line-height: 1.3; color: var(--accent-deep, var(--navy)); overflow-wrap: anywhere; }
+details.pb-unit > .pb-unit-head .pb-unit-title strong::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 9px 2px 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+details.pb-unit[open] > .pb-unit-head .pb-unit-title strong::before { transform: rotate(45deg); }
+.pb-unit-title span { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.pb-unit-title .pb-when-open,
+.pb-unit-title .pb-when-closed { display: inline; margin: 0; }
+details.pb-unit[open] .pb-when-closed,
+details.pb-unit:not([open]) .pb-when-open { display: none; }
+.pb-topics { margin: 0; padding: 0; list-style: none; }
+.pb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 11px 16px 11px 32px;
+  border-top: 1px solid var(--line);
+}
+.pb-row:first-child { border-top: 0; }
+.pb-row:hover { background: var(--accent-tint); }
+.pb-row-name { flex: 1 1 240px; min-width: 0; margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; }
+.pb-row-name span { display: block; margin-top: 1px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.pb-row .pb-btn { padding: 7px 12px; font-size: 13.5px; }
+.pb-whole { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pb-whole > span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+/* "Practise online": the same questions, in the bank. */
+.pb-row-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-strong);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+:root[data-theme="dark"] .pb-row-link { color: var(--accent-deep); }
+.pb-row-link:hover { text-decoration-thickness: 2px; }
+.pb-row-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+@media (max-width: 520px) {
+  .pb-row { padding-left: 16px; }
+  .pb-btns, .pb-whole { width: 100%; }
+  .pb-btn { flex: 1 1 100%; justify-content: center; min-height: 44px; }   /* one under the other, easy to tap */
+  .tb-view { flex: 1 1 100%; }
+}
+/* A spec point: its tick box, then its name as a button. */
+.tree-leaf { display: flex; align-items: flex-start; border-radius: 8px; padding-left: 18px; }
+.tree-go { flex: 1; min-width: 0; padding-left: 0; }
+
+/* Tick boxes: any number of Units, topics and spec points at once. */
+.tree-tick {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 7px 0 0;
+  vertical-align: -3px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.tree-leaf .tree-tick { margin-top: 7px; }
+
+/* The button that closes the topic list on a phone. */
+.tb-topics-done { display: none; }
+
+/* Questions done out of the total, on every row of the tree; a bar under each Unit. */
+.tb-tree-key { margin: -4px 0 10px; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.tree-count {
+  float: right;
+  margin: 0 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+.tree-count.is-started { color: var(--accent-strong); }
+.tree-count.is-complete { color: #2a7a3b; }
+.tree-count.is-complete::before { content: "✓ "; }
+.tree-bar {
+  display: block;
+  clear: both;
+  height: 4px;
+  margin: 6px 0 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--accent-tint);
+}
+.tree-bar > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .tree-bar > span { transition: width 0.3s cubic-bezier(.2, .9, .2, 1); }
+}
+:root[data-theme="dark"] .tree-count.is-started { color: var(--accent-deep); }
+:root[data-theme="dark"] .tree-count.is-complete { color: #7fd48f; }
+
+/* Text for screen readers only. */
+.tb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tb-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.tb-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); min-width: 0; }
+.tb-field input,
+.tb-field select {
+  /* A select is as wide as its longest option unless told otherwise, which made the
+     whole page wider than a phone screen (and iOS Safari zoomed out to fit it). */
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px; /* 16px or more stops iOS Safari zooming in on focus */
+  padding: 9px 10px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+}
+.tb-field input:focus-visible,
+.tb-field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tb-search { grid-column: 1 / -1; }
+/* Unit, Topic and Spec point: their own row, wider, since topic names are long. */
+.tb-topic-fields {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px 12px;
+}
+.tb-field select:disabled { opacity: 0.6; cursor: default; }
+
+/* Unit, Topic and Spec point: menus of tick boxes that look like the drop-downs beside them. */
+.tb-menu details { position: relative; }
+.tb-menu summary {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.35;
+  padding: 9px 32px 9px 10px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-menu summary::-webkit-details-marker { display: none; }
+.tb-menu summary::after {
+  content: "";
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+}
+.tb-menu details[open] summary::after { transform: translateY(-25%) rotate(225deg); }
+.tb-menu summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tb-menu.is-disabled summary { opacity: 0.6; cursor: default; }
+.tb-menu-panel {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 4px);
+  left: 0;
+  box-sizing: border-box;
+  width: max(100%, min(420px, calc(100vw - 32px)));
+  max-height: min(360px, 60vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: var(--card);
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 20, 60, 0.18);
+  color: var(--ink);
+  font-size: 14px;
+}
+.tb-menu-all {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 8px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-strong);
+  cursor: pointer;
+}
+.tb-menu-all[aria-pressed="true"] { color: var(--muted); }
+.tb-menu-head {
+  margin: 10px 8px 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tb-menu-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.tb-menu-row input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--accent); cursor: pointer; }
+.tb-menu-name { flex: 1; min-width: 0; }
+.tb-menu-count { color: var(--muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.6; }
+/* The Year menu lists short rows: it need not be as wide as the topic menus. */
+.tb-year-panel { width: max(100%, 190px); }
+.tb-menu-row:hover,
+.tb-menu-all:hover { background: var(--accent-tint); }
+:root[data-theme="dark"] .tb-menu-all { color: var(--accent-deep); }
+:root[data-theme="dark"] .tb-menu-all[aria-pressed="true"] { color: var(--muted); }
+:root[data-theme="dark"] .tb-menu-panel { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
+
+.tb-countbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin: 14px 2px 10px;
+}
+.tb-count { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* Keyboard shortcuts: the button is only shown where there is a mouse and keyboard. */
+.tb-keys-open {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.tb-keys-open:hover { background: var(--accent-tint); color: var(--ink); }
+@media (hover: none), (pointer: coarse) {
+  .tb-keys-open { display: none; }
+}
+.topicbank kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 600 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-align: center;
+}
+
+.tb-keys {
+  width: min(440px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 22px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+.tb-keys::backdrop { background: rgba(10, 16, 30, 0.45); }
+.tb-keys h2 { margin: 0 0 14px; font-size: 19px; color: var(--accent-deep, var(--navy)); }
+.tb-keys dl { display: grid; gap: 8px; margin: 0 0 14px; }
+.tb-keys dl > div { display: grid; grid-template-columns: 3em 1fr; align-items: baseline; gap: 10px; }
+.tb-keys dt, .tb-keys dd { margin: 0; }
+.tb-keys dd { font-size: 15px; }
+.tb-keys p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.tb-keys form { display: flex; justify-content: flex-end; margin: 0; }
+
+/* "Pick up where you left off", over the list when the bank opens without a topic. */
+.tb-resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  background: var(--accent-tint);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.tb-resume[hidden] { display: none; }
+.tb-resume p { flex: 1 1 280px; margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.tb-resume-actions { display: flex; gap: 8px; }
+
+/* Space for the navigation bar when the page scrolls to a question or the list. */
+.qcard,
+.tb-list,
+.tb-topic-pdfs,
+.tb-countbar { scroll-margin-top: calc(var(--site-nav-h, 0px) + 14px); }
+
+.tb-back,
+.tb-more,
+.tb-topics-toggle {
+  background: var(--accent-strong);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.tb-back:hover,
+.tb-more:hover,
+.tb-topics-toggle:hover { background: var(--accent-hover); }
+.tb-back { margin-bottom: 12px; }
+.tb-more { display: block; margin: 22px auto 0; }
+.tb-topics-toggle { display: none; }
+
+.tb-list { display: flex; flex-direction: column; gap: 18px; }
+
+.qcard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 16px 14px;
+  box-shadow: var(--shadow-soft);
+}
+.qcard.is-done { opacity: 0.72; }
+.qcard.is-later { border-left: 5px solid var(--offspec, #e8590c); }
+
+.qcard-name { margin: 0 0 8px; font-size: 18px; line-height: 1.3; color: var(--accent-deep, var(--navy)); }
+.qcard-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+/* AI practice questions: a purple chip, the question as text, and the answer and mark scheme. */
+/* The tick boxes that bring them in, on a purple strip across the filters so they are easy to find. */
+.tb-ai-toggle {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  padding: 10px 14px;
+  border: 1px solid #d0bfff;
+  border-radius: 10px;
+  background: #f3f0ff;
+}
+.tb-ai-toggle[hidden] { display: none; }
+.tb-check { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; color: #4b2aa8; cursor: pointer; }
+.tb-check[hidden] { display: none; }
+.tb-check input { width: 20px; height: 20px; margin: 0; accent-color: #7048e8; cursor: pointer; }
+:root[data-theme="dark"] .tb-ai-toggle { background: #2b2350; border-color: #5f3dc4; }
+:root[data-theme="dark"] .tb-check { color: #d0bfff; }
+/* "Leave out regional papers": the same strip, in the page's own colours (it is about past papers). */
+.tb-regional { background: var(--surface-2); border-color: var(--line); }
+.tb-regional .tb-check { color: var(--ink); }
+.tb-regional .tb-check input { accent-color: var(--blue); }
+.tb-regional-note { font-size: 13.5px; color: var(--muted); }
+.tb-regional .tb-check:has(input:disabled), .tb-regional .tb-check input:disabled { cursor: default; }
+.tb-regional .tb-check input:disabled { opacity: 0.6; }
+:root[data-theme="dark"] .tb-regional { background: var(--surface-2); border-color: var(--line); }
+:root[data-theme="dark"] .tb-regional .tb-check { color: var(--ink); }
+.qcard-notes .ms-why { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.chip-ai { background: #f3f0ff; color: #5f3dc4; border-color: #d0bfff; font-weight: 600; }
+:root[data-theme="dark"] .chip-ai { background: #2b2350; color: #d0bfff; border-color: #5f3dc4; }
+.qcard-text { font-size: 16px; line-height: 1.6; color: var(--ink); }
+.qcard-text p { margin: 0 0 8px; }
+.qcard-opts { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 6px; }
+.qcard-opts li { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.qcard-opts b { display: inline-block; min-width: 1.4em; color: var(--accent-deep, var(--navy)); }
+.qcard-label { margin: 10px 0 4px; font-weight: 700; color: var(--ink); }
+.qcard-steps { margin: 0 0 6px; padding-left: 22px; line-height: 1.5; }
+.qcard-steps li { margin: 3px 0; }
+
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--accent-tint);
+  color: var(--accent-deep, var(--navy));
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.chip-paper { background: var(--accent-strong); color: #fff; }
+.chip-also { background: transparent; border: 1px solid var(--line-strong, var(--line)); color: var(--muted); font-weight: 500; }
+.chip-hence { background: var(--offspec-bg, #fff4e6); color: var(--offspec, #e8590c); }
+
+.qcard-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.qcard-deps {
+  margin: 14px 0 4px;
+  padding: 10px 12px;
+  background: var(--offspec-bg, #fff4e6);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.qcard-deps ul { margin: 6px 0 0; padding-left: 20px; }
+.dep-meta { color: var(--muted); font-size: 12.5px; }
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;
+}
+
+.qcard-notes { margin-top: 12px; font-size: 14.5px; }
+.qcard-notes summary { cursor: pointer; font-weight: 600; color: var(--accent-strong); padding: 4px 0; }
+.qcard-notes p { margin: 6px 0; line-height: 1.5; color: var(--ink); word-break: break-word; }
+
+/* Mark schemes: the real Pearson picture, or a table in the same layout. Both sit on white, like the
+   question screenshots, in light and dark mode. */
+.qcard-ms { margin: 8px 0 4px; }
+.ms-real { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.ms-crop { position: relative; width: 100%; height: 0; overflow: hidden; background: #fff; }
+.ms-crop img { position: absolute; left: 0; width: 100%; height: auto; max-width: none; }
+.qcard-notes .ms-cap { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+.ms-emulated { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+.ms-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  color: #000;
+  font: 14px/1.45 "Times New Roman", Times, serif;
+  table-layout: fixed;
+}
+.ms-table th, .ms-table td { border: 1px solid #6b6b6b; padding: 5px 8px; vertical-align: top; text-align: left; }
+.ms-table thead th { background: #d9d9d9; font-weight: 400; }
+.ms-table .ms-q { width: 15%; font-weight: 700; }
+.ms-table .ms-mk { width: 9%; font-weight: 700; text-align: center; }
+.ms-table .ms-g { width: 26%; }
+.ms-table .ms-a { width: auto; }
+.ms-table thead .ms-mk { text-align: center; }
+.ms-line { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 6px; word-break: break-word; }
+.ms-line.is-bold .ms-t { font-weight: 700; }
+.ms-line.is-head .ms-t { text-decoration: underline; }
+.ms-line.is-note .ms-t, .ms-line.is-note { font-style: italic; }
+.ms-m { flex: none; }
+@media (max-width: 520px) {
+  .ms-table { font-size: 13px; }
+  .ms-table th, .ms-table td { padding: 4px 5px; }
+}
+
+.qcard-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.act {
+  background: var(--card);
+  border: 1px solid var(--line-strong, var(--line));
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.act:hover { background: var(--accent-tint); }
+.act.on { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.act:disabled { opacity: 0.5; cursor: default; }
+.qcard.is-selected { outline: 3px solid var(--accent); outline-offset: -1px; }
+/* The question the keyboard shortcuts act on. */
+.qcard:focus { outline: none; }
+.qcard.is-selected:focus { outline: 3px solid var(--accent); outline-offset: -1px; }
+.qcard.is-current { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint), var(--shadow-soft); }
+
+/* Download bar: sticks to the bottom of the screen while you scroll the questions. */
+.tb-dl {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 22px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -6px 18px rgba(0, 20, 60, 0.12);
+}
+/* Clear of the iPhone home indicator when the page runs edge to edge. */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .tb-dl { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+.tb-dl-count { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+/* Nothing selected yet: just the hint and "Select all". */
+.tb-dl.is-empty #dl-clear,
+.tb-dl.is-empty .tb-dl-btn { display: none; }
+.tb-dl.is-empty .tb-dl-count { font-weight: 500; color: var(--muted); }
+/* The light/dark switch floats just above the bar instead of on top of its buttons
+   (--dl-h is the bar's height, kept up to date by topicbank.js). */
+.topicbank .theme-toggle { bottom: calc(16px + var(--dl-h, 0px)); }
+.tb-dl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tb-dl-btn {
+  background: var(--accent-strong);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tb-dl-btn:hover { background: var(--accent-hover); }
+/* A finished PDF: Open (in the browser) and Save. */
+.tb-dl-ready { order: 3; flex-basis: 100%; display: grid; gap: 6px; }
+.tb-dl-ready[hidden] { display: none; }
+.tb-dl-ready-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.tb-dl-ready-row a { text-decoration: none; }
+.tb-dl-btn:disabled { opacity: 0.45; cursor: default; background: var(--accent-strong); }
+
+/* Phones and tablets: bigger tap targets. */
+@media (pointer: coarse) {
+  .act, .tb-dl-btn, .tb-back, .tb-more, .tb-topics-toggle { min-height: 44px; }
+  .tree-go, .tree-all, .tb-tree summary { min-height: 40px; }
+  .tree-leaf { align-items: center; }
+  .tree-tick, .tb-menu-row input { width: 20px; height: 20px; }
+  .tree-leaf .tree-tick { margin-top: 0; }
+  .tb-menu-row { align-items: center; min-height: 40px; padding-top: 4px; padding-bottom: 4px; }
+  .tb-menu-row input { margin-top: 0; }
+  .tb-menu-all { min-height: 40px; }
+}
+
+@media (max-width: 980px) {
+  .tb-layout { grid-template-columns: minmax(0, 1fr); }
+  .tb-topics-toggle { display: inline-block; justify-self: start; }
+  .tb-sidebar { display: none; position: static; max-height: 60vh; padding-bottom: 0; }
+  .tb-sidebar.open { display: block; }
+  .tb-topics-done {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    width: calc(100% + 24px);
+    margin: 10px -12px 0;
+    border-radius: 0 0 11px 11px;
+  }
+  .tb-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tb-search { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .tb-main { padding: 20px 12px 60px; }
+  .tb-controls { grid-template-columns: minmax(0, 1fr); }
+  .tb-dl { margin-left: -12px; margin-right: -12px; border-radius: 0; }
+  .tb-dl-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .tb-dl.is-empty .tb-dl-actions { width: auto; display: flex; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qcard { transition: opacity 0.2s; }
+}
+
+/* =====================================================================================
+   Added with the newer site, in this design's look: the answer space under each question
+   (js/ink.js), the mark scheme beside the question, focus mode, and their buttons on the
+   download bar. js/topicbank.js drives them, as on the newer site.
+   ===================================================================================== */
+
+/* ---------- The mark scheme beside the question (Settings; on unless ialqb_ms_side is 0) ---------- */
+.qcard-body { min-width: 0; }
+@media (min-width: 1100px) {
+  .qcard.is-split .qcard-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: start;
+  }
+  .qcard.is-split .qcard-body > :not(.qcard-notes) { grid-column: 1; }
+  .qcard.is-split .qcard-notes {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: calc(var(--site-nav-h, 0px) + 12px);
+    max-height: calc(100vh - var(--site-nav-h, 0px) - var(--dl-h, 0px) - 36px);
+    max-height: calc(100dvh - var(--site-nav-h, 0px) - var(--dl-h, 0px) - 36px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    margin-top: 0;
+    padding: 0 14px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--tint-4, var(--card));
+  }
+  .qcard.is-split .qcard-notes > summary {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -14px 8px;
+    padding: 9px 14px;
+    background: var(--tint-4, var(--card));
+    border-bottom: 1px solid var(--line);
+  }
+  /* Reading side by side: the page widens to the window's edges; the topic list stays. */
+  .topicbank.tb-reading .tb-main { max-width: none; }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .qcard.is-split .qcard-notes { animation: og-split-in 0.3s var(--ease) both; }
+  .qcard.is-redrawn .qcard-notes { animation: none; }
+}
+@keyframes og-split-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- The answer space under each question ---------- */
+.topicbank .ink { container-type: inline-size; margin: 12px 0 0; border: 1px solid var(--line-strong, var(--line)); border-radius: 8px; overflow: hidden; background: var(--card); user-select: none; -webkit-user-select: none; }
+.topicbank .ink-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 5px 8px 5px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.topicbank .ink-title { color: var(--ink-2); font-size: 13.5px; font-weight: 700; }
+.topicbank .ink-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.topicbank .ink-sep { width: 1px; height: 20px; margin: 0 5px; background: var(--line-strong, var(--line)); }
+.topicbank .ink-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.topicbank .ink-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.topicbank .ink-btn:hover:not(:disabled) { color: var(--ink); background: var(--card); border-color: var(--line-strong, var(--line)); }
+.topicbank .ink-btn[aria-pressed="true"] { color: var(--accent-strong); background: var(--card); border-color: var(--accent); }
+.topicbank .ink-btn:disabled { opacity: 0.35; cursor: default; }
+.topicbank .ink-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.topicbank .ink-sw i { display: block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line-strong, var(--line)); }
+.topicbank .ink-sw[data-colour="ink"] i { background: var(--ink); }
+.topicbank .ink-sw[data-colour="blue"] i { background: #1c64f2; }
+.topicbank .ink-sw[data-colour="red"] i { background: #d6262f; }
+:root[data-theme="dark"] .topicbank .ink-sw[data-colour="blue"] i { background: #7fb2ff; }
+:root[data-theme="dark"] .topicbank .ink-sw[data-colour="red"] i { background: #ff7b72; }
+.topicbank .ink-sz i { display: block; border-radius: 50%; background: currentColor; }
+.topicbank .ink-sz[data-size="0"] i { width: 4px; height: 4px; }
+.topicbank .ink-sz[data-size="1"] i { width: 7px; height: 7px; }
+.topicbank .ink-sz[data-size="2"] i { width: 11px; height: 11px; }
+.topicbank .ink-page { position: relative; width: 100%; }
+.topicbank .ink-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-top: 1px dashed var(--line-strong, var(--line));
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.topicbank .ink-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.topicbank .ink-more:hover:not(:disabled) { color: var(--accent-strong); background: var(--accent-tint); }
+.topicbank .ink-more:disabled { opacity: 0.4; cursor: default; }
+.topicbank .ink-more:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (pointer: coarse) { .topicbank .ink-more { height: 36px; } .topicbank .ink-btn { width: 40px; height: 40px; } }
+.topicbank .ink-page canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.topicbank .ink.is-eraser canvas { cursor: cell; }
+@media (max-width: 520px) {
+  .topicbank .ink-title { flex-basis: 100%; }
+  .topicbank .ink-tools { gap: 2px; }
+  .topicbank .ink-sep { margin: 0 2px; }
+}
+@media (pointer: fine) {
+  @container (max-width: 500px) {
+    .topicbank .ink-title { display: none; }
+    .topicbank .ink-bar { justify-content: flex-start; padding-left: 6px; }
+    .topicbank .ink-btn { width: 29px; height: 29px; }
+    .topicbank .ink-sep { margin: 0 2px; }
+  }
+}
+
+/* ---------- Answer spaces and Focus mode on the download bar ---------- */
+.tb-dl-modes { display: flex; flex-wrap: wrap; gap: 8px; }
+.tb-mode-btn { display: inline-flex; align-items: center; gap: 8px; }
+.tb-mode-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tb-ink-state { min-width: 2.3em; padding: 2px 6px; border-radius: 5px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 700; text-align: center; }
+.tb-ink-btn[aria-pressed="true"] .tb-ink-state { background: var(--accent-strong); color: #fff; }
+.tb-focus-btn[aria-pressed="true"] { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.tb-dl-modes kbd { padding: 1px 5px; border: 1px solid var(--line-strong, var(--line)); border-radius: 4px; color: var(--muted); font: inherit; font-size: 11px; font-weight: 600; line-height: 1.4; }
+.topicbank .tb-focus-btn[aria-pressed="true"] kbd { border-color: rgba(255, 255, 255, 0.5); background: transparent; color: #fff; box-shadow: none; }
+@media (max-width: 640px) { .tb-dl-modes kbd { display: none; } .tb-dl-modes { width: 100%; } .tb-mode-btn { flex: 1; justify-content: center; padding-left: 8px; padding-right: 8px; } }
+
+/* ---------- Focus mode ----------
+   The topic list, the heading and the filters go; the questions take the whole width, each (on a
+   wide screen) with its mark scheme beside it behind a "Mark scheme hidden" cover until it is
+   clicked or M. The round arrows on the two edges, the button again, F or Escape bring them back. */
+.topicbank.tb-focus .bank-intro,
+.topicbank.tb-focus .tb-views,
+.topicbank.tb-focus .tb-sidebar,
+.topicbank.tb-focus .tb-topics-toggle,
+.topicbank.tb-focus .tb-controls,
+.topicbank.tb-focus .tb-topic-pdfs,
+.topicbank.tb-focus .tb-countbar,
+.topicbank.tb-focus .tb-resume,
+.topicbank.tb-focus .tb-back { display: none !important; }
+.topicbank.tb-focus .tb-main { max-width: none; padding: 18px 64px 70px; }
+.topicbank.tb-focus .tb-layout { grid-template-columns: minmax(0, 1fr); }
+@media (prefers-reduced-motion: no-preference) {
+  .topicbank.tb-focus .tb-list { animation: og-focus-in 0.35s var(--ease) both; }
+  .topicbank .tb-sidebar, .topicbank .tb-controls, .topicbank .bank-intro { transition: opacity 0.25s ease; }
+  .topicbank.tb-focus-out .tb-sidebar,
+  .topicbank.tb-focus-out .tb-controls,
+  .topicbank.tb-focus-out .bank-intro { opacity: 0; }
+}
+@keyframes og-focus-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.tb-edge {
+  position: fixed;
+  top: 50%;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+}
+.tb-edge[hidden] { display: none; }
+.tb-edge:hover { border-color: var(--accent); color: var(--accent-strong); }
+.tb-edge:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tb-edge svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tb-edge-l { left: 10px; }
+.tb-edge-r { right: 10px; }
+@media (max-width: 700px) {
+  .topicbank.tb-focus .tb-main { padding: 14px 12px 70px; }
+  .tb-edge-r { display: none; }
+  .tb-edge-l { top: auto; bottom: calc(var(--dl-h, 0px) + 16px); left: 16px; margin-top: 0; }
+}
+
+/* The closed mark scheme in focus mode: a cover beside the question. */
+.qcard-cover { display: none; }
+.topicbank.tb-focus .qcard-notes:not([open]) > summary {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 18px;
+  border: 1px dashed var(--line-strong, var(--line));
+  border-radius: 10px;
+  background: repeating-linear-gradient(135deg, transparent 0 10px, var(--surface-2) 10px 20px);
+  list-style: none;
+}
+.topicbank.tb-focus .qcard-notes:not([open]) > summary::-webkit-details-marker { display: none; }
+.topicbank.tb-focus .qcard-notes:not([open]) > summary:hover { border-color: var(--accent); }
+.topicbank.tb-focus .qcard-notes:not([open]) > summary > :not(.qcard-cover) { display: none; }
+.topicbank.tb-focus .qcard-notes:not([open]) .qcard-cover { display: grid; gap: 4px; justify-items: center; text-align: center; }
+.qcard-cover b { color: var(--accent-deep, var(--navy)); font-size: 16px; }
+[data-theme="dark"] .qcard-cover b { color: var(--ink); }
+.qcard-cover span { color: var(--muted); font-size: 14px; font-weight: 400; }
+@media (min-width: 1100px) {
+  .topicbank.tb-focus .qcard.is-split .qcard-notes:not([open]) { padding: 0; border: 0; background: none; overflow: visible; max-height: none; }
+  .topicbank.tb-focus .qcard.is-split .qcard-notes:not([open]) > summary { position: static; margin: 0; min-height: 280px; }
+}
+
+/* ---------- The whiteboard in Whiteboard mode (js/board.js) ----------
+   A sheet over the whole screen to write on, under the download bar and the edge arrows, with its
+   tools on a rounded bar floating above the download bar. With the pointer tool it lets the page
+   through. */
+.topicbank .wb-board {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.topicbank .wb-board.is-pointer { pointer-events: none; }
+.topicbank .wb-board.is-eraser { cursor: cell; }
+.topicbank .wb-board.is-over-control { cursor: pointer; }
+.topicbank.tb-board .tb-main { -webkit-user-select: none; user-select: none; }
+.topicbank.tb-board .tb-main img { -webkit-user-drag: none; }
+.topicbank.tb-board .tb-list { padding-bottom: 90px; }
+.topicbank .wb-bar {
+  position: fixed;
+  z-index: 41;
+  left: 50%;
+  bottom: calc(var(--dl-h, 0px) + 12px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 2px;
+  max-width: calc(100vw - 140px);
+  padding: 5px 6px 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 28px rgba(0, 20, 60, 0.18);
+  transform: translateX(-50%);
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topicbank .wb-bar { animation: og-wb-in 0.3s ease both; }
+}
+@keyframes og-wb-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.topicbank .wb-title { margin-right: 8px; color: var(--ink); font-size: 13px; font-weight: 700; }
+.topicbank .wb-group { display: flex; align-items: center; gap: 2px; }
+.topicbank .wb-sep { width: 1px; height: 22px; margin: 0 6px; background: var(--line); }
+.topicbank .wb-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+}
+.topicbank .wb-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.topicbank .wb-btn:hover:not(:disabled) { color: var(--ink); background: var(--line); }
+.topicbank .wb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.topicbank .wb-btn:disabled { opacity: 0.35; cursor: default; }
+.topicbank .wb-btn[data-tool][aria-pressed="true"] { background: var(--accent-strong); color: #fff; }
+.topicbank .wb-btn[data-colour][aria-pressed="true"],
+.topicbank .wb-btn[data-size][aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
+.topicbank .wb-btn[data-colour] i { display: block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); }
+.topicbank .wb-btn[data-colour="ink"] i { background: #e2e7ef; }
+.topicbank .wb-btn[data-colour="blue"] i { background: #7fb2ff; }
+.topicbank .wb-btn[data-colour="red"] i { background: #ff7b72; }
+:root[data-theme="light"] .topicbank .wb-btn[data-colour="ink"] i { background: #1f2733; }
+:root[data-theme="light"] .topicbank .wb-btn[data-colour="blue"] i { background: #1c64f2; }
+:root[data-theme="light"] .topicbank .wb-btn[data-colour="red"] i { background: #d6262f; }
+.topicbank .wb-btn[data-size] i { display: block; border-radius: 50%; background: currentColor; }
+.topicbank .wb-btn[data-size="0"] i { width: 4px; height: 4px; }
+.topicbank .wb-btn[data-size="1"] i { width: 7px; height: 7px; }
+.topicbank .wb-btn[data-size="2"] i { width: 11px; height: 11px; }
+@media (pointer: coarse) {
+  .topicbank .wb-btn { width: 42px; height: 42px; }
+}
+/* On a narrow screen the bar takes the width above the download bar, and the buttons that float
+   there move up over it. */
+@media (max-width: 860px) {
+  .topicbank .wb-bar { left: 8px; right: 8px; max-width: none; padding: 4px; transform: none; animation-name: og-wb-in-narrow; }
+  .topicbank .wb-title { display: none; }
+  .topicbank .wb-sep { margin: 0 3px; }
+  @keyframes og-wb-in-narrow { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .topicbank.tb-board .tb-edge-l,
+  .topicbank.tb-board .theme-toggle,
+  .topicbank.tb-board .og-toasts { bottom: calc(var(--dl-h, 0px) + var(--wb-h, 0px) + 24px); }
+  .topicbank.tb-board .og-top { bottom: calc(var(--dl-h, 0px) + var(--wb-h, 0px) + 78px); }
+}
+
+/* ---------- CRAZY mode: the question bank's new markup in the old look ----------
+   questions.html and js/topicbank.js build the newer page: subject and Unit tabs over the columns,
+   the spec points in a side panel, the search and the filters apart, a heading over the questions
+   and a bar along the foot. css/topicbank.css lays that out but does not load in CRAZY mode, so the
+   rules below set the same markup out as the old page was: the topic list down the left in a card,
+   the search and the filters in one card over the questions, the question cards, and the download
+   bar stuck to the foot of the question column. What the old page did not have (Due for review, the
+   Unit tabs, the multiple choice squares, Learn about, the formula sheet, Mark with AI, the mock
+   paper timer) is drawn in the old palette with the old rounded cards and buttons. css/og/extras.css
+   loads after this file, so where it draws a .ctl-* part these rules carry enough classes to win. */
+
+/* ---------- Head: title, what to browse, Unit tabs ---------- */
+.topicbank .tb-loading-bar { display: none; }
+.topicbank .tb-status[hidden] { display: none; }
+/* The subject tabs only on a phone or tablet, as in the new look: on a wide screen the bar at the
+   top switches subjects. */
+.topicbank .tb-subjects-row { display: none; }
+@media (max-width: 900px) {
+  .topicbank:not(.tb-mock) .tb-subjects-row { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; }
+  .topicbank .tb-subjects { flex: 1; min-width: 0; border-bottom: 1px solid var(--line); }
+  .topicbank .tb-subjects .ctl-tab { flex: 1; margin-bottom: -1px; padding: 10px 4px 9px; font-size: 15px; text-align: center; text-decoration: none; }
+  .topicbank .tb-subjects .ctl-tab[aria-current="page"] { color: var(--accent-deep, var(--ink)); border-bottom-color: var(--accent-strong); }
+  :root[data-theme="dark"] .topicbank .tb-subjects .ctl-tab[aria-current="page"] { color: var(--ink); }
+}
+/* Practice questions, Due for review and Prebuilt topical papers: the old page's big buttons. */
+.topicbank .tb-views { gap: 10px; margin: 0 0 20px; }
+.topicbank .tb-views .tb-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 0;
+  padding: 11px 20px;
+  border: 2px solid var(--line-strong, var(--line));
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: normal;
+}
+.topicbank .tb-views .tb-view[hidden] { display: none; }
+.topicbank .tb-views .tb-view:hover { background: var(--accent-tint); color: var(--ink); }
+.topicbank .tb-views .tb-view[aria-pressed="true"] { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.topicbank .tb-views .tb-view[aria-pressed="true"]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.topicbank .tb-views .tb-view-pb[aria-pressed="false"] { border-color: var(--accent-strong); background: var(--accent-tint); color: var(--accent-strong); }
+:root[data-theme="dark"] .topicbank .tb-views .tb-view-pb[aria-pressed="false"] { color: var(--accent-deep); }
+.topicbank .tb-views .tb-view:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#due-n { font-variant-numeric: tabular-nums; }
+
+/* The Unit tabs, underlined like every tab row in the old look, with their keys at the two ends. */
+.topicbank .tb-layout:not([hidden]) { display: block; }
+.topicbank .tb-units-row { display: flex; align-items: center; gap: 10px; }
+.topicbank .tb-units {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+}
+.topicbank .tb-units::-webkit-scrollbar { display: none; }
+/* When the tabs do not fit (Maths has 16) the side with more fades out. */
+.topicbank .tb-units.is-more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+.topicbank .tb-units.is-more-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px); mask-image: linear-gradient(90deg, transparent, #000 56px); }
+.topicbank .tb-units.is-more-l.is-more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+.topicbank .tb-units .ctl-tab { padding: 10px 14px 9px; font-size: 15px; }
+.topicbank .tb-unit-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.topicbank .tb-unit-name b { color: var(--accent-deep, var(--navy)); font-weight: 700; }
+:root[data-theme="dark"] .topicbank .tb-unit-name b { color: var(--ink); }
+.topicbank .tb-unit-mock { margin-left: auto; color: var(--accent-strong); font-weight: 600; text-underline-offset: 2px; }
+:root[data-theme="dark"] .topicbank .tb-unit-mock { color: var(--accent-deep); }
+
+/* ---------- Two columns: the topic list, then the questions ----------
+   The question column's parts sit in the grid themselves (#work and the search row are only boxes
+   around them), so the search and the filters can make one card as on the old page, with the heading
+   over the questions after it. The topic list spans every row; the last row takes any height it has
+   beyond them, so no gaps open between the parts when the list is short. */
+.topicbank .tb-cols {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-rows: repeat(20, auto) 1fr;
+  column-gap: 24px;
+  align-items: start;
+  margin-top: 18px;
+}
+.topicbank .tb-content,
+.topicbank .tb-listbar { display: contents; }
+.topicbank .tb-sidebar { grid-column: 1; grid-row: 1 / -1; }
+.topicbank:not(.tb-focus):not(.tb-mock) .tb-cols > :not(.tb-sidebar),
+.topicbank:not(.tb-focus):not(.tb-mock) .tb-content > *,
+.topicbank:not(.tb-focus):not(.tb-mock) .tb-listbar > * { grid-column: 2; }
+.topicbank .tb-mock { order: 10; }
+.topicbank .tb-resume { order: 20; }
+.topicbank .pl-strip { order: 30; }
+.topicbank .tb-open-sheet { order: 35; }
+.topicbank .tb-search { order: 40; }
+.topicbank .tb-filters { order: 50; }
+.topicbank .tb-point { order: 60; }
+.topicbank .tb-topic-pdfs { order: 70; }
+.topicbank .tb-countbar { order: 80; }
+.topicbank .tb-back { order: 90; }
+.topicbank .tb-list { order: 100; }
+.topicbank .tb-empty { order: 110; }
+.topicbank .tb-more { order: 120; }
+.topicbank .tb-content > :not(.tb-list) { min-width: 0; }
+.topicbank .tb-point,
+.topicbank .tb-views { scroll-margin-top: calc(var(--site-nav-h, 0px) + 14px); }
+/* Buttons the new look shows only for its sheets and edge tabs. */
+.topicbank .tb-open-filters,
+.topicbank .tb-tab,
+.topicbank .tb-scrim,
+.topicbank .tb-close { display: none; }
+.topicbank .ctl-btn[hidden] { display: none; }
+
+/* ---------- The topic list ---------- */
+.topicbank .tb-sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.topicbank .tb-sidebar h2 {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.topicbank .tb-sidebar .ctl-label-n { margin-left: 4px; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.topicbank .tb-tree-key .is-touch { display: none; }
+@media (pointer: coarse) {
+  .topicbank .tb-tree-key .is-fine { display: none; }
+  .topicbank .tb-tree-key .is-touch { display: inline; }
+}
+/* Rows as on the old page: the summary's own arrow, the tick box, the name, its number on the
+   right and, under All topics and every Unit, a bar of the part done. */
+.topicbank .tb-tree .tree-chev { display: none; }
+.topicbank .tb-tree .tree-hit { cursor: pointer; }
+.topicbank .tb-tree .tree-tick { width: 16px; height: 16px; margin: 0 7px 0 0; vertical-align: -3px; accent-color: var(--accent); }
+.topicbank .tb-tree .tree-leaf .tree-hit { display: flex; flex: none; }
+.topicbank .tb-tree .tree-leaf .tree-tick { margin-top: 7px; }
+.topicbank .tb-tree .tree-code { font-variant-numeric: tabular-nums; }
+.topicbank .tb-tree .tree-row .tree-code { font-weight: inherit; }
+.topicbank .tb-tree .tree-go .tree-code { font-weight: 600; }
+.topicbank .tb-tree .is-started > .tree-count { color: var(--accent-strong); }
+.topicbank .tb-tree .is-full > .tree-count { color: #2a7a3b; }
+.topicbank .tb-tree .is-full > .tree-count::before { content: "✓ "; }
+:root[data-theme="dark"] .topicbank .tb-tree .is-started > .tree-count { color: var(--accent-deep); }
+:root[data-theme="dark"] .topicbank .tb-tree .is-full > .tree-count { color: #7fd48f; }
+.topicbank .tb-tree .tree-bar::after {
+  content: "";
+  display: block;
+  width: calc(var(--p, 0) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topicbank .tb-tree .tree-bar::after { transition: width 0.3s cubic-bezier(.2, .9, .2, 1); }
+}
+/* The row chosen, as the old page's: tinted, with an outline. */
+.topicbank .tb-tree .tree-all.is-on,
+.topicbank .tb-tree .tree-row.is-on,
+.topicbank .tb-tree .tree-leaf:has(.tree-go.is-on) { background: var(--accent-tint); outline: 2px solid var(--accent); outline-offset: -2px; }
+/* Maths: a spec point split into sub concepts opens like a topic, a step further in. */
+.topicbank .tb-tree .tree-point { margin-left: 18px; }
+.topicbank .tb-tree .tree-point > summary { font-size: 13.5px; }
+.topicbank .tb-tree .tree-sub { padding-left: 36px; }
+.topicbank .tb-topics-done.ctl-btn { display: none; }
+
+/* ---------- The search and the filters: one card, as the old page's ---------- */
+.topicbank .tb-search {
+  position: relative;
+  display: block;
+  padding: 14px 14px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+.topicbank .tb-search > svg { display: none; }
+.topicbank .tb-search .ctl-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  padding: 9px 44px 9px 10px;
+  font-size: 16px;
+}
+.topicbank .tb-search .ctl-key { position: absolute; top: 24px; right: 24px; }
+.topicbank .tb-search .ctl-field:focus ~ .ctl-key { opacity: 0; }
+.topicbank .tb-filters {
+  position: relative;
+  padding: 10px 14px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+/* Its heading is for screen readers: on the old page the card had none. */
+.topicbank #filters-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.topicbank .tb-filters .tb-sheet-head { display: block; }
+.topicbank .tb-rows { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; }
+/* The AI practice questions: the old purple strip, the tick box before its words. */
+.topicbank .tb-rows .tb-ai-toggle { flex: 1 1 100%; box-sizing: border-box; }
+.topicbank .tb-rows > .tb-regional {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.topicbank .tb-rows > .tb-regional[hidden],
+.topicbank .tb-rows .tb-row[hidden] { display: none; }
+.topicbank .tb-ai-toggle .tb-row,
+.topicbank .tb-regional .tb-row { display: flex; align-items: center; gap: 9px; color: #4b2aa8; font-size: 16px; font-weight: 600; cursor: pointer; }
+.topicbank .tb-ai-toggle .tb-row .ctl-check,
+.topicbank .tb-regional .tb-row .ctl-check { order: -1; width: 20px; height: 20px; margin: 0; accent-color: #7048e8; }
+:root[data-theme="dark"] .topicbank .tb-ai-toggle .tb-row { color: #d0bfff; }
+.topicbank .tb-regional .tb-row { color: var(--ink); }
+.topicbank .tb-regional .tb-row .ctl-check { accent-color: var(--blue); }
+.topicbank .tb-regional .tb-regional-note { margin: 0; color: var(--muted); font-size: 13.5px; }
+.topicbank .tb-regional .tb-row:has(input:disabled) { cursor: default; }
+.topicbank .tb-regional .tb-row input:disabled { opacity: 0.6; cursor: default; }
+/* Paper, Marks, Year, Show and Sort: a small grey name over each, as the old fields. */
+.topicbank .tb-rows > .tb-row { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.topicbank .tb-rows > .tb-row .tb-row-l { color: var(--muted); font-size: 13px; line-height: normal; }
+.topicbank .tb-rows > label.tb-row { flex: 1 1 150px; }
+.topicbank .tb-rows > .tb-row:has(#f-unit) { flex: 1 1 200px; }
+.topicbank .tb-rows > .tb-row:has(.tb-marks),
+.topicbank .tb-rows > .tb-row:has(.tb-years) { flex: 0 1 auto; }
+.topicbank .tb-rows .ctl-select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 9px 10px;
+  font-size: 16px;
+}
+.topicbank .tb-rows .ctl-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Marks and Year: rows of choices in a tray, the chosen ones filled. */
+.topicbank .tb-rows .tb-marks,
+.topicbank .tb-rows .tb-years { display: flex; flex-wrap: wrap; gap: 3px; }
+.topicbank .tb-rows .tb-years {
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface-2);
+}
+.topicbank .tb-rows .tb-marks > button,
+.topicbank .tb-rows .tb-years > button { flex: 1 1 auto; min-height: 34px; padding: 6px 10px; }
+.topicbank .tb-rows .tb-years > button {
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.topicbank .tb-rows .tb-years > button:hover { background: var(--card); }
+/* A year left alone on a second line keeps its own width rather than stretching across the tray. */
+.topicbank .tb-rows .tb-years > button { flex: 0 0 auto; }
+.topicbank .tb-rows .tb-years > button[aria-pressed="true"] { background: var(--accent-strong); color: #fff; }
+.topicbank .tb-rows .tb-years > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* What the filter pointed at does, then the keys on one quiet line, with the button for the full
+   list at its end (on the old page it sat at the right of the count). */
+.topicbank .tb-filters { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+.topicbank .tb-filters > .tb-sheet-head,
+.topicbank .tb-filters > .tb-rows,
+.topicbank .tb-filters > .tb-info { flex: 1 1 100%; }
+.topicbank .tb-info { min-height: 2.9em; margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.topicbank .tb-filters .tb-keys-label {
+  flex: none;
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: normal;
+}
+.topicbank .tb-keylist {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  min-width: 0;
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.topicbank .tb-keylist div { display: flex; align-items: baseline; gap: 6px; }
+.topicbank .tb-keylist dt { display: flex; flex: none; gap: 3px; }
+.topicbank .tb-keylist dd { margin: 0; }
+.topicbank .tb-keylist .ctl-key,
+.topicbank .tb-keys-open .ctl-key { min-width: 0; padding: 0 5px; border-bottom-width: 1px; border-radius: 4px; color: var(--ink); font-size: 11px; line-height: 1.5; }
+.topicbank .tb-filters .tb-keys-open.ctl-btn {
+  flex: none;
+  align-self: flex-end;
+  gap: 6px;
+  min-height: 0;
+  margin: 0 -8px -4px auto;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.topicbank .tb-filters .tb-keys-open.ctl-btn:hover { background: var(--accent-tint); color: var(--ink); }
+@media (hover: none), (pointer: coarse), (max-width: 860px) {
+  .topicbank .tb-keys-label,
+  .topicbank .tb-keylist,
+  .topicbank .tb-filters .tb-keys-open.ctl-btn { display: none; }
+}
+
+/* ---------- The heading over the questions, and the count ---------- */
+.topicbank .tb-point { margin: 20px 2px 0; }
+.topicbank .tb-point-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin: 0;
+  color: var(--accent-deep, var(--navy));
+  font-size: 22px;
+  line-height: 1.25;
+}
+.topicbank .tb-point-code { flex: none; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .topicbank .tb-point-code { color: var(--accent); }
+.topicbank .tb-point-code:empty { display: none; }
+.topicbank .tb-point-facts { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.topicbank .tb-point-facts b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.topicbank .tb-point-facts > * + *::before { content: " · "; color: var(--muted); font-weight: 400; text-decoration: none; display: inline-block; white-space: pre; }
+.topicbank .tb-point-facts a { color: var(--accent-strong); font-weight: 600; }
+:root[data-theme="dark"] .topicbank .tb-point-facts a { color: var(--accent-deep); }
+.topicbank .tb-point .ctl-meter { height: 4px; margin-top: 10px; }
+.topicbank .tb-count b { font-weight: 600; color: var(--ink); }
+.topicbank .tb-count > * + *::before { content: " · "; }
+.topicbank .tb-countbar { margin-top: 12px; }
+
+/* The old page's buttons for Back to the list, Show more, Continue and Not now. */
+.topicbank .tb-back.ctl-btn,
+.topicbank .tb-more.ctl-btn {
+  min-height: 0;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: normal;
+}
+.topicbank .tb-back.ctl-btn:hover,
+.topicbank .tb-more.ctl-btn:hover { background: var(--accent-hover); }
+.topicbank .tb-back.ctl-btn { justify-self: start; margin-bottom: 12px; }
+.topicbank .tb-more.ctl-btn { justify-self: center; margin-top: 22px; }
+.topicbank .tb-back[hidden],
+.topicbank .tb-more[hidden] { display: none; }
+.topicbank .tb-resume .ctl-btn,
+.topicbank .tb-dl .ctl-btn,
+.topicbank .pb-tools .ctl-btn,
+.topicbank .qcard .ctl-btn {
+  min-height: 0;
+  padding: 7px 14px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+}
+.topicbank .tb-resume .ctl-btn:hover,
+.topicbank .tb-dl .ctl-btn:hover,
+.topicbank .pb-tools .ctl-btn:hover,
+.topicbank .qcard .ctl-btn:hover { background: var(--accent-tint); border-color: var(--line-strong, var(--line)); color: var(--ink); }
+.topicbank .tb-resume .ctl-btn-solid,
+.topicbank .tb-dl .ctl-btn-solid,
+.topicbank .tb-keys .ctl-btn-solid {
+  padding: 8px 16px;
+  border: 0;
+  background: var(--accent-strong);
+  color: #fff;
+  font-weight: 700;
+}
+.topicbank .tb-resume .ctl-btn-solid:hover,
+.topicbank .tb-dl .ctl-btn-solid:hover,
+.topicbank .tb-keys .ctl-btn-solid:hover { background: var(--accent-hover); color: #fff; }
+.topicbank .tb-dl .ctl-btn-solid:disabled { background: var(--accent-strong); }
+
+/* ---------- Question cards ---------- */
+.topicbank .qcard { position: relative; }
+.topicbank .qcard-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.topicbank .qcard-title { min-width: 0; }
+.topicbank p.qcard-meta { margin: 0 0 12px; }
+/* The paper, its session and the question number made one blue chip on the old page: here they are
+   chips of their own, joined into one. */
+.topicbank .qcard-meta .chip-paper { border-radius: 6px 0 0 6px; padding-right: 0; }
+.topicbank .qcard-meta .chip-paper + .chip-paper,
+.topicbank .qcard-meta .chip-paper + .chip:not(.chip-paper) { margin-left: -6px; padding-left: 0; }
+.topicbank .qcard-meta .chip-paper + .chip-paper { border-radius: 0; }
+.topicbank .qcard-meta .chip-paper + .chip:not(.chip-paper) { border-radius: 0 6px 6px 0; background: var(--accent-strong); color: #fff; }
+.topicbank .qcard-meta .chip-paper + .chip-paper::before,
+.topicbank .qcard-meta .chip-paper + .chip:not(.chip-paper)::before { content: "\00a0·\00a0"; }
+/* Done and Review later, at the card's top right. */
+.topicbank .qcard-flags { display: flex; flex: none; gap: 6px; }
+.topicbank .qcard-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--accent-tint);
+  color: var(--accent-deep, var(--navy));
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.topicbank .qcard-flag svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.topicbank .qcard-flag:not(.is-done) { background: var(--offspec-bg, #fff4e6); color: var(--offspec, #e8590c); }
+/* The picture, and the Enlarge button at its top right on hover. */
+.topicbank .qcard-pic { position: relative; }
+.topicbank .qcard-pic:not(.has-paper) .qcard-img { cursor: zoom-in; }
+.topicbank.tb-focus .qcard-pic .qcard-img { cursor: default; }
+.topicbank .qcard-zoom {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f2733;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+.topicbank .qcard-zoom svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.topicbank .qcard-pic.has-paper .qcard-zoom { top: auto; bottom: 8px; }
+.topicbank .ms-real .qcard-zoom { top: 6px; right: 6px; }
+.topicbank .qcard-zoom:hover { border-color: #1f2733; }
+.topicbank .qcard-zoom:focus-visible { opacity: 1; outline: 2px solid var(--accent); outline-offset: 1px; }
+.topicbank .qcard-pic:hover .qcard-zoom,
+.topicbank .ms-real:hover .qcard-zoom,
+.topicbank .qcard-pic.has-paper .qcard-zoom,
+.topicbank.tb-focus .qcard-zoom { opacity: 1; }
+@media (pointer: coarse) {
+  .topicbank .qcard-zoom { width: 44px; height: 44px; }
+  .topicbank .qcard-pic:not(.has-paper) .qcard-zoom,
+  .topicbank .ms-real .qcard-zoom { opacity: 0; pointer-events: none; }
+  .topicbank.tb-focus .qcard-pic .qcard-zoom,
+  .topicbank.tb-focus .ms-real .qcard-zoom { opacity: 1; pointer-events: auto; }
+}
+.topicbank .ms-real { position: relative; cursor: zoom-in; }
+.topicbank.tb-focus .ms-real { cursor: default; }
+/* Multiple choice: four rounded squares, A to D; the answer said in words, green or red. */
+.topicbank .qcard-mcq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 0; }
+.topicbank .qcard-mcq-l { color: var(--ink); font-size: 14px; font-weight: 700; }
+.topicbank .qcard-mcq-opts { display: flex; gap: 6px; }
+.topicbank .qcard-mcq-opt {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--accent-deep, var(--navy));
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+:root[data-theme="dark"] .topicbank .qcard-mcq-opt { color: var(--ink); }
+.topicbank .qcard-mcq-opt:hover { background: var(--accent-tint); }
+.topicbank .qcard-mcq-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.topicbank .qcard-mcq-opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.topicbank .qcard-mcq-opt.is-right { background: #2f9e44; border-color: #2f9e44; color: #fff; box-shadow: none; }
+.topicbank .qcard-mcq-opt.is-wrong { background: var(--red-tint); border-color: var(--red); color: var(--red); box-shadow: none; }
+.topicbank .qcard-mcq-say { flex: 1 1 200px; margin: 0; color: var(--muted); font-size: 15px; }
+.topicbank .qcard-mcq-say:empty { display: none; }
+.topicbank .qcard-mcq-say.is-right { color: #2a7a3b; font-weight: 700; }
+:root[data-theme="dark"] .topicbank .qcard-mcq-say.is-right { color: #7fd48f; }
+.topicbank .qcard-mcq-say.is-wrong { color: var(--red); font-weight: 700; }
+.topicbank .qcard-mcq-why { flex: 1 1 100%; margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.5; }
+/* More room to write, under a picture you can write on. */
+.topicbank .qcard .qcard-room { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; }
+.topicbank .qcard-room svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+/* Learn about: the notes on the spec point and its own list, as outlined buttons. */
+.topicbank .qcard-learn { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 12px 0 0; }
+.topicbank .qcard-learn-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 7px 12px 7px 10px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+.topicbank .qcard-learn-a:hover { background: var(--accent-tint); }
+.topicbank .qcard-learn-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.topicbank .qcard-learn-a svg { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--accent-strong); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme="dark"] .topicbank .qcard-learn-a svg { stroke: var(--accent-deep); }
+.topicbank .qcard-learn-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topicbank .qcard-learn-t b { color: var(--accent-strong); font-weight: 700; }
+:root[data-theme="dark"] .topicbank .qcard-learn-t b { color: var(--accent-deep); }
+.topicbank .qcard-learn-notes { flex: 0 1 auto; }
+.topicbank .qcard-learn-list { flex: none; }
+.topicbank .qcard-deps strong { color: var(--ink); }
+/* The mark scheme: the summary's own arrow, as on the old page. */
+.topicbank .qcard-notes .qcard-chev { display: none; }
+.topicbank .qcard-notes > summary .ctl-key { margin-left: 6px; vertical-align: 1px; }
+/* Beside the question, the new card has more parts than the old one (the answer space, the learn
+   links, the buttons). The mark scheme spans every row, and the last row takes any height it needs
+   beyond them, so no gap opens between the picture and the answer space. */
+@media (min-width: 1100px) {
+  .topicbank .qcard.is-split .qcard-body { grid-template-rows: repeat(6, auto) 1fr; }
+  .topicbank .qcard.is-split .qcard-notes { grid-row: 1 / -1; }
+}
+.topicbank .ms-brief,
+.topicbank .ms-others { margin: 6px 0 10px; color: var(--ink); font-size: 14.5px; line-height: 1.5; }
+.topicbank .ms-brief strong,
+.topicbank .ms-others-h { font-weight: 700; }
+.topicbank .ms-others-h { margin: 0 0 4px; }
+.topicbank .ms-others ul { margin: 0; padding: 0; list-style: none; }
+.topicbank .ms-others li { display: grid; grid-template-columns: 1.4em 1fr; gap: 0 4px; margin: 3px 0 0; }
+.topicbank .ms-real + .ms-others,
+.topicbank .ms-emulated + .ms-others,
+.topicbank .ms-cap + .ms-others { margin-top: 12px; }
+/* Mark done, Review later, Select for download: the old buttons, filled when on, each with a box
+   that ticks and its key. */
+.topicbank .qcard-actions .act { display: inline-flex; align-items: center; gap: 8px; }
+.topicbank .act-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--line-strong, var(--line));
+  border-radius: 4px;
+}
+.topicbank .act-box svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.topicbank .act.on .act-box { border-color: rgba(255, 255, 255, 0.8); }
+.topicbank .act.on .act-box svg { visibility: visible; }
+.topicbank .qcard-actions .ctl-key { min-width: 0; padding: 0 5px; border-bottom-width: 1px; border-radius: 4px; background: transparent; color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.4; }
+.topicbank .qcard-actions .act.on .ctl-key { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+
+/* ---------- The answer space (js/ink.js) in the old look ----------
+   css/ink.css loads after this file, so these carry the CRAZY mode attribute. */
+[data-style="og"] .topicbank .ink { overflow: clip; }
+[data-style="og"] .topicbank .ink-bar { background: var(--surface-2); }
+[data-style="og"] .topicbank .ink-row { padding: 4px 8px 4px 12px; }
+[data-style="og"] .topicbank .ink-title { color: var(--ink-2); font-size: 13.5px; }
+[data-style="og"] .topicbank .ink-btn { border-radius: 7px; }
+[data-style="og"] .topicbank .ink-btn[data-colour] i,
+[data-style="og"] .topicbank .wb-btn[data-colour] i { width: 14px; height: 14px; border-radius: 50%; }
+[data-style="og"] .topicbank .wb-btn[data-colour] i { width: 16px; height: 16px; }
+/* The pens in the old page's colours (js/ink.js draws with the same ones in CRAZY mode). Writing on
+   a question picture keeps its own, on the bar over the picture. */
+[data-style="og"] .topicbank :is(.ink-btn, .wb-btn)[data-colour="ink"] i { background: #e2e7ef; }
+[data-style="og"] .topicbank :is(.ink-btn, .wb-btn)[data-colour="blue"] i { background: #7fb2ff; }
+[data-style="og"] .topicbank :is(.ink-btn, .wb-btn)[data-colour="red"] i { background: #ff7b72; }
+[data-style="og"][data-theme="light"] .topicbank :is(.ink-btn, .wb-btn)[data-colour="ink"] i { background: #1f2733; }
+[data-style="og"][data-theme="light"] .topicbank :is(.ink-btn, .wb-btn)[data-colour="blue"] i { background: #1c64f2; }
+[data-style="og"][data-theme="light"] .topicbank :is(.ink-btn, .wb-btn)[data-colour="red"] i { background: #d6262f; }
+[data-style="og"] .topicbank .inkp-bar { border-radius: 8px; overflow: clip; }
+[data-style="og"] .topicbank .ink-foot { border-top-color: var(--line-strong, var(--line)); background: var(--surface-2); }
+[data-style="og"] .topicbank .ink-foot .ink-more { height: 28px; background: transparent; }
+[data-style="og"] .topicbank .ink-less { height: 28px; }
+[data-style="og"] .topicbank .ink-box { border-radius: 4px; }
+
+/* ---------- The bar along the foot ----------
+   As on the old page: in the question column, stuck to the foot of the screen, how many are selected
+   on the left, Answer spaces and Whiteboard mode (and the formula sheet) after it, Select all and the
+   downloads on the right. Its two groups are only boxes here, so their buttons can go in that order. */
+.topicbank .tb-dl { gap: 8px; }
+@media (min-width: 981px) {
+  .topicbank:not(.tb-focus):not(.tb-mock) .tb-dl { margin-left: 324px; }
+}
+.topicbank .tb-dl-sel:not([hidden]),
+.topicbank .tb-dl-mid { display: contents; }
+.topicbank .tb-dl-count { order: 1; margin-right: auto; }
+.topicbank .tb-dl-count b { font-variant-numeric: tabular-nums; }
+.topicbank .tb-fx-btn,
+.topicbank .tb-ink-btn,
+.topicbank .tb-focus-btn { order: 2; }
+.topicbank .tb-all-btn { order: 3; margin-left: auto; }
+.topicbank .tb-dl-sel .tb-dl-actions { order: 4; }
+.topicbank .tb-dl-ready { order: 5; }
+.topicbank .tb-all-short,
+.topicbank .tb-ink-short { display: none; }
+/* Once a question is selected the old bar has two rows: the count and the buttons for the answer
+   spaces, then Select all and the downloads. The empty line between them is closed up so the rows
+   stay 8px apart. */
+@media (min-width: 641px) {
+  .topicbank .tb-dl:not(.is-empty) { row-gap: 4px; }
+  .topicbank .tb-dl:not(.is-empty)::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .topicbank .tb-dl:not(.is-empty) .tb-all-btn { margin-left: 0; }
+}
+[data-style="og"] .topicbank .tb-dl .tb-fx-btn,
+.topicbank .tb-dl .tb-ink-btn,
+.topicbank .tb-dl .tb-focus-btn { display: inline-flex; align-items: center; gap: 8px; }
+[data-style="og"] .topicbank .tb-dl .tb-fx-btn[hidden] { display: none; }
+.topicbank .tb-dl .ctl-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+[data-style="og"] .topicbank .tb-dl .tb-fx-btn[aria-pressed="true"],
+.topicbank .tb-dl .tb-focus-btn[aria-pressed="true"] { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; box-shadow: none; }
+.topicbank .tb-dl .ctl-key { min-width: 0; padding: 1px 5px; border: 1px solid var(--line-strong, var(--line)); border-radius: 4px; background: transparent; color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.4; }
+.topicbank .tb-dl [aria-pressed="true"] .ctl-key { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+.topicbank .tb-dl-ready-row a.act { text-decoration: none; }
+.topicbank .tb-dl-ready-row a.tb-dl-btn { display: inline-block; text-decoration: none; }
+@media (max-width: 640px) {
+  .topicbank .tb-dl .ctl-key { display: none; }
+  .topicbank .tb-fx-btn,
+  .topicbank .tb-ink-btn,
+  .topicbank .tb-focus-btn { flex: 1 1 0; justify-content: center; padding-left: 8px; padding-right: 8px; }
+}
+@media (max-width: 520px) {
+  .topicbank .tb-all-long,
+  .topicbank .tb-ink-t { display: none; }
+  .topicbank .tb-all-short,
+  .topicbank .tb-ink-short { display: inline; }
+  [data-style="og"] .topicbank .tb-fx-btn .tb-fx-t { display: none; }
+}
+/* On a phone, as on the old page: the answer space buttons across one line (after the count on its
+   own line, once questions are selected), then Select all, and the downloads two to a row. The bar's
+   row gap is put on the later rows instead, so the break between them adds no space. */
+@media (max-width: 640px) {
+  .topicbank .tb-dl { row-gap: 0; }
+  .topicbank .tb-dl::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .topicbank .tb-dl:not(.is-empty) .tb-dl-count { flex-basis: 100%; }
+  .topicbank .tb-dl :is(.tb-all-btn, .tb-dl-actions > .ctl-btn, .tb-dl-ready),
+  .topicbank .tb-dl:not(.is-empty) :is(.tb-fx-btn, .tb-ink-btn, .tb-focus-btn) { margin-top: 8px; }
+  .topicbank .tb-dl .tb-ink-btn,
+  .topicbank .tb-dl .tb-focus-btn { flex: 1 1 0; min-width: 0; white-space: normal; }
+  [data-style="og"] .topicbank .tb-dl .tb-fx-btn { flex: 0 0 auto; }
+  .topicbank .tb-dl .tb-all-btn { margin-left: 0; }
+  .topicbank .tb-dl-sel .tb-dl-actions { display: contents; }
+  .topicbank .tb-dl:not(.is-empty) .tb-all-btn,
+  .topicbank .tb-dl-sel .tb-dl-actions > .ctl-btn { flex: 1 1 calc(50% - 4px); justify-content: center; }
+  .topicbank .tb-dl-sel .tb-dl-actions > .ctl-btn { order: 4; }
+  .topicbank .tb-dl-sel .tb-dl-actions > .ctl-btn[hidden] { display: none; }
+}
+
+/* ---------- Whiteboard mode ----------
+   The topic list, the heading, the tabs, the search and the filters go, as on the old page; the
+   questions take the width between the round arrows on the two edges. */
+.topicbank.tb-focus .tb-units-row,
+.topicbank.tb-focus .tb-unit-name,
+.topicbank.tb-focus .tb-point,
+.topicbank.tb-focus .tb-search,
+.topicbank.tb-focus .tb-filters,
+.topicbank.tb-focus .tb-open-sheet { display: none !important; }
+.topicbank.tb-focus .tb-cols { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+.topicbank .tb-edge span { display: none; }
+/* The old arrows point out to the edges (leave whiteboard mode); the new ones point in. */
+.topicbank .tb-edge svg { transform: scaleX(-1); }
+/* The whiteboard's tools: a rounded bar floating at the foot (the download bar steps aside, and the
+   bar has Exit whiteboard and the formula sheet on it). */
+[data-style="og"] .topicbank .wb-bar {
+  left: 50%;
+  right: auto;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  gap: 4px 10px;
+  max-width: calc(100vw - 140px);
+  padding: 5px 6px 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 28px rgba(0, 20, 60, 0.18);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transform: translateX(-50%);
+  animation: og-wb-in 0.3s ease both;
+}
+:root[data-theme="dark"][data-style="og"] .topicbank .wb-bar { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5); }
+[data-style="og"] .topicbank .wb-btn { border-radius: 9px; }
+[data-style="og"] .topicbank .wb-exit,
+[data-style="og"] .topicbank .wb-fx,
+[data-style="og"] .topicbank .wb-ask-btn {
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 400;
+}
+[data-style="og"] .topicbank .wb-exit:hover,
+[data-style="og"] .topicbank .wb-fx:hover,
+[data-style="og"] .topicbank .wb-ask-btn:hover { border-color: var(--line-strong, var(--line)); background: var(--accent-tint); }
+[data-style="og"] .topicbank .wb-fx[aria-pressed="true"] { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; box-shadow: none; }
+[data-style="og"] .topicbank .wb-ask-btn.is-yes { background: var(--red); border-color: var(--red); color: #fff; }
+@media (max-width: 860px) {
+  [data-style="og"] .topicbank .wb-bar { left: 8px; right: 8px; max-width: none; padding: 4px; transform: none; animation-name: og-wb-up; }
+}
+@keyframes og-wb-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-style="og"] .topicbank .wb-bar { animation: none; }
+}
+.topicbank.tb-board .og-top { bottom: calc(var(--wb-h, 57px) + 24px); }
+.topicbank.tb-board .theme-toggle,
+.topicbank.tb-board .og-toasts { bottom: calc(var(--wb-h, 57px) + 24px); }
+.topicbank.tb-board.og-top-on .theme-toggle { bottom: calc(var(--wb-h, 57px) + 24px); }
+
+/* ---------- The formula sheet (js/formulae.js) ----------
+   A panel on the right edge, docked beside the page on a wide screen; drawn as an old card. */
+[data-style="og"] .fx { border-left: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow-soft); }
+[data-style="og"] .fx-head { border-bottom-color: var(--line); }
+[data-style="og"] .fx-zoom { border-color: var(--line-strong, var(--line)); border-radius: 8px; overflow: hidden; }
+[data-style="og"] .fx-unit { border-color: var(--line-strong, var(--line)); border-radius: 6px; color: var(--ink); }
+[data-style="og"] .fx-unit:hover { border-color: var(--accent); background: var(--accent-tint); }
+[data-style="og"] .fx-unit[aria-pressed="true"] { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
+[data-style="og"] .fx-what { border-bottom-color: var(--line); }
+[data-style="og"] .fx-code { color: var(--accent-strong); }
+:root[data-theme="dark"][data-style="og"] .fx-code { color: var(--accent-deep); }
+[data-style="og"] .fx-page { border-radius: 4px; }
+[data-style="og"] .fx-also { color: var(--accent-deep, var(--navy)); }
+:root[data-theme="dark"][data-style="og"] .fx-also { color: var(--ink); }
+@media (min-width: 1200px) {
+  /* Docked: the page keeps its old width beside it, and the bar stops at its edge. */
+  [data-style="og"] .topicbank.fx-docked .tb-main { max-width: calc(1240px + var(--fx-dock)); padding-right: calc(var(--fx-dock) + 20px); }
+  [data-style="og"] .topicbank.fx-docked .fx { bottom: 0; }
+  .topicbank.fx-docked .og-top,
+  .topicbank.fx-docked .theme-toggle { right: calc(var(--fx-dock) + 16px); }
+  .topicbank.fx-docked .tb-edge-r { right: calc(var(--fx-dock) + 10px); }
+}
+
+/* ---------- Mark with AI (js/aimark.js) ---------- */
+[data-style="og"] .tb-aim { border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); }
+[data-style="og"] .tb-aim::backdrop { background: rgba(10, 16, 30, 0.45); }
+[data-style="og"] .aim-title { color: var(--accent-deep, var(--navy)); }
+:root[data-theme="dark"][data-style="og"] .aim-title { color: var(--accent-deep); }
+[data-style="og"] .aim-label { color: var(--muted); }
+[data-style="og"] .aim-pic { border-radius: 8px; }
+[data-style="og"] .aim-warn { border-radius: 8px; background: var(--warn-bg); }
+[data-style="og"] .aim-prompt { border-color: var(--line-strong, var(--line)); border-radius: 8px; background: var(--card); }
+[data-style="og"] .aim-prompt:focus-visible { outline: 2px solid var(--accent); }
+[data-style="og"] .aim-x:hover { color: var(--accent-strong); }
+
+/* ---------- The prebuilt topical papers ---------- */
+.topicbank .tb-prebuilt { margin-top: 4px; }
+.topicbank .pb-mock { color: var(--accent-strong); font-weight: 600; }
+:root[data-theme="dark"] .topicbank .pb-mock { color: var(--accent-deep); }
+.topicbank .pb-find { display: block; }
+/* Its label shows above the field, as on the old page. */
+.topicbank .pb-find > .tb-sr { position: static; display: block; width: auto; height: auto; overflow: visible; clip: auto; margin: 0 0 4px; color: var(--muted); font-size: 13px; }
+.topicbank .pb-find .ctl-field { box-sizing: border-box; width: 100%; min-height: 0; padding: 9px 10px; font-size: 16px; }
+.topicbank .pb-unit-title > span > span,
+.topicbank .pb-row-name > span > span { display: inline; margin: 0; }
+.topicbank .pb-unit-title > span > span:not(.pb-when-open):not(.pb-when-closed)::after,
+.topicbank .pb-row-name > span > span::after { content: " · "; }
+.topicbank .pb-unit-title > span > span[class]::after { content: none; }
+.topicbank details.pb-unit[open] .pb-when-closed,
+.topicbank details.pb-unit:not([open]) .pb-when-open { display: none; }
+.topicbank .pb-row-name > span .pb-row-link,
+.topicbank .pb-unit-title > span .pb-row-link { font-size: 13px; }
+.topicbank .pb-wholes { display: grid; gap: 8px; justify-items: end; }
+@media (max-width: 640px) { .topicbank .pb-wholes { justify-items: start; } }
+
+/* ---------- A mock paper on screen (?mock=) ----------
+   Only the mock's questions, under a timer card that stays at the top while the page scrolls. */
+.topicbank.tb-mock .tb-views,
+.topicbank.tb-mock .tb-units-row,
+.topicbank.tb-mock .tb-unit-name,
+.topicbank.tb-mock .tb-sidebar,
+.topicbank.tb-mock .tb-filters,
+.topicbank.tb-mock .tb-search,
+.topicbank.tb-mock .tb-open-sheet,
+.topicbank.tb-mock .tb-topic-pdfs,
+.topicbank.tb-mock .tb-resume { display: none; }
+.topicbank.tb-mock .tb-cols { grid-template-columns: minmax(0, 1fr); }
+.topicbank.tb-mock #topics-toggle.ctl-btn { display: none; }
+/* Leave the mock is a link: sized like the buttons beside it. */
+.topicbank a.ctl-btn { box-sizing: border-box; }
+.topicbank .tb-mock {
+  position: sticky;
+  z-index: 20;
+  top: calc(var(--site-nav-h, 0px) + 8px);
+  margin: 0 0 18px;
+  padding: 12px 16px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+.topicbank .tb-mock[hidden] { display: none; }
+.topicbank .tb-mock-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding-bottom: 12px; }
+.topicbank .tb-mock-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; flex: 1 1 260px; margin: 0; color: var(--muted); font-size: 14px; }
+.topicbank .tb-mock-what b { color: var(--accent-deep, var(--navy)); font-size: 18px; }
+.topicbank #mock-facts > * + *::before { content: " · "; }
+.topicbank .tb-mock-time { display: flex; align-items: baseline; gap: 8px; margin: 0; color: var(--muted); font-size: 14px; }
+.topicbank .tb-mock-left { color: var(--ink); font-size: 26px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.topicbank .tb-mock.is-up .tb-mock-left,
+.topicbank .tb-mock.is-up .tb-mock-state { color: var(--red); }
+.topicbank .tb-mock-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.topicbank .tb-mock-actions .ctl-btn-solid { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
+.topicbank .tb-mock-meter { margin: 0 -16px; border-radius: 0; }
+.topicbank .tb-mock-note { margin: 0 -16px; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.5; }
+.topicbank .tb-mock-note[hidden] { display: none; }
+.topicbank .tb-mock-qh { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 -6px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.topicbank .tb-mock-qh:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.topicbank .tb-mock-qh b { color: var(--accent-deep, var(--navy)); font-size: 18px; }
+:root[data-theme="dark"] .topicbank .tb-mock-what b,
+:root[data-theme="dark"] .topicbank .tb-mock-qh b { color: var(--accent-deep); }
+
+/* ---------- Keyboard shortcuts and Enlarge ---------- */
+.topicbank .tb-keys h2 { color: var(--accent-deep, var(--navy)); }
+.topicbank .tb-keys dl > div { grid-template-columns: 4.4em 1fr; }
+.topicbank .tb-zoom {
+  box-sizing: border-box;
+  width: calc(100vw - 32px);
+  max-width: 1240px;
+  height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+.topicbank .tb-zoom[open] { display: flex; flex-direction: column; }
+.topicbank .tb-zoom::backdrop { background: rgba(10, 16, 30, 0.45); }
+.topicbank .tb-zoom-head { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 4px 6px 4px 18px; border-bottom: 1px solid var(--line); }
+.topicbank .tb-zoom-title { flex: 1; min-width: 0; margin: 0; overflow: hidden; color: var(--accent-deep, var(--navy)); font-size: 17px; text-overflow: ellipsis; white-space: nowrap; }
+.topicbank .tb-zoom-hint { margin: 0; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.topicbank .tb-zoom-hint .is-touch { display: none; }
+@media (pointer: coarse) {
+  .topicbank .tb-zoom-hint .is-fine { display: none; }
+  .topicbank .tb-zoom-hint .is-touch { display: inline; }
+}
+.topicbank .tb-zoom-x { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.topicbank .tb-zoom-x:hover { background: var(--accent-tint); }
+.topicbank .tb-zoom-x:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.topicbank .tb-zoom-x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.topicbank .tb-zoom-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px; background: var(--surface-2); touch-action: pan-x pan-y pinch-zoom; }
+.topicbank .tb-zoom-sheet { --z: 1; width: calc(var(--z) * 100%); max-width: calc(var(--z) * 1100px); margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.topicbank .tb-zoom-img { display: block; width: 100%; height: auto; padding: 10px 0; background: #fff; }
+.topicbank .tb-zoom-ms { position: relative; }
+html.tb-zoom-open,
+html.tb-zoom-open body { overflow: hidden; }
+@media (max-width: 600px) {
+  .topicbank .tb-zoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; border: 0; border-radius: 0; }
+  .topicbank .tb-zoom-hint { display: none; }
+  .topicbank .tb-zoom-body { padding: 8px; }
+}
+
+/* ---------- Keys on the buttons ----------
+   Not on a touch screen, nor with single-key shortcuts off in Settings. */
+@media (pointer: coarse) { .topicbank .ctl-key.is-hint { display: none; } }
+.topicbank.tb-nokeys .ctl-key.is-hint,
+.topicbank.tb-nokeys .tb-keys-label,
+.topicbank.tb-nokeys .tb-keylist,
+.topicbank.tb-nokeys .tb-keys-open { display: none; }
+
+/* ---------- Phones and tablets ----------
+   One column, as on the old page: the Spec points button opens the topic list over the search card,
+   and Show the questions at its foot closes it. */
+@media (max-width: 980px) {
+  .topicbank .tb-cols { grid-template-columns: minmax(0, 1fr); }
+  .topicbank:not(.tb-focus):not(.tb-mock) .tb-cols > :not(.tb-sidebar),
+  .topicbank:not(.tb-focus):not(.tb-mock) .tb-content > *,
+  .topicbank:not(.tb-focus):not(.tb-mock) .tb-listbar > *,
+  .topicbank .tb-sidebar { grid-column: 1; grid-row: auto; }
+  .topicbank .tb-sidebar { order: 37; margin-bottom: 14px; }
+  .topicbank .tb-sidebar.is-open { display: block; }
+  .topicbank #topics-toggle.ctl-btn {
+    display: inline-block;
+    justify-self: start;
+    min-height: 0;
+    margin-bottom: 14px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent-strong);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .topicbank #topics-toggle.ctl-btn:hover { background: var(--accent-hover); }
+  .topicbank .tb-topics-done.ctl-btn {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    width: calc(100% + 24px);
+    min-height: 44px;
+    margin: 10px -12px 0;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 0 0 11px 11px;
+    background: var(--accent-strong);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .topicbank .tb-topics-done.ctl-btn:hover { background: var(--accent-hover); }
+}
+@media (min-width: 981px) {
+  .topicbank #topics-toggle { display: none; }
+}
+/* The keys beside the tabs, in the search box and on the cards: not on a narrow screen, as in the
+   new look. */
+@media (max-width: 860px) {
+  .topicbank .tb-subjects-row > .ctl-key,
+  .topicbank .tb-units-row > .ctl-key,
+  .topicbank .tb-search .ctl-key,
+  .topicbank .qcard .ctl-key { display: none; }
+  .topicbank .tb-search .ctl-field { padding-right: 10px; }
+}
+@media (max-width: 520px) {
+  .topicbank .tb-views .tb-view { flex: 1 1 100%; }
+  .topicbank .tb-search { padding: 12px 12px 0; }
+  .topicbank .tb-filters { padding: 10px 12px 12px; }
+  .topicbank .tb-rows > .tb-row,
+  .topicbank .tb-rows > .tb-row:has(.tb-marks),
+  .topicbank .tb-rows > .tb-row:has(.tb-years) { flex: 1 1 100%; }
+  .topicbank .tb-point-name { font-size: 20px; }
+  .topicbank .qcard-head { flex-direction: column; gap: 0; }
+  .topicbank .qcard-flags { margin: -4px 0 10px; }
+}

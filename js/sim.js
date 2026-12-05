@@ -46,7 +46,8 @@
     axis: '#495057',
     bg: '#ffffff'
   };
-  const FONT = "Overpass, 'Segoe UI', system-ui, sans-serif";   // the site's text face (css/control.css)
+  // The site's text face (css/control.css); CRAZY mode (the old design) keeps the old one.
+  const FONT = global.IALQB_OG === true ? 'bryant-web, sans-serif' : "Overpass, 'Segoe UI', system-ui, sans-serif";
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -488,6 +489,9 @@
   // still works; save() and restore() keep track of them too.
   const PROTO = global.CanvasRenderingContext2D && global.CanvasRenderingContext2D.prototype;
   function themed(ctx) {
+    // CRAZY mode (the old design) draws every diagram as it is, for white paper: its stylesheet puts
+    // the canvas on a white panel in dark mode too.
+    if (global.IALQB_OG === true) return;
     const fill = PROTO && Object.getOwnPropertyDescriptor(PROTO, 'fillStyle');
     const stroke = PROTO && Object.getOwnPropertyDescriptor(PROTO, 'strokeStyle');
     if (!fill || !fill.set || !stroke || !stroke.set) return;

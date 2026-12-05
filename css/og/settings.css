@@ -1,0 +1,234 @@
+/* CRAZY mode (the old design): the Settings page in the old look, loaded after css/settings.css by
+   js/theme.js. The old page was a heading and a white card for each group of options: a row each,
+   its name in bold with a grey line under it, the tick box on the right, and Light and Dark as a
+   pair of squares in a tray (the .og-settings rules in css/og/extras.css). The page has more since,
+   all drawn that way: each group (.st-group) is such a card, the description beside the options
+   (.st-info) is one more card, and the breadcrumb is a small grey line, as on the old unit pages. */
+
+/* ---------- The page ----------
+   settings.html does not load bank.css, which gave the old pages their type and the physics
+   colours (js/theme.js puts data-subject="physics" on the body): what it needs from there. */
+body.og-settings-page {
+  /* The class is on the body now (js/theme.js), not on <main> as on the old page: the old page's
+     room under the cards (css/og/extras.css .og-settings-page) is .st-main's instead. */
+  padding-bottom: 0;
+  font-family: bryant-web, system-ui, sans-serif;
+  --card-line: #dfe5ee;
+  --accent: #007bff;
+  --accent-strong: #0056b3;
+  --accent-deep: #002b80;
+  --accent-hover: #0044cc;
+  --accent-tint: #e7f1ff;
+}
+:root[data-theme="dark"] body.og-settings-page {
+  --card-line: #273246;
+  --accent: #4c8dff;
+  --accent-strong: #3b7ff0;
+  --accent-deep: #b4cdff;
+  --accent-bar: #002b80;
+  --accent-hover: #2f6fd6;
+  --accent-tint: #18263f;
+}
+.og-settings-page .st-main, .og-settings-page .st-main * { box-sizing: border-box; }
+.og-settings-page .st-main { max-width: 960px; padding: 0 20px 50px; }
+
+/* The breadcrumb: grey words with the links in the subject colour, as on the old unit pages. The
+   arrow button beside it goes to the same place as "IAL Prep", so it is left out. */
+.og-settings-page .st-bar {
+  gap: 6px;
+  padding: 12px 0 0;
+  border-bottom: 0;
+  color: var(--muted);
+  font: 400 14px/20px var(--f-text);
+}
+.og-settings-page .st-bar a { color: var(--accent-strong); font-weight: 600; }
+.og-settings-page .st-bar [aria-current] { color: var(--muted); }
+.og-settings-page .st-sep { color: var(--muted); }
+.og-settings-page .st-back { display: none; }
+
+/* The heading, as the old page's (.landing-hero) */
+.og-settings-page .st-head { margin-top: 12px; }
+.og-settings-page .st-title {
+  margin: 0 0 10px;
+  color: var(--accent-deep);
+  font: 700 40px/normal var(--f-display);
+  letter-spacing: -0.5px;
+}
+.og-settings-page .st-lede { max-width: 640px; margin: 0; color: var(--ink-2); font-size: 18px; line-height: 1.55; }
+
+/* The options on the left, the description on the right. */
+.og-settings-page .st-layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; margin-top: 18px; }
+.og-settings-page .st-options { padding: 0; border: 0; background: none; }
+
+/* ---------- A group of options: the old page's white card ---------- */
+.og-settings-page .st-group {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.og-settings-page .st-group + .st-group { margin-top: 18px; }
+.og-settings-page .st-group > .ctl-label {
+  margin: 0;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent-deep, var(--navy));
+  font-size: 18px;
+  line-height: normal;
+}
+[data-theme="dark"] .og-settings-page .st-group > .ctl-label { color: var(--ink); }
+
+/* A row: the name in bold, the line under it in grey (always shown, as the old page's), the tick
+   box or the squares on the right. */
+.og-settings-page .st-row {
+  gap: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  transition: none;
+}
+.og-settings-page .st-group > .ctl-label + .st-row { border-top: 0; }
+.og-settings-page .st-row-l,
+.og-settings-page .st-row:hover .st-row-l,
+.og-settings-page .st-row.is-hot .st-row-l,
+.og-settings-page .st-row:focus-within .st-row-l { color: var(--ink); font-size: 16px; font-weight: 700; line-height: normal; }
+.og-settings-page .st-row-d,
+.og-settings-page .st-row-d.is-always { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; }
+/* The row under the pointer, and the one the description is about, in the old page's hover tint. */
+.og-settings-page .st-row:hover,
+.og-settings-page .st-row.is-hot,
+.og-settings-page .st-row:focus-within { background: var(--tint-4, var(--surface-2)); }
+.og-settings-page .st-row .ctl-check { width: 22px; height: 22px; accent-color: var(--blue); }
+
+/* The choices: the old page's Light and Dark squares, in a tray, the chosen one filled. */
+.og-settings-page .st-seg {
+  display: inline-flex;
+  gap: 0;
+  width: auto;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface-2);
+}
+.og-settings-page .st-seg > button {
+  min-width: 74px;
+  min-height: 0;
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: normal;
+}
+.og-settings-page .st-seg > button:hover { background: transparent; }
+.og-settings-page .st-seg > button[aria-checked="true"] { background: var(--blue); color: #fff; }
+.og-settings-page .st-seg > button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* "Large" in larger type, as in the new look. */
+.og-settings-page .st-seg > .st-big { font-size: 16px; }
+/* Pen colours: a small square of each colour before its name. */
+.og-settings-page .st-swatches > button { gap: 7px; }
+.og-settings-page .st-chip { border-radius: 3px; }
+
+/* ---------- Your progress ---------- */
+.og-settings-page .st-progress { padding-bottom: 18px; }
+.og-settings-page .st-progress > :not(.ctl-label) { margin-left: 20px; margin-right: 20px; }
+.og-settings-page .st-note { margin-top: 14px; margin-bottom: 14px; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.og-settings-page .st-acts .ctl-btn { min-height: 40px; }
+.og-settings-page .st-meta { color: var(--muted); font-size: 13.5px; }
+.og-settings-page .st-confirm {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.og-settings-page .st-confirm-t { color: var(--accent-deep, var(--navy)); font: 700 17px/1.25 var(--f-display); }
+[data-theme="dark"] .og-settings-page .st-confirm-t { color: var(--ink); }
+.og-settings-page .st-confirm-p { color: var(--ink); }
+.og-settings-page .st-confirm-now { color: var(--ink-2); }
+.og-settings-page .st-msg { color: var(--red); }
+.og-settings-page .st-msg:empty { margin-top: 0; margin-bottom: 0; }
+
+/* ---------- The description beside the options: one more card ---------- */
+.og-settings-page .st-info {
+  top: calc(var(--site-nav-h, 56px) + 18px);
+  min-height: 0;
+  padding: 0 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.og-settings-page .st-info-title {
+  margin: 0;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent-deep, var(--navy));
+  font: 700 18px/normal var(--f-display);
+}
+[data-theme="dark"] .og-settings-page .st-info-title { color: var(--ink); }
+.og-settings-page .st-info-text { margin: 14px 20px 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+.og-settings-page .st-figure { margin: 16px 20px 0; }
+/* The sketch of a question card, in the old look's colours: white paper on a rounded card. */
+.og-settings-page .st-sk-card { fill: var(--surface-2); stroke: var(--line-strong); rx: 8px; }
+.og-settings-page .st-sk-paper { fill: #fff; stroke: var(--line-strong); rx: 3px; }
+[data-theme="dark"] .og-settings-page .st-sk-paper { fill: #e9edf3; }
+.og-settings-page .st-sk-ms { fill: var(--card); stroke: var(--accent); rx: 3px; }
+.og-settings-page .st-sk-label { fill: var(--muted); }
+
+/* ---------- Narrower screens ----------
+   As the old page under 960px: the same 20px each side. The description goes under the options. */
+@media (max-width: 860px) {
+  .og-settings-page .st-main { padding: 0 20px 50px; }
+  .og-settings-page .st-head { margin-top: 12px; }
+  .og-settings-page .st-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+  .og-settings-page .st-options { padding: 0; }
+  .og-settings-page .st-row { margin: 0; padding: 14px 20px; }
+  .og-settings-page .st-seg { width: auto; }
+}
+@media (max-width: 640px) {
+  .og-settings-page .st-title { font-size: 32px; }
+  .og-settings-page .st-lede { font-size: 16px; }
+}
+/* A phone: a row with squares puts them under its name, as the old page's Mode row did. */
+@media (max-width: 600px) {
+  .og-settings-page .st-row-wide { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 10px; padding-top: 14px; padding-bottom: 14px; }
+  .og-settings-page .st-row-wide .st-seg { width: auto; max-width: 100%; }
+}
+/* A small phone: the squares a little narrower, and a long name may take two lines, so the tray
+   stays inside its card. */
+@media (max-width: 400px) {
+  .og-settings-page .st-seg > button { min-width: 64px; padding-left: 10px; padding-right: 10px; white-space: normal; }
+}
+
+/* Touch screens: no description card (css/settings.css hides it); the grey line under each name
+   says what the option does, and everything to tap is at least 44px. */
+@media (pointer: coarse) {
+  .og-settings-page .st-layout { grid-template-columns: minmax(0, 1fr); max-width: none; }
+  .og-settings-page .st-row { min-height: 0; padding-top: 14px; padding-bottom: 14px; }
+  .og-settings-page .st-row.is-hot:not(:focus-within) { background: none; }
+  .og-settings-page .st-row .ctl-check { width: 24px; height: 24px; }
+  .og-settings-page .st-seg > button { min-height: 44px; }
+  /* The breadcrumb's links are 44px tall here (css/settings.css): the space above the heading
+     is theirs, so the heading stays where the old page had it. */
+  .og-settings-page .st-bar { padding-top: 0; padding-bottom: 0; }
+  .og-settings-page .st-head { margin-top: 0; }
+}
+
+/* Large text (Settings: Text size): the words grow, as in the new look. */
+:root[data-textsize="large"] .og-settings-page .st-bar { font-size: 16px; }
+:root[data-textsize="large"] .og-settings-page .st-seg { width: auto; }
+:root[data-textsize="large"] .og-settings-page .st-lede { font-size: 20px; }
+:root[data-textsize="large"] .og-settings-page .st-row-l { font-size: 18px; }
+:root[data-textsize="large"] .og-settings-page .st-row-d { font-size: 16px; }
+:root[data-textsize="large"] .og-settings-page .st-seg > button { font-size: 16px; }
+:root[data-textsize="large"] .og-settings-page .st-seg > .st-big { font-size: 17.5px; }
+:root[data-textsize="large"] .og-settings-page .st-group > .ctl-label,
+:root[data-textsize="large"] .og-settings-page .st-info-title { font-size: 20px; }
+:root[data-textsize="large"] .og-settings-page .st-note { font-size: 17px; }
+:root[data-textsize="large"] .og-settings-page .st-info-text { font-size: 16.5px; }
+@media (max-width: 640px) {
+  :root[data-textsize="large"] .og-settings-page .st-lede { font-size: 18px; }
+}

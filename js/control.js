@@ -38,9 +38,12 @@
      The full text sits in a hidden copy for screen readers; the letters not yet typed keep their
      place, so nothing below moves. */
   const typing = new WeakMap();
+  // CRAZY mode (the old design, js/theme.js): no seal, no entrance, nothing typed in; the notes, the
+  // Back to top button and the light/dark switch are the old design's round button and white card.
+  const OG = window.IALQB_OG === true;
   // The entrance plays once a visit (js/theme.js): on a later page a title typed in as the page
   // comes up just shows. Words typed in after the reader has done something still type.
-  const entrance = window.IALQB_ENTRANCE !== false;
+  const entrance = window.IALQB_ENTRANCE !== false && !OG;
   let acted = false;
   const act = () => { acted = true; };
   ['pointerdown', 'keydown'].forEach((t) => window.addEventListener(t, act, { capture: true, passive: true, once: true }));
@@ -49,7 +52,7 @@
     const old = typing.get(node);
     if (old) { cancelAnimationFrame(old.raf); clearTimeout(old.t); }
     node.textContent = text;
-    if (reduce.matches || !text) return;
+    if (reduce.matches || !text || OG) return;
     if (!entrance && !acted && node.closest && node.closest('h1')) return;
     // zizi mode (js/zizi.js): titles get a marker sweep instead of typing in.
     if (document.documentElement.hasAttribute('data-zizi') && node.closest && node.closest('h1')) return;
@@ -78,7 +81,29 @@
 
   /* ---------- Notifications ---------- */
   let host = null;
+  let ogTimer = 0;
+  // The old design's note: a white card at the bottom left, its label in bold over the rest.
+  function ogToast(label, title, sub) {
+    if (!host) {
+      host = el('div', 'og-toasts');
+      host.setAttribute('role', 'status');
+      host.setAttribute('aria-live', 'polite');
+      document.body.appendChild(host);
+    }
+    const t = el('div', 'og-toast');
+    t.appendChild(el('strong', null, label));
+    if (title) t.appendChild(el('span', null, title));
+    if (sub) t.appendChild(el('small', null, sub));
+    host.replaceChildren(t);
+    requestAnimationFrame(() => t.classList.add('is-on'));
+    clearTimeout(ogTimer);
+    ogTimer = setTimeout(() => {
+      t.classList.remove('is-on');
+      setTimeout(() => t.remove(), reduce.matches ? 0 : 250);
+    }, 3200);
+  }
   function toast(label, title, sub, icon) {
+    if (OG) { ogToast(label, title, sub); return; }
     if (!host) {
       host = el('div', 'ctl-toasts');
       host.setAttribute('role', 'status');
@@ -154,6 +179,7 @@
   }
   let sealNow = null;
   function seal(subject) {
+    if (OG) return;                            // CRAZY mode has no seal
     const s = SEAL[subject] ? subject : 'home';
     if (sealHost && s === sealNow) return;     // already this subject's seal
     sealNow = s;
@@ -211,6 +237,7 @@
     return SUBJECTS.includes(b) ? b : 'home';
   }
   function boot() {
+    if (OG) { backToTop(); themeRound(); return; }
     seal(pageSubject());
     const blocks = document.querySelectorAll('.ctl-in');
     blocks.forEach((b, i) => { if (!b.style.getPropertyValue('--n')) b.style.setProperty('--n', i); });
@@ -234,10 +261,13 @@
      that corner can make room); the line along its foot is how far down the page is. After the
      jump the page's heading has the focus, so the next Tab starts from the top. */
   function backToTop() {
-    const btn = el('button', 'ctl-top');
+    const btn = el('button', OG ? 'og-top' : 'ctl-top');
     btn.type = 'button';
     btn.setAttribute('aria-label', 'Back to top');
-    btn.innerHTML = '<svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5V4m0 0L4.5 9.5M10 4l5.5 5.5"/></svg><span class="ctl-top-t" aria-hidden="true">Back to top</span>';
+    if (OG) btn.title = 'Back to top';
+    btn.innerHTML = OG
+      ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5V4m0 0L4.5 9.5M10 4l5.5 5.5"/></svg>'
+      : '<svg class="ctl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5V4m0 0L4.5 9.5M10 4l5.5 5.5"/></svg><span class="ctl-top-t" aria-hidden="true">Back to top</span>';
     document.body.appendChild(btn);
     let on = false;
     let raf = 0;
@@ -249,7 +279,7 @@
       if (show !== on) {
         on = show;
         btn.classList.toggle('is-on', on);
-        document.body.classList.toggle('ctl-top-on', on);
+        document.body.classList.toggle(OG ? 'og-top-on' : 'ctl-top-on', on);
       }
       btn.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(3) : '0');
     };
@@ -267,6 +297,28 @@
       }
       head.focus({ preventScroll: true });
     });
+  }
+
+  /* ---------- CRAZY mode's light / dark switch ----------
+     The old design's round button in the bottom right corner (its top bar has none): it shows the
+     mode it switches to. */
+  const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>';
+  function themeRound() {
+    const T = window.IALQB_THEME;
+    if (!T || document.querySelector('.theme-toggle')) return;
+    const btn = el('button', 'theme-toggle');
+    btn.type = 'button';
+    const paint = (theme) => {
+      const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+      btn.innerHTML = theme === 'dark' ? SUN : MOON;
+    };
+    paint(T.get());
+    T.onChange(paint);
+    btn.addEventListener('click', () => T.toggle());
+    document.body.appendChild(btn);
   }
 
   window.CTL = { typeIn: typeIn, toast: toast, placeInk: placeInk, seal: seal, leave: leave, enter: enter, reduce: reduce, pageSubject: pageSubject, entrance: entrance };

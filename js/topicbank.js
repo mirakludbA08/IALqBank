@@ -2380,6 +2380,9 @@
     // iPad a finger scrolling down past the end of an open one threw the page to the very bottom
     // (a student's video, 2026-11-19).
     if (appleTouch) return false;
+    // CRAZY mode (the old design) puts the mark scheme beside the question from 1100px, as the
+    // old page did. The new look is unchanged.
+    if (window.IALQB_OG === true) return true;
     const coarse = window.matchMedia('(pointer: coarse)').matches;
     const page = cw - (focusMode ? 116 : coarse ? 104 : 88);   // the page's side padding in that mode
     return (page - 38 - 18) * 1.25 / 2.25 >= SPLIT_MIN;   // less the card's padding and the gap

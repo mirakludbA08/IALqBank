@@ -12,6 +12,8 @@
   const SITE = window.IALQB_SITE;
   if (!SITE) return;
   const ORDER = ['physics', 'chemistry', 'biology', 'maths'];
+  // CRAZY mode (the old design, set by js/theme.js): the bar is built as the old design built it.
+  const OG = window.IALQB_OG === true;
   // Subjects with a unit video on videos.html, and the unit it opens at (add one as each goes live).
   const UNIT_VIDEOS = { physics: 'phys-1', chemistry: 'chem-1', biology: 'biol-1', maths: 'math-P1' };
   const src = document.currentScript && document.currentScript.src;
@@ -354,8 +356,10 @@
 
     const bar = el('div', 'site-nav-bar');
     // The mark (selection brackets round I P, one subject colour per corner, as assets/favicon.svg) and the name.
+    // CRAZY mode (the old design): the name alone.
     const logo = el('a', 'site-nav-logo');
-    logo.innerHTML = '<svg class="site-nav-mark" viewBox="0 0 64 64" aria-hidden="true">' +
+    if (OG) logo.textContent = 'IAL Prep';
+    else logo.innerHTML = '<svg class="site-nav-mark" viewBox="0 0 64 64" aria-hidden="true">' +
       '<g class="site-nav-mark-b"><path d="M6 18V6h12"/><path d="M46 6h12v12"/><path d="M58 46v12H46"/><path d="M18 58H6V46"/></g>' +
       '<path class="site-nav-mark-l" d="M16 16h8v32h-8zM28 16h8v32h-8z"/><path class="site-nav-mark-p" d="M32 20h8a8 8 0 0 1 0 16h-8"/></svg>' +
       '<span>IAL Prep</span>';
@@ -378,6 +382,8 @@
       list.appendChild(li);
     });
     menu.appendChild(list);
+
+    if (OG) { ogBar(header, bar, logo, menu, list); return; }
 
     const end = el('div', 'site-nav-end');
     end.appendChild(plannerLink());
@@ -405,6 +411,63 @@
     header.appendChild(bar);
     wire(header, list, burger);
 
+    trackPlace();
+    footer();
+  }
+
+  /* ---------- CRAZY mode's bar (the old design, js/theme.js) ----------
+     The support address beside the links (a strip of its own under the bar on a narrower screen),
+     the planner, About and Settings as small text links, and no light / dark button (the old
+     design's is the round one in the corner, js/control.js). On a phone the study planner and
+     Settings are the last rows of the Menu list. */
+  function ogBar(header, bar, logo, menu, list) {
+    const row = (text, page) => {
+      const li = el('li', 'site-nav-item site-nav-setitem');
+      const a = el('a', 'site-nav-setlink', text);
+      a.href = link(page);
+      li.appendChild(a);
+      list.appendChild(li);
+    };
+    row('Study planner', 'planner.html');
+    row('Settings', 'settings.html');
+
+    const contact = el('a', 'site-nav-contact');
+    contact.href = 'mailto:support@ialprep.com';
+    contact.append('Feedback and Queries: ', el('strong', null, 'support@ialprep.com'));
+
+    const end = el('div', 'site-nav-end');
+    const planner = el('a', 'site-nav-about site-nav-planner', 'Planner');
+    planner.href = link('planner.html');
+    if (file === 'planner.html') planner.setAttribute('aria-current', 'page');
+    const paint = () => {
+      const left = plannerLeft();
+      planner.textContent = left ? 'Planner (' + left + ' left)' : 'Planner';
+      planner.setAttribute('aria-label', left ? 'Study planner, ' + left + (left === 1 ? ' task' : ' tasks') + ' left today' : 'Study planner');
+    };
+    paint();
+    let t = 0;
+    const later = () => { clearTimeout(t); t = setTimeout(paint, 60); };
+    window.addEventListener('ialqb:planday', later);
+    window.addEventListener('ialqb:mark', later);
+    window.addEventListener('storage', (e) => { if (!e.key || /^ialqb_(plan|activity)/.test(e.key)) later(); });
+    end.appendChild(planner);
+    const about = el('a', 'site-nav-about', 'About');
+    about.href = link('index.html#about');
+    end.appendChild(about);
+    const settings = el('a', 'site-nav-about site-nav-settings', 'Settings');
+    settings.href = link('settings.html');
+    if (file === 'settings.html') settings.setAttribute('aria-current', 'page');
+    end.appendChild(settings);
+    const cont = continueLink();
+    if (cont) end.appendChild(cont);
+    const burger = el('button', 'site-nav-burger');
+    burger.type = 'button';
+    burger.setAttribute('aria-controls', 'site-nav-menu');
+    end.appendChild(burger);
+
+    bar.append(logo, menu, contact, end);
+    header.appendChild(bar);
+    wire(header, list, burger);
     trackPlace();
     footer();
   }

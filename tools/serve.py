@@ -13,8 +13,8 @@ without ".html" work in a local preview:
 - /paper-pdf/<release>/<file>.pdf (a Cloudflare Pages Function on the live site) redirects to the
   file's Google Drive page when data/drive-pdfs.json lists it, else to the same address on
   ialprep.com (served from Cloudflare R2);
-- the "200" rules in _redirects serve another folder's files (/og/img/... from img/), and a missing
-  page under /og/ gets og/404.html;
+- the rules in _redirects: a "200" rule serves another folder's files at its address, a "301" or
+  "302" rule redirects (/og/questions to /questions), "/a/*" and ":splat" as on Cloudflare;
 - /explainer/<id>.mp4 and its cover /explainer/<id>.jpg (a Pages Function on the live site, reading
   them from R2) come straight from the video maker's out/ folder (EXPLAINERS_OUT, or the usual
   places below), the video with byte ranges so the player can seek; one that is not there redirects
@@ -38,21 +38,33 @@ EXPLAINERS_OUT = next((d for d in [
 ] if d and os.path.isdir(d)), None)
 
 
-def read_rewrites():
-    """The "/a/* /b/:splat 200" rules in _redirects, as (prefix, replacement) pairs."""
+def read_rules():
+    """The rules in _redirects, in order, as (source, destination, status): "/a/* /b/:splat 200"
+    serves /b/... at /a/..., "/a/* /:splat 301" and "/a /b 301" redirect."""
     out = []
     try:
         with open(os.path.join(ROOT, '_redirects'), encoding='utf-8') as f:
             for line in f:
                 parts = line.split()
-                if len(parts) == 3 and parts[2] == '200' and parts[0].endswith('*') and parts[1].endswith(':splat'):
-                    out.append((parts[0][:-1], parts[1][:-len(':splat')]))
+                if len(parts) == 3 and not parts[0].startswith('#') and parts[2] in ('200', '301', '302', '308'):
+                    out.append((parts[0], parts[1], int(parts[2])))
     except OSError:
         pass
     return out
 
 
-REWRITES = read_rewrites()
+def match_rule(path):
+    """The first _redirects rule for this path: (destination with the splat filled in, status), or None."""
+    for src, dest, status in RULES:
+        if src.endswith('*'):
+            if path.startswith(src[:-1]):
+                return dest.replace(':splat', path[len(src) - 1:]), status
+        elif path == src:
+            return dest, status
+    return None
+
+
+RULES = read_rules()
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -152,13 +164,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 return
             return self.redirect(EXPLAINER + name, 302)
 
-        # _redirects: a "200" rule serves another path's file at this address, as Cloudflare does.
-        for src, dest in REWRITES:
-            if path.startswith(src):
-                path = dest + path[len(src):]
-                break
-        # A missing page under og/ gets the old design's 404 page, the nearest one, as on Cloudflare.
-        self.not_found = 'og/404.html' if path.startswith('/og/') else '404.html'
+        # _redirects: a "200" rule serves another path's file at this address, the others redirect,
+        # as Cloudflare does (the query string goes along).
+        rule = match_rule(path)
+        if rule and rule[1] != 200:
+            return self.redirect(rule[0] + query, rule[1])
+        if rule:
+            path = rule[0]
+        self.not_found = '404.html'
 
         rel = path.lstrip('/')
         full = os.path.join(ROOT, rel)

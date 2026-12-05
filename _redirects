@@ -1,12 +1,6 @@
 # Cloudflare Pages rules (tools/serve.py follows them too).
-# The old design (og/, the "CRAZY mode" setting) has its own pages, stylesheets and scripts
-# but uses the site's real pictures, data and PDFs: these serve them under /og/ without copies.
-/og/img/* /img/:splat 200
-/og/data/* /data/:splat 200
-/og/assets/* /assets/:splat 200
-/og/fonts/* /fonts/:splat 200
-/og/pdf/* /pdf/:splat 200
-/og/reports/* /reports/:splat 200
-/og/notes/biology/img/* /notes/biology/img/:splat 200
-/og/notes/chemistry/img/* /notes/chemistry/img/:splat 200
-/og/pages/img/* /pages/img/:splat 200
+# The old design (the "CRAZY mode" setting) was a copy of the site under /og/ until December 2026. It
+# is now a skin over the site's own pages (js/theme.js, css/og/), so an old /og/ address goes to the
+# page itself.
+/og / 301
+/og/* /:splat 301

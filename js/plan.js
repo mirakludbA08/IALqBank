@@ -34,10 +34,6 @@
 
   const src = document.currentScript && document.currentScript.src;
   const ROOT = src ? new URL('../', src) : new URL('./', location.href);
-  // CRAZY mode (the old design, og/) loads this same file: its links stay inside og/, so a
-  // click does not go through the new look's redirect. Data always comes from the real data/.
-  const OG = location.pathname.indexOf(ROOT.pathname + 'og/') === 0;
-  const LINK = OG ? new URL('og/', ROOT) : ROOT;
   const SUBJECTS = { physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', maths: 'Maths' };
   const K = { plan: 'ialqb_plan', conf: 'ialqb_plan_conf', day: 'ialqb_plan_day', act: 'ialqb_activity' };
   const SLACK = 0.85;       // share of the day's time that gets planned
@@ -724,7 +720,7 @@
     }
     return out;
   }
-  const rel = (path) => new URL(path, LINK).href.replace(/\.html(?=[?#]|$)/, '');
+  const rel = (path) => new URL(path, ROOT).href.replace(/\.html(?=[?#]|$)/, '');
   function href(t) {
     if (t.type === 'review') return rel('questions.html?s=' + t.s + '&due=1');
     if (t.type === 'paper') return rel('papers.html?s=' + t.s + '&unit=' + enc(t.u) + '#mock');
@@ -739,7 +735,7 @@
     if (t.type === 'final' && u && t.s !== 'biology') return { href: rel(u.page + '#formulae'), text: 'Formula sheet' };
     if ((t.type === 'learn' || t.type === 'weak') && u) {
       const p = point(u, t.pts[0]);
-      if (p && p.notes && !(OG && /^notes\/maths\//.test(p.notes))) return { href: rel(p.notes), text: 'Notes' };
+      if (p && p.notes) return { href: rel(p.notes), text: 'Notes' };
     }
     return null;
   }
@@ -752,10 +748,9 @@
     return n;
   }
   const ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5m0 0-5-5m5 5-5 5"/></svg>';
-  // The new look's moving parts (js/control.js), or in the old design its notes at the bottom of the
-  // screen (og/js/og-extras.js: OGX.toast(title, text, small)).
+  // The site's moving parts (js/control.js), or quiet stand-ins on a page without it.
   const CTL = () => window.CTL || {
-    toast(label, title, sub) { if (window.OGX) window.OGX.toast(label, title, sub || ''); },
+    toast() {},
     typeIn: (n, t) => { n.textContent = t; },
     placeInk() {}
   };
@@ -1033,7 +1028,7 @@
     taskRow: taskRow, countdown: countdown, paperWindow: paperWindow, examDate: examDate, capacity: capacity, SLACK: SLACK,
     date: { today: todayStr, add: addDays, diff: diff, weekday: weekday, parse: parse, ds: ds, dayLong: dayLong, dayShort: dayShort, dateFull: dateFull, fmt: fmt },
     words: { session: sessionWord, dur: durWords, durShort: durShort, mins: minsWords, until: untilWords },
-    rel: rel, el: el, ARROW: ARROW, ui: CTL, og: OG
+    rel: rel, el: el, ARROW: ARROW, ui: CTL
   };
 
   const start = () => { home(); strip(); unitPage(); };

@@ -916,6 +916,8 @@
       fillUnits();
       $('#mk-report').href = 'report?s=' + subject;
       box.hidden = false;
+      // CRAZY mode (the old design, js/theme.js): the maker starts open, as the old page's always was.
+      if (window.IALQB_OG === true) box.open = true;
       renderList();
       openFromAddress();
     });

@@ -192,7 +192,8 @@
       const item = el('li');
       const a = el('a', null);
       // The spec point's code in a column of its own, in the subject colour, then the heading.
-      if (code) a.appendChild(el('span', 'nav-sec-code')).textContent = code;
+      // CRAZY mode (the old design) lists a numbered physics point as it did: "1", not "S1".
+      if (code) a.appendChild(el('span', 'nav-sec-code')).textContent = window.IALQB_OG === true ? code.replace(/^S(?=\d)/, '') : code;
       a.appendChild(el('span')).textContent = title;
       a.href = base + '#' + id;
       item.appendChild(a);

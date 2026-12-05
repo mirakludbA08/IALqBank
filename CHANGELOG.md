@@ -2,6 +2,10 @@
 
 What's changed on IAL Prep, newest first.
 
+## 5 December 2026
+
+- CRAZY mode looks the same but now works on every page, including the maths notes and the unit videos, and gets everything new on the site as soon as it's added.
+
 ## 18 November 2026
 
 - zizi 💋 mode in Settings gives the site another look: marker highlights, scribbled labels, round buttons and doodles on the home page. It's off until you turn it on.
