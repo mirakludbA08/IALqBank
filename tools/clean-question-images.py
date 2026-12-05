@@ -108,7 +108,30 @@ def find_frame(g):
         ok = (gap > 0.025 * w) & (gap < 0.08 * w) & ((b - a) >= 0.85 * size[a:b])
         v = inner[a:b]
         v[ok] = x
-    return left, inner
+    return bridge(left, inner, w), bridge(inner, left, w)
+
+
+def bridge(side, other, w):
+    """One frame line with its short breaks filled in. Pearson's papers from 2025 print the frame's
+    left line with a break about 3 mm long near the top of every page (140 to 149 pt down). The
+    rows beside a break were taken as outside the frame and cut out of the picture, with whatever
+    line of the question was there (an option, a table's heading row). A break is filled when the
+    line carries on at the same place under it and the other side's line runs on beside it; between
+    two pages both lines stop, so the pages are still cut apart. (In the break the line can also
+    be missing or be another grey line further in, such as the edge of a table.)"""
+    out = side.copy()
+    h = len(side)
+    longest = max(8, int(0.05 * w))
+    for y in range(1, h):
+        x = int(out[y - 1])
+        if x < 0 or abs(int(side[y]) - x) <= 3:
+            continue
+        for e in range(y + 1, min(h, y + longest + 1)):
+            if side[e] >= 0 and abs(int(side[e]) - x) <= 3:
+                if (other[y:e] >= 0).all():
+                    out[y:e] = x
+                break
+    return out
 
 
 def segments(left, right, min_h=12, gap=8):
