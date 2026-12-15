@@ -11,7 +11,7 @@
 
   const SITE = window.IALQB_SITE;
   if (!SITE) return;
-  const ORDER = ['physics', 'chemistry', 'biology', 'maths'];
+  const ORDER = ['physics', 'chemistry', 'biology', 'maths', 'it'];
   // CRAZY mode (the old design, set by js/theme.js): the bar is built as the old design built it.
   const OG = window.IALQB_OG === true;
   // Subjects with a unit video on videos.html, and the unit it opens at (add one as each goes live).
@@ -235,11 +235,11 @@
       cols.appendChild(column('site-nav-' + key + '-notes-' + gi, g.unit, pages, 'notes'));
     });
 
-    const more = [
-      item(link(key + '/'), 'Units at a glance'),
-      item(link('papers.html?s=' + key), 'Past papers'),
-      item(link('report.html?s=' + key), 'Study report')
-    ];
+    // A subject without unit pages or a study report (IT) has the past papers alone here.
+    const more = [];
+    if (s.unitPages !== false) more.push(item(link(key + '/'), 'Units at a glance'));
+    more.push(item(link('papers.html?s=' + key), 'Past papers'));
+    if (s.report) more.push(item(link('report.html?s=' + key), 'Study report'));
     // The unit videos page (videos.html), for subjects that have a unit video so far.
     const unitVideo = UNIT_VIDEOS[key];
     if (unitVideo) more.push(item(link('videos.html?u=' + unitVideo), 'Unit videos'));

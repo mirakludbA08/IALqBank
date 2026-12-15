@@ -380,5 +380,23 @@ window.IALQB_SITE = {
         ]
       }
     ]
+  },
+
+  // IT has a question bank and past papers only: no notes, study report or unit pages (the menu and
+  // the past papers page leave those links out when they are not named here). Pearson gives the IT
+  // units no titles; these say what each covers. Its questions and papers are in the extra bank.
+  it: {
+    label: 'IT',
+    code: 'WIT11',
+    unitPages: false,
+    paperYears: '2019 to 2026',   // the sessions on the past papers page
+    bank: [
+      { name: 'Question bank', units: [
+        ['1', 'IT systems, networks and data', 'AS'],
+        ['2', 'Web development (HTML, CSS, JavaScript)', 'AS'],
+        ['3', 'Data, enabling and emerging technologies', 'A2'],
+        ['4', 'Relational database development', 'A2']
+      ] }
+    ]
   }
 };

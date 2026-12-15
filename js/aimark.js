@@ -67,6 +67,9 @@
       const im = new Image();
       im.onload = () => resolve(im);
       im.onerror = () => reject(new Error('missing image'));
+      // A picture from the extra bank (js/topicbank.js, EXTRA) is on another address: asked for
+      // this way, it can still be drawn and read back.
+      if (/^https?:\/\//i.test(src) && src.indexOf(location.origin + '/') !== 0) im.crossOrigin = 'anonymous';
       im.src = src;
     });
   }

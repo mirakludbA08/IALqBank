@@ -12,12 +12,13 @@
   'use strict';
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const SUBJECTS = ['physics', 'chemistry', 'biology', 'maths'];
+  const SUBJECTS = ['physics', 'chemistry', 'biology', 'maths', 'it'];
   const SEAL = {
     physics: 'IAL PREP · PHYSICS · UNITS 1 TO 6 · WPH11 TO WPH16 · ',
     chemistry: 'IAL PREP · CHEMISTRY · UNITS 1 TO 6 · WCH11 TO WCH16 · ',
     biology: 'IAL PREP · BIOLOGY · UNITS 1 TO 6 · WBI11 TO WBI16 · ',
     maths: 'IAL PREP · MATHS · PURE, MECHANICS, STATISTICS, DECISION · ',
+    it: 'IAL PREP · INFORMATION TECHNOLOGY · UNITS 1 TO 4 · WIT11 TO WIT14 · ',
     home: 'IAL PREP · EDEXCEL INTERNATIONAL AS AND A LEVEL · '
   };
   const ICON = {
@@ -170,6 +171,11 @@
       return '<path d="M300,620H700M340,700V300" stroke-width="2.5"/>' +
         '<path d="' + pts((x) => [x, 620 - 0.0042 * Math.pow(x - 340, 2) * 1.15], 340, 650, 80) + '"/>' +
         '<path d="M420,640L680,370" stroke-width="3"/><circle cx="560" cy="511" r="9" fill="currentColor" stroke="none"/>';
+    }
+    if (s === 'it') {
+      // Code brackets with a slash between them.
+      return '<path d="M430,360L300,500L430,640"/><path d="M570,360L700,500L570,640"/>' +
+        '<path d="M545,330L455,670" stroke-width="4"/>';
     }
     // The home page: the four subjects' marks in a square.
     return '<g transform="translate(-95,-95) scale(0.62) translate(306,306)" stroke-width="9">' + glyph('physics') + '</g>' +

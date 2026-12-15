@@ -32,7 +32,9 @@ import sys
 import numpy as np
 from PIL import Image
 
-SITE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+# The repository this script is in, unless IALQ_SITE names another folder laid out the same way (as
+# build_ms_crops.py reads it): the extra bank's folder, when its mark schemes are being cut.
+SITE = os.environ.get("IALQ_SITE") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SUBJECTS = ["physics", "chemistry", "biology", "maths"]
 INK = 150          # darker than this (in every channel) is writing
 LINE = 205         # a drawn line is darker than this in every channel; a fill is lighter in one

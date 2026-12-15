@@ -16,7 +16,8 @@
     physics: { label: 'Physics' },
     chemistry: { label: 'Chemistry' },
     biology: { label: 'Biology' },
-    maths: { label: 'Maths' }
+    maths: { label: 'Maths' },
+    it: { label: 'IT' }
   };
   const PAGE = 30;
   const params = new URLSearchParams(location.search);
@@ -160,6 +161,11 @@
       1: 'Molecules, Diet, Transport and Health', 2: 'Cells, Development, Biodiversity and Conservation',
       3: 'Practical Skills in Biology I', 4: 'Energy, Environment, Microbiology and Immunity',
       5: 'Respiration, Internal Environment, Coordination and Gene Technology', 6: 'Practical Skills in Biology II'
+    },
+    // Pearson gives the IT units no titles: these say what each covers (as in js/sitemap.js).
+    it: {
+      1: 'IT systems, networks and data', 2: 'Web development (HTML, CSS, JavaScript)',
+      3: 'Data, enabling and emerging technologies', 4: 'Relational database development'
     }
   };
   // Maths paper codes: the two letters after W name the strand (MA Pure, FM Further Pure, ME Mechanics,
@@ -185,11 +191,12 @@
       return { code: code, n: MATHS_ORDER.indexOf(mu[0]) + 1, short: 'Unit ' + mu[0], label: mu[0], name: mu[1], level: '',
         spec: MATHS_OLD.indexOf(code) >= 0 ? 'previous specification' : 'current specification' };
     }
-    const m = /^W(PH|CH|BI)(\d)(\d)$/.exec(code || '');
+    const m = /^W(PH|CH|BI|IT)(\d)(\d)$/.exec(code || '');
     if (!m) return { code: code, short: code, name: '', level: '', spec: '' };
     const spec = m[2] === '1' ? 'current 2018 specification' : 'previous 2013 specification';
     const n = parseInt(m[3], 10);
-    const level = n === 7 ? 'practical examination' : (n <= 3 ? 'International AS' : 'International A2');
+    // IT has four units, two for the AS; the sciences have six, three for the AS.
+    const level = n === 7 ? 'practical examination' : (n <= (m[1] === 'IT' ? 2 : 3) ? 'International AS' : 'International A2');
     const name = (UNIT_NAMES[subject] || {})[n] || '';
     return { code: code, n: n, short: 'Unit ' + n, name: name, level: level, spec: spec };
   }
@@ -1660,9 +1667,31 @@
     physics: ['Question number', 'Answer', null, 'Mark'],
     chemistry: ['Question number', 'Answer', 'Additional guidance', 'Mark'],
     biology: ['Question number', 'Answer', 'Additional guidance', 'Mark'],
-    maths: ['Question', 'Scheme', null, 'Marks']
+    maths: ['Question', 'Scheme', null, 'Marks'],
+    it: ['Question number', 'Answer', 'Additional guidance', 'Mark']
   };
   let msIndex = {};   // item id -> [top, height, width, header top, header height, whole question, picture number]
+
+  /* The extra bank: questions added since this site's own files came close to Cloudflare Pages' limit
+     of 20,000 files. They are in a second Pages project, ialprep-bank, uploaded straight from a folder
+     (tools/deploy-extra-bank.py), not from the repository. It is laid out like this site:
+     data/<subject>.json (items in the same form), data/ms-<subject>.json and the pictures under
+     img/. Its items join the bank's own (init), marked xb, with their pictures at its address; an
+     item whose id the bank already has is left out. If it cannot be read, the bank shows its own
+     questions only. On 127.0.0.1 / localhost, ?xbank=<address> reads another copy instead (a preview
+     deployment, to look at questions before they go on the live one). */
+  const EXTRA = (() => {
+    let base = 'https://ialprep-bank.pages.dev/';
+    const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    const m = local && /[?&]xbank=([^&#]+)/.exec(location.search);
+    if (m) {
+      try {
+        const u = new URL(decodeURIComponent(m[1]));
+        if (u.protocol === 'https:' || u.protocol === 'http:') base = u.origin + '/';
+      } catch (err) { /* not an address: keep the live one */ }
+    }
+    return base;
+  })();
 
   function msLabel(it) {
     if (it.ai) { const m = /-Q(\d+)([a-z]?)$/.exec(it.id); return m ? m[1] + (m[2] ? '(' + m[2] + ')' : '') : ''; }
@@ -1673,7 +1702,7 @@
   // one (and where in it) an item's rows are.
   function msSheet(it) {
     const c = msIndex[it.id];
-    return 'img/ms/' + subject + '/' + it.paper + (c && c[6] ? '-' + c[6] : '-Q' + it.q) + '.webp';
+    return (it.xb ? EXTRA : '') + 'img/ms/' + subject + '/' + it.paper + (c && c[6] ? '-' + c[6] : '-Q' + it.q) + '.webp';
   }
 
   // What the mark scheme table says for a question the site wrote the mark scheme for.
@@ -3304,6 +3333,9 @@
       const im = new Image();
       im.onload = () => resolve(im);
       im.onerror = () => reject(new Error('missing image'));
+      // A picture from the extra bank is on another address: asked for this way (the extra bank
+      // allows it in its _headers), it can still be drawn into a PDF page and read back.
+      if (/^https?:\/\//i.test(src) && src.indexOf(location.origin + '/') !== 0) im.crossOrigin = 'anonymous';
       im.src = src;
     });
   }
@@ -4122,10 +4154,21 @@
     row.append(open, keep);
   }
 
-  function init(json, ai, ready, msi, names, lines, subs) {
+  function init(json, ai, ready, msi, names, lines, subs, extra, extraMs) {
     data = json;
     specNames = names || {};
     msIndex = msi || {};
+    // The extra bank's questions (see EXTRA) join the bank's own, with their pictures and mark
+    // scheme pictures at its address.
+    const own = new Set(data.items.map((it) => it.id));
+    (extra && Array.isArray(extra.items) ? extra.items : []).forEach((it) => {
+      if (!it || typeof it.id !== 'string' || own.has(it.id)) return;
+      own.add(it.id);
+      it.xb = 1;
+      if (it.img && !/^https?:\/\//i.test(it.img)) it.img = EXTRA + String(it.img).replace(/^\/+/, '');
+      if (extraMs && Array.isArray(extraMs[it.id])) msIndex[it.id] = extraMs[it.id];
+      data.items.push(it);
+    });
     readyMade = ready && ready.topics ? ready : null;
     paperIds = new Set(Array.isArray(lines) ? lines : []);
     // Maths' sub concepts: { "P1.4.3": [[letter, name, "<id> <id> ..."], ...] }.
@@ -4245,20 +4288,43 @@
   function soon() {
     CTL.typeIn($('#subject-title'), SUBJECTS[subject].label + ' question bank');
     $('#loading').hidden = true;
+    if ($('#blurb-count')) $('#blurb-count').textContent = '';
     const s = $('#soon');
     s.hidden = false;
-    s.textContent = SUBJECTS[subject].label + ' is not in the bank yet: the International A Level papers for this subject have not been added. Physics and Chemistry are ready.';
+    // A subject with no questions yet (IT, until its papers are cut into questions): the whole
+    // papers are on the past papers page meanwhile.
+    s.textContent = SUBJECTS[subject].label + ' is not in the question bank yet: its past-paper questions are still being sorted by topic. ';
+    const a = el('a', null, 'The ' + SUBJECTS[subject].label + ' past papers and mark schemes');
+    a.href = 'papers?s=' + subject;
+    s.append(a, ' are ready.');
   }
 
   if (SUBJECTS[subject].soon) { soon(); return; }
   const getJson = (file) => fetch(file, { cache: 'no-cache' })   // rebuilt now and then: always check for a newer copy
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  // A list from the extra bank (see EXTRA). It gets 8 seconds; with no answer, or a wrong one, the
+  // bank opens without it.
+  const getExtra = (file) => {
+    const stop = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = stop ? setTimeout(() => stop.abort(), 8000) : 0;
+    return fetch(EXTRA + file, { cache: 'no-cache', signal: stop ? stop.signal : undefined })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((v) => { clearTimeout(timer); return v; });
+  };
   Promise.all([getJson('data/' + subject + '.json'), getJson('data/ai-' + subject + '.json').catch(() => null),
     getJson('data/bank-pdfs-' + subject + '.json').catch(() => null), getJson('data/ms-' + subject + '.json').catch(() => null),
     getJson('data/specnames-' + subject + '.json').catch(() => null), getJson('data/answerlines-' + subject + '.json').catch(() => null),
     subject === 'maths' ? getJson('data/subspec-maths.json').catch(() => null) : null,
-    getJson('data/drive-pdfs.json').catch(() => null)])
-    .then(([bank, ai, ready, msi, names, lines, subs, drive]) => { driveIds = drive || {}; init(bank, ai, ready, msi, names, lines, subs); })
+    getJson('data/drive-pdfs.json').catch(() => null),
+    getExtra('data/' + subject + '.json'), getExtra('data/ms-' + subject + '.json')])
+    .then(([bank, ai, ready, msi, names, lines, subs, drive, extra, extraMs]) => {
+      driveIds = drive || {};
+      // No questions in the site's own list or in the extra bank: the subject is not in the bank yet.
+      const any = (list) => !!(list && Array.isArray(list.items) && list.items.length);
+      if (!any(bank) && !any(extra) && !any(ai)) { soon(); return; }
+      init(bank, ai, ready, msi, names, lines, subs, extra, extraMs);
+    })
     .catch((err) => {
       $('#loading').hidden = true;
       const s = $('#soon');

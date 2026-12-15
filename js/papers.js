@@ -14,7 +14,9 @@
     physics: { label: 'Physics', notes: 'pages/', bank: true },
     chemistry: { label: 'Chemistry', notes: 'notes/chemistry/', bank: true },
     biology: { label: 'Biology', notes: 'notes/biology/', bank: true },
-    maths: { label: 'Maths', bank: true }
+    maths: { label: 'Maths', bank: true },
+    // IT: a question bank and past papers only, no study report.
+    it: { label: 'IT', bank: true, report: false, drive: false }
   };
   const RELEASES = 'https://ialprep.com/paper-pdf/';   // functions/paper-pdf (the PDFs are in Cloudflare R2)
   const SESSIONS = { Jan: 'January', Jun: 'May/June', Oct: 'October' };
@@ -80,7 +82,9 @@
     };
     if (s.bank) link(s.label + ' question bank', 'questions?s=' + subject);
     if (s.notes) link(s.label + ' notes', s.notes);
-    link(s.label + ' study report', 'report?s=' + subject);
+    if (s.report !== false) link(s.label + ' study report', 'report?s=' + subject);
+    // The Google Drive folder of every paper has no IT papers: its link is left out for IT.
+    if (s.drive === false && $('#drive-all')) $('#drive-all').hidden = true;
   }
 
   // On ialprep.com, and in a local preview (tools/serve.py copies its rules), a paper opens through
@@ -92,6 +96,9 @@
   // to its Drive page: an address without ".pdf", so download managers leave it to the browser.
   let drive = {};
   const url = (file) => {
+    // A list with "base" (IT: tools/papers/stage-it-papers.py) keeps its files at that address, in
+    // the extra bank, not behind /paper-pdf/.
+    if (data.base) return data.base + encodeURIComponent(file.file);
     const id = drive[data.tag + '/' + file.file];
     return id ? 'https://drive.google.com/file/d/' + id + '/view' : VIEW + data.tag + '/' + encodeURIComponent(file.file);
   };

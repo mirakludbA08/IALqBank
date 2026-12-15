@@ -13,6 +13,8 @@ import subprocess
 
 SITE = 'https://ialprep.com/'
 SUBJECTS = ['physics', 'chemistry', 'biology', 'maths']
+# Subjects with a question bank and past papers only: no study report, unit pages or notes.
+BANK_ONLY = ['it']
 
 
 def changed(path):
@@ -42,7 +44,7 @@ entries.append((url('videos.html'), max([d for d in (changed('videos.html'), cha
 for page, priority in (('questions.html', '0.9'), ('papers.html', '0.7'), ('report.html', '0.6')):
     # These pages draw their data from data/; a change there is a change to the page.
     data = {'questions.html': 'data/%s.json', 'papers.html': 'data/papers-%s.json', 'report.html': 'reports'}[page]
-    for s in SUBJECTS:
+    for s in SUBJECTS + ([] if page == 'report.html' else BANK_ONLY):
         dates = [d for d in (changed(page), changed(data % s if '%s' in data else data)) if d]
         entries.append((url(page, '?s=' + s), max(dates) if dates else None, priority))
 # The subject and unit pages (tools/build-unit-pages.py), written from the question bank and papers data.
