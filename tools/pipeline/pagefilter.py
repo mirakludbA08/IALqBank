@@ -35,6 +35,7 @@ FURNITURE = re.compile(
     r"|^END OF (PAPER|QUESTIONS)"
     r"|^\(\s*\d+\s*\)$"
     r"|^\*?(Extra|ADDITIONAL) (answer )?(space|page)"
+    r"|^\u00a9 UCLES|^\d{4}/\d{2}/[A-Z]/[A-Z]/\d{2}|^\[Turn over|^PMT$|^\[\d{1,2}\]$"   # Cambridge papers
     r"|^Q\d{1,2}$"                 # the examiner's box at the foot of a Maths answer page
     r"|^\d{1,2}\.$"                # a bare question number with nothing after it
     r"|^END$"

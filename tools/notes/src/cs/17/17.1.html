@@ -1,0 +1,156 @@
+<h2 class="section-title" id="sp-17-1"><span class="spec-badge"><small>Spec</small>17.1</span>Encryption, encryption protocols and digital certificates</h2>
+
+<div class="callout spec"><ul>
+<li>How encryption works: plain text, cipher text, public and private keys, symmetric and asymmetric cryptography.</li>
+<li>How keys send a private message to a person or organisation, and a verified message to the public.</li>
+<li>The purpose, benefits and drawbacks of quantum cryptography.</li>
+<li>The purpose of SSL/TLS, how it is used between client and server, and when to use it.</li>
+<li>How a digital certificate is acquired and how it is used to make digital signatures.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Encryption</strong> turns plain text into cipher text using a key. Decryption turns it back.</li>
+<li>Symmetric: one shared secret key. Asymmetric: a public and private key pair.</li>
+<li>Privacy: encrypt with the receiver's public key. Only their private key decrypts it.</li>
+<li>Digital signature: hash the message, then encrypt the digest with the sender's private key. This proves the sender and that the data was not changed.</li>
+<li>A digital certificate, issued by a certificate authority (CA), links a public key to an identity.</li>
+<li>TLS = handshake (agree keys, check the certificate) then record (encrypt the data).</li>
+</ul>
+
+<h3 class="sub-title">How encryption works</h3>
+<p class="explanation"><strong>Plain text</strong> is data in a readable form. <strong>Encryption</strong> scrambles plain text with an algorithm and a <strong>key</strong> to make <strong>cipher text</strong>, which cannot be understood. <strong>Decryption</strong> turns cipher text back into plain text with the right key. If someone intercepts the cipher text, they cannot read it without the key.</p>
+<p class="explanation">Reasons for encryption: only the intended receiver can read the message (confidentiality), it comes from the real source (authentic), it is unaltered (integrity) and the sender cannot deny sending it (non-repudiation).</p>
+
+<h3 class="sub-title">Symmetric key cryptography</h3>
+<p class="explanation">In <strong>symmetric key cryptography</strong> the same secret key encrypts and decrypts. Sender and receiver must both hold the key. It is fast and the key is short. The problem is sharing the key safely: anyone who gets the key can read everything.</p>
+<div class="runner" data-lang="python" data-title="Symmetric: one key both ways"><pre>def shift(text, key):
+    out = ""
+    for ch in text:
+        if ch.isalpha():
+            base = ord("A") if ch.isupper() else ord("a")
+            out += chr((ord(ch) - base + key) % 26 + base)
+        else:
+            out += ch
+    return out
+cipher = shift("Meet at noon", 3)
+print("Cipher text:", cipher)
+print("Plain text:", shift(cipher, -3))</pre></div>
+<p class="explanation">The shift of 3 is the key. Real encryption uses much stronger methods, but the idea of one shared key is the same.</p>
+
+<h3 class="sub-title">Asymmetric key cryptography</h3>
+<p class="explanation"><strong>Asymmetric key cryptography</strong> uses a matched pair of keys. The <strong>public key</strong> is published and anyone can have it. The <strong>private key</strong> is secret and known only to its owner. What one key encrypts, only the other key can decrypt. The private key cannot be worked out from the public key.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Symmetric</th><th>Asymmetric</th></tr></thead><tbody>
+<tr><td>Keys</td><td>One shared key</td><td>A key pair: public and private</td></tr>
+<tr><td>Key sharing</td><td>Risky: the key must be sent</td><td>Safe: the public key is meant to be shared</td></tr>
+<tr><td>Speed and key length</td><td>Faster, shorter keys</td><td>Slower, longer keys</td></tr>
+<tr><td>Security</td><td>Weaker if the key leaks</td><td>More secure</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Differences between symmetric and asymmetric": one shared key versus a public and private pair, key sharing risk, asymmetric is more secure but slower with longer keys. "Private key": a secret, unpublished key with a matching public key, which decrypts data encrypted with its public key.</p></div>
+
+<h3 class="sub-title">Sending a private message</h3>
+<p class="explanation">To send a private message to a person or organisation, encrypt with <strong>their public key</strong>. Only they hold the private key, so only they can decrypt it.</p>
+<ol>
+<li>The receiver (Sheila) makes a key pair and sends her public key to the sender (Fred).</li>
+<li>Fred encrypts the plain text with Sheila's public key. This gives cipher text.</li>
+<li>Fred sends the cipher text. Anyone who intercepts it cannot read it.</li>
+<li>Sheila decrypts it with her private key.</li>
+</ol>
+<figure class="diagram"><svg viewBox="0 0 720 200" role="img" aria-label="Fred encrypts plain text with Sheila's public key, sends cipher text, and Sheila decrypts it with her private key">
+<defs><marker id="arr-17-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="10" y="60" width="110" height="70" rx="6"/><text class="dg-text" x="65" y="92" text-anchor="middle">Plain text</text><text class="dg-small" x="65" y="112" text-anchor="middle">(Fred)</text>
+<line class="dg-line" x1="120" y1="95" x2="160" y2="95" marker-end="url(#arr-17-1-a)"/>
+<rect class="dg-fill" x="165" y="60" width="130" height="70" rx="6"/><text class="dg-small" x="230" y="88" text-anchor="middle">Encrypt with</text><text class="dg-small" x="230" y="108" text-anchor="middle">Sheila's public key</text>
+<line class="dg-line" x1="295" y1="95" x2="335" y2="95" marker-end="url(#arr-17-1-a)"/>
+<rect class="dg-accent" x="340" y="60" width="110" height="70" rx="6"/><text class="dg-text" x="395" y="92" text-anchor="middle">Cipher text</text><text class="dg-small" x="395" y="112" text-anchor="middle">sent over network</text>
+<line class="dg-line" x1="450" y1="95" x2="490" y2="95" marker-end="url(#arr-17-1-a)"/>
+<rect class="dg-fill" x="495" y="60" width="115" height="70" rx="6"/><text class="dg-small" x="552" y="88" text-anchor="middle">Decrypt with</text><text class="dg-small" x="552" y="108" text-anchor="middle">Sheila's private key</text>
+<line class="dg-line" x1="610" y1="95" x2="645" y2="95" marker-end="url(#arr-17-1-a)"/>
+<rect class="dg-box" x="648" y="60" width="66" height="70" rx="6"/><text class="dg-small" x="681" y="92" text-anchor="middle">Plain</text><text class="dg-small" x="681" y="112" text-anchor="middle">text</text>
+</svg><figcaption>Private message: encrypt with the receiver's public key, decrypt with the receiver's private key.</figcaption></figure>
+
+<h3 class="sub-title">Sending a verified message to the public</h3>
+<p class="explanation">To prove a message really came from you, use your <strong>own private key</strong>. Anyone can check it with your public key. Because only you hold the private key, it must have come from you. This is a digital signature (see below). It proves who sent it. It does not keep it secret, because anyone has your public key.</p>
+<div class="callout tip"><p>Remember: privacy uses the receiver's public key. Verification uses the sender's private key.</p></div>
+
+<h3 class="sub-title">Quantum cryptography</h3>
+<p class="explanation"><strong>Quantum cryptography</strong> uses the properties of photons (particles of light) and quantum mechanics to share encryption keys. Each photon carries one bit as a polarisation. Measuring a photon changes it. So if someone eavesdrops, the receiver sees errors and the sender and receiver know the key is not safe.</p>
+<p class="explanation"><strong>Purpose:</strong> virtually unbreakable, secure transmission of keys, and detection of eavesdropping. It also stays secure against future quantum computers.</p>
+<div class="table-wrap"><table><thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead><tbody>
+<tr><td>Security based on physics, not on hard sums</td><td>Expensive, specialist hardware and often dedicated fibre</td></tr>
+<tr><td>Eavesdropping is detected</td><td>Short range</td></tr>
+<tr><td>Key integrity is guaranteed, and keys can be longer</td><td>High error rates, polarisation may change in transit</td></tr>
+<tr><td></td><td>Cannot make digital signatures</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">SSL and TLS</h3>
+<p class="explanation"><strong>SSL</strong> (Secure Socket Layer) and its newer version <strong>TLS</strong> (Transport Layer Security) are protocols that secure communication over the internet. The padlock and <code>https</code> in a browser show it is in use.</p>
+<p class="explanation"><strong>Purpose:</strong> secure, private communication; encryption of data; authentication of the server (and sometimes the client); integrity of the data.</p>
+<p class="explanation">TLS has two main protocols:</p>
+<ul>
+<li><strong>Handshake protocol:</strong> sets up the connection, authenticates and agrees the encryption.</li>
+<li><strong>Record protocol:</strong> secures and authenticates the data exchanged.</li>
+</ul>
+<h3 class="sub-title">SSL/TLS in client-server communication</h3>
+<ol>
+<li>The client (browser) contacts the server and starts the handshake.</li>
+<li>The server sends its digital certificate, which holds its public key.</li>
+<li>The client checks the certificate against trusted CAs. If it is invalid, the connection is rejected.</li>
+<li>The client and server agree the algorithms to use.</li>
+<li>The client creates a session key, encrypts it with the server's public key and sends it.</li>
+<li>The server decrypts it with its private key. Both now hold the same symmetric session key.</li>
+<li>The record protocol encrypts all data with the session key.</li>
+</ol>
+<div class="callout tip"><p>Asymmetric encryption is used only to share the session key safely. Symmetric encryption does the bulk of the data because it is faster.</p></div>
+<h3 class="sub-title">When to use SSL/TLS</h3>
+<ul>
+<li>Online banking and shopping, when sending card details or passwords.</li>
+<li>Logging in, where session cookies must be protected.</li>
+<li>Any non-public data that must not be read or changed in transit: email, VPN, VoIP, medical or personal records.</li>
+</ul>
+<div class="callout ms"><p>"Explain how SSL/TLS is used when communication is initiated": client starts the handshake, server sends its certificate, client verifies it and gets the public key, algorithms and session keys are agreed, then a secure session starts.</p></div>
+
+<h3 class="sub-title">Digital certificates</h3>
+<p class="explanation">A <strong>digital certificate</strong> is an electronic document that proves the identity of a website, person or organisation and links it to a public key. It is issued by a <strong>Certificate Authority (CA)</strong>, a trusted organisation. It contains the owner's name (subject), the owner's public key, the issuing CA, a serial number, the valid dates and the hashing algorithm.</p>
+<h3 class="sub-title">How a certificate is acquired</h3>
+<ol>
+<li>The organisation creates a key pair and keeps the private key secret.</li>
+<li>It applies to a CA, sending its public key and proof of identity.</li>
+<li>The CA (through a registration authority) checks the identity.</li>
+<li>If it is satisfied, the CA creates the certificate with the public key and signs it. The CA issues it.</li>
+</ol>
+
+<h3 class="sub-title">Digital signatures</h3>
+<p class="explanation">A <strong>digital signature</strong> is an encrypted digest attached to a message. It shows who sent it (authenticity), that it was not altered (integrity) and that the sender cannot deny it (non-repudiation). It uses a <strong>hash</strong>: an algorithm that turns a message into a short fixed-size <strong>message digest</strong>. Any change to the message changes the digest.</p>
+<p class="explanation"><strong>Producing:</strong></p>
+<ol>
+<li>The sender hashes the message to make a digest.</li>
+<li>The sender encrypts the digest with the sender's private key. This is the signature.</li>
+<li>The message and signature are sent together.</li>
+</ol>
+<p class="explanation"><strong>Checking on receipt:</strong></p>
+<ol>
+<li>The receiver decrypts the signature with the sender's public key. This gives the original digest.</li>
+<li>The receiver hashes the message received.</li>
+<li>The receiver compares the two digests. If they match, the message is authentic and unaltered.</li>
+</ol>
+<p class="explanation"><strong>Role of the certificate:</strong> it gives the receiver the sender's public key, certified by a CA. So the receiver can trust that key belongs to the sender and use it to validate the signature.</p>
+<div class="derive" data-title="Checking a signature"><div class="step"><p>The receiver gets a message and signature. The digests do not match. What does this show?</p></div><div class="step"><p>The receiver decrypted the signature with the sender's public key and got digest X. They hashed the received message and got digest Y. X and Y differ.</p></div><div class="step"><p>The message was altered in transit, or the signature was not made with the sender's private key. The message cannot be trusted.</p><p class="why">A single changed character makes a completely different digest.</p></div></div>
+<div class="callout ms"><p>Digital signature questions (5 to 7 marks) credit: hash message to digest; encrypt digest with sender's private key; send both; receiver decrypts with sender's public key; re-hashes the received message; compares digests; a match means authentic and unaltered. Do not say "the message is encrypted with the private key" unless the question asks for it.</p></div>
+<div class="callout warn"><p>Certificate versus signature: a certificate is issued by a CA, contains the public key and stays the same. A signature is made for each message with the private key.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Fred wants to send Sheila a confidential file. Which key does he use to encrypt it?</p><div class="mcq-options"><button data-why="Fred's private key would let anyone with his public key read it, and it proves who sent it, not privacy.">Fred's private key</button><button data-why="Sheila's private key is secret. Fred does not have it.">Sheila's private key</button><button data-correct>Sheila's public key</button><button data-why="Fred's public key would be decrypted only by Fred's private key.">Fred's public key</button></div><p class="mcq-why">Only Sheila's private key can decrypt what her public key encrypted.</p></div>
+<div class="mcq"><p class="mcq-q">What is encrypted to make a digital signature?</p><div class="mcq-options"><button data-why="Encrypting the whole message is not required for a signature.">The whole message with the public key</button><button data-why="The digest is not encrypted with the receiver's key for a signature.">The digest with the receiver's public key</button><button data-why="The plain text is not what is signed.">The plain text with a session key</button><button data-correct>The message digest with the sender's private key</button></div><p class="mcq-why">The receiver decrypts it with the sender's public key and compares it with their own hash.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a drawback of quantum cryptography?</p><div class="mcq-options"><button data-why="Eavesdropping detection is a benefit.">It detects eavesdropping</button><button data-why="Keys can be longer, which is a benefit.">Keys can be longer</button><button data-why="Security based on physics is a benefit.">It relies on the laws of physics</button><button data-correct>Short range and costly specialist equipment</button></div><p class="mcq-why">Other drawbacks are high error rates and no digital signatures.</p></div>
+<div class="mcq"><p class="mcq-q">In the TLS handshake, why does the client check the server's certificate?</p><div class="mcq-options"><button data-why="Certificates do not store the data to be sent.">To get the data it has requested</button><button data-correct>To confirm the server's identity and obtain its public key</button><button data-why="The session key is made after the check.">To make the session key</button><button data-why="The record protocol, not the certificate, encrypts the data.">To encrypt the data</button></div><p class="mcq-why">A trusted CA has signed the certificate, so the public key can be trusted.</p></div>
+
+<!-- coverage: "how encryption works: public key, private key, plain text, cipher text, encryption" -> How encryption works (h3) -->
+<!-- coverage: "symmetric key cryptography and asymmetric key cryptography; how data is encrypted and decrypted" -> Symmetric key cryptography, Asymmetric key cryptography (h3) -->
+<!-- coverage: "how keys send a private message to an individual/organisation" -> Sending a private message (h3) -->
+<!-- coverage: "how keys send a verified message to the public" -> Sending a verified message to the public (h3) -->
+<!-- coverage: "purpose, benefits and drawbacks of quantum cryptography" -> Quantum cryptography (h3) -->
+<!-- coverage: "purpose of SSL/TLS" -> SSL and TLS (h3) -->
+<!-- coverage: "use of SSL/TLS in client-server communication" -> SSL/TLS in client-server communication (h3) -->
+<!-- coverage: "situations where SSL/TLS would be appropriate" -> When to use SSL/TLS (h3) -->
+<!-- coverage: "how a digital certificate is acquired" -> How a certificate is acquired (h3) -->
+<!-- coverage: "how a digital certificate is used to produce digital signatures" -> Digital signatures (h3) -->

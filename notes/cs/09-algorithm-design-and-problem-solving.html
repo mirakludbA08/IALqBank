@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithm design and problem-solving · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/09-algorithm-design-and-problem-solving">
+<meta name="description" content="Cambridge 9618 CS revision notes: abstraction, decomposition, algorithms, identifier tables, flowcharts, structured English, pseudocode and stepwise refinement.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Algorithm design and problem-solving · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Cambridge 9618 CS revision notes: abstraction, decomposition, algorithms, identifier tables, flowcharts, structured English, pseudocode and stepwise refinement.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/09-algorithm-design-and-problem-solving">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Algorithm design and problem-solving</h1>
+<p class="IntroductionText">This section is about how to plan a solution before you write any code. First you simplify the problem (abstraction) and split it into smaller parts (decomposition). Then you express the solution as an algorithm, using an identifier table, structured English, a flowchart or pseudocode, and refine it until it can be programmed. It is examined mainly in Paper 2, and the skills are used in every programming question.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-9-1"><span class="spec-badge"><small>Spec</small>9.1</span>Computational thinking skills</h2>
+
+<div class="callout spec"><ul>
+<li>Explain why abstraction is needed, what it is for, and what it gives you.</li>
+<li>Build an abstract model of a system, keeping only the essential details.</li>
+<li>Describe and use decomposition: split a problem into sub-problems, each of which becomes a program module (a procedure or a function).</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Abstraction</strong> means filtering out unnecessary detail and keeping only what is needed to solve the problem.</li>
+<li>Abstraction makes a problem simpler, so it is easier and quicker to design and solve.</li>
+<li><strong>Decomposition</strong> means breaking a problem into smaller sub-problems.</li>
+<li>Each sub-problem becomes a module: a procedure (does a job) or a function (returns a value).</li>
+<li>Always name the skill when asked, and always tie your answer to the scenario in the question.</li>
+</ul>
+
+<h3 class="sub-title">Abstraction</h3>
+<p class="explanation">A real problem has far more detail than a program can use. <strong>Abstraction</strong> is the process of removing the details that are not needed and keeping the essential ones. The result is an <strong>abstract model</strong> of the system.</p>
+<p class="explanation">A map of the London Underground is the classic example. It shows stations and lines. It leaves out real distances, streets and buildings, because a traveller does not need them to plan a journey.</p>
+
+<h3 class="sub-title">Why abstraction is needed, and its purpose</h3>
+<ul>
+<li><strong>Purpose:</strong> to filter out unnecessary information, so that only what is needed remains.</li>
+<li>The problem becomes simpler, so it is easier and quicker to design and solve.</li>
+<li>Less data has to be stored and processed, so the program can be smaller and faster.</li>
+<li>The model can be tailored to the user and to what they actually need.</li>
+<li>It stops the designer being distracted by detail that has no effect on the solution.</li>
+</ul>
+
+<h3 class="sub-title">Producing an abstract model</h3>
+<ol>
+<li>State exactly what the system must do.</li>
+<li>List all the details you could record about it.</li>
+<li>Keep an item only if the program needs it to do its job. Give a reason for each.</li>
+<li>Decide the operations (actions) the program must perform on the kept data.</li>
+</ol>
+
+<div class="derive" data-title="Abstract model of a library loan">
+<div class="step"><p>A school library program must record book loans so it can send overdue emails. Which data should the model keep?</p></div>
+<div class="step"><p>Keep: student ID (to know who has the book), student email (to send the reminder), book ID (to know which book), loan date and due date (to work out if it is overdue).</p></div>
+<div class="step"><p>Leave out: the student's home address, the colour of the book cover, the book's weight. None of them affects whether an email is sent.</p></div>
+<div class="step"><p>Operations needed: create a loan, return a book, find overdue loans, send an email.</p><p class="why">Every item kept has a use in the task. Every item left out has no use in the task. That is what "essential details only" means.</p></div>
+</div>
+
+<div class="callout ms"><p>Typical marks. "Explain abstraction": filtering out unnecessary information and keeping what is needed (1). "State an advantage": easier to design or solve (1). "Identify and justify three data items": each item must be sensible for the scenario and come with a reason, for example "email address, so the reminder can be sent". For "items not needed", give a reason too, for example "postal address, because the message is sent by email". Operations are actions, for example "create hire", "return car", "cancel hire", "process payment", "clear the loan".</p></div>
+
+<div class="callout warn"><p>A bare list of items gets no marks. "Name" on its own is not enough: say why the program needs it. Do not say abstraction "hides" everything: it removes what is not relevant to the task.</p></div>
+
+<h3 class="sub-title">Decomposition</h3>
+<p class="explanation"><strong>Decomposition</strong> is breaking a large problem down into smaller sub-problems. If a sub-problem is still too big, break it down again. Stop when each piece is simple enough to write as one module.</p>
+<p class="explanation">Each sub-problem becomes a <strong>program module</strong>, which is a self-contained part of the program. In 9618 a module is a <strong>procedure</strong> (carries out a task) or a <strong>function</strong> (returns one value). Each module is given a clear name, such as <code>GetStudentEmail</code>, <code>CreateEmail</code> or <code>SendEmail</code>.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Decomposition of an overdue email program into four modules">
+<defs><marker id="arr-9-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-accent" x="230" y="20" width="260" height="50" rx="4"/>
+<text class="dg-bold" x="360" y="50" text-anchor="middle">SendOverdueEmails</text>
+<line class="dg-line" x1="360" y1="70" x2="360" y2="100"/>
+<line class="dg-line" x1="95" y1="100" x2="625" y2="100"/>
+<line class="dg-line" x1="95" y1="100" x2="95" y2="130" marker-end="url(#arr-9-1-a)"/>
+<line class="dg-line" x1="275" y1="100" x2="275" y2="130" marker-end="url(#arr-9-1-a)"/>
+<line class="dg-line" x1="450" y1="100" x2="450" y2="130" marker-end="url(#arr-9-1-a)"/>
+<line class="dg-line" x1="625" y1="100" x2="625" y2="130" marker-end="url(#arr-9-1-a)"/>
+<rect class="dg-fill" x="10" y="130" width="170" height="50" rx="4"/>
+<text class="dg-text" x="95" y="160" text-anchor="middle">GetOverdueLoan</text>
+<rect class="dg-fill" x="190" y="130" width="170" height="50" rx="4"/>
+<text class="dg-text" x="275" y="160" text-anchor="middle">GetStudentEmail</text>
+<rect class="dg-fill" x="365" y="130" width="170" height="50" rx="4"/>
+<text class="dg-text" x="450" y="160" text-anchor="middle">CreateEmail</text>
+<rect class="dg-fill" x="540" y="130" width="170" height="50" rx="4"/>
+<text class="dg-text" x="625" y="160" text-anchor="middle">SendEmail</text>
+<text class="dg-small" x="360" y="220" text-anchor="middle">Each box is a module. A box can be split again if it is still too big.</text>
+</svg>
+<figcaption>A problem decomposed into four sub-problems. Each becomes a procedure or function.</figcaption></figure>
+
+<h3 class="sub-title">Benefits of decomposition</h3>
+<ul>
+<li>Easier to understand: each part is small, so the whole task is easier to follow.</li>
+<li>Easier to solve, design and program, because you deal with one part at a time.</li>
+<li>Easier to test, debug and maintain: a fault can be traced to one module.</li>
+<li>The work can be shared between different programmers or teams, and the parts solved separately.</li>
+<li>A module that is needed in several places can be written once and reused.</li>
+</ul>
+
+<div class="callout ms"><p>"Describe decomposition" (2 or 3 marks): breaking the problem into sub-problems or sub-tasks (1), which makes it easier to understand, solve, program or test (1), and which leads to modules, or to work being given to different people (1). If the question names a scenario, such as a stock control program, mention it: marks are capped if you do not.</p></div>
+
+<div class="callout tip"><p>"Identify three sub-modules and describe each use" earns one mark per module, for a sensible name plus what it does. Use verb names like <code>ScanCard</code> or <code>CalculateDiscount</code>, then add "this finds the points the customer has earned".</p></div>
+
+<div class="callout tip"><p>Do not confuse the two skills. Abstraction decides what to leave out. Decomposition decides how to split what is left. Splitting a problem into sub-tasks, and refining it in steps, is also called top-down design, stepwise refinement or modularisation (see 9.2).</p></div>
+
+<div class="mcq"><p class="mcq-q">A designer of a bus timetable app leaves out the colour of each bus. Which skill is this?</p><div class="mcq-options"><button data-why="Decomposition splits a problem into sub-problems. Nothing was split here.">Decomposition</button><button data-correct>Abstraction</button><button data-why="Iteration is repeating a set of instructions in a program.">Iteration</button><button data-why="Validation checks that data is reasonable when it is entered.">Validation</button></div><p class="mcq-why">The colour is not needed for the task, so it was filtered out. That is abstraction.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which is a benefit of decomposing a large problem?</p><div class="mcq-options"><button data-why="Decomposition does not remove the need to test.">The program no longer needs testing</button><button data-why="The detail is still there; it is split up, not removed.">Unnecessary detail is removed</button><button data-correct>Different programmers can work on different modules</button><button data-why="Decomposition does not change the processor's speed.">The processor runs faster</button></div><p class="mcq-why">Separate modules can be given to separate people, tested alone, and reused.</p></div>
+
+<div class="mcq"><p class="mcq-q">A program emails customers about offers. Which item is least needed in the model?</p><div class="mcq-options"><button data-why="The email address is needed to send the message.">Email address</button><button data-why="The name is needed to address the customer.">Customer name</button><button data-why="Contact preference decides whether to send an email at all.">Contact preference</button><button data-correct>Postal address</button></div><p class="mcq-why">The messages are emailed, so the postal address has no use in this task.</p></div>
+
+<div class="mcq"><p class="mcq-q">What does a module in a decomposed program become?</p><div class="mcq-options"><button data-why="A module is a part of a program, not a hardware device.">A hardware component</button><button data-why="A module is written in the program; it is not a database table.">A database table</button><button data-why="Comments are notes in the code; they do not carry out a task.">A comment</button><button data-correct>A procedure or a function</button></div><p class="mcq-why">Each sub-problem is written as a procedure (does a task) or a function (returns a value).</p></div>
+
+<h2 class="section-title" id="sp-9-2"><span class="spec-badge"><small>Spec</small>9.2</span>Algorithms</h2>
+
+<div class="callout spec"><ul>
+<li>Know what an algorithm is, and choose good identifier names and record them in an identifier table.</li>
+<li>Write pseudocode with input, process and output, using sequence, selection and iteration.</li>
+<li>Document an algorithm as structured English, a flowchart or pseudocode, and convert between them.</li>
+<li>Use stepwise refinement to reach steps that can be programmed.</li>
+<li>Use logic statements (Boolean expressions) to define parts of an algorithm.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>An <strong>algorithm</strong> is a solution to a problem, expressed as a sequence of defined steps.</li>
+<li>An identifier table lists each identifier with its data type, purpose and an example value.</li>
+<li>Every algorithm is built from sequence, selection and iteration, and does input, process and output.</li>
+<li>Flowchart symbols: terminator (oval), process (rectangle), input/output (parallelogram), decision (diamond).</li>
+<li>Stepwise refinement: keep adding detail until every step can be coded directly.</li>
+<li>A logic statement uses AND, OR and NOT and gives TRUE or FALSE.</li>
+</ul>
+
+<h3 class="sub-title">What an algorithm is</h3>
+<p class="explanation">An <strong>algorithm</strong> is a solution to a problem, expressed as a sequence of defined steps. "Defined" means each step is clear and exact, with no guessing needed. An algorithm is not tied to a language: it can be written as words, a diagram or pseudocode, and later turned into a program.</p>
+<div class="callout ms"><p>The exam asks for the term for "a sequence of steps that solves a problem" (answer: algorithm) and for a gap-fill definition. Each key word earns a mark: sequence, defined steps or instructions, solves a problem.</p></div>
+
+<h3 class="sub-title">Identifier names and the identifier table</h3>
+<p class="explanation">An <strong>identifier</strong> is the name of a variable, constant, array, procedure or function. A good identifier is meaningful, such as <code>TotalSales</code> not <code>x</code>. It has no spaces, starts with a letter and usually uses capital letters for each word, for example <code>StockCode</code>.</p>
+<p class="explanation">An <strong>identifier table</strong> lists every identifier the algorithm uses, so the data is planned before the code is written.</p>
+<div class="table-wrap"><table><thead><tr><th>Identifier</th><th>Data type</th><th>Purpose</th><th>Example value</th></tr></thead><tbody>
+<tr><td><code>StockCode</code></td><td>STRING</td><td>Identifies the item</td><td>"BK2043"</td></tr>
+<tr><td><code>Quantity</code></td><td>INTEGER</td><td>Number of items in stock</td><td>120</td></tr>
+<tr><td><code>UnitPrice</code></td><td>REAL</td><td>Price of one item</td><td>4.99</td></tr>
+<tr><td><code>DateReceived</code></td><td>DATE</td><td>Day the stock arrived</td><td>14/03/2025</td></tr>
+<tr><td><code>OnOrder</code></td><td>BOOLEAN</td><td>TRUE if more is on order</td><td>FALSE</td></tr>
+</tbody></table></div>
+<p class="explanation">The data types are INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE. Choose the type that fits the value: whole numbers INTEGER, numbers with a decimal part REAL, true/false BOOLEAN. Other useful columns are array size or string length, a constant's value, and scope (where the identifier can be used).</p>
+<div class="callout ms"><p>"Complete an identifier table": one mark per row for a suitable name and a matching data type. "State two further pieces of information besides names": any two of purpose, data type, array size or string length, example value, constant value, scope.</p></div>
+<div class="callout warn"><p>A name that does not match its type loses the mark. A telephone number is a STRING, not an INTEGER, because it can start with 0 and you do not do arithmetic on it.</p></div>
+
+<h3 class="sub-title">Input, process and output</h3>
+<p class="explanation">Every algorithm does three kinds of activity.</p>
+<div class="table-wrap"><table><thead><tr><th>Activity</th><th>Meaning</th><th>Pseudocode examples</th></tr></thead><tbody>
+<tr><td><strong>Input</strong></td><td>Data comes in</td><td><code>INPUT Num</code>, <code>READFILE "Data.txt", Line</code></td></tr>
+<tr><td><strong>Process</strong></td><td>Data is worked on</td><td><code>Total ← Total + Num</code>, <code>Root ← SQRT(Num)</code></td></tr>
+<tr><td><strong>Output</strong></td><td>Results go out</td><td><code>OUTPUT Total</code>, <code>WRITEFILE "Out.txt", Line</code></td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="pseudocode"><code>OUTPUT "Enter a number"      // output
+INPUT Num                    // input
+Square ← Num * Num           // process
+OUTPUT "Square is ", Square  // output</code></pre>
+<div class="callout ms"><p>In "tick input, process and/or output" tables, writing to a file (WRITEFILE) counts as output, reading from a file (READFILE) as input, and an assignment such as <code>X ← SQRT(Y)</code> as process.</p></div>
+
+<h3 class="sub-title">The three basic constructs</h3>
+<div class="table-wrap"><table><thead><tr><th>Construct</th><th>Meaning</th><th>Pseudocode</th></tr></thead><tbody>
+<tr><td><strong>Sequence</strong></td><td>Steps are carried out in order, one after another</td><td>statements on separate lines</td></tr>
+<tr><td><strong>Selection</strong></td><td>A condition chooses which steps run</td><td><code>IF ... THEN ... ELSE ... ENDIF</code>, <code>CASE OF ... ENDCASE</code></td></tr>
+<tr><td><strong>Iteration</strong> (repetition)</td><td>Steps are repeated</td><td><code>FOR ... NEXT</code>, <code>WHILE ... ENDWHILE</code>, <code>REPEAT ... UNTIL</code></td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>Assignment</strong> gives a value to a variable, using <code>←</code>. It is a statement inside a sequence.</p>
+<ul>
+<li><code>FOR</code> is a <strong>count-controlled</strong> loop: it runs a set number of times.</li>
+<li><code>WHILE</code> is a <strong>pre-condition</strong> loop: it tests first, so it may run zero times.</li>
+<li><code>REPEAT ... UNTIL</code> is a <strong>post-condition</strong> loop: it tests at the end, so it always runs at least once.</li>
+</ul>
+<pre class="code" data-lang="pseudocode"><code>INPUT Mark
+IF Mark &gt;= 50
+   THEN
+      OUTPUT "Pass"
+   ELSE
+      OUTPUT "Fail"
+ENDIF
+
+FOR Count ← 1 TO 5
+   OUTPUT Count
+NEXT Count</code></pre>
+<div class="callout ms"><p>"Name a construct other than selection and repetition": sequence (instructions carried out in a fixed order) or assignment (a value is given to a variable). One mark for the name, two for the description.</p></div>
+
+<div class="runner" data-lang="pseudocode" data-title="Largest value in an array (sequence, selection, iteration)"><pre>DECLARE Data : ARRAY[1:6] OF INTEGER
+DECLARE Max : INTEGER
+DECLARE Index : INTEGER
+Data[1] ← 14
+Data[2] ← 52
+Data[3] ← 7
+Data[4] ← 91
+Data[5] ← 33
+Data[6] ← 68
+Max ← Data[1]
+FOR Index ← 2 TO 6
+   IF Data[Index] &gt; Max
+      THEN
+         Max ← Data[Index]
+   ENDIF
+NEXT Index
+OUTPUT "Largest is " &amp; NUM_TO_STR(Max)</pre></div>
+
+<h3 class="sub-title">Three ways to document an algorithm</h3>
+<p class="explanation">A simple algorithm can be written as <strong>structured English</strong> (numbered steps in plain English using words like "repeat" and "if"), as a <strong>flowchart</strong> (a diagram) or as <strong>pseudocode</strong> (code-like text that follows the Cambridge pseudocode guide). Here is one algorithm, "add up numbers until 0 is entered", in all three forms.</p>
+<p class="explanation"><strong>Structured English</strong></p>
+<ol>
+<li>Set Total to 0.</li>
+<li>Input a number into Num.</li>
+<li>Repeat while Num is not 0:
+<ol><li>Add Num to Total.</li><li>Input a number into Num.</li></ol></li>
+<li>Output Total.</li>
+</ol>
+<p class="explanation"><strong>Pseudocode</strong></p>
+<pre class="code" data-lang="pseudocode"><code>Total ← 0
+INPUT Num
+WHILE Num &lt;&gt; 0
+   Total ← Total + Num
+   INPUT Num
+ENDWHILE
+OUTPUT Total</code></pre>
+<p class="explanation"><strong>Flowchart</strong></p>
+<figure class="diagram">
+<svg viewBox="0 0 720 360" role="img" aria-label="Flowchart that totals inputs until zero is entered">
+<defs><marker id="arr-9-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<ellipse class="dg-accent" cx="130" cy="27" rx="50" ry="17"/>
+<text class="dg-text" x="130" y="32" text-anchor="middle">START</text>
+<line class="dg-line" x1="130" y1="44" x2="130" y2="60" marker-end="url(#arr-9-2-a)"/>
+<rect class="dg-box" x="55" y="60" width="150" height="34"/>
+<text class="dg-text" x="130" y="82" text-anchor="middle">Total ← 0</text>
+<line class="dg-line" x1="130" y1="94" x2="130" y2="110" marker-end="url(#arr-9-2-a)"/>
+<polygon class="dg-fill" points="90,110 190,110 170,144 70,144"/>
+<text class="dg-text" x="130" y="132" text-anchor="middle">INPUT Num</text>
+<line class="dg-line" x1="130" y1="144" x2="130" y2="160" marker-end="url(#arr-9-2-a)"/>
+<polygon class="dg-box" points="130,160 215,195 130,230 45,195"/>
+<text class="dg-text" x="130" y="200" text-anchor="middle">Num = 0 ?</text>
+<line class="dg-line" x1="215" y1="195" x2="285" y2="195" marker-end="url(#arr-9-2-a)"/>
+<text class="dg-small" x="250" y="187" text-anchor="middle">Yes</text>
+<polygon class="dg-fill" points="310,178 430,178 410,212 290,212"/>
+<text class="dg-text" x="360" y="200" text-anchor="middle">OUTPUT Total</text>
+<line class="dg-line" x1="360" y1="212" x2="360" y2="240" marker-end="url(#arr-9-2-a)"/>
+<ellipse class="dg-accent" cx="360" cy="257" rx="50" ry="17"/>
+<text class="dg-text" x="360" y="262" text-anchor="middle">END</text>
+<line class="dg-line" x1="130" y1="230" x2="130" y2="260" marker-end="url(#arr-9-2-a)"/>
+<text class="dg-small" x="146" y="250" text-anchor="start">No</text>
+<rect class="dg-box" x="40" y="260" width="180" height="34"/>
+<text class="dg-text" x="130" y="282" text-anchor="middle">Total ← Total + Num</text>
+<path class="dg-line" d="M130,294 L130,325 L20,325 L20,127 L78,127" fill="none" marker-end="url(#arr-9-2-a)"/>
+</svg>
+<figcaption>The same algorithm as a flowchart. The line from the bottom goes back to the input, which makes the loop.</figcaption></figure>
+
+<h3 class="sub-title">Flowchart symbols</h3>
+<div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Use</th></tr></thead><tbody>
+<tr><td>Oval (terminator)</td><td>START and END</td></tr>
+<tr><td>Rectangle</td><td>A process: an assignment or calculation</td></tr>
+<tr><td>Parallelogram</td><td>Input or output</td></tr>
+<tr><td>Diamond</td><td>A decision: a question with two labelled exits, Yes and No (or TRUE and FALSE)</td></tr>
+<tr><td>Rectangle with double sides (subroutine)</td><td>A call to a procedure or function</td></tr>
+<tr><td>Arrow</td><td>The direction of flow</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Flowchart marks go to each area done correctly: initialisation, input in a parallelogram, the decision with both exits labelled, the update, the loop back, the final output. Always label Yes and No. Do not forget to initialise totals and counts.</p></div>
+
+<h3 class="sub-title">Converting between forms</h3>
+<p class="explanation">The three forms are the same algorithm, so you can convert between them.</p>
+<div class="table-wrap"><table><thead><tr><th>Flowchart</th><th>Pseudocode</th></tr></thead><tbody>
+<tr><td>Rectangle</td><td>An assignment, <code>Total ← 0</code></td></tr>
+<tr><td>Parallelogram</td><td><code>INPUT</code> or <code>OUTPUT</code></td></tr>
+<tr><td>Diamond, with a branch that does not return</td><td><code>IF ... THEN ... ELSE ... ENDIF</code></td></tr>
+<tr><td>Diamond at the top of a loop, test before the body</td><td><code>WHILE ... ENDWHILE</code></td></tr>
+<tr><td>Diamond at the end of a loop, test after the body</td><td><code>REPEAT ... UNTIL</code></td></tr>
+<tr><td>Counter set, tested, incremented, line back</td><td><code>FOR ... NEXT</code></td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Flowchart to pseudocode">
+<div class="step"><p>Convert the flowchart above to pseudocode.</p></div>
+<div class="step"><p>Follow the arrows from START. Rectangle then input: <code>Total ← 0</code> and <code>INPUT Num</code>.</p></div>
+<div class="step"><p>The diamond with a line back to the input is a loop. The loop continues when the answer is No, so the condition for continuing is <code>Num &lt;&gt; 0</code>: <code>WHILE Num &lt;&gt; 0</code>.</p></div>
+<div class="step"><p>The No branch holds the loop body: <code>Total ← Total + Num</code> and the input. The Yes branch leaves the loop: <code>OUTPUT Total</code> after <code>ENDWHILE</code>.</p><p class="why">Check: trace Num = 5, 3, 0. Total becomes 5, then 8, and 8 is output.</p></div>
+</div>
+<div class="derive" data-title="Pseudocode to flowchart">
+<div class="step"><p>Draw a flowchart for this: <code>FOR Index ← 1 TO 100</code> then <code>OUTPUT Data[Index]</code> then <code>NEXT Index</code>.</p></div>
+<div class="step"><p>START. Rectangle: <code>Index ← 1</code>.</p></div>
+<div class="step"><p>Diamond: <code>Index &gt; 100 ?</code>. Yes goes to END.</p></div>
+<div class="step"><p>No: parallelogram <code>OUTPUT Data[Index]</code>, then rectangle <code>Index ← Index + 1</code>, then an arrow back to the diamond.</p><p class="why">A FOR loop is initialise, test, body, increment, repeat. Each of those is a symbol.</p></div>
+</div>
+<div class="callout tip"><p>Structured English to pseudocode: one numbered step usually becomes one or a few statements. Words like "repeat 100 times" give <code>FOR</code>, "repeat until" gives <code>REPEAT UNTIL</code>, "while" gives <code>WHILE</code>, "if" gives <code>IF</code>. When going the other way, write each step in plain words without using pseudocode keywords if the question says "no pseudocode".</p></div>
+
+<h3 class="sub-title">Stepwise refinement</h3>
+<p class="explanation"><strong>Stepwise refinement</strong> (also called top-down design) is starting with a general description of the solution and repeatedly breaking each step into more detailed steps. You stop when every step is detailed enough to be programmed directly.</p>
+<div class="derive" data-title="Refine: total the numbers from 30 to 70">
+<div class="step"><p>Problem: input 100 numbers and output the total of those between 30 and 70 inclusive.</p></div>
+<div class="step"><p>Level 1: input the numbers, add the ones in range, output the total.</p></div>
+<div class="step"><p>Level 2: set Total to 0. Repeat 100 times. Input a number. If it is at least 30 and at most 70, add it to Total. After the loop, output Total.</p></div>
+<div class="step"><p>Level 3 (pseudocode): the steps are now direct code.</p><pre class="code" data-lang="pseudocode"><code>Total ← 0
+FOR Count ← 1 TO 100
+   INPUT Number
+   IF Number &gt;= 30 AND Number &lt;= 70
+      THEN
+         Total ← Total + Number
+   ENDIF
+NEXT Count
+OUTPUT Total</code></pre><p class="why">Each step was broken into smaller steps until nothing vague remained.</p></div>
+</div>
+<div class="runner" data-lang="pseudocode" data-title="Refined algorithm run on the numbers 1 to 100"><pre>DECLARE Total : INTEGER
+DECLARE Number : INTEGER
+Total ← 0
+FOR Number ← 1 TO 100
+   IF Number &gt;= 30 AND Number &lt;= 70
+      THEN
+         Total ← Total + Number
+   ENDIF
+NEXT Number
+OUTPUT Total</pre></div>
+<div class="callout ms"><p>"Describe stepwise refinement": increasing the detail, or breaking the task into smaller steps (1), until the steps can be directly coded (1). "Name the process" can also be answered as top-down design or modularisation. In refinement questions, the marks go to initialising a total, a loop with the right number of repeats, the test, the update and the output after the loop.</p></div>
+
+<h3 class="sub-title">Logic statements</h3>
+<p class="explanation">A <strong>logic statement</strong> (Boolean expression) is a condition that is TRUE or FALSE. It is made from comparisons (<code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>) joined by <code>AND</code>, <code>OR</code> and <code>NOT</code>. Logic statements define the conditions in IF statements and loops.</p>
+<div class="table-wrap"><table><thead><tr><th>Operator</th><th>Result is TRUE when</th></tr></thead><tbody>
+<tr><td><code>A AND B</code></td><td>both A and B are TRUE</td></tr>
+<tr><td><code>A OR B</code></td><td>at least one of A and B is TRUE</td></tr>
+<tr><td><code>NOT A</code></td><td>A is FALSE</td></tr>
+</tbody></table></div>
+<p class="explanation">The order of evaluation is brackets first, then NOT, then AND, then OR. A <strong>Boolean variable</strong> holds TRUE or FALSE. It is often used as a flag, for example <code>Found ← FALSE</code>, set to TRUE when the item is found, to end a loop.</p>
+<div class="derive" data-title="Evaluate a Boolean expression">
+<div class="step"><p>PumpOn = TRUE, PressureOK = FALSE, HiFlow = TRUE. Evaluate <code>PumpOn AND (PressureOK OR HiFlow)</code>.</p></div>
+<div class="step"><p>Brackets first: <code>FALSE OR TRUE</code> is TRUE.</p></div>
+<div class="step"><p>Then <code>TRUE AND TRUE</code> is TRUE.</p><p class="why">Now evaluate <code>NOT PressureOK AND NOT HiFlow</code>: TRUE AND FALSE is FALSE.</p></div>
+</div>
+<p class="explanation">Logic statements can also simplify code. Nested IF statements can be rewritten as separate IF statements, each with one combined condition.</p>
+<pre class="code" data-lang="pseudocode"><code>// Nested
+IF A THEN
+   IF B THEN
+      CALL Sub1
+   ELSE
+      CALL Sub2
+   ENDIF
+ENDIF
+
+// Separate, same meaning
+IF A AND B THEN CALL Sub1 ENDIF
+IF A AND NOT B THEN CALL Sub2 ENDIF</code></pre>
+<p class="explanation">A compound clause can often be shortened: <code>X = Y OR X &gt; Y</code> is just <code>X &gt;= Y</code>, and <code>NOT (X &gt; Y)</code> is <code>X &lt;= Y</code>.</p>
+<div class="callout ms"><p>Boolean evaluation tables give one mark for two rows correct and two for all. Nested IF questions give one mark per clause. A Boolean used as a flag to end a loop, or to record any two-valued state, is a standard "example use" answer.</p></div>
+<div class="callout warn"><p>Use the right data type: a flag must be BOOLEAN. Remember NOT binds more tightly than AND, so <code>NOT A AND B</code> means <code>(NOT A) AND B</code>.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which best defines an algorithm?</p><div class="mcq-options"><button data-why="That describes a program in a particular language, not an algorithm.">A program written in a high-level language</button><button data-correct>A solution to a problem expressed as a sequence of defined steps</button><button data-why="That is a data store, not a method of solving a problem.">A table of identifiers and data types</button><button data-why="A flowchart is one way to show an algorithm, not the definition.">A diagram that uses oval and diamond symbols</button></div><p class="mcq-why">An algorithm is the defined steps; flowcharts, structured English and pseudocode are ways to write it down.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which flowchart symbol shows a decision?</p><div class="mcq-options"><button data-why="A parallelogram shows input or output.">Parallelogram</button><button data-why="A rectangle shows a process such as an assignment.">Rectangle</button><button data-correct>Diamond</button><button data-why="An oval shows the start or end.">Oval</button></div><p class="mcq-why">A diamond holds a condition and has two exits labelled Yes and No.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which identifier and data type suit a value that is TRUE or FALSE?</p><div class="mcq-options"><button data-why="A STRING holds text, so it can be used but it is not suitable for a true/false value.">Flag : STRING</button><button data-why="An INTEGER holds whole numbers.">Flag : INTEGER</button><button data-why="REAL holds numbers with a decimal part.">Flag : REAL</button><button data-correct>Found : BOOLEAN</button></div><p class="mcq-why">A BOOLEAN holds only TRUE or FALSE, which is exactly what a flag needs.</p></div>
+
+<div class="mcq"><p class="mcq-q">A = TRUE, B = FALSE, C = TRUE. What is the value of <code>NOT B AND (A OR C)</code>?</p><div class="mcq-options"><button data-why="NOT B is TRUE and (A OR C) is TRUE, so the answer is not FALSE.">FALSE</button><button data-correct>TRUE</button><button data-why="A Boolean expression always gives TRUE or FALSE.">It cannot be worked out</button><button data-why="A Boolean expression gives TRUE or FALSE, not a number.">1</button></div><p class="mcq-why">NOT FALSE is TRUE. TRUE OR TRUE is TRUE. TRUE AND TRUE is TRUE.</p></div>
+
+<div class="mcq"><p class="mcq-q">What is stepwise refinement?</p><div class="mcq-options"><button data-why="That is debugging, not refinement.">Fixing errors one at a time</button><button data-why="That is testing with extra data, not refinement.">Running a program step by step</button><button data-correct>Breaking steps into more detail until they can be coded directly</button><button data-why="Removing unnecessary detail is abstraction.">Removing details that are not needed</button></div><p class="mcq-why">You start with the overall idea and add detail until each step is simple enough to program.</p></div>
+</div>
+</main>
+</body>
+</html>

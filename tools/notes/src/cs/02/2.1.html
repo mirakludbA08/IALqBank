@@ -1,0 +1,325 @@
+<h2 class="section-title" id="sp-2-1"><span class="spec-badge"><small>Spec</small>2.1</span>Networks including the internet</h2>
+
+<div class="callout spec"><p>You need to know why computers are networked and how the main network types differ (LAN, WAN, client-server, peer-to-peer, thin and thick client). You need the topologies (bus, star, mesh, hybrid), cloud computing, wired and wireless media, the hardware of a LAN and of the internet, the router, Ethernet with CSMA/CD, bit streaming, the difference between the WWW and the internet, IP addresses (IPv4, IPv6, subnetting, public, private, static, dynamic) and how URLs and DNS find a web page.</p></div>
+
+<ul class="key-concepts">
+<li>A LAN covers a small area and its cables belong to the owner. A WAN covers a large area and uses links owned by others.</li>
+<li>Client-server has a central server that serves many clients. Peer-to-peer has equal computers that share with each other.</li>
+<li>In a star network every device connects to a central switch, so one broken cable affects only one device.</li>
+<li>A router forwards packets between networks, using the destination IP address and a routing table.</li>
+<li>CSMA/CD: listen first, send if the channel is free, and if a collision happens, stop and retry after a random wait.</li>
+<li>The internet is the global network. The WWW is one service that runs on it.</li>
+<li>DNS turns a domain name into the IP address of the web server.</li>
+</ul>
+
+<h3 class="sub-title">Purpose and benefits of networking</h3>
+<p class="explanation">A <strong>network</strong> is two or more computers joined so they can exchange data. Networking devices are the hardware that makes the joining possible (switches, routers and so on, covered below).</p>
+<ul>
+<li>Users can share files and data.</li>
+<li>Users can share hardware, such as printers, and software, such as one licensed program.</li>
+<li>Administrators can manage everything centrally: backups, security, updates and user accounts.</li>
+<li>Users can communicate (email, messaging) and log in from any computer.</li>
+</ul>
+<p>The drawbacks are the cost of the equipment, the risk of hacking and malware spreading from one computer to all, and the fact that a failure of the network or server stops many users at once.</p>
+<p>Computers on a network have different <strong>roles</strong>. A <strong>server</strong> provides a service (files, web pages, printing, email). A <strong>client</strong> asks for the service. In a peer-to-peer network each computer can be both. A large network can also be split into smaller <strong>subnetworks</strong> (subnets), each with its own range of addresses. This is explained under IP addresses.</p>
+
+<h3 class="sub-title">LAN and WAN</h3>
+<p class="explanation">A <strong>LAN</strong> (local area network) covers a small geographical area, such as one building or site. A <strong>WAN</strong> (wide area network) covers a large area, such as a country or the world. The internet is the biggest WAN.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>LAN</th><th>WAN</th></tr></thead>
+<tbody>
+<tr><td>Area</td><td>Small (one building or site)</td><td>Large (cities, countries)</td></tr>
+<tr><td>Ownership of cables and equipment</td><td>Owned and controlled by the organisation</td><td>Uses infrastructure owned by others, such as telephone companies, often leased or public</td></tr>
+<tr><td>Hardware</td><td>Dedicated to the organisation</td><td>May use non-dedicated, shared hardware</td></tr>
+<tr><td>Links</td><td>Mostly cables, or Wi-Fi</td><td>Fibre, satellite, microwave and others</td></tr>
+<tr><td>Data rate</td><td>Usually higher</td><td>Usually lower and less reliable</td></tr>
+<tr><td>Security</td><td>Easier to control</td><td>Harder to control, more exposed</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Mark schemes for "differences between a LAN and a WAN" credit: geographical area, ownership of the infrastructure, dedicated or non-dedicated hardware, and transfer rate. Always compare both networks in each point.</p></div>
+
+<h3 class="sub-title">Client-server and peer-to-peer models</h3>
+<p class="explanation">In a <strong>client-server</strong> network, a central server stores data and runs services. Each <strong>client</strong> sends a request over the network. The server processes it and sends back a response. A bank shows this well: the bank's server holds the accounts and checks every request. The customer's device is the client. It sends the request and displays the result. A browser-based multiplayer game is also client-server: the server stores player data and updates the game, and each player's browser is a client.</p>
+<p class="explanation">In a <strong>peer-to-peer</strong> (P2P) network, every computer has equal status. Each one shares its own files or resources directly with the others, and each looks after its own security. There is no central server.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Client-server</td><td>Central backup and security. Easy to manage users and to add clients. Files are stored in one place, so they stay consistent. The server is always on.</td><td>Expensive (server, specialist staff). If the server fails, all clients lose the service. Many requests can slow the server. Needs network and server upkeep.</td></tr>
+<tr><td>Peer-to-peer</td><td>Cheap and simple to set up. No server needed. No single point of failure for the whole network. Good for a few users.</td><td>Weak security, as each computer manages its own. No central backup. Files can become inconsistent. A shared file is unavailable if that computer is off. Slower when others use your computer.</td></tr>
+</tbody></table></div>
+<p><strong>Justifying a model.</strong> Choose client-server for a school, bank or company with many users, sensitive data and a need for central control. Choose peer-to-peer for a small home or small office of a few users who just share files and a printer, where cost matters and security is not critical.</p>
+<div class="callout ms"><p>For peer-to-peer, the mark scheme credits: computers of equal status, each shares resources or data, each has its own security. Drawbacks need an expansion, for example "weak security, because each computer manages its own".</p></div>
+
+<h3 class="sub-title">Thin client and thick client</h3>
+<p class="explanation">A <strong>thin client</strong> relies on a server to do most of the processing and to store the data. It has few local resources. A <strong>thick client</strong> (fat client) does most of the processing and stores data on its own, using the server only for some tasks.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Thin client</th><th>Thick client</th></tr></thead>
+<tbody>
+<tr><td>Processing</td><td>Minimal, done on the server</td><td>Most done locally</td></tr>
+<tr><td>Storage</td><td>Little or none; data and programs on the server</td><td>Own hard drive with programs and data</td></tr>
+<tr><td>Hardware</td><td>Cheaper, simple, low power</td><td>More powerful, more expensive</td></tr>
+<tr><td>Network</td><td>Cannot work without the server and network</td><td>Can work offline</td></tr>
+<tr><td>Management</td><td>Easy to update and secure centrally</td><td>Each machine needs updating</td></tr>
+</tbody></table></div>
+<div class="callout example"><p>An exam marking system can use thin clients: the scripts stay on the server, so no data is stored on the examiner's computer, and a lost device leaks nothing. A video editor needs a thick client, as it needs local processing power and works without a constant network.</p></div>
+
+<h3 class="sub-title">Topologies</h3>
+<p class="explanation">A <strong>topology</strong> is the layout of the devices (nodes) and links in a network. Data is sent in <strong>packets</strong>, each with a source and destination address.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="Bus, star and mesh topologies">
+<text class="dg-bold" x="120" y="22" text-anchor="middle">Bus</text>
+<text class="dg-bold" x="360" y="22" text-anchor="middle">Star</text>
+<text class="dg-bold" x="600" y="22" text-anchor="middle">Mesh</text>
+<line class="dg-line" x1="20" y1="170" x2="220" y2="170"/>
+<rect class="dg-accent" x="14" y="158" width="8" height="24"/>
+<rect class="dg-accent" x="218" y="158" width="8" height="24"/>
+<line class="dg-line" x1="55" y1="90" x2="55" y2="170"/>
+<line class="dg-line" x1="120" y1="90" x2="120" y2="170"/>
+<line class="dg-line" x1="185" y1="90" x2="185" y2="170"/>
+<rect class="dg-box" x="30" y="60" width="50" height="30"/>
+<rect class="dg-box" x="95" y="60" width="50" height="30"/>
+<rect class="dg-box" x="160" y="60" width="50" height="30"/>
+<text class="dg-text" x="55" y="80" text-anchor="middle">PC</text>
+<text class="dg-text" x="120" y="80" text-anchor="middle">PC</text>
+<text class="dg-text" x="185" y="80" text-anchor="middle">PC</text>
+<text class="dg-small" x="120" y="205" text-anchor="middle">Backbone (single cable)</text>
+<text class="dg-small" x="120" y="225" text-anchor="middle">Terminator at each end</text>
+<line class="dg-line" x1="360" y1="70" x2="360" y2="135"/>
+<line class="dg-line" x1="305" y1="152" x2="320" y2="152"/>
+<line class="dg-line" x1="400" y1="152" x2="415" y2="152"/>
+<line class="dg-line" x1="360" y1="169" x2="360" y2="220"/>
+<rect class="dg-fill" x="320" y="135" width="80" height="34"/>
+<text class="dg-text" x="360" y="157" text-anchor="middle">Switch</text>
+<rect class="dg-box" x="335" y="40" width="50" height="30"/>
+<rect class="dg-box" x="255" y="137" width="50" height="30"/>
+<rect class="dg-box" x="415" y="137" width="50" height="30"/>
+<rect class="dg-box" x="335" y="220" width="50" height="30"/>
+<text class="dg-text" x="360" y="60" text-anchor="middle">PC</text>
+<text class="dg-text" x="280" y="157" text-anchor="middle">PC</text>
+<text class="dg-text" x="440" y="157" text-anchor="middle">PC</text>
+<text class="dg-text" x="360" y="240" text-anchor="middle">PC</text>
+<line class="dg-line" x1="558" y1="70" x2="642" y2="70"/>
+<line class="dg-line" x1="558" y1="210" x2="642" y2="210"/>
+<line class="dg-line" x1="540" y1="88" x2="540" y2="192"/>
+<line class="dg-line" x1="660" y1="88" x2="660" y2="192"/>
+<line class="dg-line" x1="552" y1="84" x2="648" y2="196"/>
+<line class="dg-line" x1="648" y1="84" x2="552" y2="196"/>
+<circle class="dg-fill" cx="540" cy="70" r="18"/>
+<circle class="dg-fill" cx="660" cy="70" r="18"/>
+<circle class="dg-fill" cx="540" cy="210" r="18"/>
+<circle class="dg-fill" cx="660" cy="210" r="18"/>
+<text class="dg-text" x="540" y="75" text-anchor="middle">PC</text>
+<text class="dg-text" x="660" y="75" text-anchor="middle">PC</text>
+<text class="dg-text" x="540" y="215" text-anchor="middle">PC</text>
+<text class="dg-text" x="660" y="215" text-anchor="middle">PC</text>
+</svg>
+<figcaption>Bus (one shared backbone with terminators), star (every device linked to a central switch) and mesh (devices linked to several others).</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Topology</th><th>How packets travel between two hosts</th><th>Advantages</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td><strong>Bus</strong>: all nodes on one shared cable (the backbone), with a terminator at each end</td><td>The sender puts the packet on the backbone. Every node sees it and checks the destination address. Only the right one accepts it. Terminators stop the signal bouncing back. Data travels one way at a time (half duplex).</td><td>Cheap, little cable, easy to extend a small network.</td><td>Collisions as traffic grows (so CSMA/CD is used). A break in the backbone stops the network. Slow when busy. Less secure, as every node sees all packets.</td></tr>
+<tr><td><strong>Star</strong>: every node has its own cable to a central switch (or router)</td><td>The sender sends the packet to the switch. The switch reads the destination address and forwards it only to that device.</td><td>One faulty cable affects only one device. Easy to add nodes. Few collisions. Better security and speed.</td><td>More cable. If the central switch fails, the whole network fails. Cost of the switch.</td></tr>
+<tr><td><strong>Mesh</strong>: each node is connected to at least one other, often to several. In a full mesh every node links to every other.</td><td>The packet goes directly to the destination if linked, or is passed on by other nodes (which relay it). There are several possible routes.</td><td>Alternative routes, so very reliable. Few collisions. Easy to add nodes. More secure than a bus.</td><td>Expensive and complex, with a lot of cabling or links. Hard to set up and manage.</td></tr>
+<tr><td><strong>Hybrid</strong>: a mix of two or more topologies</td><td>Follows the rules of each part. For example, two stars joined by a bus: the packet goes to its own switch, along the backbone to the other switch, and on to the destination.</td><td>Fits the needs of each part of a large organisation. Flexible and can grow.</td><td>More complex and expensive to design and maintain.</td></tr>
+</tbody></table></div>
+<p><strong>Justifying a topology.</strong> A bus suits a very small, cheap network. A star suits most offices and schools, as it is reliable and easy to manage. A mesh suits places where the network must not fail, such as the internet backbone, or a wireless network. A hybrid suits a large organisation with several buildings or departments, such as a campus of star LANs joined by a backbone.</p>
+<div class="callout ms"><p>Bus questions credit a labelled diagram (backbone, terminators, nodes) and "single cable, terminators at each end, half duplex". Star answers credit "all devices connected only to the central switch" and "the switch checks the address and forwards only to the destination". Mesh: "multiple routes" and "nodes relay packets".</p></div>
+<div class="callout warn"><p>In a star diagram, devices must connect only to the central device and not to each other. Extra links make it a different topology and lose the mark.</p></div>
+
+<h3 class="sub-title">Cloud computing</h3>
+<p class="explanation"><strong>Cloud computing</strong> means accessing services, files or software that are stored on remote servers, over the internet, instead of on your own computer. Examples are online storage, web email and online word processors.</p>
+<ul>
+<li>A <strong>public cloud</strong> is owned by a third-party provider. It is open to anyone over the internet, and its hardware is shared by many customers.</li>
+<li>A <strong>private cloud</strong> is dedicated to one organisation or a select group of users. Its services run on a remote server (or in the organisation's own data centre) and are available only to that organisation.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Cloud computing</td><td>Access from anywhere on any device. Provider does the backup. Easy to expand storage and to share files. Small amounts may be free. No need to buy and maintain your own servers.</td><td>Needs an internet connection. Less control of security and backup. Upload and download can be slow. Costs build up over time (subscriptions). Data is held by a third party.</td></tr>
+<tr><td>Private cloud over public cloud</td><td>Greater control over security, privacy and backup. No reliance on a third party. Storage can be tailored to the organisation.</td><td>The organisation pays for and manages the hardware. More expensive to set up.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Compared with a server on the company's own LAN, public cloud drawbacks are: loss of control, dependence on the internet, and recurring costs. Each needs one expanding sentence for its mark. Security measures are a firewall (filters traffic by rules), encryption (intercepted data is unreadable) and passwords (restrict access).</p></div>
+
+<h3 class="sub-title">Wired and wireless networks</h3>
+<p class="explanation">A <strong>wired</strong> network uses cables. A <strong>wireless</strong> network uses radio waves or other electromagnetic waves.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Wired</th><th>Wireless</th></tr></thead>
+<tbody>
+<tr><td>Mobility</td><td>Devices tied to a cable</td><td>Devices can move around</td></tr>
+<tr><td>Setup</td><td>Cables to install, more hardware</td><td>Less hardware, easy to add devices</td></tr>
+<tr><td>Speed and reliability</td><td>Usually faster and more stable</td><td>Slower, affected by walls and interference</td></tr>
+<tr><td>Security</td><td>Must be physically connected, so safer</td><td>Signals can be intercepted, so needs encryption</td></tr>
+<tr><td>Range</td><td>Limited by cable length</td><td>Limited by signal strength</td></tr>
+</tbody></table></div>
+<p>The implications: choose wireless for mobility and easy expansion, but accept lower speed and more security work. Choose wired where speed, reliability and security matter most.</p>
+<h3 class="sub-title">Transmission media</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Medium</th><th>Characteristics</th></tr></thead>
+<tbody>
+<tr><td><strong>Copper cable</strong> (twisted pair, coaxial)</td><td>Carries data as electrical signals. Cheap and easy to install. The signal weakens over distance (about 100 m for Ethernet) and is affected by electrical interference. Lower bandwidth than fibre. Can be tapped.</td></tr>
+<tr><td><strong>Fibre-optic cable</strong></td><td>Carries data as pulses of light through glass or plastic. Very high bandwidth, very fast. Works over long distances, with little attenuation and no electrical interference. Hard to tap, so more secure. More expensive and more fragile, and harder to install.</td></tr>
+<tr><td><strong>Radio waves</strong> (including Wi-Fi)</td><td>Electromagnetic waves sent in all directions. They pass through walls. Wi-Fi uses the 2.4 GHz and 5 GHz bands over short range. Lower speed, affected by interference and obstacles, and needs encryption.</td></tr>
+<tr><td><strong>Microwaves</strong></td><td>Higher frequency than radio. Sent in a narrow beam between two towers that must see each other (line of sight). High bandwidth, no cables to lay, and good over land and water. Weather and obstacles affect them.</td></tr>
+<tr><td><strong>Satellite</strong></td><td>Signal goes up to a satellite and back down. Covers very large areas and remote places. Not fixed to a location. Costly, high latency (delay) because of the distance, affected by weather, and needs line of sight.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Differences between fibre and copper" credits: light versus electrical signals, higher bandwidth, less interference, longer distance, harder to hack, and more fragile. Satellite compared with copper: advantage is that it is not fixed, or reaches remote areas. Disadvantages are high latency, cost, weather and slower speed.</p></div>
+
+<h3 class="sub-title">Hardware that supports a LAN</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Device</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><strong>Switch</strong></td><td>Joins devices in a star LAN. It reads the destination MAC address of each frame and forwards it only to that device. (A hub would send it to every device.)</td></tr>
+<tr><td><strong>Server</strong></td><td>A computer that provides services to the other computers: file storage, printing, email, web pages, user accounts.</td></tr>
+<tr><td><strong>Network Interface Card (NIC)</strong></td><td>Circuit board in a computer that lets it connect to a wired network. It has a unique MAC address.</td></tr>
+<tr><td><strong>Wireless Network Interface Card (WNIC)</strong></td><td>Lets a computer connect to a wireless network. It has a MAC address and uses radio to talk to the access point.</td></tr>
+<tr><td><strong>Wireless Access Point (WAP)</strong></td><td>Lets wireless devices join the wired LAN using Wi-Fi (radio waves). It is cabled to a switch or router.</td></tr>
+<tr><td><strong>Cables</strong></td><td>The links: copper (twisted pair or coaxial) or fibre-optic, joining devices to the switch or backbone.</td></tr>
+<tr><td><strong>Bridge</strong></td><td>Connects two LANs, or two segments of one LAN, that use the same protocol. It passes on only the traffic meant for the other side, which cuts congestion.</td></tr>
+<tr><td><strong>Repeater</strong></td><td>Receives a weakened signal, regenerates (amplifies and cleans) it and sends it on, so it can travel further along a cable or wireless link.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">The router</h3>
+<p class="explanation">A <strong>router</strong> connects different networks, for example a LAN to the internet. It receives packets, reads the destination IP address, looks it up in its <strong>routing table</strong> and forwards the packet towards its destination, along the best route it finds.</p>
+<ul>
+<li>It joins the LAN to the internet and the ISP, so it is often the gateway of the LAN.</li>
+<li>It assigns private IP addresses to devices on the LAN and uses NAT (network address translation) to share one public IP address.</li>
+<li>It often includes a firewall and acts as the connection for a switch and a wireless access point in home equipment.</li>
+</ul>
+<div class="callout ms"><p>"Describe the function of a router" credits: receives packets, examines the destination IP address, uses the routing table, forwards towards the destination, finds the best route, NAT or firewall. Three correct points get three marks.</p></div>
+<div class="callout warn"><p>A switch works inside one network using MAC addresses. A router works between networks using IP addresses. Do not swap them.</p></div>
+
+<h3 class="sub-title">Ethernet and CSMA/CD</h3>
+<p class="explanation"><strong>Ethernet</strong> is the standard for wired LANs. Data is sent in <strong>frames</strong>. Each frame carries the MAC addresses of the source and the destination. Ethernet was designed for a shared cable (a bus), where only one device can send at a time. If two send together, their signals <strong>collide</strong> and the data is corrupted.</p>
+<p><strong>CSMA/CD</strong> (Carrier Sense Multiple Access with Collision Detection) controls this:</p>
+<ol>
+<li>The device listens to the cable (carrier sense) to see if it is in use.</li>
+<li>If it is busy, the device waits. If it is free, the device starts sending.</li>
+<li>While sending, it keeps listening. If it detects a collision, it stops and sends a short jam signal so all devices know.</li>
+<li>Each device that was sending waits a random time, then goes back to step 1 and tries again.</li>
+</ol>
+<p>Listening first <strong>avoids</strong> most collisions. Detecting the rest and resending after a random wait <strong>handles</strong> the ones that still happen. Different random waits stop the same two devices colliding again. A star network with a switch gives each device its own cable, so collisions are rare.</p>
+<div class="callout ms"><p>Marks for CSMA/CD: check if the channel is busy before sending, wait if busy, collision detected so abort or send a jam signal, both wait a random time and retry. For Ethernet on a bus the marks are: cable-based, MAC addresses identify source and destination, data in frames, shared cable, CSMA/CD.</p></div>
+
+<h3 class="sub-title">Bit streaming</h3>
+<p class="explanation"><strong>Bit streaming</strong> is a continuous, ordered flow of bits sent over a network, so that a video or sound can be played while it is still arriving, without first downloading the whole file.</p>
+<ol>
+<li>The media is sent to a media server, which stores it (or relays it).</li>
+<li>The server sends a continuous stream of bits to the user.</li>
+<li>The user's device stores the arriving bits in a <strong>buffer</strong>, which smooths out differences in the speed of arrival.</li>
+<li>The player plays from the buffer.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Real-time streaming</th><th>On-demand streaming</th></tr></thead>
+<tbody>
+<tr><td>Source</td><td>A live event, captured and sent as it happens</td><td>Pre-recorded file stored on a server</td></tr>
+<tr><td>Control</td><td>Cannot usually be paused or replayed</td><td>User can pause, rewind and replay</td></tr>
+<tr><td>Delivery</td><td>Continuous, small delay</td><td>Sent in blocks as the user requests</td></tr>
+<tr><td>Example</td><td>Live sports or a webcast</td><td>A film on a streaming service</td></tr>
+</tbody></table></div>
+<p><strong>Bit rate</strong> is the number of bits per second the media needs. <strong>Broadband speed</strong> is how many bits per second the connection can deliver. If the broadband speed is lower than the bit rate, the buffer empties and playback pauses or stutters. Higher quality (higher resolution) needs a higher bit rate, so it needs faster broadband.</p>
+<div class="callout ms"><p>"Explain real-time bit streaming": a continuous series of bits, uploaded to a media server, downloaded by users into a buffer that smooths speed differences, and viewed from the buffer.</p></div>
+
+<h3 class="sub-title">The World Wide Web and the internet</h3>
+<p class="explanation">The <strong>internet</strong> is the global network of networks: the hardware, cables and protocols that connect computers around the world. The <strong>World Wide Web (WWW)</strong> is a collection of web pages and other resources, found by URLs and sent using HTTP/HTTPS, that are viewed with a browser. The web is one service that runs on the internet. Email and file transfer are other services that use the internet but are not the web.</p>
+<div class="callout tip"><p>Think of the internet as the roads and the web as one kind of traffic on them.</p></div>
+
+<h3 class="sub-title">Hardware that supports the internet</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><strong>Modem</strong> (modulator-demodulator)</td><td>Converts the computer's digital data to analogue signals for a telephone line, and converts incoming analogue signals back to digital.</td></tr>
+<tr><td><strong>PSTN</strong> (Public Switched Telephone Network)</td><td>The worldwide public telephone network. It can carry data from a modem over ordinary phone lines.</td></tr>
+<tr><td><strong>Dedicated line</strong></td><td>A permanent, private connection leased from a provider. It gives a direct, faster and more reliable link, but costs more.</td></tr>
+<tr><td><strong>Cell phone network</strong></td><td>The area is split into cells, each with a tower (base station) with antennas. A phone talks to the tower by low-power radio. Many devices can use one tower, and the call or data passes between cells as the user moves.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"How is data transmitted using the cell phone network": cells with towers or antennas, wireless low-power radio between phone and tower, and multiple devices per tower.</p></div>
+
+<h3 class="sub-title">IP addresses</h3>
+<p class="explanation">An <strong>IP address</strong> identifies a device on a network, so packets can be sent to the right place. Each packet carries the source and destination IP addresses. The address is given to the device's network connection: a device with two connections has two addresses.</p>
+<h3 class="sub-title">IPv4 and IPv6</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>IPv4</th><th>IPv6</th></tr></thead>
+<tbody>
+<tr><td>Length</td><td>32 bits</td><td>128 bits</td></tr>
+<tr><td>Groups</td><td>4 groups of 8 bits</td><td>8 groups of 16 bits</td></tr>
+<tr><td>Written as</td><td>Denary, separated by dots, each 0 to 255: <code>192.168.3.2</code></td><td>Hexadecimal, 4 digits per group, separated by colons: <code>2001:0DB8:0000:0000:0000:0000:0000:0001</code></td></tr>
+<tr><td>Shortening</td><td>None</td><td>Leading zeros can be dropped. One run of all-zero groups can be replaced by <code>::</code> (once only): <code>2001:DB8::1</code></td></tr>
+<tr><td>Number of addresses</td><td>About 4.3 billion, now running out</td><td>Enough for every device for the foreseeable future</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain why 192.168.3.2 is not an IPv6 address": only four groups, dotted notation instead of colons, and 32 bits rather than 128.</p></div>
+
+<h3 class="sub-title">Subnetting</h3>
+<p class="explanation"><strong>Subnetting</strong> divides one network into smaller networks called <strong>subnets</strong>. An IP address has a <strong>network part</strong> (which subnet) and a <strong>host part</strong> (which device on it). The <strong>subnet mask</strong> shows the split: where the mask has 1s, the bits are the network part. Doing a bitwise AND of the address and the mask gives the network address.</p>
+<div class="derive" data-title="Find the network and host of 192.168.1.200 with mask 255.255.255.192">
+<div class="step"><p>Write the last byte of the address and the mask in binary. 200 = 11001000. 192 = 11000000. The first three bytes of the mask are 255, so they are unchanged.</p></div>
+<div class="step"><p>AND the last bytes: 11001000 AND 11000000 = 11000000 = 192.</p></div>
+<div class="step"><p>Network address: 192.168.1.192. Host part: the bits not covered by the mask, 001000 = 8.</p><p class="why">The mask keeps the first 26 bits as the network part (255.255.255.192). Devices with the same network address are on the same subnet.</p></div>
+</div>
+<div class="cs-widget" data-widget="ip"></div>
+<p><strong>Benefits of subnetting:</strong></p>
+<ul>
+<li>Less network traffic and congestion, as broadcasts and traffic stay inside their own subnet.</li>
+<li>Better security, as subnets can be separated and traffic between them controlled.</li>
+<li>Easier management and maintenance, as problems can be traced to one subnet and each department can be managed separately.</li>
+<li>Easier expansion of the network.</li>
+</ul>
+
+<h3 class="sub-title">Public and private IP addresses</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Public IP address</th><th>Private IP address</th></tr></thead>
+<tbody>
+<tr><td>Allocated by</td><td>The ISP</td><td>The router, inside the LAN</td></tr>
+<tr><td>Unique</td><td>Unique across the whole internet</td><td>Unique only inside its own LAN; the same ranges are reused in many LANs (such as 192.168.x.x, 10.x.x.x)</td></tr>
+<tr><td>Visible to</td><td>The whole internet</td><td>Known only inside the LAN; cannot be routed over the internet</td></tr>
+<tr><td>Security</td><td>The device can be contacted directly, so more exposed</td><td>Hidden behind the router (NAT), so outsiders cannot send to the device directly; safer</td></tr>
+</tbody></table></div>
+<h3 class="sub-title">Static and dynamic IP addresses</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Static</th><th>Dynamic</th></tr></thead>
+<tbody>
+<tr><td>Change</td><td>Fixed; never changes</td><td>Allocated each time the device connects (usually by a DHCP server) and may change</td></tr>
+<tr><td>Use</td><td>Web servers, mail servers, printers, anything others must find reliably</td><td>Ordinary home and office devices</td></tr>
+<tr><td>Advantage</td><td>Easy for others to find the device</td><td>Cheaper, easier to manage, addresses reused</td></tr>
+<tr><td>Drawback</td><td>Costs more; easier to target if known; set up manually</td><td>Address changes, so harder to host a service</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">URLs and the Domain Name Service</h3>
+<p class="explanation">A <strong>URL</strong> (Uniform Resource Locator) is the address of a resource on the web. For example <code>https://www.example.com/shop/index.html</code> has three parts:</p>
+<ul>
+<li>the protocol: <code>https</code>, how to fetch it;</li>
+<li>the domain name: <code>www.example.com</code>, which server holds it;</li>
+<li>the path and file name: <code>/shop/index.html</code>, which resource on that server.</li>
+</ul>
+<p>A <strong>domain name</strong> is a memorable name linked to an IP address. It is not the same as an IP address. The server's IP address may change while the domain name stays the same. The <strong>Domain Name Service (DNS)</strong> is a set of servers that translates a domain name into its IP address.</p>
+<div class="derive" data-title="What happens when you type a URL">
+<div class="step"><p>The browser reads the domain name from the URL.</p></div>
+<div class="step"><p>The browser asks a DNS server for the IP address of that domain name.</p></div>
+<div class="step"><p>If that DNS server does not know it, it asks other DNS servers higher up until one does, then returns the IP address.</p></div>
+<div class="step"><p>The browser sends an HTTP or HTTPS request to the web server at that IP address, asking for the path in the URL.</p></div>
+<div class="step"><p>The web server sends back the page and the browser displays it.</p><p class="why">DNS exists so people can remember names rather than numbers.</p></div>
+</div>
+<div class="callout ms"><p>For "a domain name and an IP address are the same: true or false", the answer is false: the domain name is a memorable form linked to an IP address, DNS translates it, and the IP address may change while the domain name stays.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which device forwards a frame only to the device with the destination MAC address?</p><div class="mcq-options"><button data-why="A repeater only regenerates a weak signal; it does not choose where it goes.">Repeater</button><button data-correct>Switch</button><button data-why="A router works between networks using IP addresses, not MAC addresses within one LAN.">Router</button><button data-why="A WNIC is inside a computer and connects it to a wireless network.">WNIC</button></div><p class="mcq-why">A switch reads the destination MAC address and sends the frame to that device alone.</p></div>
+<div class="mcq"><p class="mcq-q">Two devices on a bus send at the same moment. What does CSMA/CD do next?</p><div class="mcq-options"><button data-why="Devices do not keep sending; the data would be corrupted.">Both keep sending until one finishes</button><button data-why="Nothing permanently blocks a device; they retry.">The devices are removed from the network</button><button data-why="Devices do not take turns in a fixed order under CSMA/CD.">They send in a fixed order</button><button data-correct>Both stop, send a jam signal, wait a random time and try again</button></div><p class="mcq-why">The random waits make it unlikely they collide again.</p></div>
+<div class="mcq"><p class="mcq-q">A streamed film keeps pausing to buffer. What is the most likely cause?</p><div class="mcq-options"><button data-why="Colour depth is not why the buffer empties.">The film has too many colours</button><button data-why="The server stores the file; it is not the cause of the buffer emptying.">The film is stored on a server</button><button data-correct>The broadband speed is lower than the bit rate of the stream</button><button data-why="IPv6 is not a cause of buffering.">The user has an IPv6 address</button></div><p class="mcq-why">If bits arrive more slowly than they are played, the buffer empties.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a valid IPv6 address?</p><div class="mcq-options"><button data-why="This is IPv4: four dotted groups of 8 bits.">192.168.3.2</button><button data-why="Colons are right, but this has only 3 groups and no :: to stand for zeros, and uses invalid hex letter G.">2001:0DB8:G</button><button data-correct>2001:DB8::1</button><button data-why="Dots separate IPv4 groups; IPv6 uses colons.">2001.0DB8.0.1</button></div><p class="mcq-why">IPv6 uses colon-separated hexadecimal groups, and one run of zero groups may be replaced by ::.</p></div>
+<div class="mcq"><p class="mcq-q">A small office of four people only wants to share files and one printer, cheaply. Which model suits best?</p><div class="mcq-options"><button data-correct>Peer-to-peer</button><button data-why="A dedicated server is costly for four users.">Client-server with a dedicated server</button><button data-why="A WAN covers a large area, which is not needed here.">A WAN over satellite</button><button data-why="A thin client needs a server, which adds cost.">Thin clients on a central server</button></div><p class="mcq-why">With few users and low security needs, peer-to-peer is cheap and simple.</p></div>
+
+<!-- coverage: "purpose and benefits of networking devices; roles of computers; subnetwork models" -> Purpose and benefits of networking (h3), Subnetting (h3) -->
+<!-- coverage: "benefits and drawbacks of each model" -> Client-server and peer-to-peer table -->
+<!-- coverage: "characteristics of a LAN and a WAN" -> LAN and WAN (h3) -->
+<!-- coverage: "client-server and peer-to-peer; justify use of a model" -> Client-server and peer-to-peer models (h3) -->
+<!-- coverage: "thin-client and thick-client" -> Thin client and thick client (h3) -->
+<!-- coverage: "bus, star, mesh, hybrid; packets between two hosts; justify a topology" -> Topologies (h3) -->
+<!-- coverage: "cloud computing, public and private, benefits and drawbacks" -> Cloud computing (h3) -->
+<!-- coverage: "wireless and wired; copper, fibre, radio/WiFi, microwaves, satellites" -> Wired and wireless networks, Transmission media (h3) -->
+<!-- coverage: "LAN hardware: switch, server, NIC, WNIC, WAP, cables, bridge, repeater" -> Hardware that supports a LAN (h3) -->
+<!-- coverage: "role and function of a router" -> The router (h3) -->
+<!-- coverage: "Ethernet, CSMA/CD" -> Ethernet and CSMA/CD (h3) -->
+<!-- coverage: "bit streaming, real-time and on-demand, bit rate and broadband speed" -> Bit streaming (h3) -->
+<!-- coverage: "WWW versus internet" -> The World Wide Web and the internet (h3) -->
+<!-- coverage: "internet hardware: modems, PSTN, dedicated lines, cell phone network" -> Hardware that supports the internet (h3) -->
+<!-- coverage: "IP addresses: IPv4, IPv6, subnetting, association with a device, public/private, static/dynamic" -> IP addresses, IPv4 and IPv6, Subnetting, Public and private, Static and dynamic (h3) -->
+<!-- coverage: "URL and DNS" -> URLs and the Domain Name Service (h3) -->

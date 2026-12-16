@@ -1,0 +1,166 @@
+<h2 class="section-title" id="sp-7-1"><span class="spec-badge"><small>Spec</small>7.1</span>Document structure</h2>
+
+<div class="callout spec"><ul>
+<li>Explain how HTML structures a page: doctype, elements, tags and attributes.</li>
+<li>Declare the language of a document.</li>
+<li>Explain what the head element holds: metadata, title, scripts, styles and links to external files.</li>
+<li>Write organised syntax (lowercase, indented, double quotes, Boolean attributes, no slash on self-closing elements).</li>
+<li>Use the global attributes: class, id, style, accesskey, lang, tabindex, data and hidden.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>The <code>&lt;!DOCTYPE html&gt;</code> line tells the browser to read the page as HTML5.</li>
+<li>An element is the opening tag, the content and the closing tag. An attribute is a property of an element.</li>
+<li><code>lang</code> on the <code>html</code> element names the human language of the page.</li>
+<li>The <code>head</code> holds information about the page. The <code>body</code> holds what the user sees.</li>
+<li>A class can be used on many elements. An id must be unique in a page.</li>
+</ul>
+
+<h3 class="sub-title">The structure of an HTML page</h3>
+<p><b>HTML</b> (HyperText Markup Language) uses <b>markup</b>, which means labels around content, to tell the browser what each part of a page is. Every page has the same skeleton.</p>
+<pre class="code" data-lang="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8"&gt;
+        &lt;title&gt;My page&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1 id="top" class="main"&gt;Hello&lt;/h1&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h3 class="sub-title">Doctypes</h3>
+<p>A <b>doctype</b> (document type declaration) is the first line of the page. In HTML5 it is <code>&lt;!DOCTYPE html&gt;</code>. It is not an element and it has no closing tag.</p>
+<ul>
+<li>It tells the browser which version of HTML the page uses.</li>
+<li>So the browser interprets and displays the page in a consistent way (standards mode), not in a guessing mode for old pages.</li>
+</ul>
+<div class="callout ms"><p>For "give one reason for using <code>&lt;!DOCTYPE&gt;</code>" the mark was for: it specifies the HTML version, or it makes browsers read the page consistently, or it tells the browser how to interpret the document.</p></div>
+
+<h3 class="sub-title">Elements, tags and attributes</h3>
+<p>An <b>element</b> is one individual component of a page. It is made of an opening tag, the content, and a closing tag. It gives the content structure and meaning.</p>
+<p>A <b>tag</b> marks the start or the end of an element. Tags are written inside angle brackets. The closing tag has a forward slash.</p>
+<p>An <b>attribute</b> is a property or characteristic of an element. It sits inside the opening tag as a name and a value: <code>name="value"</code>.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="An HTML element split into opening tag with an attribute, content and closing tag">
+<defs><marker id="arr-7-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="40" y="60" width="300" height="50"/>
+<rect class="dg-box" x="340" y="60" width="130" height="50"/>
+<rect class="dg-fill" x="470" y="60" width="110" height="50"/>
+<text class="dg-text" x="190" y="92" text-anchor="middle">&lt;p class="note"&gt;</text>
+<text class="dg-text" x="405" y="92" text-anchor="middle">Hello</text>
+<text class="dg-text" x="525" y="92" text-anchor="middle">&lt;/p&gt;</text>
+<line class="dg-line" x1="115" y1="150" x2="115" y2="112" marker-end="url(#arr-7-1-a)"/>
+<text class="dg-small" x="115" y="170" text-anchor="middle">opening tag</text>
+<line class="dg-line" x1="230" y1="150" x2="230" y2="112" marker-end="url(#arr-7-1-a)"/>
+<text class="dg-small" x="230" y="170" text-anchor="middle">attribute</text>
+<line class="dg-line" x1="405" y1="150" x2="405" y2="112" marker-end="url(#arr-7-1-a)"/>
+<text class="dg-small" x="405" y="170" text-anchor="middle">content</text>
+<line class="dg-line" x1="525" y1="150" x2="525" y2="112" marker-end="url(#arr-7-1-a)"/>
+<text class="dg-small" x="525" y="170" text-anchor="middle">closing tag</text>
+<path class="dg-line" d="M40,40 L40,30 L580,30 L580,40"/>
+<text class="dg-bold" x="310" y="22" text-anchor="middle">the whole element</text>
+</svg>
+<figcaption>The whole element is the opening tag, the content and the closing tag. The attribute is inside the opening tag.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>Element</td><td>Opening tag, content and closing tag</td><td><code>&lt;p&gt;Hello&lt;/p&gt;</code></td></tr>
+<tr><td>Tag</td><td>Marks where an element starts or ends</td><td><code>&lt;p&gt;</code> and <code>&lt;/p&gt;</code></td></tr>
+<tr><td>Attribute</td><td>A property of an element, in the opening tag</td><td><code>class="note"</code></td></tr>
+</tbody></table></div>
+<p>Elements can be <b>nested</b>, which means one element sits inside another. Close the inner element before the outer one.</p>
+<div class="callout ms"><p>"Explain one difference between a tag and an attribute": a tag marks the start or end of an element, whereas an attribute defines a property of the element. Both halves are needed for the 2 marks.</p></div>
+
+<h3 class="sub-title">Declaring the language</h3>
+<p>Use the <code>lang</code> attribute on the <code>html</code> element: <code>&lt;html lang="en"&gt;</code>. The value is a language code, such as <code>en</code> for English, <code>fr</code> for French or <code>ar</code> for Arabic.</p>
+<ul>
+<li>Search engines can index the page under the correct language.</li>
+<li>Browsers can offer translation.</li>
+<li>Screen readers choose the right voice and pronunciation.</li>
+</ul>
+<div class="callout warn"><p>The language is the spoken (human) language, not the coding language. "So the browser knows it is HTML" gets no mark.</p></div>
+
+<h3 class="sub-title">The head element</h3>
+<p>The <b>head</b> element supplies information about the document. Most of it is not shown on the page itself.</p>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Element</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Metadata</td><td><code>&lt;meta&gt;</code></td><td>Data about the page, such as the character set (<code>charset="utf-8"</code>), a description for search engines, the viewport, or a page refresh or redirect.</td></tr>
+<tr><td>Document title</td><td><code>&lt;title&gt;</code></td><td>Shown in the browser title bar or tab, and used in bookmarks and search results.</td></tr>
+<tr><td>Scripts</td><td><code>&lt;script&gt;</code></td><td>Holds JavaScript, or links to a script file with <code>src</code>.</td></tr>
+<tr><td>Styles</td><td><code>&lt;style&gt;</code></td><td>Holds CSS rules for the page (an internal style sheet).</td></tr>
+<tr><td>Links to external files</td><td><code>&lt;link&gt;</code></td><td>Links to an external file such as a CSS style sheet or an icon, using <code>rel</code> and <code>href</code>.</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="html"><code>&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="description" content="Curtains for all"&gt;
+    &lt;title&gt;Curtains for all&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    &lt;style&gt;
+        p { color: navy; }
+    &lt;/style&gt;
+    &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+<div class="callout ms"><p>For "name one thing that can go in the head" credit was given for title, script, style, link, base, meta, noscript or template. "Style sheet" and "language" were not accepted. For a given <code>&lt;title&gt;</code> line the marks were: what = the text of the title, where = the browser title bar or tab.</p></div>
+<p>The <code>meta</code> element can also refresh a page. <code>&lt;meta http-equiv="refresh" content="5;url=https://www.nasa.gov"&gt;</code> redirects to another address after 5 seconds. A past paper asked for this.</p>
+
+<h3 class="sub-title">Organised syntax</h3>
+<p>Organised code is easier to read, to see where elements start, end and nest, to find errors in, and to maintain. Follow these five rules.</p>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Disorganised</th><th>Organised</th></tr></thead><tbody>
+<tr><td>Lowercase letters in element names, values and attributes</td><td><code>&lt;P CLASS="Note"&gt;</code></td><td><code>&lt;p class="note"&gt;</code></td></tr>
+<tr><td>Indent nested elements</td><td>All lines start at the left edge</td><td>Each level moves in by 4 spaces</td></tr>
+<tr><td>Use double quotes</td><td><code>class='note'</code> or <code>class=note</code></td><td><code>class="note"</code></td></tr>
+<tr><td>Omit the value on Boolean attributes</td><td><code>disabled="disabled"</code></td><td><code>disabled</code></td></tr>
+<tr><td>Remove the slash at the end of self-closing elements</td><td><code>&lt;br /&gt;</code></td><td><code>&lt;br&gt;</code></td></tr>
+</tbody></table></div>
+<p>A <b>Boolean attribute</b> is on if it is present and off if it is absent, so it needs no value. Examples are <code>disabled</code>, <code>checked</code>, <code>hidden</code>, <code>controls</code> and <code>required</code>. A <b>self-closing</b> (void) element has no content and no closing tag, such as <code>br</code>, <code>hr</code>, <code>img</code>, <code>meta</code>, <code>link</code> and <code>input</code>.</p>
+<div class="callout ms"><p>"Give another example of organised syntax" (indenting was given in the question): any other of lowercase, double quotes, no value on Boolean attributes, no slash on self-closing elements. Indenting would not be credited again.</p></div>
+
+<h3 class="sub-title">Global attributes</h3>
+<p><b>Global attributes</b> can be used on any HTML element.</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Purpose</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>class</code></td><td>Gives a group name. Many elements can share a class, so one CSS rule styles them all.</td><td><code>&lt;p class="note"&gt;</code></td></tr>
+<tr><td><code>id</code></td><td>A unique name for one element. Used for CSS, scripts and links to a part of a page.</td><td><code>&lt;h2 id="prices"&gt;</code></td></tr>
+<tr><td><code>style</code></td><td>Inline CSS applied to that one element.</td><td><code>&lt;p style="color:red"&gt;</code></td></tr>
+<tr><td><code>accesskey</code></td><td>A keyboard shortcut to focus or activate the element. The value must be a single character.</td><td><code>&lt;a href="a.html" accesskey="h"&gt;</code></td></tr>
+<tr><td><code>lang</code></td><td>The language of that element's content, such as a French quotation in an English page.</td><td><code>&lt;p lang="fr"&gt;</code></td></tr>
+<tr><td><code>tabindex</code></td><td>Sets the order in which elements receive focus when the Tab key is pressed. Lowest positive number first.</td><td><code>&lt;p tabindex="1"&gt;</code></td></tr>
+<tr><td><code>data-*</code></td><td>Stores custom data about an element. The name after <code>data-</code> is chosen by you.</td><td><code>&lt;li data-price="4.50"&gt;</code></td></tr>
+<tr><td><code>hidden</code></td><td>A Boolean attribute. The element is not displayed.</td><td><code>&lt;p hidden&gt;</code></td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Past questions: "explain one reason for using class rather than id": a class can apply to many elements but an id is unique to one, so styles are written once and applied to many. "Explain the purpose of <code>data-*</code>": to store custom data about an element. "Why is <code>accesskey="b1"</code> invalid": the value must be a single character. "Describe the effect of tabindex": it sets the order of focus when Tab is pressed, and the element with the lowest value is selected first.</p></div>
+
+<div class="runner" data-lang="web" data-title="Global attributes"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8"&gt;
+        &lt;title&gt;Global attributes&lt;/title&gt;
+        &lt;style&gt;
+            .note { color: darkgreen; }
+        &lt;/style&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1 id="top"&gt;Try the attributes&lt;/h1&gt;
+        &lt;p class="note" tabindex="2"&gt;Second to get focus (class note)&lt;/p&gt;
+        &lt;p class="note" tabindex="1"&gt;First to get focus&lt;/p&gt;
+        &lt;p style="color: crimson"&gt;Inline style&lt;/p&gt;
+        &lt;p lang="fr"&gt;Bonjour le monde&lt;/p&gt;
+        &lt;p hidden&gt;You cannot see this&lt;/p&gt;
+        &lt;p data-price="4.50"&gt;Price is stored in data-price&lt;/p&gt;
+        &lt;a href="#top" accesskey="t"&gt;Back to top (accesskey t)&lt;/a&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<p>Click in the preview and press Tab to see the focus order. Remove <code>hidden</code> to show the last paragraph.</p>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">What is the purpose of <code>&lt;!DOCTYPE html&gt;</code>?</p><div class="mcq-options"><button data-why="The title is set by the title element in the head.">It sets the title shown in the browser tab</button><button data-correct>It tells the browser the page is HTML5 so it interprets it consistently</button><button data-why="Language is declared with the lang attribute.">It declares the spoken language of the page</button><button data-why="CSS is linked with a link element or a style element.">It links the page to a style sheet</button></div><p class="mcq-why">The doctype is not an element. It names the HTML version for the browser.</p></div>
+<div class="mcq"><p class="mcq-q">In <code>&lt;a href="x.html"&gt;Go&lt;/a&gt;</code>, what is <code>href="x.html"</code>?</p><div class="mcq-options"><button data-why="A tag only marks the start or end of an element.">A closing tag</button><button data-why="The element is the whole thing from opening tag to closing tag.">The element</button><button data-correct>An attribute</button><button data-why="Content is the text between the tags, here Go.">The content</button></div><p class="mcq-why">An attribute is a name and value pair inside the opening tag.</p></div>
+<div class="mcq"><p class="mcq-q">Which line is organised syntax?</p><div class="mcq-options"><button data-why="Uppercase names break the lowercase rule.">&lt;IMG SRC="a.png"&gt;</button><button data-why="Single quotes break the double quote rule.">&lt;img src='a.png'&gt;</button><button data-why="The closing slash should be removed on self-closing elements.">&lt;img src="a.png" /&gt;</button><button data-correct>&lt;img src="a.png" alt="A cat"&gt;</button></div><p class="mcq-why">Lowercase, double quotes and no slash at the end.</p></div>
+<div class="mcq"><p class="mcq-q">Three paragraphs have tabindex 3, 1 and 2. Which gets focus first when Tab is pressed?</p><div class="mcq-options"><button data-why="Tab goes from the lowest positive value upwards.">The one with tabindex 3</button><button data-why="Tab goes from the lowest positive value upwards.">The one with tabindex 2</button><button data-correct>The one with tabindex 1</button><button data-why="The order is set by tabindex, not by position in the code, once values are given.">The first in the code</button></div><p class="mcq-why">The lowest positive tabindex value is reached first.</p></div>
+<div class="mcq"><p class="mcq-q">Which element belongs in the head?</p><div class="mcq-options"><button data-why="Headings are shown on the page, so they go in the body.">h1</button><button data-why="Paragraphs are page content in the body.">p</button><button data-correct>title</button><button data-why="Images are page content in the body.">img</button></div><p class="mcq-why">The head holds title, meta, link, style and script.</p></div>
+
+<!-- coverage: "doctypes" -> Doctypes (h3) -->
+<!-- coverage: "elements" -> Elements, tags and attributes (h3) -->
+<!-- coverage: "tags" -> Elements, tags and attributes (h3) -->
+<!-- coverage: "attributes" -> Elements, tags and attributes (h3) -->
+<!-- coverage: "declare the language of an HTML document" -> Declaring the language (h3) -->
+<!-- coverage: "head: metadata, document title, scripts, styles, links to external files" -> The head element (h3) -->
+<!-- coverage: "organised syntax a-e" -> Organised syntax (h3) -->
+<!-- coverage: "global attributes class, id, style, accesskey, lang, tabindex, data, hidden" -> Global attributes (h3) -->

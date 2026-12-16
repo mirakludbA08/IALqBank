@@ -1,0 +1,145 @@
+<h2 class="section-title" id="sp-2-2"><span class="spec-badge"><small>Spec</small>2.2</span>Network design and implementation</h2>
+
+<div class="callout spec"><p>You must know the transmission media (wireless: microwave, radio, light, satellite; wired: copper twisted pair and cable, fibre, powerline). You must know nine network metrics, eleven network components, and how to draw an outline network design for given requirements. You must also know IP addressing (IPv4, IPv6, static, dynamic, DHCP) and MAC addressing.</p></div>
+
+<ul class="key-concepts">
+<li>Fibre sends light; copper sends electricity; wireless uses waves through the air.</li>
+<li>Bandwidth is the maximum capacity; speed and throughput are what you actually get.</li>
+<li>Hubs and repeaters work at the physical layer; switches and bridges use MAC addresses; routers use IP addresses; gateways convert between protocols.</li>
+<li>IP addresses locate a device on a network and can change; a MAC address is fixed to the NIC.</li>
+<li>A good design places devices sensibly, and links them with the right media.</li>
+</ul>
+
+<h3 class="sub-title">Transmission media</h3>
+<p>A <strong>transmission medium</strong> is what carries the signal between devices. Choose it by cost, speed, range, security and interference.</p>
+
+<h3 class="sub-title">Wireless media</h3>
+<div class="table-wrap"><table><thead><tr><th>Medium</th><th>Characteristics</th><th>Use</th></tr></thead><tbody>
+<tr><td><strong>Microwave</strong></td><td>High-frequency radio waves; need line of sight between dishes; high bandwidth; affected by heavy rain; dishes placed on towers</td><td>Point-to-point links between buildings, mobile masts</td></tr>
+<tr><td><strong>Radio</strong></td><td>Radio waves; pass through walls; short to medium range; can be intercepted; interference from other devices</td><td>Wi-Fi, Bluetooth, ZigBee, broadcast</td></tr>
+<tr><td><strong>Light</strong></td><td>Infrared or laser light through air; line of sight; cannot pass walls; short range</td><td>Remote controls, short building-to-building links</td></tr>
+<tr><td><strong>Satellite</strong></td><td>Signals sent up to a satellite and back down; covers remote areas and whole countries; high latency (long delay); costly; affected by weather</td><td>Satellite TV, GPS, links in remote places or at sea</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Wired media</h3>
+<div class="table-wrap"><table><thead><tr><th>Medium</th><th>Characteristics</th><th>Use</th></tr></thead><tbody>
+<tr><td><strong>Copper: twisted pair</strong></td><td>Pairs of copper wires twisted together to reduce interference; cheap; electrical signals; limited range (about 100 m)</td><td>Ethernet cabling in LANs, telephone lines</td></tr>
+<tr><td><strong>Copper: cable (coaxial)</strong></td><td>A copper core with a shielding layer; less interference than twisted pair; carries high-frequency signals over longer distances</td><td>Cable TV, broadband connections</td></tr>
+<tr><td><strong>Fibre</strong></td><td>Glass or plastic strands carrying pulses of light; very high bandwidth; long range; immune to electrical interference; hard to tap; expensive and harder to install</td><td>Backbone links, links between buildings, long-distance connections</td></tr>
+<tr><td><strong>Powerline</strong></td><td>Data sent along the mains electrical wiring; no new cables needed; speed depends on the quality of the wiring; can suffer interference</td><td>Extending a network to a room where Wi-Fi is weak</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>A multiple-choice question asked what type of signal is sent over fibre-optic cable. The answer is light. Electricity is copper; microwave and radio travel through the air.</p></div>
+
+<h3 class="sub-title">Network metrics</h3>
+<p>A <strong>network metric</strong> is a measure of how well a network performs. They can be measured with monitoring tools and logging, or judged qualitatively.</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Meaning</th><th>Good value</th></tr></thead><tbody>
+<tr><td><strong>Speed</strong></td><td>The actual rate at which data is transferred</td><td>High</td></tr>
+<tr><td><strong>Bandwidth</strong></td><td>The capacity of the link: the theoretical maximum data per second</td><td>High</td></tr>
+<tr><td><strong>Throughput</strong></td><td>The amount of data that actually gets through in a given time (after delays and errors)</td><td>High, close to bandwidth</td></tr>
+<tr><td><strong>Scalability</strong></td><td>How easily the network can grow (more users, devices, traffic) without losing performance</td><td>High</td></tr>
+<tr><td><strong>Latency</strong></td><td>The delay between sending data and it arriving</td><td>Low</td></tr>
+<tr><td><strong>Error rate</strong></td><td>The proportion of data (bits or packets) that arrives corrupted</td><td>Low</td></tr>
+<tr><td><strong>Packet loss</strong></td><td>The proportion of packets that never arrive</td><td>Low</td></tr>
+<tr><td><strong>Availability</strong></td><td>The proportion of time the network is working and usable</td><td>High</td></tr>
+<tr><td><strong>Jitter</strong></td><td>Variation in the delay of packets; packets arrive at uneven intervals</td><td>Low</td></tr>
+</tbody></table></div>
+<div class="callout example"><p>A motorway: bandwidth is the number of lanes, throughput is the cars that actually get through at rush hour, latency is the journey time, and jitter is how much that journey time varies.</p></div>
+<div class="callout warn"><p>Do not treat bandwidth and speed as the same. Bandwidth is the capacity or theoretical maximum; speed is the actual rate of transfer.</p></div>
+<div class="callout ms"><p>"Discuss how network metrics could be used to evaluate the small business network" (6 marks, levels): choose several metrics, say how each is measured (monitoring, logging, or qualitative feedback), say whether high or low is desirable, and apply it to the scenario (LAN, server, storage, backup, cloud access). A selection is enough, but the top level needs a developed, applied discussion.</p></div>
+
+<h3 class="sub-title">Network components</h3>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Role</th></tr></thead><tbody>
+<tr><td><strong>Hub</strong></td><td>Physical layer. Receives data on one port and copies it to all other ports. No filtering; wastes bandwidth.</td></tr>
+<tr><td><strong>Repeater</strong></td><td>Physical layer. Regenerates and strengthens a weakening signal so it can travel further.</td></tr>
+<tr><td><strong>Switch</strong></td><td>Data link layer. Accepts data on an input port and sends it only to the correct output port, using MAC addresses. Filters traffic.</td></tr>
+<tr><td><strong>Bridge</strong></td><td>Data link layer. Joins two networks that use the same protocol, and forwards only the traffic meant for the other side, using MAC addresses.</td></tr>
+<tr><td><strong>Router</strong></td><td>Network layer. Joins different networks (for example a LAN to the internet) and forwards packets using IP addresses.</td></tr>
+<tr><td><strong>Gateway</strong></td><td>Joins networks that use different protocols and converts between them. Often the entry point to another network.</td></tr>
+<tr><td><strong>Multi-function device</strong></td><td>A combined router/switch (often with a modem and wireless access point), as in a home broadband box.</td></tr>
+<tr><td><strong>Modem</strong></td><td>Converts digital data to the analogue signal of a telephone or cable line, and back.</td></tr>
+<tr><td><strong>Server</strong></td><td>A powerful computer that provides services (files, printing, email, web, backup) to clients.</td></tr>
+<tr><td><strong>Network Interface Card (NIC)</strong></td><td>Hardware inside a device that connects it to a network; it holds the device's MAC address.</td></tr>
+<tr><td><strong>Wireless access point (WAP)</strong></td><td>Lets wireless devices connect to a wired network, using Wi-Fi.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Device</th><th>Physical layer</th><th>Filters traffic</th><th>Forwards all traffic</th><th>Converts between protocols</th></tr></thead><tbody>
+<tr><td>Hub</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Repeater</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Switch</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Bridge</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Router</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Gateway</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>A grid question matched these devices to the four functions. Marks went by the number of correct ticks. Another asked for the layer 2 device joining two same-protocol networks using MAC addresses: bridge. A hub is layer 1; a gateway and a router are layer 3.</p></div>
+
+<h3 class="sub-title">Outline network designs</h3>
+<p>You may be asked to draw a network for a described building or business. The location of the devices matters: put devices close to the component they connect to, and choose the medium to suit the distance and need.</p>
+<ol>
+<li>Show the internet connection and a router (or modem and router) at the edge.</li>
+<li>Connect fixed devices (servers, PCs, printers, storage) by cable through a <strong>switch</strong>.</li>
+<li>Add a <strong>wireless access point</strong> for laptops and phones.</li>
+<li>Use fibre where the distance is long or the data load is heavy; use wireless where cabling is difficult or devices move.</li>
+<li>Add a backup server where availability is vital.</li>
+<li>Label every link with its type (the key tells you which line style means which medium).</li>
+</ol>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-label="Outline design: internet, router, switch with server and PC by cable, and a wireless access point for a laptop">
+<rect class="dg-fill" x="20" y="120" width="110" height="46"/><text class="dg-text" x="75" y="148" text-anchor="middle">Internet</text>
+<rect class="dg-accent" x="190" y="120" width="110" height="46"/><text class="dg-text dg-bold" x="245" y="148" text-anchor="middle">Router</text>
+<rect class="dg-box" x="360" y="120" width="110" height="46"/><text class="dg-text" x="415" y="148" text-anchor="middle">Switch</text>
+<rect class="dg-box" x="590" y="20" width="110" height="46"/><text class="dg-text" x="645" y="48" text-anchor="middle">Server</text>
+<rect class="dg-box" x="590" y="120" width="110" height="46"/><text class="dg-text" x="645" y="148" text-anchor="middle">PC</text>
+<rect class="dg-box" x="590" y="220" width="110" height="46"/><text class="dg-text" x="645" y="248" text-anchor="middle">Printer</text>
+<rect class="dg-box" x="190" y="230" width="110" height="46"/><text class="dg-text" x="245" y="252" text-anchor="middle">Access</text><text class="dg-text" x="245" y="268" text-anchor="middle">point</text>
+<rect class="dg-box" x="20" y="230" width="110" height="46"/><text class="dg-text" x="75" y="258" text-anchor="middle">Laptop</text>
+<line class="dg-line" x1="130" y1="143" x2="190" y2="143"/>
+<line class="dg-line" x1="300" y1="143" x2="360" y2="143"/>
+<line class="dg-line" x1="470" y1="130" x2="590" y2="43"/>
+<line class="dg-line" x1="470" y1="143" x2="590" y2="143"/>
+<line class="dg-line" x1="470" y1="156" x2="590" y2="243"/>
+<line class="dg-line" x1="245" y1="166" x2="245" y2="230"/>
+<line class="dg-dash" x1="190" y1="253" x2="130" y2="253"/>
+<text class="dg-small" x="420" y="290" text-anchor="middle">Solid: cable. Dashed: wireless.</text>
+</svg>
+<figcaption>A small office: wired devices share a switch; a wireless access point serves the laptop.</figcaption></figure>
+
+<div class="callout ms"><p>Design questions are marked one mark per correct item, up to 10 or 12. Typical points: internet connection, router, switch used correctly (three or more devices on it), wireless access point, main and backup servers (fibre between them where needed), wireless links to mobile devices, and sensible placement of devices. Only draw what the question asks, and label each component.</p></div>
+
+<h3 class="sub-title">IP addressing</h3>
+<p>An <strong>IP address</strong> identifies a device on a network and shows where to send packets. It works at the network layer.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Features</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>IPv4</strong> (Internet Protocol version 4)</td><td>32 bits, written as four denary numbers (0 to 255) separated by dots; about 4.3 billion addresses, which is running out</td><td><code>192.168.1.20</code></td></tr>
+<tr><td><strong>IPv6</strong> (version 6)</td><td>128 bits, written as eight groups of four hexadecimal digits separated by colons; a vast number of addresses</td><td><code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>A <strong>static</strong> IP address is set by hand and stays the same each connection. Use it for servers and printers, which others must find reliably.</li>
+<li>A <strong>dynamic</strong> IP address is given automatically and may change each time the device reconnects. Use it for phones and laptops: no manual settings, no clashes, and addresses are reused.</li>
+<li><strong>Dynamic Host Configuration Protocol (DHCP)</strong> is the protocol that gives a device its address automatically. The DHCP server holds a pool of addresses and <em>leases</em> one to each device that joins.</li>
+</ul>
+<div class="callout ms"><p>Static addresses stay the same each connection (1); dynamic addresses change each time the device reconnects (1). For why a mobile device should have a dynamic address: no manual settings, avoids clashes with other networks or addresses already in use, the address is temporary and reused.</p></div>
+
+<h3 class="sub-title">MAC addressing</h3>
+<p>A <strong>Media Access Control (MAC) address</strong> is a unique hardware address, 48 bits long, written as six pairs of hexadecimal digits, for example <code>3C:52:82:1A:9F:07</code>. It is held in the device's network interface card (NIC) and works at the data link layer. Switches use MAC addresses to deliver frames to the right port.</p>
+<p>A router or access point can keep an allow list of MAC addresses. It checks each device's address against the list, and only listed devices connect. This stops unauthorised mobile devices. A hotspot also uses the MAC address to identify a device, reconnect it, or block it.</p>
+
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>IP address</th><th>MAC address</th></tr></thead><tbody>
+<tr><td>Identifies</td><td>A device's place on a network</td><td>The network card itself</td></tr>
+<tr><td>Can change?</td><td>Yes (dynamic) or fixed (static)</td><td>No (built into the NIC)</td></tr>
+<tr><td>Used by</td><td>Routers (network layer)</td><td>Switches and bridges (data link layer)</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>A question showed the output of an operating-system network command with labelled lines. The answers: MAC or physical address, IPv6 address, IPv4 address, and DHCP server address. "IP address" on its own was not credited, so say which version.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which medium sends data as pulses of light?</p><div class="mcq-options"><button data-why="Twisted pair carries electrical signals.">Twisted pair copper</button><button data-correct>Fibre</button><button data-why="Powerline sends signals along mains wiring, not as light.">Powerline</button><button data-why="Microwaves are radio waves travelling through the air.">Microwave</button></div><p class="mcq-why">Fibre uses light in glass or plastic strands.</p></div>
+<div class="mcq"><p class="mcq-q">Which metric is the variation in the delay of packets?</p><div class="mcq-options"><button data-why="Latency is the delay itself, not its variation.">Latency</button><button data-why="Packet loss is the proportion of packets that never arrive.">Packet loss</button><button data-why="Throughput is the data that actually gets through.">Throughput</button><button data-correct>Jitter</button></div><p class="mcq-why">Jitter means packets arrive at uneven intervals, which harms calls and video.</p></div>
+<div class="mcq"><p class="mcq-q">Which device sends data only to the correct port, using MAC addresses?</p><div class="mcq-options"><button data-correct>Switch</button><button data-why="A hub copies data to every port.">Hub</button><button data-why="A repeater only regenerates the signal.">Repeater</button><button data-why="A gateway converts between protocols.">Gateway</button></div><p class="mcq-why">A switch learns which MAC address is on which port and filters traffic.</p></div>
+<div class="mcq"><p class="mcq-q">Why is a server usually given a static IP address?</p><div class="mcq-options"><button data-why="DHCP can still be used, but servers would be unreliable to find.">So that DHCP can change it daily</button><button data-why="Static addresses do not make a server faster.">To make it faster</button><button data-correct>So other devices can always find it at the same address</button><button data-why="MAC addresses are fixed; static IPs are not related to them being unique.">Because it has no MAC address</button></div><p class="mcq-why">A static address does not change on reconnection.</p></div>
+<div class="mcq"><p class="mcq-q">An IPv6 address is made of how many bits?</p><div class="mcq-options"><button data-why="32 bits is IPv4.">32</button><button data-why="48 bits is the length of a MAC address.">48</button><button data-why="64 is half of an IPv6 address.">64</button><button data-correct>128</button></div><p class="mcq-why">IPv6 uses 128 bits, giving far more addresses than IPv4.</p></div>
+
+<!-- coverage: "wireless: microwave, radio, light, satellite" -> Wireless media (h3) -->
+<!-- coverage: "wired: copper twisted pair and cable, fibre, powerline" -> Wired media (h3) -->
+<!-- coverage: "network metrics: speed, bandwidth, throughput, scalability, latency, error rate, packet loss, availability, jitter" -> Network metrics (h3) -->
+<!-- coverage: "components: switch, bridge, gateway, router, multi-function device, modem, repeater, server, NIC, WAP, hubs" -> Network components (h3) -->
+<!-- coverage: "outline designs for networks to meet requirements, location of devices" -> Outline network designs (h3) -->
+<!-- coverage: "IP addressing: IPv4, IPv6, static, dynamic, DHCP" -> IP addressing (h3) -->
+<!-- coverage: "MAC addressing" -> MAC addressing (h3) -->

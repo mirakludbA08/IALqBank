@@ -1,0 +1,138 @@
+<h2 class="section-title" id="sp-14-1"><span class="spec-badge"><small>Spec</small>14.1</span>Protocols</h2>
+
+<div class="callout spec"><ul>
+<li>Say why computers need a protocol to communicate.</li>
+<li>Describe the protocol stack: four layers (Application, Transport, Internet, Link), the purpose and function of each.</li>
+<li>Describe the TCP/IP suite and how it is applied when a message goes from one host to another across the internet.</li>
+<li>Know the protocols HTTP, FTP, POP3, IMAP, SMTP and BitTorrent and what each is for. BitTorrent gives peer-to-peer file sharing.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>protocol</strong> is a set of rules for sending and receiving data.</li>
+<li>TCP/IP has four layers, top to bottom: Application, Transport, Internet, Link.</li>
+<li>Each layer talks only to the layer above and the layer below it.</li>
+<li>Transport (TCP) splits data into segments, orders them and resends lost ones. Internet (IP) addresses and routes packets.</li>
+<li>SMTP sends email. POP3 and IMAP receive it. HTTP is for web pages and FTP is for files.</li>
+<li>BitTorrent shares a large file between peers using pieces, a tracker and a swarm.</li>
+</ul>
+
+<h3 class="sub-title">Why a protocol is essential</h3>
+<p class="explanation">A <strong>communication protocol</strong> is a set of rules that must be followed for data to be transmitted and received successfully. The rules cover things such as the format of the data, its order, and how errors are handled.</p>
+<ul>
+<li>Both sides follow the same standard, so they understand each other.</li>
+<li>Computers from different manufacturers, with different hardware and operating systems, can communicate. The protocol is independent of the hardware and software.</li>
+<li>Without agreed protocols, two devices using different rules could not communicate.</li>
+</ul>
+<div class="callout ms"><p>For "explain why protocols are essential" the marks are for: a standard set of rules for sending and receiving data (1), and compatibility between different platforms or manufacturers (1).</p></div>
+
+<h3 class="sub-title">The protocol stack and its four layers</h3>
+<p class="explanation">Protocol implementation is viewed as a <strong>stack</strong>: a pile of layers. Each layer has its own job. A layer uses the services of the layer below it and offers services to the layer above it. It does not need to know how the other layers work. This is called a <strong>layered</strong> design.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="The four TCP/IP layers stacked: Application, Transport, Internet, Link, with an arrow down on sending and up on receiving">
+<defs><marker id="arr-14-1-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="150" y="20" width="360" height="50"/>
+<text class="dg-bold" x="330" y="50" text-anchor="middle">Application</text>
+<rect class="dg-box" x="150" y="80" width="360" height="50"/>
+<text class="dg-bold" x="330" y="110" text-anchor="middle">Transport</text>
+<rect class="dg-fill" x="150" y="140" width="360" height="50"/>
+<text class="dg-bold" x="330" y="170" text-anchor="middle">Internet</text>
+<rect class="dg-box" x="150" y="200" width="360" height="50"/>
+<text class="dg-bold" x="330" y="230" text-anchor="middle">Link</text>
+<line class="dg-line" x1="100" y1="30" x2="100" y2="240" marker-end="url(#arr-14-1-a)"/>
+<text class="dg-small" x="90" y="135" text-anchor="end">sending</text>
+<line class="dg-line" x1="560" y1="240" x2="560" y2="30" marker-end="url(#arr-14-1-a)"/>
+<text class="dg-small" x="570" y="135" text-anchor="start">receiving</text>
+</svg>
+<figcaption>The four layers. On sending, data moves down the stack. On receiving, it moves up.</figcaption></figure>
+
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Purpose and function</th><th>Examples</th></tr></thead><tbody>
+<tr><td><strong>Application</strong></td><td>Gives programs (browsers, email clients, servers) access to the network. Defines the protocols the applications use to exchange data. It is the layer the user deals with. It passes data to the Transport layer. It can also provide security mechanisms.</td><td>HTTP, HTTPS, FTP, SMTP, POP3, IMAP, BitTorrent</td></tr>
+<tr><td><strong>Transport</strong></td><td>Provides logical communication between the applications on two hosts, end to end. Splits data into segments (packets) with sequence numbers, and reassembles them in order. Handles flow control, error checking, acknowledgements and resending of lost data.</td><td>TCP</td></tr>
+<tr><td><strong>Internet</strong></td><td>Adds source and destination IP addresses to form a datagram (IP packet). Routes the packet across networks towards the destination. Passes the packet to the Link layer.</td><td>IP</td></tr>
+<tr><td><strong>Link</strong></td><td>Gives access to the physical medium (cable, wireless). Puts data into frames. Moves data to the next hop on the local network, mapping the IP address to a MAC address. Checks frames for errors.</td><td>Ethernet, Wi-Fi</td></tr>
+</tbody></table></div>
+<p class="explanation">Some books call the Internet layer the Network layer, and the Link layer the Network Access, Network Interface or Data Link layer. All of these names are credited.</p>
+
+<h3 class="sub-title">The TCP/IP suite and sending a message</h3>
+<p class="explanation">The <strong>TCP/IP protocol suite</strong> is the family of protocols used on the internet. It is named after its two main protocols: <strong>TCP</strong> (Transmission Control Protocol, Transport layer) and <strong>IP</strong> (Internet Protocol, Internet layer). It is a layered stack of four layers.</p>
+<p class="explanation">How a message goes from one host to another, for example an email:</p>
+<ol>
+<li>The application (for example an email client) creates the message and uses an Application layer protocol such as SMTP.</li>
+<li>The Transport layer (TCP) splits the data into segments. It numbers each segment and adds a header.</li>
+<li>The Internet layer (IP) adds the source and destination IP addresses. Each unit is now a packet.</li>
+<li>The Link layer puts the packet in a frame and sends it as signals over the physical medium to the next hop.</li>
+<li>Routers pass the packets on, hop by hop, towards the destination. Each router uses only the lower layers.</li>
+<li>At the receiving host, the data moves up the stack. Each layer removes the header its partner layer added.</li>
+<li>TCP puts the segments back in order, asks for any missing ones again, and passes the complete message to the application.</li>
+</ol>
+<p class="explanation">Each layer only communicates with the layer next to it, through an interface. Headers are added as data passes down and removed as it passes up. The user works at the Application layer. The hardware is at the Link layer.</p>
+<div class="callout ms"><p>For "describe how the layers interact" the marks are for: layers only talk to adjacent layers (1), through interfaces (1), headers added as data goes down and removed as it goes up (1), the application layer is user facing and the link layer accesses the hardware (1).</p></div>
+<div class="callout tip"><p>To split TCP from IP: TCP is about the two hosts (ordering, retransmission, flow control, acknowledgements). IP is about the journey between networks (addressing and routing).</p></div>
+<div class="callout warn"><p>Do not write "TCP routes the packets" or "IP resends lost packets". Routing is IP. Resending is TCP.</p></div>
+
+<h3 class="sub-title">Application layer protocols</h3>
+<div class="table-wrap"><table><thead><tr><th>Protocol</th><th>Full name</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>HTTP</td><td>Hypertext Transfer Protocol</td><td>Requests and sends web pages (hypertext) between a browser and a web server. HTTPS is the secure version.</td></tr>
+<tr><td>FTP</td><td>File Transfer Protocol</td><td>Uploads and downloads files between a client and a server.</td></tr>
+<tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td><td>Sends email, from the client to the mail server and between mail servers.</td></tr>
+<tr><td>POP3</td><td>Post Office Protocol version 3</td><td>Receives email by downloading it from the server to the client. The mail is normally then removed from the server.</td></tr>
+<tr><td>IMAP</td><td>Internet Message Access Protocol</td><td>Receives email but keeps it stored on the server. Messages can be viewed and managed from several devices.</td></tr>
+<tr><td>BitTorrent</td><td>(none)</td><td>Peer-to-peer sharing of large files.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">BitTorrent and peer-to-peer file sharing</h3>
+<p class="explanation">The <strong>BitTorrent protocol</strong> provides <strong>peer-to-peer (P2P)</strong> file sharing. There is no single server holding the file. Users (peers) download from and upload to each other.</p>
+<ul>
+<li>The file is split into many small <strong>pieces</strong>.</li>
+<li>A <strong>torrent descriptor file</strong> (the .torrent file) describes the file and says where the tracker is.</li>
+<li>A client program reads the torrent file and contacts the <strong>tracker</strong>. The tracker is a server that lists the peers that have the file.</li>
+<li>The group of peers sharing the file is the <strong>swarm</strong>.</li>
+<li>A peer with the whole file is a <strong>seed</strong>. A peer still downloading is a <strong>leech</strong>.</li>
+<li>Each peer downloads different pieces from different peers at once. It uploads the pieces it already has to others.</li>
+<li>When all pieces have arrived, the client puts them in order to rebuild the file. The peer can then become a seed.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="A swarm of peers exchanging pieces with each other, and a tracker listing the peers">
+<defs><marker id="arr-14-1-b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-accent" x="280" y="20" width="160" height="44"/>
+<text class="dg-bold" x="360" y="48" text-anchor="middle">Tracker</text>
+<circle class="dg-fill" cx="140" cy="190" r="38"/>
+<text class="dg-text" x="140" y="195" text-anchor="middle">Seed</text>
+<circle class="dg-box" cx="360" cy="190" r="38"/>
+<text class="dg-text" x="360" y="195" text-anchor="middle">Peer A</text>
+<circle class="dg-box" cx="580" cy="190" r="38"/>
+<text class="dg-text" x="580" y="195" text-anchor="middle">Peer B</text>
+<line class="dg-dash" x1="320" y1="64" x2="170" y2="160"/>
+<line class="dg-dash" x1="360" y1="64" x2="360" y2="152"/>
+<line class="dg-dash" x1="400" y1="64" x2="550" y2="160"/>
+<line class="dg-line" x1="180" y1="180" x2="320" y2="180" marker-end="url(#arr-14-1-b)"/>
+<line class="dg-line" x1="400" y1="180" x2="540" y2="180" marker-end="url(#arr-14-1-b)"/>
+<line class="dg-line" x1="540" y1="205" x2="400" y2="205" marker-end="url(#arr-14-1-b)"/>
+<text class="dg-small" x="250" y="245" text-anchor="middle">pieces move between peers</text>
+</svg>
+<figcaption>The tracker lists the peers (dashed lines). The peers in the swarm exchange pieces directly (solid arrows).</figcaption></figure>
+<div class="callout ms"><p>For "how BitTorrent shares a file" the marks are for: file split into pieces, torrent file used to join the swarm, tracker lists peers, peers download and upload pieces at the same time, seeds have the whole file.</p></div>
+
+<h3 class="sub-title">Other protocols named in questions</h3>
+<p class="explanation">Past papers also ask about <strong>TLS</strong> (Transport Layer Security). It gives secure communication using encryption and authentication. It protects data integrity and has two layers. HTTPS is HTTP carried over TLS. This is extra to 14.1 and is covered with security in section 17.</p>
+
+<div class="derive" data-title="Which layer and protocol?">
+<div class="step"><p>A user opens a web page. Name the layer and protocol that carry the request, the one that numbers the pieces, and the one that addresses the packets.</p></div>
+<div class="step"><p>The request is made by HTTP, at the Application layer.</p></div>
+<div class="step"><p>Numbering and ordering is TCP at the Transport layer. Addressing is IP at the Internet layer.</p><p class="why">Match the job to the layer: user service, end-to-end delivery, addressing and routing, physical sending.</p></div>
+</div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which layer of TCP/IP splits data into numbered segments and resends missing ones?</p><div class="mcq-options"><button data-why="The Internet layer adds IP addresses and routes packets. It does not number or resend segments.">Internet</button><button data-correct>Transport</button><button data-why="The Link layer sends frames to the next hop on the local network.">Link</button><button data-why="The Application layer gives programs access to the network and defines their protocols.">Application</button></div><p class="mcq-why">TCP is at the Transport layer. It provides sequencing, acknowledgements and retransmission.</p></div>
+<div class="mcq"><p class="mcq-q">Which protocol keeps emails stored on the server so several devices can see them?</p><div class="mcq-options"><button data-why="SMTP only sends email.">SMTP</button><button data-why="POP3 normally downloads the mail to one client and removes it from the server.">POP3</button><button data-correct>IMAP</button><button data-why="FTP transfers files. It is not an email protocol.">FTP</button></div><p class="mcq-why">IMAP keeps messages on the server. SMTP sends, POP3 downloads.</p></div>
+<div class="mcq"><p class="mcq-q">What does a BitTorrent tracker do?</p><div class="mcq-options"><button data-why="Pieces are exchanged between peers, not stored on the tracker.">Stores every piece of the file</button><button data-why="Reassembly is done by the client on each peer.">Reassembles the file</button><button data-correct>Lists the peers in the swarm</button><button data-why="Encryption is not the job of the tracker.">Encrypts the pieces</button></div><p class="mcq-why">The tracker tells a client which peers have the file. The client then connects to them directly.</p></div>
+<div class="mcq"><p class="mcq-q">A packet moves down the stack when it is sent. What happens at each layer?</p><div class="mcq-options"><button data-why="Headers are removed when data moves up the stack on receiving.">A header is removed</button><button data-why="Layers do not skip each other. They talk only to adjacent layers.">The layer passes data straight to the Link layer</button><button data-correct>A header is added</button><button data-why="The message is not encrypted by every layer.">The data is encrypted</button></div><p class="mcq-why">Headers are added going down and removed going up. Each layer talks only to its neighbours.</p></div>
+
+<!-- coverage: "why a protocol is essential for communication between computers" -> Why a protocol is essential (h3) -->
+<!-- coverage: "protocol implementation viewed as a stack, each layer its own functionality" -> The protocol stack and its four layers (h3) -->
+<!-- coverage: "four layers (Application, Transport, Internet, Link)" -> layer diagram and table -->
+<!-- coverage: "purpose and function of each layer" -> layer table -->
+<!-- coverage: "TCP/IP protocol suite; application when a message is sent from one host to another" -> The TCP/IP suite and sending a message (h3) -->
+<!-- coverage: "protocols HTTP, FTP, POP3, IMAP, SMTP, BitTorrent and purposes" -> Application layer protocols table -->
+<!-- coverage: "BitTorrent provides peer-to-peer file sharing" -> BitTorrent and peer-to-peer file sharing (h3) -->

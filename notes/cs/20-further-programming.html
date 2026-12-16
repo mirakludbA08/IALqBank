@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Further programming · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/20-further-programming">
+<meta name="description" content="Cambridge 9618 A Level CS revision notes on programming paradigms (low-level, imperative, OOP, declarative), file processing and exception handling.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Further programming · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Cambridge 9618 A Level CS revision notes on programming paradigms (low-level, imperative, OOP, declarative), file processing and exception handling.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/20-further-programming">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Further programming</h1>
+<p class="IntroductionText">This section looks at the different styles of programming, called paradigms, and at two skills used in almost every program: working with files and handling errors safely. Object-oriented programming and file handling are examined heavily in the long programming questions of Paper 4, and declarative (Prolog-style) questions appear there too. Low-level addressing modes are examined in Paper 4 and also link back to the assembly language you met in AS Level.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-20-1"><span class="spec-badge"><small>Spec</small>20.1</span>Programming paradigms</h2>
+
+<div class="callout spec"><ul>
+<li>Say what a programming paradigm is.</li>
+<li>Describe four paradigms: low-level, imperative (procedural), object-oriented and declarative.</li>
+<li>Low-level: read and write code using immediate, direct, indirect, indexed and relative addressing.</li>
+<li>Imperative: use variables, constructs, procedures and functions, and know structured programming.</li>
+<li>Object-oriented: use the terms object, property/attribute, method, class, inheritance, polymorphism, containment (aggregation), encapsulation, getter, setter and instance; design classes for a problem; write OOP code.</li>
+<li>Declarative: write facts and rules from given information, and write goals that are satisfied using them.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>paradigm</strong> is a style of programming. Each one has its own way of thinking about a problem.</li>
+<li>Addressing modes: immediate uses the number itself; direct uses a location; indirect uses a pointer; indexed adds the index register; relative adds an offset to the current address.</li>
+<li>A class is a template. An object (instance) is made from it. Attributes are private; getters and setters give controlled access (encapsulation).</li>
+<li>A child class inherits from a parent class. Polymorphism means the same method name behaves differently in different classes.</li>
+<li>Declarative programs state facts and rules. A goal asks a question and the system searches for answers.</li>
+</ul>
+
+<h3 class="sub-title">What is a programming paradigm?</h3>
+<p class="explanation">A <strong>programming paradigm</strong> is a style or approach to programming, with its own ideas about how a program is organised and how it solves a problem. A language can support more than one paradigm. Python, for example, supports imperative and object-oriented programming.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Paradigm</th><th>Main idea</th><th>Typical unit</th></tr></thead>
+<tbody>
+<tr><td>Low-level</td><td>Instructions that work directly on registers and memory</td><td>Machine or assembly instruction</td></tr>
+<tr><td>Imperative (procedural)</td><td>A sequence of statements telling the computer how to do the task</td><td>Procedure or function</td></tr>
+<tr><td>Object-oriented</td><td>Data and the code that uses it are bundled into objects</td><td>Class and object</td></tr>
+<tr><td>Declarative</td><td>State facts and rules; the system works out the answer</td><td>Fact, rule, goal</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Low-level programming and addressing modes</h3>
+<p class="explanation"><strong>Low-level programming</strong> uses machine code or assembly language. The instructions match the processor's own operations, so the programmer controls registers and memory directly. An instruction has an opcode (what to do) and an operand (what to do it to). The <strong>addressing mode</strong> says how the operand is used to find the data.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>How the operand is used</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Immediate</strong></td><td>The operand is the value itself.</td><td><code>LDM #5</code> loads the number 5 into ACC.</td></tr>
+<tr><td><strong>Direct</strong></td><td>The operand is the address of the data.</td><td><code>LDD 200</code> loads the contents of address 200 into ACC.</td></tr>
+<tr><td><strong>Indirect</strong></td><td>The operand is the address of a location that holds the address of the data.</td><td><code>LDI 200</code> reads address 200, then loads the contents of the address found there.</td></tr>
+<tr><td><strong>Indexed</strong></td><td>The address is the operand plus the contents of the index register (IX).</td><td><code>LDX 200</code> loads the contents of address 200 + IX.</td></tr>
+<tr><td><strong>Relative</strong></td><td>The address is the current address (the program counter) plus an offset in the operand.</td><td>A jump of +3 goes to the instruction three places on.</td></tr>
+</tbody></table></div>
+
+<div class="derive" data-title="Tracing four addressing modes">
+<div class="step"><p>Memory holds: address 200 contains 205, address 205 contains 40, address 201 contains 7, address 202 contains 9. IX = 2. What does ACC hold after each instruction?</p></div>
+<div class="step"><p><code>LDM #200</code>: immediate, so ACC = 200. <code>LDD 200</code>: direct, so ACC = 205.</p></div>
+<div class="step"><p><code>LDI 200</code>: indirect. Address 200 holds 205, so go to 205 and load 40. ACC = 40.</p></div>
+<div class="step"><p><code>LDX 200</code>: indexed. Address = 200 + 2 = 202. ACC = 9.</p><p class="why">Immediate uses the operand as a value. Direct uses it as an address. Indirect follows one extra step. Indexed adds IX first.</p></div>
+</div>
+
+<pre class="code" data-lang="asm"><code>      LDR #1        // IX = 1
+      LDX TABLE     // ACC = contents of TABLE + IX, so 20
+      OUT           // output 20
+      INC IX        // IX = 2
+      LDX TABLE     // ACC = 30
+      OUT
+      END
+TABLE: 10
+       20
+       30</code></pre>
+<p class="explanation">Indexed addressing is used for arrays: the operand is the start of the array and IX selects the element. Changing IX by 1 moves to the next element. <strong>Relative addressing</strong> is used for jumps, so the code still works if it is loaded at a different place in memory.</p>
+<div class="callout warn"><p>Do not mix up <code>LDM #5</code> (the number 5) with <code>LDD 5</code> (whatever is stored at address 5). This is the commonest addressing mistake.</p></div>
+
+<h3 class="sub-title">Imperative (procedural) programming</h3>
+<p class="explanation"><strong>Imperative programming</strong> writes a program as a list of statements that change the program's state, step by step. The programmer says how the task is done. It uses:</p>
+<ul>
+<li><strong>variables</strong>: named storage whose value can change;</li>
+<li><strong>constructs</strong>: sequence, selection (<code>IF</code>, <code>CASE</code>) and iteration (<code>FOR</code>, <code>WHILE</code>, <code>REPEAT</code>);</li>
+<li><strong>procedures</strong>: named blocks of code that do a job and return no value;</li>
+<li><strong>functions</strong>: named blocks that return one value.</li>
+</ul>
+<p class="explanation"><strong>Structured programming</strong> (assumed from AS Level) means designing the program top-down, splitting it into small modules, and building each module from sequence, selection and iteration only. Each module has one entry and one exit and can be tested alone.</p>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Total : INTEGER
+Total ← 0
+PROCEDURE ShowTotal(Value : INTEGER)
+    OUTPUT "Total is ", Value
+ENDPROCEDURE
+
+FUNCTION Square(N : INTEGER) RETURNS INTEGER
+    RETURN N * N
+ENDFUNCTION
+
+FOR Count ← 1 TO 3
+    Total ← Total + Square(Count)
+NEXT Count
+CALL ShowTotal(Total)</code></pre>
+<p class="explanation">Here <code>Square</code> is called inside an expression because it returns a value. <code>ShowTotal</code> is called with <code>CALL</code> because it does not.</p>
+
+<h3 class="sub-title">Object-oriented programming: the terms</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>Class</strong></td><td>A template (blueprint) that defines the attributes and methods. It is written once.</td></tr>
+<tr><td><strong>Object</strong> / <strong>instance</strong></td><td>One thing made from a class, with its own values. Making it is called instantiation. Memory is allocated for objects, not for the class.</td></tr>
+<tr><td><strong>Property</strong> / <strong>attribute</strong></td><td>A data item stored in the object, such as <code>Name</code>.</td></tr>
+<tr><td><strong>Method</strong></td><td>A procedure or function defined in a class that works on the object's data. The <strong>constructor</strong> is the method that creates and sets up a new object.</td></tr>
+<tr><td><strong>Encapsulation</strong></td><td>Bundling the data with its methods and restricting outside access, usually by making attributes <code>PRIVATE</code>, so they can only be changed through the class's own methods.</td></tr>
+<tr><td><strong>Getter</strong></td><td>A method that returns the value of a private attribute.</td></tr>
+<tr><td><strong>Setter</strong></td><td>A method that sets (and can check) the value of a private attribute.</td></tr>
+<tr><td><strong>Inheritance</strong></td><td>A derived (child) class takes the attributes and methods of a parent (base) class, and can add to them or override them.</td></tr>
+<tr><td><strong>Polymorphism</strong></td><td>Methods with the same name behave differently in different classes, usually because a child class redefines (overrides) an inherited method.</td></tr>
+<tr><td><strong>Containment</strong> (aggregation)</td><td>A class has an attribute that is itself an object of another class, for example a <code>Car</code> contains an <code>Engine</code>. It is a "has a" relationship, while inheritance is an "is a" relationship.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "state one reason attributes are declared private" the mark is: they can only be accessed through the class's own methods (encapsulation). For "describe inheritance" the marks are: a derived class takes the attributes and methods of a parent class, and can extend or override them. For polymorphism: same-named methods are redefined and behave differently in the derived classes.</p></div>
+<div class="callout ms"><p>"Three differences between an object and a class" is credited for: a class is a template defined once and an object is an instance; memory is allocated only for objects; objects are manipulated, not the class.</p></div>
+
+<h3 class="sub-title">Designing classes for a problem</h3>
+<ol>
+<li>Find the <strong>things</strong> in the problem (nouns): these become classes.</li>
+<li>For each class, list the data it must hold: these become <strong>attributes</strong>, each with a data type.</li>
+<li>List what the class must do (verbs): these become <strong>methods</strong>.</li>
+<li>Make the attributes private, and add a constructor, getters and setters.</li>
+<li>Find classes that share attributes and methods. Put the shared part in a parent class and let the others inherit.</li>
+<li>If a class holds another class, use containment.</li>
+</ol>
+<p class="explanation">A <strong>class diagram</strong> shows a class as a box with its name, its attributes (with types) and its methods. Past questions ask you to complete one.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-label="Class diagram: Parrot inherits from Animal">
+<defs><marker id="arr-20-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="220" y="10" width="280" height="110"/>
+<line class="dg-line" x1="220" y1="36" x2="500" y2="36"/>
+<line class="dg-line" x1="220" y1="72" x2="500" y2="72"/>
+<text class="dg-bold" x="360" y="29" text-anchor="middle">Animal</text>
+<text class="dg-small" x="232" y="54">- Name : STRING</text>
+<text class="dg-small" x="232" y="68">- Sound : STRING</text>
+<text class="dg-small" x="232" y="90">+ Constructor()</text>
+<text class="dg-small" x="232" y="106">+ Description() : STRING</text>
+<line class="dg-line" x1="360" y1="190" x2="360" y2="122" marker-end="url(#arr-20-1-a)"/>
+<text class="dg-small" x="372" y="160">inherits</text>
+<rect class="dg-box" x="220" y="190" width="280" height="100"/>
+<line class="dg-line" x1="220" y1="216" x2="500" y2="216"/>
+<line class="dg-line" x1="220" y1="248" x2="500" y2="248"/>
+<text class="dg-bold" x="360" y="209" text-anchor="middle">Parrot</text>
+<text class="dg-small" x="232" y="236">- NumberWords : INTEGER</text>
+<text class="dg-small" x="232" y="266">+ Description() : STRING</text>
+<text class="dg-small" x="232" y="282">+ ChangeNumberWords()</text>
+</svg>
+<figcaption>Parrot is the child class. It has everything Animal has, adds NumberWords, and overrides Description().</figcaption></figure>
+
+<h3 class="sub-title">Writing OOP code</h3>
+<p class="explanation">The exam uses Cambridge pseudocode, or Python, Java or Visual Basic. The pseudocode form is:</p>
+<pre class="code" data-lang="pseudocode"><code>CLASS Animal
+    PRIVATE Name : STRING
+    PRIVATE Sound : STRING
+    PUBLIC PROCEDURE NEW(GivenName : STRING, GivenSound : STRING)
+        Name ← GivenName
+        Sound ← GivenSound
+    ENDPROCEDURE
+    PUBLIC FUNCTION GetName() RETURNS STRING
+        RETURN Name
+    ENDFUNCTION
+    PUBLIC PROCEDURE SetSound(NewSound : STRING)
+        Sound ← NewSound
+    ENDPROCEDURE
+    PUBLIC FUNCTION Description() RETURNS STRING
+        RETURN Name & " says " & Sound
+    ENDFUNCTION
+ENDCLASS
+
+CLASS Parrot INHERITS Animal
+    PRIVATE NumberWords : INTEGER
+    PUBLIC PROCEDURE NEW(GivenName : STRING, GivenSound : STRING, Words : INTEGER)
+        SUPER.NEW(GivenName, GivenSound)
+        NumberWords ← Words
+    ENDPROCEDURE
+    PUBLIC FUNCTION Description() RETURNS STRING
+        RETURN SUPER.Description() & " and knows " & NUM_TO_STR(NumberWords) & " words"
+    ENDFUNCTION
+ENDCLASS
+
+DECLARE Polly : Parrot
+Polly ← NEW Parrot("Polly", "squawk", 12)
+OUTPUT Polly.Description()</code></pre>
+<p class="explanation">The same idea in Python, which you can run and change:</p>
+<div class="runner" data-lang="python" data-title="Class, inheritance and polymorphism"><pre>class Animal:
+    def __init__(self, name, sound):
+        self.__name = name          # private
+        self.__sound = sound
+    def get_name(self):
+        return self.__name
+    def set_sound(self, new_sound):
+        self.__sound = new_sound
+    def description(self):
+        return self.__name + " says " + self.__sound
+
+class Parrot(Animal):
+    def __init__(self, name, sound, words):
+        super().__init__(name, sound)   # call parent constructor
+        self.__words = words
+    def description(self):              # overrides
+        return super().description() + " and knows " + str(self.__words) + " words"
+
+zoo = [Animal("Cat", "meow"), Parrot("Polly", "squawk", 12)]
+for a in zoo:
+    print(a.description())   # same call, different behaviour</pre></div>
+<div class="callout tip"><p>In constructor questions the marks are for: the class header, typed private attributes, a constructor with the right parameters, and one assignment per attribute. In a child class, call the parent constructor first. In the main program, create each object with the right values and store it, for example in an array. Use the getters, not the private attributes, outside the class.</p></div>
+<div class="callout example"><p>Containment: a <code>Library</code> class holds an array of <code>Book</code> objects. The library "has" books. A <code>Novel</code> class that inherits from <code>Book</code> "is a" book.</p></div>
+
+<h3 class="sub-title">Declarative programming</h3>
+<p class="explanation"><strong>Declarative programming</strong> states what is true and what is wanted, not the steps to get there. In logic programming (Prolog style) a program has:</p>
+<ul>
+<li><strong>facts</strong>: statements that are true, such as <code>available(sunroof, hatchback).</code>;</li>
+<li><strong>rules</strong>: facts that depend on conditions, written with <code>:-</code> meaning "if" and a comma meaning "and";</li>
+<li><strong>goals</strong> (queries): questions the system tries to satisfy.</li>
+</ul>
+<p class="explanation">Names of things (atoms) start with a lower-case letter. <strong>Variables</strong> start with a capital letter. Every clause ends with a full stop. The system searches the facts and rules for values that make the goal true. It reports each answer, and backtracks to find more.</p>
+<pre class="code" data-lang="text"><code>01 feature(sunroof).
+02 feature(reversing_camera).
+03 feature(sliding_doors).
+04 available(sunroof, hatchback).
+05 available(reversing_camera, hatchback).
+06 available(sliding_doors, minivan).
+07 unavailable(sliding_doors, hatchback).
+08 choice(X, Car) :- available(X, Car), feature(X).</code></pre>
+<div class="derive" data-title="Satisfying a goal">
+<div class="step"><p>Goal: <code>available(Options, hatchback).</code> What is returned?</p></div>
+<div class="step"><p>The system matches the goal against each <code>available</code> fact. Lines 04 and 05 have <code>hatchback</code> as the second argument. Line 06 does not match.</p></div>
+<div class="step"><p>Answer: <code>Options = sunroof, reversing_camera</code></p><p class="why">The variable Options takes each matching value in turn. Without a variable, a goal such as <code>available(sunroof, hatchback).</code> just gives true or false.</p></div>
+</div>
+<p class="explanation">To use a rule, the goal <code>choice(Opt, minivan).</code> asks the system to prove both parts: find an <code>available</code> fact for the minivan, and check that it is a <code>feature</code>. It gives <code>Opt = sliding_doors</code>.</p>
+<div class="callout ms"><p>Past questions give a list of clauses and ask you to write extra ones, for example to say a new item is a feature, available on one thing and unavailable on another: <code>feature(sliding_doors).</code> <code>available(sliding_doors, minivan).</code> <code>unavailable(sliding_doors, hatchback).</code> Each clause earns a mark. Copy the predicate names and the order of arguments exactly as in the given clauses, and end each with a full stop. For a goal result, write <code>Variable = value</code>, with every answer listed.</p></div>
+<div class="callout warn"><p>Do not start a constant with a capital letter (<code>Jane</code> would be read as a variable). Write <code>jane</code>.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which addressing mode treats the operand as the value to be used?</p><div class="mcq-options"><button data-why="Direct treats the operand as an address.">Direct</button><button data-correct>Immediate</button><button data-why="Indirect treats the operand as the address of an address.">Indirect</button><button data-why="Indexed adds the index register to the operand to make an address.">Indexed</button></div><p class="mcq-why">With LDM #5 the number 5 is the data itself.</p></div>
+<div class="mcq"><p class="mcq-q">Address 50 holds 70 and address 70 holds 9. What does LDI 50 put in ACC?</p><div class="mcq-options"><button data-why="This is what LDD 50 would load.">70</button><button data-why="50 is the operand, not the data.">50</button><button data-correct>9</button><button data-why="LDI follows the address stored at 50, so the answer is not the sum.">79</button></div><p class="mcq-why">LDI reads address 50, finds 70, then loads the contents of address 70, which is 9.</p></div>
+<div class="mcq"><p class="mcq-q">Which OOP feature stops code outside a class from changing an attribute directly?</p><div class="mcq-options"><button data-why="Polymorphism is about one method name behaving differently.">Polymorphism</button><button data-why="Inheritance passes attributes and methods to a child class.">Inheritance</button><button data-why="Containment means one object holds another.">Containment</button><button data-correct>Encapsulation</button></div><p class="mcq-why">Private attributes are reached only through the class's own methods.</p></div>
+<div class="mcq"><p class="mcq-q">In <code>likes(X, music).</code> given the facts <code>likes(ann, music).</code> and <code>likes(raj, music).</code>, what does the variable X become?</p><div class="mcq-options"><button data-why="Raj is also an answer.">ann only</button><button data-correct>ann, then raj</button><button data-why="music is the constant already given in the goal.">music</button><button data-why="A goal with a variable returns values, not just true.">true</button></div><p class="mcq-why">X is matched with each fact in turn, giving X = ann, raj.</p></div>
+<div class="mcq"><p class="mcq-q">A class Parrot redefines the method Description() that it inherited from Animal. This is an example of</p><div class="mcq-options"><button data-why="Encapsulation hides data.">encapsulation</button><button data-why="A setter sets an attribute.">a setter</button><button data-correct>polymorphism (overriding)</button><button data-why="Instantiation creates an object.">instantiation</button></div><p class="mcq-why">The same method name behaves differently in the child class.</p></div>
+
+<h2 class="section-title" id="sp-20-2"><span class="spec-badge"><small>Spec</small>20.2</span>File processing and exception handling</h2>
+
+<div class="callout spec"><ul>
+<li>Write code that opens a file for reading, writing or appending, and closes it.</li>
+<li>Read a record from a file and write a record to a file.</li>
+<li>Process serial, sequential and random files.</li>
+<li>Say what an exception is and why handling it matters; know when to use exception handling; write code that uses it.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Always do three things with a file: open it in the right mode, process it, close it.</li>
+<li>Modes: read (the file must exist), write (replaces the contents), append (adds to the end).</li>
+<li>Serial files are in the order records were added. Sequential files are ordered on a key. Random files put each record at a calculated address.</li>
+<li>An exception is an unexpected event at run time that would stop the program. Exception handling responds to it so the program does not crash.</li>
+<li>Put the risky code (opening a file, converting input, dividing) inside a try block, and report the problem in the except block.</li>
+</ul>
+
+<h3 class="sub-title">Opening and closing a file</h3>
+<p class="explanation">A <strong>file</strong> stores data permanently on backing storage. A program must open a file before using it. Opening links the program to the file and sets the <strong>file mode</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>Effect</th><th>If the file does not exist</th></tr></thead>
+<tbody>
+<tr><td><strong>Read</strong></td><td>Data can be read from the start of the file. Nothing can be changed.</td><td>An error (exception).</td></tr>
+<tr><td><strong>Write</strong></td><td>Data is written from the start. Any old contents are lost.</td><td>The file is created.</td></tr>
+<tr><td><strong>Append</strong></td><td>Data is added at the end. Old contents stay.</td><td>The file is created.</td></tr>
+</tbody></table></div>
+<p class="explanation">Close the file when finished. Closing makes sure all data is saved, and frees the file for other programs. The pseudocode for a text file is:</p>
+<pre class="code" data-lang="pseudocode"><code>OPENFILE "Names.txt" FOR READ     // or WRITE, or APPEND
+// ... use the file ...
+CLOSEFILE "Names.txt"</code></pre>
+
+<h3 class="sub-title">Reading and writing records</h3>
+<p class="explanation">A <strong>record</strong> is a group of related fields about one thing. In a text file a record is often one line, with the fields separated by a character such as a comma. <code>READFILE</code> reads the next line. <code>WRITEFILE</code> writes a line. <code>EOF</code> is true when there is nothing left to read, so loop until it is true when the number of lines is unknown.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE WriteScores(Names : ARRAY OF STRING, Scores : ARRAY OF INTEGER)
+    DECLARE Index : INTEGER
+    OPENFILE "Scores.txt" FOR WRITE
+    FOR Index ← 1 TO 3
+        WRITEFILE "Scores.txt", Names[Index] & "," & NUM_TO_STR(Scores[Index])
+    NEXT Index
+    CLOSEFILE "Scores.txt"
+ENDPROCEDURE
+
+PROCEDURE ReadScores()
+    DECLARE Line : STRING
+    OPENFILE "Scores.txt" FOR READ
+    WHILE NOT EOF("Scores.txt")
+        READFILE "Scores.txt", Line
+        OUTPUT Line
+    ENDWHILE
+    CLOSEFILE "Scores.txt"
+ENDPROCEDURE</code></pre>
+<div class="callout tip"><p>A line is a string. Use <code>NUM_TO_STR</code> when writing a number, and <code>STR_TO_NUM</code> when reading one back. To split a comma-separated line, use <code>MID</code>, <code>LEFT</code>, <code>RIGHT</code> and <code>LENGTH</code> to find the parts.</p></div>
+<div class="callout ms"><p>For "read an unknown number of lines into an array" the marks are for: the header and parameters, opening for read and closing, a loop until end of file, reading and storing each line, returning the array, and exception handling with an output message. For "append each item on a new line": open in append mode, loop through the array, write each item, close.</p></div>
+
+<h3 class="sub-title">Serial, sequential and random files</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>How records are stored</th><th>Finding a record</th><th>Adding a record</th></tr></thead>
+<tbody>
+<tr><td><strong>Serial</strong></td><td>In the order they were added. No sorting.</td><td>Read from the start until found (linear search).</td><td>Append at the end.</td></tr>
+<tr><td><strong>Sequential</strong></td><td>In order of a key field, for example ID number.</td><td>Read from the start until the key is found or passed.</td><td>Copy to a new file, inserting the record in the right place, to keep the order.</td></tr>
+<tr><td><strong>Random</strong></td><td>Each record is at an address worked out from its key, often by a hash function. Records are the same size.</td><td>Calculate the address and go straight there.</td><td>Calculate the address, then write there. If it is taken (a collision), use another place.</td></tr>
+</tbody></table></div>
+<p class="explanation">Serial and sequential files are normally text files read one line at a time, as above. To change or delete a record in them, read all records, change what is needed, and write to a new file. A random file allows a record to be read or written at any position without touching the rest, so it is fast for large files.</p>
+<p class="explanation">For random files, open with the mode <code>RANDOM</code>. Declare a record type for the data. <code>SEEK</code> moves to a position. <code>GETRECORD</code> reads the record there. <code>PUTRECORD</code> writes a record there.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE TAccount
+    DECLARE AccountNumber : INTEGER
+    DECLARE Name : STRING
+    DECLARE Balance : REAL
+ENDTYPE
+
+PROCEDURE ShowAccount(Number : INTEGER)
+    DECLARE ThisAccount : TAccount
+    DECLARE Location : INTEGER
+    OPENFILE "Accounts.dat" FOR RANDOM
+    Location ← Hash(Number)             // function giving the address
+    SEEK "Accounts.dat", Location
+    GETRECORD "Accounts.dat", ThisAccount
+    OUTPUT ThisAccount.Name, ThisAccount.Balance
+    CLOSEFILE "Accounts.dat"
+ENDPROCEDURE</code></pre>
+<p class="explanation">To store a record, do the same but finish with <code>PUTRECORD "Accounts.dat", NewAccount</code>. To find the next empty place, <code>SEEK</code> and <code>GETRECORD</code> in a loop until you read an empty record, then <code>SEEK</code> back and <code>PUTRECORD</code>. Output a message if the file is full.</p>
+<div class="callout ms"><p>In the random file questions each correct line of the completed code earns a mark. The lines credited are: assign or open the file <code>FOR RANDOM</code>, work out the location (often by calling a hash function), <code>SEEK</code> to it, <code>GETRECORD</code> or <code>PUTRECORD</code>, output the record, and <code>CLOSEFILE</code>.</p></div>
+
+<h3 class="sub-title">What is an exception?</h3>
+<p class="explanation">An <strong>exception</strong> is an unexpected or unwanted event during the running of a program that disrupts the normal flow and would normally stop it. <strong>Exception handling</strong> is responding to such an event at run time so that the program does not halt unexpectedly.</p>
+<p class="explanation">Examples: division by zero, a file that does not exist, reaching the end of a file unexpectedly, an invalid array index, invalid input such as text where a number is expected, a full stack (stack overflow), a hardware failure.</p>
+<div class="callout ms"><p>Reasons for exception handling that are credited: to trap run-time errors, to stop the program halting unexpectedly, and to give the user a meaningful message. A definition earns the mark for "responding to an unexpected event at run time so the program does not halt". An example needs to be a real event, such as "file not found".</p></div>
+
+<h3 class="sub-title">When to use exception handling</h3>
+<p class="explanation">Use it where something can go wrong that the program does not control:</p>
+<ul>
+<li>opening, reading or writing a file (it may be missing, locked or damaged);</li>
+<li>converting user input to a number;</li>
+<li>arithmetic that might divide by zero;</li>
+<li>using an index that might be outside the array;</li>
+<li>any use of devices or networks that can fail.</li>
+</ul>
+<p class="explanation">Do not use it as a replacement for ordinary checks. If a simple <code>IF</code> can test a value (for example, is the divisor zero?), validate it first. Use exceptions for events you cannot predict or test cheaply.</p>
+
+<h3 class="sub-title">Writing exception handling code</h3>
+<p class="explanation">The risky code goes in a <strong>try</strong> block. If an exception happens, the program jumps straight to the <strong>except</strong> (catch) block, which responds. The program then carries on, instead of crashing.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE ReadData(FileName : STRING)
+    DECLARE Line : STRING
+    TRY
+        OPENFILE FileName FOR READ
+        WHILE NOT EOF(FileName)
+            READFILE FileName, Line
+            OUTPUT Line
+        ENDWHILE
+        CLOSEFILE FileName
+    EXCEPT
+        OUTPUT "The file could not be read"
+    ENDTRY
+ENDPROCEDURE</code></pre>
+<p class="explanation">Python uses <code>try</code> and <code>except</code>. Run this and change the file name to see the exception handled.</p>
+<div class="runner" data-lang="python" data-title="Files with exception handling"><pre>def write_data(filename, items):
+    try:
+        f = open(filename, "w")        # write mode
+        for item in items:
+            f.write(item + "\n")
+        f.close()
+    except IOError:
+        print("Could not write the file")
+
+def read_data(filename):
+    items = []
+    try:
+        f = open(filename, "r")        # read mode
+        for line in f:
+            items.append(line.rstrip("\n"))
+        f.close()
+    except FileNotFoundError:
+        print("File not found:", filename)
+    return items
+
+write_data("demo.txt", ["red", "green", "blue"])
+print(read_data("demo.txt"))
+print(read_data("missing.txt"))
+try:
+    print(10 // 0)
+except ZeroDivisionError:
+    print("Cannot divide by zero")</pre></div>
+<div class="callout warn"><p>Opening the file must be inside the try block, because opening is where "file not found" happens. A catch block that does nothing, or that prints nothing helpful, loses marks: always output a suitable message.</p></div>
+<div class="callout ms"><p>For "write code that handles an exception when MyData.txt does not exist", the two marks are: a try/except (or equivalent) around the opening of the file, and a message reporting that the file was not found.</p></div>
+
+<div class="mcq"><p class="mcq-q">A program must add new lines to a log file without losing the old lines. Which mode is used?</p><div class="mcq-options"><button data-why="Read does not allow the file to be changed.">Read</button><button data-why="Write replaces the old contents.">Write</button><button data-correct>Append</button><button data-why="Close is not a mode; it ends the use of a file.">Close</button></div><p class="mcq-why">Append adds data at the end and keeps what was already there.</p></div>
+<div class="mcq"><p class="mcq-q">Which type of file puts a record at an address calculated from its key?</p><div class="mcq-options"><button data-why="Serial files store records in the order added.">Serial</button><button data-why="Sequential files are ordered on the key but not placed by calculation.">Sequential</button><button data-why="A text file is a format, not a way of placing records.">Text</button><button data-correct>Random</button></div><p class="mcq-why">A hash function turns the key into an address, so the record can be reached directly.</p></div>
+<div class="mcq"><p class="mcq-q">Which loop is best for reading a text file when the number of lines is not known?</p><div class="mcq-options"><button data-why="A fixed count only works if you know the number of lines.">FOR 1 TO 100</button><button data-correct>WHILE NOT EOF(file)</button><button data-why="This would read once before testing, which fails on an empty file.">READFILE once and stop</button><button data-why="This never ends unless something else stops it.">WHILE TRUE with no test</button></div><p class="mcq-why">EOF becomes true after the last line has been read.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the best description of an exception?</p><div class="mcq-options"><button data-why="A syntax error is found before the program runs.">A mistake in the spelling of a keyword</button><button data-why="That is validation of data, not an exception.">A rule about the format of input</button><button data-why="Exceptions are not planned; they are not part of normal flow.">A planned part of the program</button><button data-correct>An unexpected event at run time that would stop the program</button></div><p class="mcq-why">Examples are division by zero and file not found.</p></div>
+<div class="mcq"><p class="mcq-q">Where should the statement that opens a file be placed when handling a missing file?</p><div class="mcq-options"><button data-why="After the block, the program has already crashed.">After the except block</button><button data-correct>Inside the try block</button><button data-why="The except block runs only after an exception has occurred.">Inside the except block</button><button data-why="The file would be opened even if there is no handler.">Before the try, outside it</button></div><p class="mcq-why">The exception happens when the file is opened, so the open statement must be in the try block.</p></div>
+</div>
+</main>
+</body>
+</html>

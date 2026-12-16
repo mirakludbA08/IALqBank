@@ -25,7 +25,7 @@
   const params = new URLSearchParams(location.search);
   const SUBJECT_LABELS = { physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', maths: 'Maths' };
   // A subject with past papers but no question data for mocks (IT): the panel stays hidden.
-  if (['it'].includes(params.get('s'))) return;
+  if (['it', 'cs'].includes(params.get('s'))) return;
   const subject = SUBJECT_LABELS[params.get('s')] ? params.get('s') : 'physics';
   const label = SUBJECT_LABELS[subject];
   // What a candidate is given with the paper, which a mock cannot print.

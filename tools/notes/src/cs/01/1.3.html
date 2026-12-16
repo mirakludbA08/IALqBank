@@ -1,0 +1,121 @@
+<h2 class="section-title" id="sp-1-3"><span class="spec-badge"><small>Spec</small>1.3</span>Compression</h2>
+
+<div class="callout spec"><ul>
+<li>Explain why files are compressed and give examples of where compression is used.</li>
+<li>Explain lossy and lossless compression, and justify which to use in a given situation.</li>
+<li>Describe how a text file, a bitmap image, a vector graphic and a sound file can be compressed, including run-length encoding (RLE).</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Compression makes a file smaller: less storage, faster transfer, less bandwidth.</li>
+<li>Lossless: the original can be rebuilt exactly. Lossy: some data is removed for ever.</li>
+<li>Text, program code and data files need lossless compression. Photos, video and sound can use lossy.</li>
+<li>RLE replaces a run of identical values with the value and a count. It is lossless.</li>
+<li>RLE can make a file bigger when there are few repeated values.</li>
+</ul>
+
+<h3 class="sub-title">Why compress?</h3>
+<p><strong>Compression</strong> reduces the number of bits needed to store or send a file. The compressed file is smaller. Reasons:</p>
+<ul>
+<li>It takes less storage space, so more files fit on a device or server.</li>
+<li>It transmits faster, because there is less data to send. Downloads and uploads are quicker.</li>
+<li>It uses less bandwidth, so it costs less of a data allowance and causes less congestion.</li>
+<li>It can fit within a limit, such as an email attachment size limit.</li>
+<li>For streaming it reduces buffering, so playback keeps up in real time.</li>
+</ul>
+<div class="callout example"><p>Examples of use: photographs on a website load faster; a teacher compresses (zips) a set of documents before emailing them; a video call or concert live stream is compressed so it can be sent in real time; music is stored as compressed files so a phone holds thousands of songs.</p></div>
+
+<h3 class="sub-title">Lossy and lossless compression</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Lossless</th><th>Lossy</th></tr></thead>
+<tbody>
+<tr><td>What happens</td><td>The data is compressed by an algorithm that can be reversed. Decompressing gives back the exact original.</td><td>Some data is permanently removed. The original cannot be recovered.</td></tr>
+<tr><td>Size reduction</td><td>Smaller file, but not as small as lossy</td><td>Much smaller file</td></tr>
+<tr><td>Quality</td><td>No loss</td><td>Some loss, often not noticeable by eye or ear</td></tr>
+<tr><td>Use for</td><td>Text, source code, programs, data, medical images, anything where every bit matters</td><td>Photographs, video, music where a small loss of quality is acceptable</td></tr>
+<tr><td>Examples</td><td>Run-length encoding</td><td>Reducing resolution, colour depth or sampling rate</td></tr>
+</tbody></table></div>
+<p><strong>Justifying a choice.</strong> Name the type, then give the reason that fits the situation.</p>
+<ul>
+<li>A text file or program: lossless. Any lost data would corrupt the text or stop the program working.</li>
+<li>A photograph for a website, or a streamed video: lossy gives a smaller file, less bandwidth and less buffering, and the removed detail is not noticed. Lossless is also accepted if you justify it, for example because the full quality must be kept.</li>
+</ul>
+<div class="callout ms"><p>"Explain why lossless is used rather than lossy for a text file" is credited for: all the original data must be recoverable, otherwise the text would not make sense (corrupted). For lossy on video: smaller files, less buffering, and the removed data is not noticeable. The mark is for the justification, not just the choice.</p></div>
+<div class="callout warn"><p>Do not say lossy "reduces quality" as the reason it is good. Say that the file is much smaller and the changes are usually unnoticeable. Do not say lossless "has no quality loss" without saying that it keeps the exact original.</p></div>
+
+<h3 class="sub-title">Run-length encoding (RLE)</h3>
+<p><strong>Run-length encoding</strong> is a lossless method. A <strong>run</strong> is a group of identical values next to each other. RLE replaces each run with one copy of the value and the number of repeats (the count).</p>
+<div class="derive" data-title="RLE of aaaabbbcc">
+<div class="step"><p>Find the runs: aaaa, bbb, cc.</p></div>
+<div class="step"><p>Write each as the character then its count: a4, b3, c2.</p></div>
+<div class="step"><p>Answer: a4b3c2. The original 9 characters are stored as 6.</p><p class="why">To decompress, write each character count times. The original is rebuilt exactly, so RLE is lossless.</p></div>
+</div>
+<p><strong>Does it always help?</strong> No. If there are few repeated values, each value still needs a count, so the file can get bigger.</p>
+<div class="derive" data-title="When RLE makes the file bigger">
+<div class="step"><p>The text "abcd" has no runs.</p></div>
+<div class="step"><p>RLE gives a1b1c1d1. That is 8 characters instead of 4.</p></div>
+<div class="step"><p>The count is extra data when nothing repeats.</p></div>
+</div>
+<div class="callout ms"><p>"Explain why RLE sometimes increases the size of a text file" is credited for: repeated runs rarely occur in ordinary text, so storing a character and its count takes as much space as, or more than, the character on its own. An example such as Red-Green-Blue becoming Red 1 Green 1 Blue 1 earns the example mark.</p></div>
+<div class="cs-widget" data-widget="rle"></div>
+<div class="runner" data-lang="python" data-title="Run-length encoding"><pre>def rle(s):
+    out = ""
+    i = 0
+    while i &lt; len(s):
+        j = i
+        while j &lt; len(s) and s[j] == s[i]:
+            j += 1
+        out += s[i] + str(j - i)
+        i = j
+    return out
+
+print(rle("aaaabbbcc"))
+print(rle("abcd"))
+print(rle("WWWWWWWWBBBBWWWW"))</pre></div>
+
+<h3 class="sub-title">Compressing a text file</h3>
+<p>Text must be compressed <strong>losslessly</strong>, because every character is needed. RLE can be used: each run of repeated characters is replaced by one copy of the character and a count. It works well only when the text has long runs (for example spaces or repeated letters).</p>
+<div class="callout ms"><p>"Describe how a text file is compressed using RLE" is credited for: the character is stored once with a count of the repeats (2 marks), and a relevant example such as aaaa becoming a4 (1 mark).</p></div>
+
+<h3 class="sub-title">Compressing a bitmap image</h3>
+<p><strong>Lossless: RLE.</strong> In a row of pixels, runs of the same colour are stored as the colour code followed by the count. This works well for images with large blocks of one colour, such as a logo or a black-and-white scan.</p>
+<div class="derive" data-title="RLE of a row of pixels (W = white, B = black)">
+<div class="step"><p>The row is: W W W W W W W W B B B B W W W W (16 pixels).</p></div>
+<div class="step"><p>Runs: 8 whites, 4 blacks, 4 whites.</p></div>
+<div class="step"><p>Stored as W8 B4 W4. Three pairs replace sixteen pixels.</p><p class="why">With colour codes the pairs are code then count, for example 3B 9, 1A 3, ... A photograph has few runs, so RLE saves little and may enlarge the file.</p></div>
+</div>
+<p>A black and white image stores one bit per pixel (1 for black, 0 for white), in sequence. RLE then stores the colour and the length of each run.</p>
+<p><strong>Lossy:</strong> reduce the colour depth (fewer colours), reduce the image resolution (fewer pixels), or use a lossy format that discards detail the eye does not notice. The changes cannot be undone. Cropping also removes pixels.</p>
+<div class="callout ms"><p>"Explain how RLE compresses a bitmap" is credited for: find runs of consecutive pixels of the same colour, store the colour once with the repeat count, refer to the image given, and say it is lossless.</p></div>
+
+<h3 class="sub-title">Compressing a vector graphic</h3>
+<p>A vector graphic is already stored compactly as a drawing list, so it is usually small. It can be compressed further in these ways.</p>
+<ul>
+<li><strong>Lossless:</strong> compress the drawing-list file itself with a lossless method (the list is text, so repeated values and patterns can be replaced), and reuse a shared object instead of storing it again.</li>
+<li><strong>Lossy:</strong> reduce the precision of the stored coordinates and properties, or remove tiny or hidden objects. The picture changes very slightly.</li>
+</ul>
+<div class="callout tip"><p>The main reason a vector graphic is small is how it is stored (formulae, not pixels). Do not describe pixel-based RLE for a vector graphic.</p></div>
+
+<h3 class="sub-title">Compressing a sound file</h3>
+<ul>
+<li><strong>Lossy:</strong> reduce the sampling rate (fewer samples per second) or the sampling resolution (fewer bits per sample), so less data is stored. Another lossy method removes sounds that humans cannot hear or that are masked by louder sounds. This is how MP3 works.</li>
+<li><strong>Lossless:</strong> RLE for runs of identical samples (for example silence), or store the differences between neighbouring samples, which are smaller numbers needing fewer bits. The original sound is rebuilt exactly.</li>
+</ul>
+<div class="callout ms"><p>"Describe one lossy method of compressing a sound file" is credited for naming the method and saying why it works: for example a lower sampling rate or resolution gives fewer bits to store, or inaudible frequencies are removed.</p></div>
+
+<h3 class="sub-title">Extra: compressing video (not in the syllabus)</h3>
+<p>Past papers have also asked about video. <strong>Spatial redundancy</strong> is repeated pixels inside one frame, which can be compressed with RLE. <strong>Temporal redundancy</strong> is pixels that do not change from one frame to the next. Only the differences between frames are stored.</p>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">What is the run-length encoding of the string "wwwwbb"?</p><div class="mcq-options"><button data-why="This lists the counts first and the characters second, in the wrong order, and is not the usual form.">46wb</button><button data-why="This does not show the counts of the runs.">wb</button><button data-correct>w4b2</button><button data-why="This is the string with the counts swapped to the wrong letters.">w2b4</button></div><p class="mcq-why">Four w, then two b: w4b2.</p></div>
+<div class="mcq"><p class="mcq-q">Why should a text file be compressed with a lossless method?</p><div class="mcq-options"><button data-why="Lossless files are not always smaller than lossy ones.">Lossless always gives the smallest file</button><button data-why="Lossy methods are not faster to send because of this reason, and speed is not the issue.">Lossless is faster to send</button><button data-why="Lossy loses data. Characters are not always noticeable by eye.">The lost characters would not be noticed</button><button data-correct>All the original data must be recovered or the text is corrupted</button></div><p class="mcq-why">Lossless compression can be reversed exactly. Lossy compression removes data for ever.</p></div>
+<div class="mcq"><p class="mcq-q">Which text is most likely to get larger when compressed with RLE?</p><div class="mcq-options"><button data-why="This has long runs, so RLE shrinks it a lot.">aaaaaaaaaaaa</button><button data-correct>abcdefgh</button><button data-why="This has runs of 5, so RLE shrinks it.">xxxxxyyyyy</button><button data-why="This has pairs of repeated letters, which RLE saves a little on.">aabbccdd</button></div><p class="mcq-why">With no repeated characters every character gains a count, so abcdefgh becomes a1b1c1d1e1f1g1h1.</p></div>
+<div class="mcq"><p class="mcq-q">A photograph is uploaded to a website. Which statement best justifies lossy compression?</p><div class="mcq-options"><button data-why="Lossy compression cannot give back the original.">The original can be rebuilt exactly</button><button data-correct>The file is much smaller, loads faster, and the removed detail is hardly noticed</button><button data-why="Lossy methods remove data, so the quality is not unchanged.">The quality stays exactly the same</button><button data-why="This describes RLE, which is lossless, and photographs have few long runs.">It replaces runs of the same colour with a count</button></div><p class="mcq-why">A smaller file means less storage, less bandwidth and faster loading.</p></div>
+
+<!-- coverage: "the need for and examples of the use of compression" -> Why compress? (h3) -->
+<!-- coverage: "lossy and lossless compression and justify the use of a method in a given situation" -> Lossy and lossless compression (h3) -->
+<!-- coverage: "how a text file can be compressed" -> Compressing a text file (h3) -->
+<!-- coverage: "how a bitmap image can be compressed" -> Compressing a bitmap image (h3) -->
+<!-- coverage: "how a vector graphic can be compressed" -> Compressing a vector graphic (h3) -->
+<!-- coverage: "how a sound file can be compressed" -> Compressing a sound file (h3) -->
+<!-- coverage: "including the use of run-length encoding (RLE)" -> Run-length encoding (h3), rle widget, python runner -->

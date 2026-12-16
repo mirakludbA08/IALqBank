@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/11-programming">
+<meta name="description" content="Cambridge 9618 section 11: pseudocode basics, selection and loops, procedures, functions and parameters, with worked examples and exam tips.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Programming · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Cambridge 9618 section 11: pseudocode basics, selection and loops, procedures, functions and parameters, with worked examples and exam tips.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/11-programming">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Programming</h1>
+<p class="IntroductionText">This section is about writing programs in pseudocode. First you learn the basics: constants, variables, assignment, operators, input, output and built-in functions. Then you control the order of the steps with selection (IF, CASE) and iteration (three kinds of loop). Last, you split a program into procedures and functions that take parameters. Paper 2 tests the pseudocode, and Paper 4 asks you to write the same ideas as working program code.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-11-1"><span class="spec-badge"><small>Spec</small>11.1</span>Programming basics</h2>
+
+<div class="callout spec"><ul>
+<li>Turn a design (a program flowchart or structured English) into pseudocode.</li>
+<li>Write pseudocode to declare and set constants, declare variables, assign values, use arithmetic and logical operators, take input from the keyboard and give output to the screen.</li>
+<li>Use built-in functions and library routines.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>variable</strong> can change while the program runs. A <strong>constant</strong> is set once and never changes.</li>
+<li>Declare first: <code>DECLARE Count : INTEGER</code>. Assign with <code>←</code>: <code>Count ← 0</code>.</li>
+<li>Use the right data type. Mixing types (for example adding a number to a string) is an error.</li>
+<li><code>DIV</code> gives the whole-number part of a division. <code>MOD</code> gives the remainder.</li>
+<li>String positions start at 1. <code>MID("Hello", 2, 3)</code> is <code>"ell"</code>.</li>
+<li>Choose meaningful identifier names. <code>I1</code>, <code>I2</code> and <code>I3</code> are poor names.</li>
+</ul>
+
+<h3 class="sub-title">Variables, data types and identifiers</h3>
+<p class="explanation">A <strong>variable</strong> is a named place in memory that holds a value. Its name is an <strong>identifier</strong>. A good identifier says what the variable is used for, such as <code>TotalCost</code>. This makes the program easier to read, debug, modify and test.</p>
+<p class="explanation">A <strong>data type</strong> says what kind of value a variable holds. You must <strong>declare</strong> a variable, which means state its name and type, before you use it.</p>
+<div class="table-wrap"><table><thead><tr><th>Data type</th><th>Holds</th><th>Example value</th></tr></thead><tbody>
+<tr><td><code>INTEGER</code></td><td>a whole number</td><td><code>27</code></td></tr>
+<tr><td><code>REAL</code></td><td>a number with a fractional part</td><td><code>3.14</code></td></tr>
+<tr><td><code>CHAR</code></td><td>one character (single quotes)</td><td><code>'A'</code></td></tr>
+<tr><td><code>STRING</code></td><td>text (double quotes)</td><td><code>"Court1"</code></td></tr>
+<tr><td><code>BOOLEAN</code></td><td>true or false</td><td><code>TRUE</code></td></tr>
+<tr><td><code>DATE</code></td><td>a calendar date</td><td><code>04/02/2025</code></td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Score : INTEGER
+DECLARE Name : STRING
+DECLARE Passed : BOOLEAN</code></pre>
+
+<h3 class="sub-title">Constants</h3>
+<p class="explanation">A <strong>constant</strong> is a named value that is declared and set once. The program cannot change it afterwards. You declare and initialise it in one statement.</p>
+<pre class="code" data-lang="pseudocode"><code>CONSTANT TaxRate ← 0.2
+CONSTANT MaxItems ← 100</code></pre>
+<p class="explanation">Use a constant instead of typing the same value in many places. The benefits are:</p>
+<ul>
+<li>the value is entered once, so it cannot be typed differently in different places;</li>
+<li>it cannot be changed by accident;</li>
+<li>to update it, you change one line (easy maintenance);</li>
+<li>the name explains the meaning, so the program is easier to understand.</li>
+</ul>
+<div class="callout ms"><p>"Identify a better way to represent fixed tax rates (or postal costs)" earns 1 mark for "use constants". Then up to 3 marks for the benefits above. Say "this program" and mention the actual values, such as the tax rates.</p></div>
+
+<h3 class="sub-title">Assignment and initialisation</h3>
+<p class="explanation"><strong>Assignment</strong> stores a value in a variable. Use the arrow <code>←</code>. The left side is the variable. The right side is a value or an expression. The first time you give a variable a value is <strong>initialisation</strong>. Always initialise counters and totals before a loop.</p>
+<pre class="code" data-lang="pseudocode"><code>Total ← 0
+Name ← "Amy"
+Area ← Width * Height</code></pre>
+<div class="callout warn"><p>The arrow <code>←</code> assigns. A single <code>=</code> only compares. Writing <code>Total = 0</code> as an assignment is an error that the exam asks you to spot.</p></div>
+
+<h3 class="sub-title">Operators and expressions</h3>
+<p class="explanation">An <strong>expression</strong> is a combination of values, variables and operators that gives one value. Brackets are worked out first.</p>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Operators</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Arithmetic</td><td><code>+ - * /</code> and <code>^</code></td><td><code>/</code> always gives a REAL. <code>^</code> is a power.</td></tr>
+<tr><td>Whole-number division</td><td><code>DIV</code></td><td><code>17 DIV 5</code> is <code>3</code></td></tr>
+<tr><td>Remainder</td><td><code>MOD</code></td><td><code>17 MOD 5</code> is <code>2</code></td></tr>
+<tr><td>Comparison</td><td><code>= &lt;&gt; &lt; &lt;= &gt; &gt;=</code></td><td>give TRUE or FALSE</td></tr>
+<tr><td>Logical</td><td><code>AND OR NOT</code></td><td>work only on BOOLEAN values</td></tr>
+<tr><td>String join</td><td><code>&amp;</code></td><td>joins two strings. <code>"Sub" &amp; "set"</code> is <code>"Subset"</code></td></tr>
+</tbody></table></div>
+<p class="explanation">Logical operators follow these rules. <code>AND</code> is TRUE only if both sides are TRUE. <code>OR</code> is TRUE if at least one side is TRUE. <code>NOT</code> reverses a value.</p>
+<div class="callout tip"><p><code>MOD</code> is very useful. <code>N MOD 2 = 0</code> tests for an even number. <code>N MOD 10</code> gives the last digit. <code>(X MOD 3) + 1</code> gives a value that cycles through 1, 2, 3.</p></div>
+<div class="callout warn"><p>Each operator needs the right types. <code>&amp;</code> needs strings on both sides, so <code>"Item" &amp; 3</code> is an error (use <code>NUM_TO_STR(3)</code>). <code>OR 4</code> is an error because 4 is not BOOLEAN. You cannot multiply a string. Mark schemes ask "describe the error or write NO ERROR".</p></div>
+
+<h3 class="sub-title">Input and output</h3>
+<p class="explanation"><strong>Input</strong> reads a value from the keyboard into a variable. <strong>Output</strong> shows values on the console. You can list several items after <code>OUTPUT</code>, separated by commas. Give the user a prompt before the input.</p>
+<pre class="code" data-lang="pseudocode"><code>OUTPUT "Enter your age"
+INPUT Age
+OUTPUT "You are ", Age, " years old"</code></pre>
+
+<h3 class="sub-title">Built-in functions and library routines</h3>
+<p class="explanation">A <strong>built-in function</strong> is a ready-made routine that you call by name. It takes values in brackets and returns a result. A <strong>library routine</strong> is a tested routine stored in a library that your program can use. You do not write it yourself, so you save time and reduce errors. In the exam, any function not in the pseudocode guide is given to you, and string functions are always given.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>What it does</th><th>Example and result</th></tr></thead><tbody>
+<tr><td><code>LENGTH(s)</code></td><td>number of characters in string <code>s</code></td><td><code>LENGTH("Kipper")</code> gives <code>6</code></td></tr>
+<tr><td><code>LEFT(s, n)</code></td><td>first <code>n</code> characters</td><td><code>LEFT("Stepwise", 2)</code> gives <code>"St"</code></td></tr>
+<tr><td><code>RIGHT(s, n)</code></td><td>last <code>n</code> characters</td><td><code>RIGHT("ABC123", 3)</code> gives <code>"123"</code></td></tr>
+<tr><td><code>MID(s, start, n)</code></td><td><code>n</code> characters from position <code>start</code> (first position is 1)</td><td><code>MID("Concatenate", 6, 3)</code> gives <code>"ate"</code></td></tr>
+<tr><td><code>UCASE(c)</code>, <code>LCASE(c)</code></td><td>change one CHAR to upper or lower case</td><td><code>LCASE('A')</code> gives <code>'a'</code></td></tr>
+<tr><td><code>TO_UPPER(s)</code>, <code>TO_LOWER(s)</code></td><td>change a whole STRING to upper or lower case</td><td><code>TO_LOWER("SI")</code> gives <code>"si"</code></td></tr>
+<tr><td><code>NUM_TO_STR(x)</code></td><td>number to string</td><td><code>NUM_TO_STR(27)</code> gives <code>"27"</code></td></tr>
+<tr><td><code>STR_TO_NUM(s)</code></td><td>string to number</td><td><code>STR_TO_NUM("27")</code> gives <code>27</code></td></tr>
+<tr><td><code>IS_NUM(s)</code></td><td>TRUE if the string can be a number</td><td><code>IS_NUM("45000")</code> gives <code>TRUE</code></td></tr>
+<tr><td><code>ASC(c)</code></td><td>character to its character code</td><td><code>ASC('C')</code> gives <code>67</code></td></tr>
+<tr><td><code>CHR(n)</code></td><td>character code to character</td><td><code>CHR(68)</code> gives <code>'D'</code></td></tr>
+<tr><td><code>INT(x)</code></td><td>whole-number part (decimals dropped)</td><td><code>INT(27.509)</code> gives <code>27</code></td></tr>
+<tr><td><code>RAND(x)</code></td><td>random real from 0 up to (not including) <code>x</code></td><td><code>INT(RAND(6)) + 1</code> gives 1 to 6</td></tr>
+<tr><td><code>DAY(d)</code>, <code>MONTH(d)</code>, <code>YEAR(d)</code></td><td>part of a DATE, as an INTEGER</td><td><code>MONTH(04/02/2025)</code> gives <code>2</code></td></tr>
+<tr><td><code>DAYINDEX(d)</code></td><td>day of the week: Sunday is 1, Monday is 2, up to Saturday 7</td><td>Thursday gives <code>5</code></td></tr>
+<tr><td><code>SETDATE(d, m, y)</code></td><td>builds a DATE</td><td><code>SETDATE(4, 2, 2025)</code></td></tr>
+<tr><td><code>TODAY()</code></td><td>today's date</td><td>used to get the current date</td></tr>
+</tbody></table></div>
+<p class="explanation">Functions can be nested. The inside one is worked out first. <code>STR_TO_NUM(MID("Court1.4Upper", 6, 3))</code> first gives <code>"1.4"</code>, then <code>1.4</code>.</p>
+<div class="callout ms"><p>The most common question gives four expressions and asks for the value or data type of each, or asks you to complete an expression so that it gives a stated value. One mark per row. Check the type of each argument: <code>IS_NUM</code> takes a string, <code>CHR</code> takes an integer, <code>LCASE</code> takes a char, and <code>MID</code> needs enough characters from its start position.</p></div>
+<div class="callout warn"><p>Common errors to spot: <code>LEFT</code> asking for more characters than the string has; <code>MID</code> with a start of 0; a missing closing quote or bracket; <code>CHR('A')</code> (CHR needs an integer, use <code>ASC</code>); <code>IS_NUM(12)</code> (needs a string); comparing <code>MONTH(d)</code> (an integer) with a quoted string.</p></div>
+
+<h3 class="sub-title">Worked example: evaluating expressions</h3>
+<div class="derive" data-title="Values of expressions"><div class="step"><p>Given <code>Speed ← 4</code>, <code>Status ← TRUE</code>, <code>Code ← "AB12"</code>. Find the type of <code>Speed * 2.5</code>, <code>NOT Status</code>, <code>RIGHT(Code, 2)</code>, <code>IS_NUM(Code)</code>.</p></div><div class="step"><p><code>Speed * 2.5</code> is <code>10.0</code>. A number with a decimal part is REAL.</p></div><div class="step"><p><code>NOT Status</code> is FALSE. Type BOOLEAN. <code>RIGHT(Code, 2)</code> is <code>"12"</code>. Type STRING.</p></div><div class="step"><p><code>IS_NUM(Code)</code> is FALSE because <code>"AB12"</code> is not a number. The type is BOOLEAN.</p><p class="why">The type of the result depends on the function, not on the value. IS_NUM always gives BOOLEAN. RIGHT always gives STRING.</p></div></div>
+
+<h3 class="sub-title">From a design to pseudocode</h3>
+<p class="explanation">A design can be a <strong>program flowchart</strong> or <strong>structured English</strong>. Both show the steps in order. In a flowchart, a rectangle is a process (assignment), a parallelogram is input or output, and a diamond is a decision (IF or a loop test). In structured English, the steps are written as short sentences with words such as "if", "repeat" and "until".</p>
+<div class="table-wrap"><table><thead><tr><th>Design says</th><th>Pseudocode</th></tr></thead><tbody>
+<tr><td>Parallelogram "Input X" or "read X"</td><td><code>INPUT X</code></td></tr>
+<tr><td>Parallelogram "Print X" or "display X"</td><td><code>OUTPUT X</code></td></tr>
+<tr><td>Rectangle "Total = Total + X" or "add X to total"</td><td><code>Total ← Total + X</code></td></tr>
+<tr><td>Diamond with Yes and No branches</td><td><code>IF ... THEN ... ELSE ... ENDIF</code> or a loop condition</td></tr>
+<tr><td>Arrow going back to an earlier step</td><td>a loop</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Structured English to pseudocode"><div class="step"><p>Structured English: "Ask the user for a price. Add 20% tax. Output the final price."</p></div><div class="step"><p>Plan the identifiers: a constant <code>TaxRate</code>, and variables <code>Price</code> and <code>Final</code>, both REAL.</p></div><div class="step"><p>Write each sentence as one or more statements.</p><pre class="code" data-lang="pseudocode"><code>CONSTANT TaxRate ← 0.2
+DECLARE Price : REAL
+DECLARE Final : REAL
+OUTPUT "Enter the price"
+INPUT Price
+Final ← Price + Price * TaxRate
+OUTPUT "Final price: ", Final</code></pre><p class="why">One sentence in the design becomes one statement, in the same order. Declare everything you use. Do not add steps the design does not have.</p></div></div>
+<div class="callout tip"><p>When you write pseudocode for a question, declare your variables, initialise totals and counters, and use the exact names the question gives. Marks are given for the declarations as well as the logic.</p></div>
+
+<h3 class="sub-title">Try it</h3>
+<div class="runner" data-lang="pseudocode" data-title="Constants, expressions and functions"><pre>CONSTANT TaxRate ← 0.2
+DECLARE Price : REAL
+DECLARE Word : STRING
+Price ← 50
+OUTPUT "With tax: ", Price + Price * TaxRate
+OUTPUT 17 DIV 5, " remainder ", 17 MOD 5
+Word ← "Programming"
+OUTPUT LENGTH(Word)
+OUTPUT LEFT(Word, 3) &amp; "..."
+OUTPUT MID(Word, 4, 4)
+OUTPUT TO_UPPER(RIGHT(Word, 4))
+OUTPUT INT(27.509)
+OUTPUT IS_NUM("45000")</pre></div>
+
+<div class="mcq"><p class="mcq-q">What is the value of <code>(20 MOD 3) + 1</code>?</p><div class="mcq-options"><button data-why="That is 20 DIV 3 (6) plus 1 is 7. MOD gives the remainder.">7</button><button data-correct>3</button><button data-why="20 MOD 3 is 2, not 1. Then you add 1.">2</button><button data-why="That ignores the + 1. 20 MOD 3 is 2.">21</button></div><p class="mcq-why">20 divided by 3 is 6 remainder 2, so 20 MOD 3 is 2. Add 1 to get 3.</p></div>
+<div class="mcq"><p class="mcq-q">Why is a constant better than typing a tax rate in several places?</p><div class="mcq-options"><button data-why="Constants do not make the program run faster. The benefit is for the programmer.">The program runs faster</button><button data-why="A constant can be changed by editing its declaration, not while the program runs.">The value can change as the program runs</button><button data-correct>The value is entered once, so it is easy to update and cannot be typed inconsistently</button><button data-why="Variables and constants both use memory. Memory is not the reason.">It uses no memory</button></div><p class="mcq-why">One declaration means one place to change and no mismatched copies. The name also explains the value.</p></div>
+<div class="mcq"><p class="mcq-q">What is the value of <code>MID("Elwood", 3, 2)</code>?</p><div class="mcq-options"><button data-why="That is MID(..., 2, 2). Position 1 is the first character.">"lw"</button><button data-why="That is the single character at position 3.">"w"</button><button data-correct>"wo"</button><button data-why="That is MID(..., 3, 3).">"woo"</button></div><p class="mcq-why">The positions are E=1, l=2, w=3, o=4. Start at position 3 and take 2 characters: "wo".</p></div>
+<div class="mcq"><p class="mcq-q">Which statement has an error?</p><div class="mcq-options"><button data-why="This is correct. NUM_TO_STR gives a string, so the join works.">Label ← "No." &amp; NUM_TO_STR(5)</button><button data-why="This is correct. LENGTH gives an integer and * 2 is valid.">Size ← LENGTH("Hello") * 2</button><button data-correct>Total = 0</button><button data-why="This is correct. IS_NUM takes a string and gives a BOOLEAN.">Ok ← IS_NUM("45")</button></div><p class="mcq-why">Assignment uses the arrow. <code>=</code> is a comparison, so it cannot set a value.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>IS_NUM("12a")</code> return?</p><div class="mcq-options"><button data-why="The string contains a letter, so it is not a number.">TRUE</button><button data-correct>FALSE</button><button data-why="IS_NUM returns a BOOLEAN, not a number.">12</button><button data-why="IS_NUM returns a BOOLEAN. It does not cause an error for a string.">ERROR</button></div><p class="mcq-why">IS_NUM tests whether a string could be read as a number. It gives TRUE or FALSE.</p></div>
+
+<h2 class="section-title" id="sp-11-2"><span class="spec-badge"><small>Spec</small>11.2</span>Constructs</h2>
+
+<div class="callout spec"><ul>
+<li>Write pseudocode for selection: <code>IF</code> with <code>ELSE</code>, nested <code>IF</code>, and <code>CASE</code>.</li>
+<li>Write pseudocode for iteration: a count-controlled loop, a post-condition loop and a pre-condition loop.</li>
+<li>Explain why one loop structure suits a problem better than another.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>There are three constructs: <strong>sequence</strong> (one step after another), <strong>selection</strong> (choose) and <strong>iteration</strong> (repeat).</li>
+<li><code>IF</code> and <code>CASE</code> are selection. <code>FOR</code>, <code>WHILE</code> and <code>REPEAT</code> are iteration.</li>
+<li><code>FOR</code> is count-controlled: use it when the number of repeats is known.</li>
+<li><code>WHILE</code> tests at the start and may run zero times. <code>REPEAT ... UNTIL</code> tests at the end and always runs at least once.</li>
+<li>A <code>CASE</code> tests its clauses in order and stops at the first match. <code>OTHERWISE</code> catches everything else.</li>
+</ul>
+
+<h3 class="sub-title">The three constructs</h3>
+<p class="explanation"><strong>Sequence</strong> means the statements run one after another, in order. <strong>Selection</strong> means the program chooses which statements to run, using a condition. <strong>Iteration</strong> means the program repeats statements. Every algorithm is built from these three, plus subroutines (see 11.3).</p>
+<div class="callout ms"><p>A common question shows pseudocode and asks you to tick which constructs it uses. <code>Index ← Index + 1</code> is assignment. <code>IF</code> and <code>CASE</code> are selection. <code>FOR</code>, <code>WHILE</code> and <code>REPEAT</code> are iteration. A <code>CALL</code> or function call is a subroutine. One extract can use several, such as a <code>FOR</code> loop containing an <code>IF</code>: tick both selection and iteration.</p></div>
+
+<h3 class="sub-title">Selection: IF, ELSE and nested IF</h3>
+<p class="explanation">An <strong>IF</strong> statement runs its statements only when its condition is TRUE. The <code>ELSE</code> clause runs when the condition is FALSE. Every <code>IF</code> ends with <code>ENDIF</code>.</p>
+<pre class="code" data-lang="pseudocode"><code>IF Mark &gt;= 50
+   THEN
+      OUTPUT "Pass"
+   ELSE
+      OUTPUT "Fail"
+ENDIF</code></pre>
+<p class="explanation">A <strong>nested IF</strong> is an IF inside another IF. Use it when there are more than two outcomes, or when a second test only matters after the first.</p>
+<pre class="code" data-lang="pseudocode"><code>IF Mark &gt;= 70
+   THEN
+      Grade ← "A"
+   ELSE
+      IF Mark &gt;= 50
+         THEN
+            Grade ← "B"
+         ELSE
+            Grade ← "C"
+      ENDIF
+ENDIF</code></pre>
+<p class="explanation">Conditions can use <code>AND</code>, <code>OR</code> and <code>NOT</code>. A test for a lower-case letter is <code>IF (Ch &gt;= 'a') AND (Ch &lt;= 'z')</code>. To test a range, you need both ends. Put each comparison in brackets.</p>
+<div class="callout tip"><p>The mark scheme often accepts the simpler form of a condition. <code>NOT (Exempt = FALSE)</code> simplifies to <code>Exempt</code>, and <code>NOT Exempt</code> replaces <code>Exempt = FALSE</code>. Learn to simplify negated conditions.</p></div>
+
+<h3 class="sub-title">Selection: CASE</h3>
+<p class="explanation">A <strong>CASE</strong> structure chooses between many values of one variable. It is clearer than a long chain of nested <code>IF</code> statements. Each clause gives a value, a list of values, or a range written with <code>TO</code>. <code>OTHERWISE</code> runs when no clause matches. It must be last. A CASE ends with <code>ENDCASE</code>.</p>
+<pre class="code" data-lang="pseudocode"><code>CASE OF Score
+   &gt; 74      : Grade ← "Distinction"
+   60 TO 74  : Grade ← "Merit"
+   40 TO 59  : Grade ← "Pass"
+   OTHERWISE : Grade ← "Fail"
+ENDCASE</code></pre>
+<pre class="code" data-lang="pseudocode"><code>CASE OF Choice
+   'A' : CALL AddItem()
+   'D' : CALL DeleteItem()
+   OTHERWISE : CALL Error(Choice)
+ENDCASE</code></pre>
+<div class="callout warn"><p>CASE clauses are tested in order, and the first match wins. If a clause for values below 50 comes before a clause for values below 20, the second is never reached. The mark scheme asks for exactly this when a clause "is never performed". Put the most specific clause first.</p></div>
+<div class="callout ms"><p>You may be asked to rewrite a <code>CASE</code> as <code>IF ... THEN ... ELSE ... ENDIF</code>, or the reverse. Test each value in turn, give each the same assignment, and put the <code>OTHERWISE</code> action in the final <code>ELSE</code>. Rewriting a nested IF as a CASE earns marks for the right ranges, the right assignments and <code>OTHERWISE</code>. For "give the keyword that could replace the final condition", the answer is <code>OTHERWISE</code>.</p></div>
+
+<h3 class="sub-title">Iteration: count-controlled loop (FOR)</h3>
+<p class="explanation">A <strong>count-controlled loop</strong> repeats a set number of times. It uses a counter that goes from a start value to an end value. The default step is 1. Use <code>STEP</code> to change it. The loop ends with <code>NEXT</code>.</p>
+<pre class="code" data-lang="pseudocode"><code>FOR Count ← 1 TO 10
+   OUTPUT Count
+NEXT Count
+
+FOR Odd ← 101 TO 199 STEP 2
+   OUTPUT Odd
+NEXT Odd</code></pre>
+
+<h3 class="sub-title">Iteration: pre-condition loop (WHILE)</h3>
+<p class="explanation">A <strong>pre-condition loop</strong> tests its condition before each pass. If the condition is FALSE at the start, the body never runs. It repeats while the condition is TRUE.</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT Number
+WHILE Number &lt;&gt; 0
+   Total ← Total + Number
+   INPUT Number
+ENDWHILE</code></pre>
+<p class="explanation">Notice the first <code>INPUT</code> is before the loop. This is needed so the condition has a value to test.</p>
+
+<h3 class="sub-title">Iteration: post-condition loop (REPEAT ... UNTIL)</h3>
+<p class="explanation">A <strong>post-condition loop</strong> tests its condition after each pass. The body always runs at least once. It repeats until the condition is TRUE, so the condition says when to stop.</p>
+<pre class="code" data-lang="pseudocode"><code>REPEAT
+   OUTPUT "Enter 1 to 20"
+   INPUT Quantity
+UNTIL (Quantity &gt;= 1) AND (Quantity &lt;= 20)</code></pre>
+<div class="callout warn"><p><code>WHILE</code> repeats while the condition is TRUE. <code>REPEAT ... UNTIL</code> stops when the condition is TRUE. Students often write the wrong way round. To change one into the other, negate the condition.</p></div>
+<div class="table-wrap"><table><thead><tr><th></th><th>FOR (count-controlled)</th><th>WHILE (pre-condition)</th><th>REPEAT (post-condition)</th></tr></thead><tbody>
+<tr><td>Test</td><td>counter reaches the end value</td><td>before each pass</td><td>after each pass</td></tr>
+<tr><td>Minimum passes</td><td>0 (if start is past end)</td><td>0</td><td>1</td></tr>
+<tr><td>Repeats</td><td>a known number of times</td><td>while the condition is TRUE</td><td>until the condition is TRUE</td></tr>
+<tr><td>Use for</td><td>every item of an array, 100 inputs</td><td>read until a sentinel; may need no pass</td><td>validation; menus; run at least once</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Choosing the best loop</h3>
+<p class="explanation">To justify a choice, say what is known about the number of repeats.</p>
+<ul>
+<li>The number of passes is known before the loop starts (for example, 100 inputs, or every element of an array): use a <strong>count-controlled loop</strong>. You do not need your own counter, and the code is shorter.</li>
+<li>The number of passes is not known, and the loop could need no passes (for example, read until the end of a file, or until zero is entered): use a <strong>pre-condition loop</strong>.</li>
+<li>The number of passes is not known, but the body must run at least once (for example, ask for a number until it is valid): use a <strong>post-condition loop</strong>.</li>
+</ul>
+<div class="callout ms"><p>Typical marks: "count-controlled (FOR) loop" (1) "because the number of iterations is known" (2). Or "a pre- or post-condition loop" (1) "because the number of iterations is unknown / it ends on a particular input" (1). Always give the reason, not only the name. When a <code>WHILE</code> loop already has a counter that starts, increases and is tested, the better choice is a <code>FOR</code> loop. The lines for the initial value, the increment and the test can be removed.</p></div>
+
+<h3 class="sub-title">Worked example: input 100 numbers</h3>
+<div class="derive" data-title="Sum the positive integers from 100 inputs"><div class="step"><p>Write pseudocode that inputs 100 integers, adds up the positive ones and outputs the total.</p></div><div class="step"><p>The number of inputs is known (100), so use a count-controlled loop. Declare the variables and initialise the total.</p><pre class="code" data-lang="pseudocode"><code>DECLARE Total, Number, Count : INTEGER
+Total ← 0</code></pre></div><div class="step"><p>Loop 100 times. Each time, prompt, input, and test the value.</p><pre class="code" data-lang="pseudocode"><code>FOR Count ← 1 TO 100
+   OUTPUT "Enter a whole number"
+   INPUT Number
+   IF Number &gt; 0
+      THEN
+         Total ← Total + Number
+   ENDIF
+NEXT Count</code></pre></div><div class="step"><p>Output the total after the loop, not inside it.</p><pre class="code" data-lang="pseudocode"><code>OUTPUT "The total is ", Total</code></pre><p class="why">Initialise before the loop, accumulate inside it, report after it. The same plan works for counting and averages.</p></div></div>
+
+<div class="derive" data-title="Guessing game with a post-condition loop"><div class="step"><p>The computer picks a random whole number from 1 to 100. The user guesses until correct, with "too high" or "too low" hints.</p></div><div class="step"><p>The user must guess at least once, so use <code>REPEAT ... UNTIL</code>. <code>RAND(100)</code> gives 0 up to just below 100, so <code>INT(RAND(100)) + 1</code> gives 1 to 100.</p></div><div class="step"><p>Write the full algorithm.</p><pre class="code" data-lang="pseudocode"><code>DECLARE Secret, Guess : INTEGER
+Secret ← INT(RAND(100)) + 1
+REPEAT
+   OUTPUT "Guess the number"
+   INPUT Guess
+   IF Guess &gt; Secret
+      THEN
+         OUTPUT "Too high"
+   ENDIF
+   IF Guess &lt; Secret
+      THEN
+         OUTPUT "Too low"
+   ENDIF
+UNTIL Guess = Secret
+OUTPUT "Correct"</code></pre><p class="why">The marks are for declarations, the random number in range, the loop with prompt and input inside, both checks with messages, and the final message.</p></div></div>
+
+<div class="callout example"><p>A lift door uses a pre-condition loop: while the door sensor is blocked, keep the door open. A cash machine that asks for a PIN uses a post-condition loop: it must ask at least once. A program that prints a times table uses a count-controlled loop: it prints exactly 12 lines.</p></div>
+
+<h3 class="sub-title">Try it</h3>
+<div class="runner" data-lang="pseudocode" data-title="Three loops and a CASE"><pre>DECLARE I, Total, N : INTEGER
+Total ← 0
+FOR I ← 1 TO 5
+   Total ← Total + I
+NEXT I
+OUTPUT "Sum 1 to 5 = ", Total
+N ← 1
+WHILE N &lt; 50
+   N ← N * 2
+ENDWHILE
+OUTPUT "First power of 2 over 50: ", N
+I ← 0
+REPEAT
+   I ← I + 3
+UNTIL I &gt; 10
+OUTPUT "Multiple of 3 over 10: ", I
+CASE OF I
+   1 TO 9 : OUTPUT "single digit"
+   10 TO 99 : OUTPUT "two digits"
+   OTHERWISE : OUTPUT "other"
+ENDCASE</pre></div>
+
+<div class="mcq"><p class="mcq-q">Which loop is best for reading numbers until the user types 0, when the user may type 0 first?</p><div class="mcq-options"><button data-why="The number of inputs is not known, so a count-controlled loop does not fit.">FOR loop</button><button data-why="REPEAT always runs once, so it would treat the first 0 as data unless you add an extra test.">REPEAT ... UNTIL loop</button><button data-correct>WHILE loop</button><button data-why="A CASE structure is selection, not a loop.">CASE structure</button></div><p class="mcq-why">The number of passes is unknown and might be zero, so a pre-condition (WHILE) loop fits.</p></div>
+<div class="mcq"><p class="mcq-q">What is true of a post-condition loop?</p><div class="mcq-options"><button data-why="That describes a pre-condition loop.">The condition is tested before the first pass</button><button data-why="It repeats until the condition is TRUE, not while it is TRUE.">It repeats while the condition is TRUE</button><button data-why="That is a count-controlled loop.">It always runs a fixed number of times</button><button data-correct>The body always runs at least once</button></div><p class="mcq-why">The test is at the end, so the body has already run once when the condition is first checked.</p></div>
+<div class="mcq"><p class="mcq-q">A CASE has clauses <code>&lt; 50</code> then <code>&lt; 20</code> (in that order). Score is 10. Which clause runs?</p><div class="mcq-options"><button data-why="Both match, but clauses are tested in order and the first match wins.">The <code>&lt; 20</code> clause</button><button data-correct>The <code>&lt; 50</code> clause</button><button data-why="Both run is not possible. Only one clause of a CASE runs.">Both clauses</button><button data-why="OTHERWISE only runs when no clause matches. 10 matches the first.">OTHERWISE</button></div><p class="mcq-why">Clauses are tested in order. 10 is less than 50, so the first clause runs and the second is never reached.</p></div>
+<div class="mcq"><p class="mcq-q">How many times does <code>FOR I ← 3 TO 9 STEP 2</code> run the loop body?</p><div class="mcq-options"><button data-why="That would be 3 to 9 with a step of 1 (7 times).">7</button><button data-why="I takes the values 3, 5, 7, 9. Count them all.">3</button><button data-correct>4</button><button data-why="I does not take the value 4. It goes 3, 5, 7, 9.">5</button></div><p class="mcq-why">I takes the values 3, 5, 7 and 9, which is 4 passes.</p></div>
+
+<h2 class="section-title" id="sp-11-3"><span class="spec-badge"><small>Spec</small>11.3</span>Structured programming</h2>
+
+<div class="callout spec"><ul>
+<li>Define and use procedures (with none, one or more parameters) and functions (used in an expression, where the return value replaces the call).</li>
+<li>Explain where in building an algorithm a procedure or a function is the right choice.</li>
+<li>Use parameters, passed by value or by reference.</li>
+<li>Use the terms header, interface, parameter, argument and return value.</li>
+<li>Write efficient pseudocode.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>procedure</strong> does a task and is run with <code>CALL</code>. A <strong>function</strong> returns one value and is used inside an expression.</li>
+<li>A <strong>parameter</strong> is the name in the header. An <strong>argument</strong> is the value you give when you call.</li>
+<li>By value (<code>BYVAL</code>) passes a copy. By reference (<code>BYREF</code>) passes the variable itself, so the subroutine can change it.</li>
+<li>Variables declared inside a subroutine are <strong>local</strong>. They exist only while it runs.</li>
+<li>Split a program into subroutines to reuse code, reduce complexity and make testing easier.</li>
+</ul>
+
+<h3 class="sub-title">Why use subroutines</h3>
+<p class="explanation">A <strong>subroutine</strong> (also called a module) is a named block of code that does one job. Procedures and functions are the two kinds. In structured programming, the program is built from sequence, selection, iteration and subroutines, with a main program that calls them.</p>
+<p class="explanation">Reasons to use a subroutine:</p>
+<ul>
+<li>A task that is needed in several places is written once and called many times (reuse). There is no duplicated code. If it needs to change, you change it in one place, so there are no inconsistent copies.</li>
+<li>It reduces complexity. A big problem is split into small parts, each with a clear purpose.</li>
+<li>Each subroutine can be tested on its own, so testing and maintenance are easier.</li>
+<li>Different programmers can write different subroutines at the same time. A subroutine can also be kept in a library for other programs.</li>
+</ul>
+<div class="callout ms"><p>"State two reasons for using subroutines" is marked for: a repeated or reused task, a specific task, a simpler program, easier testing and maintenance. To describe moving repeated code into a module: create the module, replace each copy of the code with a call, pass in values as parameters, return a result if one is needed, and use local variables inside.</p></div>
+
+<h3 class="sub-title">Procedures</h3>
+<p class="explanation">A <strong>procedure</strong> is a subroutine that performs a task. It does not give back a value in its name. You <strong>define</strong> it once, then <strong>call</strong> it by name with <code>CALL</code>. A procedure may have none, one or more parameters.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE ShowLine()
+   OUTPUT "--------"
+ENDPROCEDURE
+
+PROCEDURE Greet(Name : STRING, Times : INTEGER)
+   DECLARE Count : INTEGER
+   FOR Count ← 1 TO Times
+      OUTPUT "Hello ", Name
+   NEXT Count
+ENDPROCEDURE
+
+CALL ShowLine()
+CALL Greet("Sam", 3)</code></pre>
+<p class="explanation">Use a procedure when the task <em>does</em> something (outputs, inputs, changes an array or a file) and you do not need one answer back. For example: display a menu, read data into an array, sort an array, output a table.</p>
+<div class="callout warn"><p>A procedure call is a statement on its own line. You cannot write <code>X ← CALL ShowLine()</code> or use a procedure inside an expression. The question "identify the module type" is answered by whether it returns a value.</p></div>
+
+<h3 class="sub-title">Functions</h3>
+<p class="explanation">A <strong>function</strong> is a subroutine that returns one value. The header gives the type of that value with <code>RETURNS</code>. The body ends its work with <code>RETURN</code>. A function is <strong>used in an expression</strong>: when it is called, the return value replaces the call.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION Average(A : REAL, B : REAL) RETURNS REAL
+   RETURN (A + B) / 2
+ENDFUNCTION
+
+Mean ← Average(4, 9)
+OUTPUT "The mean is ", Average(10, 20)
+IF Average(Mark1, Mark2) &gt;= 50 THEN
+   OUTPUT "Pass"
+ENDIF</code></pre>
+<p class="explanation">In <code>Mean ← Average(4, 9)</code>, the call is replaced by <code>6.5</code>, so the line works as <code>Mean ← 6.5</code>. Every route through a function must reach a <code>RETURN</code>.</p>
+<p class="explanation">Use a function when the subroutine calculates, tests or looks up a single result that the caller will use. For example: find a total, test whether a string is valid (return a BOOLEAN), convert a value, search for an item (return its position).</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Procedure</th><th>Function</th></tr></thead><tbody>
+<tr><td>Header</td><td><code>PROCEDURE Name(...)</code></td><td><code>FUNCTION Name(...) RETURNS Type</code></td></tr>
+<tr><td>Ends with</td><td><code>ENDPROCEDURE</code></td><td><code>ENDFUNCTION</code></td></tr>
+<tr><td>Returns a value</td><td>no</td><td>yes, with <code>RETURN</code></td></tr>
+<tr><td>Called by</td><td><code>CALL Name(...)</code> as a statement</td><td>inside an expression, such as <code>X ← Name(...)</code></td></tr>
+<tr><td>Use for</td><td>performing a task</td><td>producing one value</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Identify the module type that returns a value": function. "State why it is a function": it returns a value / it is called in an expression. If asked to change a procedure into a function, the change is a header with <code>FUNCTION</code> and <code>RETURNS</code> plus a <code>RETURN</code> statement, and <code>ENDFUNCTION</code>.</p></div>
+
+<h3 class="sub-title">Where to use a procedure or a function</h3>
+<p class="explanation">When you design an algorithm, look for these signs.</p>
+<ul>
+<li>A step is repeated in several places: make it a subroutine.</li>
+<li>A step is a clear, self-contained job: give it a name, such as <code>ReadData</code> or <code>IsValid</code>.</li>
+<li>The job produces one answer that the rest of the algorithm needs: make it a function.</li>
+<li>The job changes data or produces output and no single answer: make it a procedure.</li>
+<li>The job is complex: split it into smaller subroutines so each is easy to write and test.</li>
+</ul>
+
+<h3 class="sub-title">Terminology</h3>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Header</strong></td><td>the first line: keyword, name, parameters and (for a function) the return type</td><td><code>FUNCTION Area(W : REAL, H : REAL) RETURNS REAL</code></td></tr>
+<tr><td><strong>Interface</strong></td><td>what the subroutine shows to the rest of the program: its name, the parameters (names, types, how they are passed) and the return type. The caller needs to know only this, not the code inside</td><td>the header above</td></tr>
+<tr><td><strong>Parameter</strong></td><td>a variable named in the header. It receives a value when the subroutine is called</td><td><code>W</code> and <code>H</code></td></tr>
+<tr><td><strong>Argument</strong></td><td>the actual value or variable given in the call</td><td><code>3</code> and <code>Height</code> in <code>Area(3, Height)</code></td></tr>
+<tr><td><strong>Return value</strong></td><td>the value a function sends back to replace the call</td><td><code>RETURN W * H</code></td></tr>
+</tbody></table></div>
+<figure class="diagram"><svg viewBox="0 0 720 200" role="img" aria-label="A call passes arguments to the parameters of a function and the return value comes back to replace the call">
+<defs><marker id="arr-11-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="30" width="250" height="90"/>
+<text class="dg-bold" x="145" y="55" text-anchor="middle">Main program</text>
+<text class="dg-text" x="145" y="85" text-anchor="middle">Size ← Area(3, Height)</text>
+<text class="dg-small" x="145" y="108" text-anchor="middle">arguments: 3 and Height</text>
+<rect class="dg-fill" x="450" y="30" width="250" height="90"/>
+<text class="dg-bold" x="575" y="55" text-anchor="middle">Function Area</text>
+<text class="dg-small" x="575" y="80" text-anchor="middle">header: Area(W, H) RETURNS REAL</text>
+<text class="dg-small" x="575" y="100" text-anchor="middle">parameters: W and H</text>
+<line class="dg-line" x1="270" y1="50" x2="448" y2="50" marker-end="url(#arr-11-3-a)"/>
+<text class="dg-small" x="360" y="42" text-anchor="middle">call</text>
+<line class="dg-dash" x1="450" y1="100" x2="272" y2="100" marker-end="url(#arr-11-3-a)"/>
+<text class="dg-small" x="360" y="118" text-anchor="middle">return value</text>
+<text class="dg-small" x="360" y="170" text-anchor="middle">the return value replaces the call in the expression</text>
+</svg><figcaption>The call gives arguments to the parameters. The function sends back a return value that replaces the call.</figcaption></figure>
+<div class="callout ms"><p>"Give the term for Count and Message in a procedure header and explain their use": they are <strong>parameters</strong>, used to pass values into the procedure.</p></div>
+
+<h3 class="sub-title">Parameters: by value and by reference</h3>
+<p class="explanation">Parameters pass data into a subroutine. How they are passed matters.</p>
+<ul>
+<li><strong>By value</strong> (<code>BYVAL</code>): the subroutine gets a <em>copy</em> of the argument. Changing the parameter inside does not change the original variable. This is the default and the safe choice.</li>
+<li><strong>By reference</strong> (<code>BYREF</code>): the subroutine gets the <em>variable itself</em> (its address). Changing the parameter changes the original. Use it when a procedure must give results back, or must change a large array without copying it.</li>
+</ul>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE Double(BYVAL A : INTEGER, BYREF B : INTEGER)
+   A ← A * 2
+   B ← B * 2
+ENDPROCEDURE</code></pre>
+<p class="explanation">After <code>X ← 5</code>, <code>Y ← 5</code>, <code>CALL Double(X, Y)</code>, the variable <code>X</code> is still 5 (a copy was changed) and <code>Y</code> is now 10 (the original was changed).</p>
+<div class="runner" data-lang="pseudocode" data-title="By value and by reference"><pre>PROCEDURE Double(BYVAL A : INTEGER, BYREF B : INTEGER)
+   A ← A * 2
+   B ← B * 2
+ENDPROCEDURE
+
+FUNCTION Average(A : REAL, B : REAL) RETURNS REAL
+   RETURN (A + B) / 2
+ENDFUNCTION
+
+DECLARE X, Y : INTEGER
+X ← 5
+Y ← 5
+CALL Double(X, Y)
+OUTPUT "X = ", X, " and Y = ", Y
+OUTPUT "Mean of 4 and 9 is ", Average(4, 9)</pre></div>
+<div class="callout warn"><p>Past papers show a loop variable passed <code>BYREF</code> to a procedure that changes it. The procedure alters the loop's own variable, so the loop behaves in an unexpected way. Pass by value unless the subroutine truly needs to change the original.</p></div>
+
+<h3 class="sub-title">Local and global variables</h3>
+<p class="explanation">A <strong>local variable</strong> is declared inside a subroutine. It can be used only there, and exists only while the subroutine runs. A <strong>global variable</strong> is declared outside all subroutines. Every part of the program can use it, and it exists for the whole run.</p>
+<ul>
+<li>Local variables let different subroutines reuse the same names, keep each subroutine self-contained, and free the memory when the subroutine ends.</li>
+<li>A local variable starts again each call. If a global <code>MyString</code> that builds up text is made local, a new one is created at every call and the earlier contents are lost.</li>
+<li>Prefer parameters and local variables to globals. Globals can be changed from anywhere, which makes errors hard to trace.</li>
+</ul>
+<div class="callout ms"><p>One difference between local and global: scope (where it can be used) or lifetime (how long it exists in memory). Benefits of local: names can be reused, modules are self-contained, memory is reused.</p></div>
+
+<h3 class="sub-title">Writing efficient pseudocode</h3>
+<p class="explanation"><strong>Efficient</strong> code does its job with few steps and little memory, and is easy to follow. In the exam, you write efficient pseudocode when you:</p>
+<ul>
+<li>use the right loop: <code>FOR</code> when the count is known, with no extra counter lines;</li>
+<li>stop a search as soon as the item is found (a conditional loop, or <code>RETURN</code> at once), instead of checking everything;</li>
+<li>use a built-in function (<code>MOD</code>, <code>LENGTH</code>, <code>MID</code>) instead of long hand-made code;</li>
+<li>work out a value once, store it in a variable and reuse it, not repeat the same calculation in a loop;</li>
+<li>combine tests with <code>AND</code> and <code>OR</code>, or use <code>ELSE</code> or <code>CASE</code>, instead of many separate <code>IF</code> statements;</li>
+<li>move repeated code into a subroutine;</li>
+<li>use constants and meaningful names; declare variables; use indentation.</li>
+</ul>
+<div class="derive" data-title="Making a wrap-around index shorter"><div class="step"><p>A buffer has three lines. After line 3, the next line is 1. The code uses an IF to reset <code>LineNum</code>.</p><pre class="code" data-lang="pseudocode"><code>LineNum ← LineNum + 1
+IF LineNum &gt; 3
+   THEN
+      LineNum ← 1
+ENDIF</code></pre></div><div class="step"><p>The value cycles 1, 2, 3, 1, 2, 3. A remainder does this in one statement.</p><pre class="code" data-lang="pseudocode"><code>LineNum ← (LineNum MOD 3) + 1</code></pre><p class="why">3 MOD 3 is 0, then +1 gives 1. 1 MOD 3 is 1, then +1 gives 2. One statement replaces four lines.</p></div></div>
+
+<h3 class="sub-title">Worked examples</h3>
+<div class="derive" data-title="Write a function that counts a character"><div class="step"><p>Write <code>GetNum(Text, Target)</code> that returns how many times <code>Target</code> (a CHAR) appears in the string <code>Text</code>. The test is case-sensitive.</p></div><div class="step"><p>It gives one answer, so use a function. The header has two parameters and returns an INTEGER.</p><pre class="code" data-lang="pseudocode"><code>FUNCTION GetNum(Text : STRING, Target : CHAR) RETURNS INTEGER</code></pre></div><div class="step"><p>Use local variables for the index and the count. Loop over every position and compare one character at a time.</p><pre class="code" data-lang="pseudocode"><code>   DECLARE Index, Count : INTEGER
+   Count ← 0
+   FOR Index ← 1 TO LENGTH(Text)
+      IF MID(Text, Index, 1) = Target
+         THEN
+            Count ← Count + 1
+      ENDIF
+   NEXT Index
+   RETURN Count
+ENDFUNCTION</code></pre><p class="why">Initialise <code>Count</code> before the loop. Return after the loop ends, not inside it. A call such as <code>OUTPUT GetNum("banana", 'a')</code> outputs 3.</p></div></div>
+<div class="derive" data-title="Write a procedure with a loop and a total"><div class="step"><p>Write <code>Count()</code> that inputs values until 99 is entered, counts the odd and even values, and outputs both counts.</p></div><div class="step"><p>It outputs and returns nothing, so use a procedure. The number of inputs is unknown, so use a conditional loop. Declare and initialise the counts first.</p></div><div class="step"><p>Input once before the loop, test with <code>MOD</code>, and output after the loop.</p><pre class="code" data-lang="pseudocode"><code>PROCEDURE Count()
+   DECLARE Value, Odds, Evens : INTEGER
+   Odds ← 0
+   Evens ← 0
+   INPUT Value
+   WHILE Value &lt;&gt; 99
+      IF Value MOD 2 = 0
+         THEN
+            Evens ← Evens + 1
+         ELSE
+            Odds ← Odds + 1
+      ENDIF
+      INPUT Value
+   ENDWHILE
+   OUTPUT "Odd: ", Odds, " Even: ", Evens
+ENDPROCEDURE</code></pre><p class="why">The marks are for the heading and ending, declarations, the loop, the input inside it, the odd or even test, the counts set before the loop, and the output with a message.</p></div></div>
+<div class="callout tip"><p>In "write a subroutine" questions, read the name, the parameters and the return type in the question and copy them exactly. Check: header, local declarations, loop, test, <code>RETURN</code> on every path, and the matching <code>END</code> keyword. When a main program has to be written, call the subroutines in the order the question gives.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which statement is true of a function?</p><div class="mcq-options"><button data-why="A procedure does not return a value, so it cannot be used like this.">It is called with CALL as a separate statement</button><button data-correct>Its return value replaces the call in an expression</button><button data-why="A function can have none, one or more parameters.">It must have no parameters</button><button data-why="That is a procedure.">It never returns a value</button></div><p class="mcq-why">A function is used inside an expression, such as <code>Total ← Add(2, 3)</code>. The call is replaced by the value it returns.</p></div>
+<div class="mcq"><p class="mcq-q">In <code>CALL Greet("Sam", 3)</code> what are <code>"Sam"</code> and <code>3</code>?</p><div class="mcq-options"><button data-why="Parameters are the names in the header.">Parameters</button><button data-why="The return value is what a function sends back. A procedure call has none.">Return values</button><button data-why="The header is the first line of the definition.">The header</button><button data-correct>Arguments</button></div><p class="mcq-why">Arguments are the actual values given in the call. They are copied into the parameters.</p></div>
+<div class="mcq"><p class="mcq-q">A procedure has <code>BYREF N : INTEGER</code> and sets <code>N ← 0</code>. What happens to the variable passed in?</p><div class="mcq-options"><button data-why="A copy is only made for BYVAL.">It is unchanged</button><button data-why="Nothing in the call changes the data type.">It changes type</button><button data-correct>It also becomes 0</button><button data-why="Passing by reference does not cause an error. It is allowed.">The program gives an error</button></div><p class="mcq-why">By reference gives the procedure the original variable, so a change inside is a change to the caller's variable.</p></div>
+<div class="mcq"><p class="mcq-q">Which task is best written as a function?</p><div class="mcq-options"><button data-why="This outputs only. A procedure is better.">Display a menu on the screen</button><button data-why="This changes an array and gives no single value. A procedure is better.">Sort an array</button><button data-correct>Test whether a password is valid and give TRUE or FALSE</button><button data-why="This writes data to a file. A procedure is better.">Save all records to a file</button></div><p class="mcq-why">The job gives one answer (a BOOLEAN) that the caller uses in an IF. That is a function.</p></div>
+<div class="mcq"><p class="mcq-q">Give one benefit of a local variable over a global one.</p><div class="mcq-options"><button data-why="Globals are the ones available everywhere. Locals are not.">It can be used anywhere in the program</button><button data-why="Local variables do not keep their value between calls.">It keeps its value between calls</button><button data-why="Local variables need declaring just like global ones.">It does not need declaring</button><button data-correct>The name can be reused in other subroutines without clashing</button></div><p class="mcq-why">A local variable exists only inside its own subroutine, so subroutines stay self-contained and share no names by accident.</p></div>
+</div>
+</main>
+</body>
+</html>

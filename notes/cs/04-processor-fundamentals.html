@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Processor fundamentals · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/04-processor-fundamentals">
+<meta name="description" content="How the CPU works: registers, buses, the fetch-execute cycle, interrupts, assembly language, addressing modes and bit manipulation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Processor fundamentals · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="How the CPU works: registers, buses, the fetch-execute cycle, interrupts, assembly language, addressing modes and bit manipulation.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/04-processor-fundamentals">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Processor fundamentals</h1>
+<p class="IntroductionText">This section looks inside the processor. You learn the parts of the CPU, how data moves between them and how an instruction is fetched and executed. You then see the same instructions written in assembly language, trace programs by hand and use bit masks and shifts to control devices. It is examined mainly in Paper 1 (theory), and assembly tracing and bit manipulation appear in almost every paper.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-4-1"><span class="spec-badge"><small>Spec</small>4.1</span>Central Processing Unit (CPU) architecture</h2>
+
+<div class="callout spec"><ul>
+<li>The Von Neumann model and the stored program concept.</li>
+<li>Registers: general purpose and special purpose (PC, MAR, MDR, ACC, IX, CIR, status register).</li>
+<li>The ALU, control unit, system clock and immediate access store.</li>
+<li>The address bus, data bus and control bus.</li>
+<li>What makes a computer faster: processor type, cores, bus width, clock speed and cache.</li>
+<li>Ports: USB, HDMI and VGA.</li>
+<li>The fetch-execute cycle and register transfer notation.</li>
+<li>Interrupts: causes, uses, the ISR, and when and how they are handled.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Von Neumann: instructions and data are stored together in the same memory (stored program concept).</li>
+<li>Fetch: <code>MAR ← [PC]</code>, <code>PC ← [PC] + 1</code>, <code>MDR ← [[MAR]]</code>, <code>CIR ← [MDR]</code>.</li>
+<li>Address bus carries addresses (one way). Data bus carries data (both ways). Control bus carries control signals.</li>
+<li>Interrupts are checked at the end of each fetch-execute cycle. Registers are saved on the stack, the ISR runs, then registers are restored.</li>
+<li>Performance rises with more cores, a higher clock speed, wider buses and more cache.</li>
+</ul>
+
+<h3 class="sub-title">The Von Neumann model and the stored program concept</h3>
+<p>The <strong>Von Neumann model</strong> describes a computer built from a processor, memory, input and output devices, joined by buses.</p>
+<p>The <strong>stored program concept</strong> means that instructions and data are both stored in the same memory, in binary. The processor <strong>fetches</strong> each instruction from memory, <strong>decodes</strong> it and <strong>executes</strong> it, one after another.</p>
+<p>Because a program is just data in memory, a different program can be loaded without changing the hardware.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 320" role="img" aria-label="Von Neumann model: CPU containing control unit, ALU and registers, connected by address, data and control buses to the immediate access store and input and output devices">
+<defs><marker id="arr-4-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-accent" x="20" y="20" width="400" height="190"/>
+<text class="dg-bold" x="220" y="42" text-anchor="middle">CPU</text>
+<rect class="dg-fill" x="40" y="60" width="110" height="50"/>
+<text class="dg-text" x="95" y="90" text-anchor="middle">Control unit</text>
+<rect class="dg-fill" x="170" y="60" width="110" height="50"/>
+<text class="dg-text" x="225" y="90" text-anchor="middle">ALU</text>
+<rect class="dg-fill" x="300" y="60" width="100" height="50"/>
+<text class="dg-text" x="350" y="90" text-anchor="middle">Clock</text>
+<rect class="dg-fill" x="40" y="130" width="360" height="60"/>
+<text class="dg-text" x="220" y="157" text-anchor="middle">Registers</text>
+<text class="dg-small" x="220" y="176" text-anchor="middle">PC, MAR, MDR, CIR, ACC, IX, status</text>
+<rect class="dg-box" x="500" y="20" width="200" height="90"/>
+<text class="dg-text" x="600" y="60" text-anchor="middle">Immediate access</text>
+<text class="dg-text" x="600" y="80" text-anchor="middle">store (main memory)</text>
+<rect class="dg-box" x="500" y="130" width="200" height="80"/>
+<text class="dg-text" x="600" y="165" text-anchor="middle">Input and output</text>
+<text class="dg-text" x="600" y="185" text-anchor="middle">devices (via ports)</text>
+<line class="dg-line" x1="420" y1="240" x2="700" y2="240"/>
+<text class="dg-small" x="560" y="234" text-anchor="middle">address bus</text>
+<line class="dg-line" x1="420" y1="265" x2="700" y2="265"/>
+<text class="dg-small" x="560" y="259" text-anchor="middle">data bus</text>
+<line class="dg-line" x1="420" y1="290" x2="700" y2="290"/>
+<text class="dg-small" x="560" y="284" text-anchor="middle">control bus</text>
+<line class="dg-line" x1="420" y1="170" x2="500" y2="170" marker-end="url(#arr-4-1-a)"/>
+<line class="dg-line" x1="420" y1="70" x2="500" y2="70" marker-end="url(#arr-4-1-a)"/>
+<line class="dg-dash" x1="220" y1="210" x2="220" y2="290"/>
+<line class="dg-dash" x1="220" y1="290" x2="420" y2="290"/>
+</svg>
+<figcaption>The CPU is joined to memory and to input and output devices by three buses.</figcaption></figure>
+
+<div class="callout ms"><p>Typical marks for the Von Neumann model: control unit, ALU, immediate access store (memory) and system clock are the components other than registers and buses. "Instructions and data are stored in the same memory space" is the mark for the stored program concept.</p></div>
+
+<h3 class="sub-title">Registers</h3>
+<p>A <strong>register</strong> is a very small, very fast storage location inside the CPU. A <strong>general purpose register</strong> can hold any data and is used by most instructions. A <strong>special purpose register</strong> has one fixed job.</p>
+<p>In the exam all questions assume only one general purpose register, the accumulator.</p>
+<div class="table-wrap"><table><thead><tr><th>Register</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><strong>Program Counter (PC)</strong></td><td>Holds the address of the next instruction to be fetched.</td></tr>
+<tr><td><strong>Memory Address Register (MAR)</strong></td><td>Holds the address of the memory location about to be read from or written to.</td></tr>
+<tr><td><strong>Memory Data Register (MDR)</strong></td><td>Holds the data just read from memory, or the data about to be written to memory.</td></tr>
+<tr><td><strong>Accumulator (ACC)</strong></td><td>Holds data being processed and the results of ALU calculations.</td></tr>
+<tr><td><strong>Index Register (IX)</strong></td><td>Holds a number that is added to an address to form the address actually used (indexed addressing).</td></tr>
+<tr><td><strong>Current Instruction Register (CIR)</strong></td><td>Holds the instruction being decoded and executed (its opcode and operand).</td></tr>
+<tr><td><strong>Status register</strong></td><td>Holds <strong>flags</strong>, single bits that record the state of the processor, such as zero, carry, overflow, sign (negative) and the result of a compare.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Do not mix up MAR and MDR. The MAR holds an address. The MDR holds the contents of that address. Also, the PC holds the address of the <em>next</em> instruction, not the current one.</p></div>
+
+<h3 class="sub-title">ALU, control unit, system clock and immediate access store</h3>
+<ul>
+<li>The <strong>Arithmetic and Logic Unit (ALU)</strong> carries out arithmetic (add, subtract), logic (AND, OR, XOR, NOT), comparisons and shifts. Results go to the ACC and flags are set in the status register.</li>
+<li>The <strong>Control Unit (CU)</strong> decodes each instruction and sends control signals to the other components, so it coordinates and manages the execution of instructions.</li>
+<li>The <strong>system clock</strong> produces regular timing pulses. The CU uses them to synchronise all operations and keep them in the right order. The clock signal travels on the control bus.</li>
+<li>The <strong>Immediate Access Store (IAS)</strong> is the main memory (RAM). It holds the data, instructions and programs currently in use. It is volatile and much faster to access than backing storage.</li>
+</ul>
+<div class="callout ms"><p>"Explain how the CU and system clock work together": the CU synchronises actions by sending control signals along the control bus on each clock timing pulse.</p></div>
+
+<h3 class="sub-title">Buses</h3>
+<p>A <strong>bus</strong> is a set of parallel wires that carries bits between components. There are three.</p>
+<div class="table-wrap"><table><thead><tr><th>Bus</th><th>Carries</th><th>Direction</th></tr></thead><tbody>
+<tr><td><strong>Address bus</strong></td><td>The address of the location to be read or written (from the MAR).</td><td>One way, from the CPU to memory and devices.</td></tr>
+<tr><td><strong>Data bus</strong></td><td>The data and instructions being transferred (to and from the MDR).</td><td>Both ways (bidirectional).</td></tr>
+<tr><td><strong>Control bus</strong></td><td>Control signals, for example read, write, interrupt and clock (timing) signals.</td><td>Signals are sent by the CU to components; interrupt signals come back.</td></tr>
+</tbody></table></div>
+<p>When data is written to a device, the address bus carries the device address, the data bus carries the data, and a <strong>buffer</strong> holds the data temporarily until the device is ready.</p>
+<div class="callout tip"><p>In "tick the bus" questions, the data bus is the one that is bidirectional. The address bus is one way.</p></div>
+
+<h3 class="sub-title">Factors that affect performance</h3>
+<div class="table-wrap"><table><thead><tr><th>Factor</th><th>Effect</th></tr></thead><tbody>
+<tr><td><strong>Processor type</strong></td><td>Different designs run at different speeds. A <strong>RISC</strong> processor has simple instructions that each take one cycle. A <strong>CISC</strong> processor has more complex instructions.</td></tr>
+<tr><td><strong>Number of cores</strong></td><td>A <strong>core</strong> is a complete processing unit. More cores can run different instruction sequences at the same time (in parallel). The gain is largest when the software can be split into parts.</td></tr>
+<tr><td><strong>Bus width</strong></td><td>A wider data bus carries more bits at once. A wider address bus can address more memory: 16 bits give 2<sup>16</sup> locations, 32 bits give 2<sup>32</sup>.</td></tr>
+<tr><td><strong>Clock speed</strong></td><td>Measured in hertz (cycles per second). A higher speed means more fetch-execute cycles per second. Too high a speed causes overheating.</td></tr>
+<tr><td><strong>Cache memory</strong></td><td>Very fast memory close to the CPU that stores frequently used data and instructions. The CPU finds them faster than in RAM, so it waits less.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe how the number of cores and clock speed affect performance": more cores run instruction sequences in parallel; a higher clock speed means more fetch-execute cycles each second. For a hardware upgrade give the upgrade (1 mark) and how it helps (1 mark).</p></div>
+
+<h3 class="sub-title">Ports</h3>
+<p>A <strong>port</strong> is a socket on the computer that connects a peripheral device and gives an interface to it.</p>
+<div class="table-wrap"><table><thead><tr><th>Port</th><th>Facts</th></tr></thead><tbody>
+<tr><td><strong>USB</strong> (Universal Serial Bus)</td><td>Digital serial connection used for keyboards, mice, flash drives, printers and VR headsets. It is a universal standard, can supply power and transfers data quickly.</td></tr>
+<tr><td><strong>HDMI</strong> (High Definition Multimedia Interface)</td><td>Carries digital video and audio in one cable. Fast enough for high resolution. No conversion from digital to analogue, so no loss of quality, and less interference.</td></tr>
+<tr><td><strong>VGA</strong> (Video Graphics Array)</td><td>Older connector that carries an analogue video signal only, so a separate cable is needed for sound. Quality can fall because of interference and conversion.</td></tr>
+</tbody></table></div>
+<p>How USB connects a device automatically:</p>
+<ol>
+<li>The computer detects a change of voltage on a pin when the device is plugged in.</li>
+<li>The device sends its device code.</li>
+<li>The operating system finds and loads the correct driver.</li>
+</ol>
+
+<h3 class="sub-title">The fetch-execute cycle</h3>
+<p>The <strong>fetch-execute (F-E) cycle</strong> is repeated for every instruction. Its stages are fetch, decode and execute.</p>
+<ol>
+<li>The address in the PC is copied to the MAR.</li>
+<li>The PC is incremented by 1, so it points to the next instruction.</li>
+<li>The instruction at the address in the MAR is read and copied to the MDR (this uses the address, data and control buses).</li>
+<li>The instruction in the MDR is copied to the CIR.</li>
+<li><strong>Decode</strong>: the CU decodes the opcode and operand in the CIR.</li>
+<li><strong>Execute</strong>: the instruction is carried out, for example by the ALU or by a memory transfer.</li>
+</ol>
+<h3 class="sub-title">Register transfer notation</h3>
+<p><strong>Register transfer notation (RTN)</strong> writes each step as a transfer. <code>←</code> means "is copied to". Square brackets mean "the contents of". Double square brackets mean the contents of the location whose address is held in the register.</p>
+<pre class="code" data-lang="text"><code>MAR ← [PC]        copy the address in the PC to the MAR
+PC  ← [PC] + 1    increment the PC
+MDR ← [[MAR]]     copy the contents of the address in the MAR to the MDR
+CIR ← [MDR]       copy the instruction to the CIR</code></pre>
+<div class="derive" data-title="Describe a fetch step from RTN"><div class="step"><p>Describe <code>MDR ← [[MAR]]</code> in words.</p></div><div class="step"><p><code>[MAR]</code> is the address held in the MAR. <code>[[MAR]]</code> is the contents of that address in memory.</p></div><div class="step"><p>The data at the address in the MAR is copied to the MDR.</p><p class="why">Past papers also ask you to spot errors: the PC must be incremented (+1, not -1) and the last line must be <code>CIR ← [MDR]</code>, not MAR.</p></div></div>
+<div class="callout ms"><p>The four lines must be in the correct order. Common marks: <code>MAR ← [PC]</code>, <code>PC ← [PC] + 1</code>, <code>MDR ← [[MAR]]</code>, <code>CIR ← [MDR]</code>. The PC increment can come before or after the MDR line, but it must come after <code>MAR ← [PC]</code>.</p></div>
+
+<h3 class="sub-title">Interrupts</h3>
+<p>An <strong>interrupt</strong> is a signal to the processor that something needs attention now. Its purpose is to make the CPU stop its current task, deal with the event and then carry on, so it does not waste time checking devices again and again.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Possible causes</th></tr></thead><tbody>
+<tr><td>Hardware</td><td>Key press, mouse click, printer out of paper, buffer full, power failure, a timer (clock) signal.</td></tr>
+<tr><td>Software</td><td>Division by zero, stack overflow, an invalid instruction, a program asking for an operating system service.</td></tr>
+</tbody></table></div>
+<p><strong>Applications</strong> of interrupts: handling input and output devices, sharing processor time between programs (a timer interrupt ends a time slice), reacting to errors, and reacting to power failure.</p>
+<p>An <strong>Interrupt Service Routine (ISR)</strong>, also called an interrupt handler, is the routine that deals with one kind of interrupt. Each kind has its own ISR.</p>
+<h3 class="sub-title">When and how interrupts are handled</h3>
+<p>The CPU checks for interrupts at the <strong>end of each fetch-execute cycle</strong>, after the instruction has been executed. A raised interrupt is recorded as a flag in an interrupt register.</p>
+<ol>
+<li>An interrupt flag is raised in the interrupt register.</li>
+<li>At the end of the cycle the CPU checks the register.</li>
+<li>If an interrupt is found, its priority is compared with the priority of the current task. Only a higher priority interrupt is handled at once.</li>
+<li>The contents of the registers (including the PC) are saved on the stack.</li>
+<li>The PC is loaded with the address of the correct ISR, and the ISR runs.</li>
+<li>When the ISR ends, the saved register values are restored from the stack.</li>
+<li>The interrupted program carries on from where it stopped.</li>
+</ol>
+<div class="callout ms"><p>"Explain how a key press interrupt is handled" (5 marks): flag raised in interrupt register; checked at end of F-E cycle; priority compared; registers saved on the stack; ISR called; registers restored and control returned.</p></div>
+<div class="callout warn"><p>Do not say the interrupt is checked at the start of the cycle or "whenever it happens". The instruction in progress is finished first.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which register holds the address of the memory location that is about to be read?</p><div class="mcq-options"><button data-why="The MDR holds the data read, not its address.">Memory data register</button><button data-correct>Memory address register</button><button data-why="The PC holds the address of the next instruction, which is copied to the MAR for a fetch.">Program counter</button><button data-why="The ACC holds data being processed and results.">Accumulator</button></div><p class="mcq-why">The MAR holds the address to be accessed; the address bus carries it to memory.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>MDR ← [[MAR]]</code> mean?</p><div class="mcq-options"><button data-why="That would be MAR ← [PC].">The PC is copied to the MAR</button><button data-why="That would be CIR ← [MDR].">The MDR is copied to the CIR</button><button data-why="Writing to memory would be written the other way round.">The MDR is written to the address in the MAR</button><button data-correct>The contents of the address held in the MAR are copied to the MDR</button></div><p class="mcq-why">Double brackets mean the contents of the location whose address is in the register.</p></div>
+<div class="mcq"><p class="mcq-q">When does the CPU check for interrupts?</p><div class="mcq-options"><button data-why="An instruction in progress is not stopped half way.">In the middle of executing an instruction</button><button data-why="Interrupts are not checked only when the computer starts.">When the computer is switched on</button><button data-correct>At the end of each fetch-execute cycle</button><button data-why="The decode stage is part of the cycle; the check comes after the whole cycle.">During the decode stage</button></div><p class="mcq-why">After the instruction has been executed, the CPU checks the interrupt register.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about the buses is correct?</p><div class="mcq-options"><button data-why="The address bus is one way, from the CPU.">The address bus is bidirectional</button><button data-why="The control bus carries signals such as read, write and clock, not the data itself.">The control bus carries the data being processed</button><button data-correct>The data bus is bidirectional</button><button data-why="The address bus carries addresses, not control signals.">The address bus carries timing signals</button></div><p class="mcq-why">Data moves both ways between the CPU and memory, so the data bus works in both directions.</p></div>
+<div class="mcq"><p class="mcq-q">Why is HDMI better than VGA for a high-resolution monitor with speakers?</p><div class="mcq-options"><button data-why="VGA carries video only, but this is not a reason for HDMI being analogue.">It sends an analogue signal</button><button data-why="Both are cables; the number of pins is not the reason.">It has more pins</button><button data-why="VGA is the older standard and slower for high resolution.">It is an older standard</button><button data-correct>It carries digital video and audio in one cable with no analogue conversion</button></div><p class="mcq-why">HDMI is digital, carries sound too, and keeps quality at high resolution.</p></div>
+
+<h2 class="section-title" id="sp-4-2"><span class="spec-badge"><small>Spec</small>4.2</span>Assembly language</h2>
+
+<div class="callout spec"><ul>
+<li>How assembly language relates to machine code.</li>
+<li>The two-pass assembler: what each pass does, and applying it to a short program.</li>
+<li>Tracing an assembly program.</li>
+<li>The groups of instructions: data movement, input and output, arithmetic, jumps (unconditional and conditional) and compare.</li>
+<li>The modes of addressing: immediate, direct, indirect, indexed and relative.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>One assembly instruction becomes one machine code instruction (a one-to-one match); an assembler does the translation.</li>
+<li>Pass 1 builds the symbol table. Pass 2 produces the object code using it.</li>
+<li>Immediate: the operand is the value. Direct: the operand is the address. Indirect: the operand is the address of the address. Indexed: address + IX. Relative: address relative to the current instruction.</li>
+<li>To trace, write one row for each instruction executed and update only what changes.</li>
+<li>Compare (CMP, CMI) is followed by JPE (jump if equal) or JPN (jump if not equal).</li>
+</ul>
+
+<h3 class="sub-title">Assembly language and machine code</h3>
+<p><strong>Machine code</strong> is the binary the processor runs. Each instruction has an <strong>opcode</strong> (what to do) and an <strong>operand</strong> (what to do it to).</p>
+<p><strong>Assembly language</strong> is a low-level language that gives each machine code instruction a short name called a <strong>mnemonic</strong> (such as <code>LDD</code> or <code>ADD</code>) and lets you use <strong>labels</strong> for addresses. There is a one-to-one relationship: one assembly instruction translates to exactly one machine code instruction.</p>
+<p>Assembly language depends on the processor, so it is machine specific. It is easier for people to read than binary. An <strong>assembler</strong> is the program that translates assembly language into machine code.</p>
+<div class="table-wrap"><table><thead><tr><th>Assembly</th><th>Machine code</th></tr></thead><tbody>
+<tr><td>Mnemonics and labels</td><td>Binary opcode and operand</td></tr>
+<tr><td>Written by people</td><td>Run by the processor</td></tr>
+<tr><td>Needs an assembler</td><td>Needs no translation</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">The two-pass assembler</h3>
+<p>Labels can be used before they are defined (a jump forward). So the assembler reads the program twice.</p>
+<div class="table-wrap"><table><thead><tr><th>Pass</th><th>What happens</th></tr></thead><tbody>
+<tr><td><strong>Pass 1</strong></td><td>Reads the source code one line at a time. Removes comments and white space. Checks that each opcode is valid. Gives each line an address. Adds each label and its address to the <strong>symbol table</strong>.</td></tr>
+<tr><td><strong>Pass 2</strong></td><td>Reads the source code one line at a time again. Replaces opcodes with their binary and replaces each label by its address from the symbol table. Generates the <strong>object code</strong> (machine code).</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Purpose of the first pass": to create the symbol table (1 mark). In tick-box questions: remove comments, check opcode and add labels to the symbol table are pass 1; generate object code is pass 2; read line by line is both.</p></div>
+<div class="derive" data-title="Applying the two passes"><div class="step"><p>The program is loaded at address 100. Build the symbol table.</p>
+<pre class="code" data-lang="asm"><code>100  LDD COUNT
+101  LOOP: DEC ACC
+102  CMP #0
+103  JPN LOOP
+104  STO COUNT
+105  END
+106  COUNT: 3</code></pre></div>
+<div class="step"><p>Pass 1: give each line its address and note each label.</p></div>
+<div class="step"><p>Symbol table: <code>LOOP</code> = 101, <code>COUNT</code> = 106.</p></div>
+<div class="step"><p>Pass 2: replace labels using the table, and convert each opcode to binary.</p><p>The line <code>LDD COUNT</code> becomes <code>LDD 106</code> and <code>JPN LOOP</code> becomes <code>JPN 101</code>, each then written in binary.</p><p class="why">The table must be complete before the code is generated. That is why one pass is not enough when a label is used before it is defined.</p></div></div>
+
+<h3 class="sub-title">The instruction set</h3>
+<p>The exam gives you the instruction set. <code>#n</code> is a denary number, <code>Bn</code> a binary number and <code>&amp;n</code> a hexadecimal number. An <code>&lt;address&gt;</code> can be absolute (such as 200) or symbolic (a label).</p>
+<div class="table-wrap"><table><thead><tr><th>Instruction</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>LDM #n</code></td><td>Load the number n to ACC (immediate)</td></tr>
+<tr><td><code>LDD &lt;address&gt;</code></td><td>Load the contents of the address to ACC (direct)</td></tr>
+<tr><td><code>LDI &lt;address&gt;</code></td><td>The address to use is held at the given address; load the contents of that second address to ACC (indirect)</td></tr>
+<tr><td><code>LDX &lt;address&gt;</code></td><td>Load the contents of address + IX to ACC (indexed)</td></tr>
+<tr><td><code>LDR #n</code></td><td>Load the number n to IX</td></tr>
+<tr><td><code>MOV &lt;register&gt;</code></td><td>Move the contents of ACC to the register (IX)</td></tr>
+<tr><td><code>STO &lt;address&gt;</code></td><td>Store the contents of ACC at the address</td></tr>
+<tr><td><code>ADD &lt;address&gt;</code> / <code>ADD #n</code></td><td>Add the contents of the address, or the number, to ACC</td></tr>
+<tr><td><code>SUB &lt;address&gt;</code> / <code>SUB #n</code></td><td>Subtract the contents of the address, or the number, from ACC</td></tr>
+<tr><td><code>INC &lt;register&gt;</code> / <code>DEC &lt;register&gt;</code></td><td>Add 1 to or subtract 1 from ACC or IX</td></tr>
+<tr><td><code>JMP &lt;address&gt;</code></td><td>Jump to the address</td></tr>
+<tr><td><code>CMP &lt;address&gt;</code> / <code>CMP #n</code></td><td>Compare ACC with the contents of the address, or with the number</td></tr>
+<tr><td><code>CMI &lt;address&gt;</code></td><td>Indirect compare: the address to use is held at the given address</td></tr>
+<tr><td><code>JPE &lt;address&gt;</code></td><td>After a compare, jump if the compare was true (equal)</td></tr>
+<tr><td><code>JPN &lt;address&gt;</code></td><td>After a compare, jump if the compare was false (not equal)</td></tr>
+<tr><td><code>IN</code></td><td>Key in a character; its ASCII value goes to ACC</td></tr>
+<tr><td><code>OUT</code></td><td>Output the character whose ASCII value is in ACC</td></tr>
+<tr><td><code>END</code></td><td>Return control to the operating system</td></tr>
+<tr><td><code>AND</code>, <code>OR</code>, <code>XOR</code></td><td>Bitwise operation of ACC with a number (<code>#n</code>, <code>Bn</code>, <code>&amp;n</code>) or the contents of an address (see 4.3)</td></tr>
+<tr><td><code>LSL #n</code> / <code>LSR #n</code></td><td>Logical shift ACC left or right by n places (see 4.3)</td></tr>
+<tr><td><code>label: opcode operand</code></td><td>Labels an instruction</td></tr>
+<tr><td><code>label: data</code></td><td>Gives a symbolic address to a memory location holding the data</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Groups of instructions</h3>
+<div class="table-wrap"><table><thead><tr><th>Group</th><th>What it does</th><th>Examples</th></tr></thead><tbody>
+<tr><td><strong>Data movement</strong></td><td>Copies data between memory and registers</td><td><code>LDM</code>, <code>LDD</code>, <code>LDI</code>, <code>LDX</code>, <code>LDR</code>, <code>MOV</code>, <code>STO</code></td></tr>
+<tr><td><strong>Input and output</strong></td><td>Reads a character from the keyboard or writes one to the screen</td><td><code>IN</code>, <code>OUT</code></td></tr>
+<tr><td><strong>Arithmetic</strong></td><td>Adds or subtracts (and increments or decrements)</td><td><code>ADD</code>, <code>SUB</code>, <code>INC</code>, <code>DEC</code></td></tr>
+<tr><td><strong>Unconditional and conditional</strong></td><td>Changes the next instruction to run. A conditional jump depends on the last compare</td><td><code>JMP</code> (unconditional); <code>JPE</code>, <code>JPN</code> (conditional)</td></tr>
+<tr><td><strong>Compare</strong></td><td>Compares ACC with a value and records true or false</td><td><code>CMP</code>, <code>CMI</code></td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe an instruction group" give the group name (1) and what it does (1). In past papers <code>INC ACC</code> is arithmetic, <code>STO</code> is data movement, <code>JPN</code> is a jump and <code>CMI</code> is compare.</p></div>
+
+<h3 class="sub-title">Modes of addressing</h3>
+<p>The <strong>addressing mode</strong> says how the operand is used to find the data.</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>How the operand is used</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Immediate</strong></td><td>The operand is the value itself.</td><td><code>LDM #200</code> loads 200</td></tr>
+<tr><td><strong>Direct</strong></td><td>The operand is the address of the data.</td><td><code>LDD 200</code> loads the contents of location 200</td></tr>
+<tr><td><strong>Indirect</strong></td><td>The operand is the address of a location that holds the address of the data.</td><td><code>LDI 200</code></td></tr>
+<tr><td><strong>Indexed</strong></td><td>The address is the operand plus the contents of IX.</td><td><code>LDX 200</code> loads location 200 + IX</td></tr>
+<tr><td><strong>Relative</strong></td><td>The address is found relative to the address of the current instruction (current address plus an offset). It is not in the exam instruction set, but may be asked about.</td><td>jump 5 places forward</td></tr>
+</tbody></table></div>
+<p>Indexed addressing is used to step through arrays: change IX and the same instruction reaches the next item. Indirect addressing is used with pointers. Relative addressing lets code be placed anywhere in memory (it is <strong>relocatable</strong>) because only the offset matters.</p>
+<div class="derive" data-title="Four ways to load, same memory"><div class="step"><p>Memory: location 200 holds 300, location 202 holds 9, location 300 holds 55. IX = 2. What is in ACC after each instruction?</p></div><div class="step"><p><code>LDM #200</code>: immediate. ACC = 200.</p></div><div class="step"><p><code>LDD 200</code>: direct. ACC = contents of 200 = 300.</p></div><div class="step"><p><code>LDI 200</code>: indirect. Location 200 holds 300, so load the contents of 300. ACC = 55.</p></div><div class="step"><p><code>LDX 200</code>: indexed. Address = 200 + 2 = 202. ACC = 9.</p><p class="why">Past papers give you memory contents and ask for ACC after short sequences. Work out the address first, then read the contents.</p></div></div>
+<div class="callout warn"><p>The most common mistake is confusing <code>LDM #5</code> (load 5) with <code>LDD 5</code> (load whatever is stored at address 5).</p></div>
+
+<h3 class="sub-title">Tracing a program</h3>
+<p>A <strong>trace table</strong> has a column for each register and memory location you watch. Add one row for each instruction executed and only write a value when it changes.</p>
+<p>This is the program from the assembler example. COUNT starts at 3.</p>
+<div class="derive" data-title="Trace the countdown program"><div class="step"><p>Trace: <code>LDD COUNT</code>, <code>LOOP: DEC ACC</code>, <code>CMP #0</code>, <code>JPN LOOP</code>, <code>STO COUNT</code>, <code>END</code>.</p></div><div class="step"><p><code>LDD COUNT</code>: ACC = 3.</p></div><div class="step"><p><code>DEC ACC</code>: ACC = 2. <code>CMP #0</code>: 2 is not 0, so false. <code>JPN LOOP</code>: jump back.</p></div><div class="step"><p><code>DEC ACC</code>: ACC = 1. <code>CMP #0</code>: false. Jump back. <code>DEC ACC</code>: ACC = 0. <code>CMP #0</code>: true, so <code>JPN</code> does not jump.</p></div><div class="step"><p><code>STO COUNT</code>: COUNT = 0. <code>END</code>.</p><p class="why">ACC takes the values 3, 2, 1, 0. A loop is built from a label, a compare and a conditional jump back.</p></div></div>
+<div class="runner" data-lang="asm" data-title="Countdown loop (step through it)"><pre>LDD COUNT
+LOOP: DEC ACC
+CMP #0
+JPN LOOP
+STO COUNT
+END
+COUNT: 3</pre></div>
+<div class="runner" data-lang="asm" data-title="Indexed addressing: output the third item"><pre>LDR #2
+LDX NUMS
+ADD #48
+OUT
+END
+NUMS: 3
+N2: 4
+N3: 5</pre></div>
+<div class="callout ms"><p>Trace tables are usually marked by shaded sections: one mark for each correct block of rows. Follow the program exactly, including the value that a loop exits with. A common follow-up is "state the effect of changing <code>LDD 10</code> to <code>LDM #10</code>": the value 10 is loaded instead of the contents of address 10.</p></div>
+<div class="callout tip"><p>Write the symbolic labels next to their addresses first. Mark the addresses of jump targets before you start tracing.</p></div>
+
+<div class="mcq"><p class="mcq-q">What is the purpose of the first pass of a two-pass assembler?</p><div class="mcq-options"><button data-why="Object code is produced in the second pass.">To generate the object code</button><button data-correct>To create the symbol table</button><button data-why="Assemblers do not run the program.">To run the program</button><button data-why="Translation of the whole program is done in pass 2.">To convert every opcode to binary</button></div><p class="mcq-why">Pass 1 records each label and its address so that pass 2 can replace the labels.</p></div>
+<div class="mcq"><p class="mcq-q">Location 100 holds 20 and location 20 holds 7. What is in ACC after <code>LDI 100</code>?</p><div class="mcq-options"><button data-why="100 would be loaded by LDM #100.">100</button><button data-why="20 is the result of LDD 100 (direct).">20</button><button data-correct>7</button><button data-why="Nothing is added in indirect addressing.">27</button></div><p class="mcq-why">Location 100 holds the address 20, so the data is the contents of location 20, which is 7.</p></div>
+<div class="mcq"><p class="mcq-q">Which instruction group does <code>JPE</code> belong to?</p><div class="mcq-options"><button data-why="Data movement instructions copy data to and from registers and memory.">Data movement</button><button data-why="Compare sets the result; JPE reacts to that result.">Compare</button><button data-correct>Conditional jump</button><button data-why="Arithmetic instructions add or subtract.">Arithmetic</button></div><p class="mcq-why">JPE jumps only if the last compare was true.</p></div>
+<div class="mcq"><p class="mcq-q">IX = 3. Location 53 holds 9 and location 50 holds 4. What does <code>LDX 50</code> load into ACC?</p><div class="mcq-options"><button data-why="That is the contents of location 50 (direct).">4</button><button data-why="50 is the operand itself (immediate).">50</button><button data-why="The index value is not the answer; it is added to the address.">3</button><button data-correct>9</button></div><p class="mcq-why">Indexed addressing uses 50 + 3 = 53, and location 53 holds 9.</p></div>
+<div class="mcq"><p class="mcq-q">Why is relative addressing useful?</p><div class="mcq-options"><button data-why="Relative addressing does not change the speed of arithmetic.">It makes arithmetic faster</button><button data-why="Immediate addressing, not relative, uses the operand as the value.">It uses the operand as the data</button><button data-correct>The code can be placed anywhere in memory because only offsets are used</button><button data-why="That describes indirect addressing.">It uses a second address that holds the real address</button></div><p class="mcq-why">The address is calculated from the current instruction address, so the program is relocatable.</p></div>
+
+<h2 class="section-title" id="sp-4-3"><span class="spec-badge"><small>Spec</small>4.3</span>Bit manipulation</h2>
+
+<div class="callout spec"><ul>
+<li>Binary shifts: logical, arithmetic and cyclic, left and right.</li>
+<li>Using bit manipulation to monitor and control a device.</li>
+<li>Carrying out bit manipulation operations, including testing and setting a bit with a bit mask.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Logical shift fills with zeros. Arithmetic right shift copies the sign bit. Cyclic shift moves the bit that falls off round to the other end.</li>
+<li>A left shift by n multiplies by 2<sup>n</sup>. A right shift by n divides by 2<sup>n</sup> (whole number).</li>
+<li>AND with a mask tests or clears bits. OR sets bits. XOR flips bits.</li>
+<li>To test a bit: AND with a mask, then compare the result with 0.</li>
+<li>Bits are numbered from 0 on the right (least significant bit). Bit 7 is the most significant bit of a byte.</li>
+</ul>
+
+<h3 class="sub-title">Binary shifts</h3>
+<p>A <strong>binary shift</strong> moves every bit of a register a number of places to the left or to the right. Bits that move off the end are lost, unless the shift is cyclic.</p>
+<div class="table-wrap"><table><thead><tr><th>Shift</th><th>What happens</th></tr></thead><tbody>
+<tr><td><strong>Logical left</strong></td><td>Bits move left. Zeros enter on the right.</td></tr>
+<tr><td><strong>Logical right</strong></td><td>Bits move right. Zeros enter on the left.</td></tr>
+<tr><td><strong>Arithmetic left</strong></td><td>Same as logical left. The sign may change if the result is too big.</td></tr>
+<tr><td><strong>Arithmetic right</strong></td><td>Bits move right. The sign bit is copied into the empty places on the left, so a two's complement number keeps its sign.</td></tr>
+<tr><td><strong>Cyclic (rotate) left or right</strong></td><td>The bit that leaves one end re-enters at the other end. No bits are lost.</td></tr>
+</tbody></table></div>
+<p>Shifting is a fast way to multiply and divide: each place left doubles the value; each place right halves it (ignoring any remainder). So <code>LSR #3</code> divides by 8 and <code>LSL #2</code> multiplies by 4.</p>
+<div class="derive" data-title="Logical left shift by 2"><div class="step"><p>Show the result of shifting 11001010 left by 2 places (logical).</p></div><div class="step"><p>Remove the two left bits: <code>11</code>. That leaves <code>001010</code>.</p></div><div class="step"><p>Add two zeros on the right.</p><p>Answer: <code>00101000</code>.</p><p class="why">Check: in unsigned numbers 202 × 4 = 808, which does not fit in 8 bits. The bits that fell off are lost.</p></div></div>
+<div class="derive" data-title="Arithmetic right shift by 3"><div class="step"><p>Show the result of shifting 10011110 right by 3 places (arithmetic).</p></div><div class="step"><p>Remove the three right bits: <code>110</code>. That leaves <code>10011</code>.</p></div><div class="step"><p>The sign bit is 1, so put three 1s on the left.</p><p>Answer: <code>11110011</code>.</p><p class="why">In two's complement, -98 divided by 8 is about -12 (rounded down: -13). 11110011 is -13. The sign is kept.</p></div></div>
+<div class="derive" data-title="Cyclic shifts"><div class="step"><p>Rotate 10010110 left by 1, and 00000111 right by 2.</p></div><div class="step"><p>Left by 1: the top bit 1 moves to the right end. <code>00101101</code>.</p></div><div class="step"><p>Right by 2: the two right bits <code>11</code> move to the left end. <code>11000001</code>.</p><p class="why">The number of 1s is the same before and after: nothing is lost in a cyclic shift.</p></div></div>
+<div class="callout ms"><p>"Describe the difference between right logical and right arithmetic shift": logical inserts zeros at the left; arithmetic copies the sign bit into the most significant bit. "Mathematical effect of LSR #3": divides by 8, keeping the whole number.</p></div>
+<div class="cs-widget" data-widget="shift"></div>
+
+<h3 class="sub-title">Bit manipulation and masks</h3>
+<p><strong>Bit manipulation</strong> means changing or testing individual bits using the bitwise operations AND, OR and XOR. A <strong>bit mask</strong> is a binary number chosen so that one operation affects only the bits you want.</p>
+<div class="table-wrap"><table><thead><tr><th>Job</th><th>Operation</th><th>Mask</th><th>Example on 10011010</th></tr></thead><tbody>
+<tr><td>Clear bits (make 0)</td><td>AND</td><td>0 where you want 0, 1 where you want to keep</td><td><code>AND B00001111</code> gives 00001010</td></tr>
+<tr><td>Set bits (make 1)</td><td>OR</td><td>1 where you want 1, 0 elsewhere</td><td><code>OR B00001111</code> gives 10011111</td></tr>
+<tr><td>Flip bits (toggle)</td><td>XOR</td><td>1 where you want to flip</td><td><code>XOR B11111111</code> gives 01100101</td></tr>
+<tr><td>Test a bit</td><td>AND, then compare with 0</td><td>1 only at the bit you test</td><td><code>AND B00000100</code> then <code>CMP #0</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>AND with 0 always gives 0. AND with 1 keeps the bit.</li>
+<li>OR with 1 always gives 1. OR with 0 keeps the bit.</li>
+<li>XOR with 1 flips the bit. XOR with 0 keeps the bit.</li>
+</ul>
+<p>The mask can be written as <code>#n</code> (denary), <code>Bn</code> (binary) or <code>&amp;n</code> (hexadecimal): <code>B00001111</code>, <code>#15</code> and <code>&amp;0F</code> are the same number.</p>
+<div class="derive" data-title="Set one bit without changing the others"><div class="step"><p>Set bit 4 of location 6753 to 1 and leave the other bits unchanged.</p></div><div class="step"><p>Load the value: <code>LDD 6753</code>.</p></div><div class="step"><p>OR with a mask that has only bit 4 set: <code>OR B00010000</code> (this is #16 or &amp;10).</p></div><div class="step"><p>Store it back: <code>STO 6753</code>.</p><p class="why">OR with 0 leaves every other bit as it was. The load, operate, store pattern is the same for every change of a stored byte.</p></div></div>
+<div class="callout ms"><p>Typical one-mark answers: clear a register: <code>AND B00000000</code> (or <code>#0</code>); set only the MSB to 1 for any value: <code>AND #0</code> then <code>OR B10000000</code>; set the LSB: <code>OR B00000001</code>; clear the top four bits (bits 4 to 7): <code>AND #15</code>; flip every bit: <code>XOR #255</code>; test for an odd number: <code>AND #1</code> and compare with 1.</p></div>
+<div class="callout tip"><p>Write the 8-bit result under the starting value and work column by column. Do not convert to denary until you have to.</p></div>
+
+<h3 class="sub-title">Testing a bit</h3>
+<p>To test whether a bit is 1, AND the value with a mask that has a 1 only in that position. All other bits become 0. The result is zero if the bit was 0, and not zero if the bit was 1.</p>
+<div class="derive" data-title="Is bit 2 set?"><div class="step"><p>STATUS holds 00000110. Is bit 2 set?</p></div><div class="step"><p>Use the mask <code>B00000100</code>.</p></div><div class="step"><p>00000110 AND 00000100 = 00000100. This is not 0, so the bit is set.</p><p class="why">With <code>CMP #0</code> and <code>JPE</code> you can jump to code that handles the "bit is 0" case.</p></div></div>
+<div class="runner" data-lang="asm" data-title="Test bit 2 of a status byte"><pre>LDD STATUS
+AND B00000100
+CMP #0
+JPE CLOSED
+LDM #79
+OUT
+END
+CLOSED: LDM #67
+OUT
+END
+STATUS: 6</pre></div>
+<p>Change STATUS to 2 and run again to see the other branch.</p>
+
+<h3 class="sub-title">Monitoring and controlling a device</h3>
+<p>A device often reports its state as one byte, with one bit per sensor or switch. A program reads the byte to <strong>monitor</strong> the device. It writes a byte with some bits changed to <strong>control</strong> the device.</p>
+<p>Example: a greenhouse status byte at address 300. The top four bits are heaters 1 to 4 and the low four bits are air conditioning units. A 1 means on.</p>
+<ol>
+<li>Heaters 1 and 2 on, nothing else: <code>11000000</code>.</li>
+<li>To test whether both heater 1 and air conditioning 1 are on, with mask &amp;88 (10001000): <code>LDD 300</code>, <code>AND &amp;88</code>, <code>CMP &amp;88</code>, <code>JPE ERROR</code>. The result equals the mask only if both bits are 1.</li>
+<li>To turn heater 3 on without changing anything else: <code>LDD 300</code>, <code>OR B00100000</code>, <code>STO 300</code>.</li>
+<li>To turn heater 3 off: <code>LDD 300</code>, <code>AND B11011111</code>, <code>STO 300</code>.</li>
+</ol>
+<div class="callout ms"><p>"Explain the instructions": load the status byte; mask out the bits not being checked; compare with the mask; jump to ERROR if equal. To check a different unit, change the mask (&amp;44, &amp;22 and so on) and the address.</p></div>
+<p>Shifts help too. To read a value held in the top byte of a 16-bit word, load it and shift right: <code>LDD 4002</code> then <code>LSR #8</code>. To double each stored value use <code>LSL #1</code>. To convert a positive number to its negative two's complement form: <code>XOR B11111111</code> then <code>INC ACC</code>.</p>
+<div class="callout warn"><p>Number bits from 0 at the right. Bit 4 is the fifth bit from the right, not the fourth.</p></div>
+
+<div class="mcq"><p class="mcq-q">ACC holds 01001111. What is the result of <code>LSL #2</code>?</p><div class="mcq-options"><button data-why="That is shifting right by 2.">00010011</button><button data-why="Zeros enter on the right, so the lowest bits are 00.">00111111</button><button data-correct>00111100</button><button data-why="That is a left shift by 1 only.">10011110</button></div><p class="mcq-why">Drop the two left bits (01) and add two zeros on the right: 00111100.</p></div>
+<div class="mcq"><p class="mcq-q">Which instruction sets only the least significant bit to 1 and leaves the rest unchanged?</p><div class="mcq-options"><button data-why="AND with 1 clears every other bit.">AND B00000001</button><button data-why="XOR flips the bit, so it would clear it if it was already 1.">XOR B00000001</button><button data-why="That would set the most significant bit.">OR B10000000</button><button data-correct>OR B00000001</button></div><p class="mcq-why">OR with 1 forces the bit to 1, and OR with 0 leaves the others alone.</p></div>
+<div class="mcq"><p class="mcq-q">How is an arithmetic right shift different from a logical right shift?</p><div class="mcq-options"><button data-why="Both shifts move bits to the right.">It shifts to the left</button><button data-why="Only a cyclic shift moves the lost bit to the other end.">The bit that falls off is moved to the left end</button><button data-correct>It copies the sign bit into the empty places on the left</button><button data-why="Logical shifts insert zeros; arithmetic shifts keep the sign.">It inserts zeros on the left</button></div><p class="mcq-why">That keeps a negative two's complement number negative.</p></div>
+<div class="mcq"><p class="mcq-q">Which pair of instructions tests whether a number is odd?</p><div class="mcq-options"><button data-why="OR sets bits; it does not test them.">OR #1 then CMP #0</button><button data-correct>AND #1 then CMP #1</button><button data-why="LSR #1 divides by 2 but loses the bit you want to test.">LSR #1 then CMP #0</button><button data-why="XOR flips the bit.">XOR #1 then CMP #1</button></div><p class="mcq-why">An odd number has bit 0 set. AND #1 leaves only that bit.</p></div>
+<div class="mcq"><p class="mcq-q">ACC holds 10011010. What does it hold after <code>AND B00001111</code>?</p><div class="mcq-options"><button data-why="That would be after OR B00001111.">10011111</button><button data-why="That would be after XOR B11111111.">01100101</button><button data-why="That is the top four bits, which AND removes.">10010000</button><button data-correct>00001010</button></div><p class="mcq-why">AND keeps only the bits where the mask has a 1: the low four bits, 1010.</p></div>
+</div>
+</main>
+</body>
+</html>

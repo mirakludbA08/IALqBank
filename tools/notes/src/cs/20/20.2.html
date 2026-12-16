@@ -1,0 +1,158 @@
+<h2 class="section-title" id="sp-20-2"><span class="spec-badge"><small>Spec</small>20.2</span>File processing and exception handling</h2>
+
+<div class="callout spec"><ul>
+<li>Write code that opens a file for reading, writing or appending, and closes it.</li>
+<li>Read a record from a file and write a record to a file.</li>
+<li>Process serial, sequential and random files.</li>
+<li>Say what an exception is and why handling it matters; know when to use exception handling; write code that uses it.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Always do three things with a file: open it in the right mode, process it, close it.</li>
+<li>Modes: read (the file must exist), write (replaces the contents), append (adds to the end).</li>
+<li>Serial files are in the order records were added. Sequential files are ordered on a key. Random files put each record at a calculated address.</li>
+<li>An exception is an unexpected event at run time that would stop the program. Exception handling responds to it so the program does not crash.</li>
+<li>Put the risky code (opening a file, converting input, dividing) inside a try block, and report the problem in the except block.</li>
+</ul>
+
+<h3 class="sub-title">Opening and closing a file</h3>
+<p class="explanation">A <strong>file</strong> stores data permanently on backing storage. A program must open a file before using it. Opening links the program to the file and sets the <strong>file mode</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>Effect</th><th>If the file does not exist</th></tr></thead>
+<tbody>
+<tr><td><strong>Read</strong></td><td>Data can be read from the start of the file. Nothing can be changed.</td><td>An error (exception).</td></tr>
+<tr><td><strong>Write</strong></td><td>Data is written from the start. Any old contents are lost.</td><td>The file is created.</td></tr>
+<tr><td><strong>Append</strong></td><td>Data is added at the end. Old contents stay.</td><td>The file is created.</td></tr>
+</tbody></table></div>
+<p class="explanation">Close the file when finished. Closing makes sure all data is saved, and frees the file for other programs. The pseudocode for a text file is:</p>
+<pre class="code" data-lang="pseudocode"><code>OPENFILE "Names.txt" FOR READ     // or WRITE, or APPEND
+// ... use the file ...
+CLOSEFILE "Names.txt"</code></pre>
+
+<h3 class="sub-title">Reading and writing records</h3>
+<p class="explanation">A <strong>record</strong> is a group of related fields about one thing. In a text file a record is often one line, with the fields separated by a character such as a comma. <code>READFILE</code> reads the next line. <code>WRITEFILE</code> writes a line. <code>EOF</code> is true when there is nothing left to read, so loop until it is true when the number of lines is unknown.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE WriteScores(Names : ARRAY OF STRING, Scores : ARRAY OF INTEGER)
+    DECLARE Index : INTEGER
+    OPENFILE "Scores.txt" FOR WRITE
+    FOR Index ← 1 TO 3
+        WRITEFILE "Scores.txt", Names[Index] & "," & NUM_TO_STR(Scores[Index])
+    NEXT Index
+    CLOSEFILE "Scores.txt"
+ENDPROCEDURE
+
+PROCEDURE ReadScores()
+    DECLARE Line : STRING
+    OPENFILE "Scores.txt" FOR READ
+    WHILE NOT EOF("Scores.txt")
+        READFILE "Scores.txt", Line
+        OUTPUT Line
+    ENDWHILE
+    CLOSEFILE "Scores.txt"
+ENDPROCEDURE</code></pre>
+<div class="callout tip"><p>A line is a string. Use <code>NUM_TO_STR</code> when writing a number, and <code>STR_TO_NUM</code> when reading one back. To split a comma-separated line, use <code>MID</code>, <code>LEFT</code>, <code>RIGHT</code> and <code>LENGTH</code> to find the parts.</p></div>
+<div class="callout ms"><p>For "read an unknown number of lines into an array" the marks are for: the header and parameters, opening for read and closing, a loop until end of file, reading and storing each line, returning the array, and exception handling with an output message. For "append each item on a new line": open in append mode, loop through the array, write each item, close.</p></div>
+
+<h3 class="sub-title">Serial, sequential and random files</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>How records are stored</th><th>Finding a record</th><th>Adding a record</th></tr></thead>
+<tbody>
+<tr><td><strong>Serial</strong></td><td>In the order they were added. No sorting.</td><td>Read from the start until found (linear search).</td><td>Append at the end.</td></tr>
+<tr><td><strong>Sequential</strong></td><td>In order of a key field, for example ID number.</td><td>Read from the start until the key is found or passed.</td><td>Copy to a new file, inserting the record in the right place, to keep the order.</td></tr>
+<tr><td><strong>Random</strong></td><td>Each record is at an address worked out from its key, often by a hash function. Records are the same size.</td><td>Calculate the address and go straight there.</td><td>Calculate the address, then write there. If it is taken (a collision), use another place.</td></tr>
+</tbody></table></div>
+<p class="explanation">Serial and sequential files are normally text files read one line at a time, as above. To change or delete a record in them, read all records, change what is needed, and write to a new file. A random file allows a record to be read or written at any position without touching the rest, so it is fast for large files.</p>
+<p class="explanation">For random files, open with the mode <code>RANDOM</code>. Declare a record type for the data. <code>SEEK</code> moves to a position. <code>GETRECORD</code> reads the record there. <code>PUTRECORD</code> writes a record there.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE TAccount
+    DECLARE AccountNumber : INTEGER
+    DECLARE Name : STRING
+    DECLARE Balance : REAL
+ENDTYPE
+
+PROCEDURE ShowAccount(Number : INTEGER)
+    DECLARE ThisAccount : TAccount
+    DECLARE Location : INTEGER
+    OPENFILE "Accounts.dat" FOR RANDOM
+    Location ← Hash(Number)             // function giving the address
+    SEEK "Accounts.dat", Location
+    GETRECORD "Accounts.dat", ThisAccount
+    OUTPUT ThisAccount.Name, ThisAccount.Balance
+    CLOSEFILE "Accounts.dat"
+ENDPROCEDURE</code></pre>
+<p class="explanation">To store a record, do the same but finish with <code>PUTRECORD "Accounts.dat", NewAccount</code>. To find the next empty place, <code>SEEK</code> and <code>GETRECORD</code> in a loop until you read an empty record, then <code>SEEK</code> back and <code>PUTRECORD</code>. Output a message if the file is full.</p>
+<div class="callout ms"><p>In the random file questions each correct line of the completed code earns a mark. The lines credited are: assign or open the file <code>FOR RANDOM</code>, work out the location (often by calling a hash function), <code>SEEK</code> to it, <code>GETRECORD</code> or <code>PUTRECORD</code>, output the record, and <code>CLOSEFILE</code>.</p></div>
+
+<h3 class="sub-title">What is an exception?</h3>
+<p class="explanation">An <strong>exception</strong> is an unexpected or unwanted event during the running of a program that disrupts the normal flow and would normally stop it. <strong>Exception handling</strong> is responding to such an event at run time so that the program does not halt unexpectedly.</p>
+<p class="explanation">Examples: division by zero, a file that does not exist, reaching the end of a file unexpectedly, an invalid array index, invalid input such as text where a number is expected, a full stack (stack overflow), a hardware failure.</p>
+<div class="callout ms"><p>Reasons for exception handling that are credited: to trap run-time errors, to stop the program halting unexpectedly, and to give the user a meaningful message. A definition earns the mark for "responding to an unexpected event at run time so the program does not halt". An example needs to be a real event, such as "file not found".</p></div>
+
+<h3 class="sub-title">When to use exception handling</h3>
+<p class="explanation">Use it where something can go wrong that the program does not control:</p>
+<ul>
+<li>opening, reading or writing a file (it may be missing, locked or damaged);</li>
+<li>converting user input to a number;</li>
+<li>arithmetic that might divide by zero;</li>
+<li>using an index that might be outside the array;</li>
+<li>any use of devices or networks that can fail.</li>
+</ul>
+<p class="explanation">Do not use it as a replacement for ordinary checks. If a simple <code>IF</code> can test a value (for example, is the divisor zero?), validate it first. Use exceptions for events you cannot predict or test cheaply.</p>
+
+<h3 class="sub-title">Writing exception handling code</h3>
+<p class="explanation">The risky code goes in a <strong>try</strong> block. If an exception happens, the program jumps straight to the <strong>except</strong> (catch) block, which responds. The program then carries on, instead of crashing.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE ReadData(FileName : STRING)
+    DECLARE Line : STRING
+    TRY
+        OPENFILE FileName FOR READ
+        WHILE NOT EOF(FileName)
+            READFILE FileName, Line
+            OUTPUT Line
+        ENDWHILE
+        CLOSEFILE FileName
+    EXCEPT
+        OUTPUT "The file could not be read"
+    ENDTRY
+ENDPROCEDURE</code></pre>
+<p class="explanation">Python uses <code>try</code> and <code>except</code>. Run this and change the file name to see the exception handled.</p>
+<div class="runner" data-lang="python" data-title="Files with exception handling"><pre>def write_data(filename, items):
+    try:
+        f = open(filename, "w")        # write mode
+        for item in items:
+            f.write(item + "\n")
+        f.close()
+    except IOError:
+        print("Could not write the file")
+
+def read_data(filename):
+    items = []
+    try:
+        f = open(filename, "r")        # read mode
+        for line in f:
+            items.append(line.rstrip("\n"))
+        f.close()
+    except FileNotFoundError:
+        print("File not found:", filename)
+    return items
+
+write_data("demo.txt", ["red", "green", "blue"])
+print(read_data("demo.txt"))
+print(read_data("missing.txt"))
+try:
+    print(10 // 0)
+except ZeroDivisionError:
+    print("Cannot divide by zero")</pre></div>
+<div class="callout warn"><p>Opening the file must be inside the try block, because opening is where "file not found" happens. A catch block that does nothing, or that prints nothing helpful, loses marks: always output a suitable message.</p></div>
+<div class="callout ms"><p>For "write code that handles an exception when MyData.txt does not exist", the two marks are: a try/except (or equivalent) around the opening of the file, and a message reporting that the file was not found.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A program must add new lines to a log file without losing the old lines. Which mode is used?</p><div class="mcq-options"><button data-why="Read does not allow the file to be changed.">Read</button><button data-why="Write replaces the old contents.">Write</button><button data-correct>Append</button><button data-why="Close is not a mode; it ends the use of a file.">Close</button></div><p class="mcq-why">Append adds data at the end and keeps what was already there.</p></div>
+<div class="mcq"><p class="mcq-q">Which type of file puts a record at an address calculated from its key?</p><div class="mcq-options"><button data-why="Serial files store records in the order added.">Serial</button><button data-why="Sequential files are ordered on the key but not placed by calculation.">Sequential</button><button data-why="A text file is a format, not a way of placing records.">Text</button><button data-correct>Random</button></div><p class="mcq-why">A hash function turns the key into an address, so the record can be reached directly.</p></div>
+<div class="mcq"><p class="mcq-q">Which loop is best for reading a text file when the number of lines is not known?</p><div class="mcq-options"><button data-why="A fixed count only works if you know the number of lines.">FOR 1 TO 100</button><button data-correct>WHILE NOT EOF(file)</button><button data-why="This would read once before testing, which fails on an empty file.">READFILE once and stop</button><button data-why="This never ends unless something else stops it.">WHILE TRUE with no test</button></div><p class="mcq-why">EOF becomes true after the last line has been read.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the best description of an exception?</p><div class="mcq-options"><button data-why="A syntax error is found before the program runs.">A mistake in the spelling of a keyword</button><button data-why="That is validation of data, not an exception.">A rule about the format of input</button><button data-why="Exceptions are not planned; they are not part of normal flow.">A planned part of the program</button><button data-correct>An unexpected event at run time that would stop the program</button></div><p class="mcq-why">Examples are division by zero and file not found.</p></div>
+<div class="mcq"><p class="mcq-q">Where should the statement that opens a file be placed when handling a missing file?</p><div class="mcq-options"><button data-why="After the block, the program has already crashed.">After the except block</button><button data-correct>Inside the try block</button><button data-why="The except block runs only after an exception has occurred.">Inside the except block</button><button data-why="The file would be opened even if there is no handler.">Before the try, outside it</button></div><p class="mcq-why">The exception happens when the file is opened, so the open statement must be in the try block.</p></div>
+
+<!-- coverage: "open (read, write, append) and close a file" -> Opening and closing a file (h3) -->
+<!-- coverage: "read a record from a file and write a record to a file" -> Reading and writing records (h3) -->
+<!-- coverage: "file-processing operations on serial, sequential, random files" -> Serial, sequential and random files (h3) -->
+<!-- coverage: "understanding of an exception and the importance of exception handling" -> What is an exception? (h3) -->
+<!-- coverage: "know when it is appropriate to use exception handling" -> When to use exception handling (h3) -->
+<!-- coverage: "write program code to use exception handling" -> Writing exception handling code (h3) -->

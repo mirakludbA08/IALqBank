@@ -1,0 +1,167 @@
+<h2 class="section-title" id="sp-19-2"><span class="spec-badge"><small>Spec</small>19.2</span>Recursion</h2>
+
+<div class="callout spec"><p>You must be able to:</p>
+<ul>
+<li>explain what recursion is and name its essential features;</li>
+<li>show how a recursive subroutine is written in a programming language;</li>
+<li>write and trace recursive algorithms;</li>
+<li>say when recursion is a good choice;</li>
+<li>describe what a compiler does to translate recursive code: it uses a stack, and the calls are unwound.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Recursion</strong> means a subroutine that calls itself.</li>
+<li>A recursive subroutine needs a <strong>base case</strong> (it stops) and a <strong>general case</strong> (it calls itself with a changed, smaller value).</li>
+<li>The calls <strong>wind</strong> (build up) until the base case, then <strong>unwind</strong> (return in reverse order).</li>
+<li>The compiler uses a <strong>stack</strong> to hold the return address, parameters and local variables of each call.</li>
+<li>Recursion suits problems that split into smaller copies of themselves (trees, binary search, factorial). It uses more memory than a loop.</li>
+</ul>
+
+<h3 class="sub-title">What recursion is</h3>
+<p class="explanation"><strong>Recursion</strong> is when a function or procedure is defined in terms of itself, so it calls itself. A recursive solution solves a problem by solving a smaller version of the same problem.</p>
+<p class="explanation">Essential features of a recursive algorithm:</p>
+<ol>
+<li>A <strong>base case</strong> (stopping condition): a case that is answered directly, without another call.</li>
+<li>A <strong>general case</strong>: the subroutine calls itself.</li>
+<li>Each call changes its parameter so that it moves <strong>towards the base case</strong>. If it does not, the calls never stop.</li>
+</ol>
+<div class="callout ms"><p>"Describe what is meant by recursion" is marked: a subroutine (function or procedure) that calls itself; with a general case; until a base case (terminating case) is reached. "State features" is marked: it calls itself, it has a stopping condition (base case), it moves towards the base case with changing values, and it returns data to the previous call. In a tick-box question, selection and incrementation are not essential features.</p></div>
+<div class="callout warn"><p>A recursive subroutine with no base case, or one that never reaches it, calls itself until the computer runs out of stack memory. This is called a stack overflow.</p></div>
+
+<h3 class="sub-title">How recursion is written</h3>
+<p class="explanation">In code, recursion is simply a subroutine whose body contains a call to its own name. A function returns a value, and often uses the value returned by the inner call.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION Factorial(N : INTEGER) RETURNS INTEGER
+   IF N = 0 THEN
+      RETURN 1                       // base case
+   ELSE
+      RETURN N * Factorial(N - 1)    // general case: calls itself
+   ENDIF
+ENDFUNCTION</code></pre>
+<p class="explanation">A recursive procedure has no return value. It does its work (for example, output) and then calls itself.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE Count(Number : INTEGER)   // outputs even numbers down to 2
+   IF Number &gt; 0 THEN                // base case is Number = 0: do nothing
+      IF Number MOD 2 = 0 THEN
+         OUTPUT Number
+      ENDIF
+      CALL Count(Number - 1)
+   ENDIF
+ENDPROCEDURE</code></pre>
+<p class="explanation">Here the base case is the "do nothing" case. Not every recursive procedure has an explicit <code>RETURN</code>.</p>
+<p class="explanation">The same idea in Python (you can edit this and run it). The prints show the calls winding and then unwinding.</p>
+<div class="runner" data-lang="python" data-title="Factorial, winding and unwinding"><pre>def factorial(n, depth=0):
+    pad = "  " * depth
+    print(pad + "call factorial(" + str(n) + ")")
+    if n == 0:
+        print(pad + "base case, return 1")
+        return 1
+    result = n * factorial(n - 1, depth + 1)
+    print(pad + "unwinding: " + str(n) + " * ... = " + str(result))
+    return result
+
+print("answer:", factorial(3))</pre></div>
+
+<h3 class="sub-title">Tracing a recursive algorithm</h3>
+<p class="explanation">To trace, write each call as a row. Work down while the calls <strong>wind</strong>: each call waits for the one below it. When the base case returns, work back up while the calls <strong>unwind</strong>: each waiting call receives a value and can finish.</p>
+<div class="derive" data-title="Trace Factorial(3)">
+<div class="step"><p>Winding. Factorial(3) calls Factorial(2), which calls Factorial(1), which calls Factorial(0). Nothing can be multiplied yet.</p></div>
+<div class="step"><p>Base case. Factorial(0) returns 1.</p></div>
+<div class="step"><p>Unwinding. Factorial(1) returns 1 &times; 1 = 1. Factorial(2) returns 2 &times; 1 = 2. Factorial(3) returns 3 &times; 2 = 6.</p><p class="why">The answer is 6. The last call made is the first to finish, which is why a stack is used.</p></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Call</th><th>N</th><th>Waits for</th><th>Returns</th></tr></thead><tbody>
+<tr><td>1</td><td>3</td><td>Factorial(2)</td><td>3 &times; 2 = 6</td></tr>
+<tr><td>2</td><td>2</td><td>Factorial(1)</td><td>2 &times; 1 = 2</td></tr>
+<tr><td>3</td><td>1</td><td>Factorial(0)</td><td>1 &times; 1 = 1</td></tr>
+<tr><td>4</td><td>0</td><td>nothing (base case)</td><td>1</td></tr>
+</tbody></table></div>
+
+<div class="derive" data-title="Trace the Fibonacci function Fib(4)">
+<div class="step"><p>The function is: <code>FUNCTION Fib(N)</code>: if N is 0 or 1, return N; otherwise return Fib(N - 1) + Fib(N - 2). Find Fib(4).</p></div>
+<div class="step"><p>Fib(4) needs Fib(3) and Fib(2). Fib(3) needs Fib(2) and Fib(1). Fib(2) needs Fib(1) and Fib(0).</p></div>
+<div class="step"><p>Base cases: Fib(1) = 1 and Fib(0) = 0. So Fib(2) = 1 + 0 = 1. Then Fib(3) = Fib(2) + Fib(1) = 1 + 1 = 2.</p></div>
+<div class="step"><p>The other Fib(2) = 1, so Fib(4) = Fib(3) + Fib(2) = 2 + 1 = 3.</p><p class="why">Fib(2) is worked out twice. Each call makes two calls, so the number of calls roughly doubles each time n grows by one: this is O(2<sup>n</sup>).</p></div>
+</div>
+<div class="callout ms"><p>Trace-table questions give a mark for each correct column group: the call number or the call, the parameter values, the returned values while unwinding, and the final answer. Write every call in the order it is made and every return in the order it happens. Do not skip the winding rows.</p></div>
+
+<h3 class="sub-title">Recursive algorithms for data structures and searching</h3>
+<p class="explanation">Recursion matches structures that contain smaller copies of themselves. A binary tree is a node with a left tree and a right tree. So an in-order traversal (left, node, right) is short when written recursively. The array version uses -1 for a null pointer.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE OutputInOrder(Node : INTEGER)
+   IF LeftPtr[Node] &lt;&gt; -1 THEN
+      CALL OutputInOrder(LeftPtr[Node])      // whole left branch first
+   ENDIF
+   OUTPUT Data[Node]                         // then this node
+   IF RightPtr[Node] &lt;&gt; -1 THEN
+      CALL OutputInOrder(RightPtr[Node])     // then the right branch
+   ENDIF
+ENDPROCEDURE</code></pre>
+<p class="explanation">Call it with <code>CALL OutputInOrder(RootPtr)</code>. For a binary search tree this outputs the data in ascending order. For a pre-order traversal, output first, then left, then right. For a post-order traversal, output last: left, right, then the node.</p>
+<p class="explanation">A recursive binary search shrinks the search area on each call.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION BinarySearch(ToFind : INTEGER, Lower : INTEGER, Upper : INTEGER) RETURNS INTEGER
+   DECLARE Mid : INTEGER
+   IF Upper &lt; Lower THEN
+      RETURN -1                                          // base case: not found
+   ENDIF
+   Mid &larr; (Lower + Upper) DIV 2
+   IF Data[Mid] = ToFind THEN
+      RETURN Mid                                         // base case: found
+   ELSE
+      IF Data[Mid] &lt; ToFind THEN
+         RETURN BinarySearch(ToFind, Mid + 1, Upper)     // search upper half
+      ELSE
+         RETURN BinarySearch(ToFind, Lower, Mid - 1)     // search lower half
+      ENDIF
+   ENDIF
+ENDFUNCTION</code></pre>
+<p class="explanation">This has two base cases and two general cases. A first call is <code>BinarySearch(Target, 1, MaxIndex)</code>. A recursive linked-list search follows the same pattern: if the item matches, return its position; if the pointer is null, return "not found"; otherwise search again from the next pointer.</p>
+<div class="callout ms"><p>Recursive writing questions are marked on: a header with the right parameters; the base case (often a null pointer, an empty string, or Upper &lt; Lower); the recursive call with a changed parameter (such as Mid + 1, Mid - 1 or a shorter string); the order of the steps (left, output, right for in-order); and the return value being passed back, for example <code>RETURN N * Factorial(N - 1)</code>. Converting to an iterative version needs a loop, an accumulator variable and the same result.</p></div>
+
+<h3 class="sub-title">When recursion is beneficial</h3>
+<div class="table-wrap"><table><thead><tr><th>Recursion</th><th>Iteration (a loop)</th></tr></thead><tbody>
+<tr><td>Good when the problem breaks down into smaller versions of itself: tree traversal, binary search, factorial, Fibonacci, evaluating Reverse Polish notation.</td><td>Good for simple repetition with a known count or a simple condition.</td></tr>
+<tr><td>Code is short and close to the definition of the problem.</td><td>Code is often longer for tree-like problems.</td></tr>
+<tr><td>Uses stack memory for every call. Very deep recursion can cause a stack overflow.</td><td>Uses a fixed amount of memory.</td></tr>
+<tr><td>Each call has an overhead, so it is often slower.</td><td>Usually faster.</td></tr>
+<tr><td>Harder to trace and to debug.</td><td>Easier to trace.</td></tr>
+</tbody></table></div>
+<p class="explanation">Use recursion when the problem is naturally recursive and the depth of the calls is small. Use a loop when a simple loop will do, or when the number of repeats could be huge.</p>
+
+<h3 class="sub-title">How a compiler translates recursion: stacks and unwinding</h3>
+<p class="explanation">The compiler must produce object code that lets each call have its own copy of the parameters and local variables, and that remembers where to continue after the call. It does this with a <strong>stack</strong>.</p>
+<ol>
+<li>When a call is made, the code <strong>pushes</strong> the <strong>return address</strong> (the place to continue), the parameters and the local variables onto the stack. This group is called a stack frame.</li>
+<li>The calls keep pushing frames until the base case is reached. This is the <strong>winding</strong> phase.</li>
+<li>At the base case a value is returned. The frame is <strong>popped</strong> and the code jumps back to the saved return address.</li>
+<li>Each earlier frame is then popped in turn, in the reverse order of the pushes, and each call finishes. This is the <strong>unwinding</strong> phase.</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 720 270" role="img" aria-label="A stack of four frames for Factorial(3), Factorial(2), Factorial(1) and Factorial(0), with Factorial(0) at the top.">
+<defs><marker id="arr-19-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="150" y="210" width="300" height="44"/>
+<rect class="dg-fill" x="150" y="160" width="300" height="44"/>
+<rect class="dg-fill" x="150" y="110" width="300" height="44"/>
+<rect class="dg-accent" x="150" y="60" width="300" height="44"/>
+<text class="dg-text" x="300" y="237" text-anchor="middle">Factorial(3): N = 3, return to main</text>
+<text class="dg-text" x="300" y="187" text-anchor="middle">Factorial(2): N = 2, return to call 1</text>
+<text class="dg-text" x="300" y="137" text-anchor="middle">Factorial(1): N = 1, return to call 2</text>
+<text class="dg-text" x="300" y="87" text-anchor="middle">Factorial(0): N = 0, return to call 3</text>
+<text class="dg-small" x="560" y="40" text-anchor="middle">top of stack</text>
+<line class="dg-line" x1="520" y1="48" x2="456" y2="72" marker-end="url(#arr-19-2-a)"/>
+<text class="dg-small" x="560" y="140" text-anchor="middle">winding: push downwards,</text>
+<text class="dg-small" x="560" y="158" text-anchor="middle">unwinding: pop from the top</text>
+<text class="dg-small" x="300" y="35" text-anchor="middle">Stack at the base case</text>
+</svg>
+<figcaption>Each call adds a frame. The base case is on top, so it is the first to be removed.</figcaption></figure>
+<p class="explanation">A stack is suitable because it is last in, first out: the most recent call must finish first, and the calls must return in the reverse of the order in which they were made. This also supports backtracking to the previous call.</p>
+<div class="callout ms"><p>"Explain how a compiler uses a stack for recursion" is marked: the return address, parameters and local variables are pushed on the stack on each call (winding); when the base case is reached they are popped in reverse order (unwinding), giving the values back to each earlier call. "Why is a stack suitable?": LIFO; each call is pushed and popped as functions return; supports unwinding in the correct order.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">What is the purpose of the base case in a recursive function?</p><div class="mcq-options"><button data-why="That is the general case, which calls the function again.">It calls the function again with a smaller value</button><button data-why="Local variables are created for each call whether or not there is a base case.">It declares the local variables</button><button data-correct>It stops the recursion by giving an answer without another call</button><button data-why="The compiler pushes the return address. The base case does not do this.">It stores the return address</button></div><p class="mcq-why">Without a base case the function would call itself until the stack overflows.</p></div>
+<div class="mcq"><p class="mcq-q">A function is defined: <code>Total(N)</code> returns 0 if N = 0, otherwise N + Total(N - 1). What does <code>Total(3)</code> return?</p><div class="mcq-options"><button data-why="That is only Total(2). Work all three levels: 3 + 2 + 1 + 0.">3</button><button data-why="That is the sum of 4 + 3 + 2, which is not what the calls compute. Trace each call from Total(3) down to Total(0).">9</button><button data-correct>6</button><button data-why="That is only the base case value. The other calls add 3, 2 and 1 to it.">0</button></div><p class="mcq-why">Total(0) = 0, Total(1) = 1 + 0 = 1, Total(2) = 2 + 1 = 3, Total(3) = 3 + 3 = 6.</p></div>
+<div class="mcq"><p class="mcq-q">What does a compiler push on the stack for each recursive call?</p><div class="mcq-options"><button data-why="The source code is not stored on the stack at run time.">The source code of the function</button><button data-why="Only the base case value is not stored. Each call keeps its own values.">Only the final result</button><button data-correct>The return address, parameters and local variables</button><button data-why="Pointers to the root belong to a tree structure, not to the call stack.">The root pointer of a tree</button></div><p class="mcq-why">Each call needs its own copy of its values and the place to continue from after it returns.</p></div>
+<div class="mcq"><p class="mcq-q">Which problem is most naturally solved by recursion?</p><div class="mcq-options"><button data-why="A fixed number of repeats is simplest with a FOR loop.">Adding up the 10 numbers in a list</button><button data-correct>Outputting every item in a binary tree in order</button><button data-why="A simple loop with a counter does this.">Displaying a menu until the user chooses Quit</button><button data-why="A single comparison is enough and nothing repeats.">Checking if a number is positive</button></div><p class="mcq-why">A tree is made of smaller trees, so the same procedure can be applied to the left and right branches.</p></div>
+
+<!-- coverage: "show understanding of recursion" -> What recursion is (h3) -->
+<!-- coverage: "essential features of recursion" -> What recursion is (h3), numbered list -->
+<!-- coverage: "how recursion is expressed in a programming language" -> How recursion is written (h3) -->
+<!-- coverage: "write and trace recursive algorithms" -> Tracing a recursive algorithm, Recursive algorithms for data structures and searching (h3) -->
+<!-- coverage: "when the use of recursion is beneficial" -> When recursion is beneficial (h3) -->
+<!-- coverage: "awareness of what a compiler has to do to translate recursive code; use of stacks and unwinding" -> How a compiler translates recursion (h3) -->

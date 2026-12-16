@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Intelligence (AI) · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/18-artificial-intelligence-ai">
+<meta name="description" content="Graphs, Dijkstra&#x27;s and A* algorithms, neural networks, deep, machine and reinforcement learning, back propagation and regression for Cambridge 9618.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Artificial Intelligence (AI) · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Graphs, Dijkstra&#x27;s and A* algorithms, neural networks, deep, machine and reinforcement learning, back propagation and regression for Cambridge 9618.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/18-artificial-intelligence-ai">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Artificial Intelligence (AI)</h1>
+<p class="IntroductionText">This section shows how a computer can find routes and learn from data. Graphs model places and connections, and Dijkstra's and A* algorithms search them for the best path. Artificial neural networks, machine learning, deep learning and reinforcement learning let a program improve without being told every rule. It is examined on Paper 3, including step-by-step table questions for both algorithms.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-18-1"><span class="spec-badge"><small>Spec</small>18.1</span>Artificial Intelligence (AI)</h2>
+
+<div class="callout spec"><ul>
+<li>The purpose and structure of a graph, and how graphs help AI.</li>
+<li>Use Dijkstra's and A* algorithms to search a graph. You do not have to write the algorithms.</li>
+<li>How artificial neural networks help machine learning.</li>
+<li>Deep learning, machine learning and reinforcement learning, and why they are used. Supervised and unsupervised learning.</li>
+<li>Back propagation of errors, and regression methods.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>graph</strong> is nodes joined by edges. Edges can carry weights such as distance or cost.</li>
+<li>Dijkstra finds the shortest path from a start node by exploring outwards. A* adds a heuristic to aim towards the goal.</li>
+<li>An artificial neural network has input, hidden and output layers with weighted links. Learning means adjusting the weights.</li>
+<li>Supervised: labelled data. Unsupervised: unlabelled data. Reinforcement: rewards and penalties.</li>
+<li>Back propagation sends the output error backwards to correct the weights.</li>
+</ul>
+
+<h3 class="sub-title">Graphs: purpose and structure</h3>
+<p class="explanation">A <strong>graph</strong> is a structure that records relationships between things. It has <strong>nodes</strong> (also called vertices), which are the entities such as towns, and <strong>edges</strong>, the links between them such as roads. In a <strong>weighted graph</strong> each edge has a number, called its weight, such as distance, time or cost. Edges may be one-way (directed) or two-way.</p>
+<p class="explanation"><strong>Purpose in AI:</strong> a graph lets an AI model a problem, such as places and distances, so it can find the shortest or cheapest route between two nodes. It also represents relationships in a neural network and in game positions, where each move leads to a new node.</p>
+<figure class="diagram"><svg viewBox="0 0 720 260" role="img" aria-label="Weighted graph with six nodes A to F. Edges: A-B 4, A-C 2, B-C 1, B-D 5, C-D 8, C-E 10, D-E 2, D-F 6, E-F 3">
+<line class="dg-line" x1="70" y1="130" x2="220" y2="55"/><text class="dg-small" x="128" y="82" text-anchor="middle">4</text>
+<line class="dg-line" x1="70" y1="130" x2="220" y2="205"/><text class="dg-small" x="128" y="190" text-anchor="middle">2</text>
+<line class="dg-line" x1="220" y1="55" x2="220" y2="205"/><text class="dg-small" x="208" y="134" text-anchor="middle">1</text>
+<line class="dg-line" x1="220" y1="55" x2="400" y2="55"/><text class="dg-small" x="310" y="45" text-anchor="middle">5</text>
+<line class="dg-line" x1="220" y1="205" x2="400" y2="55"/><text class="dg-small" x="325" y="140" text-anchor="middle">8</text>
+<line class="dg-line" x1="220" y1="205" x2="400" y2="205"/><text class="dg-small" x="310" y="226" text-anchor="middle">10</text>
+<line class="dg-line" x1="400" y1="55" x2="400" y2="205"/><text class="dg-small" x="414" y="134" text-anchor="start">2</text>
+<line class="dg-line" x1="400" y1="55" x2="600" y2="130"/><text class="dg-small" x="510" y="82" text-anchor="middle">6</text>
+<line class="dg-line" x1="400" y1="205" x2="600" y2="130"/><text class="dg-small" x="510" y="190" text-anchor="middle">3</text>
+<circle class="dg-fill" cx="70" cy="130" r="22"/><text class="dg-bold" x="70" y="136" text-anchor="middle">A</text>
+<circle class="dg-fill" cx="220" cy="55" r="22"/><text class="dg-bold" x="220" y="61" text-anchor="middle">B</text>
+<circle class="dg-fill" cx="220" cy="205" r="22"/><text class="dg-bold" x="220" y="211" text-anchor="middle">C</text>
+<circle class="dg-fill" cx="400" cy="55" r="22"/><text class="dg-bold" x="400" y="61" text-anchor="middle">D</text>
+<circle class="dg-fill" cx="400" cy="205" r="22"/><text class="dg-bold" x="400" y="211" text-anchor="middle">E</text>
+<circle class="dg-fill" cx="600" cy="130" r="22"/><text class="dg-bold" x="600" y="136" text-anchor="middle">F</text>
+</svg><figcaption>A weighted graph. Circles are nodes, lines are edges, numbers are weights (for example distances).</figcaption></figure>
+<div class="callout ms"><p>"Describe the purpose of a graph in AI": records relationships between entities using nodes and edges, for example places and distances for a shortest route. "Describe the structure": nodes or vertices for entities, edges connecting them as paths, edges or nodes may be weighted.</p></div>
+
+<h3 class="sub-title">Dijkstra's algorithm</h3>
+<p class="explanation"><strong>Dijkstra's algorithm</strong> finds the shortest path from one start node to every other node in a weighted graph. It cannot handle negative weights. It does not know where the goal is, so it explores all routes outwards, always from the closest unvisited node.</p>
+<p class="explanation">Method:</p>
+<ol>
+<li>Give the start node distance 0 and every other node distance infinity (unknown). Mark all nodes unvisited.</li>
+<li>Pick the unvisited node with the smallest distance. Mark it visited. Its distance is now final.</li>
+<li>For each neighbour, work out distance so far plus edge weight. If it is smaller than the neighbour's current distance, replace it and note the node it came from.</li>
+<li>Repeat from step 2 until the destination (or every node) is visited.</li>
+<li>Read the path backwards by following the "came from" nodes.</li>
+</ol>
+<div class="derive" data-title="Dijkstra from A on the graph above"><div class="step"><p>Find the shortest distance from A to every node.</p><p>Start: A = 0. B, C, D, E, F = infinity.</p></div><div class="step"><p>Visit A (0). B = 0 + 4 = 4. C = 0 + 2 = 2.</p></div><div class="step"><p>Smallest unvisited is C (2). Visit C. B via C = 2 + 1 = 3, better than 4, so B = 3. D = 2 + 8 = 10. E = 2 + 10 = 12.</p></div><div class="step"><p>Smallest unvisited is B (3). Visit B. D via B = 3 + 5 = 8, better than 10, so D = 8.</p></div><div class="step"><p>Visit D (8). E via D = 8 + 2 = 10, better than 12, so E = 10. F = 8 + 6 = 14.</p></div><div class="step"><p>Visit E (10). F via E = 10 + 3 = 13, better than 14, so F = 13. Visit F (13).</p></div><div class="step"><p>Answer: A 0, B 3, C 2, D 8, E 10, F 13. Shortest path A to F: A, C, B, D, E, F with length 2 + 1 + 5 + 2 + 3 = 13.</p><p class="why">Follow the "came from" notes backwards: F from E, E from D, D from B, B from C, C from A.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Visited</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody>
+<tr><td>start</td><td>0</td><td>inf</td><td>inf</td><td>inf</td><td>inf</td><td>inf</td></tr>
+<tr><td>A</td><td>0</td><td>4</td><td>2</td><td>inf</td><td>inf</td><td>inf</td></tr>
+<tr><td>C</td><td>0</td><td>3</td><td>2</td><td>10</td><td>12</td><td>inf</td></tr>
+<tr><td>B</td><td>0</td><td>3</td><td>2</td><td>8</td><td>12</td><td>inf</td></tr>
+<tr><td>D</td><td>0</td><td>3</td><td>2</td><td>8</td><td>10</td><td>14</td></tr>
+<tr><td>E</td><td>0</td><td>3</td><td>2</td><td>8</td><td>10</td><td>13</td></tr>
+<tr><td>F</td><td>0</td><td>3</td><td>2</td><td>8</td><td>10</td><td>13</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Dijkstra questions give working marks for: start node 0 and others infinity, values updated, nodes marked visited, route calculations that compare several routes. Then marks for correct final distances (usually one mark for four or five correct, two for all).</p></div>
+<div class="runner" data-lang="python" data-title="Dijkstra on the example graph"><pre>import heapq
+graph = {"A": {"B": 4, "C": 2}, "B": {"A": 4, "C": 1, "D": 5},
+         "C": {"A": 2, "B": 1, "D": 8, "E": 10},
+         "D": {"B": 5, "C": 8, "E": 2, "F": 6},
+         "E": {"C": 10, "D": 2, "F": 3}, "F": {"D": 6, "E": 3}}
+dist = {n: float("inf") for n in graph}
+dist["A"] = 0
+queue = [(0, "A")]
+visited = set()
+while queue:
+    d, node = heapq.heappop(queue)
+    if node in visited:
+        continue
+    visited.add(node)
+    print("Visit", node, "distance", d)
+    for nxt, w in graph[node].items():
+        if d + w &lt; dist[nxt]:
+            dist[nxt] = d + w
+            heapq.heappush(queue, (dist[nxt], nxt))
+print(dist)</pre></div>
+<p class="explanation">You do not need to write this code. Run it to watch the order of visiting.</p>
+
+<h3 class="sub-title">A* algorithm</h3>
+<p class="explanation"><strong>A* (A star)</strong> also finds the shortest path between a start and a goal node, but it is guided by a <strong>heuristic</strong>: an estimate of the remaining cost to the goal (for example straight-line distance). For each node it calculates:</p>
+<ul>
+<li><strong>g</strong>: the actual cost from the start to this node.</li>
+<li><strong>h</strong>: the heuristic, the estimated cost from this node to the goal.</li>
+<li><strong>f = g + h</strong>: the estimated total cost of a path through this node.</li>
+</ul>
+<p class="explanation">A* always expands the open node with the lowest f. It usually visits fewer nodes than Dijkstra. The answer is the shortest path if the heuristic never overestimates the true cost.</p>
+<p class="explanation">Method:</p>
+<ol>
+<li>Put the start node in an open list with g = 0 and f = h.</li>
+<li>Take the open node with the lowest f. If it is the goal, stop.</li>
+<li>For each neighbour, calculate g (this node's g plus the edge weight), h and f. Add it to the open list, or update it if the new g is lower. Record where it came from.</li>
+<li>Repeat. Read the path back from the goal.</li>
+</ol>
+<figure class="diagram"><svg viewBox="0 0 720 260" role="img" aria-label="Graph for A star. Nodes S, A, B, C, G with heuristic values. Edges: S-A 2, S-B 4, A-C 2, B-C 1, A-G 9, C-G 5">
+<line class="dg-line" x1="80" y1="130" x2="250" y2="55"/><text class="dg-small" x="150" y="80" text-anchor="middle">2</text>
+<line class="dg-line" x1="80" y1="130" x2="250" y2="205"/><text class="dg-small" x="150" y="190" text-anchor="middle">4</text>
+<line class="dg-line" x1="250" y1="55" x2="430" y2="130"/><text class="dg-small" x="350" y="80" text-anchor="middle">2</text>
+<line class="dg-line" x1="250" y1="205" x2="430" y2="130"/><text class="dg-small" x="350" y="190" text-anchor="middle">1</text>
+<line class="dg-line" x1="250" y1="55" x2="630" y2="130"/><text class="dg-small" x="560" y="80" text-anchor="middle">9</text>
+<line class="dg-line" x1="430" y1="130" x2="630" y2="130"/><text class="dg-small" x="530" y="150" text-anchor="middle">5</text>
+<circle class="dg-fill" cx="80" cy="130" r="28"/><text class="dg-bold" x="80" y="128" text-anchor="middle">S</text><text class="dg-small" x="80" y="146" text-anchor="middle">h=7</text>
+<circle class="dg-fill" cx="250" cy="55" r="28"/><text class="dg-bold" x="250" y="53" text-anchor="middle">A</text><text class="dg-small" x="250" y="71" text-anchor="middle">h=6</text>
+<circle class="dg-fill" cx="250" cy="205" r="28"/><text class="dg-bold" x="250" y="203" text-anchor="middle">B</text><text class="dg-small" x="250" y="221" text-anchor="middle">h=4</text>
+<circle class="dg-fill" cx="430" cy="130" r="28"/><text class="dg-bold" x="430" y="128" text-anchor="middle">C</text><text class="dg-small" x="430" y="146" text-anchor="middle">h=4</text>
+<circle class="dg-accent" cx="630" cy="130" r="28"/><text class="dg-bold" x="630" y="128" text-anchor="middle">G</text><text class="dg-small" x="630" y="146" text-anchor="middle">h=0</text>
+</svg><figcaption>Start S, goal G. Each node shows its heuristic h. Numbers on edges are weights.</figcaption></figure>
+<div class="derive" data-title="A* from S to G"><div class="step"><p>Find the shortest path from S to G. Ties are broken alphabetically.</p></div><div class="step"><p>Open list: S (g 0, h 7, f 7). Expand S.</p><p>Neighbour A: g = 2, h = 6, f = 8. Neighbour B: g = 4, h = 4, f = 8.</p></div><div class="step"><p>A and B tie on f = 8. Expand A. Neighbour C: g = 2 + 2 = 4, h = 4, f = 8. Neighbour G: g = 2 + 9 = 11, h = 0, f = 11.</p></div><div class="step"><p>Open: B (f 8), C (f 8), G (f 11). Expand B. C via B has g = 4 + 1 = 5, worse than 4, so ignore it.</p></div><div class="step"><p>Expand C (f 8). Neighbour G: g = 4 + 5 = 9, h = 0, f = 9. This is better than 11, so update G (came from C).</p></div><div class="step"><p>Expand G (f 9). It is the goal. Path: S, A, C, G. Cost 9.</p><p class="why">Check: 2 + 2 + 5 = 9. The other routes cost S, B, C, G = 10 and S, A, G = 11.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Node</th><th>g</th><th>h</th><th>f = g + h</th><th>Came from</th></tr></thead><tbody>
+<tr><td>S</td><td>0</td><td>7</td><td>7</td><td>none</td></tr>
+<tr><td>A</td><td>2</td><td>6</td><td>8</td><td>S</td></tr>
+<tr><td>B</td><td>4</td><td>4</td><td>8</td><td>S</td></tr>
+<tr><td>C</td><td>4</td><td>4</td><td>8</td><td>A</td></tr>
+<tr><td>G</td><td>9</td><td>0</td><td>9</td><td>C</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>A* table questions credit the correct g, h and f for each node (first neighbours, then later rows) and the final path. "Purpose of A* and Dijkstra": find the shortest or cheapest path between two nodes in a graph, by distance, cost or time.</p></div>
+<h3 class="sub-title">Dijkstra compared with A*</h3>
+<div class="table-wrap"><table><thead><tr><th></th><th>Dijkstra</th><th>A*</th></tr></thead><tbody>
+<tr><td>Guide</td><td>None. Picks the lowest g, so explores in all directions.</td><td>Heuristic h. Picks the lowest f = g + h, so heads towards the goal.</td></tr>
+<tr><td>Result</td><td>Shortest distance to every node.</td><td>Shortest path to the goal only.</td></tr>
+<tr><td>Speed</td><td>Slower, visits more nodes.</td><td>Usually faster.</td></tr>
+<tr><td>Weights</td><td>No negative weights.</td><td>No negative weights.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Artificial neural networks and machine learning</h3>
+<p class="explanation"><strong>Machine learning</strong> is when a program improves at a task from data, without being given the rules for every case. An <strong>artificial neural network (ANN)</strong> is a model that copies the brain. It is a graph of connected nodes (artificial neurons) in layers:</p>
+<ul>
+<li>the <strong>input layer</strong> receives the data (for example pixels);</li>
+<li>one or more <strong>hidden layers</strong> process it;</li>
+<li>the <strong>output layer</strong> gives the result (for example "cat").</li>
+</ul>
+<p class="explanation">Each connection has a <strong>weight</strong> (how strong it is). A node adds its weighted inputs, adds a <strong>bias</strong>, and passes the result through an activation function. Learning means adjusting the weights and biases over many examples until the output is right. This is how ANNs let a computer find patterns and make decisions without being explicitly programmed for each one.</p>
+<figure class="diagram"><svg viewBox="0 0 720 240" role="img" aria-label="Neural network with 3 input nodes, 4 hidden nodes and 2 output nodes, every node joined to the next layer">
+<line class="dg-line" x1="140" y1="60" x2="360" y2="30"/><line class="dg-line" x1="140" y1="60" x2="360" y2="90"/><line class="dg-line" x1="140" y1="60" x2="360" y2="150"/><line class="dg-line" x1="140" y1="60" x2="360" y2="210"/>
+<line class="dg-line" x1="140" y1="120" x2="360" y2="30"/><line class="dg-line" x1="140" y1="120" x2="360" y2="90"/><line class="dg-line" x1="140" y1="120" x2="360" y2="150"/><line class="dg-line" x1="140" y1="120" x2="360" y2="210"/>
+<line class="dg-line" x1="140" y1="180" x2="360" y2="30"/><line class="dg-line" x1="140" y1="180" x2="360" y2="90"/><line class="dg-line" x1="140" y1="180" x2="360" y2="150"/><line class="dg-line" x1="140" y1="180" x2="360" y2="210"/>
+<line class="dg-line" x1="360" y1="30" x2="580" y2="85"/><line class="dg-line" x1="360" y1="30" x2="580" y2="155"/>
+<line class="dg-line" x1="360" y1="90" x2="580" y2="85"/><line class="dg-line" x1="360" y1="90" x2="580" y2="155"/>
+<line class="dg-line" x1="360" y1="150" x2="580" y2="85"/><line class="dg-line" x1="360" y1="150" x2="580" y2="155"/>
+<line class="dg-line" x1="360" y1="210" x2="580" y2="85"/><line class="dg-line" x1="360" y1="210" x2="580" y2="155"/>
+<circle class="dg-fill" cx="140" cy="60" r="16"/><circle class="dg-fill" cx="140" cy="120" r="16"/><circle class="dg-fill" cx="140" cy="180" r="16"/>
+<circle class="dg-box" cx="360" cy="30" r="16"/><circle class="dg-box" cx="360" cy="90" r="16"/><circle class="dg-box" cx="360" cy="150" r="16"/><circle class="dg-box" cx="360" cy="210" r="16"/>
+<circle class="dg-accent" cx="580" cy="85" r="16"/><circle class="dg-accent" cx="580" cy="155" r="16"/>
+<text class="dg-small" x="140" y="236" text-anchor="middle">Input layer</text><text class="dg-small" x="360" y="236" text-anchor="middle">Hidden layer</text><text class="dg-small" x="580" y="236" text-anchor="middle">Output layer</text>
+</svg><figcaption>A small neural network. Each line is a connection with a weight.</figcaption></figure>
+<div class="callout ms"><p>"Explain what is meant by an ANN": simulates the brain, key part of machine learning, layered (input, hidden, output), weights adjusted by training.</p></div>
+
+<h3 class="sub-title">Deep learning</h3>
+<p class="explanation"><strong>Deep learning</strong> is machine learning that uses an ANN with many hidden layers. Each layer extracts higher-level features from the one before. For an image, early layers find edges, later layers find shapes, the last layers find whole objects.</p>
+<p class="explanation"><strong>Reasons for using it:</strong> it handles large amounts of unstructured data (images, sound, text), it finds hidden patterns and non-linear relationships, it learns features itself, and it becomes more accurate as layers and data increase.</p>
+
+<h3 class="sub-title">Machine learning categories</h3>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>Data</th><th>How it learns</th><th>Used for</th></tr></thead><tbody>
+<tr><td><strong>Supervised learning</strong></td><td>Labelled: each input has a known correct output, set by a human.</td><td>Compares its output with the label and corrects itself.</td><td>Predicting outcomes, classifying (spam or not).</td></tr>
+<tr><td><strong>Unsupervised learning</strong></td><td>Unlabelled: input only.</td><td>Finds hidden patterns and groups (clusters) on its own.</td><td>Grouping customers, spotting unusual data.</td></tr>
+<tr><td><strong>Reinforcement learning</strong></td><td>None given. An agent acts in an environment.</td><td>Gets a reward for good actions and a penalty for bad ones. Tries to maximise reward by trial and error.</td><td>Game playing, robots, self-driving.</td></tr>
+</tbody></table></div>
+<p class="explanation">Reinforcement learning is used when the right answers are not known in advance but a good outcome can be scored, such as winning a game. Deep learning can be combined with any of the three.</p>
+<div class="callout ms"><p>Supervised versus unsupervised: labelled versus unlabelled data, known outcomes and human training versus finding hidden patterns or clusters. Reinforcement: agent acts in an environment, rewards and penalties, no labelled data.</p></div>
+
+<h3 class="sub-title">Back propagation of errors</h3>
+<p class="explanation"><strong>Back propagation</strong> is the method used to train a neural network by correcting its weights.</p>
+<ol>
+<li>Input is passed forward through the network to give an output.</li>
+<li>The output is compared with the expected (correct) output. The difference is the error.</li>
+<li>The error is passed backwards from the output layer through the hidden layers. Each weight is worked out as responsible for part of the error.</li>
+<li>Each weight is adjusted a little to reduce the error.</li>
+<li>This repeats over many examples until the error is small.</li>
+</ol>
+<div class="callout tip"><p>Remember: forward to guess, backward to correct.</p></div>
+
+<h3 class="sub-title">Regression methods</h3>
+<p class="explanation"><strong>Regression</strong> is a supervised machine learning method that finds the relationship between input variables and a numerical output, then uses it to predict new values. In <strong>linear regression</strong> the model fits a straight line <code>y = mx + c</code> through the data points so that the total error (the gaps between the points and the line) is as small as possible. It then predicts y for a new x, for example house price from floor area. Regression is used when the output is a number, not a category.</p>
+<div class="derive" data-title="Predict with a regression line"><div class="step"><p>Training on past data gives the line price = 2000 x area + 10000. Predict the price of a 50 square metre house.</p></div><div class="step"><p>Price = 2000 x 50 + 10000 = 110 000.</p><p class="why">The model learned the slope and intercept from data. Poor data gives a poor line.</p></div></div>
+
+<div class="mcq"><p class="mcq-q">What is the main difference between A* and Dijkstra's algorithm?</p><div class="mcq-options"><button data-why="Both work on weighted graphs.">A* needs an unweighted graph</button><button data-why="Both can fail with negative weights.">A* handles negative weights</button><button data-correct>A* uses a heuristic to prefer nodes nearer the goal</button><button data-why="Both find shortest paths, but A* does so guided towards the goal.">A* finds the longest path</button></div><p class="mcq-why">A* chooses the lowest f = g + h. Dijkstra chooses the lowest g and explores all routes.</p></div>
+<div class="mcq"><p class="mcq-q">In A*, a node has g = 6 and h = 4. What is f?</p><div class="mcq-options"><button data-why="f is the sum of g and h, not the difference.">2</button><button data-why="That is g alone.">6</button><button data-correct>10</button><button data-why="f is not the product.">24</button></div><p class="mcq-why">f = g + h = 6 + 4 = 10.</p></div>
+<div class="mcq"><p class="mcq-q">A program learns to play a game by receiving points for winning moves and losing points for bad ones. Which type of learning is this?</p><div class="mcq-options"><button data-why="Supervised learning uses labelled examples.">Supervised</button><button data-why="Unsupervised learning has no rewards. It finds patterns.">Unsupervised</button><button data-correct>Reinforcement</button><button data-why="Regression predicts a numerical value from data.">Regression</button></div><p class="mcq-why">Rewards and penalties for an agent acting in an environment are reinforcement learning.</p></div>
+<div class="mcq"><p class="mcq-q">What does back propagation do?</p><div class="mcq-options"><button data-why="Back propagation corrects weights. It does not collect data.">Collects training data</button><button data-why="That describes forward passing.">Passes the input to the output layer</button><button data-why="It does not change the graph's structure.">Adds new layers to the network</button><button data-correct>Sends the output error backwards to adjust the weights</button></div><p class="mcq-why">The weights are adjusted to reduce the error on the next pass.</p></div>
+<div class="mcq"><p class="mcq-q">In a graph, what do the edges represent?</p><div class="mcq-options"><button data-why="Nodes represent the entities.">The entities such as towns</button><button data-correct>The connections between nodes, which may have weights</button><button data-why="The output of the algorithm is a path, not the edges themselves.">The final shortest path only</button><button data-why="Heuristics are values attached to nodes for A*.">The heuristic values</button></div><p class="mcq-why">Edges are the links, such as roads, with a weight such as distance or cost.</p></div>
+</div>
+</main>
+</body>
+</html>

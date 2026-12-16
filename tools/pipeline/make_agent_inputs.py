@@ -8,7 +8,7 @@ import os
 import re
 import sys
 
-BANK = r"D:\IAL-drive-papers\bank"
+BANK = os.environ.get("IALQ_BANK") or r"D:\IAL-drive-papers\bank"
 
 
 def strip_dots(text):
@@ -51,10 +51,11 @@ def main():
                     lines.append("STEM: " + q["stem_text"].replace("\n", " ")[:1500])
                 for p in q["parts"]:
                     lines.append("PART %s | id=%s" % (p["label"], p["id"]))
-                    lines.append(p["text"][:1800])
+                    # the rows of dots to write on go first, so they do not use up the length
+                    lines.append(strip_dots(p["text"])[:2600])
             else:
                 lines.append("(no parts) id=%s" % q["id"])
-                lines.append(q["text"][:2500])
+                lines.append(strip_dots(q["text"])[:3200])
         lines.append("")
         lines.append("=== MARK SCHEME TEXT ===")
         msf = paper.get("ms_text_file")

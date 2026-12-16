@@ -1,0 +1,237 @@
+<h2 class="section-title" id="sp-10-2"><span class="spec-badge"><small>Spec</small>10.2</span>Arrays</h2>
+
+<div class="callout spec"><ul>
+<li>Use the terms index, lower bound and upper bound correctly.</li>
+<li>Choose a 1D or a 2D array for a task.</li>
+<li>Write pseudocode that declares and uses 1D and 2D arrays.</li>
+<li>Process array data: sort with a bubble sort, search with a linear search.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>An array holds many values of one data type under one identifier.</li>
+<li>The index picks one element; the lower and upper bound are its first and last valid index.</li>
+<li>Declare with <code>ARRAY[1:10] OF INTEGER</code> (1D) or <code>ARRAY[1:5, 1:3] OF STRING</code> (2D).</li>
+<li>Use a FOR loop to visit every element.</li>
+<li>Linear search checks each element in turn; bubble sort swaps neighbours that are out of order.</li>
+<li>A bubble sort stops early when a whole pass makes no swap.</li>
+</ul>
+
+<h3 class="sub-title">Array terms</h3>
+<ul>
+<li>An <strong>array</strong> is a data structure that stores a fixed number of values of the same data type under one identifier.</li>
+<li>An <strong>element</strong> is one value in the array.</li>
+<li>The <strong>index</strong> (or subscript) is the number that picks an element: in <code>Marks[3]</code> the index is 3.</li>
+<li>The <strong>lower bound</strong> is the smallest valid index. The <strong>upper bound</strong> is the largest.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 170" role="img" aria-label="A 1D array Marks with indexes 1 to 5">
+<text class="dg-bold" x="30" y="40" text-anchor="start">Marks</text>
+<rect class="dg-box" x="130" y="60" width="90" height="40"/>
+<rect class="dg-box" x="220" y="60" width="90" height="40"/>
+<rect class="dg-box" x="310" y="60" width="90" height="40"/>
+<rect class="dg-box" x="400" y="60" width="90" height="40"/>
+<rect class="dg-box" x="490" y="60" width="90" height="40"/>
+<text class="dg-text" x="175" y="86" text-anchor="middle">72</text>
+<text class="dg-text" x="265" y="86" text-anchor="middle">65</text>
+<text class="dg-text" x="355" y="86" text-anchor="middle">90</text>
+<text class="dg-text" x="445" y="86" text-anchor="middle">48</text>
+<text class="dg-text" x="535" y="86" text-anchor="middle">81</text>
+<text class="dg-small" x="175" y="120" text-anchor="middle">1</text>
+<text class="dg-small" x="265" y="120" text-anchor="middle">2</text>
+<text class="dg-small" x="355" y="120" text-anchor="middle">3</text>
+<text class="dg-small" x="445" y="120" text-anchor="middle">4</text>
+<text class="dg-small" x="535" y="120" text-anchor="middle">5</text>
+<text class="dg-small" x="175" y="150" text-anchor="middle">lower bound</text>
+<text class="dg-small" x="535" y="150" text-anchor="middle">upper bound</text>
+<text class="dg-small" x="355" y="150" text-anchor="middle">index</text>
+</svg>
+<figcaption>Marks has 5 elements. Marks[3] is 90.</figcaption></figure>
+<p>Number of elements = upper bound - lower bound + 1. An array <code>[0:99]</code> has 100 elements, not 99.</p>
+<div class="callout ms"><p>The exact terms are "lower bound" and "upper bound" for the smallest and largest subscript, and "index" (or subscript) for the variable such as <code>n</code> in <code>StockID[n]</code>. The data type of the items is the extra detail needed to declare an array.</p></div>
+
+<h3 class="sub-title">Choosing 1D or 2D</h3>
+<p>A <strong>1D array</strong> is a single list. A <strong>2D array</strong> is a table with rows and columns; you need two indexes, the row then the column. Still one data type only.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Task</th><th>Structure</th></tr></thead>
+<tbody>
+<tr><td>30 test scores for a class</td><td>1D array of INTEGER</td></tr>
+<tr><td>20 daily totals</td><td>1D array of REAL</td></tr>
+<tr><td>A table of 100 rows with 2 integers each (job number and time)</td><td>2D array of INTEGER</td></tr>
+<tr><td>A noughts and crosses board</td><td>2D array of CHAR</td></tr>
+<tr><td>A name and a score for each student (different types)</td><td>Record, or two parallel 1D arrays</td></tr>
+</tbody></table></div>
+<p><strong>Parallel arrays</strong> are separate 1D arrays where the same index refers to the same item in each. Records are usually better, because they stay in step.</p>
+<p>Why an array rather than 30 separate variables:</p>
+<ul>
+<li>Many values share one identifier.</li>
+<li>A loop can process them all, so the algorithm is shorter and simpler.</li>
+<li>The program is easier to write, test and maintain.</li>
+</ul>
+<div class="callout warn"><p>An array cannot hold mixed types. A 2D INTEGER array cannot hold string IDs. If you need both, use a record, or make the whole array STRING.</p></div>
+
+<h3 class="sub-title">Declaring and using 1D arrays</h3>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Marks : ARRAY[1:5] OF INTEGER
+DECLARE Prices : ARRAY[1:120] OF REAL
+
+Marks[1] ← 72
+Marks[2] ← 65
+Total ← Total + Marks[3]</code></pre>
+<p>The bounds and the data type are both needed. Loops fill and read an array.</p>
+<div class="runner" data-lang="pseudocode" data-title="Fill and total a 1D array"><pre>DECLARE Marks : ARRAY[1:5] OF INTEGER
+DECLARE Total : INTEGER
+DECLARE Index : INTEGER
+Total ← 0
+FOR Index ← 1 TO 5
+    Marks[Index] ← Index * 10
+    Total ← Total + Marks[Index]
+NEXT Index
+OUTPUT "Total = ", Total
+FOR Index ← 5 TO 1 STEP -1
+    OUTPUT Marks[Index]
+NEXT Index</pre></div>
+<div class="callout warn"><p>Keep the loop inside the bounds. An array declared <code>[1:50]</code> and a loop from 0 to 49 is an error, because index 0 does not exist and element 50 is never reached.</p></div>
+
+<h3 class="sub-title">Declaring and using 2D arrays</h3>
+<p>Put both bounds in the brackets, row first.</p>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Product : ARRAY[0:99, 0:9] OF INTEGER</code></pre>
+<p>This has 2 dimensions and 100 x 10 = 1000 elements. Process every element with <strong>nested loops</strong>: the outer loop picks the row, the inner loop picks the column.</p>
+<div class="runner" data-lang="pseudocode" data-title="Fill a 2D array with -1"><pre>DECLARE Jobs : ARRAY[1:3, 1:2] OF INTEGER
+DECLARE Row : INTEGER
+DECLARE Col : INTEGER
+FOR Row ← 1 TO 3
+    FOR Col ← 1 TO 2
+        Jobs[Row, Col] ← -1
+    NEXT Col
+NEXT Row
+Jobs[2, 1] ← 42
+FOR Row ← 1 TO 3
+    OUTPUT Jobs[Row, 1], " ", Jobs[Row, 2]
+NEXT Row</pre></div>
+<p>Arrays can be passed to procedures. Use <code>BYREF</code> if the procedure must change the array and the change must last.</p>
+<div class="callout example"><p>A lookup array: store the value for each month in <code>Days[1:12]</code>. The month number is the index, so <code>Days[Month]</code> replaces twelve IF statements. It needs fewer lines and is easier to test.</p></div>
+
+<h3 class="sub-title">Linear search</h3>
+<p>A <strong>linear search</strong> checks each element in order, from the first, until it finds the target or reaches the end. It works on unsorted data.</p>
+<div class="derive" data-title="Linear search for 15 in [4, 8, 15, 23]">
+<div class="step"><p>Set Index to 1 and Found to FALSE.</p></div>
+<div class="step"><p>Is Items[1] = 15? 4 is not 15. Index becomes 2.</p></div>
+<div class="step"><p>Items[2] = 8, not 15. Index becomes 3.</p></div>
+<div class="step"><p>Items[3] = 15: set Found to TRUE and stop.</p><p class="why">Stopping as soon as the item is found makes it efficient. If the loop reaches the end with Found still FALSE, the item is not in the array.</p></div>
+</div>
+<pre class="code" data-lang="pseudocode"><code>Found ← FALSE
+Index ← 1
+WHILE Index &lt;= 4 AND Found = FALSE
+    IF Items[Index] = Target THEN
+        Found ← TRUE
+    ELSE
+        Index ← Index + 1
+    ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+    OUTPUT "Found at ", Index
+ELSE
+    OUTPUT "Not found"
+ENDIF</code></pre>
+<div class="runner" data-lang="pseudocode" data-title="Linear search"><pre>DECLARE Items : ARRAY[1:4] OF INTEGER
+DECLARE Target : INTEGER
+DECLARE Index : INTEGER
+DECLARE Found : BOOLEAN
+Items[1] ← 4
+Items[2] ← 8
+Items[3] ← 15
+Items[4] ← 23
+Target ← 15
+Found ← FALSE
+Index ← 1
+WHILE Index &lt;= 4 AND Found = FALSE
+    IF Items[Index] = Target THEN
+        Found ← TRUE
+    ELSE
+        Index ← Index + 1
+    ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+    OUTPUT "Found at ", Index
+ELSE
+    OUTPUT "Not found"
+ENDIF</pre></div>
+<div class="cs-widget" data-widget="search"></div>
+<div class="callout ms"><p>Searching questions credit: a conditional loop that ends when the item is found or the last element is reached (not a loop that always runs to the end), a correct comparison using the index, a flag or an early return, and a "not found" result such as -1 or a message, output after the loop.</p></div>
+
+<h3 class="sub-title">Bubble sort</h3>
+<p>A <strong>bubble sort</strong> puts an array in order. It compares each pair of neighbours and swaps them if they are in the wrong order. After one pass the largest value has moved to the end. It repeats passes until the array is sorted.</p>
+<div class="derive" data-title="Bubble sort [5, 3, 8, 1] into ascending order">
+<div class="step"><p>Pass 1: compare 5 and 3: swap, giving 3 5 8 1. Compare 5 and 8: no swap. Compare 8 and 1: swap, giving 3 5 1 8.</p></div>
+<div class="step"><p>Pass 2: compare 3 and 5: no swap. Compare 5 and 1: swap, giving 3 1 5 8. The last pair is already in place, so it need not be checked.</p></div>
+<div class="step"><p>Pass 3: compare 3 and 1: swap, giving 1 3 5 8.</p></div>
+<div class="step"><p>Pass 4: no swaps happen, so the array is sorted.</p><p class="why">The 8 "bubbled" to the end in pass 1, the 5 in pass 2. A pass with no swaps proves the array is in order.</p></div>
+</div>
+<p>To swap two values you need a temporary variable, or the first value is lost.</p>
+<pre class="code" data-lang="pseudocode"><code>Temp ← Items[J]
+Items[J] ← Items[J + 1]
+Items[J + 1] ← Temp</code></pre>
+<p>The <strong>efficient</strong> version has two improvements: a flag that stops the sort when a pass makes no swap, and an inner loop whose limit shrinks by one each pass.</p>
+<div class="runner" data-lang="pseudocode" data-title="Efficient bubble sort"><pre>DECLARE Items : ARRAY[1:5] OF INTEGER
+DECLARE Last : INTEGER
+DECLARE J : INTEGER
+DECLARE Temp : INTEGER
+DECLARE Swapped : BOOLEAN
+Items[1] ← 5
+Items[2] ← 3
+Items[3] ← 8
+Items[4] ← 1
+Items[5] ← 9
+Last ← 4
+REPEAT
+    Swapped ← FALSE
+    FOR J ← 1 TO Last
+        IF Items[J] &gt; Items[J + 1] THEN
+            Temp ← Items[J]
+            Items[J] ← Items[J + 1]
+            Items[J + 1] ← Temp
+            Swapped ← TRUE
+        ENDIF
+    NEXT J
+    Last ← Last - 1
+UNTIL Swapped = FALSE OR Last = 0
+FOR J ← 1 TO 5
+    OUTPUT Items[J]
+NEXT J</pre></div>
+<div class="cs-widget" data-widget="sort"></div>
+<p>To sort a 2D array by one column, compare that column but swap the whole row. For a 2000 x 2 array of values and IDs, swap both columns, or the value and its ID will no longer match.</p>
+<pre class="code" data-lang="pseudocode"><code>IF Data[J, 1] &gt; Data[J + 1, 1] THEN
+    FOR Col ← 1 TO 2
+        Temp ← Data[J, Col]
+        Data[J, Col] ← Data[J + 1, Col]
+        Data[J + 1, Col] ← Temp
+    NEXT Col
+ENDIF</code></pre>
+<div class="callout ms"><p>A bubble sort of an array with 8 marks usually gets credit for: the procedure heading, an outer loop controlled by a flag, an inner loop over the pairs (1 to the upper bound minus 1), comparing the neighbours J and J+1, a swap using a temporary variable (of every column in 2D), setting and resetting the no-swap flag, and reducing the boundary after each pass.</p></div>
+<div class="callout tip"><p>A common error is an inner loop that goes up to the upper bound. Then <code>J + 1</code> is past the end of the array. Stop one before the last element.</p></div>
+
+<h3 class="sub-title">Processing array data</h3>
+<p>Most array questions use one pattern: a loop over every element that tests, counts or totals.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION CountMatches(Search : STRING) RETURNS INTEGER
+    DECLARE Count : INTEGER
+    DECLARE Index : INTEGER
+    Count ← 0
+    FOR Index ← 1 TO 150
+        IF Names[Index] = Search THEN
+            Count ← Count + 1
+        ENDIF
+    NEXT Index
+    RETURN Count
+ENDFUNCTION</code></pre>
+<p>Declare and set the counter before the loop. Output or return after the loop. For an average of a column, reset the total and count at the start of each column.</p>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">How many elements does <code>ARRAY[0:99, 0:9] OF INTEGER</code> have?</p><div class="mcq-options"><button data-why="This counts 99 + 9 and misses the zero indexes.">108</button><button data-why="This is 99 x 9, which ignores element 0 in both bounds.">891</button><button data-correct>1000</button><button data-why="This is the number of rows only.">100</button></div><p class="mcq-why">Rows: 0 to 99 is 100. Columns: 0 to 9 is 10. 100 x 10 = 1000.</p></div>
+<div class="mcq"><p class="mcq-q">In <code>StockID[n]</code>, what is <code>n</code> called?</p><div class="mcq-options"><button data-why="The bounds are the smallest and largest values of n.">The upper bound</button><button data-why="The element is the stored value, not the number that picks it.">The element</button><button data-why="A dimension is the number of directions, 1 or 2 here.">The dimension</button><button data-correct>The index</button></div><p class="mcq-why">The index (or subscript) selects which element is used.</p></div>
+<div class="mcq"><p class="mcq-q">Why does a bubble sort swap use a temporary variable?</p><div class="mcq-options"><button data-why="Speed is not the reason.">To make the sort faster</button><button data-why="The array is not copied.">To copy the whole array</button><button data-correct>Otherwise one of the two values is overwritten and lost</button><button data-why="The flag does that, not the temporary variable.">To count the swaps</button></div><p class="mcq-why">Assigning <code>A ← B</code> first would destroy the old value of A.</p></div>
+<div class="mcq"><p class="mcq-q">What makes a bubble sort "efficient"?</p><div class="mcq-options"><button data-why="Sorting descending is a different order, not more efficient.">It sorts in descending order</button><button data-why="That is not a bubble sort.">It searches for the target first</button><button data-why="It must still compare neighbours.">It compares every element with the first</button><button data-correct>It stops when a pass makes no swap and shortens each pass</button></div><p class="mcq-why">The no-swap flag ends the sort early, and the largest values are already in place so later passes are shorter.</p></div>
+
+<!-- coverage: "use the technical terms associated with arrays: index, upper and lower bound" -> Array terms (h3) -->
+<!-- coverage: "select a suitable data structure (1D or 2D array) for a given task" -> Choosing 1D or 2D (h3) -->
+<!-- coverage: "write pseudocode for 1D and 2D arrays" -> Declaring and using 1D arrays, Declaring and using 2D arrays (h3) -->
+<!-- coverage: "write pseudocode to process array data: sort using a bubble sort" -> Bubble sort (h3), Processing array data -->
+<!-- coverage: "search using a linear search" -> Linear search (h3) -->

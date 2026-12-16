@@ -1,0 +1,134 @@
+<h2 class="section-title" id="sp-14-2"><span class="spec-badge"><small>Spec</small>14.2</span>Circuit switching, packet switching</h2>
+
+<div class="callout spec"><ul>
+<li>Describe circuit switching: its benefits, drawbacks and where it is used.</li>
+<li>Describe packet switching: its benefits, drawbacks and where it is used.</li>
+<li>Explain the function of a router in packet switching.</li>
+<li>Explain how packet switching passes messages across a network, including the internet.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Circuit switching sets up one dedicated path before any data is sent and keeps it for the whole call.</li>
+<li>Packet switching splits data into packets. Each packet is routed on its own and may take a different route.</li>
+<li>Circuit switching gives steady, in-order data but wastes bandwidth and has set-up delay.</li>
+<li>Packet switching shares bandwidth and can reroute round faults, but packets arrive out of order or are lost.</li>
+<li>A router reads the destination IP address in the packet header, checks its routing table and forwards the packet to the next hop.</li>
+</ul>
+
+<h3 class="sub-title">Circuit switching</h3>
+<p class="explanation"><strong>Circuit switching</strong> sets up a dedicated circuit (a fixed path) between sender and receiver before any data is sent. The circuit stays reserved for the whole communication. All the data travels along the same route as a continuous stream. When the communication ends, the circuit is released. The old telephone network (the <strong>PSTN</strong>, public switched telephone network) works this way.</p>
+<p class="explanation">Steps of a call:</p>
+<ol>
+<li>The sender asks for a connection to the receiver.</li>
+<li>The network finds a path and reserves a channel on each link along it.</li>
+<li>The receiver accepts and the circuit is established.</li>
+<li>Data is sent in a continuous stream, all on the same route.</li>
+<li>The data arrives in order, so no reordering is needed.</li>
+<li>When the communication ends, the circuit is released and can be used by others.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead><tbody>
+<tr><td>Dedicated, full bandwidth for the whole call</td><td>Time is needed to set up the circuit before any data is sent</td></tr>
+<tr><td>Steady, constant data rate</td><td>The circuit is reserved, so others cannot use it, even in silences. Bandwidth is wasted</td></tr>
+<tr><td>Data arrives in order, so no reassembly</td><td>No alternative route: if a link fails, the call is lost</td></tr>
+<tr><td>Low data loss and no delay at switches once connected</td><td>Not very secure. It can be expensive and is inflexible</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>Where it is used:</strong> real-time communication that needs a steady, ordered stream: voice calls, video conferencing and live streaming, and private data networks between fixed sites.</p>
+
+<h3 class="sub-title">Packet switching</h3>
+<p class="explanation"><strong>Packet switching</strong> splits a message into small units called <strong>packets</strong>. No circuit is set up. Each packet is sent separately and is routed independently, so packets of one message may take different routes. They can arrive out of order. The receiver puts them back in order and asks for any missing packet again. The internet uses packet switching.</p>
+<p class="explanation">Each packet has:</p>
+<ul>
+<li>a <strong>header</strong>: routing information that lets the packet be delivered and the message rebuilt. Typical items are the source IP address, destination IP address, packet (sequence) number, protocol, time to live (TTL), and a checksum;</li>
+<li>a <strong>payload</strong>: the part of the data being carried.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 120" role="img" aria-label="A packet: header with source address, destination address, sequence number, TTL, checksum, then the payload">
+<rect class="dg-fill" x="20" y="30" width="440" height="60"/>
+<text class="dg-bold" x="240" y="24" text-anchor="middle">Header</text>
+<rect class="dg-box" x="20" y="30" width="88" height="60"/><text class="dg-small" x="64" y="64" text-anchor="middle">Source IP</text>
+<rect class="dg-box" x="108" y="30" width="88" height="60"/><text class="dg-small" x="152" y="64" text-anchor="middle">Dest. IP</text>
+<rect class="dg-box" x="196" y="30" width="88" height="60"/><text class="dg-small" x="240" y="64" text-anchor="middle">Packet no.</text>
+<rect class="dg-box" x="284" y="30" width="88" height="60"/><text class="dg-small" x="328" y="64" text-anchor="middle">TTL</text>
+<rect class="dg-box" x="372" y="30" width="88" height="60"/><text class="dg-small" x="416" y="64" text-anchor="middle">Checksum</text>
+<rect class="dg-accent" x="460" y="30" width="240" height="60"/>
+<text class="dg-bold" x="580" y="64" text-anchor="middle">Payload (data)</text>
+</svg>
+<figcaption>A packet is a header plus a payload.</figcaption></figure>
+
+<h3 class="sub-title">How packet switching passes a message across a network</h3>
+<ol>
+<li>The message is divided into packets.</li>
+<li>Each packet gets a header (source and destination IP address, sequence number) and carries part of the data.</li>
+<li>Each packet is sent into the network on its own. Routers choose the best route for each packet, so the route can differ.</li>
+<li>At every router the packet is forwarded to the next hop. This repeats across the networks, for example from one LAN across the internet to another LAN.</li>
+<li>Packets arrive at the destination, possibly out of order.</li>
+<li>The destination uses the sequence numbers to put the packets back in order and rebuild the message.</li>
+<li>If a packet is missing or damaged, it is requested again and resent.</li>
+</ol>
+
+<h3 class="sub-title">The router</h3>
+<p class="explanation">A <strong>router</strong> connects networks and forwards packets between them. For each packet it:</p>
+<ul>
+<li>receives the packet and reads the destination IP address in the header;</li>
+<li>looks up the destination in its <strong>routing table</strong>;</li>
+<li>decides the best route, the <strong>next hop</strong>, using the table and the state of the routes;</li>
+<li>reduces the hop counter (TTL) in the header, so a packet that is lost in a loop is discarded when it reaches 0;</li>
+<li>forwards the packet to the next hop.</li>
+</ul>
+<p class="explanation">A routing table typically stores the network ID, the subnet mask, a metric (the cost of the route), the next hop or gateway, and the interface to use.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="Packets from a sender cross routers by two different routes to a receiver">
+<defs><marker id="arr-14-2-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-accent" x="20" y="110" width="110" height="50"/><text class="dg-bold" x="75" y="140" text-anchor="middle">Sender</text>
+<rect class="dg-fill" x="230" y="30" width="100" height="44"/><text class="dg-text" x="280" y="57" text-anchor="middle">Router 1</text>
+<rect class="dg-fill" x="230" y="200" width="100" height="44"/><text class="dg-text" x="280" y="227" text-anchor="middle">Router 2</text>
+<rect class="dg-fill" x="430" y="115" width="100" height="44"/><text class="dg-text" x="480" y="142" text-anchor="middle">Router 3</text>
+<rect class="dg-accent" x="590" y="110" width="110" height="50"/><text class="dg-bold" x="645" y="140" text-anchor="middle">Receiver</text>
+<line class="dg-line" x1="130" y1="120" x2="228" y2="62" marker-end="url(#arr-14-2-a)"/>
+<line class="dg-line" x1="130" y1="150" x2="228" y2="208" marker-end="url(#arr-14-2-a)"/>
+<line class="dg-line" x1="330" y1="60" x2="428" y2="122" marker-end="url(#arr-14-2-a)"/>
+<line class="dg-line" x1="330" y1="215" x2="428" y2="152" marker-end="url(#arr-14-2-a)"/>
+<line class="dg-line" x1="530" y1="137" x2="588" y2="137" marker-end="url(#arr-14-2-a)"/>
+<text class="dg-small" x="360" y="268" text-anchor="middle">different packets, different routes</text>
+</svg>
+<figcaption>Packets of one message may go by Router 1 or Router 2. They are put in order at the receiver.</figcaption></figure>
+<div class="callout ms"><p>For "describe the function of a router" the marks are for: reads the destination IP address from the header (1), consults the routing table (1), determines the next hop or best route (1), manages the hop counter and forwards the packet (1).</p></div>
+
+<h3 class="sub-title">Benefits, drawbacks and uses of packet switching</h3>
+<div class="table-wrap"><table><thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead><tbody>
+<tr><td>Packets can be rerouted round faults or busy links</td><td>Packets arrive out of order and must be reassembled, which causes delay</td></tr>
+<tr><td>Bandwidth is shared, so capacity is used well</td><td>Lost or damaged packets must be resent, causing delay</td></tr>
+<tr><td>Only the failed packets need to be resent</td><td>Complex protocols and routing; the receiver needs memory (RAM) to store and reorder packets</td></tr>
+<tr><td>No set-up time; high data rate; more secure as the message is spread over routes</td><td>Not ideal for real-time use: delays vary and the sound and picture can go out of step</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>Where it is used:</strong> email, web pages, documents, large file downloads such as a movie, and VoIP (voice over IP). It suits any data that needs accurate delivery but not a fixed, steady timing.</p>
+
+<h3 class="sub-title">Comparing the two methods</h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Circuit switching</th><th>Packet switching</th></tr></thead><tbody>
+<tr><td>Path</td><td>One dedicated circuit set up first</td><td>No set-up; each packet routed on its own</td></tr>
+<tr><td>Route</td><td>All data on the same route</td><td>Packets may take different routes</td></tr>
+<tr><td>Arrival</td><td>In order</td><td>May be out of order; reassembled</td></tr>
+<tr><td>Bandwidth</td><td>Whole bandwidth reserved, even if idle</td><td>Shared with other users</td></tr>
+<tr><td>If a link fails</td><td>The call is lost</td><td>Packets rerouted</td></tr>
+<tr><td>Best for</td><td>Real-time voice and video</td><td>Email, web pages, files</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Do not say circuit switching is "faster". It gives a steady rate once connected, but it has set-up time. Say what is true: dedicated, in order, full bandwidth, but wasteful.</p></div>
+<div class="callout ms"><p>For a video conference, the packet switching problems credited are: the sound and picture go out of step, interruptions, and congestion. Circuit switching overcomes them with a dedicated channel, in-order arrival and full bandwidth.</p></div>
+<div class="callout example"><p>A phone call keeps a circuit open while you are silent. Downloading a film by packet switching lets other users share the same links.</p></div>
+
+<div class="derive" data-title="Choose the switching method">
+<div class="step"><p>A company sets up a live video conference between two offices. Which method suits it, and why?</p></div>
+<div class="step"><p>Circuit switching.</p></div>
+<div class="step"><p>A dedicated circuit gives full bandwidth, low delay, and data arriving in order, so sound and picture stay in step.</p><p class="why">A real-time stream needs steady timing more than it needs shared bandwidth. For a movie download, which is not real time, choose packet switching.</p></div>
+</div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which statement is true of circuit switching only?</p><div class="mcq-options"><button data-why="This is packet switching: each packet is routed independently.">Packets take different routes</button><button data-why="This is packet switching, where data is reassembled in order.">Data may arrive out of order</button><button data-correct>A path is reserved before data is sent</button><button data-why="Bandwidth is shared in packet switching.">Bandwidth is shared with other users</button></div><p class="mcq-why">Circuit switching reserves a dedicated circuit first and keeps it until the end.</p></div>
+<div class="mcq"><p class="mcq-q">Which item is NOT normally in a packet header?</p><div class="mcq-options"><button data-why="The destination IP address is in the header.">Destination IP address</button><button data-why="The sequence number is in the header.">Packet number</button><button data-correct>The whole message</button><button data-why="The TTL (hop counter) is in the header.">Time to live</button></div><p class="mcq-why">The header holds routing and control data. The data being carried is the payload, and it is only part of the message.</p></div>
+<div class="mcq"><p class="mcq-q">What does a router use to choose where to send a packet next?</p><div class="mcq-options"><button data-why="The MAC address is used at the Link layer on the local network.">The sender's MAC address</button><button data-why="The payload is not used for routing.">The payload</button><button data-why="The router does not rebuild the message.">The complete message</button><button data-correct>The destination IP address and its routing table</button></div><p class="mcq-why">The router reads the destination IP address and looks it up in its routing table to find the next hop.</p></div>
+<div class="mcq"><p class="mcq-q">Why is packet switching a poor choice for a live video conference?</p><div class="mcq-options"><button data-why="Packet switching can be used over long distances.">It cannot work over long distances</button><button data-why="Packets are not lost more often than in other methods. Lost ones are resent.">It cannot detect errors</button><button data-correct>Delays vary and packets arrive out of order, so sound and picture can go out of step</button><button data-why="Bandwidth is shared, which is a benefit, not a problem.">It reserves too much bandwidth</button></div><p class="mcq-why">Real-time streams need steady, ordered delivery. Circuit switching gives that.</p></div>
+
+<!-- coverage: "circuit switching: benefits, drawbacks and where applicable" -> Circuit switching (h3) -->
+<!-- coverage: "packet switching: benefits, drawbacks and where applicable" -> Packet switching, Benefits drawbacks and uses (h3) -->
+<!-- coverage: "function of a router in packet switching" -> The router (h3) -->
+<!-- coverage: "how packet switching is used to pass messages across a network, including the internet" -> How packet switching passes a message (h3) -->

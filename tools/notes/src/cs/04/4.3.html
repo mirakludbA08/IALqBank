@@ -1,0 +1,90 @@
+<h2 class="section-title" id="sp-4-3"><span class="spec-badge"><small>Spec</small>4.3</span>Bit manipulation</h2>
+
+<div class="callout spec"><ul>
+<li>Binary shifts: logical, arithmetic and cyclic, left and right.</li>
+<li>Using bit manipulation to monitor and control a device.</li>
+<li>Carrying out bit manipulation operations, including testing and setting a bit with a bit mask.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Logical shift fills with zeros. Arithmetic right shift copies the sign bit. Cyclic shift moves the bit that falls off round to the other end.</li>
+<li>A left shift by n multiplies by 2<sup>n</sup>. A right shift by n divides by 2<sup>n</sup> (whole number).</li>
+<li>AND with a mask tests or clears bits. OR sets bits. XOR flips bits.</li>
+<li>To test a bit: AND with a mask, then compare the result with 0.</li>
+<li>Bits are numbered from 0 on the right (least significant bit). Bit 7 is the most significant bit of a byte.</li>
+</ul>
+
+<h3 class="sub-title">Binary shifts</h3>
+<p>A <strong>binary shift</strong> moves every bit of a register a number of places to the left or to the right. Bits that move off the end are lost, unless the shift is cyclic.</p>
+<div class="table-wrap"><table><thead><tr><th>Shift</th><th>What happens</th></tr></thead><tbody>
+<tr><td><strong>Logical left</strong></td><td>Bits move left. Zeros enter on the right.</td></tr>
+<tr><td><strong>Logical right</strong></td><td>Bits move right. Zeros enter on the left.</td></tr>
+<tr><td><strong>Arithmetic left</strong></td><td>Same as logical left. The sign may change if the result is too big.</td></tr>
+<tr><td><strong>Arithmetic right</strong></td><td>Bits move right. The sign bit is copied into the empty places on the left, so a two's complement number keeps its sign.</td></tr>
+<tr><td><strong>Cyclic (rotate) left or right</strong></td><td>The bit that leaves one end re-enters at the other end. No bits are lost.</td></tr>
+</tbody></table></div>
+<p>Shifting is a fast way to multiply and divide: each place left doubles the value; each place right halves it (ignoring any remainder). So <code>LSR #3</code> divides by 8 and <code>LSL #2</code> multiplies by 4.</p>
+<div class="derive" data-title="Logical left shift by 2"><div class="step"><p>Show the result of shifting 11001010 left by 2 places (logical).</p></div><div class="step"><p>Remove the two left bits: <code>11</code>. That leaves <code>001010</code>.</p></div><div class="step"><p>Add two zeros on the right.</p><p>Answer: <code>00101000</code>.</p><p class="why">Check: in unsigned numbers 202 × 4 = 808, which does not fit in 8 bits. The bits that fell off are lost.</p></div></div>
+<div class="derive" data-title="Arithmetic right shift by 3"><div class="step"><p>Show the result of shifting 10011110 right by 3 places (arithmetic).</p></div><div class="step"><p>Remove the three right bits: <code>110</code>. That leaves <code>10011</code>.</p></div><div class="step"><p>The sign bit is 1, so put three 1s on the left.</p><p>Answer: <code>11110011</code>.</p><p class="why">In two's complement, -98 divided by 8 is about -12 (rounded down: -13). 11110011 is -13. The sign is kept.</p></div></div>
+<div class="derive" data-title="Cyclic shifts"><div class="step"><p>Rotate 10010110 left by 1, and 00000111 right by 2.</p></div><div class="step"><p>Left by 1: the top bit 1 moves to the right end. <code>00101101</code>.</p></div><div class="step"><p>Right by 2: the two right bits <code>11</code> move to the left end. <code>11000001</code>.</p><p class="why">The number of 1s is the same before and after: nothing is lost in a cyclic shift.</p></div></div>
+<div class="callout ms"><p>"Describe the difference between right logical and right arithmetic shift": logical inserts zeros at the left; arithmetic copies the sign bit into the most significant bit. "Mathematical effect of LSR #3": divides by 8, keeping the whole number.</p></div>
+<div class="cs-widget" data-widget="shift"></div>
+
+<h3 class="sub-title">Bit manipulation and masks</h3>
+<p><strong>Bit manipulation</strong> means changing or testing individual bits using the bitwise operations AND, OR and XOR. A <strong>bit mask</strong> is a binary number chosen so that one operation affects only the bits you want.</p>
+<div class="table-wrap"><table><thead><tr><th>Job</th><th>Operation</th><th>Mask</th><th>Example on 10011010</th></tr></thead><tbody>
+<tr><td>Clear bits (make 0)</td><td>AND</td><td>0 where you want 0, 1 where you want to keep</td><td><code>AND B00001111</code> gives 00001010</td></tr>
+<tr><td>Set bits (make 1)</td><td>OR</td><td>1 where you want 1, 0 elsewhere</td><td><code>OR B00001111</code> gives 10011111</td></tr>
+<tr><td>Flip bits (toggle)</td><td>XOR</td><td>1 where you want to flip</td><td><code>XOR B11111111</code> gives 01100101</td></tr>
+<tr><td>Test a bit</td><td>AND, then compare with 0</td><td>1 only at the bit you test</td><td><code>AND B00000100</code> then <code>CMP #0</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>AND with 0 always gives 0. AND with 1 keeps the bit.</li>
+<li>OR with 1 always gives 1. OR with 0 keeps the bit.</li>
+<li>XOR with 1 flips the bit. XOR with 0 keeps the bit.</li>
+</ul>
+<p>The mask can be written as <code>#n</code> (denary), <code>Bn</code> (binary) or <code>&amp;n</code> (hexadecimal): <code>B00001111</code>, <code>#15</code> and <code>&amp;0F</code> are the same number.</p>
+<div class="derive" data-title="Set one bit without changing the others"><div class="step"><p>Set bit 4 of location 6753 to 1 and leave the other bits unchanged.</p></div><div class="step"><p>Load the value: <code>LDD 6753</code>.</p></div><div class="step"><p>OR with a mask that has only bit 4 set: <code>OR B00010000</code> (this is #16 or &amp;10).</p></div><div class="step"><p>Store it back: <code>STO 6753</code>.</p><p class="why">OR with 0 leaves every other bit as it was. The load, operate, store pattern is the same for every change of a stored byte.</p></div></div>
+<div class="callout ms"><p>Typical one-mark answers: clear a register: <code>AND B00000000</code> (or <code>#0</code>); set only the MSB to 1 for any value: <code>AND #0</code> then <code>OR B10000000</code>; set the LSB: <code>OR B00000001</code>; clear the top four bits (bits 4 to 7): <code>AND #15</code>; flip every bit: <code>XOR #255</code>; test for an odd number: <code>AND #1</code> and compare with 1.</p></div>
+<div class="callout tip"><p>Write the 8-bit result under the starting value and work column by column. Do not convert to denary until you have to.</p></div>
+
+<h3 class="sub-title">Testing a bit</h3>
+<p>To test whether a bit is 1, AND the value with a mask that has a 1 only in that position. All other bits become 0. The result is zero if the bit was 0, and not zero if the bit was 1.</p>
+<div class="derive" data-title="Is bit 2 set?"><div class="step"><p>STATUS holds 00000110. Is bit 2 set?</p></div><div class="step"><p>Use the mask <code>B00000100</code>.</p></div><div class="step"><p>00000110 AND 00000100 = 00000100. This is not 0, so the bit is set.</p><p class="why">With <code>CMP #0</code> and <code>JPE</code> you can jump to code that handles the "bit is 0" case.</p></div></div>
+<div class="runner" data-lang="asm" data-title="Test bit 2 of a status byte"><pre>LDD STATUS
+AND B00000100
+CMP #0
+JPE CLOSED
+LDM #79
+OUT
+END
+CLOSED: LDM #67
+OUT
+END
+STATUS: 6</pre></div>
+<p>Change STATUS to 2 and run again to see the other branch.</p>
+
+<h3 class="sub-title">Monitoring and controlling a device</h3>
+<p>A device often reports its state as one byte, with one bit per sensor or switch. A program reads the byte to <strong>monitor</strong> the device. It writes a byte with some bits changed to <strong>control</strong> the device.</p>
+<p>Example: a greenhouse status byte at address 300. The top four bits are heaters 1 to 4 and the low four bits are air conditioning units. A 1 means on.</p>
+<ol>
+<li>Heaters 1 and 2 on, nothing else: <code>11000000</code>.</li>
+<li>To test whether both heater 1 and air conditioning 1 are on, with mask &amp;88 (10001000): <code>LDD 300</code>, <code>AND &amp;88</code>, <code>CMP &amp;88</code>, <code>JPE ERROR</code>. The result equals the mask only if both bits are 1.</li>
+<li>To turn heater 3 on without changing anything else: <code>LDD 300</code>, <code>OR B00100000</code>, <code>STO 300</code>.</li>
+<li>To turn heater 3 off: <code>LDD 300</code>, <code>AND B11011111</code>, <code>STO 300</code>.</li>
+</ol>
+<div class="callout ms"><p>"Explain the instructions": load the status byte; mask out the bits not being checked; compare with the mask; jump to ERROR if equal. To check a different unit, change the mask (&amp;44, &amp;22 and so on) and the address.</p></div>
+<p>Shifts help too. To read a value held in the top byte of a 16-bit word, load it and shift right: <code>LDD 4002</code> then <code>LSR #8</code>. To double each stored value use <code>LSL #1</code>. To convert a positive number to its negative two's complement form: <code>XOR B11111111</code> then <code>INC ACC</code>.</p>
+<div class="callout warn"><p>Number bits from 0 at the right. Bit 4 is the fifth bit from the right, not the fourth.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">ACC holds 01001111. What is the result of <code>LSL #2</code>?</p><div class="mcq-options"><button data-why="That is shifting right by 2.">00010011</button><button data-why="Zeros enter on the right, so the lowest bits are 00.">00111111</button><button data-correct>00111100</button><button data-why="That is a left shift by 1 only.">10011110</button></div><p class="mcq-why">Drop the two left bits (01) and add two zeros on the right: 00111100.</p></div>
+<div class="mcq"><p class="mcq-q">Which instruction sets only the least significant bit to 1 and leaves the rest unchanged?</p><div class="mcq-options"><button data-why="AND with 1 clears every other bit.">AND B00000001</button><button data-why="XOR flips the bit, so it would clear it if it was already 1.">XOR B00000001</button><button data-why="That would set the most significant bit.">OR B10000000</button><button data-correct>OR B00000001</button></div><p class="mcq-why">OR with 1 forces the bit to 1, and OR with 0 leaves the others alone.</p></div>
+<div class="mcq"><p class="mcq-q">How is an arithmetic right shift different from a logical right shift?</p><div class="mcq-options"><button data-why="Both shifts move bits to the right.">It shifts to the left</button><button data-why="Only a cyclic shift moves the lost bit to the other end.">The bit that falls off is moved to the left end</button><button data-correct>It copies the sign bit into the empty places on the left</button><button data-why="Logical shifts insert zeros; arithmetic shifts keep the sign.">It inserts zeros on the left</button></div><p class="mcq-why">That keeps a negative two's complement number negative.</p></div>
+<div class="mcq"><p class="mcq-q">Which pair of instructions tests whether a number is odd?</p><div class="mcq-options"><button data-why="OR sets bits; it does not test them.">OR #1 then CMP #0</button><button data-correct>AND #1 then CMP #1</button><button data-why="LSR #1 divides by 2 but loses the bit you want to test.">LSR #1 then CMP #0</button><button data-why="XOR flips the bit.">XOR #1 then CMP #1</button></div><p class="mcq-why">An odd number has bit 0 set. AND #1 leaves only that bit.</p></div>
+<div class="mcq"><p class="mcq-q">ACC holds 10011010. What does it hold after <code>AND B00001111</code>?</p><div class="mcq-options"><button data-why="That would be after OR B00001111.">10011111</button><button data-why="That would be after XOR B11111111.">01100101</button><button data-why="That is the top four bits, which AND removes.">10010000</button><button data-correct>00001010</button></div><p class="mcq-why">AND keeps only the bits where the mask has a 1: the low four bits, 1010.</p></div>
+
+<!-- coverage: "understand and perform binary shifts: logical, arithmetic, cyclic, left, right" -> Binary shifts (h3) + shift widget -->
+<!-- coverage: "how bit manipulation can be used to monitor/control a device" -> Monitoring and controlling a device (h3) -->
+<!-- coverage: "carry out bit manipulation operations" -> Bit manipulation and masks (h3) -->
+<!-- coverage: "test and set a bit using bit masking" -> Testing a bit (h3) and set-a-bit worked example -->

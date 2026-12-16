@@ -34,8 +34,16 @@ const CHROME = process.env.CHROME || [
 
 // [folder of the notes pages, subject]; the PDFs go in pdf/<subject>/.
 // SUBJECT=maths node build-pdfs.mjs [--units] keeps to one subject.
-const SOURCES = [['pages', 'physics'], ['notes/chemistry', 'chemistry'], ['notes/biology', 'biology'], ['notes/maths', 'maths']]
-  .filter(([, s]) => !process.env.SUBJECT || s === process.env.SUBJECT);
+// Computer Science and IT are built only when asked for (SUBJECT=cs), and their PDFs go to the
+// extra bank folder (IALQ_EXTRA, or "ialprep-bank" beside the repo): pdf/<subject>/ in there.
+const EXTRA_SUBJECTS = ['cs', 'it'];
+const EXTRA_ROOT = process.env.IALQ_EXTRA || path.resolve(ROOT, '..', 'ialprep-bank');
+const pdfRoot = (s) => (EXTRA_SUBJECTS.includes(s) ? EXTRA_ROOT : ROOT);
+const LABELS = { cs: 'Computer Science', it: 'IT' };
+const labelOf = (s) => LABELS[s] || s[0].toUpperCase() + s.slice(1);
+const SOURCES = [['pages', 'physics'], ['notes/chemistry', 'chemistry'], ['notes/biology', 'biology'], ['notes/maths', 'maths'],
+  ['notes/cs', 'cs'], ['notes/it', 'it']]
+  .filter(([, s]) => (process.env.SUBJECT ? s === process.env.SUBJECT : !EXTRA_SUBJECTS.includes(s)));
 const unitsOnly = process.argv[2] === '--units';
 const only = unitsOnly ? null : process.argv[2];
 
@@ -58,7 +66,7 @@ page.on('request', (req) => (/googlesyndication|doubleclick|googleadservices/.te
 
 let made = 0;
 for (const [dir, subject] of SOURCES) {
-  const outDir = path.join(ROOT, 'pdf', subject);
+  const outDir = path.join(pdfRoot(subject), 'pdf', subject);
   fs.mkdirSync(outDir, { recursive: true });
   const files = fs.readdirSync(path.join(ROOT, dir))
     .filter((f) => f.endsWith('.html') && f !== 'index.html' && (!only || f.includes(only)));
@@ -74,7 +82,7 @@ for (const [dir, subject] of SOURCES) {
       });
     }, site.base);
     const title = (await page.title()).replace(/ · .*$/, '');
-    const label = subject[0].toUpperCase() + subject.slice(1) + ' notes';
+    const label = labelOf(subject) + ' notes';
     const out = path.join(outDir, file.replace(/\.html$/, '.pdf'));
     await page.pdf({
       path: out,
@@ -111,13 +119,13 @@ for (const [, subject] of SOURCES) {
     if (!g.pages.length) continue;
     const doc = await PDFDocument.create();
     for (const [file] of g.pages) {
-      const src = await PDFDocument.load(fs.readFileSync(path.join(ROOT, 'pdf', subject, file.replace(/\.html$/, '.pdf'))));
+      const src = await PDFDocument.load(fs.readFileSync(path.join(pdfRoot(subject), 'pdf', subject, file.replace(/\.html$/, '.pdf'))));
       (await doc.copyPages(src, src.getPageIndices())).forEach((p) => doc.addPage(p));
     }
-    const label = subject[0].toUpperCase() + subject.slice(1);
+    const label = labelOf(subject);
     doc.setTitle(label + ' notes: ' + g.unit + ', ' + g.name + ' · IAL Prep');
     doc.setAuthor('IAL Prep');
-    const out = path.join(ROOT, 'pdf', subject, unitFile(g));
+    const out = path.join(pdfRoot(subject), 'pdf', subject, unitFile(g));
     fs.writeFileSync(out, await doc.save());
     units++;
     console.log(path.relative(ROOT, out), doc.getPageCount() + ' pages', Math.round(fs.statSync(out).size / 1024) + ' KB');

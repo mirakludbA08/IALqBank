@@ -1,0 +1,346 @@
+/* IAL Prep — runnable code boxes (js/coderun.js) and the Code lab page (lab.html).
+   Builds on css/control.css: its colours, hairlines and buttons, in dark and light mode. */
+
+/* ---------- A code box ---------- */
+.runner.cr {
+  --cr-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  container-type: inline-size;
+  margin: 22px 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel-solid);
+  color: var(--ink);
+  min-width: 0;
+}
+.cr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 10px 14px 9px;
+  border-bottom: 1px solid var(--line);
+}
+.cr-title { font: 700 15px/1.3 var(--f-display); color: var(--ink); }
+.cr-lang {
+  color: var(--accent);
+  font: 700 11.5px/1.2 var(--f-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The editor. 16px so iPhone Safari does not zoom in on a tap. */
+.cr-main { display: grid; gap: 0; min-width: 0; }
+.cr-edit { position: relative; min-width: 0; }
+.cr-code {
+  display: block;
+  width: 100%;
+  min-height: 5.5em;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--field);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--cr-mono);
+  tab-size: 4;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: hidden;
+  resize: none;
+  caret-color: var(--accent);
+}
+.cr-code:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.cr-code:focus-visible { outline: none; }
+.cr-print { display: none; }
+
+/* SQL: the tables, folded away above the query. */
+.cr-setup { border-bottom: 1px solid var(--line); }
+.cr-setup > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.cr-setup > summary::-webkit-details-marker { display: none; }
+.cr-setup > summary::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border: solid var(--ink-2);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.18s var(--ease);
+}
+.cr-setup[open] > summary::before { transform: rotate(45deg); }
+.cr-setup > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: -3px; }
+.cr-setup .cr-code { border-top: 1px solid var(--line); background: var(--ground-2); font-size: 16px; }
+
+/* Buttons and the line under them. */
+.cr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+}
+.cr-btn { min-height: 44px; min-width: 64px; }
+.cr-hint { margin: 0; color: var(--ink-3); font-size: 13px; line-height: 1.4; }
+.cr-actions .cr-hint { flex: 1 1 220px; }
+@media (pointer: coarse) { .cr-actions .cr-hint { display: none; } }
+
+/* Input box. */
+.cr-input { display: grid; gap: 4px; padding: 10px 14px 12px; border-top: 1px solid var(--line); }
+.cr-input[hidden] { display: none; }
+.cr-input-k { font: 700 12.5px/1.2 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.cr-in { min-height: 76px; font: 400 16px/1.45 var(--cr-mono); resize: vertical; }
+
+/* Output. */
+.cr-out {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--ground-2);
+  min-width: 0;
+}
+.cr-out[hidden] { display: none; }
+.cr-out > :first-child { margin-top: 0; }
+.cr-out > :last-child { margin-bottom: 0; }
+.cr-out p { margin: 6px 0; }
+.cr-text {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: 400 15px/1.5 var(--cr-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cr-muted, .cr-placeholder { color: var(--ink-3); }
+.cr-echo { color: var(--ink-3); }
+.cr-echo::before { content: '> '; }
+.cr-err { color: var(--red); }
+.cr-alert { color: var(--accent); }
+.cr-status { color: var(--ink-2); font-size: 14px; }
+.cr-status[hidden] { display: none; }
+.cr-status:not(:empty)::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--accent);
+  animation: cr-blink 0.9s steps(1, end) infinite;
+}
+@keyframes cr-blink { 50% { opacity: 0; } }
+.cr-stopped { color: var(--ink-2); font-weight: 600; }
+.cr-done { color: var(--ink-2); font-size: 14px; }
+.cr-done::before { content: '\2713\00a0'; color: var(--accent); }
+
+.cr-error {
+  margin: 8px 0 0;
+  padding: 8px 10px 9px 12px;
+  border-left: 3px solid var(--red);
+  background: var(--red-tint);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.cr-error-k {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--red);
+  font: 700 12px/1 var(--f-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cr-goto {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cr-goto::after { content: ':'; }
+.cr-goto:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.cr-error-hint { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14px; }
+
+/* Files a pseudocode program wrote. */
+.cr-files { margin-top: 10px; }
+.cr-files > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--ink-2); }
+.cr-files > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.cr-file-k { font-weight: 600; font-size: 14px; }
+.cr-file { margin: 0 0 8px; padding: 8px 10px; background: var(--field); font: 400 14px/1.45 var(--cr-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* SQL results. */
+.cr-table-wrap { overflow-x: auto; max-width: 100%; max-height: 420px; overflow-y: auto; margin: 4px 0 10px; border: 1px solid var(--line); }
+.cr-table { border-collapse: collapse; min-width: 100%; font: 400 14px/1.4 var(--cr-mono); }
+.cr-table th, .cr-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.cr-table th { position: sticky; top: 0; background: var(--field-2); color: var(--ink); font: 700 13px/1.3 var(--f-text); }
+.cr-table td { color: var(--ink); background: var(--panel-solid); }
+.cr-table .cr-null { color: var(--ink-3); font-style: italic; }
+.cr-rows { color: var(--ink-3); font-size: 13px; }
+.cr-k { margin: 10px 0 4px; color: var(--accent); font: 700 12px/1.2 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; text-align: left; }
+.cr-show-tables { margin-top: 8px; }
+
+/* Assembly: registers, memory and the program. */
+.cr-asm {
+  display: grid;
+  gap: 4px 18px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 6px 14px 12px;
+  border-top: 1px solid var(--line);
+}
+.cr-asm[hidden] { display: none; }
+@container (min-width: 620px) { .cr-asm { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.cr-asm table { border-collapse: collapse; width: 100%; font: 400 14px/1.4 var(--cr-mono); }
+.cr-asm caption { caption-side: top; }
+.cr-asm th, .cr-asm td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.cr-asm th { color: var(--ink-2); font: 600 13px/1.3 var(--f-text); }
+.cr-reg th { width: 7.5em; }
+.cr-mem tr.is-hit td { background: var(--accent-tint); }
+.cr-bin { margin-left: 10px; color: var(--ink-3); font-size: 12.5px; letter-spacing: 0.04em; }
+.cr-listing {
+  max-height: 340px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  background: var(--field);
+  font: 400 14px/1.5 var(--cr-mono);
+}
+.cr-ln { display: flex; gap: 10px; padding: 1px 8px 1px 0; border-left: 3px solid transparent; white-space: pre; }
+.cr-ln-n { flex: none; width: 2.6em; text-align: right; color: var(--ink-3); user-select: none; }
+.cr-ln.is-last { background: var(--field-2); }
+.cr-ln.is-next { border-left-color: var(--accent); background: var(--accent-tint); }
+.cr-ln.is-next .cr-ln-n::after { content: ' \25b8'; color: var(--accent); }
+.cr-ch { color: var(--ink); }
+.cr-code-n {
+  display: inline-block;
+  margin: 0 8px 0 3px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  vertical-align: 2px;
+}
+.cr-code-n::before { content: '('; }
+.cr-code-n::after { content: ')'; }
+
+/* Web pages: the preview beside the code on a wide box, under it on a narrow one. */
+.cr-preview { display: grid; grid-template-rows: auto 1fr; border-top: 1px solid var(--line); background: var(--ground-2); min-width: 0; }
+.cr-preview-k { margin: 0; padding: 6px 14px; color: var(--ink-3); font: 700 11.5px/1.2 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.cr-frame { display: block; width: 100%; height: 360px; border: 0; background: #fff; }
+@container (min-width: 760px) {
+  .cr-web .cr-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cr-web .cr-preview { border-top: 0; border-left: 1px solid var(--line); }
+  .cr-web .cr-frame { height: 100%; min-height: 360px; }
+}
+.cr-console-k { color: var(--ink-3); font-size: 13px; font-weight: 600; }
+
+.runner.cr.is-running .cr-run { opacity: 0.6; }
+
+/* Before js/coderun.js runs (or without JavaScript): the code as a plain listing. */
+.runner:not(.cr) > pre {
+  margin: 18px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  background: var(--field);
+  font: 400 15px/1.5 ui-monospace, Consolas, monospace;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-status:not(:empty)::before { animation: none; }
+  .cr-setup > summary::before { transition: none; }
+}
+
+/* ---------- The Code lab page ---------- */
+.lab-main {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: calc(var(--site-nav-h, 60px) + 26px) max(14px, env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+.lab-head { margin-bottom: 18px; }
+.lab-subjects-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.lab-title { margin: 0 0 6px; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; }
+.lab-lede { max-width: 68ch; margin: 0; color: var(--ink-2); font-size: 16px; }
+.lab-langs-row { margin: 18px 0 0; overflow-x: auto; scrollbar-width: none; }
+.lab-langs-row::-webkit-scrollbar { display: none; }
+.lab-langs .ctl-tab { white-space: nowrap; }
+.lab-cols { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1000px) { .lab-cols { grid-template-columns: 260px minmax(0, 1fr); } }
+.lab-side { border: 1px solid var(--line); background: var(--panel); padding: 12px 14px 14px; }
+.lab-side .ctl-label { margin-bottom: 8px; }
+.lab-ex-hint { margin: 0 0 10px; }
+.lab-examples { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lab-ex {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--ink);
+  text-align: left;
+  font: 600 14.5px/1.3 var(--f-text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.lab-ex small { display: block; margin-top: 2px; color: var(--ink-3); font-weight: 400; font-size: 13px; }
+.lab-ex:hover { border-color: var(--line-3); }
+.lab-ex[aria-current="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.lab-ex:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 999px) {
+  .lab-examples { grid-auto-flow: column; grid-auto-columns: minmax(200px, 72%); overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .lab-ex { height: 100%; scroll-snap-align: start; }
+}
+.lab-work .runner.cr { margin: 0; }
+.lab-work .runner.cr .cr-code { min-height: 14em; }
+.lab-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
+.lab-note { margin: 0; color: var(--ink-3); font-size: 13.5px; flex: 1 1 260px; }
+.lab-undo { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--panel); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.lab-undo[hidden] { display: none; }
+.lab-undo p { margin: 0; flex: 1 1 200px; }
+.lab-help { margin-top: 22px; max-width: 75ch; color: var(--ink-2); font-size: 15px; }
+.lab-help h2 { margin: 0 0 6px; }
+.lab-help p { margin: 6px 0; }
+.lab-help code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95em; }
+
+/* ---------- Printing: the code as plain text, nothing to press ---------- */
+@media print {
+  .runner.cr { border: 1px solid #999; background: #fff; color: #000; break-inside: avoid; }
+  .runner.cr .cr-bar { border-color: #999; }
+  .runner.cr .cr-title, .runner.cr .cr-lang { color: #000; }
+  .runner.cr .cr-code,
+  .runner.cr .cr-actions,
+  .runner.cr .cr-input,
+  .runner.cr .cr-out,
+  .runner.cr .cr-asm,
+  .runner.cr .cr-preview,
+  .runner.cr .cr-setup > summary,
+  .runner.cr .cr-setup > .cr-code { display: none !important; }
+  .runner.cr .cr-setup { border: 0; }
+  .runner.cr .cr-print {
+    display: block;
+    margin: 0;
+    padding: 8px 12px;
+    background: #fff;
+    color: #000;
+    font: 400 10.5pt/1.4 ui-monospace, Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .runner.cr .cr-print:empty { display: none; }
+  .lab-side, .lab-tools, .lab-undo, .lab-langs-row, .lab-subjects-row, .lab-help { display: none !important; }
+}

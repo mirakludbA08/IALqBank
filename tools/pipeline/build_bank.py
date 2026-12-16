@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import process_papers as pp  # noqa: E402
 
 BANK = pp.BANK
-SPEC = r"D:\IAL-drive-papers\spec"
+SPEC = os.environ.get("IALQ_SPEC") or r"D:\IAL-drive-papers\spec"
 
 
 def safe(name):
@@ -70,6 +70,7 @@ def rebuild_pages(paper):
 def main():
     subject = sys.argv[1]
     pp.TRIM_ANSWER_SPACE = subject == "maths"
+    pp.CAIE = subject == "cs"
     tax = load_taxonomy(subject)
     globals()["subject"] = subject
     raw_root = os.path.join(BANK, subject, "_raw")

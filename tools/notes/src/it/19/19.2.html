@@ -1,0 +1,124 @@
+<h2 class="section-title" id="sp-19-2"><span class="spec-badge"><small>Spec</small>19.2</span>User interface</h2>
+
+<div class="callout spec"><ul>
+<li>Create data entry forms (to amend and to add data), menus or dashboards, and action buttons.</li>
+<li>Create outputs that help users: data tables, reports, charts, error messages.</li>
+<li>Support users: choose which fields show, help text, meaningful errors and field names, dropdowns, radio buttons, input masks, restricted editing, a clear layout, good design.</li>
+<li>Create and use macros to add functions or shorten tasks.</li>
+<li>Evaluate and justify the user interface for a given problem.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>The user interface is how people use the database without touching the tables directly.</li>
+<li>Forms enter or amend data; menus and buttons move the user around; reports and charts show results.</li>
+<li>Good forms show only the needed fields, label them clearly, and restrict wrong or risky input.</li>
+<li>A dropdown, radio buttons or an input mask limits what the user can enter.</li>
+<li>A macro (or code) stores a list of actions behind a button, and can use IF, THEN, ELSE.</li>
+<li>A message that confirms a save should appear only if the save really happened.</li>
+</ul>
+
+<h3 class="sub-title">Forms, menus, dashboards and buttons</h3>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><strong>Data entry form for new data</strong></td><td>Opens on a blank record, ready for typing. Used to add records.</td></tr>
+<tr><td><strong>Data entry form to amend data</strong></td><td>Shows an existing record, found by a selector or search, so it can be edited and saved.</td></tr>
+<tr><td><strong>Menu</strong></td><td>A form of buttons that open the other forms and reports.</td></tr>
+<tr><td><strong>Dashboard</strong></td><td>A screen that shows key figures and charts at a glance, often with buttons to the detail.</td></tr>
+<tr><td><strong>Action button</strong></td><td>A button that runs a macro or code: save, close, open a form, print a report, clear the form.</td></tr>
+</tbody></table></div>
+<p>A form is <strong>bound</strong> when it is linked to a table or query, so typing changes the table. An <strong>unbound</strong> form is not linked. Its Save button must then run an <strong>append query</strong> or code to copy the values into the table.</p>
+<div class="callout ms"><p>For a data entry form the marks are for: opens ready for entry, only the required fields, an ID or date that is automatic and disabled, a combo box with a lookup list, at least three usability features (labels, title, instructions, sensible size), a clearly labelled save button, all fields saved, a message shown only when the record is valid and saved, and the form clearing for the next record.</p></div>
+
+<h3 class="sub-title">System outputs</h3>
+<ul>
+<li><strong>Data table</strong>: a datasheet or query result on screen. Good for checking or searching.</li>
+<li><strong>Report</strong>: a formatted, printable view with a title and totals (see 19.1).</li>
+<li><strong>Chart</strong>: shows comparisons or trends. Choose the type to suit the data.</li>
+<li><strong>Error message</strong>: tells the user what went wrong and how to fix it.</li>
+</ul>
+<p>Choosing a chart type:</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Best for</th></tr></thead><tbody>
+<tr><td>Bar / column</td><td>Comparing amounts between categories.</td></tr>
+<tr><td>Pie</td><td>Parts of a whole (a few slices only).</td></tr>
+<tr><td>Line</td><td>Change over time.</td></tr>
+</tbody></table></div>
+<p>A good chart has a <strong>meaningful title</strong>, category names on the axis, an axis label or legend, a readable scale or data values, and a size that fits the report. A bar chart with one data series does not need a legend.</p>
+<div class="callout ms"><p>For "create a report displaying the query as a chart" the marks are: a suitable chart type, a meaningful title, names on the axis or legend, an axis label or legend, a scale or data values, and a fit-for-purpose size with the correct data.</p></div>
+<p>The data for a chart usually comes from a totals query:</p>
+<div class="runner" data-lang="sql" data-title="Query that feeds a chart"><pre class="runner-setup">CREATE TABLE sale (id INTEGER PRIMARY KEY, item TEXT, cost REAL);
+INSERT INTO sale VALUES (1,'Cake',12.5),(2,'Cake',14),(3,'Balloons',6),(4,'Music',40),(5,'Balloons',7.5);</pre><pre>SELECT item, SUM(cost) AS TotalCost
+FROM sale
+GROUP BY item
+ORDER BY TotalCost DESC;</pre></div>
+
+<h3 class="sub-title">Supporting users</h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+<tr><td>Selecting or omitting fields</td><td>Shows only fields the user needs. Hides keys and automatic fields or makes them read-only.</td><td>No ProgrammerID box to type into.</td></tr>
+<tr><td>Help text</td><td>A prompt, control tip or instruction line that explains what to enter.</td><td>"Enter date as dd/mm/yyyy".</td></tr>
+<tr><td>Meaningful error messages</td><td>Say what is wrong and what to do.</td><td>"Sponsor name is missing. Please type it."</td></tr>
+<tr><td>Sensible field names</td><td>Labels in plain words with spaces.</td><td>"Start date", not "StrtDt".</td></tr>
+<tr><td><strong>Dropdown</strong> (combo box)</td><td>Pick from a list. Stops spelling mistakes. The list can come from a lookup table.</td><td>Level: Beginner, Intermediate, Advanced.</td></tr>
+<tr><td><strong>Radio buttons</strong> (option group)</td><td>Choose exactly one of a few visible options.</td><td>Full time or Part time.</td></tr>
+<tr><td><strong>Input mask</strong></td><td>Forces a pattern as the user types.</td><td>Postcode, phone number, <code>00/00/0000</code> date.</td></tr>
+<tr><td>Restricting editing</td><td>Locks or disables fields, or makes a form view-only, so key data cannot be changed by accident.</td><td>ID field disabled.</td></tr>
+<tr><td>Intuitive layout</td><td>Fields in a logical order, grouped, aligned, with the button at the end.</td><td>Top to bottom, Save at the bottom.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Use a dropdown for many options and radio buttons for two or three. Both reduce typing errors because the user cannot type something that is not on the list. Set "limit to list" so that this is enforced.</p></div>
+
+<h3 class="sub-title">Features of good design</h3>
+<ul>
+<li><strong>Consistency</strong>: same fonts, colours and button positions on every screen.</li>
+<li><strong>Clear title</strong> and labels on every form.</li>
+<li><strong>Readable text</strong>: good size and strong contrast; not too many colours.</li>
+<li><strong>White space</strong> so the screen is not crowded.</li>
+<li><strong>Sensible window size</strong> so nothing is cut off and no scrolling is needed.</li>
+<li><strong>Logical tab order</strong>: the Tab key moves in reading order.</li>
+<li><strong>Instructions</strong> or help text and clearly labelled buttons.</li>
+<li><strong>Accessible</strong>: do not use colour alone to give meaning.</li>
+</ul>
+<div class="callout warn"><p>"Easy to use" is not enough for a mark. Name the feature (for example "a combo box limits the level to three valid values") and say what it does.</p></div>
+
+<h3 class="sub-title">Macros</h3>
+<p>A <strong>macro</strong> is a saved list of actions that runs when an event happens, such as a button click. It adds functions to an object or shortens a process for the user. Code (for example VBA in Access) does the same job and can do more.</p>
+<ul>
+<li><strong>Program flow (if, then, else)</strong>: the macro makes a decision. For example, if the sponsor name is empty then show an error message, else save the record.</li>
+<li><strong>Data import/export</strong>: a button that imports a file into a table or exports a report to pdf or a spreadsheet.</li>
+<li><strong>Filter data or perform queries</strong>: a button that applies a filter to a form or runs a query or report.</li>
+<li><strong>User interface management</strong>: open a form, close a menu, go to a new record, show a message box, set a value, print.</li>
+</ul>
+<pre class="code" data-lang="pseudocode"><code>ON CLICK Save button
+    IF SponsorName = "" THEN
+        SHOW MESSAGE "Please enter the sponsor name"
+    ELSE
+        RUN append query to save record
+        SHOW MESSAGE "Record saved"
+        CLEAR the form
+    ENDIF</code></pre>
+<p>A generated ID is often <code>max + 1</code> (in Access, <code>DMax("ID","tablename")+1</code>). The SQL below shows the idea behind it.</p>
+<div class="runner" data-lang="sql" data-title="Save button: next ID is max + 1"><pre class="runner-setup">CREATE TABLE staff (staff_id INTEGER PRIMARY KEY, name TEXT, start_date TEXT, status TEXT);
+INSERT INTO staff VALUES (7,'Ola','2023-01-09','Full Time'),(8,'Pat','2023-02-01','Part Time');</pre><pre>INSERT INTO staff (staff_id, name, start_date, status)
+VALUES ((SELECT MAX(staff_id) + 1 FROM staff), 'Quinn', DATE('now'), 'Full Time');
+SELECT * FROM staff;</pre></div>
+<div class="callout ms"><p>Typical macro marks: a presence check with an error message, the save message shown only when the record is valid, a confirm prompt where Yes saves and No shows a cancel message, a default value (such as Available or today's date), and a close button that warns about unsaved edits.</p></div>
+
+<h3 class="sub-title">Evaluate the user interface</h3>
+<p>Judge the interface against the problem and the users, and <strong>justify</strong> each feature.</p>
+<ol>
+<li>Name the feature.</li>
+<li>Say what it does for this user.</li>
+<li>Judge it: did it work well? Is there a weakness?</li>
+</ol>
+<div class="callout example"><p>"The category combo box takes its list from the category table, so the clerk cannot mistype a category. A new category must first be added to the table, which is slower but keeps the data consistent."</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which feature forces a postcode to be typed in a set pattern?</p><div class="mcq-options"><button data-why="A dropdown limits choices to a list.">Dropdown</button><button data-why="Radio buttons select one visible option.">Radio buttons</button><button data-correct>Input mask</button><button data-why="Restricting editing locks a field.">Locked field</button></div><p class="mcq-why">An input mask sets the pattern of characters as the user types.</p></div>
+<div class="mcq"><p class="mcq-q">A save button should show "Record saved" only when:</p><div class="mcq-options"><button data-why="The message must depend on the save.">The button is clicked</button><button data-why="Opening the form does not save anything.">The form is opened</button><button data-why="Closing does not prove a save.">The form is closed</button><button data-correct>The record has passed the checks and been saved</button></div><p class="mcq-why">Mark schemes credit the message only when the record is valid and saved.</p></div>
+<div class="mcq"><p class="mcq-q">Why make an automatic ID field disabled on a form?</p><div class="mcq-options"><button data-why="Disabling does not change the layout.">To make the form look smaller</button><button data-correct>So the user cannot change a generated value by mistake</button><button data-why="The field still saves to the table.">So the value is not saved</button><button data-why="The user can still see it.">So it is hidden from the user</button></div><p class="mcq-why">The value is still shown and saved, but it cannot be edited.</p></div>
+<div class="mcq"><p class="mcq-q">Which chart type best shows total cost for each of five items?</p><div class="mcq-options"><button data-why="A line suits change over time.">Line chart</button><button data-correct>Column or bar chart</button><button data-why="Scatter suits two numeric values.">Scatter graph</button><button data-why="A table is not a chart.">Datasheet</button></div><p class="mcq-why">Columns or bars compare amounts between categories. Add a title and axis labels.</p></div>
+<div class="mcq"><p class="mcq-q">What does a macro with IF, THEN, ELSE add to a button?</p><div class="mcq-options"><button data-why="Styling is set on the form, not by IF.">A different colour</button><button data-why="A macro does not create tables by IF.">A new table</button><button data-why="That is not what the condition does.">A faster computer</button><button data-correct>A decision, so it responds differently to different input</button></div><p class="mcq-why">For example, show an error if a field is empty, otherwise save.</p></div>
+
+<!-- coverage: "create data entry forms to amend and enter data, menus/dashboards, action buttons" -> Forms, menus, dashboards and buttons (h3) -->
+<!-- coverage: "data tables, reports, charts, error messages" -> System outputs (h3) -->
+<!-- coverage: "selecting/omitting fields, help text, meaningful error messages, field names, dropdown, radio buttons, input masks, restricting editing, layout" -> Supporting users (h3) -->
+<!-- coverage: "features of good design" -> Features of good design (h3) -->
+<!-- coverage: "macros: if then else, import/export, filter/queries, UI management" -> Macros (h3) -->
+<!-- coverage: "evaluate and justify user interface" -> Evaluate the user interface (h3) -->

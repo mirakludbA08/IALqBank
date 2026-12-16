@@ -1,0 +1,179 @@
+<h2 class="section-title" id="sp-8-1"><span class="spec-badge"><small>Spec</small>8.1</span>Database concepts</h2>
+
+<div class="callout spec"><p>You must be able to: explain the limits of a file-based approach; describe how a relational database fixes them; use the terms entity, table, record, field, tuple, attribute, primary key, candidate key, secondary key, foreign key, relationship (one-to-many, one-to-one, many-to-many), referential integrity and indexing; draw an E-R diagram; explain 1NF, 2NF and 3NF; say why tables are or are not in 3NF; and produce a normalised design (3NF) from a description, data or tables.</p></div>
+
+<ul class="key-concepts">
+<li>A file-based approach has redundancy, inconsistency, program-data dependence, hard complex queries and poor privacy. A relational database fixes these with linked tables.</li>
+<li>A primary key identifies each record uniquely. A foreign key is a field that matches the primary key of another table.</li>
+<li>Referential integrity means every foreign key value has a matching primary key value.</li>
+<li>A many-to-many relationship cannot be stored directly. Split it with a link table that has a composite primary key.</li>
+<li>1NF: no repeating groups, atomic fields. 2NF: no partial dependencies. 3NF: no non-key (transitive) dependencies.</li>
+</ul>
+
+<h3 class="sub-title">Limitations of a file-based approach</h3>
+<p class="explanation">In a <strong>file-based approach</strong>, each program or department keeps its own data files (for example, one flat file per department). This causes problems.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Limitation</th><th>What it means</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Data redundancy</td><td>The same data is stored more than once, which wastes space.</td><td>A customer's address is held in the sales file and the delivery file.</td></tr>
+<tr><td>Data inconsistency</td><td>The copies disagree, because one was updated and the other was not.</td><td>The customer moves. Sales has the new address; delivery has the old one.</td></tr>
+<tr><td>Program-data dependence</td><td>The file structure is written into each program. Changing the file means rewriting the programs.</td><td>Adding a mobile phone field breaks every program that reads the file.</td></tr>
+<tr><td>Hard to query</td><td>Complex questions need a new program, because files are not linked.</td><td>"Which customers bought product X in May?" needs custom code.</td></tr>
+<tr><td>Poor privacy and security</td><td>Access is usually to the whole file. You cannot easily show each user only their part.</td><td>A clerk who can open the staff file sees every salary.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe three drawbacks" the marks are 1 for naming the drawback and 1 for describing it, in the scenario. Generic answers with no link to the scenario lose marks.</p></div>
+
+<h3 class="sub-title">How a relational database addresses them</h3>
+<p class="explanation">A <strong>relational database</strong> stores data in tables that are linked by keys. Each feature answers one limitation.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Limitation</th><th>Relational feature</th></tr></thead>
+<tbody>
+<tr><td>Redundancy</td><td>Each fact is stored once, in one table. Other tables link to it with a foreign key.</td></tr>
+<tr><td>Inconsistency</td><td>Data changed in one place is correct everywhere. Referential integrity stops mismatched links.</td></tr>
+<tr><td>Program-data dependence</td><td>The DBMS holds the structure, so programs do not depend on how data is stored (program-data independence).</td></tr>
+<tr><td>Hard to query</td><td>Linked tables can be joined, so complex ad hoc queries are written in SQL.</td></tr>
+<tr><td>Privacy</td><td>Access rights and views show each user only the data they need.</td></tr>
+</tbody></table></div>
+<p class="explanation">Other credited benefits: concurrent access by many users, and easier backup and recovery.</p>
+<div class="callout ms"><p>Mark schemes give 1 mark for the point and 1 for the reason, for example "less redundancy (1) because each customer is stored once and linked by a key (1)".</p></div>
+
+<h3 class="sub-title">Terminology of the relational model</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Entity</td><td>A real-life object or thing about which data is stored. Each entity becomes a table.</td><td>CUSTOMER, BOOKING</td></tr>
+<tr><td>Table</td><td>A set of records about one entity, laid out in rows and columns.</td><td>The CUSTOMER table</td></tr>
+<tr><td>Record (tuple)</td><td>One row of a table: all the data about one instance of the entity. <strong>Tuple</strong> is the formal word for a row.</td><td>One customer's row</td></tr>
+<tr><td>Field (attribute)</td><td>One column of a table: one item of data about the entity. <strong>Attribute</strong> is the formal word.</td><td>CustomerName</td></tr>
+<tr><td>Primary key</td><td>A field (or fields) whose value is unique for every record. It identifies the record.</td><td>CustomerID</td></tr>
+<tr><td>Candidate key</td><td>Any field (or set) that could be the primary key, because it is unique for each record.</td><td>CardNumber, as well as CardID</td></tr>
+<tr><td>Secondary key</td><td>A candidate key that was not chosen as the primary key. It can also mean a field used for searching, which is indexed.</td><td>Email, if CustomerID is the primary key</td></tr>
+<tr><td>Foreign key</td><td>A field in one table that holds the primary key value of a record in another table. It makes the link.</td><td>CustomerID in BOOKING</td></tr>
+<tr><td>Referential integrity</td><td>Every foreign key value must match an existing primary key value in the linked table.</td><td>A BOOKING cannot name a CustomerID that is not in CUSTOMER</td></tr>
+<tr><td>Indexing</td><td>Making a separate sorted list (an index) of the values of a field, with pointers to the records. Searches on that field become faster.</td><td>An index on Surname</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>A <strong>composite primary key</strong> uses two or more fields together. In a link table, neither field alone is unique, but the pair is. Questions ask "why does FILM_ACTOR have a composite key?" Answer: neither key alone identifies a record, but the combination does.</p></div>
+<p class="explanation">An index speeds up reading but takes extra space and must be updated when records change. That is why only fields that are searched often are indexed.</p>
+
+<h3 class="sub-title">Relationships and E-R diagrams</h3>
+<p class="explanation">A <strong>relationship</strong> is a link between two entities. There are three types.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Meaning</th><th>Example</th><th>How it is stored</th></tr></thead>
+<tbody>
+<tr><td>One-to-one (1:1)</td><td>One record in A links to at most one record in B, and the reverse.</td><td>EMPLOYEE and LOGIN_DATA</td><td>The primary key of one is the foreign key in the other.</td></tr>
+<tr><td>One-to-many (1:M)</td><td>One record in A links to many in B. Each record in B links to one in A.</td><td>CUSTOMER and ORDER</td><td>The primary key of the "one" side is a foreign key in the "many" side.</td></tr>
+<tr><td>Many-to-many (M:M)</td><td>Many records in A link to many in B.</td><td>STUDENT and EXAM</td><td>Cannot be stored directly. Use a link table.</td></tr>
+</tbody></table></div>
+<p class="explanation">An <strong>entity-relationship (E-R) diagram</strong> documents a database design. Each box is an entity (a table). Each line is a relationship. The "many" end has a crow's foot (three prongs). The "one" end has a plain line.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="E-R diagram: one CUSTOMER has many ORDER records">
+<defs><marker id="arr-8-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="50" y="60" width="170" height="60"/>
+<text class="dg-text dg-bold" x="135" y="96" text-anchor="middle">CUSTOMER</text>
+<rect class="dg-box" x="500" y="60" width="170" height="60"/>
+<text class="dg-text dg-bold" x="585" y="96" text-anchor="middle">ORDER</text>
+<line class="dg-line" x1="220" y1="90" x2="500" y2="90"/>
+<line class="dg-line" x1="470" y1="90" x2="500" y2="72"/>
+<line class="dg-line" x1="470" y1="90" x2="500" y2="90"/>
+<line class="dg-line" x1="470" y1="90" x2="500" y2="108"/>
+<line class="dg-line" x1="236" y1="78" x2="236" y2="102"/>
+<text class="dg-small" x="236" y="138" text-anchor="middle">one</text>
+<text class="dg-small" x="470" y="138" text-anchor="middle">many</text>
+<text class="dg-small" x="360" y="76" text-anchor="middle">places</text>
+</svg>
+<figcaption>One customer places many orders. The crow's foot is at the ORDER end; the foreign key CustomerID is in ORDER.</figcaption></figure>
+<p class="explanation">To show a many-to-many relationship, add a link table between the two entities. Each original entity then has a one-to-many relationship with the link table.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="E-R diagram: STUDENT and EXAM linked by a link table STUDENT_EXAM">
+<rect class="dg-box" x="20" y="65" width="150" height="60"/>
+<text class="dg-text dg-bold" x="95" y="100" text-anchor="middle">STUDENT</text>
+<rect class="dg-fill" x="285" y="65" width="150" height="60"/>
+<text class="dg-text dg-bold" x="360" y="95" text-anchor="middle">STUDENT_EXAM</text>
+<rect class="dg-box" x="550" y="65" width="150" height="60"/>
+<text class="dg-text dg-bold" x="625" y="100" text-anchor="middle">EXAM</text>
+<line class="dg-line" x1="170" y1="95" x2="285" y2="95"/>
+<line class="dg-line" x1="255" y1="95" x2="285" y2="77"/>
+<line class="dg-line" x1="255" y1="95" x2="285" y2="113"/>
+<line class="dg-line" x1="550" y1="95" x2="435" y2="95"/>
+<line class="dg-line" x1="465" y1="95" x2="435" y2="77"/>
+<line class="dg-line" x1="465" y1="95" x2="435" y2="113"/>
+<text class="dg-small" x="360" y="155" text-anchor="middle">link table: composite key (StudentID, ExamID)</text>
+</svg>
+<figcaption>A many-to-many relationship becomes two one-to-many relationships through a link table.</figcaption></figure>
+<div class="callout ms"><p>In "complete the E-R diagram" questions there is 1 mark per correct relationship, with the correct cardinality. Look at the foreign keys: the table holding the foreign key is on the "many" side. If extra relationships are drawn, the maximum mark drops.</p></div>
+<div class="callout tip"><p>To find a relationship, ask both ways. "Can one customer have many orders?" Yes. "Can one order have many customers?" No. So it is one-to-many.</p></div>
+
+<h3 class="sub-title">Normalisation</h3>
+<p class="explanation"><strong>Normalisation</strong> is the process of organising data into tables to remove redundancy and the problems it causes. You move through normal forms in order. Each form includes the one before.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Form</th><th>The table must have</th></tr></thead>
+<tbody>
+<tr><td>1NF</td><td>A primary key; every field holds one value only (atomic); no repeating groups of fields.</td></tr>
+<tr><td>2NF</td><td>1NF, and no partial dependencies: every non-key field depends on the whole of the primary key. (This only matters with a composite key.)</td></tr>
+<tr><td>3NF</td><td>2NF, and no non-key dependencies (transitive dependencies): no non-key field depends on another non-key field. Every field depends on the key, the whole key and nothing but the key.</td></tr>
+</tbody></table></div>
+<p class="explanation">A <strong>partial dependency</strong> is a field that depends on only part of a composite key. A <strong>non-key (transitive) dependency</strong> is a field that depends on another non-key field.</p>
+
+<div class="derive" data-title="Normalising a student table to 3NF">
+<div class="step"><p>Unnormalised table: STUDENT(StudentName, Class, ClassTeacher, Subject1, Code1, Subject2, Code2). One row per student, for example "Ann Lee", 12A, Mr Rao, Maths, M1, Physics, P1.</p></div>
+<div class="step"><p>To 1NF. Split StudentName into FirstName and LastName (atomic). Remove the repeating group Subject and Code: one row per student per subject. Choose a key: (StudentID, Code).</p><p>STUDENT(StudentID, Code, FirstName, LastName, Class, ClassTeacher, Subject)</p></div>
+<div class="step"><p>To 2NF. FirstName, LastName, Class and ClassTeacher depend only on StudentID, and Subject depends only on Code. These are partial dependencies, so split them out.</p><p>STUDENT(StudentID, FirstName, LastName, Class, ClassTeacher)<br>SUBJECT(Code, Subject)<br>STUDENT_SUBJECT(StudentID, Code)</p></div>
+<div class="step"><p>To 3NF. ClassTeacher depends on Class, which is not the key. Move it out.</p><p>STUDENT(StudentID, FirstName, LastName, Class)<br>CLASS(Class, ClassTeacher)<br>SUBJECT(Code, Subject)<br>STUDENT_SUBJECT(StudentID, Code)</p><p class="why">Check: in each table every field depends on the key, the whole key and nothing but the key. STUDENT.Class is a foreign key to CLASS, and STUDENT_SUBJECT has two foreign keys.</p></div>
+</div>
+
+<div class="callout ms"><p>To change a table into 1NF the marks are: remove repeating groups, make fields atomic (split a full name), identify a primary key. For "describe 3NF" the marks are: atomic or no repeating groups, no partial dependencies, no transitive dependencies.</p></div>
+
+<h3 class="sub-title">Is a set of tables in 3NF?</h3>
+<p class="explanation">To explain why tables are or are not in 3NF, check in order and give an example from the tables.</p>
+<ol>
+<li>Is there a primary key in each table, and are all fields single-valued with no repeated groups? If not, it fails 1NF.</li>
+<li>If the key is composite, does any field depend on only part of it? If so, it fails 2NF.</li>
+<li>Does any non-key field depend on another non-key field (for example CourseName depending on CourseID in a table keyed by BookingID)? If so, it fails 3NF.</li>
+<li>If all three checks pass, say "in 3NF: every field depends on the primary key only", and quote an example.</li>
+</ol>
+<div class="callout warn"><p>Do not say a table is in 3NF "because it has a primary key". You must say there are no repeating groups, no partial dependencies and no non-key dependencies, and refer to the actual fields.</p></div>
+
+<h3 class="sub-title">Producing a normalised design</h3>
+<p class="explanation">From a description, data or tables, follow these steps.</p>
+<ol>
+<li>List the entities (the things data is kept about). Each is a table.</li>
+<li>Give each table a primary key, and put each attribute in the table it describes.</li>
+<li>Find the relationships. Place the foreign key on the "many" side.</li>
+<li>Replace each many-to-many relationship with a link table whose key is composite, holding the two foreign keys. Data about the link (such as a score or a mark) goes in the link table.</li>
+<li>Check 1NF, 2NF and 3NF.</li>
+<li>Write the design as TableName(PrimaryKey, Field, Field, ...), underlining primary keys, and mark foreign keys.</li>
+</ol>
+<div class="derive" data-title="Design a quiz website database in 3NF">
+<div class="step"><p>Users take quizzes. Each user has a username, email, date of birth and rating. Each quiz has an ID, date and file name. A user can take many quizzes, a quiz is taken by many users, and each attempt has a score.</p></div>
+<div class="step"><p>Entities: USER and QUIZ. Users and quizzes are many-to-many, so add a link table.</p></div>
+<div class="step"><p>USER(<u>Username</u>, Email, DateOfBirth, Rating)<br>QUIZ(<u>QuizID</u>, Date, Filename)<br>USER_QUIZ(<u>Username</u>, <u>QuizID</u>, Score)</p><p class="why">USER_QUIZ has a composite primary key. Username is a foreign key to USER and QuizID is a foreign key to QUIZ. Score depends on both, so it belongs here.</p></div>
+</div>
+
+<p class="explanation">Try the design in SQL. This query joins a link table to its two parent tables.</p>
+<div class="runner" data-lang="sql" data-title="Link table joins two tables"><pre class="runner-setup">CREATE TABLE USER (Username TEXT PRIMARY KEY, Email TEXT);
+CREATE TABLE QUIZ (QuizID INTEGER PRIMARY KEY, Filename TEXT);
+CREATE TABLE USER_QUIZ (Username TEXT, QuizID INTEGER, Score INTEGER, PRIMARY KEY (Username, QuizID));
+INSERT INTO USER VALUES ('kat123', 'kat@x.com'), ('sam9', 'sam@x.com');
+INSERT INTO QUIZ VALUES (1, 'maths.txt'), (2, 'space.txt');
+INSERT INTO USER_QUIZ VALUES ('kat123', 1, 8), ('kat123', 2, 6), ('sam9', 1, 9);</pre><pre>SELECT USER.Username, QUIZ.Filename, USER_QUIZ.Score
+FROM USER_QUIZ
+INNER JOIN USER ON USER_QUIZ.Username = USER.Username
+INNER JOIN QUIZ ON USER_QUIZ.QuizID = QUIZ.QuizID;</pre></div>
+
+<div class="callout example"><p>A school keeps "Student, Teacher, Room, Subject" in one flat file. Teacher and Room are repeated on every line. If a teacher changes room, many lines must change, and some may be missed. Splitting into TEACHER, ROOM and STUDENT tables stores each fact once.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A table has the composite key (StudentID, CourseID). The field CourseName depends only on CourseID. What is wrong?</p><div class="mcq-options"><button data-why="Atomic fields and no repeating groups are the 1NF rules. The problem here is a different one.">It is not in 1NF</button><button data-correct>It has a partial dependency, so it is not in 2NF</button><button data-why="A transitive dependency is a non-key field depending on another non-key field. CourseID is part of the key.">It has a transitive dependency, so it is not in 3NF</button><button data-why="A foreign key is not the problem. The issue is how CourseName depends on the key.">It lacks a foreign key</button></div><p class="mcq-why">CourseName depends on part of the key only, which is a partial dependency. Move CourseID and CourseName to a new table.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the best way to store a many-to-many relationship between STUDENT and EXAM?</p><div class="mcq-options"><button data-why="A foreign key on one side gives only a one-to-many relationship.">Put ExamID in STUDENT</button><button data-why="This would be a repeating group, which breaks 1NF.">Add Exam1, Exam2, Exam3 fields to STUDENT</button><button data-why="Copying the data causes redundancy and inconsistency.">Store each exam inside every student record</button><button data-correct>Add a link table with StudentID and ExamID as a composite key</button></div><p class="mcq-why">A link table turns the many-to-many relationship into two one-to-many relationships.</p></div>
+<div class="mcq"><p class="mcq-q">What does referential integrity ensure?</p><div class="mcq-options"><button data-why="That describes a unique primary key.">Every primary key value is unique</button><button data-correct>Every foreign key value matches an existing primary key value</button><button data-why="That is a validation rule, not referential integrity.">Every field has a valid data type</button><button data-why="Passwords relate to security, not integrity.">Only authorised users can change data</button></div><p class="mcq-why">A BOOKING cannot refer to a CustomerID that is not in CUSTOMER.</p></div>
+<div class="mcq"><p class="mcq-q">A table has CustomerID and CardNumber, and both are unique for each customer. CustomerID is chosen as the primary key. What is CardNumber?</p><div class="mcq-options"><button data-why="A foreign key links to a primary key in another table.">A foreign key</button><button data-why="Composite keys use more than one field together.">A composite key</button><button data-correct>A candidate key (a secondary key)</button><button data-why="A tuple is a whole row.">A tuple</button></div><p class="mcq-why">It could have been the primary key, so it is a candidate key. It was not chosen, so it is a secondary key.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a limitation of a file-based approach?</p><div class="mcq-options"><button data-why="Linked tables belong to a relational database.">Data is stored once and linked</button><button data-why="Views belong to a relational database.">Users see only the data they need</button><button data-correct>The same data is held in several files and can disagree</button><button data-why="Program-data independence is a benefit of a database, not a limitation.">Programs do not depend on the file structure</button></div><p class="mcq-why">That is redundancy leading to inconsistency.</p></div>
+
+<!-- coverage: "limitations of a file-based approach" -> Limitations of a file-based approach (h3) -->
+<!-- coverage: "features of a relational database that address the limitations" -> How a relational database addresses them (h3) -->
+<!-- coverage: "terminology: entity, table, record, field, tuple, attribute, primary key, candidate key, secondary key, foreign key, referential integrity, indexing" -> Terminology of the relational model (h3) -->
+<!-- coverage: "relationship (one-to-many, one-to-one, many-to-many)" -> Relationships and E-R diagrams (h3) -->
+<!-- coverage: "use an E-R diagram to document a database design" -> Relationships and E-R diagrams (h3), two SVG diagrams -->
+<!-- coverage: "normalisation process: 1NF, 2NF, 3NF" -> Normalisation (h3) with worked example -->
+<!-- coverage: "explain why a given set of tables are, or are not, in 3NF" -> Is a set of tables in 3NF? (h3) -->
+<!-- coverage: "produce a normalised database design" -> Producing a normalised design (h3) with worked example and SQL runner -->

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Networks · Edexcel IAL IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/02-networks">
+<meta name="description" content="Network models, protocols, transmission media, metrics, components, IP and MAC addressing, and how to secure a network, for Edexcel IAL IT Unit 1.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Networks · Edexcel IAL IT notes">
+<meta property="og:description" content="Network models, protocols, transmission media, metrics, components, IP and MAC addressing, and how to secure a network, for Edexcel IAL IT Unit 1.">
+<meta property="og:url" content="https://ialprep.com/notes/it/02-networks">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-it.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Networks</h1>
+<p class="IntroductionText">This topic explains how computers are joined together and kept safe. First you meet the network models and the protocols (the rules) that devices use to talk. Then you look at the media, metrics, components and addresses used to design a network. Last you learn how to secure it. It is examined on Unit 1 (Paper WIT11), often with diagrams to complete.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-2-1"><span class="spec-badge"><small>Spec</small>2.1</span>Network models and protocols</h2>
+
+<div class="callout spec"><p>You must know four network models (client-server, peer-to-peer, ad hoc, tethering). You must know six communication protocols (Wi-Fi, ZigBee, Bluetooth, cellular GSM, infrared, Ethernet). You must also know the standards TCP/IP, VOIP, SIP and the 7-layer OSI model: what each does and where it is used.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>protocol</strong> is a set of rules for how devices transmit data over a network.</li>
+<li>Client-server has a central server; peer-to-peer has equal nodes and no central server.</li>
+<li>Ad hoc networks are temporary and need no router; tethering shares a phone's cellular connection.</li>
+<li>TCP/IP has four layers; OSI has seven. Learn both orders.</li>
+<li>VOIP carries voice calls; SIP sets up, manages and ends the session.</li>
+</ul>
+
+<h3 class="sub-title">Network models</h3>
+<p>A <strong>network model</strong> describes how the devices on a network are organised and what job each one does.</p>
+
+<h3 class="sub-title">Client-server</h3>
+<p>In a <strong>client-server</strong> network, one or more powerful computers (the <strong>servers</strong>) provide services. Other computers (the <strong>clients</strong>) request those services. Services include file storage, printing, email and web pages.</p>
+<ul>
+<li>Files, users and security are managed in one place.</li>
+<li>Backups are easy to run centrally.</li>
+<li>The server is a single point of failure: if it stops, clients lose the service.</li>
+<li>It costs more, and it needs a network manager.</li>
+</ul>
+
+<h3 class="sub-title">Peer-to-peer</h3>
+<p>In a <strong>peer-to-peer (P2P)</strong> network, every computer (node) has equal status. Each node can act as both client and server. There is no central server. Each node stores its own files and marks which resources are shared.</p>
+<ul>
+<li>Cheap and simple to set up; no specialist skills needed.</li>
+<li>If one node fails, the others carry on.</li>
+<li>Security and backup are harder, because they are managed on every node.</li>
+<li>It suits small groups, such as students sharing files.</li>
+</ul>
+
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Client-server</th><th>Peer-to-peer</th></tr></thead><tbody>
+<tr><td>Central server</td><td>Yes</td><td>No</td></tr>
+<tr><td>Status of computers</td><td>Servers and clients differ</td><td>Equal</td></tr>
+<tr><td>Security and backup</td><td>Managed centrally</td><td>Managed on each node</td></tr>
+<tr><td>Cost and set-up</td><td>Higher; needs expertise</td><td>Lower; simple</td></tr>
+<tr><td>If one device fails</td><td>Server failure stops service</td><td>Others keep working</td></tr>
+</tbody></table></div>
+
+<div class="callout ms"><p>"Give two characteristics of a peer-to-peer network that allow students to share files": nodes have equal status or act as client and server; no central server; each node stores its own files; shared resources are marked public; no specialist set-up. Cost, speed and scalability were not credited.</p></div>
+
+<h3 class="sub-title">Ad hoc networks</h3>
+<p>An <strong>ad hoc network</strong> is a temporary network made directly between devices, with no router or access point. Devices join when they are close and leave when they are finished. Examples: two phones sharing photos, or laptops joined for a meeting. It is quick to set up, but short-range and usually small.</p>
+
+<h3 class="sub-title">Tethering</h3>
+<p><strong>Tethering</strong> means a smartphone shares its cellular (3G/4G) internet connection with another device, such as a laptop. The link between them can be Wi-Fi (a mobile hotspot), Bluetooth or a USB cable. It is useful where there is no Wi-Fi, but it uses mobile data and drains the phone battery.</p>
+<div class="callout ms"><p>"An accountant in a park with a smartphone and laptop wants to save notes in the cloud": 1 mark for tethering, a mobile hotspot, an ad hoc access point or a Bluetooth link to the phone; 1 mark for using the phone's cellular 3G/4G connection to reach the cloud.</p></div>
+
+<h3 class="sub-title">Communication protocols</h3>
+<p>A <strong>network communication protocol</strong> is a set of rules for how devices transmit data over a network. Both ends must use the same protocol.</p>
+
+<div class="table-wrap"><table><thead><tr><th>Protocol</th><th>Features</th><th>Typical use</th></tr></thead><tbody>
+<tr><td><strong>Wi-Fi</strong></td><td>Wireless radio LAN; medium range (tens of metres); fast; connects through a wireless access point</td><td>Laptops, phones and projectors on a home or office network</td></tr>
+<tr><td><strong>ZigBee</strong></td><td>Low power, low data rate, short range; devices pass messages on to each other (mesh)</td><td>Smart-home lights, locks, sensors, smart hubs</td></tr>
+<tr><td><strong>Bluetooth</strong></td><td>Short-range radio (a few metres); low power; devices pair; forms a personal area network</td><td>Wireless mouse, headphones, speakers, phone to car</td></tr>
+<tr><td><strong>Cellular (GSM, 3G/4G)</strong></td><td>Wide-area radio through masts (cells); <strong>GSM</strong> is Global System for Mobile communications; 3G and 4G give faster mobile data</td><td>Phone calls, mobile internet, tethering</td></tr>
+<tr><td><strong>Infrared</strong></td><td>Uses invisible light; line of sight needed; very short range; cannot pass through walls</td><td>TV and projector remote controls, blinds</td></tr>
+<tr><td><strong>Ethernet</strong></td><td>Wired LAN using copper or fibre cable; fast, reliable and more secure</td><td>Servers, printers, desktop PCs, links to a switch</td></tr>
+</tbody></table></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="Devices linked by Ethernet, Wi-Fi, Bluetooth and infrared">
+<defs><marker id="arr-2-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-accent" x="290" y="80" width="140" height="50"/>
+<text class="dg-text dg-bold" x="360" y="110" text-anchor="middle">Router / hub</text>
+<rect class="dg-box" x="20" y="20" width="120" height="44"/>
+<text class="dg-text" x="80" y="47" text-anchor="middle">Server</text>
+<rect class="dg-box" x="20" y="150" width="120" height="44"/>
+<text class="dg-text" x="80" y="177" text-anchor="middle">Laptop</text>
+<rect class="dg-box" x="580" y="20" width="120" height="44"/>
+<text class="dg-text" x="640" y="47" text-anchor="middle">Mouse</text>
+<rect class="dg-box" x="580" y="150" width="120" height="44"/>
+<text class="dg-text" x="640" y="177" text-anchor="middle">Projector</text>
+<line class="dg-line" x1="140" y1="45" x2="290" y2="95"/>
+<text class="dg-small" x="190" y="58" text-anchor="middle">Ethernet</text>
+<line class="dg-dash" x1="140" y1="172" x2="290" y2="118"/>
+<text class="dg-small" x="190" y="160" text-anchor="middle">Wi-Fi</text>
+<line class="dg-dash" x1="430" y1="95" x2="580" y2="45"/>
+<text class="dg-small" x="520" y="58" text-anchor="middle">Bluetooth</text>
+<line class="dg-dash" x1="430" y1="118" x2="580" y2="172"/>
+<text class="dg-small" x="520" y="160" text-anchor="middle">Wi-Fi</text>
+</svg>
+<figcaption>Solid line: wired Ethernet. Dashed lines: wireless links, each labelled with its protocol.</figcaption></figure>
+
+<div class="callout ms"><p>A 10-mark question gave a floor plan and asked for one labelled line per link: Ethernet (server, printer), ZigBee (smart hub to lock or light), cellular (phone to mast), infrared (remote to projector or blinds), Bluetooth (mouse, headphones), Wi-Fi (laptop, hub, projector to access point). A link with two lines or no label earned nothing.</p></div>
+
+<h3 class="sub-title">Ethernet or Wi-Fi?</h3>
+<div class="table-wrap"><table><thead><tr><th>Ethernet (wired) advantage</th><th>Wi-Fi (wireless) advantage</th></tr></thead><tbody>
+<tr><td>Faster; greater bandwidth</td><td>Users can move around</td></tr>
+<tr><td>More secure (needs a physical connection)</td><td>No cables, so simpler and easier to install</td></tr>
+<tr><td>More reliable; less interference</td><td>Easy to add mobile devices</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">TCP/IP</h3>
+<p><strong>Transmission Control Protocol/Internet Protocol (TCP/IP)</strong> is the set of protocols that runs the internet. It splits data into <strong>packets</strong>, sends them, and rebuilds them at the destination. It has four layers. Going down (sending) the order is:</p>
+<ol>
+<li><strong>Application</strong>: the program's protocol, such as HTTP or SMTP.</li>
+<li><strong>Transport</strong>: TCP splits data into packets, numbers them, checks they arrive and resends lost ones.</li>
+<li><strong>Internet</strong>: IP adds the source and destination IP addresses and routes the packets.</li>
+<li><strong>Link</strong>: sends the data across the local physical network (for example Ethernet or Wi-Fi).</li>
+</ol>
+<p>Receiving data goes up the layers in the reverse order.</p>
+<div class="callout warn"><p>TCP is not ideal for phone calls. It resends lost or corrupted packets, which causes delay, lag or garbled speech. A call needs real-time, in-sequence delivery, so a late packet is better skipped than resent.</p></div>
+
+<h3 class="sub-title">VOIP and SIP</h3>
+<p><strong>Voice Over Internet Protocol (VOIP)</strong> turns speech into digital packets and sends them over an IP network. It delivers voice calls (and can carry video) over the internet. It is cheaper than a normal phone line, especially for long distances.</p>
+<p><strong>Session Initiation Protocol (SIP)</strong> is a signalling protocol. It sets up, maintains and ends real-time sessions such as calls, video calls and messaging. SIP does not carry the voice itself; it arranges the session that VOIP then uses.</p>
+<div class="callout ms"><p>"Describe one difference between SIP and VOIP": VOIP delivers voice calls (1), whereas SIP sets up, maintains and ends real-time sessions, and can also cover video and messaging (1). The second mark needs a real comparison, not two separate facts.</p></div>
+
+<h3 class="sub-title">The 7-layer OSI model</h3>
+<p>The <strong>Open Systems Interconnection (OSI) model</strong> splits network communication into seven layers. Each layer does one job and talks only to the layers next to it. Data is sent down the layers on the sending device and up the layers on the receiving device.</p>
+
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Name</th><th>Function</th></tr></thead><tbody>
+<tr><td>7</td><td>Application</td><td>Gives programs (web browser, email) access to the network</td></tr>
+<tr><td>6</td><td>Presentation</td><td>Encodes, encrypts and compresses data into a suitable format</td></tr>
+<tr><td>5</td><td>Session</td><td>Opens, manages and closes the connection (session) between devices</td></tr>
+<tr><td>4</td><td>Transport</td><td>Splits data into segments; error checking and flow control</td></tr>
+<tr><td>3</td><td>Network</td><td>Adds IP addresses; routes packets</td></tr>
+<tr><td>2</td><td>Data link</td><td>Converts packets into frames; adds MAC addresses; flow and error control</td></tr>
+<tr><td>1</td><td>Physical</td><td>Sends the raw bits as electrical, light or radio signals</td></tr>
+</tbody></table></div>
+<p>Layers 5 to 7 are the <strong>host layers</strong> (concerned with the software and data). Layers 1 to 4 are the <strong>media layers</strong> (concerned with moving the data).</p>
+<div class="callout tip"><p>Memory aid for layers 7 down to 1: "All People Seem To Need Data Processing". (Application, Presentation, Session, Transport, Network, Data link, Physical.)</p></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 330" role="img" aria-label="The seven OSI layers on a sender and a receiver with data flowing down then up">
+<defs><marker id="arr-2-1-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-text dg-bold" x="150" y="18" text-anchor="middle">Sender</text>
+<text class="dg-text dg-bold" x="570" y="18" text-anchor="middle">Receiver</text>
+<rect class="dg-fill" x="60" y="28" width="180" height="34"/><text class="dg-text" x="150" y="50" text-anchor="middle">7 Application</text>
+<rect class="dg-fill" x="60" y="66" width="180" height="34"/><text class="dg-text" x="150" y="88" text-anchor="middle">6 Presentation</text>
+<rect class="dg-fill" x="60" y="104" width="180" height="34"/><text class="dg-text" x="150" y="126" text-anchor="middle">5 Session</text>
+<rect class="dg-box" x="60" y="142" width="180" height="34"/><text class="dg-text" x="150" y="164" text-anchor="middle">4 Transport</text>
+<rect class="dg-box" x="60" y="180" width="180" height="34"/><text class="dg-text" x="150" y="202" text-anchor="middle">3 Network</text>
+<rect class="dg-box" x="60" y="218" width="180" height="34"/><text class="dg-text" x="150" y="240" text-anchor="middle">2 Data link</text>
+<rect class="dg-box" x="60" y="256" width="180" height="34"/><text class="dg-text" x="150" y="278" text-anchor="middle">1 Physical</text>
+<rect class="dg-fill" x="480" y="28" width="180" height="34"/><text class="dg-text" x="570" y="50" text-anchor="middle">7 Application</text>
+<rect class="dg-fill" x="480" y="66" width="180" height="34"/><text class="dg-text" x="570" y="88" text-anchor="middle">6 Presentation</text>
+<rect class="dg-fill" x="480" y="104" width="180" height="34"/><text class="dg-text" x="570" y="126" text-anchor="middle">5 Session</text>
+<rect class="dg-box" x="480" y="142" width="180" height="34"/><text class="dg-text" x="570" y="164" text-anchor="middle">4 Transport</text>
+<rect class="dg-box" x="480" y="180" width="180" height="34"/><text class="dg-text" x="570" y="202" text-anchor="middle">3 Network</text>
+<rect class="dg-box" x="480" y="218" width="180" height="34"/><text class="dg-text" x="570" y="240" text-anchor="middle">2 Data link</text>
+<rect class="dg-box" x="480" y="256" width="180" height="34"/><text class="dg-text" x="570" y="278" text-anchor="middle">1 Physical</text>
+<line class="dg-line" x1="30" y1="40" x2="30" y2="270" marker-end="url(#arr-2-1-b)"/>
+<line class="dg-line" x1="690" y1="270" x2="690" y2="40" marker-end="url(#arr-2-1-b)"/>
+<line class="dg-line" x1="240" y1="273" x2="480" y2="273"/>
+<text class="dg-small" x="360" y="266" text-anchor="middle">Transmission medium</text>
+<text class="dg-small" x="360" y="125" text-anchor="middle">Host layers 5-7</text>
+<text class="dg-small" x="360" y="200" text-anchor="middle">Media layers 1-4</text>
+<text class="dg-small" x="360" y="322" text-anchor="middle">Data goes down on the sender and up on the receiver</text>
+</svg>
+<figcaption>Two stacks of seven layers joined at the physical layer.</figcaption></figure>
+
+<h3 class="sub-title">Encapsulation</h3>
+<p><strong>Encapsulation</strong> is how data is wrapped as it goes down the layers.</p>
+<ol>
+<li>Each layer going down adds its own <strong>header</strong> to the data.</li>
+<li>The previous header plus data becomes the new data for the next layer.</li>
+<li>Headers carry addressing and control information.</li>
+<li>On the way up the receiver uses and removes each header to extract the original data.</li>
+</ol>
+<div class="callout ms"><p>"Explain the OSI model using a labelled diagram" (6 marks) credited: a layered diagram, six layers in order, the seventh in the correct position, data flow shown, protocols or data information, media versus host layers, and a labelled diagram rather than a list. Another question gave four blanks to fill in: presentation function, session, network, data link function.</p></div>
+<div class="callout tip"><p>Do not mix up the two models. TCP/IP has four layers (application, transport, internet, link). OSI has seven.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which statement applies only to a client-server network?</p><div class="mcq-options"><button data-why="In a peer-to-peer network all computers have equal status.">All computers have equal status</button><button data-correct>Services are requested from one central computer</button><button data-why="Peer-to-peer networks also work without any special equipment, so this is not unique to client-server.">It needs no specialist set-up</button><button data-why="Each node storing its own files describes peer-to-peer.">Each computer stores its own files</button></div><p class="mcq-why">Clients request services such as files or printing from the server.</p></div>
+<div class="mcq"><p class="mcq-q">Which protocol suits a smart-home hub talking to a light bulb using very little power?</p><div class="mcq-options"><button data-why="Ethernet needs a cable and is not low power.">Ethernet</button><button data-why="Infrared needs line of sight and is not a mesh protocol.">Infrared</button><button data-correct>ZigBee</button><button data-why="GSM is for wide-area mobile phone networks.">GSM</button></div><p class="mcq-why">ZigBee is low power, short range and passes messages between devices in a mesh.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the correct order of TCP/IP layers when sending data?</p><div class="mcq-options"><button data-why="Link is the last layer when sending, not the first.">Link, internet, transport, application</button><button data-why="Transport comes before internet when sending.">Application, internet, transport, link</button><button data-correct>Application, transport, internet, link</button><button data-why="TCP/IP has four layers and starts with application when sending.">Transport, application, link, internet</button></div><p class="mcq-why">Data goes down from application to link when sent.</p></div>
+<div class="mcq"><p class="mcq-q">What does SIP do?</p><div class="mcq-options"><button data-why="That describes TCP or IP, not SIP.">Splits data into packets and routes them</button><button data-why="Encryption belongs to the presentation layer.">Encrypts voice data</button><button data-why="Carrying the voice is VOIP.">Carries the voice over the internet</button><button data-correct>Sets up, maintains and ends real-time sessions</button></div><p class="mcq-why">SIP is a signalling protocol that manages the session; VOIP carries the voice.</p></div>
+<div class="mcq"><p class="mcq-q">Which OSI layer converts packets into frames and adds MAC addresses?</p><div class="mcq-options"><button data-why="The network layer adds IP addresses.">Network</button><button data-correct>Data link</button><button data-why="The physical layer sends raw bits.">Physical</button><button data-why="Transport splits data and checks delivery.">Transport</button></div><p class="mcq-why">Layer 2, the data link layer, works with frames and MAC addresses.</p></div>
+
+<h2 class="section-title" id="sp-2-2"><span class="spec-badge"><small>Spec</small>2.2</span>Network design and implementation</h2>
+
+<div class="callout spec"><p>You must know the transmission media (wireless: microwave, radio, light, satellite; wired: copper twisted pair and cable, fibre, powerline). You must know nine network metrics, eleven network components, and how to draw an outline network design for given requirements. You must also know IP addressing (IPv4, IPv6, static, dynamic, DHCP) and MAC addressing.</p></div>
+
+<ul class="key-concepts">
+<li>Fibre sends light; copper sends electricity; wireless uses waves through the air.</li>
+<li>Bandwidth is the maximum capacity; speed and throughput are what you actually get.</li>
+<li>Hubs and repeaters work at the physical layer; switches and bridges use MAC addresses; routers use IP addresses; gateways convert between protocols.</li>
+<li>IP addresses locate a device on a network and can change; a MAC address is fixed to the NIC.</li>
+<li>A good design places devices sensibly, and links them with the right media.</li>
+</ul>
+
+<h3 class="sub-title">Transmission media</h3>
+<p>A <strong>transmission medium</strong> is what carries the signal between devices. Choose it by cost, speed, range, security and interference.</p>
+
+<h3 class="sub-title">Wireless media</h3>
+<div class="table-wrap"><table><thead><tr><th>Medium</th><th>Characteristics</th><th>Use</th></tr></thead><tbody>
+<tr><td><strong>Microwave</strong></td><td>High-frequency radio waves; need line of sight between dishes; high bandwidth; affected by heavy rain; dishes placed on towers</td><td>Point-to-point links between buildings, mobile masts</td></tr>
+<tr><td><strong>Radio</strong></td><td>Radio waves; pass through walls; short to medium range; can be intercepted; interference from other devices</td><td>Wi-Fi, Bluetooth, ZigBee, broadcast</td></tr>
+<tr><td><strong>Light</strong></td><td>Infrared or laser light through air; line of sight; cannot pass walls; short range</td><td>Remote controls, short building-to-building links</td></tr>
+<tr><td><strong>Satellite</strong></td><td>Signals sent up to a satellite and back down; covers remote areas and whole countries; high latency (long delay); costly; affected by weather</td><td>Satellite TV, GPS, links in remote places or at sea</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Wired media</h3>
+<div class="table-wrap"><table><thead><tr><th>Medium</th><th>Characteristics</th><th>Use</th></tr></thead><tbody>
+<tr><td><strong>Copper: twisted pair</strong></td><td>Pairs of copper wires twisted together to reduce interference; cheap; electrical signals; limited range (about 100 m)</td><td>Ethernet cabling in LANs, telephone lines</td></tr>
+<tr><td><strong>Copper: cable (coaxial)</strong></td><td>A copper core with a shielding layer; less interference than twisted pair; carries high-frequency signals over longer distances</td><td>Cable TV, broadband connections</td></tr>
+<tr><td><strong>Fibre</strong></td><td>Glass or plastic strands carrying pulses of light; very high bandwidth; long range; immune to electrical interference; hard to tap; expensive and harder to install</td><td>Backbone links, links between buildings, long-distance connections</td></tr>
+<tr><td><strong>Powerline</strong></td><td>Data sent along the mains electrical wiring; no new cables needed; speed depends on the quality of the wiring; can suffer interference</td><td>Extending a network to a room where Wi-Fi is weak</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>A multiple-choice question asked what type of signal is sent over fibre-optic cable. The answer is light. Electricity is copper; microwave and radio travel through the air.</p></div>
+
+<h3 class="sub-title">Network metrics</h3>
+<p>A <strong>network metric</strong> is a measure of how well a network performs. They can be measured with monitoring tools and logging, or judged qualitatively.</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Meaning</th><th>Good value</th></tr></thead><tbody>
+<tr><td><strong>Speed</strong></td><td>The actual rate at which data is transferred</td><td>High</td></tr>
+<tr><td><strong>Bandwidth</strong></td><td>The capacity of the link: the theoretical maximum data per second</td><td>High</td></tr>
+<tr><td><strong>Throughput</strong></td><td>The amount of data that actually gets through in a given time (after delays and errors)</td><td>High, close to bandwidth</td></tr>
+<tr><td><strong>Scalability</strong></td><td>How easily the network can grow (more users, devices, traffic) without losing performance</td><td>High</td></tr>
+<tr><td><strong>Latency</strong></td><td>The delay between sending data and it arriving</td><td>Low</td></tr>
+<tr><td><strong>Error rate</strong></td><td>The proportion of data (bits or packets) that arrives corrupted</td><td>Low</td></tr>
+<tr><td><strong>Packet loss</strong></td><td>The proportion of packets that never arrive</td><td>Low</td></tr>
+<tr><td><strong>Availability</strong></td><td>The proportion of time the network is working and usable</td><td>High</td></tr>
+<tr><td><strong>Jitter</strong></td><td>Variation in the delay of packets; packets arrive at uneven intervals</td><td>Low</td></tr>
+</tbody></table></div>
+<div class="callout example"><p>A motorway: bandwidth is the number of lanes, throughput is the cars that actually get through at rush hour, latency is the journey time, and jitter is how much that journey time varies.</p></div>
+<div class="callout warn"><p>Do not treat bandwidth and speed as the same. Bandwidth is the capacity or theoretical maximum; speed is the actual rate of transfer.</p></div>
+<div class="callout ms"><p>"Discuss how network metrics could be used to evaluate the small business network" (6 marks, levels): choose several metrics, say how each is measured (monitoring, logging, or qualitative feedback), say whether high or low is desirable, and apply it to the scenario (LAN, server, storage, backup, cloud access). A selection is enough, but the top level needs a developed, applied discussion.</p></div>
+
+<h3 class="sub-title">Network components</h3>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Role</th></tr></thead><tbody>
+<tr><td><strong>Hub</strong></td><td>Physical layer. Receives data on one port and copies it to all other ports. No filtering; wastes bandwidth.</td></tr>
+<tr><td><strong>Repeater</strong></td><td>Physical layer. Regenerates and strengthens a weakening signal so it can travel further.</td></tr>
+<tr><td><strong>Switch</strong></td><td>Data link layer. Accepts data on an input port and sends it only to the correct output port, using MAC addresses. Filters traffic.</td></tr>
+<tr><td><strong>Bridge</strong></td><td>Data link layer. Joins two networks that use the same protocol, and forwards only the traffic meant for the other side, using MAC addresses.</td></tr>
+<tr><td><strong>Router</strong></td><td>Network layer. Joins different networks (for example a LAN to the internet) and forwards packets using IP addresses.</td></tr>
+<tr><td><strong>Gateway</strong></td><td>Joins networks that use different protocols and converts between them. Often the entry point to another network.</td></tr>
+<tr><td><strong>Multi-function device</strong></td><td>A combined router/switch (often with a modem and wireless access point), as in a home broadband box.</td></tr>
+<tr><td><strong>Modem</strong></td><td>Converts digital data to the analogue signal of a telephone or cable line, and back.</td></tr>
+<tr><td><strong>Server</strong></td><td>A powerful computer that provides services (files, printing, email, web, backup) to clients.</td></tr>
+<tr><td><strong>Network Interface Card (NIC)</strong></td><td>Hardware inside a device that connects it to a network; it holds the device's MAC address.</td></tr>
+<tr><td><strong>Wireless access point (WAP)</strong></td><td>Lets wireless devices connect to a wired network, using Wi-Fi.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Device</th><th>Physical layer</th><th>Filters traffic</th><th>Forwards all traffic</th><th>Converts between protocols</th></tr></thead><tbody>
+<tr><td>Hub</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Repeater</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Switch</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Bridge</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Router</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Gateway</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>A grid question matched these devices to the four functions. Marks went by the number of correct ticks. Another asked for the layer 2 device joining two same-protocol networks using MAC addresses: bridge. A hub is layer 1; a gateway and a router are layer 3.</p></div>
+
+<h3 class="sub-title">Outline network designs</h3>
+<p>You may be asked to draw a network for a described building or business. The location of the devices matters: put devices close to the component they connect to, and choose the medium to suit the distance and need.</p>
+<ol>
+<li>Show the internet connection and a router (or modem and router) at the edge.</li>
+<li>Connect fixed devices (servers, PCs, printers, storage) by cable through a <strong>switch</strong>.</li>
+<li>Add a <strong>wireless access point</strong> for laptops and phones.</li>
+<li>Use fibre where the distance is long or the data load is heavy; use wireless where cabling is difficult or devices move.</li>
+<li>Add a backup server where availability is vital.</li>
+<li>Label every link with its type (the key tells you which line style means which medium).</li>
+</ol>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-label="Outline design: internet, router, switch with server and PC by cable, and a wireless access point for a laptop">
+<rect class="dg-fill" x="20" y="120" width="110" height="46"/><text class="dg-text" x="75" y="148" text-anchor="middle">Internet</text>
+<rect class="dg-accent" x="190" y="120" width="110" height="46"/><text class="dg-text dg-bold" x="245" y="148" text-anchor="middle">Router</text>
+<rect class="dg-box" x="360" y="120" width="110" height="46"/><text class="dg-text" x="415" y="148" text-anchor="middle">Switch</text>
+<rect class="dg-box" x="590" y="20" width="110" height="46"/><text class="dg-text" x="645" y="48" text-anchor="middle">Server</text>
+<rect class="dg-box" x="590" y="120" width="110" height="46"/><text class="dg-text" x="645" y="148" text-anchor="middle">PC</text>
+<rect class="dg-box" x="590" y="220" width="110" height="46"/><text class="dg-text" x="645" y="248" text-anchor="middle">Printer</text>
+<rect class="dg-box" x="190" y="230" width="110" height="46"/><text class="dg-text" x="245" y="252" text-anchor="middle">Access</text><text class="dg-text" x="245" y="268" text-anchor="middle">point</text>
+<rect class="dg-box" x="20" y="230" width="110" height="46"/><text class="dg-text" x="75" y="258" text-anchor="middle">Laptop</text>
+<line class="dg-line" x1="130" y1="143" x2="190" y2="143"/>
+<line class="dg-line" x1="300" y1="143" x2="360" y2="143"/>
+<line class="dg-line" x1="470" y1="130" x2="590" y2="43"/>
+<line class="dg-line" x1="470" y1="143" x2="590" y2="143"/>
+<line class="dg-line" x1="470" y1="156" x2="590" y2="243"/>
+<line class="dg-line" x1="245" y1="166" x2="245" y2="230"/>
+<line class="dg-dash" x1="190" y1="253" x2="130" y2="253"/>
+<text class="dg-small" x="420" y="290" text-anchor="middle">Solid: cable. Dashed: wireless.</text>
+</svg>
+<figcaption>A small office: wired devices share a switch; a wireless access point serves the laptop.</figcaption></figure>
+
+<div class="callout ms"><p>Design questions are marked one mark per correct item, up to 10 or 12. Typical points: internet connection, router, switch used correctly (three or more devices on it), wireless access point, main and backup servers (fibre between them where needed), wireless links to mobile devices, and sensible placement of devices. Only draw what the question asks, and label each component.</p></div>
+
+<h3 class="sub-title">IP addressing</h3>
+<p>An <strong>IP address</strong> identifies a device on a network and shows where to send packets. It works at the network layer.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Features</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>IPv4</strong> (Internet Protocol version 4)</td><td>32 bits, written as four denary numbers (0 to 255) separated by dots; about 4.3 billion addresses, which is running out</td><td><code>192.168.1.20</code></td></tr>
+<tr><td><strong>IPv6</strong> (version 6)</td><td>128 bits, written as eight groups of four hexadecimal digits separated by colons; a vast number of addresses</td><td><code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>A <strong>static</strong> IP address is set by hand and stays the same each connection. Use it for servers and printers, which others must find reliably.</li>
+<li>A <strong>dynamic</strong> IP address is given automatically and may change each time the device reconnects. Use it for phones and laptops: no manual settings, no clashes, and addresses are reused.</li>
+<li><strong>Dynamic Host Configuration Protocol (DHCP)</strong> is the protocol that gives a device its address automatically. The DHCP server holds a pool of addresses and <em>leases</em> one to each device that joins.</li>
+</ul>
+<div class="callout ms"><p>Static addresses stay the same each connection (1); dynamic addresses change each time the device reconnects (1). For why a mobile device should have a dynamic address: no manual settings, avoids clashes with other networks or addresses already in use, the address is temporary and reused.</p></div>
+
+<h3 class="sub-title">MAC addressing</h3>
+<p>A <strong>Media Access Control (MAC) address</strong> is a unique hardware address, 48 bits long, written as six pairs of hexadecimal digits, for example <code>3C:52:82:1A:9F:07</code>. It is held in the device's network interface card (NIC) and works at the data link layer. Switches use MAC addresses to deliver frames to the right port.</p>
+<p>A router or access point can keep an allow list of MAC addresses. It checks each device's address against the list, and only listed devices connect. This stops unauthorised mobile devices. A hotspot also uses the MAC address to identify a device, reconnect it, or block it.</p>
+
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>IP address</th><th>MAC address</th></tr></thead><tbody>
+<tr><td>Identifies</td><td>A device's place on a network</td><td>The network card itself</td></tr>
+<tr><td>Can change?</td><td>Yes (dynamic) or fixed (static)</td><td>No (built into the NIC)</td></tr>
+<tr><td>Used by</td><td>Routers (network layer)</td><td>Switches and bridges (data link layer)</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>A question showed the output of an operating-system network command with labelled lines. The answers: MAC or physical address, IPv6 address, IPv4 address, and DHCP server address. "IP address" on its own was not credited, so say which version.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which medium sends data as pulses of light?</p><div class="mcq-options"><button data-why="Twisted pair carries electrical signals.">Twisted pair copper</button><button data-correct>Fibre</button><button data-why="Powerline sends signals along mains wiring, not as light.">Powerline</button><button data-why="Microwaves are radio waves travelling through the air.">Microwave</button></div><p class="mcq-why">Fibre uses light in glass or plastic strands.</p></div>
+<div class="mcq"><p class="mcq-q">Which metric is the variation in the delay of packets?</p><div class="mcq-options"><button data-why="Latency is the delay itself, not its variation.">Latency</button><button data-why="Packet loss is the proportion of packets that never arrive.">Packet loss</button><button data-why="Throughput is the data that actually gets through.">Throughput</button><button data-correct>Jitter</button></div><p class="mcq-why">Jitter means packets arrive at uneven intervals, which harms calls and video.</p></div>
+<div class="mcq"><p class="mcq-q">Which device sends data only to the correct port, using MAC addresses?</p><div class="mcq-options"><button data-correct>Switch</button><button data-why="A hub copies data to every port.">Hub</button><button data-why="A repeater only regenerates the signal.">Repeater</button><button data-why="A gateway converts between protocols.">Gateway</button></div><p class="mcq-why">A switch learns which MAC address is on which port and filters traffic.</p></div>
+<div class="mcq"><p class="mcq-q">Why is a server usually given a static IP address?</p><div class="mcq-options"><button data-why="DHCP can still be used, but servers would be unreliable to find.">So that DHCP can change it daily</button><button data-why="Static addresses do not make a server faster.">To make it faster</button><button data-correct>So other devices can always find it at the same address</button><button data-why="MAC addresses are fixed; static IPs are not related to them being unique.">Because it has no MAC address</button></div><p class="mcq-why">A static address does not change on reconnection.</p></div>
+<div class="mcq"><p class="mcq-q">An IPv6 address is made of how many bits?</p><div class="mcq-options"><button data-why="32 bits is IPv4.">32</button><button data-why="48 bits is the length of a MAC address.">48</button><button data-why="64 is half of an IPv6 address.">64</button><button data-correct>128</button></div><p class="mcq-why">IPv6 uses 128 bits, giving far more addresses than IPv4.</p></div>
+
+<h2 class="section-title" id="sp-2-3"><span class="spec-badge"><small>Spec</small>2.3</span>Network security</h2>
+
+<div class="callout spec"><p>You must understand how network security problems affect individuals and organisations (threats, solutions, and open networks). You must also know how to secure a network with hardware and software: firewalls, security settings, anti-malware, user controls (access, rights, profiles), authentication (passwords, two-factor, biometrics), encryption and physical controls.</p></div>
+
+<ul class="key-concepts">
+<li>Threats include malware, hacking, phishing, interception and insider misuse.</li>
+<li>An open network is unsecured and usable by any device in range, so data can be intercepted.</li>
+<li>A firewall filters traffic; a hardware firewall protects the whole network.</li>
+<li>Anti-malware uses signatures, heuristics and monitoring.</li>
+<li>Encryption means only people with the key can understand the data.</li>
+</ul>
+
+<h3 class="sub-title">Impact of security issues</h3>
+<p><strong>Network security</strong> means protecting a network and its data from misuse, damage and unauthorised access.</p>
+<div class="table-wrap"><table><thead><tr><th>Threat</th><th>What it is</th><th>Impact</th></tr></thead><tbody>
+<tr><td>Malware</td><td>Harmful software: viruses, worms, ransomware, spyware</td><td>Data lost or locked; devices damaged; spying</td></tr>
+<tr><td>Hacking</td><td>Unauthorised access by an outsider</td><td>Data stolen, changed or deleted</td></tr>
+<tr><td>Phishing / social engineering</td><td>Tricking users into giving passwords or clicking harmful links</td><td>Identity theft, fraud, accounts taken over</td></tr>
+<tr><td>Interception</td><td>Reading data as it travels across the network</td><td>Private data (passwords, bank details) exposed</td></tr>
+<tr><td>Insider threat</td><td>Staff misusing their access, deliberately or by mistake</td><td>Data leaks, damaged systems</td></tr>
+<tr><td>Denial of service</td><td>Flooding a server so it cannot respond</td><td>Service unavailable; lost income</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Individuals</strong>: identity theft, loss of money, loss of privacy and personal files, distress.</li>
+<li><strong>Organisations</strong>: loss of customer data, fines under data-protection law, loss of trust and income, costs of recovery, downtime.</li>
+</ul>
+<p>The solutions are the methods in this spec point: firewalls, anti-malware, user controls, authentication, encryption and physical controls. Staff training also reduces phishing and insider risk.</p>
+
+<h3 class="sub-title">Open networks</h3>
+<p>An <strong>open network</strong> is a network with no security: it is usually wireless, needs no password, and any device in range can use it. Public Wi-Fi in cafes and stations is an example.</p>
+<ul>
+<li><strong>Risks</strong>: other users can intercept the data you send; fake access points can trick you; device settings (a weak firewall, open ports) can be attacked.</li>
+<li><strong>Reducing the risk</strong>: avoid the open network and use cellular data or a hotspot; visit only HTTPS sites; use a VPN (an encrypted tunnel); keep the firewall on; do not share files.</li>
+</ul>
+<div class="callout ms"><p>"Discuss the characteristics of open networks, the security risks and what Frida can do" (6 marks, levels) needs all three strands, developed: what an open network is, the risks (interception, weak device settings), and actions (avoid it and use cellular data or a hotspot, or use HTTPS and a VPN).</p></div>
+
+<h3 class="sub-title">Firewall</h3>
+<p>A <strong>firewall</strong> examines the data entering and leaving a network or device. It blocks traffic that breaks its rules (for example by address, port or type).</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Hardware firewall</th><th>Software firewall</th></tr></thead><tbody>
+<tr><td>Where</td><td>On the router, a dedicated device, or the LAN gateway: between the internet connection and the first network component</td><td>On each computer or on the server</td></tr>
+<tr><td>Protects</td><td>The whole network, including devices that cannot run a firewall</td><td>Only that one device</td></tr>
+<tr><td>Management</td><td>One point of administration</td><td>Must be set up on every device</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>The advantage of a hardware firewall over software is credited as: a single point of administration, or protection of the whole network including devices that cannot run a firewall. When marking a diagram, the X goes between the internet connection and the first network component.</p></div>
+
+<h3 class="sub-title">Security settings</h3>
+<p><strong>Security settings</strong> are the options set on devices, routers and servers to reduce risk. Examples:</p>
+<ul>
+<li>Change default router passwords and names.</li>
+<li>Turn on wireless encryption (WPA2 or WPA3).</li>
+<li>Close unused ports and turn off unused services.</li>
+<li>Set automatic updates and patches.</li>
+<li>Set a screen time-out that locks an unattended PC.</li>
+<li>Set backups (with remote storage and recovery) and password rules (length, complexity, expiry).</li>
+</ul>
+
+<h3 class="sub-title">Anti-malware</h3>
+<p><strong>Anti-malware</strong> software finds, blocks and removes malicious software. Its activities are to:</p>
+<ul>
+<li>monitor system activity;</li>
+<li>scan incoming files (email, downloads, USB drives);</li>
+<li>use <strong>signatures</strong>: compare files with a database of known malware, which must be kept updated;</li>
+<li>use <strong>heuristic detection</strong>: apply rules or behaviour descriptions to executing software to spot unusual or harmful behaviour, even for new malware;</li>
+<li>quarantine or remove malware that is found.</li>
+</ul>
+<div class="callout ms"><p>When a question gives signature databases and asks for another way to find malware, answer heuristics: rules or behaviour descriptions (1) applied to running software (1), or monitoring running programs to spot unusual behaviour. A sandbox was not credited.</p></div>
+
+<h3 class="sub-title">User controls, access, rights and profiles</h3>
+<p>Not every user should reach every resource. Network managers control access in several ways:</p>
+<ul>
+<li><strong>Access rights (permissions)</strong>: what a user can do with a resource: no access, read only, read and write, or full control.</li>
+<li><strong>User profiles and groups</strong>: users are placed in groups by role (for example staff, students, managers). Each group has set rights, so rights follow the role.</li>
+<li><strong>Login credentials</strong>: a username and a password or biometric tied to the user's rights.</li>
+<li><strong>Device filtering</strong>: MAC or IP filtering with an allow list (white list), and firewall rules, limit which devices connect.</li>
+</ul>
+<div class="callout ms"><p>"Describe how access to resources on the network is controlled": login credentials or biometrics tied to access rights; group membership by role limiting resources; MAC or IP filtering, a white list, or a firewall limiting devices. Encryption was not credited here.</p></div>
+
+<h3 class="sub-title">Authentication types</h3>
+<p><strong>Authentication</strong> proves that a user is who they claim to be.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>How it works</th><th>Weakness</th></tr></thead><tbody>
+<tr><td><strong>Password</strong> (something you know)</td><td>A secret string entered with a username</td><td>Can be guessed, shared or stolen</td></tr>
+<tr><td><strong>Two-factor</strong></td><td>Two different proofs, such as a password plus a code sent to a phone, or a card and a PIN</td><td>The phone or card can be lost; more effort for the user</td></tr>
+<tr><td><strong>Biometrics</strong> (something you are)</td><td>A body feature: fingerprint, face, iris or voice</td><td>Can fail (injury, poor lighting) and cannot be changed if stolen</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Two-factor authentication needs two different kinds of proof. Two passwords are not two-factor.</p></div>
+
+<h3 class="sub-title">Encryption techniques</h3>
+<p><strong>Encryption</strong> scrambles data (plaintext) into an unreadable form (ciphertext) using a key. Only people with the right key can read it, so criminals cannot use stolen data.</p>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>Keys</th><th>Notes</th></tr></thead><tbody>
+<tr><td><strong>Symmetric</strong></td><td>One shared key encrypts and decrypts</td><td>Fast; the key must be shared safely</td></tr>
+<tr><td><strong>Asymmetric</strong></td><td>A public key (shared) and a private key (secret) as a pair: what one encrypts, the other decrypts</td><td>Safer for key exchange; slower</td></tr>
+</tbody></table></div>
+<p>Examples of use: HTTPS, VPNs, Wi-Fi encryption (WPA2/WPA3) and encrypted storage.</p>
+<div class="callout ms"><p>A table gave "shared key" and "public/private key pair" and asked for the technique: symmetric (1) and asymmetric (1). The words "private", "shared" or "public" alone were not credited.</p></div>
+
+<h3 class="sub-title">Physical controls</h3>
+<p><strong>Physical controls</strong> stop people reaching equipment.</p>
+<ul>
+<li>Locked server rooms and cabinets.</li>
+<li>Key cards, keypads, or biometric door locks.</li>
+<li>CCTV and security guards.</li>
+<li>Cable locks on laptops; disabling USB ports.</li>
+<li>Fire protection and backup power for key equipment.</li>
+</ul>
+
+<div class="mcq"><p class="mcq-q">Where should a hardware firewall be placed?</p><div class="mcq-options"><button data-why="A software firewall goes on each device; a hardware firewall protects the whole network.">On each laptop</button><button data-why="Placed after the switch, it would not protect the network from the internet.">Beside the printer</button><button data-correct>Between the internet connection and the first network component</button><button data-why="The server is where one software firewall might run.">Inside the server</button></div><p class="mcq-why">At that point all traffic from outside is checked before it enters.</p></div>
+<div class="mcq"><p class="mcq-q">Which is an example of two-factor authentication?</p><div class="mcq-options"><button data-why="Two passwords are the same factor twice.">A password and a security question</button><button data-why="A fingerprint alone is one factor.">A fingerprint only</button><button data-correct>A password and a code sent to a phone</button><button data-why="A long password is still a single factor.">A very long password</button></div><p class="mcq-why">Two factors must be different kinds: something you know and something you have.</p></div>
+<div class="mcq"><p class="mcq-q">Which technique uses a public key and a private key?</p><div class="mcq-options"><button data-why="Symmetric uses a single shared key.">Symmetric encryption</button><button data-why="Heuristics is a malware detection method.">Heuristic encryption</button><button data-correct>Asymmetric encryption</button><button data-why="Quarantine is isolating malware, not encryption.">Quarantine</button></div><p class="mcq-why">The pair of keys makes it asymmetric.</p></div>
+<div class="mcq"><p class="mcq-q">Why is an open network risky?</p><div class="mcq-options"><button data-why="Open networks are not wired and usually are not slow.">It uses copper cable</button><button data-correct>Data sent over it can be intercepted by other users</button><button data-why="Open networks allow more connections, not fewer.">It only allows one device</button><button data-why="Encryption is usually missing on open networks, not forced.">All data is always encrypted</button></div><p class="mcq-why">Any device in range can join and may read unprotected traffic.</p></div>
+<div class="mcq"><p class="mcq-q">Anti-malware spots a new program behaving in an unusual way, although it is in no database. Which method is this?</p><div class="mcq-options"><button data-why="Signatures only match malware already in the database.">Signature matching</button><button data-why="A white list is for allowed devices.">White-listing a MAC</button><button data-correct>Heuristic detection</button><button data-why="Backup copies data; it does not detect malware.">Backup</button></div><p class="mcq-why">Heuristics judge behaviour and rules, so they can find new malware.</p></div>
+</div>
+</main>
+</body>
+</html>

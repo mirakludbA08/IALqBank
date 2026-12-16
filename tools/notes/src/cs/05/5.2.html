@@ -1,0 +1,108 @@
+<h2 class="section-title" id="sp-5-2"><span class="spec-badge"><small>Spec</small>5.2</span>Language translators</h2>
+
+<div class="callout spec"><ul>
+<li>Know why assemblers, compilers and interpreters are needed.</li>
+<li>Explain the benefits and drawbacks of a compiler and of an interpreter, and justify when each is used.</li>
+<li>Know that some languages are partly compiled and partly interpreted, such as Java.</li>
+<li>Describe the features of an IDE for coding, initial error detection, presentation and debugging.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A processor runs only <strong>machine code</strong>. A <strong>translator</strong> converts a program written in another language into machine code.</li>
+<li>An <strong>assembler</strong> translates assembly language. A <strong>compiler</strong> translates a whole high-level program. An <strong>interpreter</strong> translates and runs it one line at a time.</li>
+<li>Interpreters suit writing and debugging. Compilers suit the finished program.</li>
+<li>Java is partly compiled (to bytecode) and partly interpreted.</li>
+<li>An IDE has tools for coding, error detection, presentation and debugging.</li>
+</ul>
+
+<h3 class="sub-title">Why translators are needed</h3>
+<p class="explanation">The CPU understands only <strong>machine code</strong> (binary instructions). Programmers write <strong>source code</strong> in assembly language or in a high-level language, because these are much easier to read and write. A translator converts the source code into machine code.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Translator</th><th>Translates</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Assembler</td><td>Assembly language program</td><td>Each assembly instruction is converted into one machine code instruction.</td></tr>
+<tr><td>Compiler</td><td>High-level language program</td><td>The whole program is translated at once into an executable (object code) file. An error report is produced at the end.</td></tr>
+<tr><td>Interpreter</td><td>High-level language program</td><td>Reads, translates and executes one statement at a time. No translated file is produced. It stops at the first error and reports it.</td></tr>
+</tbody></table></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-label="A compiler turns source code into an executable file that runs later. An interpreter translates and runs source code line by line.">
+<defs><marker id="arr-5-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-bold dg-text" x="30" y="30" text-anchor="start">Compiler</text>
+<rect class="dg-fill" x="30" y="45" width="150" height="50" rx="6"/>
+<text class="dg-text" x="105" y="75" text-anchor="middle">Source code</text>
+<line class="dg-line" x1="180" y1="70" x2="260" y2="70" marker-end="url(#arr-5-2-a)"/>
+<rect class="dg-accent" x="260" y="45" width="140" height="50" rx="6"/>
+<text class="dg-text" x="330" y="75" text-anchor="middle">Compiler</text>
+<line class="dg-line" x1="400" y1="70" x2="480" y2="70" marker-end="url(#arr-5-2-a)"/>
+<rect class="dg-fill" x="480" y="45" width="190" height="50" rx="6"/>
+<text class="dg-text" x="575" y="75" text-anchor="middle">Executable file</text>
+<text class="dg-small dg-text" x="575" y="125" text-anchor="middle">Run later, many times, no compiler needed</text>
+<line class="dg-dash" x1="30" y1="150" x2="690" y2="150"/>
+<text class="dg-bold dg-text" x="30" y="185" text-anchor="start">Interpreter</text>
+<rect class="dg-fill" x="30" y="200" width="150" height="50" rx="6"/>
+<text class="dg-text" x="105" y="230" text-anchor="middle">Source code</text>
+<line class="dg-line" x1="180" y1="225" x2="260" y2="225" marker-end="url(#arr-5-2-a)"/>
+<rect class="dg-accent" x="260" y="200" width="140" height="50" rx="6"/>
+<text class="dg-text" x="330" y="230" text-anchor="middle">Interpreter</text>
+<line class="dg-line" x1="400" y1="225" x2="480" y2="225" marker-end="url(#arr-5-2-a)"/>
+<rect class="dg-fill" x="480" y="200" width="190" height="50" rx="6"/>
+<text class="dg-text" x="575" y="230" text-anchor="middle">Runs line by line</text>
+<text class="dg-small dg-text" x="575" y="280" text-anchor="middle">Needs the interpreter every time</text>
+</svg>
+<figcaption>A compiler produces a file that runs on its own. An interpreter translates and runs each time.</figcaption></figure>
+
+<h3 class="sub-title">Compiler or interpreter: benefits and drawbacks</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Compiler</th><th>Interpreter</th></tr></thead>
+<tbody>
+<tr><td>Benefits</td><td>Makes an executable file that can be run again without recompiling. The source code can be kept hidden, so it cannot be copied or edited. Users do not need the compiler. Runs faster, because it is already translated. Shows many errors in one report.</td><td>Easier to debug: it stops at an error, so the programmer fixes it and sees the result at once. A partly written program can be run and tested. Changes can be tried straight away.</td></tr>
+<tr><td>Drawbacks</td><td>Will not produce an executable if there are errors. The whole program must be recompiled after every change, which is slow for large programs. Cannot test part of a program. One error can cause false extra errors.</td><td>Slower to run, because every line is translated each time. The source code must be supplied and the user needs the interpreter. Only one error is shown at a time.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Justifying the use of each</h3>
+<ul>
+<li><strong>While writing and debugging</strong>, use an interpreter. The programmer can test incomplete code, find the error as the run stops, correct it and see the change at once.</li>
+<li><strong>For the finished program</strong>, use a compiler. It gives an executable file that can be tested again and again without recompiling, distributed without the source code, and used by people who have no translator.</li>
+</ul>
+<div class="callout ms"><p>"Explain why a programmer uses an interpreter while writing code (2) and a compiler once complete (3)". Interpreter: test partial code, debug in real time, see changes immediately. Compiler: executable so code is protected, no translator needed, runs on the user's computer repeatedly without re-translation. Questions that say "justify" give no mark for just naming the translator.</p></div>
+<div class="callout example"><p>A bought game runs without a compiler or interpreter because it was compiled into a machine code executable before sale. The source code was not supplied, so no translation is needed.</p></div>
+<div class="callout warn"><p>A compiler reports only syntax errors (broken language rules). If the program runs but gives a wrong answer, that is a logic error. The compiler cannot find it. Use the IDE debugging tools.</p></div>
+
+<h3 class="sub-title">Partly compiled and partly interpreted languages</h3>
+<p class="explanation">Some high-level languages use both. <strong>Java</strong> is compiled into <strong>bytecode</strong>, a form between source code and machine code. A program called a virtual machine then interprets the bytecode as it runs.</p>
+<ul>
+<li>The same bytecode runs on different platforms, because each platform has its own interpreter. This makes the program <strong>portable</strong>.</li>
+<li>No recompiling is needed for each type of computer.</li>
+<li>Code can be optimised for the CPU at run time.</li>
+</ul>
+
+<h3 class="sub-title">Features of an IDE</h3>
+<p class="explanation">An <strong>Integrated Development Environment (IDE)</strong> combines an editor, translator and debugging tools in one program.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Purpose</th><th>Feature</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Coding</td><td>Context-sensitive prompts</td><td>As you type, the IDE offers keywords or identifiers that fit the position of the cursor (auto-complete).</td></tr>
+<tr><td>Initial error detection</td><td>Dynamic syntax checks</td><td>Syntax errors are highlighted as you type, before you run the program. Some IDEs also check types and flag undeclared or unused variables.</td></tr>
+<tr><td>Presentation</td><td>Prettyprint</td><td>Colours keywords and sets out the code with indentation so it is easier to read.</td></tr>
+<tr><td>Presentation</td><td>Expand and collapse code blocks</td><td>Hides or shows a procedure, loop or selection so you can focus on the part you need.</td></tr>
+<tr><td>Debugging</td><td>Single stepping</td><td>Runs the program one statement at a time so you see the effect of each.</td></tr>
+<tr><td>Debugging</td><td>Breakpoints</td><td>Marks a statement where the program will stop, so you can examine it.</td></tr>
+<tr><td>Debugging</td><td>Variables and expressions, report window</td><td>A watch window shows the current values of chosen variables and expressions as the program runs. The report window shows the results of the run.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>To find an error in a function that returns a wrong value: set a breakpoint at the start of the function, single step line by line, and watch the variables in the watch window until a value is wrong.</p></div>
+<div class="callout ms"><p>Mark schemes give 1 mark for naming the feature and 1 for describing how it helps. Do not give a debugging feature when asked for a presentation or coding feature. Prompts: options shown as code is written. Single stepping: one line at a time. Breakpoint: stops at a chosen line.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which translator converts assembly language into machine code?</p><div class="mcq-options"><button data-why="A compiler translates a high-level language.">Compiler</button><button data-correct>Assembler</button><button data-why="An interpreter translates a high-level language and runs it line by line.">Interpreter</button><button data-why="A debugger finds errors but does not translate.">Debugger</button></div><p class="mcq-why">An assembler converts each assembly instruction into a machine code instruction.</p></div>
+<div class="mcq"><p class="mcq-q">Why is an interpreter useful while a program is still being written?</p><div class="mcq-options"><button data-why="Interpreted programs usually run slower than compiled ones.">It makes the program run faster</button><button data-why="That is a benefit of a compiler.">It produces an executable file</button><button data-correct>It can run part of the program and stops at an error so it can be fixed</button><button data-why="The source code is still needed with an interpreter.">It hides the source code</button></div><p class="mcq-why">The programmer can test incomplete code and see the effect of changes immediately.</p></div>
+<div class="mcq"><p class="mcq-q">A programmer wants the program to stop at a chosen line. Which IDE feature should be used?</p><div class="mcq-options"><button data-why="Single stepping runs one line at a time but does not choose where to stop.">Single stepping</button><button data-why="Prettyprint only changes how the code looks.">Prettyprint</button><button data-why="Prompts suggest code as you type.">Context-sensitive prompts</button><button data-correct>Breakpoint</button></div><p class="mcq-why">A breakpoint pauses the program so variables can be inspected.</p></div>
+<div class="mcq"><p class="mcq-q">Why is Java code partly compiled and partly interpreted?</p><div class="mcq-options"><button data-correct>The bytecode can run on any platform that has an interpreter</button><button data-why="The source code is compiled, so it is not interpreted from the source.">It avoids using any translator</button><button data-why="Bytecode is not machine code for one CPU.">It is only for one type of CPU</button><button data-why="Interpreting is usually slower, not faster.">It always runs faster than compiled code</button></div><p class="mcq-why">This makes Java portable across platforms.</p></div>
+
+<!-- coverage: "need for assembler, compiler and interpreter" -> Why translators are needed (h3, table, diagram) -->
+<!-- coverage: "benefits and drawbacks of compiler or interpreter and justify use" -> Compiler or interpreter table; Justifying the use of each (h3) -->
+<!-- coverage: "partially compiled and partially interpreted, such as Java" -> Partly compiled and partly interpreted languages (h3) -->
+<!-- coverage: "IDE features for coding: context-sensitive prompts" -> Features of an IDE table -->
+<!-- coverage: "initial error detection: dynamic syntax checks" -> Features of an IDE table -->
+<!-- coverage: "presentation: prettyprint, expand and collapse code blocks" -> Features of an IDE table -->
+<!-- coverage: "debugging: single stepping, breakpoints, variables and expressions, report window" -> Features of an IDE table -->

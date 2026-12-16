@@ -355,7 +355,15 @@
   const subjectLabel = () => (window.IALQB_SITE && window.IALQB_SITE[SUBJECT] && window.IALQB_SITE[SUBJECT].label) ||
     SUBJECT[0].toUpperCase() + SUBJECT.slice(1);
   // Maths Units are named by letters and number ("Unit P2"), and their pages are maths/p2.
-  const unitLinks = (g) => SUBJECT === 'maths'
+  // A subject without Unit pages (Computer Science, IT) links a Unit or Paper to its questions in
+  // the bank, and the subject's name to its notes home.
+  const siteOf = () => (window.IALQB_SITE && window.IALQB_SITE[SUBJECT]) || {};
+  const noUnitPages = () => siteOf().unitPages === false;
+  const unitLinks = (g) => noUnitPages()
+    ? (g.unit.match(/\d+/g) || []).map((n) => '<a class="chip-link" href="' +
+        clean(new URL('questions.html?s=' + SUBJECT + '&unit=' + n, ROOT).href) + '" title="' +
+        (siteOf().unitWord || 'Unit') + ' ' + n + ' questions in the bank">' + (siteOf().unitWord || 'Unit') + ' ' + n + '</a>')
+    : SUBJECT === 'maths'
     ? [g.unit.replace(/^Unit\s+/, '')].map((u) => '<a class="chip-link" href="' +
         clean(new URL('maths/' + u.toLowerCase() + '.html', ROOT).href) + '">Unit ' + u + '</a>')
     : (g.unit.match(/\d+/g) || []).map((n) => '<a class="chip-link" href="' +
@@ -366,7 +374,7 @@
     const nav = el('nav', 'notes-crumbs ctl-in');
     nav.setAttribute('aria-label', 'Breadcrumb');
     let html = '<a href="' + clean(new URL('index.html', ROOT).href) + '">IAL Prep</a>' + sep +
-      '<a href="' + clean(new URL(SUBJECT + '/index.html', ROOT).href) + '">' + subjectLabel() + '</a>' + sep;
+      '<a href="' + clean(new URL(noUnitPages() ? siteOf().notesHome : SUBJECT + '/index.html', ROOT).href) + '">' + subjectLabel() + '</a>' + sep;
     if (current) {
       const units = unitLinks(current.group).map((a) => a.replace(' class="chip-link"', ''));
       if (units.length) html += units.join(' <span class="crumb-and">&amp;</span> ') + sep;
@@ -406,7 +414,7 @@
     if (meta && !meta.querySelector('.pdf-download')) {
       const subject = window.NOTES_SUBJECT || 'physics';
       const pdf = el('a', 'pdf-download ctl-btn', DOWNLOAD_ICON + '<span>Download PDF</span>');
-      pdf.href = new URL('pdf/' + subject + '/' + current.file.replace(/\.html$/, '.pdf'), ROOT).href;
+      pdf.href = pdfBase() + subject + '/' + current.file.replace(/\.html$/, '.pdf');
       pdf.download = (current.title + ' - ' + subject + ' notes.pdf').replace(/[\\/:*?"<>|]/g, '');
       meta.appendChild(pdf);
     }
@@ -455,7 +463,7 @@
     const cp = /^CP\d+/.exec(shown);
     if (cp) return (links.cp || {})[cp[0]] || null;
     if (SUBJECT === 'physics') return /^S\d+$/.test(shown) ? shown : null;
-    const prefix = { chemistry: 'C', biology: 'B' }[SUBJECT];
+    const prefix = { chemistry: 'C', biology: 'B', cs: 'CS', it: 'IT' }[SUBJECT];
     return prefix && /^\d+\.\d+$/.test(shown) ? prefix + shown : null;
   }
   function addQuestionLinks(heads) {
@@ -791,12 +799,15 @@
   /* ---------- A whole unit's notes as one PDF ----------
      pdf/<subject>/unit-1.pdf and so on, built by tools/notes/build-pdfs.mjs from the topic PDFs
      (which leave out the interactive diagrams). The file name follows the unit's label. */
+  // Where the ready-made PDFs are: pdf/ on the site, or the folder a subject's notes script names
+  // (Computer Science and IT keep theirs in the extra bank).
+  const pdfBase = () => window.NOTES_PDF_BASE || new URL('pdf/', ROOT).href;
   const DOWNLOAD_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9m0 0-3.6-3.6M10 12.5l3.6-3.6M4 16h12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function unitPdf(g, cls) {
     const subject = window.NOTES_SUBJECT || 'physics';
     const file = g.unit.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
     const a = el('a', cls, DOWNLOAD_ICON);
-    a.href = new URL('pdf/' + subject + '/' + file, ROOT).href;
+    a.href = pdfBase() + subject + '/' + file;
     a.download = (g.unit + ' ' + g.name + ' - ' + subject + ' notes.pdf').replace(/[\\/:*?"<>|&]/g, '').replace(/\s+/g, ' ');
     const words = 'Download all of ' + g.unit + ' (' + g.name.replace(/&/g, 'and') + ') as one PDF';
     a.title = words;
@@ -808,7 +819,7 @@
   function pagePdf(file, title) {
     const subject = window.NOTES_SUBJECT || 'physics';
     const a = el('a', 'nav-page-pdf', DOWNLOAD_ICON);
-    a.href = new URL('pdf/' + subject + '/' + file.replace(/\.html$/, '.pdf'), ROOT).href;
+    a.href = pdfBase() + subject + '/' + file.replace(/\.html$/, '.pdf');
     a.download = (title + ' - ' + subject + ' notes.pdf').replace(/[\\/:*?"<>|&]/g, '').replace(/\s+/g, ' ');
     const words = 'Download ' + title.replace(/&/g, 'and') + ' as a PDF';
     a.title = words;

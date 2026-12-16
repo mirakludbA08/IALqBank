@@ -389,6 +389,52 @@ window.IALQB_SITE = {
     label: 'IT',
     code: 'WIT11',
     unitPages: false,
+    // notes:it:start (written by tools/notes/build-cs-it-notes.py)
+    notesHome: 'notes/it/index.html',
+    notesDir: 'notes/it/',
+    lab: true,
+    notes: [
+      {
+        level: "AS", unit: "Unit 1", code: "WIT11", name: "IT systems, networks and data",
+        pages: [
+          ["01-hardware-and-software.html", "Hardware and software", "devices, technologies, file sizes, operating systems, licences, updates"],
+          ["02-networks.html", "Networks", "network models, protocols, media, components, addressing, security"],
+          ["03-the-online-environment.html", "The online environment", "internet, web, scripting, digital footprint, communities, cloud"],
+          ["04-it-systems.html", "IT systems", "system design, dataflow diagrams, flowcharts, devices, storage"],
+          ["05-data-and-databases.html", "Data and databases", "data, information, relational databases, keys, ER diagrams, SQL"],
+          ["06-wider-issues.html", "Wider issues", "environment, law, ethics, smart cities, location awareness"]
+        ]
+      },
+      {
+        level: "AS", unit: "Unit 2", code: "WIT12", name: "Web development (HTML, CSS, JavaScript)",
+        pages: [
+          ["07-understanding-the-functionality-of-html.html", "Understanding the functionality of HTML", "HTML structure, text, lists, links, images, tables, forms, media"],
+          ["08-understanding-the-functionality-of-css.html", "Understanding the functionality of CSS", "CSS selectors, box model, colours, positioning, responsive design, animations"],
+          ["09-understanding-the-functions-of-javascript.html", "Understanding the functions of JavaScript", "DOM, regular expressions, events, programming, modal boxes, debugging"],
+          ["10-designing-web-pages.html", "Designing web pages", "wireframes, fonts, layout, accessibility, menus, testing"],
+          ["11-the-semantic-web.html", "The semantic web", "semantic HTML, SEO, text meaning, figure, WAI-ARIA"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit 3", code: "WIT13", name: "Data, enabling and emerging technologies",
+        pages: [
+          ["12-manipulating-data.html", "Manipulating data", "data integrity, validation, normalisation, relational databases, Big Data"],
+          ["13-enabling-technologies.html", "Enabling technologies", "virtualisation, distributed systems, HCI, cloud, encryption"],
+          ["14-using-it-systems-in-organisations.html", "Using IT systems in organisations", "TP, CRM, MIS, ITS, expert systems, changeover, maintenance, disaster recovery"],
+          ["15-systems-development.html", "Systems development", "project management, SMART, critical path, waterfall, agile, flow diagrams"],
+          ["16-emerging-technologies.html", "Emerging technologies", "machine learning, VR, AR, Internet of Things"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit 4", code: "WIT14", name: "Relational database development",
+        pages: [
+          ["17-use-of-features-of-database-solutions.html", "Use of features of database solutions", "database applications, user needs, user experience, evaluating designs"],
+          ["18-relational-database-concepts.html", "Relational database concepts", "tables, data types, keys, relationships, validation, data entry"],
+          ["19-database-solutions.html", "Database solutions", "Tables, queries, reports, forms, macros, testing, evaluation"]
+        ]
+      }
+    ],
+    // notes:it:end
     paperYears: '2019 to 2026',   // the sessions on the past papers page
     bank: [
       { name: 'Question bank', units: [
@@ -396,6 +442,73 @@ window.IALQB_SITE = {
         ['2', 'Web development (HTML, CSS, JavaScript)', 'AS'],
         ['3', 'Data, enabling and emerging technologies', 'A2'],
         ['4', 'Relational database development', 'A2']
+      ] }
+    ]
+  },
+
+  // Computer Science is Cambridge International AS & A Level (CAIE 9618, and 9608 before it), not
+  // Pearson: a question bank and past papers only, like IT. Its four "units" are its four papers.
+  cs: {
+    label: 'Computer Science',
+    short: 'CS',            // on the menu bar and the subject tabs
+    code: '9618',
+    board: 'Cambridge',
+    unitPages: false,
+    // notes:cs:start (written by tools/notes/build-cs-it-notes.py)
+    notesHome: 'notes/cs/index.html',
+    notesDir: 'notes/cs/',
+    lab: true,
+    notes: [
+      {
+        level: "AS", unit: "Paper 1", code: "9618/1", name: "Theory Fundamentals",
+        pages: [
+          ["01-information-representation.html", "Information representation", "binary, hexadecimal, images, sound, compression"],
+          ["02-communication.html", "Communication", "networks, topologies, cloud, routers, Ethernet, IP addresses, DNS"],
+          ["03-hardware.html", "Hardware", "devices, memory, storage, sensors, logic gates, truth tables"],
+          ["04-processor-fundamentals.html", "Processor fundamentals", "CPU, registers, buses, interrupts, assembly language, bit manipulation"],
+          ["05-system-software.html", "System software", "operating systems, utilities, libraries, compilers, interpreters, IDEs"],
+          ["06-security-privacy-and-data-integrity.html", "Security, privacy and data integrity", "threats, encryption, firewalls, validation, verification, parity"],
+          ["07-ethics-and-ownership.html", "Ethics and ownership", "ethics, copyright, software licences, AI impact and uses"],
+          ["08-databases.html", "Databases", "relational model, keys, normalisation, DBMS, SQL"]
+        ]
+      },
+      {
+        level: "AS", unit: "Paper 2", code: "9618/2", name: "Fundamental Problem-solving and Programming Skills",
+        pages: [
+          ["09-algorithm-design-and-problem-solving.html", "Algorithm design and problem-solving", "abstraction, decomposition, flowcharts, pseudocode, stepwise refinement"],
+          ["10-data-types-and-structures.html", "Data types and structures", "data types, records, arrays, files, stacks, queues, linked lists"],
+          ["11-programming.html", "Programming", "pseudocode, variables, IF, CASE, loops, procedures, functions, parameters"],
+          ["12-software-development.html", "Software development", "life cycles, structure charts, state diagrams, testing, maintenance"]
+        ]
+      },
+      {
+        level: "A2", unit: "Paper 3", code: "9618/3", name: "Advanced Theory",
+        pages: [
+          ["13-data-representation.html", "Data representation (A Level)", "user-defined types, file organisation, hashing, floating point"],
+          ["14-communication-and-internet-technologies.html", "Communication and internet technologies", "protocols, TCP/IP layers, circuit and packet switching, routers"],
+          ["15-hardware-and-virtual-machines.html", "Hardware and virtual machines", "RISC, CISC, parallel computers, virtual machines, logic circuits, K-maps"],
+          ["16-system-software.html", "System software", "operating system, scheduling, paging, compilers, BNF, RPN"],
+          ["17-security.html", "Security", "encryption, keys, SSL/TLS, certificates, digital signatures"],
+          ["18-artificial-intelligence-ai.html", "Artificial Intelligence (AI)", "graphs, Dijkstra, A*, neural networks, machine learning"]
+        ]
+      },
+      {
+        level: "A2", unit: "Paper 4", code: "9618/4", name: "Practical: Further Problem-solving and Programming",
+        pages: [
+          ["19-computational-thinking-and-problem-solving.html", "Computational thinking and problem-solving", "searching, sorting, ADTs, Big O, recursion"],
+          ["20-further-programming.html", "Further programming", "paradigms, OOP, declarative, files, exceptions"]
+        ]
+      }
+    ],
+    // notes:cs:end
+    unitWord: 'Paper',      // its four papers stand where the other subjects have units
+    paperYears: '2017 to 2025',   // the sessions on the past papers page
+    bank: [
+      { name: 'Question bank', units: [
+        ['1', 'Theory Fundamentals', 'AS'],
+        ['2', 'Fundamental Problem-solving and Programming Skills', 'AS'],
+        ['3', 'Advanced Theory', 'A2'],
+        ['4', 'Practical: Further Problem-solving and Programming', 'A2']
       ] }
     ]
   }

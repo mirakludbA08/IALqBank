@@ -17,7 +17,9 @@
     chemistry: { label: 'Chemistry' },
     biology: { label: 'Biology' },
     maths: { label: 'Maths' },
-    it: { label: 'IT' }
+    it: { label: 'IT' },
+    // Cambridge International AS & A Level Computer Science (CAIE 9618, and 9608 before it).
+    cs: { label: 'Computer Science', board: 'Cambridge' }
   };
   const PAGE = 30;
   const params = new URLSearchParams(location.search);
@@ -40,8 +42,11 @@
     if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l); }
     l.href = 'https://ialprep.com/' + path;
   }
-  seo(SUBJECTS[subject].label + ' question bank · Edexcel IAL · IAL Prep',
-    'Edexcel IAL ' + SUBJECTS[subject].label + ' past-paper questions sorted by unit, topic and spec point, with mark-scheme notes and AI practice questions.',
+  // Whose mark schemes these are, for the notes under a mark scheme.
+  const MS_OWNER = SUBJECTS[subject].board || 'Pearson';
+  const MS_LAYOUT = SUBJECTS[subject].board || 'Edexcel';
+  seo(SUBJECTS[subject].label + ' question bank · ' + (SUBJECTS[subject].board || 'Edexcel IAL') + ' · IAL Prep',
+    (SUBJECTS[subject].board || 'Edexcel IAL') + ' ' + SUBJECTS[subject].label + ' past-paper questions sorted by unit, topic and spec point, with mark-scheme notes and AI practice questions.',
     'questions?s=' + subject);
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -166,6 +171,11 @@
     it: {
       1: 'IT systems, networks and data', 2: 'Web development (HTML, CSS, JavaScript)',
       3: 'Data, enabling and emerging technologies', 4: 'Relational database development'
+    },
+    // Computer Science: the four papers stand where the other subjects have units.
+    cs: {
+      1: 'Theory Fundamentals', 2: 'Fundamental Problem-solving and Programming Skills',
+      3: 'Advanced Theory', 4: 'Practical: Further Problem-solving and Programming'
     }
   };
   // Maths paper codes: the two letters after W name the strand (MA Pure, FM Further Pure, ME Mechanics,
@@ -190,6 +200,14 @@
       if (!mu) return { code: code, n: 99, short: code, name: '', level: '', spec: '' };
       return { code: code, n: MATHS_ORDER.indexOf(mu[0]) + 1, short: 'Unit ' + mu[0], label: mu[0], name: mu[1], level: '',
         spec: MATHS_OLD.indexOf(code) >= 0 ? 'previous specification' : 'current specification' };
+    }
+    // A Cambridge Computer Science component: CS9618_12 is syllabus 9618, Paper 1, variant 2.
+    const c = /^CS(9608|9618)_(\d)(\d)$/.exec(code || '');
+    if (c) {
+      const pn = parseInt(c[2], 10);
+      return { code: code, n: pn, short: 'Paper ' + c[2] + c[3], name: (UNIT_NAMES.cs || {})[pn] || '',
+        level: pn <= 2 ? 'International AS Level' : 'International A Level',
+        spec: c[1] === '9618' ? 'current syllabus (9618)' : 'previous syllabus (9608)' };
     }
     const m = /^W(PH|CH|BI|IT)(\d)(\d)$/.exec(code || '');
     if (!m) return { code: code, short: code, name: '', level: '', spec: '' };
@@ -350,6 +368,8 @@
     // --preview puts fresh copies to look at before they are uploaded.
     const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
     const preview = local && /[?&]pdfpreview=1\b/.test(location.search);
+    // A subject kept in the extra bank (readyMade.extra: Computer Science, IT) has its PDFs there too.
+    if (readyMade.extra) return EXTRA + 'bankpdf/' + subject + '/' + encodeURIComponent(f.file) + (f.bytes ? '?v=' + f.bytes : '');
     const drive = !preview && driveHref(readyMade.tag + '/' + f.file);
     if (drive) return drive;
     const base = preview ? 'bank-pdfs-preview/' : (location.hostname === 'ialprep.com' || local ? '/paper-pdf/' : RELEASES);
@@ -465,7 +485,8 @@
     if (/^General/.test(name)) return 'Skills';
     const m = /^Unit (\S+)/.exec(name);
     if (!m) return name;
-    return subject === 'maths' ? m[1] : 'Unit ' + m[1];
+    // Computer Science is sorted by its four papers, not units.
+    return subject === 'maths' ? m[1] : (subject === 'cs' ? 'Paper ' : 'Unit ') + m[1];
   }
   // "Unit 1: Mechanics and Materials".
   function unitTitle(name) {
@@ -522,8 +543,8 @@
     const line = $('#unit-name');
     line.textContent = '';
     if (gridUnit < 0) {
-      line.appendChild(el('b', null, 'All units'));
-      line.appendChild(el('span', null, SUBJECTS[subject].label + ', every unit and topic'));
+      line.appendChild(el('b', null, subject === 'cs' ? 'All papers' : 'All units'));
+      line.appendChild(el('span', null, SUBJECTS[subject].label + (subject === 'cs' ? ', every paper and topic' : ', every unit and topic')));
     } else {
       const u = treeData[gridUnit];
       line.appendChild(el('b', null, unitTitle(u.name)));
@@ -537,7 +558,7 @@
       const mine = data.items.filter((it) => it.path && it.path[0] === u.name && !it.ai && own(it));
       if (mine.length) {
         const info = unitInfo(mine[0].unit);
-        if (info.level) line.appendChild(el('span', null, 'Edexcel ' + info.level + ' ' + SUBJECTS[subject].label));
+        if (info.level) line.appendChild(el('span', null, (SUBJECTS[subject].board || 'Edexcel') + ' ' + info.level + ' ' + SUBJECTS[subject].label));
         line.appendChild(el('span', null, [...new Set(mine.map((it) => it.unit))].sort().join(', ')));
       }
     }
@@ -934,7 +955,7 @@
     [...groups.keys()].sort((a, b) => a - b).forEach((n) => {
       const codes = [...groups.get(n)].sort();
       const u = unitInfo(codes[0]);
-      const o = el('option', null, 'Unit ' + (u.label || n) + ' papers: ' + u.name);
+      const o = el('option', null, subject === 'cs' ? 'Paper ' + n + ': ' + u.name : 'Unit ' + (u.label || n) + ' papers: ' + u.name);
       o.value = codes.join(',');
       us.appendChild(o);
     });
@@ -1668,7 +1689,8 @@
     chemistry: ['Question number', 'Answer', 'Additional guidance', 'Mark'],
     biology: ['Question number', 'Answer', 'Additional guidance', 'Mark'],
     maths: ['Question', 'Scheme', null, 'Marks'],
-    it: ['Question number', 'Answer', 'Additional guidance', 'Mark']
+    it: ['Question number', 'Answer', 'Additional guidance', 'Mark'],
+    cs: ['Question', 'Answer', null, 'Marks']
   };
   let msIndex = {};   // item id -> [top, height, width, header top, header height, whole question, picture number]
 
@@ -1683,6 +1705,8 @@
   const EXTRA = (() => {
     let base = 'https://ialprep-bank.pages.dev/';
     const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    // A local preview (tools/serve.py) reads the extra bank's folder on this computer, at /_xbank/.
+    if (local) base = location.origin + '/_xbank/';
     const m = local && /[?&]xbank=([^&#]+)/.exec(location.search);
     if (m) {
       try {
@@ -1812,7 +1836,7 @@
       d.appendChild(im);
       fig.append(d, zoomButton('Enlarge the mark scheme'));
       box.appendChild(fig);
-      note('Mark scheme written for IAL Prep in the Edexcel layout. It is not a Pearson mark scheme.');
+      note('Mark scheme written for IAL Prep in the ' + MS_LAYOUT + ' layout. It is not a ' + MS_OWNER + ' mark scheme.');
       // Reasons for the wrong options that the picture leaves out.
       const others = it.wrong && wrongBlock(it.wrong);
       if (others) box.appendChild(others);
@@ -1840,8 +1864,8 @@
     };
     if (!c) {
       written(it.ai
-        ? 'Mark scheme written for IAL Prep in the Edexcel layout. It is not a Pearson mark scheme.'
-        : 'The Pearson mark scheme for this paper could not be found, so this one was written for IAL Prep in the Edexcel layout from the question. It is not a Pearson mark scheme.');
+        ? 'Mark scheme written for IAL Prep in the ' + MS_LAYOUT + ' layout. It is not a ' + MS_OWNER + ' mark scheme.'
+        : 'The ' + MS_OWNER + ' mark scheme for this paper could not be found, so this one was written for IAL Prep in the ' + MS_LAYOUT + ' layout from the question. It is not a ' + MS_OWNER + ' mark scheme.');
       return box;
     }
     const url = msSheet(it);
@@ -1867,7 +1891,7 @@
       im.alt = k === slices.length - 1 ? alt : '';
       im.style.top = (-s[0] / s[1] * 100) + '%';
       if (k === slices.length - 1) {
-        im.addEventListener('error', () => written('The Pearson mark scheme picture could not be loaded, so this one was written for IAL Prep in the Edexcel layout from the question. It is not a Pearson mark scheme.'), { once: true });
+        im.addEventListener('error', () => written('The ' + MS_OWNER + ' mark scheme picture could not be loaded, so this one was written for IAL Prep in the ' + MS_LAYOUT + ' layout from the question. It is not a ' + MS_OWNER + ' mark scheme.'), { once: true });
       }
       d.appendChild(im);
       fig.appendChild(d);
@@ -1875,7 +1899,7 @@
     fig.appendChild(zoomButton('Enlarge the mark scheme'));
     box.appendChild(fig);
     addOthers(fig);
-    note('Pearson mark scheme, ' + sessionLabel(it) + (c[5] && it.part ? ' (the whole question is shown)' : '') + '.' + (it.ms ? ' The summary over it is written for IAL Prep.' : ''));
+    note('' + MS_OWNER + ' mark scheme, ' + sessionLabel(it) + (c[5] && it.part ? ' (the whole question is shown)' : '') + '.' + (it.ms ? ' The summary over it is written for IAL Prep.' : ''));
     return box;
   }
 
@@ -3380,6 +3404,8 @@
     const m = it.marks || 0;
     if (!m || it.pred) return 0;
     if (it.ai ? aiParts(it).options.length > 0 : m === 1 && MCQ_HOW.test(it.how || '')) return 0;
+    // Computer Science and IT answers are often code, a table or a diagram: never fewer than four lines.
+    if (subject === 'cs' || subject === 'it') return Math.min(16, Math.max(4, 2 * m));
     return subject === 'maths' ? Math.min(18, Math.max(3, 3 * m)) : Math.min(14, Math.max(2, 2 * m));
   }
   // A dotted line from x0 to x1 at y; mm is pixels per millimetre where it is drawn.
@@ -3449,7 +3475,7 @@
       .catch(() => null)
       .then((json) => {
         paperIndex = new Map();
-        if (json) json.papers.forEach((p) => paperIndex.set(p.id, { tag: json.tag, paper: p }));
+        if (json) json.papers.forEach((p) => paperIndex.set(p.id, { tag: json.tag, base: json.base, paper: p }));
         return paperIndex;
       });
   }
@@ -3915,7 +3941,7 @@
       page.text(heading, { pt: 20, bold: true, color: '#002b80', after: 4 });
       page.text(items.length + (items.length === 1 ? ' question' : ' questions') + ', ' + marks + ' marks · made on IAL Prep, ' + today, { pt: 10, color: '#5b6573', after: 6 });
       if (kind === 'ms') {
-        page.text('For each question: the Pearson mark scheme for its part, cut from the published mark scheme, and for a multiple-choice question why each other option is wrong. Where there is no Pearson mark scheme (the AI practice questions, and papers whose mark scheme could not be found), the mark scheme is written for IAL Prep in the same layout and says so.', { pt: 9.5, color: '#5b6573', after: 6 });
+        page.text('For each question: the ' + MS_OWNER + ' mark scheme for its part, cut from the published mark scheme, and for a multiple-choice question why each other option is wrong. Where there is no ' + MS_OWNER + ' mark scheme (the AI practice questions, and papers whose mark scheme could not be found), the mark scheme is written for IAL Prep in the same layout and says so.', { pt: 9.5, color: '#5b6573', after: 6 });
       }
       page.rule();
 
@@ -4045,12 +4071,12 @@
           // "May", the papers list "Jun".
           const hit = paperIndex && (paperIndex.get(it.paper) || paperIndex.get(it.paper.replace(/_May(\d{4})$/, '_Jun$1')));
           const full = hit && hit.paper.ms
-            ? { t: 'Full mark scheme: ' + paperLabel(it) + ' (' + it.unit + ')', o: { pt: 9.5, color: '#0044cc', url: driveHref(hit.tag + '/' + hit.paper.ms.file) || PAPER_VIEW + hit.tag + '/' + hit.paper.ms.file } }
+            ? { t: 'Full mark scheme: ' + paperLabel(it) + ' (' + it.unit + ')', o: { pt: 9.5, color: '#0044cc', url: hit.base ? hit.base + hit.paper.ms.file : driveHref(hit.tag + '/' + hit.paper.ms.file) || PAPER_VIEW + hit.tag + '/' + hit.paper.ms.file } }
             : it.msf ? { t: 'Full mark scheme: ' + it.msf.split('/').pop(), o: { pt: 9.5, color: '#5b6573' } } : null;
           if (pic) {
             // The heading, the mark scheme and the lines under it (whose it is, the link to the whole
             // one) stay together, with a little white between the picture's border and those lines.
-            const cap = real ? 'Pearson mark scheme, ' + sessionLabel(it) : 'Written for IAL Prep in the Edexcel layout. Not a Pearson mark scheme.';
+            const cap = real ? '' + MS_OWNER + ' mark scheme, ' + sessionLabel(it) : 'Written for IAL Prep in the ' + MS_LAYOUT + ' layout. Not a ' + MS_OWNER + ' mark scheme.';
             const capO = { pt: 8.5, color: '#5b6573', after: 2 };
             const capH = Math.round(5 * DPI / 72) + page.measure(cap, capO) + (full ? page.measure(full.t, full.o) : 0);
             page.need(page.room(page.measure(head, title) + page.measure(sub, meta), pic, false, capH));
@@ -4070,8 +4096,8 @@
             page.text(sub, meta);
             page.table(msModel(it), MS_COLS[subject]);
             page.text(it.ai
-              ? 'Written for IAL Prep in the Edexcel layout. Not a Pearson mark scheme.'
-              : 'The Pearson mark scheme for this paper could not be found: this one was written for IAL Prep from the question, in the Edexcel layout. Not a Pearson mark scheme.', { pt: 8.5, color: '#5b6573', after: 2 });
+              ? 'Written for IAL Prep in the ' + MS_LAYOUT + ' layout. Not a ' + MS_OWNER + ' mark scheme.'
+              : 'The ' + MS_OWNER + ' mark scheme for this paper could not be found: this one was written for IAL Prep from the question, in the ' + MS_LAYOUT + ' layout. Not a ' + MS_OWNER + ' mark scheme.', { pt: 8.5, color: '#5b6573', after: 2 });
           }
           if (full) page.text(full.t, full.o);
           // Why each other option is wrong, as on the page. An AI question written out in a table
@@ -4098,9 +4124,11 @@
   window.IALQB_BANK = {
     ids: () => data.items.map((it) => ({ id: it.id, path: itemPath(it), ai: !!it.ai, six: isSixer(it) })),
     // lines: give the questions PDF lines to write on, as "Download QP" does.
-    pdf: async (kind, ids, heading, group, lines) => {
+    // quality: the JPEG quality of each page (0.62 unless given; the builder lowers it for a PDF
+    // that would be too big for where it is kept).
+    pdf: async (kind, ids, heading, group, lines, quality) => {
       const items = sorted(ids.map((id) => byId.get(id)).filter(Boolean));
-      const doc = await buildPdf(kind, items, { heading: heading, quality: 0.62, dpi: 125, group: group || null, lines: kind === 'qp' && !!lines });
+      const doc = await buildPdf(kind, items, { heading: heading, quality: quality || 0.62, dpi: 125, group: group || null, lines: kind === 'qp' && !!lines });
       return doc.output('datauristring');
     }
   };

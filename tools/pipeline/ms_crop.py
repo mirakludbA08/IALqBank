@@ -23,8 +23,8 @@ MAX_SCALE = 3.0
 MIN_SCALE = 1.0
 
 
-def open_ms(path, strict=False):
-    idx = mi.index_ms(path, strict=strict)
+def open_ms(path, strict=False, max_q=None):
+    idx = mi.index_ms(path, strict=strict, max_q=max_q)
     idx["doc"] = fitz.open(path)
     idx["pg"] = [mi.Page(p) for p in idx["doc"]] if not idx.get("scanned") else []
     return idx

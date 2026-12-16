@@ -1,0 +1,135 @@
+<h2 class="section-title" id="sp-9-1"><span class="spec-badge"><small>Spec</small>9.1</span>Document Object Model</h2>
+
+<div class="callout spec"><p>You need to understand how the <strong>Document Object Model (DOM)</strong> lets JavaScript reach the content of a web page while it is open in the browser window, and change it.</p></div>
+
+<ul class="key-concepts">
+<li>The DOM is the browser's model of the page: every element, attribute and piece of text is an <strong>object</strong> in a tree.</li>
+<li>JavaScript reaches the page through the <code>document</code> object.</li>
+<li>You <strong>select</strong> an element first, then <strong>read or change</strong> it.</li>
+<li>Changes happen live, without reloading the page.</li>
+<li>The DOM is language neutral: other languages can use it too.</li>
+</ul>
+
+<h3 class="sub-title">What the DOM is</h3>
+<p class="explanation">When a browser loads an HTML file, it builds a <strong>Document Object Model (DOM)</strong>. This is a map of the page made of objects. JavaScript cannot see your HTML text. It sees this map.</p>
+<p class="explanation">The map is a <strong>tree</strong>. Each tag is a <strong>node</strong>. A node inside another node is its <strong>child</strong>. The text inside a tag is also a node.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="DOM tree: document, html, head and body, then title, h1 and p">
+<defs><marker id="arr-9-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="290" y="10" width="140" height="36" rx="6"/>
+<text class="dg-text dg-bold" x="360" y="34" text-anchor="middle">document</text>
+<line class="dg-line" x1="360" y1="46" x2="360" y2="70" marker-end="url(#arr-9-1-a)"/>
+<rect class="dg-box" x="310" y="72" width="100" height="36" rx="6"/>
+<text class="dg-text" x="360" y="96" text-anchor="middle">html</text>
+<line class="dg-line" x1="340" y1="108" x2="190" y2="140" marker-end="url(#arr-9-1-a)"/>
+<line class="dg-line" x1="380" y1="108" x2="520" y2="140" marker-end="url(#arr-9-1-a)"/>
+<rect class="dg-box" x="140" y="142" width="100" height="36" rx="6"/>
+<text class="dg-text" x="190" y="166" text-anchor="middle">head</text>
+<rect class="dg-box" x="470" y="142" width="100" height="36" rx="6"/>
+<text class="dg-text" x="520" y="166" text-anchor="middle">body</text>
+<line class="dg-line" x1="190" y1="178" x2="190" y2="204" marker-end="url(#arr-9-1-a)"/>
+<rect class="dg-box" x="140" y="206" width="100" height="36" rx="6"/>
+<text class="dg-text" x="190" y="230" text-anchor="middle">title</text>
+<line class="dg-line" x1="500" y1="178" x2="440" y2="204" marker-end="url(#arr-9-1-a)"/>
+<line class="dg-line" x1="540" y1="178" x2="600" y2="204" marker-end="url(#arr-9-1-a)"/>
+<rect class="dg-box" x="390" y="206" width="100" height="36" rx="6"/>
+<text class="dg-text" x="440" y="230" text-anchor="middle">h1</text>
+<rect class="dg-box" x="550" y="206" width="100" height="36" rx="6"/>
+<text class="dg-text" x="600" y="230" text-anchor="middle">p</text>
+</svg>
+<figcaption>A small page as a DOM tree. Every box is an object that JavaScript can select.</figcaption></figure>
+
+<h3 class="sub-title">Features of the DOM</h3>
+<ul>
+<li>It turns the page into <strong>objects</strong> and gives JavaScript an <strong>API</strong> (a set of properties and methods) to use them.</li>
+<li>JavaScript can <strong>change the appearance</strong> of the page and call the objects' methods.</li>
+<li>Each object is a <strong>self-contained bundle of data</strong> (properties) and actions (methods).</li>
+<li>It is <strong>language neutral</strong>: it is not part of JavaScript, so other languages can use it.</li>
+<li>It gives a <strong>map of the page</strong> that JavaScript can read.</li>
+</ul>
+<div class="callout ms"><p>When asked for two features of the DOM other than "a map of the page that JavaScript can read", marks went for: it turns the page into an object or gives an API; it lets JavaScript change appearance or reach methods; objects are self-contained bundles of data; it is language neutral. "It changes content" on its own was not enough.</p></div>
+
+<h3 class="sub-title">Accessing content: selecting elements</h3>
+<p class="explanation">The <code>document</code> object is the top of the tree. Its methods find elements. Each returns an object (or a list of objects).</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Finds</th></tr></thead><tbody>
+<tr><td><code>document.getElementById("menu")</code></td><td>the one element with <code>id="menu"</code></td></tr>
+<tr><td><code>document.getElementsByClassName("note")</code></td><td>a list of elements with that class</td></tr>
+<tr><td><code>document.getElementsByTagName("p")</code></td><td>a list of all <code>&lt;p&gt;</code> elements</td></tr>
+<tr><td><code>document.querySelector("#menu li")</code></td><td>the first element matching a CSS selector</td></tr>
+<tr><td><code>document.querySelectorAll(".note")</code></td><td>a list of all elements matching a CSS selector</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Updating content</h3>
+<p class="explanation">Once you hold an element, you change it by setting its properties.</p>
+<div class="table-wrap"><table><thead><tr><th>Property or method</th><th>Does</th></tr></thead><tbody>
+<tr><td><code>element.innerHTML</code></td><td>reads or sets the HTML inside the element</td></tr>
+<tr><td><code>element.textContent</code></td><td>reads or sets the plain text inside the element</td></tr>
+<tr><td><code>element.value</code></td><td>reads or sets what is in a form field</td></tr>
+<tr><td><code>element.style.color</code></td><td>sets one CSS property (written in camelCase, such as <code>backgroundColor</code>)</td></tr>
+<tr><td><code>element.src</code></td><td>sets the file an image uses</td></tr>
+<tr><td><code>element.setAttribute("alt", "A cat")</code></td><td>sets any attribute</td></tr>
+<tr><td><code>element.classList.add("hidden")</code></td><td>adds a CSS class (also <code>remove</code> and <code>toggle</code>)</td></tr>
+</tbody></table></div>
+
+<div class="runner" data-lang="web" data-title="Select an element and change it"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;body&gt;
+&lt;h1 id="title"&gt;Hello&lt;/h1&gt;
+&lt;img id="pic" src="" alt="" width="60"&gt;
+&lt;p&gt;&lt;button onclick="change()"&gt;Change the page&lt;/button&gt;&lt;/p&gt;
+&lt;script&gt;
+function change() {
+  var h = document.getElementById("title");   // select
+  h.textContent = "Changed by JavaScript";    // update text
+  h.style.color = "crimson";                  // update style
+  document.getElementById("pic").alt = "New alt text";
+}
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<div class="callout tip"><p>The pattern is always: <strong>select, then change</strong>. If the code does nothing, check the id in <code>getElementById</code> matches the HTML exactly, including capital letters.</p></div>
+
+<h3 class="sub-title">Worked example: enlarging a picture</h3>
+<p class="explanation">A past practical asked for clicking a small image to show a large version in the same window. The idea: the small image calls a function, and the function sets the source of a big image to the clicked one.</p>
+<div class="derive" data-title="Click a thumbnail to enlarge it">
+<div class="step"><p>Task: clicking a small picture shows a large version, staying on the same page.</p></div>
+<div class="step"><p>HTML: a big image with an id, and small images that pass themselves to a function.</p><pre class="code" data-lang="html"><code>&lt;img id="big" src="" alt="Large view"&gt;
+&lt;img src="cat.jpg" onclick="enlargeImage(this)"&gt;</code></pre></div>
+<div class="step"><p>JavaScript: copy the clicked image's source into the big image.</p><pre class="code" data-lang="js"><code>function enlargeImage(small) {
+  document.getElementById("big").src = small.src;
+}</code></pre><p class="why"><code>this</code> is the element that was clicked. Setting <code>src</code> on <code>big</code> changes only the large picture, so it is not skewed or moved, and the user stays on the page.</p></div>
+</div>
+<div class="callout ms"><p>For the enlarge-image practical the marks were for: the clicked picture is the one enlarged, it is not skewed, the user stays on the original page, and everything works through the <code>enlargeImage()</code> function.</p></div>
+
+<h3 class="sub-title">Changing the structure</h3>
+<p class="explanation">You can also add and remove nodes while the page is open.</p>
+<div class="runner" data-lang="web" data-title="Add and remove list items"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;body&gt;
+&lt;ul id="list"&gt;&lt;li&gt;First&lt;/li&gt;&lt;/ul&gt;
+&lt;button onclick="addItem()"&gt;Add&lt;/button&gt;
+&lt;button onclick="removeItem()"&gt;Remove last&lt;/button&gt;
+&lt;script&gt;
+function addItem() {
+  var li = document.createElement("li");      // make a node
+  li.textContent = "New item";
+  document.getElementById("list").appendChild(li);  // put it in the tree
+}
+function removeItem() {
+  var list = document.getElementById("list");
+  if (list.lastElementChild) {
+    list.removeChild(list.lastElementChild);
+  }
+}
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<div class="callout warn"><p><code>getElementsByClassName</code> and <code>querySelectorAll</code> return a <strong>list</strong>. You cannot write <code>.style</code> on the list. Pick one item with <code>[0]</code> or loop through it.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">What is the DOM?</p><div class="mcq-options"><button data-why="The DOM is not a language. It is a model of the page that JavaScript uses.">A programming language for web pages</button><button data-correct>A tree of objects that represents the page in the browser</button><button data-why="CSS styles the page. The DOM is the structure JavaScript works on.">A file that stores CSS rules</button><button data-why="The DOM is held by the browser, not on a server database.">A database on the web server</button></div><p class="mcq-why">The browser builds the DOM from the HTML and JavaScript uses it to read and change the page.</p></div>
+<div class="mcq"><p class="mcq-q">Which line sets the text of the element with id "msg"?</p><div class="mcq-options"><button data-why="getElementsByID is not a method and the name has a capital error; also the method returns the element, not text.">document.getElementsByID("msg") = "Hi";</button><button data-why="There is no msg object at the top level of the page.">msg.text = "Hi";</button><button data-correct>document.getElementById("msg").textContent = "Hi";</button><button data-why="getElementById needs the id as a string and does not take a value this way.">document.getElementById("msg", "Hi");</button></div><p class="mcq-why">Select with <code>getElementById</code>, then set a property.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a correct feature of the DOM?</p><div class="mcq-options"><button data-why="That would reload the page. The DOM changes it live.">It needs the page to reload after each change</button><button data-why="The DOM is language neutral, not only for JavaScript.">It can only be used by JavaScript</button><button data-correct>It gives the page as objects with an API</button><button data-why="It does not store user passwords.">It stores user passwords</button></div><p class="mcq-why">Turning the page into objects with properties and methods is the key feature.</p></div>
+<div class="mcq"><p class="mcq-q">Why does <code>document.getElementsByClassName("note").style.color = "red"</code> fail?</p><div class="mcq-options"><button data-why="Colour is a valid style property.">Red is not a colour</button><button data-why="The method name is correct.">getElementsByClassName does not exist</button><button data-why="Class names can be any text.">Class names cannot be strings</button><button data-correct>It returns a list, so you must choose an item first</button></div><p class="mcq-why">Use <code>[0]</code> or a loop to reach each element in the list.</p></div>
+
+<!-- coverage: "understand how the DOM allows JavaScript to access and update the content of a web page while it is in the browser window" -> What the DOM is; Accessing content; Updating content; Changing the structure (h3) -->
+<!-- coverage: past-paper features of the DOM (object, API, language neutral) -> Features of the DOM (h3) -->

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System software · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/05-system-software">
+<meta name="description" content="Cambridge 9618 AS Level Computer Science notes on operating systems, utility software, program libraries, translators and IDE features.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="System software · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Cambridge 9618 AS Level Computer Science notes on operating systems, utility software, program libraries, translators and IDE features.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/05-system-software">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">System software</h1>
+<p class="IntroductionText">System software is the software that runs the computer and helps people write and run other programs. This section covers the operating system and its utilities, program libraries, and the translators (assembler, compiler, interpreter) that turn code into machine code. It also covers the features of an IDE. These ideas are examined mainly in Paper 1 (Theory Fundamentals), and often in the context of writing and testing a program.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-5-1"><span class="spec-badge"><small>Spec</small>5.1</span>Operating systems</h2>
+
+<div class="callout spec"><ul>
+<li>Explain why a computer needs an operating system.</li>
+<li>Explain the key tasks the OS manages: memory, files, security, hardware (input, output, peripherals) and processes.</li>
+<li>Know why utility software comes with an OS: disk formatter, virus checker, defragmenter, disk contents analysis and repair, file compression, back-up.</li>
+<li>Understand program libraries, and the benefits of library files, including Dynamic Link Library (DLL) files.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>The <strong>operating system (OS)</strong> hides the hardware, gives the user an interface and provides a platform for other software to run.</li>
+<li>The five key management tasks are memory, file, security, hardware (device) and process management.</li>
+<li><strong>Utility software</strong> helps set up, maintain, analyse and optimise the computer. It is not part of the core OS, but it usually comes with it.</li>
+<li>A <strong>program library</strong> holds pre-written, tested routines that a programmer calls instead of writing them again.</li>
+<li>A <strong>DLL</strong> is a library file kept separate from the program and loaded when needed. Several programs can share it.</li>
+</ul>
+
+<h3 class="sub-title">Why a computer needs an operating system</h3>
+<p class="explanation">Without an OS, every program would have to control the hardware directly. That is slow to write and very hard to get right. The OS sits between the hardware and the user and between the hardware and the programs.</p>
+<ul>
+<li>It <strong>hides the complexity of the hardware</strong>. A program asks to save a file and does not need to know how the disk works.</li>
+<li>It provides a <strong>platform</strong> on which application software runs.</li>
+<li>It provides a <strong>user interface</strong> (a GUI or a command line interface, CLI) so people can use the computer.</li>
+<li>It manages the computer's resources and lets several programs share them.</li>
+</ul>
+<div class="callout ms"><p>For "state one purpose of the OS" the marks are for: hiding hardware complexity, providing a platform for software, or providing a user interface. For "describe the purpose" (5 marks) name each task (user interface, memory, file, I/O and peripheral, process management) and add an explanation to each.</p></div>
+
+<h3 class="sub-title">Memory management</h3>
+<p class="explanation">The OS decides what is held in main memory (RAM) and where.</p>
+<ul>
+<li>It <strong>allocates RAM in blocks</strong> to programs as they need it (dynamic allocation), and takes the blocks back when a program has finished.</li>
+<li>It makes sure programs <strong>do not overwrite each other</strong>.</li>
+<li>It lets several programs be in memory at once, so <strong>multi-tasking</strong> is possible.</li>
+<li>When RAM is too small, it uses <strong>virtual memory</strong>. Parts of programs are swapped between RAM and the disk. Memory is divided into <strong>pages</strong> (equal size) or <strong>segments</strong> (different sizes).</li>
+</ul>
+
+<h3 class="sub-title">File management</h3>
+<ul>
+<li>It divides storage into <strong>allocation units</strong> and gives space to files.</li>
+<li>It keeps <strong>directory (folder) structures</strong> so files can be found, and a file system such as FAT or NTFS.</li>
+<li>It controls <strong>file names</strong> and <strong>access rights</strong> (who may read, write or share a file).</li>
+<li>It carries out <strong>file operations</strong>: open, close, read, write, copy, move, delete, rename.</li>
+</ul>
+
+<h3 class="sub-title">Security management</h3>
+<ul>
+<li>It <strong>validates users</strong> with a user name and password (or other methods) and gives each user the right level of access.</li>
+<li>It protects files and data from unauthorised access, and stops one process interfering with another.</li>
+<li>It can include firewall and anti-malware support, and keeps records (logs) of use.</li>
+</ul>
+
+<h3 class="sub-title">Hardware management (input, output and peripherals)</h3>
+<p class="explanation">A <strong>device driver</strong> is a small program that lets the OS talk to one particular device. The OS manages peripherals as follows.</p>
+<ul>
+<li>It installs and uses <strong>device drivers</strong> so new devices can be connected.</li>
+<li>It <strong>sends data to and receives data from</strong> devices, and sends control signals.</li>
+<li>It uses <strong>buffers</strong> and queues to cope with devices that work at different speeds (for example a fast CPU and a slow printer).</li>
+<li>It handles <strong>interrupts</strong> from devices, for example a key press or a printer that is out of paper.</li>
+<li>It allocates devices to processes and keeps track of device status.</li>
+</ul>
+<div class="callout warn"><p>The OS also does error detection and recovery (interrupts, run-time errors, hardware faults, restore points). Mark schemes accept it as "another key task", but "device management" and "error management" were not accepted as answers when the question asked for tasks other than those.</p></div>
+
+<h3 class="sub-title">Process management</h3>
+<p class="explanation">A <strong>process</strong> is a program that is being run. The CPU can run only one instruction at a time, so the OS shares the processor between processes.</p>
+<ul>
+<li><strong>Scheduling</strong>: decides which process runs next, using a queue and priorities.</li>
+<li><strong>Multi-tasking</strong>: processes are paused and switched quickly, so they appear to run at once.</li>
+<li>It gives each process <strong>fair access</strong> to the processor and other resources.</li>
+<li>It handles <strong>interrupts</strong> that need the processor's attention.</li>
+<li>It allocates resources (memory, devices) and lets processes <strong>share data</strong> while <strong>preventing interference</strong>.</li>
+</ul>
+<div class="callout ms"><p>For "explain how memory management and process management support multi-tasking": memory management holds several programs in RAM without overwriting and decides what is in RAM. Process management pauses and switches processes, schedules the next one and shares the processor.</p></div>
+
+<h3 class="sub-title">Utility software</h3>
+<p class="explanation"><strong>Utility software</strong> helps to set up, configure, analyse, optimise and maintain the computer. It is needed because the OS alone does not keep disks tidy, safe and free of malware.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Utility</th><th>What it does and why it is needed</th></tr></thead>
+<tbody>
+<tr><td>Disk formatter</td><td>Prepares a disk for use. It creates the file system and allocation table, divides the disk into tracks and sectors, and can check for errors. A new disk needs it before files can be stored.</td></tr>
+<tr><td>Virus checker</td><td>Scans files for malware, then quarantines or deletes it. It runs on a schedule and needs its virus definitions updated.</td></tr>
+<tr><td>Defragmentation software</td><td>Over time a file is split into pieces in different places (fragmented). Defragmentation rearranges them so each file is in contiguous sectors. Access is faster because the read head moves less.</td></tr>
+<tr><td>Disk contents analysis and disk repair</td><td>Analysis shows what uses the space and finds errors. Repair checks for errors and bad sectors, fixes them, may recover data or rebuild a directory, and marks bad sectors so they are not used again.</td></tr>
+<tr><td>File compression</td><td>Makes files smaller. This saves storage space and makes files faster to download or send.</td></tr>
+<tr><td>Back-up software</td><td>Copies files to another place, often automatically at regular intervals, so lost or damaged data can be restored. Copies can be kept off site.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Typical matching and "explain why" questions: formatter initialises a disk; defragmenter makes files contiguous for faster access; back-up copies data for recovery; disk repair finds bad sectors so they are no longer used; analysis finds errors and repair fixes them. Give the utility (1 mark) and its function and benefit (2 marks).</p></div>
+
+<h3 class="sub-title">Program libraries</h3>
+<p class="explanation">A <strong>program library</strong> is a collection of pre-written, tested routines (subroutines) that can be used by other programs. The programmer imports or references the library and calls its routines in their own program. Software under development is often built from existing library code, for example maths, graphics or sorting routines.</p>
+<p>Benefits to the developer:</p>
+<ul>
+<li>It <strong>saves development time</strong>, because the code is already written.</li>
+<li>The code is <strong>already tested</strong>, so it is more reliable and needs less testing.</li>
+<li>It gives access to <strong>complex routines</strong> that the programmer could not easily write.</li>
+<li>It uses the <strong>expertise of others</strong>, and routines can be reused by a whole team.</li>
+<li>The program is shorter and <strong>easier to read</strong>.</li>
+</ul>
+
+<h3 class="sub-title">Dynamic Link Library (DLL) files</h3>
+<p class="explanation">A <strong>DLL file</strong> is a library of compiled code that is kept separate from the program. It is loaded into memory <strong>when the program runs</strong> and needs it, and it can be shared by several programs.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefit of a DLL</th><th>Explanation</th></tr></thead>
+<tbody>
+<tr><td>Less memory</td><td>It is loaded only when needed, and one copy can serve several programs.</td></tr>
+<tr><td>Smaller executable file</td><td>The library code is not copied into the program.</td></tr>
+<tr><td>No recompiling</td><td>If the DLL is updated, the main program does not need to be recompiled.</td></tr>
+<tr><td>Independent maintenance</td><td>The DLL is updated separately, and every program that uses it gets the update.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>A DLL has a drawback. If the DLL file is missing, corrupted or changed outside the program, the program may fail to run. A question about a game asked for this as a reason not to use DLLs.</p></div>
+<div class="callout tip"><p>Always add an expansion to a benefit. "Saves time" earns the mark only if you also say that the code is already written and tested.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which task is carried out by defragmentation software?</p><div class="mcq-options"><button data-why="That is back-up software.">Copying files so they can be restored</button><button data-correct>Rearranging the parts of files so each file is stored together</button><button data-why="That is a virus checker.">Scanning files for malware</button><button data-why="That is a disk formatter.">Creating the file system on a new disk</button></div><p class="mcq-why">Making files contiguous means the read head moves less, so access is faster.</p></div>
+<div class="mcq"><p class="mcq-q">A printer is slower than the CPU. Which part of hardware management copes with this?</p><div class="mcq-options"><button data-why="Drivers let the OS talk to the device but do not cope with the speed difference.">Device driver</button><button data-why="Virtual memory deals with RAM, not device speeds.">Virtual memory</button><button data-correct>Buffer</button><button data-why="Access rights decide who may use files, not how fast data flows.">Access rights</button></div><p class="mcq-why">A buffer holds data temporarily so the CPU can carry on while the slow device catches up.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a benefit of using a DLL file?</p><div class="mcq-options"><button data-why="A missing DLL can stop the program, so it is not guaranteed.">The program can never fail</button><button data-why="The library code is not in the executable, so it is smaller, not larger.">The executable file is larger</button><button data-why="This is the opposite of the truth. A DLL update does not need the program to be recompiled.">The program must be recompiled after every DLL update</button><button data-correct>The DLL can be updated without recompiling the program</button></div><p class="mcq-why">The DLL is separate, so it can be replaced and every program that uses it gets the update.</p></div>
+<div class="mcq"><p class="mcq-q">Which OS task makes sure several programs in RAM do not overwrite each other?</p><div class="mcq-options"><button data-correct>Memory management</button><button data-why="File management deals with storage on disk.">File management</button><button data-why="Security management validates users and controls access.">Security management</button><button data-why="Hardware management handles devices and drivers.">Hardware management</button></div><p class="mcq-why">Memory management allocates separate blocks of RAM to each program.</p></div>
+
+<h2 class="section-title" id="sp-5-2"><span class="spec-badge"><small>Spec</small>5.2</span>Language translators</h2>
+
+<div class="callout spec"><ul>
+<li>Know why assemblers, compilers and interpreters are needed.</li>
+<li>Explain the benefits and drawbacks of a compiler and of an interpreter, and justify when each is used.</li>
+<li>Know that some languages are partly compiled and partly interpreted, such as Java.</li>
+<li>Describe the features of an IDE for coding, initial error detection, presentation and debugging.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A processor runs only <strong>machine code</strong>. A <strong>translator</strong> converts a program written in another language into machine code.</li>
+<li>An <strong>assembler</strong> translates assembly language. A <strong>compiler</strong> translates a whole high-level program. An <strong>interpreter</strong> translates and runs it one line at a time.</li>
+<li>Interpreters suit writing and debugging. Compilers suit the finished program.</li>
+<li>Java is partly compiled (to bytecode) and partly interpreted.</li>
+<li>An IDE has tools for coding, error detection, presentation and debugging.</li>
+</ul>
+
+<h3 class="sub-title">Why translators are needed</h3>
+<p class="explanation">The CPU understands only <strong>machine code</strong> (binary instructions). Programmers write <strong>source code</strong> in assembly language or in a high-level language, because these are much easier to read and write. A translator converts the source code into machine code.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Translator</th><th>Translates</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Assembler</td><td>Assembly language program</td><td>Each assembly instruction is converted into one machine code instruction.</td></tr>
+<tr><td>Compiler</td><td>High-level language program</td><td>The whole program is translated at once into an executable (object code) file. An error report is produced at the end.</td></tr>
+<tr><td>Interpreter</td><td>High-level language program</td><td>Reads, translates and executes one statement at a time. No translated file is produced. It stops at the first error and reports it.</td></tr>
+</tbody></table></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-label="A compiler turns source code into an executable file that runs later. An interpreter translates and runs source code line by line.">
+<defs><marker id="arr-5-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-bold dg-text" x="30" y="30" text-anchor="start">Compiler</text>
+<rect class="dg-fill" x="30" y="45" width="150" height="50" rx="6"/>
+<text class="dg-text" x="105" y="75" text-anchor="middle">Source code</text>
+<line class="dg-line" x1="180" y1="70" x2="260" y2="70" marker-end="url(#arr-5-2-a)"/>
+<rect class="dg-accent" x="260" y="45" width="140" height="50" rx="6"/>
+<text class="dg-text" x="330" y="75" text-anchor="middle">Compiler</text>
+<line class="dg-line" x1="400" y1="70" x2="480" y2="70" marker-end="url(#arr-5-2-a)"/>
+<rect class="dg-fill" x="480" y="45" width="190" height="50" rx="6"/>
+<text class="dg-text" x="575" y="75" text-anchor="middle">Executable file</text>
+<text class="dg-small dg-text" x="575" y="125" text-anchor="middle">Run later, many times, no compiler needed</text>
+<line class="dg-dash" x1="30" y1="150" x2="690" y2="150"/>
+<text class="dg-bold dg-text" x="30" y="185" text-anchor="start">Interpreter</text>
+<rect class="dg-fill" x="30" y="200" width="150" height="50" rx="6"/>
+<text class="dg-text" x="105" y="230" text-anchor="middle">Source code</text>
+<line class="dg-line" x1="180" y1="225" x2="260" y2="225" marker-end="url(#arr-5-2-a)"/>
+<rect class="dg-accent" x="260" y="200" width="140" height="50" rx="6"/>
+<text class="dg-text" x="330" y="230" text-anchor="middle">Interpreter</text>
+<line class="dg-line" x1="400" y1="225" x2="480" y2="225" marker-end="url(#arr-5-2-a)"/>
+<rect class="dg-fill" x="480" y="200" width="190" height="50" rx="6"/>
+<text class="dg-text" x="575" y="230" text-anchor="middle">Runs line by line</text>
+<text class="dg-small dg-text" x="575" y="280" text-anchor="middle">Needs the interpreter every time</text>
+</svg>
+<figcaption>A compiler produces a file that runs on its own. An interpreter translates and runs each time.</figcaption></figure>
+
+<h3 class="sub-title">Compiler or interpreter: benefits and drawbacks</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Compiler</th><th>Interpreter</th></tr></thead>
+<tbody>
+<tr><td>Benefits</td><td>Makes an executable file that can be run again without recompiling. The source code can be kept hidden, so it cannot be copied or edited. Users do not need the compiler. Runs faster, because it is already translated. Shows many errors in one report.</td><td>Easier to debug: it stops at an error, so the programmer fixes it and sees the result at once. A partly written program can be run and tested. Changes can be tried straight away.</td></tr>
+<tr><td>Drawbacks</td><td>Will not produce an executable if there are errors. The whole program must be recompiled after every change, which is slow for large programs. Cannot test part of a program. One error can cause false extra errors.</td><td>Slower to run, because every line is translated each time. The source code must be supplied and the user needs the interpreter. Only one error is shown at a time.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Justifying the use of each</h3>
+<ul>
+<li><strong>While writing and debugging</strong>, use an interpreter. The programmer can test incomplete code, find the error as the run stops, correct it and see the change at once.</li>
+<li><strong>For the finished program</strong>, use a compiler. It gives an executable file that can be tested again and again without recompiling, distributed without the source code, and used by people who have no translator.</li>
+</ul>
+<div class="callout ms"><p>"Explain why a programmer uses an interpreter while writing code (2) and a compiler once complete (3)". Interpreter: test partial code, debug in real time, see changes immediately. Compiler: executable so code is protected, no translator needed, runs on the user's computer repeatedly without re-translation. Questions that say "justify" give no mark for just naming the translator.</p></div>
+<div class="callout example"><p>A bought game runs without a compiler or interpreter because it was compiled into a machine code executable before sale. The source code was not supplied, so no translation is needed.</p></div>
+<div class="callout warn"><p>A compiler reports only syntax errors (broken language rules). If the program runs but gives a wrong answer, that is a logic error. The compiler cannot find it. Use the IDE debugging tools.</p></div>
+
+<h3 class="sub-title">Partly compiled and partly interpreted languages</h3>
+<p class="explanation">Some high-level languages use both. <strong>Java</strong> is compiled into <strong>bytecode</strong>, a form between source code and machine code. A program called a virtual machine then interprets the bytecode as it runs.</p>
+<ul>
+<li>The same bytecode runs on different platforms, because each platform has its own interpreter. This makes the program <strong>portable</strong>.</li>
+<li>No recompiling is needed for each type of computer.</li>
+<li>Code can be optimised for the CPU at run time.</li>
+</ul>
+
+<h3 class="sub-title">Features of an IDE</h3>
+<p class="explanation">An <strong>Integrated Development Environment (IDE)</strong> combines an editor, translator and debugging tools in one program.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Purpose</th><th>Feature</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Coding</td><td>Context-sensitive prompts</td><td>As you type, the IDE offers keywords or identifiers that fit the position of the cursor (auto-complete).</td></tr>
+<tr><td>Initial error detection</td><td>Dynamic syntax checks</td><td>Syntax errors are highlighted as you type, before you run the program. Some IDEs also check types and flag undeclared or unused variables.</td></tr>
+<tr><td>Presentation</td><td>Prettyprint</td><td>Colours keywords and sets out the code with indentation so it is easier to read.</td></tr>
+<tr><td>Presentation</td><td>Expand and collapse code blocks</td><td>Hides or shows a procedure, loop or selection so you can focus on the part you need.</td></tr>
+<tr><td>Debugging</td><td>Single stepping</td><td>Runs the program one statement at a time so you see the effect of each.</td></tr>
+<tr><td>Debugging</td><td>Breakpoints</td><td>Marks a statement where the program will stop, so you can examine it.</td></tr>
+<tr><td>Debugging</td><td>Variables and expressions, report window</td><td>A watch window shows the current values of chosen variables and expressions as the program runs. The report window shows the results of the run.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>To find an error in a function that returns a wrong value: set a breakpoint at the start of the function, single step line by line, and watch the variables in the watch window until a value is wrong.</p></div>
+<div class="callout ms"><p>Mark schemes give 1 mark for naming the feature and 1 for describing how it helps. Do not give a debugging feature when asked for a presentation or coding feature. Prompts: options shown as code is written. Single stepping: one line at a time. Breakpoint: stops at a chosen line.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which translator converts assembly language into machine code?</p><div class="mcq-options"><button data-why="A compiler translates a high-level language.">Compiler</button><button data-correct>Assembler</button><button data-why="An interpreter translates a high-level language and runs it line by line.">Interpreter</button><button data-why="A debugger finds errors but does not translate.">Debugger</button></div><p class="mcq-why">An assembler converts each assembly instruction into a machine code instruction.</p></div>
+<div class="mcq"><p class="mcq-q">Why is an interpreter useful while a program is still being written?</p><div class="mcq-options"><button data-why="Interpreted programs usually run slower than compiled ones.">It makes the program run faster</button><button data-why="That is a benefit of a compiler.">It produces an executable file</button><button data-correct>It can run part of the program and stops at an error so it can be fixed</button><button data-why="The source code is still needed with an interpreter.">It hides the source code</button></div><p class="mcq-why">The programmer can test incomplete code and see the effect of changes immediately.</p></div>
+<div class="mcq"><p class="mcq-q">A programmer wants the program to stop at a chosen line. Which IDE feature should be used?</p><div class="mcq-options"><button data-why="Single stepping runs one line at a time but does not choose where to stop.">Single stepping</button><button data-why="Prettyprint only changes how the code looks.">Prettyprint</button><button data-why="Prompts suggest code as you type.">Context-sensitive prompts</button><button data-correct>Breakpoint</button></div><p class="mcq-why">A breakpoint pauses the program so variables can be inspected.</p></div>
+<div class="mcq"><p class="mcq-q">Why is Java code partly compiled and partly interpreted?</p><div class="mcq-options"><button data-correct>The bytecode can run on any platform that has an interpreter</button><button data-why="The source code is compiled, so it is not interpreted from the source.">It avoids using any translator</button><button data-why="Bytecode is not machine code for one CPU.">It is only for one type of CPU</button><button data-why="Interpreting is usually slower, not faster.">It always runs faster than compiled code</button></div><p class="mcq-why">This makes Java portable across platforms.</p></div>
+</div>
+</main>
+</body>
+</html>

@@ -37,8 +37,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ms_crop as mc  # noqa: E402
 
 SITE = os.environ.get("IALQ_SITE", r"D:\IALqBank")
-RELEASE = r"D:\IALqBank_D\_release"
-RAW = r"D:\IAL-drive-papers\bank"
+# IALQ_RELEASE and IALQ_BANK name these folders on a computer without the D: drive layout.
+RELEASE = os.environ.get("IALQ_RELEASE") or r"D:\IALqBank_D\_release"
+RAW = os.environ.get("IALQ_BANK") or r"D:\IAL-drive-papers\bank"
 SOURCES = {        # where the "qp"/"msf" paths in data/<subject>.json point (export_site.py ROOTS)
     "physics": r"D:\IALqBank_D\Physics",
     "chemistry": r"D:\IALqBank_D\Chem",
@@ -157,7 +158,9 @@ def main():
             report["no_file"].append(paper)
             continue
         try:
-            ms = mc.open_ms(path, strict=strict)
+            # Computer Science: the paper's last question number, so that the line numbers of a
+            # trace table are not read as questions
+            ms = mc.open_ms(path, strict=strict, max_q=max(x["q"] for x in its) if subject == "cs" else None)
             if ms.get("scanned"):
                 report["scanned"].append(paper)
                 continue

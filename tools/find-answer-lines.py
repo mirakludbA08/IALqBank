@@ -15,6 +15,7 @@ Run it with an interpreter that has Pillow and numpy, isolated:
     python -I tools/find-answer-lines.py physics --sheet D:/tmp/spot   (also draws spot-check sheets)
 """
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -23,7 +24,15 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-SUBJECTS = ('physics', 'chemistry', 'biology', 'maths')
+SUBJECTS = ('physics', 'chemistry', 'biology', 'maths', 'it', 'cs')
+# IT and Computer Science are kept in the extra bank: their data and pictures are read from that
+# folder (IALQ_EXTRA, or "ialprep-bank" beside the repo); the list is still written to data/ here.
+EXTRA_ONLY = ('it', 'cs')
+EXTRA = Path(os.environ.get('IALQ_EXTRA') or ROOT.parent / 'ialprep-bank')
+
+
+def src(subject):
+    return EXTRA if subject in EXTRA_ONLY else ROOT
 
 INK = 226          # a pixel darker than this is ink (the dots are light grey, about 130-220)
 MAX_GAP = 6        # the widest gap between two dots of one line, in pixels
@@ -87,13 +96,13 @@ def find_lines(gray):
 
 
 def scan(subject):
-    data = json.loads((ROOT / 'data' / (subject + '.json')).read_text(encoding='utf-8'))
+    data = json.loads((src(subject) / 'data' / (subject + '.json')).read_text(encoding='utf-8'))
     hits = {}
     for it in data['items']:
         rel = it.get('img')
         if not rel:
             continue
-        path = ROOT / rel
+        path = src(subject) / rel
         if not path.exists():
             continue
         gray = np.asarray(Image.open(path).convert('L'))
@@ -107,13 +116,13 @@ def sheet(subject, data, hits, out_dir, n=20):
     """Two spot-check sheets: n pictures said to have lines (lines marked red), n said not to."""
     out_dir.mkdir(parents=True, exist_ok=True)
     rnd = random.Random(7)
-    with_img = [it for it in data['items'] if it.get('img') and (ROOT / it['img']).exists()]
+    with_img = [it for it in data['items'] if it.get('img') and (src(subject) / it['img']).exists()]
     yes = rnd.sample([it for it in with_img if it['id'] in hits], min(n, len(hits)))
     no = rnd.sample([it for it in with_img if it['id'] not in hits], min(n, len(with_img) - len(hits)))
     for name, group in (('yes', yes), ('no', no)):
         tiles = []
         for it in group:
-            im = Image.open(ROOT / it['img']).convert('RGB')
+            im = Image.open(src(subject) / it['img']).convert('RGB')
             d = ImageDraw.Draw(im)
             for y, x0, x1 in hits.get(it['id'], []):
                 d.line([(x0, y + 1), (x1, y + 1)], fill=(230, 0, 0), width=3)

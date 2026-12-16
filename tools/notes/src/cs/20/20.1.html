@@ -1,0 +1,239 @@
+<h2 class="section-title" id="sp-20-1"><span class="spec-badge"><small>Spec</small>20.1</span>Programming paradigms</h2>
+
+<div class="callout spec"><ul>
+<li>Say what a programming paradigm is.</li>
+<li>Describe four paradigms: low-level, imperative (procedural), object-oriented and declarative.</li>
+<li>Low-level: read and write code using immediate, direct, indirect, indexed and relative addressing.</li>
+<li>Imperative: use variables, constructs, procedures and functions, and know structured programming.</li>
+<li>Object-oriented: use the terms object, property/attribute, method, class, inheritance, polymorphism, containment (aggregation), encapsulation, getter, setter and instance; design classes for a problem; write OOP code.</li>
+<li>Declarative: write facts and rules from given information, and write goals that are satisfied using them.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>paradigm</strong> is a style of programming. Each one has its own way of thinking about a problem.</li>
+<li>Addressing modes: immediate uses the number itself; direct uses a location; indirect uses a pointer; indexed adds the index register; relative adds an offset to the current address.</li>
+<li>A class is a template. An object (instance) is made from it. Attributes are private; getters and setters give controlled access (encapsulation).</li>
+<li>A child class inherits from a parent class. Polymorphism means the same method name behaves differently in different classes.</li>
+<li>Declarative programs state facts and rules. A goal asks a question and the system searches for answers.</li>
+</ul>
+
+<h3 class="sub-title">What is a programming paradigm?</h3>
+<p class="explanation">A <strong>programming paradigm</strong> is a style or approach to programming, with its own ideas about how a program is organised and how it solves a problem. A language can support more than one paradigm. Python, for example, supports imperative and object-oriented programming.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Paradigm</th><th>Main idea</th><th>Typical unit</th></tr></thead>
+<tbody>
+<tr><td>Low-level</td><td>Instructions that work directly on registers and memory</td><td>Machine or assembly instruction</td></tr>
+<tr><td>Imperative (procedural)</td><td>A sequence of statements telling the computer how to do the task</td><td>Procedure or function</td></tr>
+<tr><td>Object-oriented</td><td>Data and the code that uses it are bundled into objects</td><td>Class and object</td></tr>
+<tr><td>Declarative</td><td>State facts and rules; the system works out the answer</td><td>Fact, rule, goal</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Low-level programming and addressing modes</h3>
+<p class="explanation"><strong>Low-level programming</strong> uses machine code or assembly language. The instructions match the processor's own operations, so the programmer controls registers and memory directly. An instruction has an opcode (what to do) and an operand (what to do it to). The <strong>addressing mode</strong> says how the operand is used to find the data.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>How the operand is used</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Immediate</strong></td><td>The operand is the value itself.</td><td><code>LDM #5</code> loads the number 5 into ACC.</td></tr>
+<tr><td><strong>Direct</strong></td><td>The operand is the address of the data.</td><td><code>LDD 200</code> loads the contents of address 200 into ACC.</td></tr>
+<tr><td><strong>Indirect</strong></td><td>The operand is the address of a location that holds the address of the data.</td><td><code>LDI 200</code> reads address 200, then loads the contents of the address found there.</td></tr>
+<tr><td><strong>Indexed</strong></td><td>The address is the operand plus the contents of the index register (IX).</td><td><code>LDX 200</code> loads the contents of address 200 + IX.</td></tr>
+<tr><td><strong>Relative</strong></td><td>The address is the current address (the program counter) plus an offset in the operand.</td><td>A jump of +3 goes to the instruction three places on.</td></tr>
+</tbody></table></div>
+
+<div class="derive" data-title="Tracing four addressing modes">
+<div class="step"><p>Memory holds: address 200 contains 205, address 205 contains 40, address 201 contains 7, address 202 contains 9. IX = 2. What does ACC hold after each instruction?</p></div>
+<div class="step"><p><code>LDM #200</code>: immediate, so ACC = 200. <code>LDD 200</code>: direct, so ACC = 205.</p></div>
+<div class="step"><p><code>LDI 200</code>: indirect. Address 200 holds 205, so go to 205 and load 40. ACC = 40.</p></div>
+<div class="step"><p><code>LDX 200</code>: indexed. Address = 200 + 2 = 202. ACC = 9.</p><p class="why">Immediate uses the operand as a value. Direct uses it as an address. Indirect follows one extra step. Indexed adds IX first.</p></div>
+</div>
+
+<pre class="code" data-lang="asm"><code>      LDR #1        // IX = 1
+      LDX TABLE     // ACC = contents of TABLE + IX, so 20
+      OUT           // output 20
+      INC IX        // IX = 2
+      LDX TABLE     // ACC = 30
+      OUT
+      END
+TABLE: 10
+       20
+       30</code></pre>
+<p class="explanation">Indexed addressing is used for arrays: the operand is the start of the array and IX selects the element. Changing IX by 1 moves to the next element. <strong>Relative addressing</strong> is used for jumps, so the code still works if it is loaded at a different place in memory.</p>
+<div class="callout warn"><p>Do not mix up <code>LDM #5</code> (the number 5) with <code>LDD 5</code> (whatever is stored at address 5). This is the commonest addressing mistake.</p></div>
+
+<h3 class="sub-title">Imperative (procedural) programming</h3>
+<p class="explanation"><strong>Imperative programming</strong> writes a program as a list of statements that change the program's state, step by step. The programmer says how the task is done. It uses:</p>
+<ul>
+<li><strong>variables</strong>: named storage whose value can change;</li>
+<li><strong>constructs</strong>: sequence, selection (<code>IF</code>, <code>CASE</code>) and iteration (<code>FOR</code>, <code>WHILE</code>, <code>REPEAT</code>);</li>
+<li><strong>procedures</strong>: named blocks of code that do a job and return no value;</li>
+<li><strong>functions</strong>: named blocks that return one value.</li>
+</ul>
+<p class="explanation"><strong>Structured programming</strong> (assumed from AS Level) means designing the program top-down, splitting it into small modules, and building each module from sequence, selection and iteration only. Each module has one entry and one exit and can be tested alone.</p>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Total : INTEGER
+Total ← 0
+PROCEDURE ShowTotal(Value : INTEGER)
+    OUTPUT "Total is ", Value
+ENDPROCEDURE
+
+FUNCTION Square(N : INTEGER) RETURNS INTEGER
+    RETURN N * N
+ENDFUNCTION
+
+FOR Count ← 1 TO 3
+    Total ← Total + Square(Count)
+NEXT Count
+CALL ShowTotal(Total)</code></pre>
+<p class="explanation">Here <code>Square</code> is called inside an expression because it returns a value. <code>ShowTotal</code> is called with <code>CALL</code> because it does not.</p>
+
+<h3 class="sub-title">Object-oriented programming: the terms</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>Class</strong></td><td>A template (blueprint) that defines the attributes and methods. It is written once.</td></tr>
+<tr><td><strong>Object</strong> / <strong>instance</strong></td><td>One thing made from a class, with its own values. Making it is called instantiation. Memory is allocated for objects, not for the class.</td></tr>
+<tr><td><strong>Property</strong> / <strong>attribute</strong></td><td>A data item stored in the object, such as <code>Name</code>.</td></tr>
+<tr><td><strong>Method</strong></td><td>A procedure or function defined in a class that works on the object's data. The <strong>constructor</strong> is the method that creates and sets up a new object.</td></tr>
+<tr><td><strong>Encapsulation</strong></td><td>Bundling the data with its methods and restricting outside access, usually by making attributes <code>PRIVATE</code>, so they can only be changed through the class's own methods.</td></tr>
+<tr><td><strong>Getter</strong></td><td>A method that returns the value of a private attribute.</td></tr>
+<tr><td><strong>Setter</strong></td><td>A method that sets (and can check) the value of a private attribute.</td></tr>
+<tr><td><strong>Inheritance</strong></td><td>A derived (child) class takes the attributes and methods of a parent (base) class, and can add to them or override them.</td></tr>
+<tr><td><strong>Polymorphism</strong></td><td>Methods with the same name behave differently in different classes, usually because a child class redefines (overrides) an inherited method.</td></tr>
+<tr><td><strong>Containment</strong> (aggregation)</td><td>A class has an attribute that is itself an object of another class, for example a <code>Car</code> contains an <code>Engine</code>. It is a "has a" relationship, while inheritance is an "is a" relationship.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "state one reason attributes are declared private" the mark is: they can only be accessed through the class's own methods (encapsulation). For "describe inheritance" the marks are: a derived class takes the attributes and methods of a parent class, and can extend or override them. For polymorphism: same-named methods are redefined and behave differently in the derived classes.</p></div>
+<div class="callout ms"><p>"Three differences between an object and a class" is credited for: a class is a template defined once and an object is an instance; memory is allocated only for objects; objects are manipulated, not the class.</p></div>
+
+<h3 class="sub-title">Designing classes for a problem</h3>
+<ol>
+<li>Find the <strong>things</strong> in the problem (nouns): these become classes.</li>
+<li>For each class, list the data it must hold: these become <strong>attributes</strong>, each with a data type.</li>
+<li>List what the class must do (verbs): these become <strong>methods</strong>.</li>
+<li>Make the attributes private, and add a constructor, getters and setters.</li>
+<li>Find classes that share attributes and methods. Put the shared part in a parent class and let the others inherit.</li>
+<li>If a class holds another class, use containment.</li>
+</ol>
+<p class="explanation">A <strong>class diagram</strong> shows a class as a box with its name, its attributes (with types) and its methods. Past questions ask you to complete one.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-label="Class diagram: Parrot inherits from Animal">
+<defs><marker id="arr-20-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="220" y="10" width="280" height="110"/>
+<line class="dg-line" x1="220" y1="36" x2="500" y2="36"/>
+<line class="dg-line" x1="220" y1="72" x2="500" y2="72"/>
+<text class="dg-bold" x="360" y="29" text-anchor="middle">Animal</text>
+<text class="dg-small" x="232" y="54">- Name : STRING</text>
+<text class="dg-small" x="232" y="68">- Sound : STRING</text>
+<text class="dg-small" x="232" y="90">+ Constructor()</text>
+<text class="dg-small" x="232" y="106">+ Description() : STRING</text>
+<line class="dg-line" x1="360" y1="190" x2="360" y2="122" marker-end="url(#arr-20-1-a)"/>
+<text class="dg-small" x="372" y="160">inherits</text>
+<rect class="dg-box" x="220" y="190" width="280" height="100"/>
+<line class="dg-line" x1="220" y1="216" x2="500" y2="216"/>
+<line class="dg-line" x1="220" y1="248" x2="500" y2="248"/>
+<text class="dg-bold" x="360" y="209" text-anchor="middle">Parrot</text>
+<text class="dg-small" x="232" y="236">- NumberWords : INTEGER</text>
+<text class="dg-small" x="232" y="266">+ Description() : STRING</text>
+<text class="dg-small" x="232" y="282">+ ChangeNumberWords()</text>
+</svg>
+<figcaption>Parrot is the child class. It has everything Animal has, adds NumberWords, and overrides Description().</figcaption></figure>
+
+<h3 class="sub-title">Writing OOP code</h3>
+<p class="explanation">The exam uses Cambridge pseudocode, or Python, Java or Visual Basic. The pseudocode form is:</p>
+<pre class="code" data-lang="pseudocode"><code>CLASS Animal
+    PRIVATE Name : STRING
+    PRIVATE Sound : STRING
+    PUBLIC PROCEDURE NEW(GivenName : STRING, GivenSound : STRING)
+        Name ← GivenName
+        Sound ← GivenSound
+    ENDPROCEDURE
+    PUBLIC FUNCTION GetName() RETURNS STRING
+        RETURN Name
+    ENDFUNCTION
+    PUBLIC PROCEDURE SetSound(NewSound : STRING)
+        Sound ← NewSound
+    ENDPROCEDURE
+    PUBLIC FUNCTION Description() RETURNS STRING
+        RETURN Name & " says " & Sound
+    ENDFUNCTION
+ENDCLASS
+
+CLASS Parrot INHERITS Animal
+    PRIVATE NumberWords : INTEGER
+    PUBLIC PROCEDURE NEW(GivenName : STRING, GivenSound : STRING, Words : INTEGER)
+        SUPER.NEW(GivenName, GivenSound)
+        NumberWords ← Words
+    ENDPROCEDURE
+    PUBLIC FUNCTION Description() RETURNS STRING
+        RETURN SUPER.Description() & " and knows " & NUM_TO_STR(NumberWords) & " words"
+    ENDFUNCTION
+ENDCLASS
+
+DECLARE Polly : Parrot
+Polly ← NEW Parrot("Polly", "squawk", 12)
+OUTPUT Polly.Description()</code></pre>
+<p class="explanation">The same idea in Python, which you can run and change:</p>
+<div class="runner" data-lang="python" data-title="Class, inheritance and polymorphism"><pre>class Animal:
+    def __init__(self, name, sound):
+        self.__name = name          # private
+        self.__sound = sound
+    def get_name(self):
+        return self.__name
+    def set_sound(self, new_sound):
+        self.__sound = new_sound
+    def description(self):
+        return self.__name + " says " + self.__sound
+
+class Parrot(Animal):
+    def __init__(self, name, sound, words):
+        super().__init__(name, sound)   # call parent constructor
+        self.__words = words
+    def description(self):              # overrides
+        return super().description() + " and knows " + str(self.__words) + " words"
+
+zoo = [Animal("Cat", "meow"), Parrot("Polly", "squawk", 12)]
+for a in zoo:
+    print(a.description())   # same call, different behaviour</pre></div>
+<div class="callout tip"><p>In constructor questions the marks are for: the class header, typed private attributes, a constructor with the right parameters, and one assignment per attribute. In a child class, call the parent constructor first. In the main program, create each object with the right values and store it, for example in an array. Use the getters, not the private attributes, outside the class.</p></div>
+<div class="callout example"><p>Containment: a <code>Library</code> class holds an array of <code>Book</code> objects. The library "has" books. A <code>Novel</code> class that inherits from <code>Book</code> "is a" book.</p></div>
+
+<h3 class="sub-title">Declarative programming</h3>
+<p class="explanation"><strong>Declarative programming</strong> states what is true and what is wanted, not the steps to get there. In logic programming (Prolog style) a program has:</p>
+<ul>
+<li><strong>facts</strong>: statements that are true, such as <code>available(sunroof, hatchback).</code>;</li>
+<li><strong>rules</strong>: facts that depend on conditions, written with <code>:-</code> meaning "if" and a comma meaning "and";</li>
+<li><strong>goals</strong> (queries): questions the system tries to satisfy.</li>
+</ul>
+<p class="explanation">Names of things (atoms) start with a lower-case letter. <strong>Variables</strong> start with a capital letter. Every clause ends with a full stop. The system searches the facts and rules for values that make the goal true. It reports each answer, and backtracks to find more.</p>
+<pre class="code" data-lang="text"><code>01 feature(sunroof).
+02 feature(reversing_camera).
+03 feature(sliding_doors).
+04 available(sunroof, hatchback).
+05 available(reversing_camera, hatchback).
+06 available(sliding_doors, minivan).
+07 unavailable(sliding_doors, hatchback).
+08 choice(X, Car) :- available(X, Car), feature(X).</code></pre>
+<div class="derive" data-title="Satisfying a goal">
+<div class="step"><p>Goal: <code>available(Options, hatchback).</code> What is returned?</p></div>
+<div class="step"><p>The system matches the goal against each <code>available</code> fact. Lines 04 and 05 have <code>hatchback</code> as the second argument. Line 06 does not match.</p></div>
+<div class="step"><p>Answer: <code>Options = sunroof, reversing_camera</code></p><p class="why">The variable Options takes each matching value in turn. Without a variable, a goal such as <code>available(sunroof, hatchback).</code> just gives true or false.</p></div>
+</div>
+<p class="explanation">To use a rule, the goal <code>choice(Opt, minivan).</code> asks the system to prove both parts: find an <code>available</code> fact for the minivan, and check that it is a <code>feature</code>. It gives <code>Opt = sliding_doors</code>.</p>
+<div class="callout ms"><p>Past questions give a list of clauses and ask you to write extra ones, for example to say a new item is a feature, available on one thing and unavailable on another: <code>feature(sliding_doors).</code> <code>available(sliding_doors, minivan).</code> <code>unavailable(sliding_doors, hatchback).</code> Each clause earns a mark. Copy the predicate names and the order of arguments exactly as in the given clauses, and end each with a full stop. For a goal result, write <code>Variable = value</code>, with every answer listed.</p></div>
+<div class="callout warn"><p>Do not start a constant with a capital letter (<code>Jane</code> would be read as a variable). Write <code>jane</code>.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which addressing mode treats the operand as the value to be used?</p><div class="mcq-options"><button data-why="Direct treats the operand as an address.">Direct</button><button data-correct>Immediate</button><button data-why="Indirect treats the operand as the address of an address.">Indirect</button><button data-why="Indexed adds the index register to the operand to make an address.">Indexed</button></div><p class="mcq-why">With LDM #5 the number 5 is the data itself.</p></div>
+<div class="mcq"><p class="mcq-q">Address 50 holds 70 and address 70 holds 9. What does LDI 50 put in ACC?</p><div class="mcq-options"><button data-why="This is what LDD 50 would load.">70</button><button data-why="50 is the operand, not the data.">50</button><button data-correct>9</button><button data-why="LDI follows the address stored at 50, so the answer is not the sum.">79</button></div><p class="mcq-why">LDI reads address 50, finds 70, then loads the contents of address 70, which is 9.</p></div>
+<div class="mcq"><p class="mcq-q">Which OOP feature stops code outside a class from changing an attribute directly?</p><div class="mcq-options"><button data-why="Polymorphism is about one method name behaving differently.">Polymorphism</button><button data-why="Inheritance passes attributes and methods to a child class.">Inheritance</button><button data-why="Containment means one object holds another.">Containment</button><button data-correct>Encapsulation</button></div><p class="mcq-why">Private attributes are reached only through the class's own methods.</p></div>
+<div class="mcq"><p class="mcq-q">In <code>likes(X, music).</code> given the facts <code>likes(ann, music).</code> and <code>likes(raj, music).</code>, what does the variable X become?</p><div class="mcq-options"><button data-why="Raj is also an answer.">ann only</button><button data-correct>ann, then raj</button><button data-why="music is the constant already given in the goal.">music</button><button data-why="A goal with a variable returns values, not just true.">true</button></div><p class="mcq-why">X is matched with each fact in turn, giving X = ann, raj.</p></div>
+<div class="mcq"><p class="mcq-q">A class Parrot redefines the method Description() that it inherited from Animal. This is an example of</p><div class="mcq-options"><button data-why="Encapsulation hides data.">encapsulation</button><button data-why="A setter sets an attribute.">a setter</button><button data-correct>polymorphism (overriding)</button><button data-why="Instantiation creates an object.">instantiation</button></div><p class="mcq-why">The same method name behaves differently in the child class.</p></div>
+
+<!-- coverage: "understanding what is meant by a programming paradigm" -> What is a programming paradigm? (h3) -->
+<!-- coverage: "characteristics of low-level, imperative, object oriented, declarative" -> table in What is a programming paradigm? and each later h3 -->
+<!-- coverage: "low-level: addressing modes immediate, direct, indirect, indexed, relative" -> Low-level programming and addressing modes (h3) -->
+<!-- coverage: "imperative: structural programming (11.3)" -> Imperative (procedural) programming (h3) -->
+<!-- coverage: "imperative: variables, constructs, procedures and functions" -> Imperative (procedural) programming (h3) -->
+<!-- coverage: "OOP terminology incl. objects, attributes, methods, classes, inheritance, polymorphism, containment, encapsulation, getters, setters, instances" -> Object-oriented programming: the terms (h3) -->
+<!-- coverage: "OOP: solve a problem by designing appropriate classes" -> Designing classes for a problem (h3) -->
+<!-- coverage: "OOP: write code that demonstrates OOP" -> Writing OOP code (h3) -->
+<!-- coverage: "declarative: facts and rules from supplied information" -> Declarative programming (h3) -->
+<!-- coverage: "declarative: write code that satisfies a goal using facts and rules" -> Satisfying a goal (derive) -->

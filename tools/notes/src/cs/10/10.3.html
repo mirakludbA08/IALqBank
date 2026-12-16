@@ -1,0 +1,164 @@
+<h2 class="section-title" id="sp-10-3"><span class="spec-badge"><small>Spec</small>10.3</span>Files</h2>
+
+<div class="callout spec"><ul>
+<li>Explain why files are needed.</li>
+<li>Write pseudocode that reads and writes text files made of one or more lines.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Variables and arrays are lost when the program ends. A file keeps data in backing storage.</li>
+<li>A text file is a sequence of lines. Read it line by line.</li>
+<li>Open a file in one mode: READ, WRITE or APPEND. WRITE erases what was there.</li>
+<li>Loop <code>WHILE NOT EOF(file)</code> to read to the end.</li>
+<li>Always close the file when you have finished.</li>
+<li>Join several items on one line with a separator character that never appears in the data.</li>
+</ul>
+
+<h3 class="sub-title">Why files are needed</h3>
+<p>Variables and arrays live in RAM, which is <strong>volatile</strong>: the data is lost when the program ends or the computer is switched off. A <strong>file</strong> is stored on backing storage, which is <strong>non-volatile</strong>.</p>
+<ul>
+<li><strong>Persistence:</strong> data is kept after the program ends, so it can be used the next time. A game can save its state and continue later.</li>
+<li><strong>No re-entry:</strong> an array of bookings can be written to a file at the end of the day and read back the next morning.</li>
+<li><strong>Volume and sharing:</strong> a file can hold more data than is sensible to type in each time, and different programs can use it.</li>
+</ul>
+<div class="callout ms"><p>The one-mark answer to "why store data in a file rather than an array" is: the data is retained after the program ends or the computer is switched off. Say "persists" or "is not lost". Do not just say "it is safer".</p></div>
+
+<h3 class="sub-title">File modes</h3>
+<p>You must open a file before using it, and say what you intend to do. This is the <strong>file mode</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>What it does</th><th>Existing contents</th></tr></thead>
+<tbody>
+<tr><td><code>READ</code></td><td>Reads data from the file only</td><td>Kept</td></tr>
+<tr><td><code>WRITE</code></td><td>Writes data, starting at the beginning. Creates the file if it does not exist</td><td>Deleted</td></tr>
+<tr><td><code>APPEND</code></td><td>Adds new lines at the end of the file</td><td>Kept</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Opening in WRITE mode wipes the file. To add to a file, use APPEND. To change a line in the middle, read the old file, write every line to a new file (with the change), then replace the old one.</p></div>
+
+<h3 class="sub-title">The file statements</h3>
+<p>A text file is read and written one line at a time. A line is a string.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Statement</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>OPENFILE "Names.txt" FOR READ</code></td><td>Open for reading (or WRITE or APPEND)</td></tr>
+<tr><td><code>READFILE "Names.txt", Line</code></td><td>Read the next line into the string variable <code>Line</code></td></tr>
+<tr><td><code>WRITEFILE "Names.txt", Line</code></td><td>Write a line to the file</td></tr>
+<tr><td><code>EOF("Names.txt")</code></td><td>TRUE when there is no more to read</td></tr>
+<tr><td><code>CLOSEFILE "Names.txt"</code></td><td>Close the file</td></tr>
+</tbody></table></div>
+<p>The file name can be a string in quotes, or a variable holding the name (for example a parameter).</p>
+
+<h3 class="sub-title">Writing a file</h3>
+<pre class="code" data-lang="pseudocode"><code>OPENFILE "Scores.txt" FOR WRITE
+WRITEFILE "Scores.txt", "Ali"
+WRITEFILE "Scores.txt", "Bea"
+CLOSEFILE "Scores.txt"</code></pre>
+<p>To add lines later without losing these, open with <code>FOR APPEND</code>.</p>
+
+<h3 class="sub-title">Reading a file to the end</h3>
+<p>The pattern never changes: open, loop until the end of the file, read a line, use it, close.</p>
+<div class="derive" data-title="Output every line of a file">
+<div class="step"><p>Open the file for reading.</p><pre class="code" data-lang="pseudocode"><code>OPENFILE FileName FOR READ</code></pre></div>
+<div class="step"><p>Repeat until there is nothing more to read, and read inside the loop.</p><pre class="code" data-lang="pseudocode"><code>WHILE NOT EOF(FileName)
+    READFILE FileName, ThisLine
+    OUTPUT ThisLine
+ENDWHILE</code></pre></div>
+<div class="step"><p>Close the file.</p><pre class="code" data-lang="pseudocode"><code>CLOSEFILE FileName</code></pre><p class="why">The WHILE tests EOF before each read. If the file is empty the loop body never runs, so an empty file is safe.</p></div>
+</div>
+<div class="runner" data-lang="pseudocode" data-title="Write a file, then read it back"><pre>DECLARE Line : STRING
+OPENFILE "Scores.txt" FOR WRITE
+WRITEFILE "Scores.txt", "Ali,12"
+WRITEFILE "Scores.txt", "Bea,18"
+WRITEFILE "Scores.txt", "Cy,7"
+CLOSEFILE "Scores.txt"
+OPENFILE "Scores.txt" FOR READ
+WHILE NOT EOF("Scores.txt")
+    READFILE "Scores.txt", Line
+    OUTPUT Line
+ENDWHILE
+CLOSEFILE "Scores.txt"</pre></div>
+
+<h3 class="sub-title">Common file tasks</h3>
+<p><strong>Count the lines.</strong></p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE CountLines(FileName : STRING)
+    DECLARE Count : INTEGER
+    DECLARE ThisLine : STRING
+    Count ← 0
+    OPENFILE FileName FOR READ
+    WHILE NOT EOF(FileName)
+        READFILE FileName, ThisLine
+        Count ← Count + 1
+    ENDWHILE
+    CLOSEFILE FileName
+    OUTPUT "The file has ", Count, " lines"
+ENDPROCEDURE</code></pre>
+<p>The message is output once, after the loop.</p>
+
+<p><strong>Search for a line.</strong> Stop when it is found, and return a value that shows failure otherwise.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION FindLine(FileName : STRING, Wanted : STRING) RETURNS STRING
+    DECLARE ThisLine : STRING
+    DECLARE Result : STRING
+    Result ← ""
+    OPENFILE FileName FOR READ
+    WHILE NOT EOF(FileName) AND Result = ""
+        READFILE FileName, ThisLine
+        IF LEFT(ThisLine, LENGTH(Wanted)) = Wanted THEN
+            Result ← ThisLine
+        ENDIF
+    ENDWHILE
+    CLOSEFILE FileName
+    RETURN Result
+ENDFUNCTION</code></pre>
+
+<p><strong>Copy a file, changing it on the way.</strong> Open one file for READ and the other for WRITE (both closed at the end). Each line is read, tested, and written.</p>
+<pre class="code" data-lang="pseudocode"><code>OPENFILE "Old.txt" FOR READ
+OPENFILE "New.txt" FOR WRITE
+WHILE NOT EOF("Old.txt")
+    READFILE "Old.txt", ThisLine
+    IF ThisLine &lt;&gt; "" THEN
+        WRITEFILE "New.txt", ThisLine
+    ENDIF
+ENDWHILE
+CLOSEFILE "Old.txt"
+CLOSEFILE "New.txt"</code></pre>
+<p>This copy skips blank lines. To insert a new line in order, write the new line just before the first old line that comes after it, and only once.</p>
+
+<p><strong>Output the last lines.</strong> Keep the most recent lines in variables and shuffle them each time.</p>
+<pre class="code" data-lang="pseudocode"><code>OPENFILE FileName FOR READ
+WHILE NOT EOF(FileName)
+    LineX ← LineY
+    LineY ← LineZ
+    READFILE FileName, LineZ
+ENDWHILE
+CLOSEFILE FileName
+OUTPUT LineX
+OUTPUT LineY
+OUTPUT LineZ</code></pre>
+
+<h3 class="sub-title">Several items on one line</h3>
+<p>A record has several fields but a text file line is one string. Two ways to pack fields into the line:</p>
+<ul>
+<li><strong>A separator (delimiter):</strong> <code>Ali,12</code>. Choose a character that cannot appear in the data. It tells the program where one item ends, so extraction is simple.</li>
+<li><strong>Fixed length fields:</strong> every item uses the same number of characters, padded if needed. Wasteful, but easy to cut with <code>LEFT</code> and <code>MID</code>. A length prefix (the length written first) lets items vary in size.</li>
+</ul>
+<p>Using one line per record is more compact and needs fewer file operations. Storing each item on its own line is simpler to read back but needs more operations. Extracting from a packed line needs a more complex algorithm.</p>
+<pre class="code" data-lang="pseudocode"><code>// Line holds "Ali,12": find the comma, then cut
+Pos ← 1
+WHILE MID(Line, Pos, 1) &lt;&gt; ","
+    Pos ← Pos + 1
+ENDWHILE
+Name ← LEFT(Line, Pos - 1)
+Score ← STR_TO_NUM(MID(Line, Pos + 1, LENGTH(Line) - Pos))</code></pre>
+<p>Remember to convert numbers: everything read from a text file is a STRING. Use <code>STR_TO_NUM</code> to calculate and <code>NUM_TO_STR</code> to write a number.</p>
+<div class="callout ms"><p>"Explain why a special character is put between items on a line": it separates the items, makes extraction easier, and it does not occur in the data (max 2 marks). A message such as "****" sent after the last line signals the end of transmission so the receiver can stop waiting.</p></div>
+
+<div class="callout ms"><p>File algorithms of 6 to 15 marks share the marking points: parameters and return type, open the file in the correct mode, loop until EOF (or until found), READFILE inside the loop, the processing, close the file, then output or return after the loop. Choose READ for reading, APPEND for adding, and WRITE only when the old contents may go.</p></div>
+<div class="callout tip"><p>Missing or empty file: test EOF straight after opening. If there is nothing to read, create the file and start your data from its first value.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Why store scores in a file rather than only in an array?</p><div class="mcq-options"><button data-why="Arrays are not slower to read in this sense, and speed is not the point.">A file is quicker to read</button><button data-why="Arrays can hold plenty of data. The reason is the loss of RAM contents.">An array cannot hold many items</button><button data-correct>The data is kept after the program ends or the computer is switched off</button><button data-why="Both can be used with loops.">A file can be used with loops</button></div><p class="mcq-why">Arrays are in volatile RAM. A file is on non-volatile backing storage.</p></div>
+<div class="mcq"><p class="mcq-q">A program must add a new name to the end of a file without losing the existing names. Which mode?</p><div class="mcq-options"><button data-why="READ cannot write.">READ</button><button data-why="WRITE deletes the existing contents.">WRITE</button><button data-correct>APPEND</button><button data-why="There is no such mode.">UPDATE</button></div><p class="mcq-why">APPEND adds to the end and keeps the existing contents.</p></div>
+<div class="mcq"><p class="mcq-q">Which loop reads a whole file correctly?</p><div class="mcq-options"><button data-why="This reads before testing, and READFILE is outside the loop so it only reads once.">READFILE F, L, then WHILE NOT EOF(F) with no read inside</button><button data-correct>WHILE NOT EOF(F), then READFILE F, L inside the loop</button><button data-why="FOR needs a known count, and EOF is the proper test.">FOR 1 TO 100 with READFILE</button><button data-why="This never reads a line, so it would loop forever.">WHILE EOF(F), then OUTPUT L</button></div><p class="mcq-why">The test for the end comes before each read, and the read is in the loop.</p></div>
+<div class="mcq"><p class="mcq-q">Why put a separator such as a comma between items on a line?</p><div class="mcq-options"><button data-why="It does not make the file smaller.">To compress the file</button><button data-why="It does not encrypt anything.">To encrypt the data</button><button data-why="Not needed; the file mode controls that.">To stop the file being overwritten</button><button data-correct>So the items can be told apart and extracted, because it never appears in the data</button></div><p class="mcq-why">Without a separator the program cannot tell where one item ends.</p></div>
+
+<!-- coverage: "show understanding of why files are needed" -> Why files are needed (h3) -->
+<!-- coverage: "write pseudocode to handle text files that consist of one or more lines" -> File modes, The file statements, Writing a file, Reading a file to the end, Common file tasks, Several items on one line (h3) -->

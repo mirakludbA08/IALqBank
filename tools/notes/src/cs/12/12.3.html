@@ -1,0 +1,179 @@
+<h2 class="section-title" id="sp-12-3"><span class="spec-badge"><small>Spec</small>12.3</span>Program testing and maintenance</h2>
+
+<div class="callout spec"><ul>
+<li>Explain how faults are avoided and exposed, and find, name and correct syntax, logic and run-time errors.</li>
+<li>Know the testing methods (dry run, walkthrough, white-box, black-box, integration, alpha, beta, acceptance, stub) and pick test data for them.</li>
+<li>Explain why a test strategy and test plan are needed and what they contain. Choose normal, abnormal and extreme (boundary) test data.</li>
+<li>Explain why maintenance is needed and the differences between perfective, adaptive and corrective maintenance.</li>
+<li>Read an existing program and change it to add features.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Three error types: syntax (breaks the grammar), logic (wrong result) and run-time (crashes while running).</li>
+<li>Faults are avoided by good practice and exposed by testing with planned data.</li>
+<li>Test data: normal, abnormal (invalid) and extreme or boundary values.</li>
+<li>A dry run uses a trace table. A stub is a dummy module that stands in for one not yet written.</li>
+<li>Maintenance: corrective fixes faults, adaptive responds to change, perfective improves.</li>
+</ul>
+
+<h3 class="sub-title">Avoiding and exposing faults</h3>
+<p class="explanation">A <strong>program fault</strong> (bug) is a part of the program that makes it not do what it should, under certain circumstances. Faults are <em>avoided</em> by good practice while writing, and <em>exposed</em> by testing.</p>
+<p class="explanation"><strong>Ways to avoid faults:</strong></p>
+<ul>
+<li><strong>Meaningful identifiers</strong>, such as <code>TaxRate</code> instead of <code>t</code>. Names show purpose, so code is easier to understand, debug and maintain.</li>
+<li><strong>Indentation</strong> and <strong>white space</strong> to show the structure of blocks.</li>
+<li><strong>Comments</strong> to explain what code does.</li>
+<li><strong>Capitalised keywords</strong> in pseudocode.</li>
+<li><strong>Modular programming</strong>: small subroutines that can each be tested.</li>
+<li><strong>Local variables</strong>, so a subroutine cannot change other parts of the program by accident.</li>
+<li><strong>Constants</strong> for fixed values, which cannot change by mistake and can be changed in one place.</li>
+<li><strong>Library routines</strong>: these are already tried and tested.</li>
+<li><strong>Validation</strong> of input, so bad data does not cause errors.</li>
+</ul>
+<p class="explanation"><strong>Ways to expose faults:</strong> dry runs, walkthroughs, running the program with test data, and the IDE (syntax checking, breakpoints, stepping through code, variable watch windows).</p>
+<div class="callout ms"><p>"Why are single-letter names unsuitable?" The name does not show purpose, so the code is harder to understand, debug and maintain. Other credited practice: indentation, comments, capitalised keywords, modular design.</p></div>
+
+<h3 class="sub-title">Types of error</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Meaning</th><th>When found</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Syntax error</strong></td><td>The code breaks the grammar rules of the language, so it cannot be translated.</td><td>When the code is compiled or interpreted. The translator reports it.</td><td>Missing <code>ENDIF</code>; <code>NEXT</code> used to end a <code>WHILE</code>; misspelt keyword</td></tr>
+<tr><td><strong>Logic error</strong></td><td>The program runs, but gives wrong output because the algorithm is wrong.</td><td>When output is checked against expected results.</td><td><code>Num &gt; Min</code> instead of <code>Num &lt; Min</code>; forgetting to divide a percentage by 100</td></tr>
+<tr><td><strong>Run-time error</strong></td><td>An illegal operation happens while the program runs, so it crashes or stops responding.</td><td>While running, often only with certain data.</td><td>Division by zero; array index out of range; converting a non-numeric string to a number</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"No syntax errors" means the program obeys the grammar rules of the language, so it can be compiled. A program with no syntax errors can still have logic or run-time errors. A program that stops responding is a run-time error.</p></div>
+<pre class="code" data-lang="pseudocode"><code>// Syntax error: WHILE closed with NEXT
+WHILE Count &lt; 10
+   Count ← Count + 1
+NEXT Count
+
+// Logic error: finds the largest, not the smallest
+IF Num &gt; Min THEN Min ← Num ENDIF
+
+// Run-time error: crashes if Number is 0
+Result ← 100 DIV Number</code></pre>
+
+<h3 class="sub-title">Locating and correcting errors</h3>
+<ol>
+<li><strong>Locate:</strong> read the translator's message for syntax errors. For logic and run-time errors, use a dry run or the IDE, and find where a value first becomes wrong.</li>
+<li><strong>Identify:</strong> name the type of error and say what is wrong.</li>
+<li><strong>Correct:</strong> change the code, then test again, including the earlier tests.</li>
+</ol>
+<div class="derive" data-title="Find and correct a logic error">
+<div class="step"><p>Code: <code>TaxPayable ← ItemCost * TaxRate</code>, where TaxRate is a percentage such as 20. Output is far too large. What is wrong?</p></div>
+<div class="step"><p>The type is a logic error. The program runs but the answer is wrong.</p></div>
+<div class="step"><p>The percentage is not divided by 100. Correct it to <code>TaxPayable ← (ItemCost * TaxRate) / 100</code>.</p><p class="why">Check by trying ItemCost 50 and TaxRate 20. The answer should be 10.</p></div>
+</div>
+<div class="callout warn"><p>A <code>&amp;</code> used to join an integer to a string, an <code>OTHERWISE</code> that can never run, an index of 0 in an array that starts at 1: these are all things to look for when asked to find errors in given code. Check loop endings, operators, array bounds and unreachable statements.</p></div>
+
+<h3 class="sub-title">Dry run and trace table</h3>
+<p class="explanation">A <strong>dry run</strong> is done on paper: you act as the computer and follow the code line by line with test data. You record each variable in a <strong>trace table</strong> after every change. No program is run.</p>
+<div class="derive" data-title="Dry run of a loop">
+<div class="step"><p>Code: <code>Total ← 0</code>, then <code>FOR Count ← 1 TO 3</code>, <code>Total ← Total + Count * 2</code>, <code>NEXT Count</code>, <code>OUTPUT Total</code>. Complete the trace table.</p></div>
+<div class="step"><p>Start: Total is 0. Make one column per variable, and one for output.</p></div>
+<div class="step"><p>Count 1: Total = 0 + 2 = 2. Count 2: Total = 2 + 4 = 6.</p></div>
+<div class="step"><p>Count 3: Total = 6 + 6 = 12. The loop ends, and the output is 12.</p><p class="why">Table rows: (Count -, Total 0), (1, 2), (2, 6), (3, 12), output 12. Write a new row only when a value changes.</p></div>
+</div>
+<div class="callout ms"><p>Trace table marks are one per correct row or group of rows, plus a mark for the initial row and for the final output. Do not skip the initialisation row. Copy the unchanged values on each row only if the table style requires it.</p></div>
+
+<h3 class="sub-title">Methods of testing</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><strong>Dry run</strong></td><td>Tracing the code on paper with test data and a trace table, to find logic errors.</td></tr>
+<tr><td><strong>Walkthrough</strong></td><td>Going through the code line by line (by a person, or a team) with test data and expected outputs, recording variable values. Errors show as unexpected values or paths. It needs the source code or specification, plus the test plan and expected results.</td></tr>
+<tr><td><strong>White-box testing</strong></td><td>The tester knows the code. Test data is chosen so that every path, branch and statement is run at least once.</td></tr>
+<tr><td><strong>Black-box testing</strong></td><td>The tester sees only inputs and outputs, not the code. Data is chosen from the specification (normal, abnormal and boundary), and the output is compared with the expected result. It finds logic and run-time errors.</td></tr>
+<tr><td><strong>Integration testing</strong></td><td>Modules that have already been tested one by one are combined into a (sub) program, which is then tested as a whole.</td></tr>
+<tr><td><strong>Alpha testing</strong></td><td>Testing in the developer's own organisation, by the developers or in-house testers, before release.</td></tr>
+<tr><td><strong>Beta testing</strong></td><td>The final stage before general release. A small group of potential users tests the program in real conditions and reports problems and suggestions, which are fixed before release to all customers.</td></tr>
+<tr><td><strong>Acceptance testing</strong></td><td>The client or user tests the finished program against the requirements to decide whether to accept it.</td></tr>
+<tr><td><strong>Stub testing</strong></td><td>A <strong>stub</strong> is a simple replacement for a module that is unwritten or faulty. It returns a fixed or expected value, or displays a message to show it was called. This lets the rest of the program be tested.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the walkthrough method": going through the code line by line or as a dry run, using a trace table and test data with expected outputs. Errors show up as unexpected values or unexpected paths. For stub testing, write "a dummy module that returns a known result or displays a message".</p></div>
+<div class="callout tip"><p>White-box: you can see the code, so you test every path. Black-box: you cannot, so you test the specification. For a bonus pay table, white-box test data is a pair of values for each branch, with the correct bonus calculated by hand.</p></div>
+
+<h3 class="sub-title">Test strategy and test plan</h3>
+<p class="explanation">A <strong>test strategy</strong> is the overall approach to testing for the whole project. It says what will be tested, in what order (modules, then integration, then alpha, beta, acceptance), by whom, with which methods and tools, and when testing is complete. It is needed so that testing is organised, complete and repeatable, and not left to chance.</p>
+<p class="explanation">A <strong>test plan</strong> is the detailed list of tests. It is made at the design stage. For each test it gives:</p>
+<ul>
+<li>a test number and what is being tested (the purpose);</li>
+<li>the <strong>test data</strong> to be used and its type (normal, abnormal, boundary);</li>
+<li>the <strong>expected result</strong>;</li>
+<li>the <strong>actual result</strong> when run, and whether it passed or failed, with any action taken.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Test</th><th>Type</th><th>Data</th><th>Expected result</th><th>Actual result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Normal</td><td>20</td><td>Accepted</td><td></td></tr>
+<tr><td>2</td><td>Boundary</td><td>0</td><td>Accepted</td><td></td></tr>
+<tr><td>3</td><td>Boundary</td><td>40</td><td>Accepted</td><td></td></tr>
+<tr><td>4</td><td>Boundary (just outside)</td><td>41</td><td>Rejected</td><td></td></tr>
+<tr><td>5</td><td>Abnormal</td><td>abc</td><td>Rejected</td><td></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Choosing test data</h3>
+<p class="explanation">Suppose a program must accept whole numbers from 0 to 40.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Meaning</th><th>Examples</th><th>Expected</th></tr></thead>
+<tbody>
+<tr><td><strong>Normal</strong></td><td>Valid data well inside the range</td><td>15, 28</td><td>Accepted</td></tr>
+<tr><td><strong>Extreme / boundary</strong></td><td>Values at the very edge of the valid range, and the first values just outside</td><td>0, 40 (valid); -1, 41 (invalid)</td><td>0 and 40 accepted; -1 and 41 rejected</td></tr>
+<tr><td><strong>Abnormal</strong></td><td>Invalid data that must be rejected without a crash</td><td>-50, 99, 4.5, abc, empty input</td><td>Rejected</td></tr>
+</tbody></table></div>
+<p class="explanation">Mistakes with <code>&gt;</code> and <code>&gt;=</code> are common, and only boundary data finds them. Run the code below to see this.</p>
+<div class="runner" data-lang="pseudocode" data-title="Boundary test data"><pre>FUNCTION InRange(N : INTEGER) RETURNS BOOLEAN
+   RETURN (N &gt;= 0) AND (N &lt;= 40)
+ENDFUNCTION
+
+OUTPUT "Normal 20: ", InRange(20)
+OUTPUT "Boundary 0: ", InRange(0)
+OUTPUT "Boundary 40: ", InRange(40)
+OUTPUT "Just outside -1: ", InRange(-1)
+OUTPUT "Just outside 41: ", InRange(41)</pre></div>
+<div class="callout ms"><p>Test-plan questions give one mark per row. Range 150 to 155: boundary 150 and 155 (accepted), 149 and 156 (rejected), and abnormal values far below or above, each with the right expected result. Give a reason in the explanation column. For a validation question, give different invalid strings that break different rules (wrong length, invalid character, wrong format).</p></div>
+<div class="callout warn"><p>Do not give two test values that test the same thing. Each test must have its own purpose.</p></div>
+
+<h3 class="sub-title">Maintenance</h3>
+<p class="explanation"><strong>Maintenance</strong> is the work done on a program after it has been released. It is needed because users find faults, the world changes, and users want better programs. A program that is not maintained slowly becomes useless.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Purpose</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><strong>Corrective</strong></td><td>Fix faults (bugs) found after release</td><td>A crash on one input; a wrong total</td></tr>
+<tr><td><strong>Adaptive</strong></td><td>Change the program to suit a changed environment or requirement</td><td>New hardware or operating system; new legislation; changed user requirements; changed library modules</td></tr>
+<tr><td><strong>Perfective</strong></td><td>Improve a program that already works, by making it better</td><td>Faster response; easier interface; new useful feature; tidier code</td></tr>
+</tbody></table></div>
+<div class="callout example"><p>A shop program has to add a new tax rate required by law: adaptive. It crashes when the basket is empty: corrective. It is changed to respond twice as fast: perfective.</p></div>
+<div class="callout ms"><p>An error found after release is corrected in the maintenance stage (corrective). Speed improvement is perfective. New hardware is adaptive. The other reasons for adaptive: changed requirements, new technology or libraries, new legislation.</p></div>
+<p class="explanation">(Extra: some books also name <em>preventive</em> maintenance, changes that make future faults less likely. It is not required here.)</p>
+
+<h3 class="sub-title">Analysing and amending an existing program</h3>
+<p class="explanation">You may be given a working program and asked to add a feature. Follow these steps.</p>
+<ol>
+<li>Read the whole program. Work out what each module, variable and loop does. A short dry run helps.</li>
+<li>Find where the new feature belongs. Change as little as possible.</li>
+<li>Write the new code in the same style, with meaningful names and comments.</li>
+<li>Test the new feature and also re-test old behaviour (nothing else must break).</li>
+</ol>
+<div class="derive" data-title="Enhance an existing program">
+<div class="step"><p>Program: it adds the numbers a user enters until 0, then outputs the total. Enhance it to also output the average.</p></div>
+<div class="step"><p>Analysis: a loop adds each number to Total. It has no count of numbers entered.</p></div>
+<div class="step"><p>Amendment: add <code>Count ← 0</code> before the loop and <code>Count ← Count + 1</code> inside it. After the loop, output <code>Total / Count</code>.</p></div>
+<div class="step"><p>Think about faults: if the user enters only 0, Count is 0 and the division is a run-time error. Add <code>IF Count &gt; 0 THEN ... ENDIF</code>.</p><p class="why">Test data: a normal list (4, 6, 0 gives 5), one number, and only 0 as the boundary and abnormal case.</p></div>
+</div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A program compiles and runs but outputs the wrong total. What kind of error is this?</p><div class="mcq-options"><button data-why="A syntax error would stop it compiling.">Syntax error</button><button data-correct>Logic error</button><button data-why="A run-time error crashes the program.">Run-time error</button><button data-why="Adaptive is a type of maintenance, not an error.">Adaptive error</button></div><p class="mcq-why">The algorithm is wrong, but the code obeys the language rules and does not crash.</p></div>
+<div class="mcq"><p class="mcq-q">Valid ages are 18 to 65 inclusive. Which set contains boundary test data only?</p><div class="mcq-options"><button data-why="40 is normal data and abc is abnormal.">40, abc</button><button data-why="These are well outside the range and are abnormal.">-5, 200</button><button data-correct>17, 18, 65, 66</button><button data-why="30 is normal data.">30, 31</button></div><p class="mcq-why">18 and 65 are the edges of the range. 17 and 66 are the first values outside it.</p></div>
+<div class="mcq"><p class="mcq-q">A module is not yet written, but the main program must be tested. What should be used?</p><div class="mcq-options"><button data-why="Beta testing is by real users near release.">Beta testing</button><button data-why="Acceptance testing is by the client at the end.">Acceptance testing</button><button data-why="Dry runs are done on paper and do not run the program.">A dry run of the whole program</button><button data-correct>A stub that returns a fixed value</button></div><p class="mcq-why">A stub stands in for the missing module so the rest can run.</p></div>
+<div class="mcq"><p class="mcq-q">A program is updated to work with a new operating system. This is:</p><div class="mcq-options"><button data-why="Corrective maintenance fixes faults.">Corrective maintenance</button><button data-correct>Adaptive maintenance</button><button data-why="Perfective maintenance improves a working program.">Perfective maintenance</button><button data-why="Testing is a stage before release.">Alpha testing</button></div><p class="mcq-why">The environment changed, so the program was adapted to it.</p></div>
+<div class="mcq"><p class="mcq-q">Which testing is done by a small group of real users just before general release?</p><div class="mcq-options"><button data-why="Alpha testing is done in-house.">Alpha testing</button><button data-why="White-box testing is done by someone who sees the code.">White-box testing</button><button data-correct>Beta testing</button><button data-why="Integration testing combines tested modules.">Integration testing</button></div><p class="mcq-why">Beta testing puts the program in real conditions and gathers feedback.</p></div>
+
+<!-- coverage: "show understanding of ways of exposing and avoiding faults in programs" -> Avoiding and exposing faults (h3) -->
+<!-- coverage: "locate and identify the different types of errors: syntax, logic, run-time" -> Types of error (h3, table) -->
+<!-- coverage: "correct identified errors" -> Locating and correcting errors (h3, derive) -->
+<!-- coverage: "methods of testing: dry run, walkthrough, white-box, black-box, integration, alpha, beta, acceptance, stub; select appropriate data" -> Dry run and trace table, Methods of testing (h3s) -->
+<!-- coverage: "need for a test strategy and test plan and their likely contents" -> Test strategy and test plan (h3) -->
+<!-- coverage: "choose appropriate test data: normal, abnormal and extreme/boundary" -> Choosing test data (h3, runner) -->
+<!-- coverage: "need for continuing maintenance and differences between perfective, adaptive, corrective" -> Maintenance (h3, table) -->
+<!-- coverage: "analyse an existing program and make amendments to enhance functionality" -> Analysing and amending an existing program (h3, derive) -->

@@ -1,0 +1,96 @@
+<h2 class="section-title" id="sp-8-4"><span class="spec-badge"><small>Spec</small>8.4</span>CSS animations</h2>
+
+<div class="callout spec"><ul>
+<li>Use CSS transitions and transforms to animate elements.</li>
+<li>Know the transition properties, the transform properties, 3D transforms and cubic-bezier timing.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>transition</strong> changes a property smoothly over a time instead of instantly.</li>
+<li>A <strong>transform</strong> moves, turns, resizes or skews an element without changing the layout around it.</li>
+<li>Transitions are triggered by a change, usually <code>:hover</code>. Put <code>transition</code> on the normal state.</li>
+<li>"Over 3 seconds" means the change takes 3 seconds, not that it starts after 3 seconds.</li>
+<li>3D transforms need <code>perspective</code> to look 3D.</li>
+</ul>
+
+<h3 class="sub-title">Transition properties</h3>
+<p class="explanation">A <strong>transition</strong> animates the change between two states of a property (for example when the mouse hovers).</p>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>transition-property</code></td><td>Which property changes (or <code>all</code>).</td><td><code>opacity</code></td></tr>
+<tr><td><code>transition-duration</code></td><td>How long the change takes.</td><td><code>3s</code>, <code>500ms</code></td></tr>
+<tr><td><code>transition-timing-function</code></td><td>The speed curve.</td><td><code>ease</code>, <code>linear</code>, <code>ease-in</code>, <code>ease-out</code>, <code>ease-in-out</code></td></tr>
+<tr><td><code>transition-delay</code></td><td>Wait before starting.</td><td><code>1s</code></td></tr>
+<tr><td><code>transition</code></td><td>Shorthand for all four.</td><td><code>all 3s ease 0s</code></td></tr>
+</tbody></table></div>
+<p class="explanation">Put the <code>transition</code> in the normal rule, so it also runs back when the mouse leaves. Put the new value in the <code>:hover</code> rule.</p>
+
+<h3 class="sub-title">Transform properties</h3>
+<p class="explanation"><code>transform</code> changes the shape or position of an element. You can list several functions in one value.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>rotate(90deg)</code></td><td>Turns clockwise (use <code>-90deg</code> for anti-clockwise).</td></tr>
+<tr><td><code>scale(1.5)</code>, <code>scaleX()</code>, <code>scaleY()</code></td><td>Makes the element bigger or smaller (1 is normal size).</td></tr>
+<tr><td><code>translate(20px, 10px)</code></td><td>Moves right and down (negative values move left and up).</td></tr>
+<tr><td><code>skew(20deg)</code></td><td>Slants the element.</td></tr>
+</tbody></table></div>
+<p class="explanation"><code>transform-origin</code> sets the point it turns around (the centre by default).</p>
+<div class="runner" data-lang="web" data-title="Transition and transform"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.box { width: 100px; height: 100px; margin: 40px; background: purple; color: white;
+       transition: all 3s ease; }
+.box:hover { transform: rotate(180deg); border-radius: 50%; background: orange; }
+img, .fade { width: 100px; height: 60px; background: teal; transition: opacity 1s; }
+.fade:hover { opacity: 0.5; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="box"&gt;Hover me&lt;/div&gt;
+&lt;div class="fade"&gt;Fades to 50%&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+<div class="callout ms"><p>For <code>img:hover { transition: 3s; transform: rotate(180deg) }</code>: on hover (1) the image rotates 180 degrees (1) over 3 seconds (1). Do not write "after 3 seconds". For "a heading rotated 90 degrees anti-clockwise" write <code>transform: rotate(-90deg)</code> and a purple colour. For "square becomes a circle over one second" use <code>border-radius</code> of at least 50% on hover and <code>transition</code> of 1s. For "images fade to 50%" use <code>img:hover { opacity: 0.5 }</code>.</p></div>
+
+<h3 class="sub-title">3D transforms</h3>
+<p class="explanation">3D transforms turn an element around the X axis (left to right), Y axis (up and down) or Z axis (towards the viewer). <code>rotateX()</code>, <code>rotateY()</code>, <code>rotateZ()</code> and <code>rotate3d()</code> do this, and <code>translateZ()</code>, <code>scale3d()</code> work in 3D too. <code>rotateZ(90deg)</code> looks like a flat 2D turn. For depth, add <code>perspective</code> to the parent (for example <code>perspective: 400px</code>); a smaller number gives a stronger effect. <code>transform-style: preserve-3d</code> keeps children in 3D, and <code>backface-visibility: hidden</code> hides the back of a turned element.</p>
+<div class="runner" data-lang="web" data-title="3D rotate"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.scene { perspective: 400px; width: 150px; margin: 40px; }
+.card { height: 100px; background: crimson; color: white; transition: transform 2s; }
+.card:hover { transform: rotateY(60deg) rotateX(20deg); }
+.flat { width: 100px; height: 60px; background: navy; transform: rotateZ(90deg); margin: 60px; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="scene"&gt;&lt;div class="card"&gt;Hover: 3D turn&lt;/div&gt;&lt;/div&gt;
+&lt;div class="flat"&gt;rotateZ(90deg)&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Cubic-bezier timing</h3>
+<p class="explanation"><code>cubic-bezier(x1, y1, x2, y2)</code> defines your own speed curve for a transition. The curve starts at (0,0) and ends at (1,1). The four numbers are the two control points that bend it. x values must be between 0 and 1. y values can go outside, giving an overshoot or bounce.</p>
+<ul>
+<li><code>linear</code> is <code>cubic-bezier(0, 0, 1, 1)</code>: constant speed.</li>
+<li><code>ease</code> (the default) is <code>cubic-bezier(0.25, 0.1, 0.25, 1)</code>: fast then slow.</li>
+<li><code>ease-in</code> is <code>cubic-bezier(0.42, 0, 1, 1)</code>: slow start.</li>
+<li><code>ease-out</code> is <code>cubic-bezier(0, 0, 0.58, 1)</code>: slow end.</li>
+<li><code>cubic-bezier(0.5, 1.8, 0.5, 0.8)</code> overshoots then settles.</li>
+</ul>
+<div class="runner" data-lang="web" data-title="Timing functions"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.track { width: 300px; margin: 6px 0; background: #ddd; }
+.dot { width: 30px; height: 20px; background: green; transition: transform 2s; }
+.track:hover .dot { transform: translateX(270px); }
+.l { transition-timing-function: linear; }
+.e { transition-timing-function: ease-in; }
+.c { transition-timing-function: cubic-bezier(0.5, 1.8, 0.5, 0.8); }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p&gt;Hover each track.&lt;/p&gt;
+&lt;div class="track"&gt;&lt;div class="dot l"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="track"&gt;&lt;div class="dot e"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="track"&gt;&lt;div class="dot c"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+<div class="callout tip"><p>Past papers also show a Z-axis question: a class sets the rectangle's properties, and a second class applies <code>transform: rotateZ(90deg)</code>. When answering with line numbers, say which lines set the shape and which line applies the transform.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which property sets how long a transition takes?</p><div class="mcq-options"><button data-why="Delay is a wait before it starts.">transition-delay</button><button data-correct>transition-duration</button><button data-why="That sets the speed curve.">transition-timing-function</button><button data-why="That chooses what changes.">transition-property</button></div><p class="mcq-why">Duration is the time the change takes, such as 3s.</p></div>
+<div class="mcq"><p class="mcq-q">Which value turns an element 90 degrees anti-clockwise?</p><div class="mcq-options"><button data-why="Positive turns clockwise.">rotate(90deg)</button><button data-correct>rotate(-90deg)</button><button data-why="Scale changes size.">scale(90)</button><button data-why="Translate moves, not turns.">translate(-90px)</button></div><p class="mcq-why">A negative angle turns anti-clockwise.</p></div>
+<div class="mcq"><p class="mcq-q"><code>img { transition: 3s } img:hover { transform: rotate(180deg) }</code>. When the mouse is over the image, it:</p><div class="mcq-options"><button data-why="The transition does not delay the start.">Waits 3 seconds, then rotates</button><button data-why="The rotation is 180 degrees.">Rotates 90 degrees</button><button data-correct>Rotates 180 degrees over 3 seconds</button><button data-why="Without hover nothing changes.">Rotates forever</button></div><p class="mcq-why">The 3s is the duration of the change.</p></div>
+<div class="mcq"><p class="mcq-q">What makes a 3D transform look three-dimensional?</p><div class="mcq-options"><button data-why="Opacity has no depth effect.">opacity</button><button data-why="Margins do not add depth.">margin</button><button data-why="Border only draws a line.">border</button><button data-correct>perspective</button></div><p class="mcq-why">Perspective sets the distance to the viewer, giving depth.</p></div>
+
+<!-- coverage: "transition properties" -> Transition properties (h3) -->
+<!-- coverage: "transform properties" -> Transform properties (h3) -->
+<!-- coverage: "3D transforms" -> 3D transforms (h3) -->
+<!-- coverage: "cubic-bezier" -> Cubic-bezier timing (h3) -->

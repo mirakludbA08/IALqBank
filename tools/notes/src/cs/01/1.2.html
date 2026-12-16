@@ -1,0 +1,167 @@
+<h2 class="section-title" id="sp-1-2"><span class="spec-badge"><small>Spec</small>1.2</span>Multimedia</h2>
+
+<div class="callout spec"><ul>
+<li>Explain how a bitmap image is encoded, using the terms pixel, file header, image resolution, screen resolution and colour depth (bit depth).</li>
+<li>Calculate the file size of a bitmap image, and say how changing its resolution or colour depth changes quality and file size.</li>
+<li>Explain how a vector graphic is encoded, using the terms drawing object, property and drawing list. Choose between bitmap and vector for a task.</li>
+<li>Explain how sound is sampled and stored, using the terms analogue, digital, sampling, sampling rate and sampling resolution, and the effect of changing the rate and resolution.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A bitmap is a grid of pixels. Each pixel has a binary code for its colour.</li>
+<li>Bitmap file size (bits) = pixels in the image x colour depth. Divide by 8 for bytes.</li>
+<li>A vector graphic is a drawing list of objects, each with properties. It scales without losing quality.</li>
+<li>Sound is sampled: the amplitude is measured at regular intervals and each sample is stored in binary.</li>
+<li>Higher sampling rate or higher sampling resolution gives a more accurate sound and a bigger file.</li>
+</ul>
+
+<h3 class="sub-title">Bitmap images</h3>
+<p>A <strong>bitmap image</strong> is made of a grid of tiny squares. Each square is a <strong>pixel</strong> (picture element), the smallest addressable element of the image, and has one colour. Each colour has its own unique binary code, and the codes are stored in order, row by row.</p>
+<p>The <strong>colour depth</strong> (or <strong>bit depth</strong>) is the number of bits used to store the colour of each pixel. With <em>n</em> bits there are 2<sup><em>n</em></sup> colours.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Colour depth</th><th>Number of colours</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>1 bit</td><td>2</td><td>Black and white: 1 for black, 0 for white</td></tr>
+<tr><td>8 bits</td><td>256</td><td>Simple graphics</td></tr>
+<tr><td>16 bits</td><td>65 536</td><td></td></tr>
+<tr><td>24 bits</td><td>16 777 216</td><td>Photographs (true colour)</td></tr>
+</tbody></table></div>
+<p>The <strong>image resolution</strong> is the number of pixels in the image, usually given as width x height (for example 1920 x 1080), or the number of pixels per unit length. More pixels means more detail.</p>
+<p>The <strong>screen resolution</strong> is the number of pixels the display can show, also as width x height. It is a property of the screen, not of the file. Changing the screen resolution does not change the file size.</p>
+<p>A bitmap file begins with a <strong>file header</strong>: data about the image (metadata), not the picture itself. It tells the software how to read the pixel data. Typical items are the file type, the width and height (dimensions), the colour depth, the file size, the compression type and the data offset (where the pixel data starts).</p>
+<div class="callout ms"><p>"Describe how a bitmap image is encoded" is credited for: the image is made of pixels, each pixel has one colour, each colour has a unique binary code, and the codes are stored in sequence. A header holds the metadata.</p></div>
+
+<h3 class="sub-title">Bitmap file size</h3>
+<p>Every pixel uses the same number of bits, so:</p>
+<p><strong>file size in bits = width x height x colour depth.</strong> Divide by 8 for bytes, then by 1000 or 1024 for larger units. The calculation is an estimate because it ignores the header.</p>
+<div class="derive" data-title="A 2 000 000 pixel image with 16-bit colour depth: size in MB">
+<div class="step"><p>Bits = 2 000 000 x 16 = 32 000 000.</p></div>
+<div class="step"><p>Bytes = 32 000 000 / 8 = 4 000 000. In megabytes: 4 000 000 / 1 000 000 = 4.</p></div>
+<div class="step"><p>Answer: 4 MB.</p></div>
+</div>
+<div class="derive" data-title="A 1024 x 512 image with 8-bit colour depth: size in mebibytes">
+<div class="step"><p>Pixels = 1024 x 512 = 524 288.</p></div>
+<div class="step"><p>Bits = 524 288 x 8. Bytes = 524 288 x 8 / 8 = 524 288.</p></div>
+<div class="step"><p>Mebibytes = 524 288 / 1024 / 1024 = 0.5.</p><p class="why">Use 1024 for kibibyte and mebibyte, and 1000 for kilobyte and megabyte. The unit in the question tells you which.</p></div>
+</div>
+<div class="derive" data-title="A 4000 x 3000 image with a colour depth of 4 bytes: size in MB">
+<div class="step"><p>The depth is already in bytes, so no division by 8 is needed.</p></div>
+<div class="step"><p>4000 x 3000 x 4 = 48 000 000 bytes.</p></div>
+<div class="step"><p>48 000 000 / 1 000 000 = 48 MB.</p></div>
+</div>
+<div class="callout warn"><p>Check whether the colour depth is in bits or bytes before you divide by 8. Write the working line (pixels x depth) because it earns a mark even if the answer is wrong.</p></div>
+<div class="cs-widget" data-widget="filesize"></div>
+
+<h3 class="sub-title">Changing a bitmap: quality and file size</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Change</th><th>Effect on quality</th><th>Effect on file size</th></tr></thead>
+<tbody>
+<tr><td>Increase image resolution (more pixels)</td><td>More detail, a sharper image</td><td>Larger</td></tr>
+<tr><td>Decrease image resolution</td><td>Detail lost, the image looks blocky (pixelated)</td><td>Smaller</td></tr>
+<tr><td>Increase colour depth</td><td>More shades, so it is closer to the original colours</td><td>Larger (more bits per pixel)</td></tr>
+<tr><td>Decrease colour depth</td><td>Fewer shades, banding, less like the original</td><td>Smaller</td></tr>
+<tr><td>Change the screen resolution</td><td>Changes how the image appears on the screen only</td><td>No change</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Two elements that can be changed to reduce file size: colour (bit) depth and image resolution. For a lower bit depth, say both: fewer colour shades so detail is lost, and fewer bits per pixel so the file is smaller.</p></div>
+
+<h3 class="sub-title">Vector graphics</h3>
+<p>A <strong>vector graphic</strong> is not stored as pixels. It is stored as a description of the shapes, as instructions to draw them.</p>
+<ul>
+<li>A <strong>drawing object</strong> is one shape in the picture, such as a line, circle, rectangle or text. It is created from a mathematical formula.</li>
+<li>A <strong>property</strong> is one attribute that defines how a drawing object looks. For a circle the properties are the centre coordinates, the radius, the line width, the line colour, the line style and the fill colour.</li>
+<li>The <strong>drawing list</strong> is the list of all the drawing objects, with their properties, and the commands needed to draw them.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Object</th><th>Properties stored</th></tr></thead>
+<tbody>
+<tr><td>Circle</td><td>centre (x, y), radius, line colour, line width, fill colour</td></tr>
+<tr><td>Rectangle</td><td>top-left corner (x, y), width, height, line colour, fill colour</td></tr>
+<tr><td>Text</td><td>position, text, font, size, colour</td></tr>
+</tbody></table></div>
+<p>The software redraws the image from the list each time it is shown. Because shapes are formulae, the image can be enlarged without pixelation. Changing one object's colour only changes one property, and the file size does not change.</p>
+
+<h3 class="sub-title">Bitmap or vector: choosing for a task</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Bitmap</th><th>Vector</th></tr></thead>
+<tbody>
+<tr><td>Stored as</td><td>Pixels, each with a colour code</td><td>A drawing list of objects and properties</td></tr>
+<tr><td>Enlarged</td><td>Becomes pixelated</td><td>Stays sharp</td></tr>
+<tr><td>File size</td><td>Large for detailed or high-resolution images</td><td>Usually small for simple shapes</td></tr>
+<tr><td>Best for</td><td>Photographs and images with fine, varied detail</td><td>Logos, diagrams, plans, posters, maps, anything that must be resized</td></tr>
+<tr><td>Editing</td><td>Edit individual pixels</td><td>Edit whole objects and their properties</td></tr>
+</tbody></table></div>
+<div class="callout example"><p>A company logo is printed on a business card and on a huge banner. Choose vector: one small file scales to both sizes without pixelation. A photograph of a beach is full of tiny colour changes and cannot be described by a few shapes, so choose bitmap.</p></div>
+<div class="callout ms"><p>"Describe how a logo is represented as a vector graphic" is credited for: a drawing list of shapes (drawing objects), with coordinates and commands, and properties such as colour and line thickness. Reasons for vector: scales without pixelation, and a smaller file.</p></div>
+
+<h3 class="sub-title">Sound: analogue and digital</h3>
+<p><strong>Analogue data</strong> is continuously changing: it can take any value within a range. A sound wave is analogue. <strong>Digital data</strong> has only separate, fixed values, stored in binary. A computer can only store digital data, so an analogue sound has to be converted.</p>
+<p>The conversion is called <strong>sampling</strong>. The amplitude (height) of the sound wave is measured at regular time intervals. Each measurement (sample) is stored as a binary number, and the numbers are stored in sequence.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 240" role="img" aria-label="A sound wave with the amplitude measured at regular intervals">
+<title>Sampling a sound wave</title>
+<line class="dg-line" x1="40" y1="20" x2="40" y2="210"/>
+<line class="dg-line" x1="40" y1="130" x2="690" y2="130"/>
+<text class="dg-small" x="44" y="14" text-anchor="start">amplitude</text>
+<text class="dg-small" x="690" y="150" text-anchor="end">time</text>
+<polyline class="dg-accent" fill="none" points="60,130 90,95 120,73 150,73 180,95 210,130 240,165 270,187 300,187 330,165 360,130 390,95 420,73 450,73 480,95 510,130 540,165 570,187 600,187 630,165 660,130"/>
+<line class="dg-dash" x1="120" y1="130" x2="120" y2="73"/>
+<line class="dg-dash" x1="180" y1="130" x2="180" y2="95"/>
+<line class="dg-dash" x1="240" y1="130" x2="240" y2="165"/>
+<line class="dg-dash" x1="300" y1="130" x2="300" y2="187"/>
+<line class="dg-dash" x1="420" y1="130" x2="420" y2="73"/>
+<line class="dg-dash" x1="480" y1="130" x2="480" y2="95"/>
+<line class="dg-dash" x1="540" y1="130" x2="540" y2="165"/>
+<line class="dg-dash" x1="600" y1="130" x2="600" y2="187"/>
+<circle class="dg-fill" cx="120" cy="73" r="4"/>
+<circle class="dg-fill" cx="180" cy="95" r="4"/>
+<circle class="dg-fill" cx="240" cy="165" r="4"/>
+<circle class="dg-fill" cx="300" cy="187" r="4"/>
+<circle class="dg-fill" cx="420" cy="73" r="4"/>
+<circle class="dg-fill" cx="480" cy="95" r="4"/>
+<circle class="dg-fill" cx="540" cy="165" r="4"/>
+<circle class="dg-fill" cx="600" cy="187" r="4"/>
+<text class="dg-small" x="150" y="228" text-anchor="middle">Each dot is one sample, taken at equal time intervals</text>
+</svg>
+<figcaption>The wave is continuous (analogue). The dots are the samples. Each sample's height is stored as a binary number.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Sampling</td><td>Measuring the amplitude of the sound wave at regular intervals</td></tr>
+<tr><td>Sampling rate</td><td>The number of samples taken per second, in hertz (Hz)</td></tr>
+<tr><td>Sampling resolution</td><td>The number of bits used to store each sample (also called bit depth)</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Changing the sampling rate and resolution</h3>
+<p>The stored sound is only an approximation of the analogue wave. The difference between the real value and the nearest stored value is a quantisation error.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Change</th><th>Accuracy</th><th>File size</th></tr></thead>
+<tbody>
+<tr><td>Higher sampling rate</td><td>Smaller gaps between samples, so the stored wave is closer to the original and has more detail</td><td>Larger: more samples are stored</td></tr>
+<tr><td>Lower sampling rate</td><td>Less accurate, and detail is lost</td><td>Smaller</td></tr>
+<tr><td>Higher sampling resolution</td><td>More bits per sample, so more possible amplitude values, a closer match and smaller quantisation errors</td><td>Larger: more bits per sample</td></tr>
+<tr><td>Lower sampling resolution</td><td>Less accurate, with larger quantisation errors</td><td>Smaller</td></tr>
+<tr><td>Longer recording</td><td>No change</td><td>Larger</td></tr>
+</tbody></table></div>
+<p>Sound file size in bits = sampling rate x sampling resolution x time in seconds. For stereo, multiply by 2 channels.</p>
+<div class="derive" data-title="A 20-minute recording at 50 kHz and 16 bits: size in MB">
+<div class="step"><p>Time = 20 x 60 = 1200 seconds. Rate = 50 kHz = 50 000 samples per second.</p></div>
+<div class="step"><p>Bits = 50 000 x 1200 x 16 = 960 000 000.</p></div>
+<div class="step"><p>Bytes = 960 000 000 / 8 = 120 000 000, which is 120 MB.</p></div>
+</div>
+<div class="callout ms"><p>"Explain why a higher sampling rate gives a sound closer to the original, and a larger file" is credited for: smaller gaps between the samples, so the stored wave is more accurate (2); more samples recorded in each second, so more bits to store (2). For resolution: more bits per sample means more amplitude values, closer to the analogue wave, with smaller quantisation errors.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A bitmap has 800 x 600 pixels and a colour depth of 24 bits. What is the approximate file size (ignoring the header)?</p><div class="mcq-options"><button data-why="This is the number of pixels, which ignores the colour depth.">480 000 bytes</button><button data-why="This forgets to divide the bits by 8.">11.52 MB</button><button data-correct>1.44 MB</button><button data-why="This divides by 8 twice.">0.18 MB</button></div><p class="mcq-why">800 x 600 = 480 000 pixels. x 24 bits = 11 520 000 bits. / 8 = 1 440 000 bytes = 1.44 MB.</p></div>
+<div class="mcq"><p class="mcq-q">Which change leaves the file size of a bitmap image unchanged?</p><div class="mcq-options"><button data-why="Removing pixels makes the file smaller.">Halving the image resolution</button><button data-correct>Changing the screen resolution</button><button data-why="Fewer bits per pixel makes the file smaller.">Reducing the colour depth</button><button data-why="More pixels makes the file larger.">Doubling the image width</button></div><p class="mcq-why">Screen resolution belongs to the display, not the image file.</p></div>
+<div class="mcq"><p class="mcq-q">A sound is recorded again with a higher sampling resolution only. What happens?</p><div class="mcq-options"><button data-why="The number of samples per second has not changed.">More samples per second are taken</button><button data-why="The file is larger, because every sample has more bits.">The file is smaller</button><button data-why="More bits per sample gives a more accurate sound, so it does not get worse.">The quantisation errors get larger</button><button data-correct>The sound is closer to the original and the file is larger</button></div><p class="mcq-why">Resolution is the bits per sample. More bits means more levels, so a closer match and more data.</p></div>
+<div class="mcq"><p class="mcq-q">Why is a vector graphic better than a bitmap for a company logo?</p><div class="mcq-options"><button data-why="Vector graphics do not store pixels, and pixels are not what makes the logo scalable.">It stores a colour for every pixel</button><button data-correct>It can be enlarged without becoming pixelated</button><button data-why="Vector graphics are not best for photographs, which have too much fine detail.">It shows photographic detail better</button><button data-why="Bitmaps also use a colour depth. The advantage is scaling, not colours.">It has more colours</button></div><p class="mcq-why">The shapes are redrawn from formulae at any size, and the file is usually small.</p></div>
+
+<!-- coverage: "how data for a bitmapped image are encoded" -> Bitmap images (h3) -->
+<!-- coverage: "pixel, file header, image resolution, screen resolution, colour depth/bit depth" -> Bitmap images (h3) -->
+<!-- coverage: "calculations to estimate the file size for a bitmap image" -> Bitmap file size (h3), filesize widget -->
+<!-- coverage: "effects of changing elements of a bitmap image on the image quality and file size" -> Changing a bitmap (h3) -->
+<!-- coverage: "how data for a vector graphic are encoded; drawing object, property, drawing list" -> Vector graphics (h3) -->
+<!-- coverage: "justify the use of a bitmap image or a vector graphic for a given task" -> Bitmap or vector (h3) -->
+<!-- coverage: "how sound is represented and encoded; sampling, sampling rate, sampling resolution, analogue and digital data" -> Sound: analogue and digital (h3) -->
+<!-- coverage: "impact of changing the sampling rate and resolution, including file size and accuracy" -> Changing the sampling rate and resolution (h3) -->

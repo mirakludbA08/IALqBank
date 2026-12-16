@@ -1,0 +1,465 @@
+<h2 class="section-title" id="sp-19-1"><span class="spec-badge"><small>Spec</small>19.1</span>Algorithms</h2>
+
+<div class="callout spec"><p>You must be able to:</p>
+<ul>
+<li>explain and write linear search and binary search, say when binary search can be used, and say how its speed changes as the data grows;</li>
+<li>explain and write insertion sort and bubble sort, and say how the starting order and the number of items affect them;</li>
+<li>describe and use the abstract data types stack, queue, linked list, binary tree and dictionary, and write algorithms to find, insert and delete items;</li>
+<li>explain that a graph is an ADT, describe its features and justify its use (no code needed);</li>
+<li>show how one ADT can be built from another ADT or from built-in types;</li>
+<li>compare algorithms by time and memory, using Big O notation.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Binary search needs a <strong>sorted</strong> list. It halves the search area each time: O(log n). Linear search works on any list: O(n).</li>
+<li>Bubble sort and insertion sort are both O(n<sup>2</sup>) in the worst case. Nearly sorted data is much faster for both.</li>
+<li>A stack is LIFO (one pointer, the top). A queue is FIFO (a front and a rear). A circular queue wraps its pointers round the array.</li>
+<li>A linked list stores each item with a pointer to the next. Insert and delete change pointers, so no item is shifted.</li>
+<li>A binary tree node has a left and a right pointer. Smaller items go left, larger items go right.</li>
+<li>Big O describes how the time or the memory grows with n in the worst case. Drop constants and smaller terms.</li>
+</ul>
+
+<h3 class="sub-title">Linear search</h3>
+<p class="explanation">A <strong>linear search</strong> checks each item in turn, from the first, until it finds the target or reaches the end. The list does not need to be in order. It is simple, but with n items it may need n comparisons.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION LinearSearch(ToFind : INTEGER) RETURNS INTEGER
+   // Data is a global ARRAY[1:MaxIndex] OF INTEGER
+   DECLARE Index : INTEGER
+   Index &larr; 1
+   WHILE Index &lt;= MaxIndex AND Data[Index] &lt;&gt; ToFind
+      Index &larr; Index + 1
+   ENDWHILE
+   IF Index &gt; MaxIndex THEN
+      RETURN -1            // not found
+   ELSE
+      RETURN Index         // position of the item
+   ENDIF
+ENDFUNCTION</code></pre>
+<p class="explanation">The loop stops for one of two reasons: the item is found, or the index passes the end. Always test for both. If the data is sorted you may also stop early when an item larger than the target is reached.</p>
+<div class="callout ms"><p>For "write a linear search" the marks are for: a header with the parameter and a return; a loop through the array; comparing each item with the target; stopping when found; returning the position (or a message or -1) when found and a different result when not found. Counting questions (for example "how many times does the value occur?") need the loop to continue to the end of the array.</p></div>
+
+<h3 class="sub-title">Binary search</h3>
+<p class="explanation">A <strong>binary search</strong> looks at the middle item of the search area. If it is the target, stop. If the target is smaller, discard the upper half. If the target is larger, discard the lower half. Repeat on what is left until the item is found or nothing is left.</p>
+<p class="explanation"><strong>Condition for binary search:</strong> the list must be sorted (ascending or descending). It must also be possible to jump straight to the middle, as in an array.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION BinarySearch(ToFind : INTEGER) RETURNS INTEGER
+   // Data is a global ARRAY[1:MaxIndex] OF INTEGER, sorted ascending
+   DECLARE Lower, Upper, Mid : INTEGER
+   Lower &larr; 1
+   Upper &larr; MaxIndex
+   WHILE Lower &lt;= Upper
+      Mid &larr; (Lower + Upper) DIV 2
+      IF Data[Mid] = ToFind THEN
+         RETURN Mid
+      ELSE
+         IF Data[Mid] &lt; ToFind THEN
+            Lower &larr; Mid + 1
+         ELSE
+            Upper &larr; Mid - 1
+         ENDIF
+      ENDIF
+   ENDWHILE
+   RETURN -1               // not found
+ENDFUNCTION</code></pre>
+
+<div class="derive" data-title="Binary search: find 31 in a sorted list">
+<div class="step"><p>The list has 8 items, in positions 1 to 8: 3, 8, 12, 17, 23, 31, 40, 52. Find 31.</p></div>
+<div class="step"><p>Lower = 1, Upper = 8. Mid = (1 + 8) DIV 2 = 4. Item 4 is 17. 17 &lt; 31, so Lower = 5.</p></div>
+<div class="step"><p>Lower = 5, Upper = 8. Mid = (5 + 8) DIV 2 = 6. Item 6 is 31. Found at position 6.</p><p class="why">Two comparisons instead of six. The first comparison removed positions 1 to 4.</p></div>
+</div>
+
+<div class="derive" data-title="Binary search: 10 is not in the list">
+<div class="step"><p>Same list. Find 10.</p></div>
+<div class="step"><p>Lower = 1, Upper = 8, Mid = 4. Item is 17. 17 &gt; 10, so Upper = 3.</p></div>
+<div class="step"><p>Lower = 1, Upper = 3, Mid = 2. Item is 8. 8 &lt; 10, so Lower = 3.</p></div>
+<div class="step"><p>Lower = 3, Upper = 3, Mid = 3. Item is 12. 12 &gt; 10, so Upper = 2.</p></div>
+<div class="step"><p>Now Lower (3) &gt; Upper (2), so the loop ends and the function returns -1.</p><p class="why">The search area has become empty, so the item is not there.</p></div>
+</div>
+
+<h3 class="sub-title">How binary search performance changes with the number of items</h3>
+<p class="explanation">Each comparison halves the search area. So doubling the number of items adds only one more comparison. The worst case is about log<sub>2</sub>(n) comparisons, written O(log n). A linear search on the same data needs up to n comparisons, O(n).</p>
+<div class="table-wrap"><table><thead><tr><th>Items (n)</th><th>Linear search, worst case</th><th>Binary search, worst case</th></tr></thead><tbody>
+<tr><td>8</td><td>8</td><td>4</td></tr>
+<tr><td>1 000</td><td>1 000</td><td>10</td></tr>
+<tr><td>1 000 000</td><td>1 000 000</td><td>20</td></tr>
+</tbody></table></div>
+<p class="explanation">The cost of binary search is that the data must already be sorted. If the data changes often, keeping it sorted costs time. For a single search of a small unsorted list, linear search is fine.</p>
+<div class="callout ms"><p>"Describe how a binary search works" is marked on: the list is sorted; look at the middle item; compare it with the target; discard the half that cannot contain it; repeat until found or no items are left. "Explain performance" is marked on: time increases only slowly as the list gets bigger (O(log n)), and linear search time grows in step with the list (O(n)).</p></div>
+<div class="callout warn"><p>Do not say binary search is "always faster". It cannot be used on an unsorted list, and for tiny lists the difference is small.</p></div>
+
+<h3 class="sub-title">Bubble sort</h3>
+<p class="explanation">A <strong>bubble sort</strong> compares each pair of neighbouring items and swaps them if they are in the wrong order. After one pass, the largest item has "bubbled" to the end. Repeat passes until a pass makes no swaps. Each pass can stop one place earlier, because the end of the list is already sorted.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE BubbleSort()
+   // Data is a global ARRAY[1:MaxIndex] OF INTEGER
+   DECLARE Last, J, Temp : INTEGER
+   DECLARE Swapped : BOOLEAN
+   Last &larr; MaxIndex
+   REPEAT
+      Swapped &larr; FALSE
+      FOR J &larr; 1 TO Last - 1
+         IF Data[J] &gt; Data[J + 1] THEN
+            Temp &larr; Data[J]
+            Data[J] &larr; Data[J + 1]
+            Data[J + 1] &larr; Temp
+            Swapped &larr; TRUE
+         ENDIF
+      NEXT J
+      Last &larr; Last - 1
+   UNTIL Swapped = FALSE OR Last = 1
+ENDPROCEDURE</code></pre>
+<p class="explanation">The <code>Swapped</code> flag is what makes it "efficient": if a pass makes no swaps, the list is sorted and the sort stops. A swap needs a temporary variable, or the values are lost.</p>
+<div class="derive" data-title="Bubble sort: 5, 2, 4, 1">
+<div class="step"><p>Start: 5 2 4 1.</p></div>
+<div class="step"><p>Pass 1: 5 &gt; 2 swap (2 5 4 1); 5 &gt; 4 swap (2 4 5 1); 5 &gt; 1 swap (2 4 1 5). The 5 is now in place.</p></div>
+<div class="step"><p>Pass 2: 2 &lt; 4 no swap; 4 &gt; 1 swap (2 1 4 5). The 4 is in place.</p></div>
+<div class="step"><p>Pass 3: 2 &gt; 1 swap (1 2 4 5). Pass 4 would make no swaps, so the sort stops.</p><p class="why">Result: 1 2 4 5. n items need at most n - 1 passes that swap.</p></div>
+</div>
+<div class="callout ms"><p>Bubble sort marks: an outer loop (until no swaps or until n - 1 passes); an inner loop over the neighbours with the correct range; comparing adjacent items; swapping using a temporary variable; a flag or a shrinking boundary for efficiency. If a second array must stay in step, swap it at the same time.</p></div>
+
+<h3 class="sub-title">Insertion sort</h3>
+<p class="explanation">An <strong>insertion sort</strong> keeps the front of the list sorted. It takes the next item, shifts every larger item in the sorted part one place right, and drops the item into the gap.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE InsertionSort()
+   // Data is a global ARRAY[1:MaxIndex] OF INTEGER
+   DECLARE I, Position, Value : INTEGER
+   FOR I &larr; 2 TO MaxIndex
+      Value &larr; Data[I]               // item to insert
+      Position &larr; I - 1
+      WHILE Position &gt;= 1 AND Data[Position] &gt; Value
+         Data[Position + 1] &larr; Data[Position]   // shift right
+         Position &larr; Position - 1
+      ENDWHILE
+      Data[Position + 1] &larr; Value    // insert into the gap
+   NEXT I
+ENDPROCEDURE</code></pre>
+<div class="derive" data-title="Insertion sort: 5, 2, 4, 1">
+<div class="step"><p>Start: 5 2 4 1. The sorted part is just the first item, 5.</p></div>
+<div class="step"><p>I = 2, Value = 2. 5 &gt; 2, shift 5 right. Insert 2 at the front: 2 5 4 1.</p></div>
+<div class="step"><p>I = 3, Value = 4. 5 &gt; 4, shift 5. 2 &lt; 4, stop. Insert 4: 2 4 5 1.</p></div>
+<div class="step"><p>I = 4, Value = 1. Shift 5, 4 and 2 right. Insert 1 at the front: 1 2 4 5.</p><p class="why">The value is stored first, because the shifting overwrites its original place.</p></div>
+</div>
+<div class="callout ms"><p>Insertion sort marks: store the value before the inner loop; an inner loop that tests <code>Data[Position] &gt; Value</code>; shift the larger item along; update the position; put the stored value into the gap; an outer loop through all the elements.</p></div>
+
+<div class="cs-widget" data-widget="sort"></div>
+
+<h3 class="sub-title">What affects the performance of a sort</h3>
+<ul>
+<li><strong>Number of items:</strong> more items take longer. Both sorts are O(n<sup>2</sup>): ten times the items means about a hundred times the work.</li>
+<li><strong>Initial order of the data:</strong> already sorted or nearly sorted data is fastest. Data in reverse order is the worst case.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Sort</th><th>Already sorted</th><th>Reverse order or random</th><th>Extra memory</th></tr></thead><tbody>
+<tr><td>Bubble sort (with a swap flag)</td><td>One pass with no swaps: O(n)</td><td>O(n<sup>2</sup>)</td><td>O(1)</td></tr>
+<tr><td>Insertion sort</td><td>No shifting, so O(n)</td><td>O(n<sup>2</sup>)</td><td>O(1)</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe two ways the data affects the performance of a sort" is marked: partially sorted data is faster, completely out-of-order data is slower; more items take longer.</p></div>
+
+<h3 class="sub-title">Abstract data types</h3>
+<p class="explanation">An <strong>abstract data type (ADT)</strong> is a collection of data together with the operations allowed on it. It says <em>what</em> can be done, not <em>how</em> it is stored. The same ADT can be built in different ways, for example a stack held in an array or in a linked list. Programs only use the operations, so the storage can change without changing the programs.</p>
+<div class="table-wrap"><table><thead><tr><th>ADT</th><th>Rule</th><th>Main operations</th></tr></thead><tbody>
+<tr><td>Stack</td><td>Last in, first out (LIFO). Items are added and removed at one end, the top.</td><td>push, pop</td></tr>
+<tr><td>Queue</td><td>First in, first out (FIFO). Items are added at the rear and removed from the front.</td><td>enqueue, dequeue</td></tr>
+<tr><td>Linked list</td><td>Each node holds data and a pointer to the next node. The last pointer is null.</td><td>find, insert, delete</td></tr>
+<tr><td>Binary tree</td><td>Each node has at most two children, left and right.</td><td>find, insert, traverse</td></tr>
+<tr><td>Dictionary</td><td>A set of key and value pairs. Each key is unique.</td><td>add, find by key, delete</td></tr>
+<tr><td>Graph</td><td>Nodes (vertices) joined by edges.</td><td>add node, add edge, find a route</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Compare a stack and a queue" is marked: FIFO versus LIFO; a stack uses one end and a queue uses both ends (two pointers); both can vary in size. "Justify a linked list instead of an array for a stack": a linked list is dynamic (it grows and shrinks and uses memory only as needed) and is edited by changing pointers, while an array is static and has a fixed size.</p></div>
+
+<h3 class="sub-title">Stack</h3>
+<p class="explanation">A stack in an array uses a <code>TopPointer</code> that holds the index of the top item. With <code>BasePointer = 1</code> and <code>TopPointer = 0</code> the stack is empty. It is full when <code>TopPointer = MaxSize</code>.</p>
+<pre class="code" data-lang="pseudocode"><code>CONSTANT MaxSize = 10
+DECLARE Stack : ARRAY[1:10] OF INTEGER
+DECLARE BasePointer, TopPointer : INTEGER
+BasePointer &larr; 1
+TopPointer &larr; 0
+
+PROCEDURE Push(NewItem : INTEGER)          // insert
+   IF TopPointer = MaxSize THEN
+      OUTPUT "Stack full"
+   ELSE
+      TopPointer &larr; TopPointer + 1
+      Stack[TopPointer] &larr; NewItem
+   ENDIF
+ENDPROCEDURE
+
+FUNCTION Pop() RETURNS INTEGER             // delete and return
+   DECLARE Item : INTEGER
+   Item &larr; -1
+   IF TopPointer &gt;= BasePointer THEN
+      Item &larr; Stack[TopPointer]
+      TopPointer &larr; TopPointer - 1
+   ELSE
+      OUTPUT "Stack empty"
+   ENDIF
+   RETURN Item
+ENDFUNCTION</code></pre>
+<p class="explanation">Pop does not erase the old value. It only moves the pointer down, and the next push overwrites it.</p>
+
+<h3 class="sub-title">Queue</h3>
+<p class="explanation">A <strong>circular queue</strong> in an array has a <code>FrontPointer</code> (next item to remove), a <code>RearPointer</code> (last item added) and a <code>Length</code> (number of items). When a pointer moves past the last index it wraps round to 0. This reuses the space freed at the front.</p>
+<pre class="code" data-lang="pseudocode"><code>CONSTANT MaxSize = 5
+DECLARE Queue : ARRAY[0:4] OF STRING
+DECLARE FrontPointer, RearPointer, Length : INTEGER
+FrontPointer &larr; 0
+RearPointer &larr; -1
+Length &larr; 0
+
+FUNCTION Enqueue(NewItem : STRING) RETURNS BOOLEAN    // insert
+   IF Length = MaxSize THEN
+      RETURN FALSE                                     // full
+   ENDIF
+   RearPointer &larr; RearPointer + 1
+   IF RearPointer = MaxSize THEN
+      RearPointer &larr; 0                             // wrap
+   ENDIF
+   Queue[RearPointer] &larr; NewItem
+   Length &larr; Length + 1
+   RETURN TRUE
+ENDFUNCTION
+
+FUNCTION Dequeue() RETURNS STRING                      // delete and return
+   DECLARE Item : STRING
+   IF Length = 0 THEN
+      RETURN "Empty"
+   ENDIF
+   Item &larr; Queue[FrontPointer]
+   FrontPointer &larr; FrontPointer + 1
+   IF FrontPointer = MaxSize THEN
+      FrontPointer &larr; 0                            // wrap
+   ENDIF
+   Length &larr; Length - 1
+   RETURN Item
+ENDFUNCTION</code></pre>
+<div class="callout ms"><p>Queue and stack questions are marked line by line: declare the array and pointers with the right start values; check full before inserting and empty before removing; move the pointer; wrap round for a circular queue; update the count; store or return the item; return TRUE or an "Empty" message as the question asks. Different start values are accepted if the code is consistent.</p></div>
+
+<div class="cs-widget" data-widget="adt"></div>
+
+<h3 class="sub-title">Linked list</h3>
+<p class="explanation">A <strong>linked list</strong> is a list of <strong>nodes</strong>. Each node holds data and a <strong>pointer</strong> to the next node. The last node's pointer is <strong>null</strong> (here -1). A <code>HeadPointer</code> (also called the start pointer) gives the first node. The nodes can be anywhere in memory, because the pointers give the order.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 170" role="img" aria-label="A linked list of three nodes, Ant, Bee and Cat, each with a pointer to the next node, the last pointer being null.">
+<defs><marker id="arr-19-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-text" x="105" y="35" text-anchor="middle">HeadPointer</text>
+<line class="dg-line" x1="105" y1="42" x2="105" y2="58" marker-end="url(#arr-19-1-a)"/>
+<rect class="dg-box" x="40" y="60" width="130" height="50"/>
+<line class="dg-line" x1="105" y1="60" x2="105" y2="110"/>
+<text class="dg-text" x="72" y="90" text-anchor="middle">Ant</text>
+<line class="dg-line" x1="137" y1="85" x2="258" y2="85" marker-end="url(#arr-19-1-a)"/>
+<rect class="dg-box" x="260" y="60" width="130" height="50"/>
+<line class="dg-line" x1="325" y1="60" x2="325" y2="110"/>
+<text class="dg-text" x="292" y="90" text-anchor="middle">Bee</text>
+<line class="dg-line" x1="357" y1="85" x2="478" y2="85" marker-end="url(#arr-19-1-a)"/>
+<rect class="dg-box" x="480" y="60" width="130" height="50"/>
+<line class="dg-line" x1="545" y1="60" x2="545" y2="110"/>
+<text class="dg-text" x="512" y="90" text-anchor="middle">Cat</text>
+<text class="dg-text" x="577" y="90" text-anchor="middle">null</text>
+<text class="dg-small" x="72" y="135" text-anchor="middle">data</text>
+<text class="dg-small" x="137" y="135" text-anchor="middle">pointer</text>
+</svg>
+<figcaption>Each node is a data part and a pointer part. The pointer of the last node is null.</figcaption></figure>
+<p class="explanation">In an exam the list is usually held in two arrays (or an array of records), plus a head pointer and a <strong>free pointer</strong>. The free pointer starts a second list of unused nodes. Here the array has 10 nodes and every free node points to the next.</p>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Data : ARRAY[0:9] OF STRING
+DECLARE Ptr : ARRAY[0:9] OF INTEGER
+DECLARE HeadPointer, FreePointer : INTEGER
+HeadPointer &larr; -1              // empty list
+FreePointer &larr; 0               // first free node
+FOR I &larr; 0 TO 8
+   Ptr[I] &larr; I + 1
+NEXT I
+Ptr[9] &larr; -1                   // end of the free list</code></pre>
+<p class="explanation"><strong>Find an item.</strong> Start at the head and follow the pointers until the item is found or the pointer is null.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION FindItem(ToFind : STRING) RETURNS INTEGER
+   DECLARE Current : INTEGER
+   Current &larr; HeadPointer
+   WHILE Current &lt;&gt; -1 AND Data[Current] &lt;&gt; ToFind
+      Current &larr; Ptr[Current]
+   ENDWHILE
+   RETURN Current              // -1 means not found
+ENDFUNCTION</code></pre>
+<p class="explanation"><strong>Insert an item</strong> (keeping the list in alphabetical order). Take a node from the free list, store the data, find where it belongs, then change two pointers.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE InsertItem(NewItem : STRING)
+   DECLARE NewPos, Current, Previous : INTEGER
+   IF FreePointer = -1 THEN
+      OUTPUT "List full"
+   ELSE
+      NewPos &larr; FreePointer
+      FreePointer &larr; Ptr[NewPos]         // remove from free list
+      Data[NewPos] &larr; NewItem
+      Previous &larr; -1
+      Current &larr; HeadPointer
+      WHILE Current &lt;&gt; -1 AND Data[Current] &lt; NewItem
+         Previous &larr; Current
+         Current &larr; Ptr[Current]
+      ENDWHILE
+      Ptr[NewPos] &larr; Current             // new node points on
+      IF Previous = -1 THEN
+         HeadPointer &larr; NewPos           // new first node
+      ELSE
+         Ptr[Previous] &larr; NewPos
+      ENDIF
+   ENDIF
+ENDPROCEDURE</code></pre>
+<p class="explanation">This also handles an empty list: <code>Current</code> is -1, so the new node points to null and becomes the head.</p>
+<p class="explanation"><strong>Delete an item.</strong> Find it, remember the node before it, make that node skip over it, then return the node to the free list.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE DeleteItem(ToDelete : STRING)
+   DECLARE Current, Previous : INTEGER
+   Previous &larr; -1
+   Current &larr; HeadPointer
+   WHILE Current &lt;&gt; -1 AND Data[Current] &lt;&gt; ToDelete
+      Previous &larr; Current
+      Current &larr; Ptr[Current]
+   ENDWHILE
+   IF Current = -1 THEN
+      OUTPUT "Not found"
+   ELSE
+      IF Previous = -1 THEN
+         HeadPointer &larr; Ptr[Current]     // deleting the first node
+      ELSE
+         Ptr[Previous] &larr; Ptr[Current]   // skip over it
+      ENDIF
+      Ptr[Current] &larr; FreePointer        // back to the free list
+      FreePointer &larr; Current
+   ENDIF
+ENDPROCEDURE</code></pre>
+<div class="callout tip"><p>When a pseudocode condition tests <code>Current &lt;&gt; -1 AND Data[Current] ...</code>, the exam accepts it. In a real language, check that the index is valid before using it. Always deal with the empty list and the first node as special cases.</p></div>
+
+<h3 class="sub-title">Binary tree</h3>
+<p class="explanation">A <strong>binary tree</strong> is made of nodes. Each node holds data, a left pointer and a right pointer. The top node is the <strong>root</strong>. A node with no children is a <strong>leaf</strong>. In a <strong>binary search tree</strong>, every item in the left branch is smaller than the node, and every item in the right branch is larger.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 240" role="img" aria-label="A binary search tree with root 50, children 30 and 70, and 30 has children 20 and 40.">
+<line class="dg-line" x1="360" y1="62" x2="220" y2="98"/>
+<line class="dg-line" x1="360" y1="62" x2="500" y2="98"/>
+<line class="dg-line" x1="220" y1="142" x2="140" y2="178"/>
+<line class="dg-line" x1="220" y1="142" x2="300" y2="178"/>
+<circle class="dg-box" cx="360" cy="40" r="22"/>
+<circle class="dg-box" cx="220" cy="120" r="22"/>
+<circle class="dg-box" cx="500" cy="120" r="22"/>
+<circle class="dg-box" cx="140" cy="200" r="22"/>
+<circle class="dg-box" cx="300" cy="200" r="22"/>
+<text class="dg-text" x="360" y="45" text-anchor="middle">50</text>
+<text class="dg-text" x="220" y="125" text-anchor="middle">30</text>
+<text class="dg-text" x="500" y="125" text-anchor="middle">70</text>
+<text class="dg-text" x="140" y="205" text-anchor="middle">20</text>
+<text class="dg-text" x="300" y="205" text-anchor="middle">40</text>
+<text class="dg-small" x="420" y="45" text-anchor="start">root</text>
+<text class="dg-small" x="590" y="125" text-anchor="start">leaf</text>
+</svg>
+<figcaption>Items inserted in the order 50, 30, 70, 20, 40. Smaller values go left, larger values go right.</figcaption></figure>
+<p class="explanation">In the exam a tree is held in arrays, like the linked list: <code>LeftPtr</code>, <code>Data</code> and <code>RightPtr</code> for each node, a <code>RootPtr</code> and a <code>FreePtr</code>. A null pointer is -1 (some papers use 0). Free nodes are chained through <code>LeftPtr</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Index</th><th>LeftPtr</th><th>Data</th><th>RightPtr</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>50</td><td>2</td></tr>
+<tr><td>1</td><td>3</td><td>30</td><td>4</td></tr>
+<tr><td>2</td><td>-1</td><td>70</td><td>-1</td></tr>
+<tr><td>3</td><td>-1</td><td>20</td><td>-1</td></tr>
+<tr><td>4</td><td>-1</td><td>40</td><td>-1</td></tr>
+</tbody></table></div>
+<p class="explanation">For this table <code>RootPtr = 0</code>. Check it against the diagram: node 0 (50) has left child node 1 (30) and right child node 2 (70).</p>
+<p class="explanation"><strong>Find an item.</strong> Start at the root. If the item is smaller, go left. If it is larger, go right. Stop when it matches or the pointer is null.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION SearchTree(Item : INTEGER) RETURNS INTEGER
+   DECLARE NowPtr : INTEGER
+   NowPtr &larr; RootPtr
+   WHILE NowPtr &lt;&gt; -1 AND Data[NowPtr] &lt;&gt; Item
+      IF Item &lt; Data[NowPtr] THEN
+         NowPtr &larr; LeftPtr[NowPtr]
+      ELSE
+         NowPtr &larr; RightPtr[NowPtr]
+      ENDIF
+   ENDWHILE
+   RETURN NowPtr               // -1 means not found
+ENDFUNCTION</code></pre>
+<p class="explanation"><strong>Insert an item.</strong> Search down the tree in the same way. When you reach a null pointer, put the new node there.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE InsertTree(Item : INTEGER)
+   DECLARE NewPos, NowPtr : INTEGER
+   DECLARE Placed : BOOLEAN
+   IF FreePtr = -1 THEN
+      OUTPUT "Tree full"
+   ELSE
+      NewPos &larr; FreePtr
+      FreePtr &larr; LeftPtr[NewPos]        // next free node
+      Data[NewPos] &larr; Item
+      LeftPtr[NewPos] &larr; -1
+      RightPtr[NewPos] &larr; -1
+      IF RootPtr = -1 THEN
+         RootPtr &larr; NewPos              // empty tree
+      ELSE
+         NowPtr &larr; RootPtr
+         Placed &larr; FALSE
+         REPEAT
+            IF Item &lt; Data[NowPtr] THEN
+               IF LeftPtr[NowPtr] = -1 THEN
+                  LeftPtr[NowPtr] &larr; NewPos
+                  Placed &larr; TRUE
+               ELSE
+                  NowPtr &larr; LeftPtr[NowPtr]
+               ENDIF
+            ELSE
+               IF RightPtr[NowPtr] = -1 THEN
+                  RightPtr[NowPtr] &larr; NewPos
+                  Placed &larr; TRUE
+               ELSE
+                  NowPtr &larr; RightPtr[NowPtr]
+               ENDIF
+            ENDIF
+         UNTIL Placed
+      ENDIF
+   ENDIF
+ENDPROCEDURE</code></pre>
+<div class="callout ms"><p>Tree search marks: set the pointer to the root; compare the item with the data; follow the left pointer if smaller, the right if larger; return the pointer when found; return a null value if the pointer becomes null. Tree insert marks: the empty tree case; traverse comparing left and right until the place is found; update the parent's pointer; set the new node's pointers to null. In drawing questions, give every unused pointer the null value (-1 or 0 as stated), and place each new node in the right position.</p></div>
+<div class="callout tip"><p>Searching a balanced tree is O(log n), like binary search. A tree built from sorted input becomes one long branch, and searching it is O(n).</p></div>
+
+<h3 class="sub-title">Graph</h3>
+<p class="explanation">A <strong>graph</strong> is an ADT made of <strong>nodes</strong> (also called vertices) joined by <strong>edges</strong>. Unlike a tree, a graph can have loops and has no root.</p>
+<ul>
+<li>An edge can be <strong>directed</strong> (one-way, drawn as an arrow) or undirected (two-way).</li>
+<li>An edge can have a <strong>weight</strong>, a value such as a distance, cost or time.</li>
+<li>Nodes joined by an edge are neighbours.</li>
+</ul>
+<p class="explanation"><strong>Uses.</strong> A graph is the right choice when items are connected in a way that is not a simple list or a hierarchy. Examples: a road or rail map with distances as weights (to find the shortest route); a computer network; social-media friendships; web pages and their links. A graph lets you ask "which nodes are connected?" and "what is the shortest or cheapest path?". A list or a tree cannot model those links.</p>
+<p class="explanation">Extra, not on the syllabus: a graph is often stored as an adjacency matrix (a 2D array with a value for each pair of nodes) or an adjacency list (each node has a list of its neighbours). You are not asked to write code for a graph.</p>
+
+<h3 class="sub-title">Building one ADT from another</h3>
+<p class="explanation">Every ADT has to be built from something simpler: built-in types (arrays, records, pointers) or another ADT.</p>
+<div class="table-wrap"><table><thead><tr><th>ADT</th><th>Built from</th><th>How</th></tr></thead><tbody>
+<tr><td>Stack</td><td>Array, or linked list</td><td>Array with a top pointer. Or a linked list where push and pop both work at the head.</td></tr>
+<tr><td>Queue</td><td>Array, or linked list</td><td>Circular array with front and rear pointers and a length. Or a linked list with a pointer to the first and last nodes.</td></tr>
+<tr><td>Linked list</td><td>Arrays or an array of records, with integer pointers</td><td>One array for data, one for pointers, a head pointer and a free pointer. In a language with objects, nodes that hold references.</td></tr>
+<tr><td>Dictionary</td><td>Array of key and value records, or a linked list</td><td>Each record holds a key and a value. Search the keys to find the value. (A faster way is a hash table, or a tree ordered by key.)</td></tr>
+<tr><td>Binary tree</td><td>Array of records, or linked nodes</td><td>Each record holds LeftPtr, Data and RightPtr, with a root pointer.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Identify one other ADT that can be implemented using..." and "Describe how a stack/queue/dictionary can be implemented" are marked on naming the underlying structure and saying how the pointers or indexes are used. The key advantage of a linked list is that it is dynamic and edited by pointer changes. The key limit of an array is its fixed size.</p></div>
+
+<h3 class="sub-title">Comparing algorithms and Big O notation</h3>
+<p class="explanation">Two algorithms that do the same task can be compared by <strong>time</strong> (how many steps or how long it takes) and <strong>memory</strong> (how much extra space it needs). Measuring seconds depends on the computer, so we count how the work grows with the number of items, n.</p>
+<p class="explanation"><strong>Big O notation</strong> describes how the time (time complexity) or memory (space complexity) of an algorithm grows as n grows, usually for the worst case. Keep only the fastest-growing term and drop constants: 3n<sup>2</sup> + 5n + 2 is O(n<sup>2</sup>).</p>
+<div class="table-wrap"><table><thead><tr><th>Big O</th><th>Name</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>O(1)</td><td>Constant</td><td>Time does not depend on n.</td><td>Push or pop on an array stack; read <code>Data[5]</code></td></tr>
+<tr><td>O(log n)</td><td>Logarithmic</td><td>Doubling n adds one step.</td><td>Binary search</td></tr>
+<tr><td>O(n)</td><td>Linear</td><td>Doubling n doubles the time.</td><td>Linear search; finding an item in a linked list</td></tr>
+<tr><td>O(n log n)</td><td>Linearithmic</td><td>A little worse than linear.</td><td>Efficient sorts such as merge sort (extra)</td></tr>
+<tr><td>O(n<sup>2</sup>)</td><td>Polynomial</td><td>Doubling n makes it four times longer.</td><td>Bubble sort, insertion sort</td></tr>
+<tr><td>O(2<sup>n</sup>)</td><td>Exponential</td><td>Adding one item doubles the time.</td><td>Naive recursive Fibonacci</td></tr>
+<tr><td>O(n!)</td><td>Factorial</td><td>Grows extremely fast.</td><td>Trying every ordering of n items</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>Space complexity.</strong> Linear search, binary search (as a loop), bubble sort and insertion sort sort or search in place, using a few extra variables: O(1) extra space. Storing a copy of the data needs O(n). A recursive algorithm uses stack memory for each call (see 19.2).</p>
+<div class="callout ms"><p>"Compare linear and binary search using Big O": linear checks each element, binary halves a sorted list; binary needs fewer comparisons; linear is O(n) and binary is O(log n). "Meaning of O(log n)": logarithmic time; the time grows slowly as the number of items grows; it describes the worst case.</p></div>
+<div class="callout warn"><p>Big O is not an exact running time. It shows the shape of the growth for large n. An O(n<sup>2</sup>) algorithm can still be faster than an O(n) one for a very small n.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which condition must be true before a binary search can be used on an array?</p><div class="mcq-options"><button data-why="Duplicates do not stop a binary search. It still finds one of the matching items.">The array must contain no duplicate values</button><button data-correct>The items must be sorted</button><button data-why="Binary search works for any size of array. The size only changes the number of steps.">The array must have an even number of items</button><button data-why="The target may or may not be in the list. A binary search reports -1 when it is missing.">The target item must be in the array</button></div><p class="mcq-why">Each step discards half the items by assuming everything on one side is smaller. That only works if the list is in order.</p></div>
+<div class="mcq"><p class="mcq-q">A sorted list has 1 000 000 items. About how many comparisons does a binary search need in the worst case?</p><div class="mcq-options"><button data-why="That is the worst case for a linear search, O(n).">1 000 000</button><button data-why="That is about n divided by 2, the average for a linear search.">500 000</button><button data-why="That is roughly the square root of n, which is not how binary search grows.">1 000</button><button data-correct>About 20</button></div><p class="mcq-why">2<sup>20</sup> is just over a million, so halving 20 times leaves no items.</p></div>
+<div class="mcq"><p class="mcq-q">In an array-based stack, the top pointer is 4 and Pop is called once. What happens?</p><div class="mcq-options"><button data-why="Pushing adds an item. Pop removes one.">The top pointer becomes 5 and a new item is stored</button><button data-why="The pointer is the thing that changes. The array is not shifted or cleared.">All the items move down one place</button><button data-correct>The item at index 4 is returned and the top pointer becomes 3</button><button data-why="Pop returns the top item, not the item at the base.">The item at index 1 is returned and the top pointer becomes 3</button></div><p class="mcq-why">A stack is LIFO. The most recently added item is the top, and removing it just moves the pointer down.</p></div>
+<div class="mcq"><p class="mcq-q">To delete a node from the middle of a linked list, what must be changed?</p><div class="mcq-options"><button data-why="Nothing needs to be shifted in a linked list. That is the main advantage over an array.">Every node after it is moved up one place</button><button data-why="The head pointer only changes when the first node is deleted.">The head pointer</button><button data-correct>The pointer of the previous node, so that it skips the deleted node</button><button data-why="Only the previous node's pointer needs to change. The node after is not altered.">The data of the next node</button></div><p class="mcq-why">The previous node then points to the node after the deleted one. The deleted node can be added to the free list.</p></div>
+<div class="mcq"><p class="mcq-q">Which of these is the Big O of bubble sort in the worst case?</p><div class="mcq-options"><button data-why="O(n) is the best case for bubble sort with a swap flag on already sorted data.">O(n)</button><button data-why="O(log n) is binary search. A sort has to look at every item.">O(log n)</button><button data-why="O(1) means constant time, which no sort can achieve for n items.">O(1)</button><button data-correct>O(n<sup>2</sup>)</button></div><p class="mcq-why">The inner loop makes up to n comparisons on each of up to n passes.</p></div>
+
+<!-- coverage: "show understanding of linear and binary searching methods" -> Linear search, Binary search (h3) -->
+<!-- coverage: "write an algorithm to implement a linear search" -> Linear search (h3), LinearSearch pseudocode -->
+<!-- coverage: "write an algorithm to implement a binary search" -> Binary search (h3), BinarySearch pseudocode and worked examples -->
+<!-- coverage: "the conditions necessary for the use of a binary search" -> Binary search (h3), condition paragraph -->
+<!-- coverage: "how the performance of a binary search varies according to the number of data items" -> How binary search performance changes (h3) -->
+<!-- coverage: "show understanding of insertion sort and bubble sort methods" -> Bubble sort, Insertion sort (h3) -->
+<!-- coverage: "write an algorithm to implement an insertion sort / bubble sort" -> pseudocode listings and traces -->
+<!-- coverage: "performance of a sorting routine may depend on the initial order of the data and the number of data items" -> What affects the performance of a sort (h3) -->
+<!-- coverage: "show understanding of and use abstract data types" -> Abstract data types (h3) -->
+<!-- coverage: "algorithms to find an item in a linked list, binary tree" -> Linked list FindItem, Binary tree SearchTree -->
+<!-- coverage: "algorithms to insert an item into a stack, queue, linked list, binary tree" -> Push, Enqueue, InsertItem, InsertTree -->
+<!-- coverage: "algorithms to delete an item from a stack, queue, linked list" -> Pop, Dequeue, DeleteItem -->
+<!-- coverage: "a graph is an example of an ADT; key features; justify its use" -> Graph (h3) -->
+<!-- coverage: "ADTs implemented from another ADT; stack, queue, linked list, dictionary, binary tree" -> Building one ADT from another (h3) -->
+<!-- coverage: "different algorithms can be compared by criteria such as time and memory; Big O for time and space complexity" -> Comparing algorithms and Big O notation (h3) -->

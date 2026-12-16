@@ -1,0 +1,157 @@
+<h2 class="section-title" id="sp-7-2"><span class="spec-badge"><small>Spec</small>7.2</span>Structural markup</h2>
+
+<div class="callout spec"><ul>
+<li>Explain block-level and inline elements.</li>
+<li>Explain content models: flow, sectioning, heading, phrasing, embedded and interactive.</li>
+<li>Use articles, sections, headings, paragraphs, thematic breaks, emphasis and importance.</li>
+<li>Create unordered, ordered (with <code>start</code> and <code>type</code>), description and nested lists.</li>
+<li>Create internal, external and email links, links that open in a new window or tab, and links to a part of the same page or of another page.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A block-level element starts on a new line and takes the full width. An inline element sits within a line.</li>
+<li>A content model is a set of rules about which elements may go inside which.</li>
+<li><code>&lt;hr&gt;</code> is a thematic break. <code>&lt;em&gt;</code> is emphasis. <code>&lt;strong&gt;</code> is importance.</li>
+<li><code>ol</code> uses <code>start</code> and <code>type</code>. Only <code>li</code> goes directly inside <code>ul</code> and <code>ol</code>.</li>
+<li>A link to part of a page uses <code>#id</code> in the <code>href</code>.</li>
+</ul>
+
+<h3 class="sub-title">Block-level and inline elements</h3>
+<p>A <b>block-level element</b> starts on a new line. It has space (margin) before and after it and it takes the full available width. It can contain other block-level elements and inline elements. Examples: <code>p</code>, <code>h1</code> to <code>h6</code>, <code>div</code>, <code>ul</code>, <code>ol</code>, <code>li</code>, <code>table</code>, <code>section</code>, <code>article</code>.</p>
+<p>An <b>inline element</b> does not start a new line. It takes only the width of its content and sits inside the flow of text. Examples: <code>a</code>, <code>em</code>, <code>strong</code>, <code>span</code>, <code>img</code>, <code>u</code>, <code>i</code>, <code>b</code>.</p>
+<div class="callout ms"><p>"Describe a block-level element": any two of starts on a new line, has margin or new lines before and after, takes the full available width, can contain other block-level or inline elements.</p></div>
+<div class="callout warn"><p>Do not put a block-level element inside an inline element such as <code>p</code> inside <code>em</code>. Put inline elements inside block-level ones.</p></div>
+
+<h3 class="sub-title">Content models</h3>
+<p>A <b>content model</b> is a group of elements that follow the same rules. The rules say what an element may contain and where it may be used. One element can belong to several models.</p>
+<div class="table-wrap"><table><thead><tr><th>Content model</th><th>What it is</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Flow</td><td>Almost all elements used in the body of a page. The broadest model.</td><td><code>p</code>, <code>div</code>, <code>ul</code>, <code>table</code>, <code>a</code>, <code>em</code></td></tr>
+<tr><td>Sectioning</td><td>Elements that define a section of the page and its own outline.</td><td><code>article</code>, <code>section</code>, <code>nav</code>, <code>aside</code></td></tr>
+<tr><td>Heading</td><td>Elements that give the title of a section.</td><td><code>h1</code> to <code>h6</code></td></tr>
+<tr><td>Phrasing</td><td>The text and the elements marked up inside it. Inline in most cases.</td><td><code>em</code>, <code>strong</code>, <code>span</code>, <code>a</code>, <code>img</code>, <code>br</code></td></tr>
+<tr><td>Embedded</td><td>Elements that bring in other content such as images, audio, video or other documents.</td><td><code>img</code>, <code>audio</code>, <code>video</code>, <code>iframe</code>, <code>canvas</code></td></tr>
+<tr><td>Interactive</td><td>Elements the user can click, type in or otherwise operate.</td><td><code>a</code> (with href), <code>button</code>, <code>input</code>, <code>select</code>, <code>textarea</code></td></tr>
+</tbody></table></div>
+<p>Other models exist too and were credited in an exam: metadata (<code>title</code>, <code>meta</code>, <code>link</code>), palpable, form-associated, transparent and universal. You need the six above.</p>
+<div class="callout example"><p>The <code>img</code> element is flow, phrasing and embedded at the same time. The <code>a</code> element is flow, phrasing and, when it has an <code>href</code>, interactive.</p></div>
+<div class="callout ms"><p>"Give the name of one content model other than flow": sectioning, heading, phrasing, embedded or interactive were all credited, and so were metadata and palpable. Flow was not.</p></div>
+
+<h3 class="sub-title">Articles, sections and headings</h3>
+<ul>
+<li><b>Article</b> (<code>&lt;article&gt;</code>): a self-contained piece that makes sense on its own, such as a news story or a blog post.</li>
+<li><b>Section</b> (<code>&lt;section&gt;</code>): a themed group of content, usually with its own heading, such as a chapter or a part of a page.</li>
+<li><b>Headings</b> (<code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>): titles. <code>h1</code> is the most important and <code>h6</code> the least. Use them in order and do not skip levels. A page normally has one <code>h1</code>.</li>
+</ul>
+
+<h3 class="sub-title">Paragraphs, thematic breaks, emphasis and importance</h3>
+<ul>
+<li><b>Paragraph</b> (<code>&lt;p&gt;</code>): a block of text. Browsers add space before and after it.</li>
+<li><b>Thematic break</b> (<code>&lt;hr&gt;</code>): a change of topic inside a section, shown as a horizontal line. It separates content so the page is clearer to read. It is self-closing.</li>
+<li><b>Emphasis</b> (<code>&lt;em&gt;</code>): stress on a word, as when you say it louder. Shown in italics by default.</li>
+<li><b>Importance</b> (<code>&lt;strong&gt;</code>): the text is important or serious. Shown in bold by default.</li>
+</ul>
+<div class="callout ms"><p>"Describe the purpose of a thematic break": it separates content, topics or sections so the page is clearer to read (1), by adding a horizontal line using <code>&lt;hr&gt;</code> (1). <code>&lt;br&gt;</code> or an empty line gets no mark.</p></div>
+<div class="callout tip"><p><code>em</code> and <code>strong</code> describe meaning. <code>i</code>, <code>b</code> and <code>u</code> only change the look (italic, bold, underline). A past practical asked students to fix an unclosed <code>&lt;u&gt;</code> and <code>&lt;i&gt;</code>, so check every tag is closed.</p></div>
+
+<pre class="code" data-lang="html"><code>&lt;article&gt;
+    &lt;h1&gt;School news&lt;/h1&gt;
+    &lt;section&gt;
+        &lt;h2&gt;Sports day&lt;/h2&gt;
+        &lt;p&gt;Sports day is &lt;em&gt;next&lt;/em&gt; Friday.&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;Bring a water bottle.&lt;/strong&gt;&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;hr&gt;
+    &lt;section&gt;
+        &lt;h2&gt;Library&lt;/h2&gt;
+        &lt;p&gt;The library closes at 4 pm.&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/article&gt;</code></pre>
+
+<h3 class="sub-title">Lists</h3>
+<h4>Unordered lists</h4>
+<p>An <b>unordered list</b> (<code>&lt;ul&gt;</code>) is for items where order does not matter. Each item is an <code>&lt;li&gt;</code> (list item). Browsers show bullets.</p>
+<h4>Ordered lists</h4>
+<p>An <b>ordered list</b> (<code>&lt;ol&gt;</code>) is for items where order matters, such as steps. Browsers show numbers. Two attributes change the numbering.</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Purpose</th><th>Values</th></tr></thead><tbody>
+<tr><td><code>start</code></td><td>The number the list starts counting from</td><td><code>start="5"</code> begins at 5</td></tr>
+<tr><td><code>type</code></td><td>The style of the markers</td><td><code>1</code> numbers, <code>a</code> or <code>A</code> letters, <code>i</code> or <code>I</code> Roman numerals</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"State the purpose of the type attribute on an ol": it sets the style of the list markers (numbers, letters, Roman numerals). Saying bullets or dots gets no mark.</p></div>
+<h4>Description lists</h4>
+<p>A <b>description list</b> (<code>&lt;dl&gt;</code>), also called a definition list, pairs terms with descriptions. Each term is a <code>&lt;dt&gt;</code> and each description a <code>&lt;dd&gt;</code>.</p>
+<h4>Nesting lists</h4>
+<p>To <b>nest</b> a list, put the inner <code>ul</code> or <code>ol</code> inside an <code>li</code> of the outer list, before the closing <code>&lt;/li&gt;</code>. A past practical had a missing <code>&lt;ul&gt;</code> before a nested item.</p>
+<div class="runner" data-lang="web" data-title="Four kinds of list"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8"&gt;
+        &lt;title&gt;Lists&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Event plan&lt;/h1&gt;
+        &lt;ul&gt;
+            &lt;li&gt;Book hall&lt;/li&gt;
+            &lt;li&gt;Arrange refreshments
+                &lt;ul&gt;
+                    &lt;li&gt;Coffee&lt;/li&gt;
+                    &lt;li&gt;Tea&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;ol start="3" type="I"&gt;
+            &lt;li&gt;Third step&lt;/li&gt;
+            &lt;li&gt;Fourth step&lt;/li&gt;
+        &lt;/ol&gt;
+        &lt;dl&gt;
+            &lt;dt&gt;HTML&lt;/dt&gt;
+            &lt;dd&gt;Language that structures web pages&lt;/dd&gt;
+            &lt;dt&gt;CSS&lt;/dt&gt;
+            &lt;dd&gt;Language that styles web pages&lt;/dd&gt;
+        &lt;/dl&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<p>Change <code>type="I"</code> to <code>type="a"</code> and <code>start="3"</code> to <code>start="10"</code> and watch the markers change.</p>
+
+<h3 class="sub-title">Links</h3>
+<p>A <b>hyperlink</b> uses the anchor element <code>&lt;a&gt;</code>. The <code>href</code> attribute holds the destination. The content between the tags (text or an image) is what the user clicks.</p>
+<div class="table-wrap"><table><thead><tr><th>Type of link</th><th>How to write it</th></tr></thead><tbody>
+<tr><td>Internal (another page of the same site)</td><td><code>&lt;a href="contact.html"&gt;Contact&lt;/a&gt;</code> using a relative path</td></tr>
+<tr><td>External (a page on another site)</td><td><code>&lt;a href="https://www.example.com"&gt;Example&lt;/a&gt;</code> using the full URL</td></tr>
+<tr><td>Email</td><td><code>&lt;a href="mailto:info@example.com"&gt;Email us&lt;/a&gt;</code> opens the user's email program</td></tr>
+<tr><td>New window or tab</td><td>Add <code>target="_blank"</code></td></tr>
+<tr><td>Part of the same page</td><td>Give the target an id, then <code>&lt;a href="#prices"&gt;Prices&lt;/a&gt;</code></td></tr>
+<tr><td>Part of another page</td><td>File name then hash and id: <code>&lt;a href="sailing.html#yachts"&gt;Find out more&lt;/a&gt;</code></td></tr>
+</tbody></table></div>
+<p>The link to a part of a page needs two halves that match exactly: an <code>id</code> on the target element (<code>&lt;h2 id="prices"&gt;</code>) and <code>#prices</code> in the <code>href</code>. A link can wrap an image, so the image becomes the clickable part.</p>
+<div class="callout ms"><p>An anchor around an <code>img</code> linking to booking.html: the image is a clickable hyperlink (1) that takes the user to booking.html (1). For a "Back to the top" link the marks were an id on the heading and an <code>href="#id"</code> that matched it.</p></div>
+<div class="runner" data-lang="web" data-title="Links"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8"&gt;
+        &lt;title&gt;Links&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1 id="top"&gt;Links&lt;/h1&gt;
+        &lt;p&gt;&lt;a href="#end"&gt;Jump to the end of this page&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;a href="https://www.example.com" target="_blank"&gt;External link in a new tab&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;a href="mailto:info@example.com"&gt;Email us&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;a href="sailing.html#yachts"&gt;To the yachts part of another page&lt;/a&gt;&lt;/p&gt;
+        &lt;p style="margin-top: 600px" id="end"&gt;The end.&lt;/p&gt;
+        &lt;p&gt;&lt;a href="#top"&gt;Back to the top&lt;/a&gt;&lt;/p&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<p>The link to sailing.html will not find a page here, as only one file exists in this box. The idea is the same on a real site.</p>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which describes a block-level element?</p><div class="mcq-options"><button data-why="That describes an inline element.">It sits inside a line of text and takes only the width it needs</button><button data-correct>It starts on a new line and takes the full available width</button><button data-why="Block-level elements can be inside other blocks, and they do not have to be hidden.">It is never shown on the page</button><button data-why="Block-level elements can hold other blocks and inline elements.">It cannot contain other elements</button></div><p class="mcq-why">Paragraphs, headings and lists are block-level.</p></div>
+<div class="mcq"><p class="mcq-q">Which element is a thematic break?</p><div class="mcq-options"><button data-why="br is a line break within text, not a thematic break.">&lt;br&gt;</button><button data-why="h1 is a heading.">&lt;h1&gt;</button><button data-correct>&lt;hr&gt;</button><button data-why="p is a paragraph.">&lt;p&gt;</button></div><p class="mcq-why"><code>hr</code> draws a horizontal line between topics.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>&lt;ol type="a" start="3"&gt;</code> show for the first item?</p><div class="mcq-options"><button data-why="type a gives letters, so numbers are not shown.">3</button><button data-why="start="3" counts from 3, not 1.">a</button><button data-why="Bullets belong to ul.">A bullet point</button><button data-correct>c</button></div><p class="mcq-why">Start 3 is the third marker, and with type a that is the letter c.</p></div>
+<div class="mcq"><p class="mcq-q">Which link opens the email program?</p><div class="mcq-options"><button data-why="This is an ordinary web link.">&lt;a href="info@example.com"&gt;</button><button data-correct>&lt;a href="mailto:info@example.com"&gt;</button><button data-why="target only controls where a link opens.">&lt;a target="email"&gt;</button><button data-why="This is an anchor link to a part of a page.">&lt;a href="#info@example.com"&gt;</button></div><p class="mcq-why">The <code>mailto:</code> prefix tells the browser to start an email.</p></div>
+<div class="mcq"><p class="mcq-q">A heading is <code>&lt;h2 id="fees"&gt;</code>. Which link jumps to it from the same page?</p><div class="mcq-options"><button data-why="Without the hash it looks for a file named fees.">&lt;a href="fees"&gt;</button><button data-correct>&lt;a href="#fees"&gt;</button><button data-why="That looks for a file named id.">&lt;a href="id=fees"&gt;</button><button data-why="The hash comes before the id, not after the file extension.">&lt;a href="fees.html#"&gt;</button></div><p class="mcq-why">The hash followed by the id jumps to the element with that id.</p></div>
+
+<!-- coverage: "block-level elements and inline elements" -> Block-level and inline elements (h3) -->
+<!-- coverage: "content models: flow, sectioning, heading, phrasing, embedded, interactive" -> Content models (h3) -->
+<!-- coverage: "articles, sections, headings" -> Articles, sections and headings (h3) -->
+<!-- coverage: "paragraphs, thematic breaks, emphasis, importance" -> Paragraphs, thematic breaks, emphasis and importance (h3) -->
+<!-- coverage: "lists: unordered, ordered with start and type, definition/description, nesting" -> Lists (h3, h4s) -->
+<!-- coverage: "links: internal, external, email, new window or tab, same page part, another page part" -> Links (h3) -->

@@ -1,0 +1,127 @@
+<h2 class="section-title" id="sp-8-2"><span class="spec-badge"><small>Spec</small>8.2</span>Database management systems (DBMS)</h2>
+
+<div class="callout spec"><p>You must be able to explain the features of a DBMS that solve the problems of a file-based approach: data management (including the data dictionary), data modelling, the logical schema, data integrity, and data security (including backup and access rights for individuals and groups). You must also explain how two DBMS software tools are used in practice: the developer interface and the query processor.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>DBMS</strong> is the software that creates, manages and controls access to a database.</li>
+<li>The <strong>data dictionary</strong> stores metadata: data about the data and its structure.</li>
+<li>The <strong>logical schema</strong> is the overall design of the database, independent of any DBMS (for example an E-R diagram).</li>
+<li>Integrity means data is accurate and consistent. Security means data is protected from unauthorised access and loss.</li>
+<li>The <strong>developer interface</strong> is used to build the database. The <strong>query processor</strong> runs queries.</li>
+</ul>
+
+<h3 class="sub-title">What a DBMS is</h3>
+<p class="explanation">A <strong>database management system (DBMS)</strong> sits between the users or programs and the stored data. Every request for data goes through it. Because it controls everything in one place, it can solve the problems of a file-based approach: redundancy, inconsistency, program-data dependence, poor privacy and hard queries.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="Users and programs send requests to the DBMS, which reads and writes the database and holds the data dictionary">
+<defs><marker id="arr-8-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="30" y="30" width="160" height="50"/>
+<text class="dg-text" x="110" y="60" text-anchor="middle">Users</text>
+<rect class="dg-box" x="30" y="130" width="160" height="50"/>
+<text class="dg-text" x="110" y="160" text-anchor="middle">Application programs</text>
+<rect class="dg-fill" x="280" y="60" width="170" height="100"/>
+<text class="dg-text dg-bold" x="365" y="100" text-anchor="middle">DBMS</text>
+<text class="dg-small" x="365" y="124" text-anchor="middle">data dictionary</text>
+<text class="dg-small" x="365" y="142" text-anchor="middle">query processor</text>
+<rect class="dg-box" x="540" y="75" width="150" height="70"/>
+<text class="dg-text" x="615" y="115" text-anchor="middle">Database</text>
+<line class="dg-line" x1="190" y1="55" x2="280" y2="95" marker-end="url(#arr-8-2-a)"/>
+<line class="dg-line" x1="190" y1="155" x2="280" y2="125" marker-end="url(#arr-8-2-a)"/>
+<line class="dg-line" x1="450" y1="110" x2="540" y2="110" marker-end="url(#arr-8-2-a)"/>
+</svg>
+<figcaption>All access to the data goes through the DBMS.</figcaption></figure>
+
+<h3 class="sub-title">Data management and the data dictionary</h3>
+<p class="explanation"><strong>Data management</strong> means the DBMS stores the data, keeps it organised in tables, and controls how it is stored, found, changed and deleted. Programs do not touch the files directly, so the stored structure can change without rewriting every program (program-data independence).</p>
+<p class="explanation">The DBMS keeps a <strong>data dictionary</strong>: a store of <strong>metadata</strong>, which is data about the database and its structure. It is used by the DBMS and by the designer.</p>
+<ul>
+<li>table names and field names</li>
+<li>data type and size of each field</li>
+<li>validation rules and other constraints</li>
+<li>primary keys and foreign keys</li>
+<li>relationships between tables</li>
+<li>views and access rights</li>
+</ul>
+<div class="callout ms"><p>"Describe the purpose and contents of the data dictionary": 1 mark for "stores metadata about the database", then up to 2 for contents such as field names, table names, data types, validation rules, keys, relationships.</p></div>
+<div class="callout warn"><p>The data dictionary does not hold the records themselves, such as a customer's name. It holds information about the structure, such as "CustomerName is VARCHAR(30)".</p></div>
+
+<h3 class="sub-title">Data modelling and the logical schema</h3>
+<p class="explanation"><strong>Data modelling</strong> is analysing the data an organisation needs and showing how it is organised: the entities, their attributes and the relationships. The model is drawn before the database is built, often as an E-R diagram.</p>
+<p class="explanation">A <strong>schema</strong> describes the structure of a database. The <strong>logical schema</strong> is the overall (conceptual) view of the structure: the tables, fields, keys and relationships. It is independent of any particular DBMS and of how the data is physically stored. An E-R diagram is an example. The designer uses it to build the database in a chosen DBMS.</p>
+<p class="explanation">Extra, for older papers: a database can have three levels of schema.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Level</th><th>Describes</th></tr></thead>
+<tbody>
+<tr><td>External</td><td>What each user or group sees (their view of the data).</td></tr>
+<tr><td>Conceptual (logical)</td><td>The whole database design, independent of the DBMS.</td></tr>
+<tr><td>Internal (physical)</td><td>How and where the data is stored on disk.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Identify the DBMS feature that describes the relationship between data and its structure": logical schema. For "describe the logical schema" the marks are for: an overview of the structure, shown for example as an E-R diagram, and independent of the DBMS.</p></div>
+
+<h3 class="sub-title">Data integrity</h3>
+<p class="explanation"><strong>Data integrity</strong> means the data is accurate, consistent and up to date. The DBMS keeps integrity in several ways.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>How it protects the data</th></tr></thead>
+<tbody>
+<tr><td>Validation rules</td><td>Reject data that is not allowed, such as a rating outside 1 to 5 (range check) or the wrong type.</td></tr>
+<tr><td>Data types</td><td>A field accepts only its declared type, so a date field will not take text.</td></tr>
+<tr><td>Primary keys</td><td>Stop two records having the same key.</td></tr>
+<tr><td>Referential integrity</td><td>Every foreign key must match a primary key. The DBMS refuses a booking for a customer who does not exist.</td></tr>
+<tr><td>Cascading update and delete</td><td>If a primary key changes or a record is deleted, the matching foreign key records are changed or deleted too, so no link is left broken.</td></tr>
+<tr><td>Normalisation and one copy of data</td><td>A fact stored once cannot disagree with itself.</td></tr>
+<tr><td>Record locking</td><td>When one user edits a record, others cannot change it at the same moment.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Security and integrity are different. <strong>Security</strong> guards against unauthorised access or loss. <strong>Integrity</strong> means the data is accurate and consistent. Mark schemes ask for this difference.</p></div>
+
+<h3 class="sub-title">Data security</h3>
+<p class="explanation"><strong>Data security</strong> protects the database from unauthorised access, damage and loss. The DBMS provides:</p>
+<ul>
+<li><strong>Access rights</strong> (permissions): each user or group of users gets an account with set rights, such as read only, read and write, or no access, to each table or view. A receptionist may see appointments but not salaries.</li>
+<li><strong>Views</strong>: a stored query that shows only some fields or records. A shop manager sees only their own shop's records.</li>
+<li><strong>Passwords</strong> (authentication): users must log in to prove who they are.</li>
+<li><strong>Encryption</strong>: the stored data is scrambled so it is unreadable if stolen.</li>
+<li><strong>Backup procedures</strong>: copies of the database are made regularly (for example a full copy each night plus incremental copies), stored safely off-site. After a failure or corruption, the DBMS restores the data from the backup (recovery).</li>
+<li><strong>Record or table locking</strong>: prevents simultaneous changes that could corrupt data.</li>
+</ul>
+<div class="callout ms"><p>"Describe how access rights protect the database": different accounts or logins have different rights (read only, write, no access), and views limit users to the data they need. Always describe the method; a name alone gets half the marks. "Methods other than authentication" means backup, access rights, views, locking or encryption, not passwords.</p></div>
+
+<h3 class="sub-title">Developer interface</h3>
+<p class="explanation">The <strong>developer interface</strong> is the part of the DBMS that a database designer or developer uses to build and change the database and its user screens. In practice the designer uses it to:</p>
+<ul>
+<li>create, modify and delete tables, fields, keys and relationships</li>
+<li>set data types and validation rules</li>
+<li>design input forms (with drop-down lists, check boxes and buttons)</li>
+<li>design reports and menus</li>
+<li>write and save queries</li>
+</ul>
+<div class="callout example"><p>A hotel designer uses the developer interface to build a BOOKING table, create a form with a drop-down list of room types for staff to book rooms, and design a report listing tonight's arrivals.</p></div>
+
+<h3 class="sub-title">Query processor</h3>
+<p class="explanation">The <strong>query processor</strong> is the part of the DBMS that takes a query from the user, runs it against the database and returns the results. A query may be written in SQL or built by example (query by example, QBE). In practice it:</p>
+<ol>
+<li>lets the user enter search criteria (for example all rooms booked on 5 May)</li>
+<li>searches the database for the data that meets the criteria</li>
+<li>organises the results (sorted, grouped or calculated) for display</li>
+</ol>
+<div class="callout ms"><p>"Describe the purpose of a query processor": allows the user to enter criteria (1), searches for data meeting the criteria (1), organises the results for display (1). Max 2 if no example. For a scenario, add an example, such as a hotel searching for guests arriving today.</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Developer interface</th><th>Query processor</th></tr></thead>
+<tbody>
+<tr><td>Used to build and change the database, forms, reports and menus</td><td>Used to ask questions of the data and get results</td></tr>
+<tr><td>Used by the designer or developer</td><td>Used by users, and by programs sending SQL</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which item would be stored in a data dictionary?</p><div class="mcq-options"><button data-why="This is a record held in a table, not metadata.">The name "Ann Lee" in a CUSTOMER record</button><button data-correct>The data type of the field CustomerName</button><button data-why="This is data held in a table.">A booking made last Tuesday</button><button data-why="This is data held in a table.">The total of all invoices</button></div><p class="mcq-why">The data dictionary stores metadata about structure, such as field names, data types and validation rules.</p></div>
+<div class="mcq"><p class="mcq-q">A designer wants to build a form with a drop-down list. Which DBMS tool is used?</p><div class="mcq-options"><button data-why="The query processor runs queries; it does not design screens.">Query processor</button><button data-why="The data dictionary stores metadata; it is not a design tool.">Data dictionary</button><button data-correct>Developer interface</button><button data-why="A logical schema is a design, not a tool for building forms.">Logical schema</button></div><p class="mcq-why">The developer interface is used to create tables, forms, reports and menus.</p></div>
+<div class="mcq"><p class="mcq-q">Which feature is a DBMS security feature that is not authentication?</p><div class="mcq-options"><button data-why="Validation is an integrity feature.">Validation rule on a field</button><button data-why="Logging in with a password is authentication.">Password</button><button data-correct>Views and access rights</button><button data-why="Normalisation reduces redundancy; it is not a security feature.">Normalisation</button></div><p class="mcq-why">Access rights and views limit what each user can see or change.</p></div>
+<div class="mcq"><p class="mcq-q">What does the logical schema describe?</p><div class="mcq-options"><button data-why="That is the internal (physical) view.">Where the files are on the disk</button><button data-why="That is an external view.">What one user sees on screen</button><button data-why="That is the data itself, not its structure.">The records in each table</button><button data-correct>The tables, fields, keys and relationships, independent of the DBMS</button></div><p class="mcq-why">An E-R diagram is an example of a logical schema.</p></div>
+
+<!-- coverage: "features provided by a DBMS that address the issues of a file based approach" -> What a DBMS is (h3) -->
+<!-- coverage: "data management, including maintaining a data dictionary" -> Data management and the data dictionary (h3) -->
+<!-- coverage: "data modelling" -> Data modelling and the logical schema (h3) -->
+<!-- coverage: "logical schema" -> Data modelling and the logical schema (h3) -->
+<!-- coverage: "data integrity" -> Data integrity (h3) -->
+<!-- coverage: "data security, including backup procedures and access rights to individuals / groups" -> Data security (h3) -->
+<!-- coverage: "developer interface" -> Developer interface (h3) -->
+<!-- coverage: "query processor" -> Query processor (h3) -->

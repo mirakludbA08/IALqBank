@@ -1,0 +1,151 @@
+<h2 class="section-title" id="sp-13-1"><span class="spec-badge"><small>Spec</small>13.1</span>User-defined data types</h2>
+
+<div class="callout spec"><p>You must be able to explain why programmers need to make their own data types. You must be able to define and use <strong>non-composite</strong> types (enumerated and pointer) and <strong>composite</strong> types (set, record and class/object). You must also be able to pick and design a suitable type for a given problem.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>user-defined data type</strong> is a new type that the programmer builds, because the built-in types do not fit the problem.</li>
+<li>Non-composite types are defined without referring to other types: <strong>enumerated</strong> and <strong>pointer</strong>.</li>
+<li>Composite types are built from other types: <strong>set</strong>, <strong>record</strong> and <strong>class/object</strong>.</li>
+<li>Record fields are reached with a dot: <code>Flight1.Destination</code>. Enumerated values are written without quotes.</li>
+<li>To design a type, list the data, choose the best type for each item, then group related items in a record.</li>
+</ul>
+
+<h3 class="sub-title">Why user-defined types are necessary</h3>
+<p class="explanation">The built-in (primitive) types are INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE. They are general. Many problems need something more exact.</p>
+<ul>
+<li>A <strong>user-defined data type</strong> is a new type made by the programmer, often from existing types. It extends the flexibility of the language.</li>
+<li>It groups related data under one name (a record), so the program is easier to read and change.</li>
+<li>It limits a variable to sensible values (an enumerated type only allows the listed days), so errors are caught early.</li>
+<li>It models real things: a stock item, a set of symbols, a link to a memory location.</li>
+</ul>
+<div class="callout ms"><p>For "describe the purpose of a user-defined data type" the marks are for: to create a new type from existing types, and to extend the flexibility of the language.</p></div>
+
+<h3 class="sub-title">Non-composite and composite types</h3>
+<div class="table-wrap"><table><thead><tr><th></th><th>Non-composite</th><th>Composite</th></tr></thead><tbody>
+<tr><td>Meaning</td><td>Defined without referring to any other type. It holds one value.</td><td>Built from, or refers to, more than one other type. It collects elements under one identifier.</td></tr>
+<tr><td>Examples</td><td>INTEGER, REAL, BOOLEAN (primitive); enumerated and pointer (user-defined)</td><td>Record, set, class/object</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>A pointer and an enumerated type are user-defined but still non-composite. Do not call them composite. A past question asked students to sort Pointer, Record, Set, Class and Integer: Record, Set and Class are composite.</p></div>
+
+<h3 class="sub-title">Enumerated type (non-composite)</h3>
+<p class="explanation">An <strong>enumerated data type</strong> is a user-defined, non-composite type with an ordered list of all its possible values. The values are names, not strings, so they have no quotes.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE Vehicle = (M100, M230, T101, T102, T120, T150)
+TYPE BuildingType = (house, bungalow, apartment, farm)
+
+DECLARE BuildingGroup : BuildingType
+BuildingGroup ← house</code></pre>
+<ul>
+<li>The variable can only hold one of the listed values.</li>
+<li>The values are ordered, so they can be compared (<code>house &lt; farm</code> is TRUE) and used in a loop or CASE.</li>
+<li>Use it for a field with a fixed range of values, such as day, colour or format.</li>
+</ul>
+<div class="callout ms"><p>Typical marks for declaring an enumerated type: <code>TYPE name =</code> (1) and the list of values in brackets (1). For a variable: <code>DECLARE session : timeOfDay</code>, then <code>session ← afternoon</code> with no quotes.</p></div>
+<p class="explanation">Extra (not named on the syllabus): a type can also limit a number to a range, as in <code>DECLARE NumberOfCopies : 1..10</code>.</p>
+
+<h3 class="sub-title">Pointer type (non-composite)</h3>
+<p class="explanation">A <strong>pointer data type</strong> is a user-defined, non-composite type whose values are memory addresses. It stores where a value is held, and the type of data held there.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE TIntPointer = ^INTEGER
+DECLARE Number : INTEGER
+DECLARE MyPointer : TIntPointer
+
+Number ← 42
+MyPointer ← ^Number      // MyPointer now holds the address of Number
+OUTPUT MyPointer^        // dereference: follow the pointer, gives 42
+MyPointer^ ← 50          // changes Number to 50</code></pre>
+<figure class="diagram"> <svg viewBox="0 0 720 190" role="img" aria-label="A pointer variable holding the address of another variable"><defs><marker id="arr-13-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="dg-fill" x="60" y="50" width="200" height="80"/><text class="dg-bold" x="160" y="82" text-anchor="middle">MyPointer</text><text class="dg-text" x="160" y="110" text-anchor="middle">holds address 2000</text><rect class="dg-box" x="460" y="50" width="200" height="80"/><text class="dg-bold" x="560" y="82" text-anchor="middle">Number</text><text class="dg-text" x="560" y="110" text-anchor="middle">value 42</text><text class="dg-small" x="560" y="155" text-anchor="middle">stored at address 2000</text><line class="dg-line" x1="260" y1="90" x2="458" y2="90" marker-end="url(#arr-13-1-a)"/><text class="dg-small" x="360" y="80" text-anchor="middle">points to</text></svg> <figcaption>The pointer does not hold the value 42. It holds the address where 42 is stored.</figcaption></figure>
+<p class="explanation">Pointers are used to build structures that link items, such as linked lists and trees. Each node holds data and a pointer to the next node.</p>
+<div class="callout ms"><p>Past questions: <code>TYPE SelectParts = ^Parts</code> (a pointer to the type Parts), and "a pointer stores memory addresses and the type of data referenced".</p></div>
+
+<h3 class="sub-title">Set type (composite)</h3>
+<p class="explanation">A <strong>set</strong> is a composite type holding an unordered collection of elements of one data type, with no repeats. It supports set operations such as <strong>union</strong> (all items in either set), <strong>intersection</strong> (items in both) and <strong>difference</strong>, and tests for membership.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE SymbolSet = SET OF CHAR
+DEFINE Operators ('+', '-', '*', '/', '^') : SymbolSet
+
+TYPE Numbers = SET OF INTEGER
+DEFINE EvenNumbers (2, 4, 6, 8, 10, 12) : Numbers</code></pre>
+<div class="callout ms"><p>For "describe the user-defined data type set": composite type, unordered elements, all of the same data type, supports set operations such as union and intersection. For declaring one: <code>TYPE ... = SET OF ...</code> and <code>DEFINE name (values) : type</code>, one mark per element.</p></div>
+<div class="runner" data-lang="python" data-title="Set operations"><pre>evens = {2, 4, 6, 8, 10, 12}
+small = {1, 2, 3, 4, 5}
+print(evens | small)   # union
+print(evens &amp; small)   # intersection
+print(evens - small)   # difference
+print(4 in evens)      # membership</pre></div>
+
+<h3 class="sub-title">Record type (composite)</h3>
+<p class="explanation">A <strong>record</strong> is a composite type made from a fixed number of related items, called <strong>fields</strong>. The fields may have different types, and they may be primitive or user-defined. You declare the type once, then declare variables of that type.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE Flight
+   DECLARE FlightNumber : STRING
+   DECLARE Destination : STRING
+   DECLARE Departure : DATE
+   DECLARE Aircraft : Vehicle
+ENDTYPE
+
+DECLARE Flight1 : Flight
+Flight1.FlightNumber ← "BA117"
+Flight1.Departure ← 30/07/2025      // a date is not in quotes</code></pre>
+<ul>
+<li>Use <code>TYPE</code> and <code>ENDTYPE</code>, and <code>DECLARE</code> for every field.</li>
+<li>Reach a field with <code>variable.field</code>. For an array of records: <code>myBox[1].price ← 10.99</code>.</li>
+<li>A record can be a parameter: <code>PROCEDURE Show(BYREF Param : Flight)</code>, and a function can return one.</li>
+</ul>
+<div class="runner" data-lang="pseudocode" data-title="A record in use"><pre>TYPE Book
+   DECLARE Title : STRING
+   DECLARE Copies : INTEGER
+   DECLARE OnLoan : BOOLEAN
+ENDTYPE
+
+DECLARE B : Book
+B.Title ← "A Level Computer Science"
+B.Copies ← 3
+B.OnLoan ← FALSE
+OUTPUT B.Title
+OUTPUT "Copies: " &amp; NUM_TO_STR(B.Copies)</pre></div>
+<div class="callout ms"><p>Declaring a record usually earns: TYPE/ENDTYPE (1), then roughly one mark per two correct field declarations. Choose STRING for names and telephone numbers (they are not used in sums), INTEGER for counts, REAL for prices, DATE for dates, BOOLEAN for yes/no.</p></div>
+
+<h3 class="sub-title">Class and object (composite)</h3>
+<p class="explanation">A <strong>class</strong> is a composite type that holds data (<strong>attributes</strong>) and the procedures and functions that work on it (<strong>methods</strong>). An <strong>object</strong> is one instance of a class. A record holds data only. A class also holds the code.</p>
+<pre class="code" data-lang="pseudocode"><code>CLASS Pet
+   PRIVATE Name : STRING
+   PUBLIC PROCEDURE NEW(GivenName : STRING)
+      Name ← GivenName
+   ENDPROCEDURE
+   PUBLIC FUNCTION GetName() RETURNS STRING
+      RETURN Name
+   ENDFUNCTION
+ENDCLASS
+
+DECLARE MyPet : Pet
+MyPet ← NEW Pet("Rex")
+OUTPUT MyPet.GetName()</code></pre>
+<p class="explanation">The attribute is PRIVATE, so other code can only reach it through the PUBLIC methods. The constructor <code>NEW</code> sets up each new object.</p>
+
+<h3 class="sub-title">Choosing and designing a type</h3>
+<ol>
+<li>List the items of data the problem needs.</li>
+<li>Decide which items belong together (a record) and which have a fixed list of values (enumerated).</li>
+<li>Choose the most appropriate type for each field.</li>
+<li>Decide if you need several of them (an array of records), a link to another item (a pointer), or a collection with no order and no repeats (a set).</li>
+</ol>
+<div class="derive" data-title="Design a type for taxi bookings">
+<div class="step"><p>A taxi firm stores a booking number, the customer's telephone number, the departure date and the vehicle code (M100, M230 or T101). Design the type.</p></div>
+<div class="step"><p>The vehicle has a fixed list of values, so it is enumerated: <code>TYPE Vehicle = (M100, M230, T101)</code>.</p></div>
+<div class="step"><p>The other items belong to one booking, so use a record. Number and telephone are STRING, departure is DATE, taxi is Vehicle.</p><pre class="code" data-lang="pseudocode"><code>TYPE Booking
+   DECLARE BookingNumber : STRING
+   DECLARE Telephone : STRING
+   DECLARE Departure : DATE
+   DECLARE Taxi : Vehicle
+ENDTYPE</code></pre><p class="why">A telephone number is STRING because it keeps a leading zero and is never added up.</p></div>
+</div>
+<div class="callout tip"><p>If a question asks which field could be an enumerated type, pick one with a small fixed range (format, size, day) and say why: it has a fixed range of possible values.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which one of these is a non-composite data type?</p><div class="mcq-options"><button data-why="A record is built from other types, so it is composite.">Record</button><button data-why="A set holds a collection of elements, so it is composite.">Set</button><button data-correct>Enumerated</button><button data-why="A class holds attributes and methods, so it is composite.">Class</button></div><p class="mcq-why">An enumerated type is defined without reference to another type: it is just an ordered list of values. A pointer is also non-composite.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement correctly declares an enumerated type for three sizes?</p><div class="mcq-options"><button data-why="This is a set of strings, not an enumerated type.">TYPE Size = SET OF STRING</button><button data-why="The values must not be in quotes.">TYPE Size = ("small", "medium", "large")</button><button data-why="This declares a pointer type, not an enumerated type.">TYPE Size = ^STRING</button><button data-correct>TYPE Size = (small, medium, large)</button></div><p class="mcq-why">An enumerated type lists the possible values in brackets, without quotes.</p></div>
+<div class="mcq"><p class="mcq-q">A pointer variable holds...</p><div class="mcq-options"><button data-why="That is the value of the variable it points to, not what the pointer holds.">the value of another variable</button><button data-correct>the memory address of a value</button><button data-why="A pointer is not a list of values; that describes an enumerated type.">an ordered list of possible values</button><button data-why="That describes a record.">a group of related fields</button></div><p class="mcq-why">The pointer stores an address. Dereferencing it (<code>MyPointer^</code>) gives the value stored there.</p></div>
+<div class="mcq"><p class="mcq-q">How is the Destination field of the record variable Flight1 assigned the string "Rome"?</p><div class="mcq-options"><button data-why="A dot is used, not a hyphen.">Flight1-Destination ← "Rome"</button><button data-why="The variable name comes first, then the field.">Destination.Flight1 ← "Rome"</button><button data-correct>Flight1.Destination ← "Rome"</button><button data-why="Square brackets are for array elements, not fields.">Flight1[Destination] ← "Rome"</button></div><p class="mcq-why">Fields are accessed as <code>variable.field</code>.</p></div>
+<div class="mcq"><p class="mcq-q">Which is true of a set?</p><div class="mcq-options"><button data-why="Sets are unordered, and elements are of one type.">Its elements are ordered and of different types</button><button data-correct>Its elements are unordered, of one type, and it supports union and intersection</button><button data-why="That describes a pointer, which is non-composite.">It stores a memory address</button><button data-why="That describes a record.">It has fields of different types</button></div><p class="mcq-why">A set is a composite type with unordered elements of the same data type and set operations.</p></div>
+
+<!-- coverage: "show understanding of why user-defined types are necessary" -> Why user-defined types are necessary (h3) -->
+<!-- coverage: "define and use non-composite types, including enumerated, pointer" -> Non-composite and composite types; Enumerated type; Pointer type (h3) -->
+<!-- coverage: "define and use composite data types, including set, record and class/object" -> Set type; Record type; Class and object (h3) -->
+<!-- coverage: "choose and design an appropriate user-defined data type for a given problem" -> Choosing and designing a type (h3, worked example) -->

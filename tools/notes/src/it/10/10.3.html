@@ -1,0 +1,94 @@
+<h2 class="section-title" id="sp-10-3"><span class="spec-badge"><small>Spec</small>10.3</span>Principles of usability</h2>
+
+<div class="callout spec"><ul>
+<li>Design navigation that is easy to understand: horizontal scroll menus, vertical menus, dropdown menus, breadcrumb navigation and button groups.</li>
+<li>Know how to target specific devices and browsers: cross-browser compatibility, functionality and usability testing, code validation and browser development tools.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><b>Usability</b> is how easily users can reach their goal on the site.</li>
+<li>Choose the menu type to suit the number of pages and the screen size.</li>
+<li><b>Functionality testing</b> checks the page works. <b>Usability testing</b> checks it is easy to use.</li>
+<li>Validate HTML and CSS with the W3C validators to find errors.</li>
+<li>Browser developer tools (F12) inspect and test code, and emulate devices.</li>
+</ul>
+
+<h3 class="sub-title">Intuitive navigation systems</h3>
+<p class="explanation">A <b>navigation system</b> helps users find pages. It should be easy to find, consistent on every page, clearly labelled and usable on all screen sizes. Menus are built from a <code>&lt;nav&gt;</code> containing a list of links.</p>
+<div class="table-wrap"><table><thead><tr><th>Menu</th><th>What it is</th><th>Good for</th><th>Drawbacks</th></tr></thead><tbody>
+<tr><td><b>Horizontal scroll menu</b></td><td>A row of links across the page. If there are too many for the screen, the row scrolls sideways.</td><td>Phones and small screens; a few top-level pages; swipe is natural.</td><td>Some items are hidden off-screen and may be missed.</td></tr>
+<tr><td><b>Vertical menu</b></td><td>A column of links, usually down the side.</td><td>Many items; works on small and large screens; easy to scan.</td><td>Takes up space that content could use.</td></tr>
+<tr><td><b>Dropdown menu</b></td><td>A main item opens a list of sub-items on hover or click. A "hamburger" icon is a common form on mobile.</td><td>Saves space; groups many pages.</td><td>Hover does not work on touch screens; items are hidden; small targets are hard to hit; the icon must be recognisable.</td></tr>
+<tr><td><b>Breadcrumb navigation</b></td><td>A trail showing where you are, for example Home &gt; Shop &gt; Shoes. Each part is a link back.</td><td>Large sites with many levels; shows location and gives a quick way back.</td><td>Little value on a small, shallow site. It does not replace the main menu.</td></tr>
+<tr><td><b>Button group</b></td><td>A set of buttons side by side for related choices (such as Day, Week, Month, or Previous and Next).</td><td>Clear, big touch targets; related actions together; easy on phones.</td><td>Space for only a few buttons; labels must be short and clear.</td></tr>
+</tbody></table></div>
+
+<pre class="code" data-lang="html"><code>&lt;nav aria-label="Breadcrumb"&gt;
+    &lt;ol&gt;
+        &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="shop.html"&gt;Shop&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;Shoes&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+
+<div class="runner" data-lang="web" data-title="Horizontal scroll menu and button group"><pre>&lt;style&gt;
+nav { overflow-x: auto; white-space: nowrap; background: #0b2a4a; }
+nav a { display: inline-block; padding: 12px 16px; color: #fff; text-decoration: none; }
+.group button { padding: 8px 16px; border: 1px solid #0b2a4a; background: #fff; margin-right: -1px; }
+&lt;/style&gt;
+&lt;nav&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;a href="#"&gt;Hives&lt;/a&gt;&lt;a href="#"&gt;Honey&lt;/a&gt;&lt;a href="#"&gt;Shop&lt;/a&gt;&lt;a href="#"&gt;Blog&lt;/a&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/nav&gt;
+&lt;p&gt;View by:&lt;/p&gt;
+&lt;div class="group"&gt;&lt;button&gt;Day&lt;/button&gt;&lt;button&gt;Week&lt;/button&gt;&lt;button&gt;Month&lt;/button&gt;&lt;/div&gt;</pre></div>
+
+<div class="callout ms"><p>For "assess the suitability of horizontal scrolling menu, vertical menu, dropdown menus and breadcrumbs for a 10-page responsive site" the marks are for: ten pages and different screen sizes; a scrolling menu suits mobile; a vertical menu works on both but takes space; a dropdown or hamburger saves space but must be recognisable; breadcrumbs have limited value on a small, shallow site. A top-level answer judges all four with evidence.</p></div>
+<div class="callout tip"><p>Always tie your answer to the scenario: the number of pages, the device sizes and the users.</p></div>
+
+<h3 class="sub-title">Targeting specific devices and browsers</h3>
+<p class="explanation">People use many browsers (Chrome, Firefox, Safari, Edge) on many devices (phones, tablets, laptops, large monitors). Each may display code slightly differently. Developers must check the site works on the ones their audience uses.</p>
+
+<h4>Cross-browser compatibility</h4>
+<p class="explanation"><b>Cross-browser compatibility</b> means a page looks and works properly in different browsers, on different operating systems and screen sizes. Methods:</p>
+<ul>
+<li>open the site in several browsers and versions, on real devices or emulators;</li>
+<li>use standard HTML and CSS, and check feature support before using new features;</li>
+<li>use responsive design (flexible layouts and media queries);</li>
+<li>provide fall-backs, such as a web-safe font after an embedded one.</li>
+</ul>
+
+<h4>Functionality and usability testing</h4>
+<div class="table-wrap"><table><thead><tr><th></th><th>Functionality testing</th><th>Usability testing</th></tr></thead><tbody>
+<tr><td>Checks</td><td>The page works as it should: links go to the right place, forms submit, buttons and scripts run.</td><td>How easy it is for users to use the site and complete tasks.</td></tr>
+<tr><td>Done by</td><td>Tester using a test plan from the requirements.</td><td>Real users, watched and questioned.</td></tr>
+<tr><td>Result</td><td>Pass or fail for each requirement.</td><td>Comments, task times, errors made, satisfaction.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "explain one difference between functional testing and usability testing" the marks are: functional testing checks the page works as it should (1), whereas usability testing checks how easy it is for users to use it or complete tasks, tested by other users (1).</p></div>
+
+<h4>Code validation</h4>
+<p class="explanation"><b>Code validation</b> checks HTML and CSS against the official rules. The W3C provides free validators online. They report errors such as unclosed tags, missing attributes or wrong nesting. Valid code is more likely to display the same in every browser and works better with assistive technology.</p>
+
+<h4>Browser development tools</h4>
+<p class="explanation"><b>Browser development tools</b> (open with F12 or right-click then Inspect) are built into the browser. They let you:</p>
+<ul>
+<li>inspect the HTML and CSS of any element and change it live to try ideas;</li>
+<li>read the <b>console</b> for JavaScript errors and messages;</li>
+<li>use <b>device mode</b> to emulate phones and tablets and different screen sizes;</li>
+<li>watch the <b>network</b> tab for load times and files that fail to load;</li>
+<li>debug JavaScript with breakpoints.</li>
+</ul>
+<div class="callout ms"><p>For "assess methods of making sure a site works on any device or browser" the marks are for: identifying each method (browsers, devices and emulators; requirement-based tests; observing real users; W3C validation) and discussing why it matters. The top level needs a balanced, developed assessment with supported judgements.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A trail "Home &gt; Shop &gt; Shoes" is an example of which navigation?</p><div class="mcq-options"><button data-why="A dropdown opens a list of sub-items.">Dropdown menu</button><button data-why="A button group is a set of related buttons.">Button group</button><button data-correct>Breadcrumb navigation</button><button data-why="A vertical menu is a column of links.">Vertical menu</button></div><p class="mcq-why">Breadcrumbs show the path from the home page to the current page.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement describes usability testing?</p><div class="mcq-options"><button data-why="That describes functional testing.">Checking that every link goes to the right page</button><button data-correct>Watching users try to complete tasks to see how easy the site is</button><button data-why="That is code validation.">Running the code through the W3C validator</button><button data-why="That is cross-browser testing.">Opening the page in different browsers</button></div><p class="mcq-why">Usability testing uses other users and asks how easy the site is.</p></div>
+<div class="mcq"><p class="mcq-q">Which browser developer tool setting lets you see a page as it looks on a phone?</p><div class="mcq-options"><button data-why="The console shows JavaScript errors.">Console</button><button data-why="The network tab shows file load times.">Network tab</button><button data-correct>Device mode (emulation)</button><button data-why="Validation checks code rules, not how it looks on a device.">W3C validator</button></div><p class="mcq-why">Device mode emulates different screen sizes.</p></div>
+<div class="mcq"><p class="mcq-q">Why might a hover-only dropdown menu be a problem on a phone?</p><div class="mcq-options"><button data-why="Dropdowns can be used on phones; the issue is hover.">Dropdowns cannot be coded for phones</button><button data-why="Colour is not the issue.">Phones cannot show colours</button><button data-correct>Touch screens have no hover, so the sub-menu may never open</button><button data-why="Phones do display links.">Phones cannot display links</button></div><p class="mcq-why">Use tap or click to open the menu, with large targets.</p></div>
+
+<!-- coverage: "10.3.1a horizontal scroll menus" -> Intuitive navigation systems (table, demo) -->
+<!-- coverage: "10.3.1b vertical menus" -> same table -->
+<!-- coverage: "10.3.1c dropdown menus" -> same table -->
+<!-- coverage: "10.3.1d breadcrumb navigation" -> same table, code listing -->
+<!-- coverage: "10.3.1e button groups" -> same table, demo -->
+<!-- coverage: "10.3.2a cross-browser compatibility" -> Cross-browser compatibility (h4) -->
+<!-- coverage: "10.3.2b functionality and usability testing" -> Functionality and usability testing (h4) -->
+<!-- coverage: "10.3.2c code validation" -> Code validation (h4) -->
+<!-- coverage: "10.3.2d browser development tools" -> Browser development tools (h4) -->

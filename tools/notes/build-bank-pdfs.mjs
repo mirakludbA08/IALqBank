@@ -42,6 +42,15 @@ import { serveRoot } from './serve-root.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = process.env.OUT || 'D:/claude-scratch/ialqbank/bankpdf';
+// EXTRA=1: a subject whose questions are in the extra bank (it, cs). The page is then read from
+// BASE (a running tools/serve.py, which also serves the extra bank folder), the list says
+// "extra": true so the bank links the PDFs in the extra bank (bankpdf/<subject>/ there: give that
+// folder's parent as OUT), and a Unit with more than MAX_UNIT questions gets no whole-Unit PDF,
+// because the extra bank takes no file over 25 MiB.
+// UNIT_WORD=Paper: what the subject calls a Unit in the PDFs' headings (Computer Science).
+const UNIT_WORD = process.env.UNIT_WORD || 'Unit';
+const EXTRA = !!process.env.EXTRA;
+const MAX_UNIT = Number(process.env.MAX_UNIT || (EXTRA ? 400 : Infinity));
 const ONLY = process.env.ONLY || '';
 const KINDS = (process.env.KINDS || 'qp,ms').split(',');
 const SIX_ONLY = !!process.env.SIX_ONLY;
@@ -66,7 +75,7 @@ const SUBJECTS = process.argv[2] ? [process.argv[2]] : ['physics', 'chemistry', 
 // The site, served from the repo folder (pictures not checked out come from git), so the page can
 // load its data and screenshots.
 const site = await serveRoot(ROOT);
-const base = site.base;
+const base = process.env.BASE || site.base;
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Chrome keeps its profile and cache on D: (CHROME_PROFILE to change it), not in the user's temp
@@ -93,15 +102,29 @@ const PDF_TIMEOUT_MS = Number(process.env.PDF_TIMEOUT_MS || 420000);
 let currentSubject = null;
 let made = 0;
 async function openBank() {
-  await page.goto(base + 'questions.html?s=' + currentSubject, { waitUntil: 'networkidle0', timeout: 120000 });
-  await page.waitForFunction(() => window.IALQB_BANK, { timeout: 60000 });
+  // (A local server other than this script's own may hold a request open, so with BASE the page
+  // is ready when the bank has its questions, not when the network goes quiet.)
+  await page.goto(base + 'questions.html?s=' + currentSubject, { waitUntil: process.env.BASE ? 'domcontentloaded' : 'networkidle0', timeout: 120000 });
+  await page.waitForFunction(() => { try { return window.IALQB_BANK && window.IALQB_BANK.ids().length > 0; } catch (e) { return false; } }, { timeout: 120000 });
 }
+// With EXTRA a PDF over MAX_BYTES (the extra bank's 25 MiB a file, less a margin) is made again
+// with its pages stored at a lower JPEG quality, until it fits.
+const MAX_BYTES = EXTRA ? 25 * 1048576 : Infinity;
 async function makePdf(kind, ids, heading, group) {
+  let uri = await makePdfAt(kind, ids, heading, group, 0);
+  for (const q of [0.5, 0.4, 0.3]) {
+    if (uri.length * 0.75 <= MAX_BYTES) break;
+    console.log('too big for the extra bank (' + (uri.length * 0.75 / 1048576).toFixed(1) + ' MB): again at quality ' + q);
+    uri = await makePdfAt(kind, ids, heading, group, q);
+  }
+  return uri;
+}
+async function makePdfAt(kind, ids, heading, group, quality) {
   for (let attempt = 0; attempt < 3; attempt++) {
     if (attempt > 0) await newPage();
     if (attempt > 0 || made % 6 === 0) await openBank();
     made++;
-    const job = page.evaluate((k, i, h, g) => window.IALQB_BANK.pdf(k, i, h, g, true), kind, ids, heading, group).catch((e) => { console.log('error:', String(e).slice(0, 120)); return null; });
+    const job = page.evaluate((k, i, h, g, q) => window.IALQB_BANK.pdf(k, i, h, g, true, q || undefined), kind, ids, heading, group, quality).catch((e) => { console.log('error:', String(e).slice(0, 120)); return null; });
     let timer;
     const late = new Promise((r) => { timer = setTimeout(() => r(null), PDF_TIMEOUT_MS); });
     const uri = await Promise.race([job, late]);
@@ -126,6 +149,7 @@ for (const subject of SUBJECTS) {
     topics.get(key).ids.push(it.id);
   });
   const manifest = { subject, tag: 'bank-' + subject, topics: {} };
+  if (EXTRA) manifest.extra = true;
   const why = WHY_ONLY ? whyIds(subject) : null;
   // With WHY_ONLY or HAS, a PDF none of whose questions they ask for keeps its entry in the list.
   const skip = (ids) => (WHY_ONLY && !ids.some((id) => why.has(id))) || (HAS && !ids.some((id) => HAS.test(id)));
@@ -138,7 +162,7 @@ for (const subject of SUBJECTS) {
     if (SIX_ONLY || skip(t.ids)) { if (old.topics && old.topics[key]) manifest.topics[key] = old.topics[key]; continue; }
     if (ONLY && key.indexOf(ONLY) < 0) continue;
     const unit = (/^Unit (\S+)/.exec(t.unit) || [])[1];
-    const heading = (unit ? 'Unit ' + unit + ', ' : '') + t.topic.replace(/^Topic \d+\s+/, '');
+    const heading = (unit ? UNIT_WORD + ' ' + unit + ', ' : '') + t.topic.replace(/^Topic \d+\s+/, '');
     const stem = slug(subject + '-' + (unit ? 'unit-' + unit : t.unit) + '-' + t.topic.replace(/^Topic \d+\s+/, ''));
     const entry = { n: t.ids.length };
     keep(entry, (old.topics || {})[key]);
@@ -163,8 +187,9 @@ for (const subject of SUBJECTS) {
   for (const [unitName, ids] of units) {
     if (SIX_ONLY || skip(ids)) { if (old.units && old.units[unitName]) manifest.units[unitName] = old.units[unitName]; continue; }
     if (ONLY && unitName.indexOf(ONLY) < 0) continue;
+    if (ids.length > MAX_UNIT) { console.log(subject, unitName + ': ' + ids.length + ' questions, no whole-Unit PDF'); continue; }
     const unit = (/^Unit (\S+)/.exec(unitName) || [])[1];
-    const heading = unitName;
+    const heading = unitName.replace(/^Unit\b/, UNIT_WORD);
     const stem = slug(subject + '-' + (unit ? 'unit-' + unit : unitName));
     const entry = { n: ids.length };
     keep(entry, (old.units || {})[unitName]);
@@ -190,7 +215,7 @@ for (const subject of SUBJECTS) {
     if (skip(ids)) { if (old.six && old.six[unitName]) manifest.six[unitName] = old.six[unitName]; continue; }
     if (ONLY && unitName.indexOf(ONLY) < 0) continue;
     const unit = (/^Unit (\S+)/.exec(unitName) || [])[1];
-    const heading = (unit ? 'Unit ' + unit : unitName) + ', 6-markers';
+    const heading = (unit ? UNIT_WORD + ' ' + unit : unitName) + ', 6-markers';
     const stem = slug(subject + '-' + (unit ? 'unit-' + unit : unitName) + '-6-markers');
     const entry = { n: ids.length };
     keep(entry, (old.six || {})[unitName]);

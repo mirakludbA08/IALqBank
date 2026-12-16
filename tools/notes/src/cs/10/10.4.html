@@ -1,0 +1,272 @@
+<h2 class="section-title" id="sp-10-4"><span class="spec-badge"><small>Spec</small>10.4</span>Introduction to Abstract Data Types (ADT)</h2>
+
+<div class="callout spec"><ul>
+<li>Know that an ADT is a collection of data and a set of operations on that data.</li>
+<li>Know that a stack, a queue and a linked list are ADTs; describe their key features and justify one for a situation.</li>
+<li>Use a stack, queue and linked list to store data: add, edit and delete items.</li>
+<li>Describe how each can be implemented using arrays.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>An ADT is data plus the operations allowed on it. How it is stored is hidden.</li>
+<li>Stack: last in, first out (LIFO). Operations: push and pop. One end only.</li>
+<li>Queue: first in, first out (FIFO). Add at the rear, remove from the front.</li>
+<li>Linked list: nodes, each holding data and a pointer to the next. Insert and delete change pointers only.</li>
+<li>All three can be built from arrays plus pointer variables.</li>
+<li>Check for full before adding and empty before removing.</li>
+</ul>
+
+<h3 class="sub-title">What an ADT is</h3>
+<p>An <strong>abstract data type (ADT)</strong> is a collection of data together with a set of operations that can be done on that data. It is "abstract" because the user needs only the operations, not how the data is stored. A stack can be built from an array today and from a linked list tomorrow, and the same operations still work.</p>
+<p>Arrays, stacks, queues, linked lists, binary trees and graphs are all examples. This section covers the stack, the queue and the linked list.</p>
+<div class="callout ms"><p>"Identify two ADTs other than array" gets the mark for any two of: stack, queue, linked list, binary tree, graph.</p></div>
+
+<h3 class="sub-title">Stack</h3>
+<p>A <strong>stack</strong> is a last in, first out (<strong>LIFO</strong>) structure. Items are added and removed at one end only, the <strong>top</strong>. Think of a pile of plates.</p>
+<ul>
+<li><strong>Push:</strong> add an item to the top.</li>
+<li><strong>Pop:</strong> remove and return the item at the top.</li>
+<li>A <strong>stack pointer</strong> (top of stack) holds the position of the top item.</li>
+<li>A stack is <strong>full</strong> when the pointer is at the last location, and <strong>empty</strong> when it is at its starting value.</li>
+</ul>
+<p>Uses: undo, the call stack that remembers where to return after a procedure call, recursion, interrupt handling, reversing data, and checking brackets.</p>
+
+<h3 class="sub-title">Queue</h3>
+<p>A <strong>queue</strong> is a first in, first out (<strong>FIFO</strong>) structure. Items join at the <strong>rear</strong> (tail) and leave from the <strong>front</strong> (head).</p>
+<ul>
+<li><strong>Enqueue:</strong> add an item at the rear.</li>
+<li><strong>Dequeue:</strong> remove and return the item at the front.</li>
+<li>A front pointer and a rear pointer track the two ends.</li>
+</ul>
+<p>Uses: print jobs (printed in the order received; with a stack the first job would wait for all later ones), keyboard buffers, and waiting lists.</p>
+
+<h3 class="sub-title">Linked list</h3>
+<p>A <strong>linked list</strong> is a list of <strong>nodes</strong>. Each node holds a data item and a <strong>pointer</strong> to the next node. A <strong>start pointer</strong> gives the first node. The last node has a <strong>null pointer</strong> (often 0 or -1) meaning "no next node". The nodes need not be next to each other in memory.</p>
+<ul>
+<li><strong>Add (insert):</strong> take a free node, store the data, and change pointers so that the previous node points to it and it points to the next one. No data is moved.</li>
+<li><strong>Delete:</strong> change the pointer of the previous node to skip the deleted node.</li>
+<li><strong>Edit:</strong> search along the pointers to the node, then overwrite its data.</li>
+</ul>
+<p>Compared with an array, a linked list is easier to insert into and delete from, because only pointers change and nothing shifts. But it needs extra storage for the pointers, and it is harder to program. It can only be searched from the start.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Stack</th><th>Queue</th><th>Linked list</th></tr></thead>
+<tbody>
+<tr><td>Order</td><td>LIFO</td><td>FIFO</td><td>Follows pointers; can keep items in order</td></tr>
+<tr><td>Add</td><td>Push at top</td><td>Enqueue at rear</td><td>Insert anywhere by changing pointers</td></tr>
+<tr><td>Remove</td><td>Pop from top</td><td>Dequeue from front</td><td>Delete anywhere by changing a pointer</td></tr>
+<tr><td>Pointers</td><td>Top</td><td>Front and rear</td><td>Start, null, free list</td></tr>
+<tr><td>Good for</td><td>Undo, recursion, subroutine calls</td><td>Print jobs, buffers</td><td>Ordered data with frequent insert and delete</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>To "identify another ADT and describe its features": name it (1), then features: queue has front and back pointers and FIFO; linked list has nodes with data and pointers, a null pointer at the end, and a free list. For "advantages and disadvantages of a linked list over an array": only pointers change so insert and delete are easier; but extra storage for pointers and it is more complex.</p></div>
+
+<h3 class="sub-title">Implementing a stack with an array</h3>
+<p>Use a 1D array for the items and an integer for the top pointer. Start with the pointer at 0 (empty).</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 230" role="img" aria-label="A stack stored in an array with a top of stack pointer">
+<defs><marker id="arr-10-4-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-bold" x="120" y="30" text-anchor="middle">Stack[1:5]</text>
+<rect class="dg-box" x="70" y="40" width="100" height="30"/>
+<rect class="dg-box" x="70" y="70" width="100" height="30"/>
+<rect class="dg-box" x="70" y="100" width="100" height="30"/>
+<rect class="dg-fill" x="70" y="130" width="100" height="30"/>
+<rect class="dg-fill" x="70" y="160" width="100" height="30"/>
+<text class="dg-small" x="55" y="60" text-anchor="end">5</text>
+<text class="dg-small" x="55" y="90" text-anchor="end">4</text>
+<text class="dg-small" x="55" y="120" text-anchor="end">3</text>
+<text class="dg-small" x="55" y="150" text-anchor="end">2</text>
+<text class="dg-small" x="55" y="180" text-anchor="end">1</text>
+<text class="dg-text" x="120" y="150" text-anchor="middle">"B"</text>
+<text class="dg-text" x="120" y="180" text-anchor="middle">"A"</text>
+<text class="dg-small" x="120" y="86" text-anchor="middle">empty</text>
+<line class="dg-line" x1="330" y1="145" x2="176" y2="145" marker-end="url(#arr-10-4-a)"/>
+<text class="dg-text" x="340" y="150" text-anchor="start">TopOfStack = 2</text>
+<text class="dg-small" x="340" y="190" text-anchor="start">push "C": TopOfStack becomes 3, Stack[3] ← "C"</text>
+<text class="dg-small" x="340" y="212" text-anchor="start">pop: return Stack[2], TopOfStack becomes 1</text>
+</svg>
+<figcaption>After pushing A then B. The pointer shows the top; items above it are not in use.</figcaption></figure>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Stack : ARRAY[1:5] OF STRING
+DECLARE TopOfStack : INTEGER
+TopOfStack ← 0
+
+FUNCTION Push(Item : STRING) RETURNS BOOLEAN
+    IF TopOfStack = 5 THEN
+        RETURN FALSE           // stack full
+    ENDIF
+    TopOfStack ← TopOfStack + 1
+    Stack[TopOfStack] ← Item
+    RETURN TRUE
+ENDFUNCTION
+
+FUNCTION Pop() RETURNS STRING
+    DECLARE Item : STRING
+    IF TopOfStack = 0 THEN
+        RETURN ""              // stack empty
+    ENDIF
+    Item ← Stack[TopOfStack]
+    TopOfStack ← TopOfStack - 1
+    RETURN Item
+ENDFUNCTION</code></pre>
+<div class="callout ms"><p>The marks for push: check full and return failure; increment the pointer; store the item at the pointer; return success. For pop: check empty; read the top item; decrement the pointer; return the item. Unused elements need no initialising: they cannot be popped and are overwritten by the first push. A popped item stays in the array but is no longer part of the stack.</p></div>
+<div class="derive" data-title="Stack trace: PUSH 7, PUSH 9, POP, PUSH 4">
+<div class="step"><p>Start: TopOfStack = 0, empty.</p></div>
+<div class="step"><p>PUSH 7: TopOfStack = 1, Stack[1] = 7. PUSH 9: TopOfStack = 2, Stack[2] = 9.</p></div>
+<div class="step"><p>POP: returns Stack[2] = 9, TopOfStack = 1. The 9 is still in the array but is ignored.</p></div>
+<div class="step"><p>PUSH 4: TopOfStack = 2, Stack[2] = 4 (overwrites the 9). The stack holds 7 at the bottom and 4 at the top.</p><p class="why">The last item in (4) will be the first out.</p></div>
+</div>
+<p>To reverse items, pop each one from the stack and enqueue it; then dequeue each and push it back. The stack order is reversed. Update the stack and queue pointers at every step.</p>
+
+<h3 class="sub-title">Implementing a queue with an array</h3>
+<p>Use an array, a <strong>front</strong> (head) pointer, a <strong>rear</strong> (tail) pointer, and often a count of items.</p>
+<ul>
+<li><strong>Linear queue:</strong> rear moves up each enqueue and front moves up each dequeue. Space at the start is wasted, and it is full when rear reaches the last location.</li>
+<li><strong>Circular queue:</strong> when a pointer passes the last location it wraps round to the first. Space freed by dequeues is reused.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="A circular queue in an array of 8 with front and rear pointers">
+<defs><marker id="arr-10-4-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="60" y="70" width="70" height="40"/>
+<rect class="dg-box" x="130" y="70" width="70" height="40"/>
+<rect class="dg-fill" x="200" y="70" width="70" height="40"/>
+<rect class="dg-fill" x="270" y="70" width="70" height="40"/>
+<rect class="dg-fill" x="340" y="70" width="70" height="40"/>
+<rect class="dg-fill" x="410" y="70" width="70" height="40"/>
+<rect class="dg-box" x="480" y="70" width="70" height="40"/>
+<rect class="dg-box" x="550" y="70" width="70" height="40"/>
+<text class="dg-text" x="235" y="96" text-anchor="middle">D3</text>
+<text class="dg-text" x="305" y="96" text-anchor="middle">D4</text>
+<text class="dg-text" x="375" y="96" text-anchor="middle">D1</text>
+<text class="dg-text" x="445" y="96" text-anchor="middle">D2</text>
+<text class="dg-small" x="95" y="125" text-anchor="middle">1</text>
+<text class="dg-small" x="165" y="125" text-anchor="middle">2</text>
+<text class="dg-small" x="235" y="125" text-anchor="middle">3</text>
+<text class="dg-small" x="305" y="125" text-anchor="middle">4</text>
+<text class="dg-small" x="375" y="125" text-anchor="middle">5</text>
+<text class="dg-small" x="445" y="125" text-anchor="middle">6</text>
+<text class="dg-small" x="515" y="125" text-anchor="middle">7</text>
+<text class="dg-small" x="585" y="125" text-anchor="middle">8</text>
+<line class="dg-line" x1="235" y1="45" x2="235" y2="66" marker-end="url(#arr-10-4-b)"/>
+<text class="dg-text" x="235" y="38" text-anchor="middle">Front</text>
+<line class="dg-line" x1="445" y1="45" x2="445" y2="66" marker-end="url(#arr-10-4-b)"/>
+<text class="dg-text" x="445" y="38" text-anchor="middle">Rear</text>
+<text class="dg-small" x="360" y="170" text-anchor="middle">NumItems = 4. Next enqueue goes to 7; after 8 the rear wraps to 1.</text>
+</svg>
+<figcaption>Circular queue of 8 locations. Four items are in use.</figcaption></figure>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Queue : ARRAY[1:8] OF INTEGER
+DECLARE Front, Rear, NumItems : INTEGER
+Front ← 1
+Rear ← 0
+NumItems ← 0
+
+FUNCTION Enqueue(Item : INTEGER) RETURNS BOOLEAN
+    IF NumItems = 8 THEN
+        RETURN FALSE            // queue full
+    ENDIF
+    Rear ← Rear + 1
+    IF Rear = 9 THEN
+        Rear ← 1                // wrap round
+    ENDIF
+    Queue[Rear] ← Item
+    NumItems ← NumItems + 1
+    RETURN TRUE
+ENDFUNCTION
+
+FUNCTION Dequeue() RETURNS INTEGER
+    DECLARE Item : INTEGER
+    IF NumItems = 0 THEN
+        RETURN -1               // queue empty
+    ENDIF
+    Item ← Queue[Front]
+    Front ← Front + 1
+    IF Front = 9 THEN
+        Front ← 1
+    ENDIF
+    NumItems ← NumItems - 1
+    RETURN Item
+ENDFUNCTION</code></pre>
+<div class="callout ms"><p>Enqueue marks: check not full; move the end pointer (wrapping to the start after the last location); store the item; update the count. In a linear queue with head and tail starting at -1, the first item sets head to 0. For dequeue, check not empty first.</p></div>
+<div class="cs-widget" data-widget="adt"></div>
+
+<h3 class="sub-title">Implementing a linked list with arrays</h3>
+<p>Use two parallel arrays: <code>Data</code> holds the items, <code>Pointer</code> holds the index of the next node. Variables <code>StartPointer</code> (first node) and <code>FreePointer</code> (first unused node) complete it. The null pointer is a value that is not a valid index, such as 0 (when indexes begin at 1) or -1.</p>
+<p>At the start, the list is empty: StartPointer is null, and every node is on the <strong>free list</strong>, with FreePointer at the first node. Each node's pointer leads to the next free node, and the last is null.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="A linked list of four items held in Data and Pointer arrays">
+<defs><marker id="arr-10-4-c" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-bold" x="110" y="24" text-anchor="middle">Data</text>
+<text class="dg-bold" x="210" y="24" text-anchor="middle">Pointer</text>
+<rect class="dg-box" x="60" y="34" width="100" height="30"/><rect class="dg-box" x="160" y="34" width="100" height="30"/>
+<rect class="dg-box" x="60" y="64" width="100" height="30"/><rect class="dg-box" x="160" y="64" width="100" height="30"/>
+<rect class="dg-box" x="60" y="94" width="100" height="30"/><rect class="dg-box" x="160" y="94" width="100" height="30"/>
+<rect class="dg-box" x="60" y="124" width="100" height="30"/><rect class="dg-box" x="160" y="124" width="100" height="30"/>
+<rect class="dg-box" x="60" y="154" width="100" height="30"/><rect class="dg-box" x="160" y="154" width="100" height="30"/>
+<text class="dg-small" x="45" y="54" text-anchor="end">1</text>
+<text class="dg-small" x="45" y="84" text-anchor="end">2</text>
+<text class="dg-small" x="45" y="114" text-anchor="end">3</text>
+<text class="dg-small" x="45" y="144" text-anchor="end">4</text>
+<text class="dg-small" x="45" y="174" text-anchor="end">5</text>
+<text class="dg-text" x="110" y="54" text-anchor="middle">Mars</text><text class="dg-text" x="210" y="54" text-anchor="middle">0</text>
+<text class="dg-text" x="110" y="84" text-anchor="middle">Earth</text><text class="dg-text" x="210" y="84" text-anchor="middle">4</text>
+<text class="dg-text" x="110" y="114" text-anchor="middle">-</text><text class="dg-text" x="210" y="114" text-anchor="middle">0</text>
+<text class="dg-text" x="110" y="144" text-anchor="middle">Jupiter</text><text class="dg-text" x="210" y="144" text-anchor="middle">1</text>
+<text class="dg-text" x="110" y="174" text-anchor="middle">-</text><text class="dg-text" x="210" y="174" text-anchor="middle">3</text>
+<text class="dg-text" x="340" y="60" text-anchor="start">StartPointer = 2</text>
+<text class="dg-text" x="340" y="90" text-anchor="start">FreePointer = 5</text>
+<text class="dg-small" x="340" y="125" text-anchor="start">List: Earth (2) to Jupiter (4) to Mars (1) to null (0)</text>
+<text class="dg-small" x="340" y="148" text-anchor="start">Free list: node 5 to node 3 to null</text>
+<text class="dg-small" x="340" y="171" text-anchor="start">Null pointer = 0, since 0 is not a valid index</text>
+</svg>
+<figcaption>The list is in alphabetical order, although the nodes are not in order in the arrays.</figcaption></figure>
+<p>Follow the list by starting at StartPointer and following each Pointer until you reach null. Here: 2 (Earth), then 4 (Jupiter), then 1 (Mars), then 0 (stop).</p>
+
+<div class="derive" data-title="Insert Neptune (alphabetical) into the list above">
+<div class="step"><p>Take the free node: <code>New ← FreePointer</code> is 5. Move the free pointer on: <code>FreePointer ← Pointer[5]</code>, which is 3.</p></div>
+<div class="step"><p>Store the data: <code>Data[5] ← "Neptune"</code>.</p></div>
+<div class="step"><p>Find the place: Neptune comes after Mars (node 1) and before nothing. The previous node is 1.</p></div>
+<div class="step"><p>Set the new node's pointer to what the previous node pointed to: <code>Pointer[5] ← Pointer[1]</code>, which is 0. Then point the previous node at the new one: <code>Pointer[1] ← 5</code>.</p><p class="why">Do the new node's pointer first. If you changed Pointer[1] first you would lose the rest of the list.</p></div>
+</div>
+<div class="derive" data-title="Delete Jupiter from the list above">
+<div class="step"><p>Find Jupiter (node 4) and the node before it, Earth (node 2).</p></div>
+<div class="step"><p>Skip it: <code>Pointer[2] ← Pointer[4]</code>, which is 1.</p></div>
+<div class="step"><p>Return node 4 to the free list: <code>Pointer[4] ← FreePointer</code>, then <code>FreePointer ← 4</code>.</p><p class="why">No data is moved. Only pointers change. If the deleted node is the first, set StartPointer to its pointer instead.</p></div>
+</div>
+<p>Searching follows the pointers until the item is found or the null pointer is reached.</p>
+<pre class="code" data-lang="pseudocode"><code>Found ← FALSE
+Current ← StartPointer
+WHILE Current &lt;&gt; 0 AND Found = FALSE
+    IF Data[Current] = SearchName THEN
+        Found ← TRUE
+    ELSE
+        Current ← Pointer[Current]
+    ENDIF
+ENDWHILE
+IF Found THEN
+    OUTPUT SearchName, " found at node ", Current
+ELSE
+    OUTPUT SearchName, " not found"
+ENDIF</code></pre>
+<p>Editing: search for the node as above, then assign <code>Data[Current] ← NewValue</code>. If the order matters, delete the old node and insert the new value in the right place.</p>
+<div class="callout ms"><p>"Explain how a linked list can be implemented": two parallel arrays (data and pointers) or an array of records; a start pointer; a null pointer value; a free list pointer; routines to add, delete and search. A null pointer of 0 is used because 0 is not a valid array index. A stack with an array: a 1D array sized to the stack, a stack pointer used as the index and initialised to empty, push and pop each with a full or empty check.</p></div>
+<div class="callout tip"><p>Trace questions: write the arrays and pointers in a table and change one value per step. Keep StartPointer, FreePointer and each Pointer value up to date after every operation.</p></div>
+
+<h3 class="sub-title">Choosing an ADT</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Situation</th><th>ADT</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Print jobs sent to one printer</td><td>Queue</td><td>Jobs print in the order received (FIFO)</td></tr>
+<tr><td>Undo button in an editor</td><td>Stack</td><td>The most recent action is undone first (LIFO)</td></tr>
+<tr><td>Return addresses for procedure calls</td><td>Stack</td><td>The last call to start is the first to finish</td></tr>
+<tr><td>Names kept in alphabetical order with frequent additions and removals</td><td>Linked list</td><td>Insert and delete only change pointers</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Items A, B, C are pushed onto a stack in that order, then one POP is done. Which item is returned?</p><div class="mcq-options"><button data-why="A is at the bottom. A stack returns the most recent item.">A</button><button data-why="B is the second item pushed; it is the next item to come out.">B</button><button data-correct>C</button><button data-why="Nothing is lost; a POP returns the top item.">Nothing: the stack is empty</button></div><p class="mcq-why">A stack is last in, first out. C went in last, so it comes out first.</p></div>
+<div class="mcq"><p class="mcq-q">Which ADT is best for print jobs?</p><div class="mcq-options"><button data-correct>Queue</button><button data-why="A stack would print the newest job first, and the first job would wait for all later ones.">Stack</button><button data-why="A linked list could do it, but is not needed; the first-come order is the key feature.">Binary tree</button><button data-why="An ADT is a type of structure, not a single value.">Integer</button></div><p class="mcq-why">A queue is first in, first out, so jobs print in the order they were received.</p></div>
+<div class="mcq"><p class="mcq-q">Why is inserting into a linked list easier than into an array?</p><div class="mcq-options"><button data-why="It still needs storage for the pointers; it uses more, not less.">It uses less memory</button><button data-correct>Only pointers change; no other items need to move</button><button data-why="A linked list can only be searched from the start.">It can be searched faster</button><button data-why="The size of an array-based list is still limited.">It has no size limit</button></div><p class="mcq-why">An array must shift items to make a gap. A linked list changes the pointer of one node and sets that of the new node.</p></div>
+<div class="mcq"><p class="mcq-q">In an array-based circular queue of 8 locations, the rear is at location 8 and an item is enqueued (the queue is not full). Where does the rear go?</p><div class="mcq-options"><button data-why="Location 9 does not exist.">9</button><button data-why="That would put the item in the wrong place.">0</button><button data-correct>1</button><button data-why="The rear moves; it does not stay.">8</button></div><p class="mcq-why">A circular queue wraps round to the first location after the last.</p></div>
+<div class="mcq"><p class="mcq-q">What is an abstract data type?</p><div class="mcq-options"><button data-why="That describes a variable's data type, not an ADT.">A variable that can hold any value</button><button data-why="That describes a program, not an ADT.">A program with no data</button><button data-correct>A collection of data and the operations that can be done on it</button><button data-why="Hardware is not an ADT.">A part of backing storage</button></div><p class="mcq-why">The user needs the operations only, not how the data is stored.</p></div>
+
+<!-- coverage: "an ADT is a collection of data and a set of operations on those data" -> What an ADT is (h3) -->
+<!-- coverage: "stack, queue and linked list are examples of ADTs; describe key features and justify use" -> Stack, Queue, Linked list, Choosing an ADT (h3) -->
+<!-- coverage: "use a stack, queue and linked list to store data: add, edit and delete data" -> Stack trace, Enqueue/Dequeue, Linked list insert, delete, edit (worked examples) -->
+<!-- coverage: "describe how a queue, stack and linked list can be implemented using arrays" -> Implementing a stack/queue/linked list with arrays (h3) -->

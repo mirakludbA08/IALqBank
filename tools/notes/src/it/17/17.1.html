@@ -1,0 +1,94 @@
+<h2 class="section-title" id="sp-17-1"><span class="spec-badge"><small>Spec</small>17.1</span>Database applications</h2>
+
+<div class="callout spec"><ul>
+<li>Explain why database software is used to hold and manipulate data.</li>
+<li>Explain how the features of a database change with the requirements of a given context.</li>
+<li>Judge how effective and appropriate database features are for a given scenario.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>database</strong> is an organised store of data that software can search, change and report on.</li>
+<li>Database software gives fast searching, sorting, reports, validation, security and shared access that a simple file does not.</li>
+<li>The context decides what data is held and which features matter most.</li>
+<li>To evaluate a feature, say what it does, why the scenario needs it, and how well it does the job.</li>
+</ul>
+
+<h3 class="sub-title">Why database software is used (17.1.1)</h3>
+<p class="explanation">A <strong>database</strong> holds data in tables. <strong>Database software</strong> (a database management system) stores the data and lets users add, find, change and remove it. A spreadsheet or a pile of paper files can hold data too, but database software does the job better when there is a lot of data or many users.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Reason</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Holding large amounts of data</td><td>Thousands or millions of records are stored in a small space and kept in order.</td></tr>
+<tr><td>Fast searching</td><td>A query finds matching records in seconds. Searching paper takes far longer.</td></tr>
+<tr><td>Sorting and filtering</td><td>Records can be put in any order or limited to those that meet criteria.</td></tr>
+<tr><td>Manipulating data</td><td>Data can be added, edited, deleted, calculated on and grouped (for example totals and counts).</td></tr>
+<tr><td>Reports</td><td>Results can be printed or exported in a set layout, such as a list of invitations.</td></tr>
+<tr><td>Less repeated data</td><td>Related tables store each fact once, which saves space and avoids mismatched copies.</td></tr>
+<tr><td>Data accuracy</td><td>Validation rules and data types stop wrong data being entered.</td></tr>
+<tr><td>Shared access</td><td>Many users can use the same up-to-date data at once, each with their own access rights.</td></tr>
+<tr><td>Security</td><td>Passwords and access levels control who can see or change data. Backups protect against loss.</td></tr>
+</tbody></table></div>
+
+<p class="explanation">Here a query shows how data is manipulated. The first block makes the table. The second is the query. Change it and press Run.</p>
+
+<div class="runner" data-lang="sql" data-title="Searching, sorting and totals"><pre class="runner-setup">CREATE TABLE Sale (SaleID INTEGER PRIMARY KEY, Customer TEXT, Item TEXT, Amount REAL);
+INSERT INTO Sale VALUES (1,'Ana','Book',12.50),(2,'Ben','Pen',1.20),(3,'Ana','Bag',30.00),(4,'Cho','Book',12.50),(5,'Ben','Bag',30.00);</pre><pre>SELECT Customer, COUNT(*) AS Purchases, SUM(Amount) AS Total
+FROM Sale
+GROUP BY Customer
+ORDER BY Total DESC;</pre></div>
+
+<div class="callout tip"><p>When asked "why use a database", do not just say "it is faster". Give a reason tied to the scenario, such as "the shop can find all orders for one customer in seconds".</p></div>
+
+<h3 class="sub-title">How context affects features (17.1.2)</h3>
+<p class="explanation">The <strong>context</strong> is where and why the database is used. It decides what data must be held, who uses it, how many users there are and how serious a mistake would be. So the same feature may be vital in one context and unnecessary in another.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Context</th><th>Data held</th><th>Features that matter most</th></tr></thead>
+<tbody>
+<tr><td>Education (school)</td><td>Student details, attendance, grades, timetables</td><td>Strong security and access levels (private data about children), reports for parents, simple forms for teachers, validation of grades.</td></tr>
+<tr><td>Commerce (online shop)</td><td>Products, stock, customers, orders, payments</td><td>Many users at once, live stock updates, searching and filtering, secure payment data, backups.</td></tr>
+<tr><td>Healthcare</td><td>Patient records, appointments, prescriptions</td><td>Very high accuracy, strict access control, audit of who changed what, always available.</td></tr>
+<tr><td>Library</td><td>Books, members, loans</td><td>Searching by title or author, due dates and fines, simple screens for staff and members.</td></tr>
+</tbody></table></div>
+
+<p class="explanation">Features to think about in any context:</p>
+<ul>
+<li><strong>Tables and relationships</strong> to organise the data and avoid repeating it.</li>
+<li><strong>Forms</strong> for entering and viewing data.</li>
+<li><strong>Queries</strong> to search, sort and calculate.</li>
+<li><strong>Reports</strong> to present results.</li>
+<li><strong>Validation</strong> to keep data accurate.</li>
+<li><strong>Access rights</strong> and passwords for security.</li>
+<li><strong>Multi-user access</strong> for shared use.</li>
+<li><strong>Backup and recovery</strong> to protect data.</li>
+</ul>
+
+<div class="callout example"><p>A school needs a feature that stops a teacher seeing another school's records and stops a student seeing grades of others. An online shop needs few access levels but must handle thousands of orders at the same moment. The requirements differ, so the features differ.</p></div>
+
+<h3 class="sub-title">Evaluating features for a scenario (17.1.3)</h3>
+<p class="explanation">To <strong>evaluate</strong> means to weigh up strengths and weaknesses and reach a judgement. Use this pattern for each feature:</p>
+<ol>
+<li><strong>Name</strong> the feature.</li>
+<li><strong>Link</strong> it to a need in the scenario.</li>
+<li><strong>Judge</strong> how effective it is (does it do the job well?) and how appropriate it is (is it the right feature for these users and this data?).</li>
+<li><strong>Suggest</strong> a change if it falls short.</li>
+</ol>
+
+<div class="derive" data-title="Evaluating a feature">
+<div class="step"><p>Scenario: a clinic receptionist books appointments. The database has a free-text box for the appointment time.</p></div>
+<div class="step"><p>Name and link: the time box is how appointments are entered, so it affects accuracy.</p></div>
+<div class="step"><p>Judge: free text allows entries such as "tomorrow" or "25:99", so it is not effective for accurate booking. A date and time picker is more appropriate.</p><p class="why">The judgement refers to the scenario (accuracy of bookings), not to the feature alone.</p></div>
+</div>
+
+<div class="callout warn"><p>A feature is not good or bad on its own. A very powerful query builder is appropriate for a data analyst but not for a reception desk that only needs to book appointments.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which is a reason for using database software rather than paper files?</p><div class="mcq-options"><button data-why="Databases do not remove the need for backups.">It removes the need to back up data</button><button data-correct>Records can be searched and sorted in seconds</button><button data-why="Databases need users to follow rules, and mistakes can still happen.">It makes data entry errors impossible</button><button data-why="Security needs access rights; it does not happen on its own.">It makes data secure without any set-up</button></div><p class="mcq-why">Fast searching and sorting is a main benefit. The other options overstate what database software does.</p></div>
+<div class="mcq"><p class="mcq-q">Why does a school database need stricter access levels than a shop stock list?</p><div class="mcq-options"><button data-why="The size of the database is not the main reason.">Schools have more records</button><button data-why="Colour has no effect on security.">Schools use more colours</button><button data-correct>It holds private data about children</button><button data-why="Both can be searched.">Shops cannot search data</button></div><p class="mcq-why">The context (private data about children) decides which features are most important.</p></div>
+<div class="mcq"><p class="mcq-q">A date picker is used instead of a free-text date box. Which benefit is this mainly?</p><div class="mcq-options"><button data-why="This is about how data is entered, not how it is shown on paper.">Better printing</button><button data-why="Security is about who can access data.">Stronger passwords</button><button data-why="Speed of searching depends on queries and indexing.">Faster searching</button><button data-correct>Better data accuracy</button></div><p class="mcq-why">A picker only allows valid dates, so wrong entries are avoided.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement is the best part of an evaluation?</p><div class="mcq-options"><button data-why="This describes, but does not judge.">The form has a save button.</button><button data-why="No link to the scenario and no reason.">The form is good.</button><button data-correct>The combo box suits the receptionist because it speeds entry and avoids spelling errors.</button><button data-why="This is a feature list with no judgement.">The database has forms, queries and reports.</button></div><p class="mcq-why">An evaluation names the feature, links it to the scenario and gives a reason.</p></div>
+
+<!-- coverage: "17.1.1 why database software is used to hold and manipulate data" -> Why database software is used (h3) -->
+<!-- coverage: "17.1.2 features affected by the requirements of a given context" -> How context affects features (h3) -->
+<!-- coverage: "17.1.3 evaluate effectiveness and appropriateness of features for a scenario" -> Evaluating features for a scenario (h3) -->

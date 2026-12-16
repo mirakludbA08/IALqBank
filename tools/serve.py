@@ -15,6 +15,10 @@ without ".html" work in a local preview:
   ialprep.com (served from Cloudflare R2);
 - the rules in _redirects: a "200" rule serves another folder's files at its address, a "301" or
   "302" rule redirects (/og/questions to /questions), "/a/*" and ":splat" as on Cloudflare;
+- /_xbank/... serves the extra bank's upload folder (tools/deploy-extra-bank.py; IALQ_EXTRA, or
+  "ialprep-bank" beside the repository), which the question bank and the IT past papers page read
+  on a local address in place of ialprep-bank.pages.dev: a local preview shows what is in the
+  folder, before it is uploaded;
 - /explainer/<id>.mp4 and its cover /explainer/<id>.jpg (a Pages Function on the live site, reading
   them from R2) come straight from the video maker's out/ folder (EXPLAINERS_OUT, or the usual
   places below), the video with byte ranges so the player can seek; one that is not there redirects
@@ -36,6 +40,9 @@ EXPLAINERS_OUT = next((d for d in [
     os.path.join(ROOT, '..', 'IALqBank_Move', 'IALqBank_D', 'explainers', 'out'),
     'D:/IALqBank_D/explainers/out',
 ] if d and os.path.isdir(d)), None)
+
+
+EXTRA_BANK = os.environ.get('IALQ_EXTRA') or os.path.join(os.path.dirname(ROOT), 'ialprep-bank')
 
 
 def read_rules():
@@ -146,6 +153,25 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if drive_id:
                 return self.redirect('https://drive.google.com/file/d/' + drive_id + '/view', 302)
             return self.redirect(PAPER_PDF + key, 302)
+
+        if path.startswith('/_xbank/'):
+            # The extra bank's folder, as ialprep-bank.pages.dev serves it.
+            local = os.path.join(EXTRA_BANK, *path[len('/_xbank/'):].split('/'))
+            if not os.path.isfile(local):
+                self.send_response(404)
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return
+            with open(local, 'rb') as f:
+                body = f.read()
+            self.send_response(200)
+            self.send_header('Content-Type', self.guess_type(local))
+            self.send_header('Content-Length', str(len(body)))
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            if self.command != 'HEAD':
+                self.wfile.write(body)
+            return
 
         if path.startswith('/explainer/'):
             name = path[len('/explainer/'):]

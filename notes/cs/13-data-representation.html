@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data representation (A Level) · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/13-data-representation">
+<meta name="description" content="A Level Computer Science 9618 section 13: user-defined data types, file organisation and access, hashing, and floating-point numbers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Data representation (A Level) · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="A Level Computer Science 9618 section 13: user-defined data types, file organisation and access, hashing, and floating-point numbers.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/13-data-representation">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Data representation (A Level)</h1>
+<p class="IntroductionText">This section goes beyond the built-in data types. You design your own types (enumerated, pointer, set, record, class), choose how files are organised and accessed (serial, sequential, random, with hashing), and learn how real numbers are stored in binary using a mantissa and an exponent. These topics are examined in Paper 3 (Advanced Theory), and the type and file ideas are used in the programming of Paper 4.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-13-1"><span class="spec-badge"><small>Spec</small>13.1</span>User-defined data types</h2>
+
+<div class="callout spec"><p>You must be able to explain why programmers need to make their own data types. You must be able to define and use <strong>non-composite</strong> types (enumerated and pointer) and <strong>composite</strong> types (set, record and class/object). You must also be able to pick and design a suitable type for a given problem.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>user-defined data type</strong> is a new type that the programmer builds, because the built-in types do not fit the problem.</li>
+<li>Non-composite types are defined without referring to other types: <strong>enumerated</strong> and <strong>pointer</strong>.</li>
+<li>Composite types are built from other types: <strong>set</strong>, <strong>record</strong> and <strong>class/object</strong>.</li>
+<li>Record fields are reached with a dot: <code>Flight1.Destination</code>. Enumerated values are written without quotes.</li>
+<li>To design a type, list the data, choose the best type for each item, then group related items in a record.</li>
+</ul>
+
+<h3 class="sub-title">Why user-defined types are necessary</h3>
+<p class="explanation">The built-in (primitive) types are INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE. They are general. Many problems need something more exact.</p>
+<ul>
+<li>A <strong>user-defined data type</strong> is a new type made by the programmer, often from existing types. It extends the flexibility of the language.</li>
+<li>It groups related data under one name (a record), so the program is easier to read and change.</li>
+<li>It limits a variable to sensible values (an enumerated type only allows the listed days), so errors are caught early.</li>
+<li>It models real things: a stock item, a set of symbols, a link to a memory location.</li>
+</ul>
+<div class="callout ms"><p>For "describe the purpose of a user-defined data type" the marks are for: to create a new type from existing types, and to extend the flexibility of the language.</p></div>
+
+<h3 class="sub-title">Non-composite and composite types</h3>
+<div class="table-wrap"><table><thead><tr><th></th><th>Non-composite</th><th>Composite</th></tr></thead><tbody>
+<tr><td>Meaning</td><td>Defined without referring to any other type. It holds one value.</td><td>Built from, or refers to, more than one other type. It collects elements under one identifier.</td></tr>
+<tr><td>Examples</td><td>INTEGER, REAL, BOOLEAN (primitive); enumerated and pointer (user-defined)</td><td>Record, set, class/object</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>A pointer and an enumerated type are user-defined but still non-composite. Do not call them composite. A past question asked students to sort Pointer, Record, Set, Class and Integer: Record, Set and Class are composite.</p></div>
+
+<h3 class="sub-title">Enumerated type (non-composite)</h3>
+<p class="explanation">An <strong>enumerated data type</strong> is a user-defined, non-composite type with an ordered list of all its possible values. The values are names, not strings, so they have no quotes.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE Vehicle = (M100, M230, T101, T102, T120, T150)
+TYPE BuildingType = (house, bungalow, apartment, farm)
+
+DECLARE BuildingGroup : BuildingType
+BuildingGroup ← house</code></pre>
+<ul>
+<li>The variable can only hold one of the listed values.</li>
+<li>The values are ordered, so they can be compared (<code>house &lt; farm</code> is TRUE) and used in a loop or CASE.</li>
+<li>Use it for a field with a fixed range of values, such as day, colour or format.</li>
+</ul>
+<div class="callout ms"><p>Typical marks for declaring an enumerated type: <code>TYPE name =</code> (1) and the list of values in brackets (1). For a variable: <code>DECLARE session : timeOfDay</code>, then <code>session ← afternoon</code> with no quotes.</p></div>
+<p class="explanation">Extra (not named on the syllabus): a type can also limit a number to a range, as in <code>DECLARE NumberOfCopies : 1..10</code>.</p>
+
+<h3 class="sub-title">Pointer type (non-composite)</h3>
+<p class="explanation">A <strong>pointer data type</strong> is a user-defined, non-composite type whose values are memory addresses. It stores where a value is held, and the type of data held there.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE TIntPointer = ^INTEGER
+DECLARE Number : INTEGER
+DECLARE MyPointer : TIntPointer
+
+Number ← 42
+MyPointer ← ^Number      // MyPointer now holds the address of Number
+OUTPUT MyPointer^        // dereference: follow the pointer, gives 42
+MyPointer^ ← 50          // changes Number to 50</code></pre>
+<figure class="diagram"> <svg viewBox="0 0 720 190" role="img" aria-label="A pointer variable holding the address of another variable"><defs><marker id="arr-13-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="dg-fill" x="60" y="50" width="200" height="80"/><text class="dg-bold" x="160" y="82" text-anchor="middle">MyPointer</text><text class="dg-text" x="160" y="110" text-anchor="middle">holds address 2000</text><rect class="dg-box" x="460" y="50" width="200" height="80"/><text class="dg-bold" x="560" y="82" text-anchor="middle">Number</text><text class="dg-text" x="560" y="110" text-anchor="middle">value 42</text><text class="dg-small" x="560" y="155" text-anchor="middle">stored at address 2000</text><line class="dg-line" x1="260" y1="90" x2="458" y2="90" marker-end="url(#arr-13-1-a)"/><text class="dg-small" x="360" y="80" text-anchor="middle">points to</text></svg> <figcaption>The pointer does not hold the value 42. It holds the address where 42 is stored.</figcaption></figure>
+<p class="explanation">Pointers are used to build structures that link items, such as linked lists and trees. Each node holds data and a pointer to the next node.</p>
+<div class="callout ms"><p>Past questions: <code>TYPE SelectParts = ^Parts</code> (a pointer to the type Parts), and "a pointer stores memory addresses and the type of data referenced".</p></div>
+
+<h3 class="sub-title">Set type (composite)</h3>
+<p class="explanation">A <strong>set</strong> is a composite type holding an unordered collection of elements of one data type, with no repeats. It supports set operations such as <strong>union</strong> (all items in either set), <strong>intersection</strong> (items in both) and <strong>difference</strong>, and tests for membership.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE SymbolSet = SET OF CHAR
+DEFINE Operators ('+', '-', '*', '/', '^') : SymbolSet
+
+TYPE Numbers = SET OF INTEGER
+DEFINE EvenNumbers (2, 4, 6, 8, 10, 12) : Numbers</code></pre>
+<div class="callout ms"><p>For "describe the user-defined data type set": composite type, unordered elements, all of the same data type, supports set operations such as union and intersection. For declaring one: <code>TYPE ... = SET OF ...</code> and <code>DEFINE name (values) : type</code>, one mark per element.</p></div>
+<div class="runner" data-lang="python" data-title="Set operations"><pre>evens = {2, 4, 6, 8, 10, 12}
+small = {1, 2, 3, 4, 5}
+print(evens | small)   # union
+print(evens &amp; small)   # intersection
+print(evens - small)   # difference
+print(4 in evens)      # membership</pre></div>
+
+<h3 class="sub-title">Record type (composite)</h3>
+<p class="explanation">A <strong>record</strong> is a composite type made from a fixed number of related items, called <strong>fields</strong>. The fields may have different types, and they may be primitive or user-defined. You declare the type once, then declare variables of that type.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE Flight
+   DECLARE FlightNumber : STRING
+   DECLARE Destination : STRING
+   DECLARE Departure : DATE
+   DECLARE Aircraft : Vehicle
+ENDTYPE
+
+DECLARE Flight1 : Flight
+Flight1.FlightNumber ← "BA117"
+Flight1.Departure ← 30/07/2025      // a date is not in quotes</code></pre>
+<ul>
+<li>Use <code>TYPE</code> and <code>ENDTYPE</code>, and <code>DECLARE</code> for every field.</li>
+<li>Reach a field with <code>variable.field</code>. For an array of records: <code>myBox[1].price ← 10.99</code>.</li>
+<li>A record can be a parameter: <code>PROCEDURE Show(BYREF Param : Flight)</code>, and a function can return one.</li>
+</ul>
+<div class="runner" data-lang="pseudocode" data-title="A record in use"><pre>TYPE Book
+   DECLARE Title : STRING
+   DECLARE Copies : INTEGER
+   DECLARE OnLoan : BOOLEAN
+ENDTYPE
+
+DECLARE B : Book
+B.Title ← "A Level Computer Science"
+B.Copies ← 3
+B.OnLoan ← FALSE
+OUTPUT B.Title
+OUTPUT "Copies: " &amp; NUM_TO_STR(B.Copies)</pre></div>
+<div class="callout ms"><p>Declaring a record usually earns: TYPE/ENDTYPE (1), then roughly one mark per two correct field declarations. Choose STRING for names and telephone numbers (they are not used in sums), INTEGER for counts, REAL for prices, DATE for dates, BOOLEAN for yes/no.</p></div>
+
+<h3 class="sub-title">Class and object (composite)</h3>
+<p class="explanation">A <strong>class</strong> is a composite type that holds data (<strong>attributes</strong>) and the procedures and functions that work on it (<strong>methods</strong>). An <strong>object</strong> is one instance of a class. A record holds data only. A class also holds the code.</p>
+<pre class="code" data-lang="pseudocode"><code>CLASS Pet
+   PRIVATE Name : STRING
+   PUBLIC PROCEDURE NEW(GivenName : STRING)
+      Name ← GivenName
+   ENDPROCEDURE
+   PUBLIC FUNCTION GetName() RETURNS STRING
+      RETURN Name
+   ENDFUNCTION
+ENDCLASS
+
+DECLARE MyPet : Pet
+MyPet ← NEW Pet("Rex")
+OUTPUT MyPet.GetName()</code></pre>
+<p class="explanation">The attribute is PRIVATE, so other code can only reach it through the PUBLIC methods. The constructor <code>NEW</code> sets up each new object.</p>
+
+<h3 class="sub-title">Choosing and designing a type</h3>
+<ol>
+<li>List the items of data the problem needs.</li>
+<li>Decide which items belong together (a record) and which have a fixed list of values (enumerated).</li>
+<li>Choose the most appropriate type for each field.</li>
+<li>Decide if you need several of them (an array of records), a link to another item (a pointer), or a collection with no order and no repeats (a set).</li>
+</ol>
+<div class="derive" data-title="Design a type for taxi bookings">
+<div class="step"><p>A taxi firm stores a booking number, the customer's telephone number, the departure date and the vehicle code (M100, M230 or T101). Design the type.</p></div>
+<div class="step"><p>The vehicle has a fixed list of values, so it is enumerated: <code>TYPE Vehicle = (M100, M230, T101)</code>.</p></div>
+<div class="step"><p>The other items belong to one booking, so use a record. Number and telephone are STRING, departure is DATE, taxi is Vehicle.</p><pre class="code" data-lang="pseudocode"><code>TYPE Booking
+   DECLARE BookingNumber : STRING
+   DECLARE Telephone : STRING
+   DECLARE Departure : DATE
+   DECLARE Taxi : Vehicle
+ENDTYPE</code></pre><p class="why">A telephone number is STRING because it keeps a leading zero and is never added up.</p></div>
+</div>
+<div class="callout tip"><p>If a question asks which field could be an enumerated type, pick one with a small fixed range (format, size, day) and say why: it has a fixed range of possible values.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which one of these is a non-composite data type?</p><div class="mcq-options"><button data-why="A record is built from other types, so it is composite.">Record</button><button data-why="A set holds a collection of elements, so it is composite.">Set</button><button data-correct>Enumerated</button><button data-why="A class holds attributes and methods, so it is composite.">Class</button></div><p class="mcq-why">An enumerated type is defined without reference to another type: it is just an ordered list of values. A pointer is also non-composite.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement correctly declares an enumerated type for three sizes?</p><div class="mcq-options"><button data-why="This is a set of strings, not an enumerated type.">TYPE Size = SET OF STRING</button><button data-why="The values must not be in quotes.">TYPE Size = ("small", "medium", "large")</button><button data-why="This declares a pointer type, not an enumerated type.">TYPE Size = ^STRING</button><button data-correct>TYPE Size = (small, medium, large)</button></div><p class="mcq-why">An enumerated type lists the possible values in brackets, without quotes.</p></div>
+<div class="mcq"><p class="mcq-q">A pointer variable holds...</p><div class="mcq-options"><button data-why="That is the value of the variable it points to, not what the pointer holds.">the value of another variable</button><button data-correct>the memory address of a value</button><button data-why="A pointer is not a list of values; that describes an enumerated type.">an ordered list of possible values</button><button data-why="That describes a record.">a group of related fields</button></div><p class="mcq-why">The pointer stores an address. Dereferencing it (<code>MyPointer^</code>) gives the value stored there.</p></div>
+<div class="mcq"><p class="mcq-q">How is the Destination field of the record variable Flight1 assigned the string "Rome"?</p><div class="mcq-options"><button data-why="A dot is used, not a hyphen.">Flight1-Destination ← "Rome"</button><button data-why="The variable name comes first, then the field.">Destination.Flight1 ← "Rome"</button><button data-correct>Flight1.Destination ← "Rome"</button><button data-why="Square brackets are for array elements, not fields.">Flight1[Destination] ← "Rome"</button></div><p class="mcq-why">Fields are accessed as <code>variable.field</code>.</p></div>
+<div class="mcq"><p class="mcq-q">Which is true of a set?</p><div class="mcq-options"><button data-why="Sets are unordered, and elements are of one type.">Its elements are ordered and of different types</button><button data-correct>Its elements are unordered, of one type, and it supports union and intersection</button><button data-why="That describes a pointer, which is non-composite.">It stores a memory address</button><button data-why="That describes a record.">It has fields of different types</button></div><p class="mcq-why">A set is a composite type with unordered elements of the same data type and set operations.</p></div>
+
+<h2 class="section-title" id="sp-13-2"><span class="spec-badge"><small>Spec</small>13.2</span>File organisation and access</h2>
+
+<div class="callout spec"><p>You must know the three ways to organise records in a file (serial, sequential using a key field, random using a record key) and the two ways to access them (sequential and direct). You must choose a suitable method for a problem. You must also describe and use hashing algorithms to read and write records in a random or sequential file, including how collisions are handled.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Organisation</strong> is how records are stored: serial (in order of arrival), sequential (ordered on a key field), random (position set by hashing the key).</li>
+<li><strong>Access</strong> is how a record is found: sequential (read from the start) or direct (go straight to it).</li>
+<li>Serial files are accessed sequentially. Random files are accessed directly. Sequential files can be accessed either way.</li>
+<li>A <strong>hashing algorithm</strong> turns a key into an address, for example <code>Key MOD 200</code>.</li>
+<li>A <strong>collision</strong> is when two keys give the same address. Handle it with linear probing (next free slot), an overflow area or chaining.</li>
+</ul>
+
+<h3 class="sub-title">File organisation</h3>
+<p class="explanation">A file holds records. Each record has a <strong>key field</strong>, a field whose value is unique to that record, such as an account number.</p>
+<div class="table-wrap"><table><thead><tr><th>Organisation</th><th>How records are stored</th><th>Adding a record</th><th>Typical use</th></tr></thead><tbody>
+<tr><td><strong>Serial</strong></td><td>One after another in the order they were collected (chronological). Not sorted. No key order.</td><td>Appended to the end of the file.</td><td>Temporary or unsorted transaction files, data logging such as an hourly temperature log.</td></tr>
+<tr><td><strong>Sequential</strong></td><td>In order of the key field (for example ascending account number).</td><td>Inserted at the correct position. In practice a new version of the file is written.</td><td>Master files processed in batches, such as payroll or monthly statements.</td></tr>
+<tr><td><strong>Random</strong></td><td>No order. The address of a record is calculated from its key by a hashing algorithm.</td><td>Hash the key, then write at that address. A record can be updated directly.</td><td>Look-up files needing fast access, such as user name and password files.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Selecting an organisation</h3>
+<ul>
+<li><strong>Serial</strong>: data arrives over time and is only added to or read all through. No sorting needed.</li>
+<li><strong>Sequential</strong>: most records are processed in each run (a high <em>hit rate</em>), such as a monthly batch of statements.</li>
+<li><strong>Random</strong>: single records must be found very fast and processing in order is not needed (a low hit rate), such as a login check.</li>
+</ul>
+<div class="callout ms"><p>In a 9-mark question, three energy company files had one mark each for organisation and justification: readings added over time at the end gives serial; monthly statements sorted on account number gives sequential (batch, high hit rate); a customer login look-up gives random (fast direct access).</p></div>
+
+<h3 class="sub-title">File access</h3>
+<div class="table-wrap"><table><thead><tr><th>Access</th><th>How it works</th></tr></thead><tbody>
+<tr><td><strong>Sequential access</strong></td><td>Start at the beginning and check the records one by one until the wanted record or the end of file is found.</td></tr>
+<tr><td><strong>Direct access</strong></td><td>Go straight to the record without reading the others, using its key or a calculated address.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Serial file, sequential access:</strong> records are in time order, so every record must be checked until found or end of file.</li>
+<li><strong>Sequential file, sequential access:</strong> compare the key with the target. Stop as soon as the current key is greater than the target, because the record cannot appear later. This saves time (a question on ascending ItemNum asked for exactly this).</li>
+<li><strong>Sequential file, direct access:</strong> an <strong>index</strong> of keys is searched for the record's disk address, and the program jumps to it.</li>
+<li><strong>Random file, direct access:</strong> hash the key to get the address, then handle collisions if needed.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Organisation</th><th>Access methods</th></tr></thead><tbody>
+<tr><td>Serial</td><td>Sequential only</td></tr>
+<tr><td>Sequential</td><td>Sequential and direct</td></tr>
+<tr><td>Random</td><td>Direct</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>If a record is referenced by a unique disk address, the access method is direct access.</p></div>
+
+<h3 class="sub-title">Hashing algorithms</h3>
+<p class="explanation">A <strong>hashing algorithm</strong> is a mathematical formula applied to the key field. It gives the address (position) where the record is stored or found. The same key always gives the same address, so the record can be found again without searching.</p>
+<div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td>Remainder after dividing by the table size</td><td>Key MOD 200 (a 200-slot table)</td><td>Address 0 to 199</td></tr>
+<tr><td>Remainder, then add a constant</td><td>BookingID MOD 100000 + 3</td><td>5012345 gives 12348</td></tr>
+<tr><td>Remainder, then add one so addresses start at 1</td><td>ISBN MOD 2000 + 1</td><td>Address 1 to 2000</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION CalculateHash(Key : INTEGER) RETURNS INTEGER
+   RETURN Key MOD 200
+ENDFUNCTION</code></pre>
+<div class="derive" data-title="Hash values with MOD 5">
+<div class="step"><p>Find the hash of keys 1029 and 7630 using Key MOD 5.</p></div>
+<div class="step"><p>1029 divided by 5 is 205 remainder 4. So 1029 gives 4.</p></div>
+<div class="step"><p>7630 divided by 5 is 1526 remainder 0. So 7630 gives 0.</p><p class="why">MOD is the remainder, so the answer is always between 0 and 4 for MOD 5. That fits a table of five slots.</p></div>
+</div>
+<p class="explanation">Extra (not required): for a text key, a hash can add the character codes and then use MOD.</p>
+
+<h3 class="sub-title">Collisions</h3>
+<p class="explanation">A <strong>collision</strong> happens when two different keys give the same hash value, so the address is already in use.</p>
+<figure class="diagram"> <svg viewBox="0 0 720 220" role="img" aria-label="Key 35 hashes to slot 5, which is occupied, so it is stored in slot 6"><defs><marker id="arr-13-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="dg-fill" x="40" y="85" width="140" height="50"/><text class="dg-bold" x="110" y="116" text-anchor="middle">Key 35</text><line class="dg-line" x1="180" y1="110" x2="418" y2="90" marker-end="url(#arr-13-2-a)"/><text class="dg-small" x="290" y="85" text-anchor="middle">35 MOD 10 = 5</text><text class="dg-text" x="405" y="55" text-anchor="end">4</text><rect class="dg-box" x="420" y="30" width="200" height="40"/><text class="dg-text" x="405" y="95" text-anchor="end">5</text><rect class="dg-accent" x="420" y="70" width="200" height="40"/><text class="dg-text" x="520" y="95" text-anchor="middle">25 (occupied)</text><text class="dg-text" x="405" y="135" text-anchor="end">6</text><rect class="dg-box" x="420" y="110" width="200" height="40"/><text class="dg-text" x="520" y="135" text-anchor="middle">35 (stored here)</text><text class="dg-text" x="405" y="175" text-anchor="end">7</text><rect class="dg-box" x="420" y="150" width="200" height="40"/><path class="dg-dash" d="M620,90 L660,90 L660,130 L622,130" marker-end="url(#arr-13-2-a)"/><text class="dg-small" x="660" y="80" text-anchor="middle">next free</text></svg> <figcaption>Key 25 already sits in slot 5. Key 35 also hashes to 5, so linear probing moves on to the next free slot, 6.</figcaption></figure>
+<p class="explanation">Three ways to deal with a collision:</p>
+<ul>
+<li><strong>Linear probing</strong> (next free location): move to the next slot, then the next, until a free slot is found. At the end of the table, wrap round to slot 0.</li>
+<li><strong>Overflow area:</strong> store the record in a separate overflow area (a spare table) and use the next free place there.</li>
+<li><strong>Chaining</strong> (linked lists): each address holds a linked list of all the records that hash to it.</li>
+</ul>
+<p class="explanation"><strong>Writing:</strong> hash the key, and if the slot is empty store the record there. If not, use the collision method. <strong>Reading:</strong> hash the key, and check that slot. If the key is not there, follow the same collision method until the key is found, or an empty slot or the whole table shows it is absent.</p>
+<div class="runner" data-lang="pseudocode" data-title="Insert with linear probing"><pre>DECLARE Table : ARRAY[0:9] OF INTEGER
+DECLARE Keys : ARRAY[1:4] OF INTEGER
+DECLARE I, K, Index, Count : INTEGER
+FOR I ← 0 TO 9
+   Table[I] ← 0              // 0 means empty
+NEXT I
+Keys[1] ← 25
+Keys[2] ← 35
+Keys[3] ← 41
+Keys[4] ← 45
+FOR K ← 1 TO 4
+   Index ← Keys[K] MOD 10
+   Count ← 0
+   WHILE Table[Index] &lt;&gt; 0 AND Count &lt; 10
+      Index ← (Index + 1) MOD 10    // wrap round
+      Count ← Count + 1
+   ENDWHILE
+   IF Count = 10 THEN
+      OUTPUT "Table full"
+   ELSE
+      Table[Index] ← Keys[K]
+      OUTPUT NUM_TO_STR(Keys[K]) &amp; " stored at " &amp; NUM_TO_STR(Index)
+   ENDIF
+NEXT K</pre></div>
+<div class="callout ms"><p>The marking points in InsertRecord and SearchHashTable questions: call the hash function; use a Count to stop an endless loop when the table is full or the record is absent; move to the next slot and wrap to 0 at the end; return -1 (not found or full); otherwise store or return the index. The Count variable counts records checked without success.</p></div>
+<div class="callout warn"><p>Drawback of searching with linear probing: a record that was placed out of its hash position may not be found if the search stops at an empty slot or a slot has been cleared.</p></div>
+
+<h3 class="sub-title">Using a random file</h3>
+<p class="explanation">To read from a random file, hash the key to get the address, move to it, read the record, and close the file. To write, do the same with a write.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION GetCustomer(ID : INTEGER) RETURNS CustomerRecord
+   DECLARE Cust : CustomerRecord
+   DECLARE Address : INTEGER
+   Address ← CalculateHash(ID)
+   OPENFILE "Customers.dat" FOR RANDOM
+   SEEK "Customers.dat", Address
+   GETRECORD "Customers.dat", Cust
+   CLOSEFILE "Customers.dat"
+   RETURN Cust
+ENDFUNCTION</code></pre>
+<p class="explanation">A sequential file can use hashing in the same way, if an index or hash is used to give the address for direct access. A hash table is better than a linked list for many records in a file: hashing gives the address directly and is fast, while a linked list must be followed one pointer at a time.</p>
+<div class="cs-widget" data-widget="hash"></div>
+
+<div class="mcq"><p class="mcq-q">Which file organisation stores records in the order in which they were collected?</p><div class="mcq-options"><button data-why="Sequential files are ordered on a key field.">Sequential</button><button data-why="Random files place each record at an address calculated from its key.">Random</button><button data-correct>Serial</button><button data-why="Indexed is not one of the three organisations named on the syllabus.">Indexed</button></div><p class="mcq-why">Serial files are chronological and new records go at the end.</p></div>
+<div class="mcq"><p class="mcq-q">What is the hash value of key 1025 using Key MOD 3?</p><div class="mcq-options"><button data-why="1025 is not a multiple of 3. 1024 = 3 x 341 + 1, so 1025 leaves a different remainder.">0</button><button data-why="1025 = 3 x 341 + 2, so the remainder is 2, not 1.">1</button><button data-correct>2</button><button data-why="MOD 3 can only give 0, 1 or 2.">3</button></div><p class="mcq-why">3 x 341 = 1023, and 1025 - 1023 = 2.</p></div>
+<div class="mcq"><p class="mcq-q">Which access method can be used on a sequential file but not on a serial file?</p><div class="mcq-options"><button data-why="Both serial and sequential files can be accessed sequentially.">Sequential access</button><button data-why="Hashing is for random files, and serial files have no key order to use.">Random access</button><button data-correct>Direct access, using an index of keys</button><button data-why="There is no such access method.">Chronological access</button></div><p class="mcq-why">A sequential file is ordered on a key, so an index can give a record's address.</p></div>
+<div class="mcq"><p class="mcq-q">Two keys give the same hash value. What is this called, and one way to handle it?</p><div class="mcq-options"><button data-why="Overflow is the area used to resolve it, not the name of the event.">An overflow; linear probing</button><button data-correct>A collision; store the record in the next free location</button><button data-why="A collision is not resolved by sorting the file.">A collision; sort the file by key</button><button data-why="Hashing does not detect errors; a collision is not a parity problem.">A parity error; resend the record</button></div><p class="mcq-why">The clash is a collision. Linear probing, an overflow area or chaining resolve it.</p></div>
+
+<h2 class="section-title" id="sp-13-3"><span class="spec-badge"><small>Spec</small>13.3</span>Floating-point numbers, representation and manipulation</h2>
+
+<div class="callout spec"><ul>
+<li>Describe how a real number is stored as a mantissa and an exponent, both in two's complement, and what happens when more bits go to one part than the other.</li>
+<li>Convert between binary floating-point and denary, in both directions.</li>
+<li>Normalise a floating-point number, and explain why.</li>
+<li>Explain why a stored value may only be an approximation, how overflow and underflow occur, and how rounding errors arise.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A floating-point number is <strong>mantissa</strong> x 2<sup>exponent</sup>. The mantissa gives the digits (precision). The exponent gives the size (range).</li>
+<li>Both parts are in two's complement. The binary point sits just after the first (sign) bit of the mantissa.</li>
+<li>A <strong>normalised</strong> number has its first two mantissa bits different: 01... (positive) or 10... (negative).</li>
+<li>More mantissa bits give more precision. More exponent bits give more range. With a fixed total, one is traded for the other.</li>
+<li>Many numbers (such as 0.1) cannot be stored exactly, so there are rounding errors. Too large is overflow. Too small is underflow.</li>
+</ul>
+
+<h3 class="sub-title">The format of a floating-point number</h3>
+<p class="explanation">A <strong>floating-point</strong> number stores a real number in two parts, like standard form in denary.</p>
+<ul>
+<li>The <strong>mantissa</strong> holds the significant digits as a fraction. It is in two's complement, so the first bit is the sign: 0 for positive, 1 for negative.</li>
+<li>The <strong>exponent</strong> holds the power of 2 by which the binary point is moved. It is also in two's complement, so it may be negative.</li>
+<li>The value is mantissa x 2<sup>exponent</sup>. A positive exponent moves the point right. A negative exponent moves it left.</li>
+</ul>
+<figure class="diagram"> <svg viewBox="0 0 720 200" role="img" aria-label="A floating-point number: 10 bit mantissa then 6 bit exponent"><rect class="dg-accent" x="40" y="60" width="50" height="60"/><text class="dg-bold" x="65" y="96" text-anchor="middle">0</text><rect class="dg-fill" x="90" y="60" width="400" height="60"/><text class="dg-text" x="290" y="96" text-anchor="middle">1 1 0 0 1 0 1 0 1</text><rect class="dg-box" x="520" y="60" width="160" height="60"/><text class="dg-text" x="600" y="96" text-anchor="middle">0 0 0 1 0 1</text><text class="dg-small" x="65" y="145" text-anchor="middle">sign bit</text><text class="dg-small" x="290" y="145" text-anchor="middle">rest of mantissa (10 bits in all)</text><text class="dg-small" x="600" y="145" text-anchor="middle">exponent (6 bits)</text><text class="dg-small" x="90" y="45" text-anchor="middle">binary point</text><line class="dg-dash" x1="90" y1="50" x2="90" y2="60"/></svg> <figcaption>A 10-bit mantissa and a 6-bit exponent. The binary point is fixed just after the sign bit, then moved by the exponent.</figcaption></figure>
+
+<h3 class="sub-title">Changing the allocation of bits</h3>
+<p class="explanation">The total number of bits is fixed (for example 16). The split between mantissa and exponent changes what can be stored.</p>
+<div class="table-wrap"><table><thead><tr><th>Change</th><th>Effect</th></tr></thead><tbody>
+<tr><td>More bits for the mantissa</td><td>More significant digits, so greater <strong>precision</strong> (accuracy). Smaller range.</td></tr>
+<tr><td>More bits for the exponent</td><td>Larger and smaller numbers can be stored, so wider <strong>range</strong>. Less precision.</td></tr>
+</tbody></table></div>
+<p class="explanation">If extra bits are added to the whole number, adding them to the exponent only increases the range and does not affect precision.</p>
+<div class="callout ms"><p>For "describe the effect of changing the split of bits": more mantissa bits give more precision; more exponent bits give a wider range; range and accuracy trade off (max 2 marks).</p></div>
+
+<h3 class="sub-title">Floating-point to denary</h3>
+<ol>
+<li>Convert the exponent from two's complement to denary.</li>
+<li>Write the mantissa with the binary point after the first bit.</li>
+<li>Move the point right by the exponent (left if negative). Add zeros if you run out of bits.</li>
+<li>Add the place values. The first (sign) bit has a negative place value.</li>
+</ol>
+<div class="derive" data-title="Floating-point to denary (positive)">
+<div class="step"><p>Mantissa 0110010000, exponent 000101 (10-bit mantissa, 6-bit exponent). Find the denary value.</p></div>
+<div class="step"><p>Exponent 000101 = 5. Move the binary point 5 places right: <code>0.110010000</code> becomes <code>011001.0000</code>.</p></div>
+<div class="step"><p>Place values for 011001: -32, 16, 8, 4, 2, 1. So 16 + 8 + 1 = 25.</p><p class="why">Check: 0.11001 binary is 0.78125, and 0.78125 x 2<sup>5</sup> = 25.</p></div>
+</div>
+<div class="derive" data-title="Floating-point to denary (negative)">
+<div class="step"><p>Mantissa 1001110000, exponent 000010. Find the denary value.</p></div>
+<div class="step"><p>Exponent = 2. Move the point 2 places right: <code>100.1110000</code>.</p></div>
+<div class="step"><p>Place values: -4, 2, 1 for 100 gives -4. The fraction .111 is 0.5 + 0.25 + 0.125 = 0.875. Total -4 + 0.875 = -3.125.</p><p class="why">The sign bit is 1 so the mantissa is negative. The answer must be negative.</p></div>
+</div>
+<div class="derive" data-title="A negative exponent">
+<div class="step"><p>Mantissa 0100000000, exponent 111111. Find the denary value.</p></div>
+<div class="step"><p>111111 in two's complement is -32 + 16 + 8 + 4 + 2 + 1 = -1. Move the point 1 place left: <code>0.0100000000</code>.</p></div>
+<div class="step"><p>0.01 binary = 0.25.</p><p class="why">The mantissa 0.1 binary is 0.5, and 0.5 x 2<sup>-1</sup> = 0.25.</p></div>
+</div>
+<div class="callout ms"><p>"Showing working" marks: exponent converted to denary (1), point moved the correct number of places (1), correct answer (1).</p></div>
+
+<h3 class="sub-title">Denary to floating-point</h3>
+<ol>
+<li>Convert the number (ignoring its sign) to binary, with a 0 sign bit at the front.</li>
+<li>If the number is negative, convert it to two's complement (invert all the bits and add 1).</li>
+<li>Move the binary point to just after the first bit, so the first two bits differ. The number of places moved is the exponent (positive if moved left).</li>
+<li>Fill the mantissa with zeros on the right to its full length. Write the exponent in two's complement.</li>
+</ol>
+<div class="derive" data-title="Denary 6.5 to 10-bit mantissa, 6-bit exponent">
+<div class="step"><p>Write 6.5 in this system.</p></div>
+<div class="step"><p>6.5 = 110.1 in binary. With a sign bit: <code>0110.1</code>.</p></div>
+<div class="step"><p>Move the point to after the first bit: <code>0.1101</code>. The point moved 3 places left, so the exponent is 3 = 000011.</p></div>
+<div class="step"><p>Mantissa padded to 10 bits: 0110100000. Answer: mantissa 0110100000, exponent 000011.</p><p class="why">Check: 0.1101 = 0.8125, and 0.8125 x 8 = 6.5.</p></div>
+</div>
+<div class="derive" data-title="Denary -25.3125 to floating-point">
+<div class="step"><p>Write -25.3125 in a 10-bit mantissa, 6-bit exponent system.</p></div>
+<div class="step"><p>25.3125 = 11001.0101 binary. With a sign bit: <code>011001.0101</code>.</p></div>
+<div class="step"><p>Two's complement: invert to <code>100110.1010</code>, add 1 at the end: <code>100110.1011</code>.</p></div>
+<div class="step"><p>Move the point to after the first bit: <code>1.001101011</code>. It moved 5 places left, so the exponent is 5 = 000101.</p><p class="why">Answer: mantissa 1001101011, exponent 000101. The first two bits 10 differ, so it is normalised.</p></div>
+</div>
+<div class="derive" data-title="Denary 0.1875 (a negative exponent)">
+<div class="step"><p>Write 0.1875 with a 10-bit mantissa and 6-bit exponent.</p></div>
+<div class="step"><p>0.1875 = 0.0011 binary. With the sign bit: <code>0.0011</code>.</p></div>
+<div class="step"><p>To make the first two bits differ, move the point 2 places right: <code>0.11</code>. Moving right means the exponent is -2, which is 111110.</p><p class="why">Answer: mantissa 0110000000, exponent 111110. Check: 0.75 x 2<sup>-2</sup> = 0.1875.</p></div>
+</div>
+<div class="callout tip"><p>A quicker way for a negative number: normalise the positive number first, then take the two's complement of the mantissa only. The exponent stays the same. (-96.75 and +96.75 share the same exponent.)</p></div>
+<div class="cs-widget" data-widget="float"></div>
+
+<h3 class="sub-title">Normalisation</h3>
+<p class="explanation"><strong>Normalising</strong> means shifting the binary point so that the mantissa uses all its bits for significant digits. A normalised number has its first two bits different: it starts 01 if positive and 10 if negative.</p>
+<div class="table-wrap"><table><thead><tr><th>Number</th><th>Mantissa</th><th>Normalised?</th></tr></thead><tbody>
+<tr><td>Positive</td><td>0110100000</td><td>Yes (01)</td></tr>
+<tr><td>Positive</td><td>0011010000</td><td>No (00)</td></tr>
+<tr><td>Negative</td><td>1001101011</td><td>Yes (10)</td></tr>
+<tr><td>Negative</td><td>1110100000</td><td>No (11)</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>To normalise:</strong> shift the mantissa left until the first two bits differ. Fill the right with zeros. Subtract one from the exponent for each place shifted.</p>
+<div class="derive" data-title="Normalise a positive number">
+<div class="step"><p>Mantissa 0001100000, exponent 000101 (= 5). Normalise it.</p></div>
+<div class="step"><p>The first two bits are 00. Shift left 2 places: 0110000000. The exponent falls by 2 to 3 = 000011.</p><p class="why">Check: before, 0.1875 x 32 = 6. After, 0.75 x 8 = 6. The value has not changed.</p></div>
+</div>
+<div class="derive" data-title="Normalise a negative number">
+<div class="step"><p>Mantissa 1110100000, exponent 000100 (= 4). Normalise it.</p></div>
+<div class="step"><p>The first two bits are 11. Shift left 2 places, dropping the 1s: 1010000000. The exponent is 4 - 2 = 2 = 000010.</p><p class="why">Check: -0.1875 x 16 = -3 and -0.75 x 4 = -3.</p></div>
+</div>
+<p class="explanation"><strong>Reasons for normalisation:</strong></p>
+<ul>
+<li>It gives the maximum number of significant bits, so the best precision for the bits available.</li>
+<li>It removes wasted leading zeros (or ones).</li>
+<li>It avoids several different representations of the same number.</li>
+<li>It gives the widest range for the bits used.</li>
+</ul>
+<div class="callout ms"><p>For "describe a problem of unnormalised numbers": loss of precision, redundant leading zeros or ones, bits lost at the right, multiple representations of one number.</p></div>
+
+<h3 class="sub-title">Largest and smallest values</h3>
+<p class="explanation">Using a 10-bit mantissa and 6-bit exponent (exponent range -32 to +31):</p>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Mantissa</th><th>Exponent</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Largest positive</td><td>0111111111</td><td>011111</td><td>(511/512) x 2<sup>31</sup></td></tr>
+<tr><td>Smallest positive (normalised)</td><td>0100000000</td><td>100000</td><td>0.5 x 2<sup>-32</sup></td></tr>
+<tr><td>Most negative</td><td>1000000000</td><td>011111</td><td>-1 x 2<sup>31</sup></td></tr>
+</tbody></table></div>
+<p class="explanation">For an 8-bit mantissa and 8-bit exponent the largest positive is 01111111 with exponent 01111111, that is 127/128 x 2<sup>127</sup>.</p>
+
+<h3 class="sub-title">Approximation, rounding errors, overflow and underflow</h3>
+<p class="explanation">The mantissa has a fixed number of bits. A binary number can only be exact if it is a sum of powers of 2 that fit in those bits. Otherwise it is an <strong>approximation</strong>.</p>
+<ul>
+<li>Some denary fractions (0.1, 0.2) are endless in binary, like 1/3 in denary.</li>
+<li>Even a number with a finite binary form needs more mantissa bits than are available. The least significant bits are cut off (truncated) or rounded.</li>
+<li>The closest value that can be stored is kept. The difference is a <strong>rounding error</strong>. It reduces precision, and errors can build up over many calculations.</li>
+</ul>
+<div class="derive" data-title="Why 65.2 is not stored exactly">
+<div class="step"><p>Store +65.2 in a 12-bit mantissa, 4-bit exponent system.</p></div>
+<div class="step"><p>65 = 1000001. 0.2 = 0.0011 0011 0011... (it never ends). So 65.2 = <code>1000001.0011 0011...</code></p></div>
+<div class="step"><p>Normalised: the point moves 7 places, exponent 0111. The mantissa has 12 bits: sign bit, then 11 digits <code>1000001 0011</code>. Stored: mantissa 010000010011, exponent 0111.</p></div>
+<div class="step"><p>The stored value is 1000001.0011 = 65.1875, not 65.2.</p><p class="why">The remaining bits 0011... were lost. This is a rounding error.</p></div>
+</div>
+<ul>
+<li><strong>Overflow</strong> happens when a number is too large for the format: its exponent is bigger than the largest the exponent bits can store. The result cannot be represented.</li>
+<li><strong>Underflow</strong> happens when a number is too small (too close to zero): its exponent is more negative than the smallest the exponent bits can store. It is stored as zero or fails.</li>
+<li>More exponent bits reduce both problems. More mantissa bits reduce rounding errors.</li>
+</ul>
+<div class="callout warn"><p>Do not say a number is "too long" without saying why. State that the mantissa needs more bits than it has (for example 13 needed, only 10 available), so the least significant bits are truncated and precision is lost.</p></div>
+<div class="callout example"><p>Extra, not on the syllabus: because of rounding, a program should not test two real numbers with <code>=</code>. It is safer to test whether their difference is very small.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which of these mantissas is a normalised positive number?</p><div class="mcq-options"><button data-why="It starts 00, so it is not normalised.">0010110000</button><button data-correct>0110100000</button><button data-why="It starts 11, so it is a negative number that is not normalised.">1110010000</button><button data-why="It starts 00, so it is not normalised.">0011000000</button></div><p class="mcq-why">A normalised positive mantissa starts 01. A normalised negative mantissa starts 10.</p></div>
+<div class="mcq"><p class="mcq-q">Mantissa 0110000000 and exponent 000011 are stored (10-bit mantissa, 6-bit exponent). What is the value?</p><div class="mcq-options"><button data-why="0.75 is the mantissa. You have not applied the exponent.">0.75</button><button data-why="This uses an exponent of 2. The exponent 000011 is 3.">3</button><button data-why="12 would need an exponent of 4 with mantissa 0.75.">12</button><button data-correct>6</button></div><p class="mcq-why">The mantissa is 0.11 binary = 0.75. The exponent is 3, so 0.75 x 2<sup>3</sup> = 6.</p></div>
+<div class="mcq"><p class="mcq-q">A 16-bit format moves 2 bits from the mantissa to the exponent. What is the effect?</p><div class="mcq-options"><button data-why="Fewer mantissa bits reduce precision, they do not increase it.">More precision and a wider range</button><button data-why="Fewer mantissa bits means less precision. More exponent bits means more range, so this is the wrong way round.">More precision and a smaller range</button><button data-correct>A wider range but less precision</button><button data-why="Changing the split always changes what can be stored.">No change to range or precision</button></div><p class="mcq-why">The exponent controls range. The mantissa controls precision. They trade off.</p></div>
+<div class="mcq"><p class="mcq-q">What is underflow?</p><div class="mcq-options"><button data-correct>A number is too close to zero to be stored, because the exponent cannot be small enough</button><button data-why="That describes overflow.">A number is too large for the exponent to store</button><button data-why="That describes a rounding error.">The least significant bits of the mantissa are lost</button><button data-why="That is not a floating-point error.">The mantissa has too many leading zeros</button></div><p class="mcq-why">Underflow is the small-number counterpart of overflow.</p></div>
+<div class="mcq"><p class="mcq-q">Why is 0.1 only approximately stored in binary?</p><div class="mcq-options"><button data-why="Binary can store fractions; it uses place values 1/2, 1/4, 1/8 and so on.">Binary cannot store fractions</button><button data-why="Normalisation does not change values; it only shifts the point.">Normalising changes the value</button><button data-correct>0.1 is not a sum of powers of two that fits in the mantissa bits</button><button data-why="The exponent affects range, not whether 0.1 is exact.">The exponent is too small</button></div><p class="mcq-why">0.1 is an endless fraction in binary, so the stored value is the closest one that fits.</p></div>
+</div>
+</main>
+</body>
+</html>

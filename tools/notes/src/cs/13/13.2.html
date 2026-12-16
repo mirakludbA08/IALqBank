@@ -1,0 +1,124 @@
+<h2 class="section-title" id="sp-13-2"><span class="spec-badge"><small>Spec</small>13.2</span>File organisation and access</h2>
+
+<div class="callout spec"><p>You must know the three ways to organise records in a file (serial, sequential using a key field, random using a record key) and the two ways to access them (sequential and direct). You must choose a suitable method for a problem. You must also describe and use hashing algorithms to read and write records in a random or sequential file, including how collisions are handled.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Organisation</strong> is how records are stored: serial (in order of arrival), sequential (ordered on a key field), random (position set by hashing the key).</li>
+<li><strong>Access</strong> is how a record is found: sequential (read from the start) or direct (go straight to it).</li>
+<li>Serial files are accessed sequentially. Random files are accessed directly. Sequential files can be accessed either way.</li>
+<li>A <strong>hashing algorithm</strong> turns a key into an address, for example <code>Key MOD 200</code>.</li>
+<li>A <strong>collision</strong> is when two keys give the same address. Handle it with linear probing (next free slot), an overflow area or chaining.</li>
+</ul>
+
+<h3 class="sub-title">File organisation</h3>
+<p class="explanation">A file holds records. Each record has a <strong>key field</strong>, a field whose value is unique to that record, such as an account number.</p>
+<div class="table-wrap"><table><thead><tr><th>Organisation</th><th>How records are stored</th><th>Adding a record</th><th>Typical use</th></tr></thead><tbody>
+<tr><td><strong>Serial</strong></td><td>One after another in the order they were collected (chronological). Not sorted. No key order.</td><td>Appended to the end of the file.</td><td>Temporary or unsorted transaction files, data logging such as an hourly temperature log.</td></tr>
+<tr><td><strong>Sequential</strong></td><td>In order of the key field (for example ascending account number).</td><td>Inserted at the correct position. In practice a new version of the file is written.</td><td>Master files processed in batches, such as payroll or monthly statements.</td></tr>
+<tr><td><strong>Random</strong></td><td>No order. The address of a record is calculated from its key by a hashing algorithm.</td><td>Hash the key, then write at that address. A record can be updated directly.</td><td>Look-up files needing fast access, such as user name and password files.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Selecting an organisation</h3>
+<ul>
+<li><strong>Serial</strong>: data arrives over time and is only added to or read all through. No sorting needed.</li>
+<li><strong>Sequential</strong>: most records are processed in each run (a high <em>hit rate</em>), such as a monthly batch of statements.</li>
+<li><strong>Random</strong>: single records must be found very fast and processing in order is not needed (a low hit rate), such as a login check.</li>
+</ul>
+<div class="callout ms"><p>In a 9-mark question, three energy company files had one mark each for organisation and justification: readings added over time at the end gives serial; monthly statements sorted on account number gives sequential (batch, high hit rate); a customer login look-up gives random (fast direct access).</p></div>
+
+<h3 class="sub-title">File access</h3>
+<div class="table-wrap"><table><thead><tr><th>Access</th><th>How it works</th></tr></thead><tbody>
+<tr><td><strong>Sequential access</strong></td><td>Start at the beginning and check the records one by one until the wanted record or the end of file is found.</td></tr>
+<tr><td><strong>Direct access</strong></td><td>Go straight to the record without reading the others, using its key or a calculated address.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Serial file, sequential access:</strong> records are in time order, so every record must be checked until found or end of file.</li>
+<li><strong>Sequential file, sequential access:</strong> compare the key with the target. Stop as soon as the current key is greater than the target, because the record cannot appear later. This saves time (a question on ascending ItemNum asked for exactly this).</li>
+<li><strong>Sequential file, direct access:</strong> an <strong>index</strong> of keys is searched for the record's disk address, and the program jumps to it.</li>
+<li><strong>Random file, direct access:</strong> hash the key to get the address, then handle collisions if needed.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Organisation</th><th>Access methods</th></tr></thead><tbody>
+<tr><td>Serial</td><td>Sequential only</td></tr>
+<tr><td>Sequential</td><td>Sequential and direct</td></tr>
+<tr><td>Random</td><td>Direct</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>If a record is referenced by a unique disk address, the access method is direct access.</p></div>
+
+<h3 class="sub-title">Hashing algorithms</h3>
+<p class="explanation">A <strong>hashing algorithm</strong> is a mathematical formula applied to the key field. It gives the address (position) where the record is stored or found. The same key always gives the same address, so the record can be found again without searching.</p>
+<div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td>Remainder after dividing by the table size</td><td>Key MOD 200 (a 200-slot table)</td><td>Address 0 to 199</td></tr>
+<tr><td>Remainder, then add a constant</td><td>BookingID MOD 100000 + 3</td><td>5012345 gives 12348</td></tr>
+<tr><td>Remainder, then add one so addresses start at 1</td><td>ISBN MOD 2000 + 1</td><td>Address 1 to 2000</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION CalculateHash(Key : INTEGER) RETURNS INTEGER
+   RETURN Key MOD 200
+ENDFUNCTION</code></pre>
+<div class="derive" data-title="Hash values with MOD 5">
+<div class="step"><p>Find the hash of keys 1029 and 7630 using Key MOD 5.</p></div>
+<div class="step"><p>1029 divided by 5 is 205 remainder 4. So 1029 gives 4.</p></div>
+<div class="step"><p>7630 divided by 5 is 1526 remainder 0. So 7630 gives 0.</p><p class="why">MOD is the remainder, so the answer is always between 0 and 4 for MOD 5. That fits a table of five slots.</p></div>
+</div>
+<p class="explanation">Extra (not required): for a text key, a hash can add the character codes and then use MOD.</p>
+
+<h3 class="sub-title">Collisions</h3>
+<p class="explanation">A <strong>collision</strong> happens when two different keys give the same hash value, so the address is already in use.</p>
+<figure class="diagram"> <svg viewBox="0 0 720 220" role="img" aria-label="Key 35 hashes to slot 5, which is occupied, so it is stored in slot 6"><defs><marker id="arr-13-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="dg-fill" x="40" y="85" width="140" height="50"/><text class="dg-bold" x="110" y="116" text-anchor="middle">Key 35</text><line class="dg-line" x1="180" y1="110" x2="418" y2="90" marker-end="url(#arr-13-2-a)"/><text class="dg-small" x="290" y="85" text-anchor="middle">35 MOD 10 = 5</text><text class="dg-text" x="405" y="55" text-anchor="end">4</text><rect class="dg-box" x="420" y="30" width="200" height="40"/><text class="dg-text" x="405" y="95" text-anchor="end">5</text><rect class="dg-accent" x="420" y="70" width="200" height="40"/><text class="dg-text" x="520" y="95" text-anchor="middle">25 (occupied)</text><text class="dg-text" x="405" y="135" text-anchor="end">6</text><rect class="dg-box" x="420" y="110" width="200" height="40"/><text class="dg-text" x="520" y="135" text-anchor="middle">35 (stored here)</text><text class="dg-text" x="405" y="175" text-anchor="end">7</text><rect class="dg-box" x="420" y="150" width="200" height="40"/><path class="dg-dash" d="M620,90 L660,90 L660,130 L622,130" marker-end="url(#arr-13-2-a)"/><text class="dg-small" x="660" y="80" text-anchor="middle">next free</text></svg> <figcaption>Key 25 already sits in slot 5. Key 35 also hashes to 5, so linear probing moves on to the next free slot, 6.</figcaption></figure>
+<p class="explanation">Three ways to deal with a collision:</p>
+<ul>
+<li><strong>Linear probing</strong> (next free location): move to the next slot, then the next, until a free slot is found. At the end of the table, wrap round to slot 0.</li>
+<li><strong>Overflow area:</strong> store the record in a separate overflow area (a spare table) and use the next free place there.</li>
+<li><strong>Chaining</strong> (linked lists): each address holds a linked list of all the records that hash to it.</li>
+</ul>
+<p class="explanation"><strong>Writing:</strong> hash the key, and if the slot is empty store the record there. If not, use the collision method. <strong>Reading:</strong> hash the key, and check that slot. If the key is not there, follow the same collision method until the key is found, or an empty slot or the whole table shows it is absent.</p>
+<div class="runner" data-lang="pseudocode" data-title="Insert with linear probing"><pre>DECLARE Table : ARRAY[0:9] OF INTEGER
+DECLARE Keys : ARRAY[1:4] OF INTEGER
+DECLARE I, K, Index, Count : INTEGER
+FOR I ← 0 TO 9
+   Table[I] ← 0              // 0 means empty
+NEXT I
+Keys[1] ← 25
+Keys[2] ← 35
+Keys[3] ← 41
+Keys[4] ← 45
+FOR K ← 1 TO 4
+   Index ← Keys[K] MOD 10
+   Count ← 0
+   WHILE Table[Index] &lt;&gt; 0 AND Count &lt; 10
+      Index ← (Index + 1) MOD 10    // wrap round
+      Count ← Count + 1
+   ENDWHILE
+   IF Count = 10 THEN
+      OUTPUT "Table full"
+   ELSE
+      Table[Index] ← Keys[K]
+      OUTPUT NUM_TO_STR(Keys[K]) &amp; " stored at " &amp; NUM_TO_STR(Index)
+   ENDIF
+NEXT K</pre></div>
+<div class="callout ms"><p>The marking points in InsertRecord and SearchHashTable questions: call the hash function; use a Count to stop an endless loop when the table is full or the record is absent; move to the next slot and wrap to 0 at the end; return -1 (not found or full); otherwise store or return the index. The Count variable counts records checked without success.</p></div>
+<div class="callout warn"><p>Drawback of searching with linear probing: a record that was placed out of its hash position may not be found if the search stops at an empty slot or a slot has been cleared.</p></div>
+
+<h3 class="sub-title">Using a random file</h3>
+<p class="explanation">To read from a random file, hash the key to get the address, move to it, read the record, and close the file. To write, do the same with a write.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION GetCustomer(ID : INTEGER) RETURNS CustomerRecord
+   DECLARE Cust : CustomerRecord
+   DECLARE Address : INTEGER
+   Address ← CalculateHash(ID)
+   OPENFILE "Customers.dat" FOR RANDOM
+   SEEK "Customers.dat", Address
+   GETRECORD "Customers.dat", Cust
+   CLOSEFILE "Customers.dat"
+   RETURN Cust
+ENDFUNCTION</code></pre>
+<p class="explanation">A sequential file can use hashing in the same way, if an index or hash is used to give the address for direct access. A hash table is better than a linked list for many records in a file: hashing gives the address directly and is fast, while a linked list must be followed one pointer at a time.</p>
+<div class="cs-widget" data-widget="hash"></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which file organisation stores records in the order in which they were collected?</p><div class="mcq-options"><button data-why="Sequential files are ordered on a key field.">Sequential</button><button data-why="Random files place each record at an address calculated from its key.">Random</button><button data-correct>Serial</button><button data-why="Indexed is not one of the three organisations named on the syllabus.">Indexed</button></div><p class="mcq-why">Serial files are chronological and new records go at the end.</p></div>
+<div class="mcq"><p class="mcq-q">What is the hash value of key 1025 using Key MOD 3?</p><div class="mcq-options"><button data-why="1025 is not a multiple of 3. 1024 = 3 x 341 + 1, so 1025 leaves a different remainder.">0</button><button data-why="1025 = 3 x 341 + 2, so the remainder is 2, not 1.">1</button><button data-correct>2</button><button data-why="MOD 3 can only give 0, 1 or 2.">3</button></div><p class="mcq-why">3 x 341 = 1023, and 1025 - 1023 = 2.</p></div>
+<div class="mcq"><p class="mcq-q">Which access method can be used on a sequential file but not on a serial file?</p><div class="mcq-options"><button data-why="Both serial and sequential files can be accessed sequentially.">Sequential access</button><button data-why="Hashing is for random files, and serial files have no key order to use.">Random access</button><button data-correct>Direct access, using an index of keys</button><button data-why="There is no such access method.">Chronological access</button></div><p class="mcq-why">A sequential file is ordered on a key, so an index can give a record's address.</p></div>
+<div class="mcq"><p class="mcq-q">Two keys give the same hash value. What is this called, and one way to handle it?</p><div class="mcq-options"><button data-why="Overflow is the area used to resolve it, not the name of the event.">An overflow; linear probing</button><button data-correct>A collision; store the record in the next free location</button><button data-why="A collision is not resolved by sorting the file.">A collision; sort the file by key</button><button data-why="Hashing does not detect errors; a collision is not a parity problem.">A parity error; resend the record</button></div><p class="mcq-why">The clash is a collision. Linear probing, an overflow area or chaining resolve it.</p></div>
+
+<!-- coverage: "show understanding of the methods of file organisation and select an appropriate method ... including serial, sequential (using a key field), random (using a record key)" -> File organisation; Selecting an organisation (h3) -->
+<!-- coverage: "show understanding of methods of file access: sequential access for serial and sequential files; direct access for sequential and random files" -> File access (h3) -->
+<!-- coverage: "show understanding of hashing algorithms; describe and use different hashing algorithms to read from and write data to a random/sequential file" -> Hashing algorithms; Collisions; Using a random file (h3) -->

@@ -8,8 +8,8 @@ import os
 import re
 import sys
 
-BANK = r"D:\IAL-drive-papers\bank"
-SPEC = r"D:\IAL-drive-papers\spec"
+BANK = os.environ.get("IALQ_BANK") or r"D:\IAL-drive-papers\bank"
+SPEC = os.environ.get("IALQ_SPEC") or r"D:\IAL-drive-papers\spec"
 
 
 def main():

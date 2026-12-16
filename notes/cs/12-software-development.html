@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software development · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/12-software-development">
+<meta name="description" content="Computer Science 9618 software development: life cycles, structure charts, state-transition diagrams, testing, test data and maintenance.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Software development · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Computer Science 9618 software development: life cycles, structure charts, state-transition diagrams, testing, test data and maintenance.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/12-software-development">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Software development</h1>
+<p class="IntroductionText">This section is about how a program is planned, built, checked and kept working. You will learn the stages of the program development life cycle and the three main models (waterfall, iterative and RAD). You will then learn two design tools, the structure chart and the state-transition diagram. Last come the types of error, the methods of testing, test data and the kinds of maintenance. Paper 1 and Paper 2 both examine it, often through trace tables and pseudocode.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-12-1"><span class="spec-badge"><small>Spec</small>12.1</span>Program development life cycle</h2>
+
+<div class="callout spec"><ul>
+<li>Say why a program is developed in a planned life cycle, and name three types: waterfall, iterative and rapid application development (RAD).</li>
+<li>Explain why different programs need different life cycles.</li>
+<li>Describe the principles, benefits and drawbacks of each life cycle.</li>
+<li>Describe the five stages: analysis, design, coding, testing and maintenance.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>program development life cycle</strong> splits the work into stages, so it is easier to plan, manage and check.</li>
+<li>The five stages are analysis, design, coding, testing and maintenance.</li>
+<li>Waterfall: each stage finishes before the next starts. Good when requirements are fixed.</li>
+<li>Iterative and RAD: build, review, improve, repeat. Good when requirements are unclear or change.</li>
+<li>Choose the life cycle to suit the problem: size, team, risk and how clear the requirements are.</li>
+</ul>
+
+<h3 class="sub-title">Purpose of a development life cycle</h3>
+<p class="explanation">A <strong>program development life cycle</strong> is an ordered set of stages that a project goes through, from the first idea to a working program that is kept up to date.</p>
+<p class="explanation">Its purpose is to make a large task manageable. Each stage has a clear job and a clear output. This makes the work easier to plan, share between a team, check and change.</p>
+<ul>
+<li>Each stage produces a document or a product (a <strong>deliverable</strong>), so progress can be measured.</li>
+<li>Faults are found earlier, when they are cheaper to fix.</li>
+<li>A fault can be traced to the stage where it began.</li>
+</ul>
+<div class="callout ms"><p>"State one benefit of a development life cycle": it is easier to manage or plan, and each stage has clear deliverables. A stage-by-stage split also makes each stage easier to design, implement, test and modify.</p></div>
+
+<h3 class="sub-title">The five stages</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Stage</th><th>What happens</th><th>Typical output</th></tr></thead>
+<tbody>
+<tr><td><strong>Analysis</strong></td><td>Talk to the client and users. Find out what the program must do. Check that the project is worth doing (feasibility).</td><td>Feasibility study, problem definition, <strong>requirements specification</strong>, interview notes</td></tr>
+<tr><td><strong>Design</strong></td><td>Decide how the program will work. Break it into modules. Choose data structures and write the algorithms.</td><td>Structure chart, algorithms (pseudocode or flowcharts), identifier table, state-transition diagram, user interface layouts, test plan</td></tr>
+<tr><td><strong>Coding</strong></td><td>Write the program in a programming language, following the design. Programmers also test each module as they write it.</td><td>Source code, which a compiler turns into object code</td></tr>
+<tr><td><strong>Testing</strong></td><td>Run the program with test data to find faults. Check it meets the requirements.</td><td>Test results, list of faults, corrected program</td></tr>
+<tr><td><strong>Maintenance</strong></td><td>Keep the program working after release. Fix faults, adapt it to change and improve it.</td><td>Updated program and documents</td></tr>
+</tbody></table></div>
+<p class="explanation">An <strong>identifier table</strong> lists each variable, constant and array with its data type, its purpose and sometimes an example or initial value. It is made during design.</p>
+<p class="explanation"><strong>Source code</strong> is the high-level program the programmer writes. A compiler translates it into <strong>object code</strong> (machine code). A <strong>syntax error</strong> is found when the code is compiled, so it is dealt with at the coding stage.</p>
+<div class="callout ms"><p>Common question: "name the stage for each activity". Discussing with the client is analysis. Choosing a data structure, writing an algorithm or drawing a structure chart is design. Writing the program is coding. Running the program with test data is testing. Fixing a fault found after release is maintenance.</p></div>
+<div class="callout warn"><p>Do not put the algorithm in the coding stage. The algorithm is produced during design. Coding turns it into a program.</p></div>
+
+<h3 class="sub-title">The waterfall model</h3>
+<p class="explanation">The <strong>waterfall model</strong> is a linear model. The stages follow each other in order. The output of one stage is the input of the next. A stage is finished before the next begins.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 290" role="img" aria-label="Waterfall model: five stages stepping down, with solid arrows going down and dashed arrows going back up">
+<title>Waterfall model</title>
+<defs><marker id="arr-12-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="10" y="20" width="120" height="44" rx="4"/><text class="dg-text dg-bold" x="70" y="47" text-anchor="middle">Analysis</text>
+<rect class="dg-fill" x="150" y="70" width="120" height="44" rx="4"/><text class="dg-text dg-bold" x="210" y="97" text-anchor="middle">Design</text>
+<rect class="dg-fill" x="290" y="120" width="120" height="44" rx="4"/><text class="dg-text dg-bold" x="350" y="147" text-anchor="middle">Coding</text>
+<rect class="dg-fill" x="430" y="170" width="120" height="44" rx="4"/><text class="dg-text dg-bold" x="490" y="197" text-anchor="middle">Testing</text>
+<rect class="dg-fill" x="570" y="220" width="120" height="44" rx="4"/><text class="dg-text dg-bold" x="630" y="247" text-anchor="middle">Maintenance</text>
+<path class="dg-line" d="M130,42 L210,42 L210,68" marker-end="url(#arr-12-1-a)"/>
+<path class="dg-line" d="M270,92 L350,92 L350,118" marker-end="url(#arr-12-1-a)"/>
+<path class="dg-line" d="M410,142 L490,142 L490,168" marker-end="url(#arr-12-1-a)"/>
+<path class="dg-line" d="M550,192 L630,192 L630,218" marker-end="url(#arr-12-1-a)"/>
+<path class="dg-dash" d="M150,102 L100,102 L100,66" marker-end="url(#arr-12-1-a)"/>
+<path class="dg-dash" d="M290,152 L240,152 L240,116" marker-end="url(#arr-12-1-a)"/>
+<path class="dg-dash" d="M430,202 L380,202 L380,166" marker-end="url(#arr-12-1-a)"/>
+<path class="dg-dash" d="M570,252 L520,252 L520,216" marker-end="url(#arr-12-1-a)"/>
+</svg>
+<figcaption>Waterfall model. Solid arrows go down: the output of a stage passes to the next. Dashed arrows go up: more work is needed at a previous stage.</figcaption></figure>
+<div class="callout ms"><p>Downward arrow: the output of one stage is passed to the next stage. Upward arrow: more work is needed at a previous stage.</p></div>
+<ul>
+<li><strong>Principle:</strong> plan everything first, then build. Each stage is documented and signed off.</li>
+<li><strong>Benefits:</strong> simple to understand and manage. Clear stages and deadlines. Good documentation. Suits a small project with fixed, well-understood requirements.</li>
+<li><strong>Drawbacks:</strong> there is no working program until late in the project. Hard to change requirements once a stage is done. Needs the client to know exactly what they want at the start. Faults found late are costly to fix.</li>
+</ul>
+
+<h3 class="sub-title">The iterative model</h3>
+<p class="explanation">The <strong>iterative model</strong> builds the program in repeated cycles. A first version is built from some of the requirements. It is tested and reviewed, then improved in the next cycle. Each cycle adds or refines features until the program is complete.</p>
+<ul>
+<li><strong>Principle:</strong> start small, get feedback, improve. Repeat analysis, design, coding and testing for each version.</li>
+<li><strong>Benefits:</strong> a working version appears early. Requirements can change between cycles. Faults and misunderstandings are found sooner. Users give feedback during development.</li>
+<li><strong>Drawbacks:</strong> the end date and total cost are hard to predict. Needs more client involvement. Poor planning can mean repeated rework. Structure can degrade after many changes.</li>
+</ul>
+
+<h3 class="sub-title">Rapid application development (RAD)</h3>
+<p class="explanation"><strong>Rapid application development (RAD)</strong> builds <strong>prototypes</strong> quickly. A prototype is an early working model. Users try it and give feedback. The prototype is changed, or parts of it are developed in parallel, until the program is accepted. Less time goes on up-front planning and documentation.</p>
+<ul>
+<li><strong>Principle:</strong> prototype, get user feedback, refine. Often uses ready-made components and tools. Parts may be built at the same time by different teams.</li>
+<li><strong>Benefits:</strong> quicker development. An early prototype for the client to see. Easy to change requirements. Strong user involvement, so the result fits the need.</li>
+<li><strong>Drawbacks:</strong> cost and time are hard to estimate. Documentation may be left out, which makes later maintenance harder. Needs users and developers available all the time. Not suited to very large systems.</li>
+</ul>
+<div class="callout ms"><p>Compared with waterfall, RAD is credited for: quicker development, an early prototype, easier requirement change, client involved. A drawback is that cost and time are hard to estimate, and documentation may be missing.</p></div>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Waterfall</th><th>Iterative</th><th>RAD</th></tr></thead>
+<tbody>
+<tr><td>Order of work</td><td>One pass, stage by stage</td><td>Repeated cycles</td><td>Prototypes, often in parallel</td></tr>
+<tr><td>Working software</td><td>Late</td><td>After the first cycle</td><td>Very early (prototype)</td></tr>
+<tr><td>Changing requirements</td><td>Hard</td><td>Easy between cycles</td><td>Easy</td></tr>
+<tr><td>User involvement</td><td>Mainly at start and end</td><td>Each cycle</td><td>Throughout</td></tr>
+<tr><td>Documentation</td><td>Detailed</td><td>Moderate</td><td>Often light</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Why different programs need different life cycles</h3>
+<p class="explanation">No one life cycle fits every project. The choice depends on the program being developed.</p>
+<ul>
+<li><strong>Requirements clear and stable</strong> (for example a payroll calculation, a safety-critical control system): waterfall works well, because a full plan can be made at the start.</li>
+<li><strong>Requirements vague or likely to change</strong> (for example a new website or app): iterative or RAD, because an early prototype lets the client see and correct the idea.</li>
+<li><strong>Deadline short, users available:</strong> RAD.</li>
+<li><strong>Large, complex project with a big team:</strong> a structured, well-documented approach helps, but iterations may still be used to reduce risk.</li>
+</ul>
+<div class="callout ms"><p>"Waterfall is unsuitable for a website with changing requirements": no early working software or prototype, slow to cope with changing requirements, needs high stakeholder involvement at the start. A better model is iterative or RAD.</p></div>
+<div class="callout tip"><p>Always tie your answer to the scenario. Say what is true of this program (vague requirements, changing needs, small team) and which model suits it, with a reason.</p></div>
+
+<div class="mcq"><p class="mcq-q">A programmer chooses the data structures and writes the algorithms. Which stage is this?</p><div class="mcq-options"><button data-why="Analysis finds out what the program must do.">Analysis</button><button data-correct>Design</button><button data-why="Coding turns the finished design into a program.">Coding</button><button data-why="Testing runs the program with test data.">Testing</button></div><p class="mcq-why">Data structures and algorithms are decided in the design stage.</p></div>
+<div class="mcq"><p class="mcq-q">A client cannot say exactly what the website should do. Which life cycle is most suitable?</p><div class="mcq-options"><button data-why="Waterfall needs clear requirements at the start and is slow to change.">Waterfall only</button><button data-why="Maintenance is a stage, not a type of life cycle.">Maintenance</button><button data-correct>Iterative or RAD</button><button data-why="Skipping the life cycle gives no plan or deliverables.">No life cycle</button></div><p class="mcq-why">Prototypes let the client see the idea early and change the requirements.</p></div>
+<div class="mcq"><p class="mcq-q">What does an upward arrow in the waterfall model mean?</p><div class="mcq-options"><button data-why="That is what a downward arrow shows.">The output passes to the next stage</button><button data-why="The program is not released by an arrow in the model.">The program is released</button><button data-why="The arrow does not mean the project is cancelled.">The project is cancelled</button><button data-correct>More work is needed at an earlier stage</button></div><p class="mcq-why">An upward arrow sends the project back, for example from testing to design.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a drawback of RAD?</p><div class="mcq-options"><button data-why="Early prototypes are a benefit of RAD.">The client sees nothing until the end</button><button data-why="Easy change is a benefit of RAD.">Requirements cannot be changed</button><button data-correct>Cost and time are hard to estimate, and documentation may be left out</button><button data-why="RAD is usually quicker than waterfall.">It is always slower than waterfall</button></div><p class="mcq-why">The lack of a full up-front plan makes cost hard to predict, and light documentation hurts maintenance.</p></div>
+
+<h2 class="section-title" id="sp-12-2"><span class="spec-badge"><small>Spec</small>12.2</span>Program design</h2>
+
+<div class="callout spec"><ul>
+<li>Use a structure chart to split a problem into sub-tasks and show the parameters passed between modules.</li>
+<li>Describe what a structure chart is for, draw one for a given problem, and write pseudocode from one.</li>
+<li>Explain why a state-transition diagram is used to document an algorithm.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>structure chart</strong> shows the module hierarchy, the order of calls, and the parameters passed.</li>
+<li>A diamond means selection: one of the lower modules is called. A curved arrow means iteration: the modules are called repeatedly.</li>
+<li>A module that returns a value is a function. One that does not is a procedure.</li>
+<li>A <strong>state-transition diagram</strong> shows states, and the inputs (and outputs) that move the system between them.</li>
+<li>Read each diagram carefully: direction of arrows and labels carry the marks.</li>
+</ul>
+
+<h3 class="sub-title">Purpose of a structure chart</h3>
+<p class="explanation">A <strong>structure chart</strong> is a diagram that shows how a program is divided into <strong>modules</strong> (procedures and functions). It is made at the design stage.</p>
+<p class="explanation">It shows:</p>
+<ul>
+<li>the <strong>hierarchy</strong>: which module calls which;</li>
+<li>the <strong>sequence</strong>: modules are called in order, left to right;</li>
+<li><strong>selection</strong>: a module chooses which module to call;</li>
+<li><strong>iteration</strong>: a module is called repeatedly;</li>
+<li>the <strong>parameters</strong> passed between modules (the interface), including values returned.</li>
+</ul>
+<p class="explanation">Splitting a problem into modules is called <strong>decomposition</strong>. Its benefits: each module is simpler, so the task is easier to implement. Modules can be tested and debugged separately. The work can be shared in a team. The program is easier to maintain.</p>
+<div class="callout ms"><p>"Describe the purpose of a structure chart": it shows the module hierarchy, selection and repetition, and the parameters passed between modules, whether the module is a function or a procedure.</p></div>
+
+<h3 class="sub-title">Reading and drawing a structure chart</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="Structure chart: Update calls Read_Item repeatedly and Pay; Pay calls either Cash or Card">
+<title>Structure chart</title>
+<defs><marker id="arr-12-2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="300" y="20" width="120" height="36" rx="4"/><text class="dg-text dg-bold" x="360" y="43" text-anchor="middle">Update</text>
+<rect class="dg-fill" x="130" y="130" width="140" height="36" rx="4"/><text class="dg-text dg-bold" x="200" y="153" text-anchor="middle">Read_Item</text>
+<rect class="dg-fill" x="450" y="130" width="140" height="36" rx="4"/><text class="dg-text dg-bold" x="520" y="153" text-anchor="middle">Pay</text>
+<rect class="dg-fill" x="350" y="224" width="140" height="36" rx="4"/><text class="dg-text dg-bold" x="420" y="247" text-anchor="middle">Cash</text>
+<rect class="dg-fill" x="550" y="224" width="140" height="36" rx="4"/><text class="dg-text dg-bold" x="620" y="247" text-anchor="middle">Card</text>
+<path class="dg-line" d="M360,56 L360,93 L200,93 L200,130"/>
+<path class="dg-line" d="M360,93 L520,93 L520,130"/>
+<path class="dg-line" d="M520,166 L520,170"/>
+<polygon class="dg-accent" points="520,170 530,178 520,186 510,178"/>
+<path class="dg-line" d="M520,186 L520,205 L420,205 L420,224"/>
+<path class="dg-line" d="M520,205 L620,205 L620,224"/>
+<path class="dg-accent" d="M222,100 C256,100 256,124 226,124" fill="none" marker-end="url(#arr-12-2-a)"/>
+<text class="dg-small" x="256" y="116" text-anchor="start">repeat</text>
+<path class="dg-line" d="M180,126 L180,100" marker-end="url(#arr-12-2-a)"/>
+<text class="dg-small" x="174" y="118" text-anchor="end">Item</text>
+<path class="dg-line" d="M500,100 L500,126" marker-end="url(#arr-12-2-a)"/>
+<text class="dg-small" x="494" y="118" text-anchor="end">Amount</text>
+<path class="dg-line" d="M540,126 L540,100" marker-end="url(#arr-12-2-a)"/>
+<text class="dg-small" x="548" y="118" text-anchor="start">Paid</text>
+</svg>
+<figcaption>Update calls Read_Item repeatedly (curved arrow), then Pay. Pay uses the diamond to call either Cash or Card. Arrows beside a line show parameters passed down (Amount) or returned up (Item, Paid).</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>How it is drawn</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Module</td><td>Rectangle with the module name</td><td>A procedure or function</td></tr>
+<tr><td>Call</td><td>Line from a higher box to a lower box</td><td>The higher module calls the lower one</td></tr>
+<tr><td>Sequence</td><td>Boxes on one level, left to right</td><td>Called in that order</td></tr>
+<tr><td>Selection</td><td>Diamond on the lines below a module</td><td>One of the lower modules is called, depending on a condition</td></tr>
+<tr><td>Iteration</td><td>Curved arrow around the line(s)</td><td>The module (or the modules inside the loop) is called repeatedly</td></tr>
+<tr><td>Parameter passed down</td><td>Arrow beside the line, pointing down, labelled with the name</td><td>An argument passed to the module</td></tr>
+<tr><td>Return value</td><td>Arrow beside the line, pointing up</td><td>A value returned (a function)</td></tr>
+<tr><td>BYREF parameter</td><td>Double-headed arrow (up and down)</td><td>Passed by reference: the module can change it</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Diamond: "Update calls one of Sub-A, Sub-B or Sub-C" (name the modules). Curved arrow: "Sync repeatedly calls Reset then Enable" (name the modules and say they are called in sequence, repeatedly). Marks are lost for saying only "selection" or "loop".</p></div>
+
+<h3 class="sub-title">Constructing a structure chart for a problem</h3>
+<div class="derive" data-title="Draw a structure chart from a description">
+<div class="step"><p>Problem: module Update reads items repeatedly (Read_Item returns an item). Then it calls Pay with an amount. Pay calls Cash or Card and returns TRUE if paid. Draw the chart.</p></div>
+<div class="step"><p>Put the top module, Update, at the top. List its sub-tasks below it, left to right in the order they run: Read_Item, then Pay.</p></div>
+<div class="step"><p>Put the curved arrow on the line to Read_Item, because it repeats. Add Cash and Card under Pay with a diamond, because only one is called.</p></div>
+<div class="step"><p>Add parameter arrows to each line. Down for passed in: Amount to Pay. Up for returned: Item from Read_Item, Paid from Pay.</p><p class="why">Check: every module in the description is a box, every call is a line, and every parameter or return value is labelled with the right direction. Show only the parameters the question states.</p></div>
+</div>
+<div class="callout warn"><p>Put the diamond only on the module that makes the choice, and the curved arrow only on the module that is repeated. Do not add parameters the question did not give.</p></div>
+
+<h3 class="sub-title">Deriving pseudocode from a structure chart</h3>
+<p class="explanation">Each box becomes a subroutine. The parameters on its line become the <strong>interface</strong>: the names and data types in the header. Rules:</p>
+<ul>
+<li>If a value is returned (an up arrow), the module is a <strong>function</strong>: <code>FUNCTION Name(...) RETURNS TYPE</code>.</li>
+<li>If nothing is returned, it is a <strong>procedure</strong>: <code>PROCEDURE Name(...)</code>.</li>
+<li>A parameter with a double-headed arrow is passed <code>BYREF</code>. Others are passed by value.</li>
+<li>A diamond becomes <code>IF</code> or <code>CASE</code>. A curved arrow becomes a loop (<code>FOR</code>, <code>WHILE</code> or <code>REPEAT</code>). Boxes left to right become calls in order.</li>
+</ul>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE ReadItem(BYREF Item : REAL)
+FUNCTION Pay(Amount : REAL) RETURNS BOOLEAN
+FUNCTION Cash(Amount : REAL) RETURNS BOOLEAN
+FUNCTION Card(Amount : REAL) RETURNS BOOLEAN</code></pre>
+<p class="explanation">The body of Update follows the chart: loop, call <code>ReadItem</code>, then call <code>Pay</code>. This version can be run.</p>
+<div class="runner" data-lang="pseudocode" data-title="From structure chart to code"><pre>PROCEDURE ReadItem(BYREF Item : REAL)
+   Item ← 4.50
+ENDPROCEDURE
+
+FUNCTION Cash(Amount : REAL) RETURNS BOOLEAN
+   RETURN Amount &lt; 10
+ENDFUNCTION
+
+FUNCTION Card(Amount : REAL) RETURNS BOOLEAN
+   RETURN TRUE
+ENDFUNCTION
+
+FUNCTION Pay(Amount : REAL) RETURNS BOOLEAN
+   IF Amount &lt; 10
+      THEN
+         RETURN Cash(Amount)
+      ELSE
+         RETURN Card(Amount)
+   ENDIF
+ENDFUNCTION
+
+DECLARE Total : REAL
+DECLARE Item : REAL
+Total ← 0
+FOR Count ← 1 TO 3
+   CALL ReadItem(Item)
+   Total ← Total + Item
+NEXT Count
+OUTPUT "Total ", Total
+OUTPUT "Paid ", Pay(Total)</pre></div>
+<div class="callout ms"><p>Header questions give one mark per part: <code>PROCEDURE Sub-A(Name : STRING, BYREF P2 : BOOLEAN)</code> and <code>FUNCTION Sub-B(P1 : REAL) RETURNS REAL</code>. Credit is for the keyword, the name, each parameter with its type, <code>BYREF</code> where a double arrow is drawn, and <code>RETURNS</code> with the type.</p></div>
+<div class="callout tip"><p>"Is it a function or a procedure?" Look for an upward arrow (a returned value). Return means function, and your reason must say so.</p></div>
+
+<h3 class="sub-title">Terminology: interface, parameter and argument</h3>
+<p class="explanation">A <strong>parameter</strong> is the name in the header that receives a value. An <strong>argument</strong> is the actual value or variable given when the module is called. The <strong>interface</strong> of a module is its name, its parameters and the type it returns. A structure chart shows the interface of every module.</p>
+
+<h3 class="sub-title">State-transition diagrams</h3>
+<p class="explanation">A <strong>state-transition diagram</strong> documents how a system or algorithm behaves over time. Its purpose is to show every <strong>state</strong> the system can be in, and which <strong>input</strong> or event causes a <strong>transition</strong> (a move) to another state, with any <strong>output</strong>. It makes it easy to check that all inputs are handled in every state.</p>
+<ul>
+<li><strong>State:</strong> a circle with its name.</li>
+<li><strong>Transition:</strong> an arrow from one state to the next, labelled <code>input / output</code>. If the state does not change, the arrow loops back to the same state.</li>
+<li><strong>Start:</strong> an arrow coming from nowhere into the first state.</li>
+<li>A final state has no arrows leaving it (it halts).</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="State-transition diagram of a turnstile with states Locked and Unlocked">
+<title>Turnstile state-transition diagram</title>
+<defs><marker id="arr-12-2-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<circle class="dg-fill" cx="170" cy="150" r="45"/><text class="dg-text dg-bold" x="170" y="155" text-anchor="middle">Locked</text>
+<circle class="dg-fill" cx="550" cy="150" r="45"/><text class="dg-text dg-bold" x="550" y="155" text-anchor="middle">Unlocked</text>
+<path class="dg-line" d="M40,150 L123,150" marker-end="url(#arr-12-2-b)"/>
+<text class="dg-small" x="40" y="140" text-anchor="start">start</text>
+<path class="dg-line" d="M205,115 C300,50 420,50 515,115" fill="none" marker-end="url(#arr-12-2-b)"/>
+<text class="dg-text" x="360" y="50" text-anchor="middle">coin / unlock</text>
+<path class="dg-line" d="M515,185 C420,250 300,250 205,185" fill="none" marker-end="url(#arr-12-2-b)"/>
+<text class="dg-text" x="360" y="262" text-anchor="middle">push / lock</text>
+<path class="dg-line" d="M150,109 C130,50 210,50 190,109" fill="none" marker-end="url(#arr-12-2-b)"/>
+<text class="dg-text" x="170" y="38" text-anchor="middle">push / none</text>
+<path class="dg-line" d="M530,109 C510,50 590,50 570,109" fill="none" marker-end="url(#arr-12-2-b)"/>
+<text class="dg-text" x="550" y="38" text-anchor="middle">coin / none</text>
+</svg>
+<figcaption>A turnstile. Inserting a coin unlocks it. Pushing through locks it again. Other inputs leave the state unchanged (the loops).</figcaption></figure>
+<p class="explanation">The same information can be written as a table of current state, input, output and next state.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Current state</th><th>Input</th><th>Output</th><th>Next state</th></tr></thead>
+<tbody>
+<tr><td>Locked</td><td>coin</td><td>unlock</td><td>Unlocked</td></tr>
+<tr><td>Locked</td><td>push</td><td>none</td><td>Locked</td></tr>
+<tr><td>Unlocked</td><td>push</td><td>lock</td><td>Locked</td></tr>
+<tr><td>Unlocked</td><td>coin</td><td>none</td><td>Unlocked</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Following a state-transition diagram">
+<div class="step"><p>Start in Locked. The inputs are: push, coin, push. What are the outputs and the final state?</p></div>
+<div class="step"><p>Push in Locked: loop, output none, still Locked.</p></div>
+<div class="step"><p>Coin in Locked: output unlock, now Unlocked.</p></div>
+<div class="step"><p>Push in Unlocked: output lock, now Locked.</p><p class="why">The outputs are none, unlock, lock, so two real outputs. The final state is Locked. Always write down the state after every input.</p></div>
+</div>
+<div class="callout ms"><p>Typical tasks: complete a diagram from a table of states, inputs, outputs and next states; fill in a table from a diagram; find the shortest input sequence between two states; count outputs. Marks are per correct state, per correctly labelled transition and per correct direction. Add every transition, including loops.</p></div>
+<div class="callout warn"><p>Draw the arrowhead at the next state, not the current one. A reversed arrow loses the mark.</p></div>
+
+<div class="mcq"><p class="mcq-q">What does a diamond on a structure chart mean?</p><div class="mcq-options"><button data-why="Repetition is shown by a curved arrow.">One module is repeated</button><button data-correct>The module above calls one of the modules below it</button><button data-why="Parameters are shown by arrows beside the lines.">A parameter is passed by reference</button><button data-why="A halting state is in a state-transition diagram.">The program halts</button></div><p class="mcq-why">Selection: one of the lower modules is called depending on a condition.</p></div>
+<div class="mcq"><p class="mcq-q">A module has an upward arrow labelled Result (BOOLEAN) and a downward arrow labelled Code (STRING). It is written as:</p><div class="mcq-options"><button data-why="A procedure returns nothing.">PROCEDURE M(Code : STRING)</button><button data-why="A function must say RETURNS and the type.">FUNCTION M(Code : STRING)</button><button data-correct>FUNCTION M(Code : STRING) RETURNS BOOLEAN</button><button data-why="Result is returned, not passed in.">FUNCTION M(Result : BOOLEAN) RETURNS STRING</button></div><p class="mcq-why">A returned value makes it a function, with the passed-in parameter in brackets.</p></div>
+<div class="mcq"><p class="mcq-q">In a state-transition diagram, what is an arrow that returns to the same state?</p><div class="mcq-options"><button data-why="A start state has an arrow from nowhere.">The start state</button><button data-why="A halting state has no leaving arrows.">A halting state</button><button data-why="A parameter is not shown in this diagram.">A parameter</button><button data-correct>An input that does not change the state</button></div><p class="mcq-why">The loop shows an input that is handled but leaves the system in the same state.</p></div>
+<div class="mcq"><p class="mcq-q">A double-headed arrow beside a structure chart line shows:</p><div class="mcq-options"><button data-why="A value only passed in is a single downward arrow.">A value passed in only</button><button data-why="That is an upward arrow.">A value returned only</button><button data-why="Iteration is a curved arrow.">Iteration</button><button data-correct>A BYREF parameter that can be changed by the module</button></div><p class="mcq-why">A double arrow means the value goes in and the changed value comes back.</p></div>
+
+<h2 class="section-title" id="sp-12-3"><span class="spec-badge"><small>Spec</small>12.3</span>Program testing and maintenance</h2>
+
+<div class="callout spec"><ul>
+<li>Explain how faults are avoided and exposed, and find, name and correct syntax, logic and run-time errors.</li>
+<li>Know the testing methods (dry run, walkthrough, white-box, black-box, integration, alpha, beta, acceptance, stub) and pick test data for them.</li>
+<li>Explain why a test strategy and test plan are needed and what they contain. Choose normal, abnormal and extreme (boundary) test data.</li>
+<li>Explain why maintenance is needed and the differences between perfective, adaptive and corrective maintenance.</li>
+<li>Read an existing program and change it to add features.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Three error types: syntax (breaks the grammar), logic (wrong result) and run-time (crashes while running).</li>
+<li>Faults are avoided by good practice and exposed by testing with planned data.</li>
+<li>Test data: normal, abnormal (invalid) and extreme or boundary values.</li>
+<li>A dry run uses a trace table. A stub is a dummy module that stands in for one not yet written.</li>
+<li>Maintenance: corrective fixes faults, adaptive responds to change, perfective improves.</li>
+</ul>
+
+<h3 class="sub-title">Avoiding and exposing faults</h3>
+<p class="explanation">A <strong>program fault</strong> (bug) is a part of the program that makes it not do what it should, under certain circumstances. Faults are <em>avoided</em> by good practice while writing, and <em>exposed</em> by testing.</p>
+<p class="explanation"><strong>Ways to avoid faults:</strong></p>
+<ul>
+<li><strong>Meaningful identifiers</strong>, such as <code>TaxRate</code> instead of <code>t</code>. Names show purpose, so code is easier to understand, debug and maintain.</li>
+<li><strong>Indentation</strong> and <strong>white space</strong> to show the structure of blocks.</li>
+<li><strong>Comments</strong> to explain what code does.</li>
+<li><strong>Capitalised keywords</strong> in pseudocode.</li>
+<li><strong>Modular programming</strong>: small subroutines that can each be tested.</li>
+<li><strong>Local variables</strong>, so a subroutine cannot change other parts of the program by accident.</li>
+<li><strong>Constants</strong> for fixed values, which cannot change by mistake and can be changed in one place.</li>
+<li><strong>Library routines</strong>: these are already tried and tested.</li>
+<li><strong>Validation</strong> of input, so bad data does not cause errors.</li>
+</ul>
+<p class="explanation"><strong>Ways to expose faults:</strong> dry runs, walkthroughs, running the program with test data, and the IDE (syntax checking, breakpoints, stepping through code, variable watch windows).</p>
+<div class="callout ms"><p>"Why are single-letter names unsuitable?" The name does not show purpose, so the code is harder to understand, debug and maintain. Other credited practice: indentation, comments, capitalised keywords, modular design.</p></div>
+
+<h3 class="sub-title">Types of error</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Meaning</th><th>When found</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Syntax error</strong></td><td>The code breaks the grammar rules of the language, so it cannot be translated.</td><td>When the code is compiled or interpreted. The translator reports it.</td><td>Missing <code>ENDIF</code>; <code>NEXT</code> used to end a <code>WHILE</code>; misspelt keyword</td></tr>
+<tr><td><strong>Logic error</strong></td><td>The program runs, but gives wrong output because the algorithm is wrong.</td><td>When output is checked against expected results.</td><td><code>Num &gt; Min</code> instead of <code>Num &lt; Min</code>; forgetting to divide a percentage by 100</td></tr>
+<tr><td><strong>Run-time error</strong></td><td>An illegal operation happens while the program runs, so it crashes or stops responding.</td><td>While running, often only with certain data.</td><td>Division by zero; array index out of range; converting a non-numeric string to a number</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"No syntax errors" means the program obeys the grammar rules of the language, so it can be compiled. A program with no syntax errors can still have logic or run-time errors. A program that stops responding is a run-time error.</p></div>
+<pre class="code" data-lang="pseudocode"><code>// Syntax error: WHILE closed with NEXT
+WHILE Count &lt; 10
+   Count ← Count + 1
+NEXT Count
+
+// Logic error: finds the largest, not the smallest
+IF Num &gt; Min THEN Min ← Num ENDIF
+
+// Run-time error: crashes if Number is 0
+Result ← 100 DIV Number</code></pre>
+
+<h3 class="sub-title">Locating and correcting errors</h3>
+<ol>
+<li><strong>Locate:</strong> read the translator's message for syntax errors. For logic and run-time errors, use a dry run or the IDE, and find where a value first becomes wrong.</li>
+<li><strong>Identify:</strong> name the type of error and say what is wrong.</li>
+<li><strong>Correct:</strong> change the code, then test again, including the earlier tests.</li>
+</ol>
+<div class="derive" data-title="Find and correct a logic error">
+<div class="step"><p>Code: <code>TaxPayable ← ItemCost * TaxRate</code>, where TaxRate is a percentage such as 20. Output is far too large. What is wrong?</p></div>
+<div class="step"><p>The type is a logic error. The program runs but the answer is wrong.</p></div>
+<div class="step"><p>The percentage is not divided by 100. Correct it to <code>TaxPayable ← (ItemCost * TaxRate) / 100</code>.</p><p class="why">Check by trying ItemCost 50 and TaxRate 20. The answer should be 10.</p></div>
+</div>
+<div class="callout warn"><p>A <code>&amp;</code> used to join an integer to a string, an <code>OTHERWISE</code> that can never run, an index of 0 in an array that starts at 1: these are all things to look for when asked to find errors in given code. Check loop endings, operators, array bounds and unreachable statements.</p></div>
+
+<h3 class="sub-title">Dry run and trace table</h3>
+<p class="explanation">A <strong>dry run</strong> is done on paper: you act as the computer and follow the code line by line with test data. You record each variable in a <strong>trace table</strong> after every change. No program is run.</p>
+<div class="derive" data-title="Dry run of a loop">
+<div class="step"><p>Code: <code>Total ← 0</code>, then <code>FOR Count ← 1 TO 3</code>, <code>Total ← Total + Count * 2</code>, <code>NEXT Count</code>, <code>OUTPUT Total</code>. Complete the trace table.</p></div>
+<div class="step"><p>Start: Total is 0. Make one column per variable, and one for output.</p></div>
+<div class="step"><p>Count 1: Total = 0 + 2 = 2. Count 2: Total = 2 + 4 = 6.</p></div>
+<div class="step"><p>Count 3: Total = 6 + 6 = 12. The loop ends, and the output is 12.</p><p class="why">Table rows: (Count -, Total 0), (1, 2), (2, 6), (3, 12), output 12. Write a new row only when a value changes.</p></div>
+</div>
+<div class="callout ms"><p>Trace table marks are one per correct row or group of rows, plus a mark for the initial row and for the final output. Do not skip the initialisation row. Copy the unchanged values on each row only if the table style requires it.</p></div>
+
+<h3 class="sub-title">Methods of testing</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><strong>Dry run</strong></td><td>Tracing the code on paper with test data and a trace table, to find logic errors.</td></tr>
+<tr><td><strong>Walkthrough</strong></td><td>Going through the code line by line (by a person, or a team) with test data and expected outputs, recording variable values. Errors show as unexpected values or paths. It needs the source code or specification, plus the test plan and expected results.</td></tr>
+<tr><td><strong>White-box testing</strong></td><td>The tester knows the code. Test data is chosen so that every path, branch and statement is run at least once.</td></tr>
+<tr><td><strong>Black-box testing</strong></td><td>The tester sees only inputs and outputs, not the code. Data is chosen from the specification (normal, abnormal and boundary), and the output is compared with the expected result. It finds logic and run-time errors.</td></tr>
+<tr><td><strong>Integration testing</strong></td><td>Modules that have already been tested one by one are combined into a (sub) program, which is then tested as a whole.</td></tr>
+<tr><td><strong>Alpha testing</strong></td><td>Testing in the developer's own organisation, by the developers or in-house testers, before release.</td></tr>
+<tr><td><strong>Beta testing</strong></td><td>The final stage before general release. A small group of potential users tests the program in real conditions and reports problems and suggestions, which are fixed before release to all customers.</td></tr>
+<tr><td><strong>Acceptance testing</strong></td><td>The client or user tests the finished program against the requirements to decide whether to accept it.</td></tr>
+<tr><td><strong>Stub testing</strong></td><td>A <strong>stub</strong> is a simple replacement for a module that is unwritten or faulty. It returns a fixed or expected value, or displays a message to show it was called. This lets the rest of the program be tested.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the walkthrough method": going through the code line by line or as a dry run, using a trace table and test data with expected outputs. Errors show up as unexpected values or unexpected paths. For stub testing, write "a dummy module that returns a known result or displays a message".</p></div>
+<div class="callout tip"><p>White-box: you can see the code, so you test every path. Black-box: you cannot, so you test the specification. For a bonus pay table, white-box test data is a pair of values for each branch, with the correct bonus calculated by hand.</p></div>
+
+<h3 class="sub-title">Test strategy and test plan</h3>
+<p class="explanation">A <strong>test strategy</strong> is the overall approach to testing for the whole project. It says what will be tested, in what order (modules, then integration, then alpha, beta, acceptance), by whom, with which methods and tools, and when testing is complete. It is needed so that testing is organised, complete and repeatable, and not left to chance.</p>
+<p class="explanation">A <strong>test plan</strong> is the detailed list of tests. It is made at the design stage. For each test it gives:</p>
+<ul>
+<li>a test number and what is being tested (the purpose);</li>
+<li>the <strong>test data</strong> to be used and its type (normal, abnormal, boundary);</li>
+<li>the <strong>expected result</strong>;</li>
+<li>the <strong>actual result</strong> when run, and whether it passed or failed, with any action taken.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Test</th><th>Type</th><th>Data</th><th>Expected result</th><th>Actual result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Normal</td><td>20</td><td>Accepted</td><td></td></tr>
+<tr><td>2</td><td>Boundary</td><td>0</td><td>Accepted</td><td></td></tr>
+<tr><td>3</td><td>Boundary</td><td>40</td><td>Accepted</td><td></td></tr>
+<tr><td>4</td><td>Boundary (just outside)</td><td>41</td><td>Rejected</td><td></td></tr>
+<tr><td>5</td><td>Abnormal</td><td>abc</td><td>Rejected</td><td></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Choosing test data</h3>
+<p class="explanation">Suppose a program must accept whole numbers from 0 to 40.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Meaning</th><th>Examples</th><th>Expected</th></tr></thead>
+<tbody>
+<tr><td><strong>Normal</strong></td><td>Valid data well inside the range</td><td>15, 28</td><td>Accepted</td></tr>
+<tr><td><strong>Extreme / boundary</strong></td><td>Values at the very edge of the valid range, and the first values just outside</td><td>0, 40 (valid); -1, 41 (invalid)</td><td>0 and 40 accepted; -1 and 41 rejected</td></tr>
+<tr><td><strong>Abnormal</strong></td><td>Invalid data that must be rejected without a crash</td><td>-50, 99, 4.5, abc, empty input</td><td>Rejected</td></tr>
+</tbody></table></div>
+<p class="explanation">Mistakes with <code>&gt;</code> and <code>&gt;=</code> are common, and only boundary data finds them. Run the code below to see this.</p>
+<div class="runner" data-lang="pseudocode" data-title="Boundary test data"><pre>FUNCTION InRange(N : INTEGER) RETURNS BOOLEAN
+   RETURN (N &gt;= 0) AND (N &lt;= 40)
+ENDFUNCTION
+
+OUTPUT "Normal 20: ", InRange(20)
+OUTPUT "Boundary 0: ", InRange(0)
+OUTPUT "Boundary 40: ", InRange(40)
+OUTPUT "Just outside -1: ", InRange(-1)
+OUTPUT "Just outside 41: ", InRange(41)</pre></div>
+<div class="callout ms"><p>Test-plan questions give one mark per row. Range 150 to 155: boundary 150 and 155 (accepted), 149 and 156 (rejected), and abnormal values far below or above, each with the right expected result. Give a reason in the explanation column. For a validation question, give different invalid strings that break different rules (wrong length, invalid character, wrong format).</p></div>
+<div class="callout warn"><p>Do not give two test values that test the same thing. Each test must have its own purpose.</p></div>
+
+<h3 class="sub-title">Maintenance</h3>
+<p class="explanation"><strong>Maintenance</strong> is the work done on a program after it has been released. It is needed because users find faults, the world changes, and users want better programs. A program that is not maintained slowly becomes useless.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Purpose</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><strong>Corrective</strong></td><td>Fix faults (bugs) found after release</td><td>A crash on one input; a wrong total</td></tr>
+<tr><td><strong>Adaptive</strong></td><td>Change the program to suit a changed environment or requirement</td><td>New hardware or operating system; new legislation; changed user requirements; changed library modules</td></tr>
+<tr><td><strong>Perfective</strong></td><td>Improve a program that already works, by making it better</td><td>Faster response; easier interface; new useful feature; tidier code</td></tr>
+</tbody></table></div>
+<div class="callout example"><p>A shop program has to add a new tax rate required by law: adaptive. It crashes when the basket is empty: corrective. It is changed to respond twice as fast: perfective.</p></div>
+<div class="callout ms"><p>An error found after release is corrected in the maintenance stage (corrective). Speed improvement is perfective. New hardware is adaptive. The other reasons for adaptive: changed requirements, new technology or libraries, new legislation.</p></div>
+<p class="explanation">(Extra: some books also name <em>preventive</em> maintenance, changes that make future faults less likely. It is not required here.)</p>
+
+<h3 class="sub-title">Analysing and amending an existing program</h3>
+<p class="explanation">You may be given a working program and asked to add a feature. Follow these steps.</p>
+<ol>
+<li>Read the whole program. Work out what each module, variable and loop does. A short dry run helps.</li>
+<li>Find where the new feature belongs. Change as little as possible.</li>
+<li>Write the new code in the same style, with meaningful names and comments.</li>
+<li>Test the new feature and also re-test old behaviour (nothing else must break).</li>
+</ol>
+<div class="derive" data-title="Enhance an existing program">
+<div class="step"><p>Program: it adds the numbers a user enters until 0, then outputs the total. Enhance it to also output the average.</p></div>
+<div class="step"><p>Analysis: a loop adds each number to Total. It has no count of numbers entered.</p></div>
+<div class="step"><p>Amendment: add <code>Count ← 0</code> before the loop and <code>Count ← Count + 1</code> inside it. After the loop, output <code>Total / Count</code>.</p></div>
+<div class="step"><p>Think about faults: if the user enters only 0, Count is 0 and the division is a run-time error. Add <code>IF Count &gt; 0 THEN ... ENDIF</code>.</p><p class="why">Test data: a normal list (4, 6, 0 gives 5), one number, and only 0 as the boundary and abnormal case.</p></div>
+</div>
+
+<div class="mcq"><p class="mcq-q">A program compiles and runs but outputs the wrong total. What kind of error is this?</p><div class="mcq-options"><button data-why="A syntax error would stop it compiling.">Syntax error</button><button data-correct>Logic error</button><button data-why="A run-time error crashes the program.">Run-time error</button><button data-why="Adaptive is a type of maintenance, not an error.">Adaptive error</button></div><p class="mcq-why">The algorithm is wrong, but the code obeys the language rules and does not crash.</p></div>
+<div class="mcq"><p class="mcq-q">Valid ages are 18 to 65 inclusive. Which set contains boundary test data only?</p><div class="mcq-options"><button data-why="40 is normal data and abc is abnormal.">40, abc</button><button data-why="These are well outside the range and are abnormal.">-5, 200</button><button data-correct>17, 18, 65, 66</button><button data-why="30 is normal data.">30, 31</button></div><p class="mcq-why">18 and 65 are the edges of the range. 17 and 66 are the first values outside it.</p></div>
+<div class="mcq"><p class="mcq-q">A module is not yet written, but the main program must be tested. What should be used?</p><div class="mcq-options"><button data-why="Beta testing is by real users near release.">Beta testing</button><button data-why="Acceptance testing is by the client at the end.">Acceptance testing</button><button data-why="Dry runs are done on paper and do not run the program.">A dry run of the whole program</button><button data-correct>A stub that returns a fixed value</button></div><p class="mcq-why">A stub stands in for the missing module so the rest can run.</p></div>
+<div class="mcq"><p class="mcq-q">A program is updated to work with a new operating system. This is:</p><div class="mcq-options"><button data-why="Corrective maintenance fixes faults.">Corrective maintenance</button><button data-correct>Adaptive maintenance</button><button data-why="Perfective maintenance improves a working program.">Perfective maintenance</button><button data-why="Testing is a stage before release.">Alpha testing</button></div><p class="mcq-why">The environment changed, so the program was adapted to it.</p></div>
+<div class="mcq"><p class="mcq-q">Which testing is done by a small group of real users just before general release?</p><div class="mcq-options"><button data-why="Alpha testing is done in-house.">Alpha testing</button><button data-why="White-box testing is done by someone who sees the code.">White-box testing</button><button data-correct>Beta testing</button><button data-why="Integration testing combines tested modules.">Integration testing</button></div><p class="mcq-why">Beta testing puts the program in real conditions and gathers feedback.</p></div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<h2 class="section-title" id="sp-12-2"><span class="spec-badge"><small>Spec</small>12.2</span>Program design</h2>
+
+<div class="callout spec"><ul>
+<li>Use a structure chart to split a problem into sub-tasks and show the parameters passed between modules.</li>
+<li>Describe what a structure chart is for, draw one for a given problem, and write pseudocode from one.</li>
+<li>Explain why a state-transition diagram is used to document an algorithm.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>structure chart</strong> shows the module hierarchy, the order of calls, and the parameters passed.</li>
+<li>A diamond means selection: one of the lower modules is called. A curved arrow means iteration: the modules are called repeatedly.</li>
+<li>A module that returns a value is a function. One that does not is a procedure.</li>
+<li>A <strong>state-transition diagram</strong> shows states, and the inputs (and outputs) that move the system between them.</li>
+<li>Read each diagram carefully: direction of arrows and labels carry the marks.</li>
+</ul>
+
+<h3 class="sub-title">Purpose of a structure chart</h3>
+<p class="explanation">A <strong>structure chart</strong> is a diagram that shows how a program is divided into <strong>modules</strong> (procedures and functions). It is made at the design stage.</p>
+<p class="explanation">It shows:</p>
+<ul>
+<li>the <strong>hierarchy</strong>: which module calls which;</li>
+<li>the <strong>sequence</strong>: modules are called in order, left to right;</li>
+<li><strong>selection</strong>: a module chooses which module to call;</li>
+<li><strong>iteration</strong>: a module is called repeatedly;</li>
+<li>the <strong>parameters</strong> passed between modules (the interface), including values returned.</li>
+</ul>
+<p class="explanation">Splitting a problem into modules is called <strong>decomposition</strong>. Its benefits: each module is simpler, so the task is easier to implement. Modules can be tested and debugged separately. The work can be shared in a team. The program is easier to maintain.</p>
+<div class="callout ms"><p>"Describe the purpose of a structure chart": it shows the module hierarchy, selection and repetition, and the parameters passed between modules, whether the module is a function or a procedure.</p></div>
+
+<h3 class="sub-title">Reading and drawing a structure chart</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="Structure chart: Update calls Read_Item repeatedly and Pay; Pay calls either Cash or Card">
+<title>Structure chart</title>
+<defs><marker id="arr-12-2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="300" y="20" width="120" height="36" rx="4"/><text class="dg-text dg-bold" x="360" y="43" text-anchor="middle">Update</text>
+<rect class="dg-fill" x="130" y="130" width="140" height="36" rx="4"/><text class="dg-text dg-bold" x="200" y="153" text-anchor="middle">Read_Item</text>
+<rect class="dg-fill" x="450" y="130" width="140" height="36" rx="4"/><text class="dg-text dg-bold" x="520" y="153" text-anchor="middle">Pay</text>
+<rect class="dg-fill" x="350" y="224" width="140" height="36" rx="4"/><text class="dg-text dg-bold" x="420" y="247" text-anchor="middle">Cash</text>
+<rect class="dg-fill" x="550" y="224" width="140" height="36" rx="4"/><text class="dg-text dg-bold" x="620" y="247" text-anchor="middle">Card</text>
+<path class="dg-line" d="M360,56 L360,93 L200,93 L200,130"/>
+<path class="dg-line" d="M360,93 L520,93 L520,130"/>
+<path class="dg-line" d="M520,166 L520,170"/>
+<polygon class="dg-accent" points="520,170 530,178 520,186 510,178"/>
+<path class="dg-line" d="M520,186 L520,205 L420,205 L420,224"/>
+<path class="dg-line" d="M520,205 L620,205 L620,224"/>
+<path class="dg-accent" d="M222,100 C256,100 256,124 226,124" fill="none" marker-end="url(#arr-12-2-a)"/>
+<text class="dg-small" x="256" y="116" text-anchor="start">repeat</text>
+<path class="dg-line" d="M180,126 L180,100" marker-end="url(#arr-12-2-a)"/>
+<text class="dg-small" x="174" y="118" text-anchor="end">Item</text>
+<path class="dg-line" d="M500,100 L500,126" marker-end="url(#arr-12-2-a)"/>
+<text class="dg-small" x="494" y="118" text-anchor="end">Amount</text>
+<path class="dg-line" d="M540,126 L540,100" marker-end="url(#arr-12-2-a)"/>
+<text class="dg-small" x="548" y="118" text-anchor="start">Paid</text>
+</svg>
+<figcaption>Update calls Read_Item repeatedly (curved arrow), then Pay. Pay uses the diamond to call either Cash or Card. Arrows beside a line show parameters passed down (Amount) or returned up (Item, Paid).</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>How it is drawn</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Module</td><td>Rectangle with the module name</td><td>A procedure or function</td></tr>
+<tr><td>Call</td><td>Line from a higher box to a lower box</td><td>The higher module calls the lower one</td></tr>
+<tr><td>Sequence</td><td>Boxes on one level, left to right</td><td>Called in that order</td></tr>
+<tr><td>Selection</td><td>Diamond on the lines below a module</td><td>One of the lower modules is called, depending on a condition</td></tr>
+<tr><td>Iteration</td><td>Curved arrow around the line(s)</td><td>The module (or the modules inside the loop) is called repeatedly</td></tr>
+<tr><td>Parameter passed down</td><td>Arrow beside the line, pointing down, labelled with the name</td><td>An argument passed to the module</td></tr>
+<tr><td>Return value</td><td>Arrow beside the line, pointing up</td><td>A value returned (a function)</td></tr>
+<tr><td>BYREF parameter</td><td>Double-headed arrow (up and down)</td><td>Passed by reference: the module can change it</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Diamond: "Update calls one of Sub-A, Sub-B or Sub-C" (name the modules). Curved arrow: "Sync repeatedly calls Reset then Enable" (name the modules and say they are called in sequence, repeatedly). Marks are lost for saying only "selection" or "loop".</p></div>
+
+<h3 class="sub-title">Constructing a structure chart for a problem</h3>
+<div class="derive" data-title="Draw a structure chart from a description">
+<div class="step"><p>Problem: module Update reads items repeatedly (Read_Item returns an item). Then it calls Pay with an amount. Pay calls Cash or Card and returns TRUE if paid. Draw the chart.</p></div>
+<div class="step"><p>Put the top module, Update, at the top. List its sub-tasks below it, left to right in the order they run: Read_Item, then Pay.</p></div>
+<div class="step"><p>Put the curved arrow on the line to Read_Item, because it repeats. Add Cash and Card under Pay with a diamond, because only one is called.</p></div>
+<div class="step"><p>Add parameter arrows to each line. Down for passed in: Amount to Pay. Up for returned: Item from Read_Item, Paid from Pay.</p><p class="why">Check: every module in the description is a box, every call is a line, and every parameter or return value is labelled with the right direction. Show only the parameters the question states.</p></div>
+</div>
+<div class="callout warn"><p>Put the diamond only on the module that makes the choice, and the curved arrow only on the module that is repeated. Do not add parameters the question did not give.</p></div>
+
+<h3 class="sub-title">Deriving pseudocode from a structure chart</h3>
+<p class="explanation">Each box becomes a subroutine. The parameters on its line become the <strong>interface</strong>: the names and data types in the header. Rules:</p>
+<ul>
+<li>If a value is returned (an up arrow), the module is a <strong>function</strong>: <code>FUNCTION Name(...) RETURNS TYPE</code>.</li>
+<li>If nothing is returned, it is a <strong>procedure</strong>: <code>PROCEDURE Name(...)</code>.</li>
+<li>A parameter with a double-headed arrow is passed <code>BYREF</code>. Others are passed by value.</li>
+<li>A diamond becomes <code>IF</code> or <code>CASE</code>. A curved arrow becomes a loop (<code>FOR</code>, <code>WHILE</code> or <code>REPEAT</code>). Boxes left to right become calls in order.</li>
+</ul>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE ReadItem(BYREF Item : REAL)
+FUNCTION Pay(Amount : REAL) RETURNS BOOLEAN
+FUNCTION Cash(Amount : REAL) RETURNS BOOLEAN
+FUNCTION Card(Amount : REAL) RETURNS BOOLEAN</code></pre>
+<p class="explanation">The body of Update follows the chart: loop, call <code>ReadItem</code>, then call <code>Pay</code>. This version can be run.</p>
+<div class="runner" data-lang="pseudocode" data-title="From structure chart to code"><pre>PROCEDURE ReadItem(BYREF Item : REAL)
+   Item ← 4.50
+ENDPROCEDURE
+
+FUNCTION Cash(Amount : REAL) RETURNS BOOLEAN
+   RETURN Amount &lt; 10
+ENDFUNCTION
+
+FUNCTION Card(Amount : REAL) RETURNS BOOLEAN
+   RETURN TRUE
+ENDFUNCTION
+
+FUNCTION Pay(Amount : REAL) RETURNS BOOLEAN
+   IF Amount &lt; 10
+      THEN
+         RETURN Cash(Amount)
+      ELSE
+         RETURN Card(Amount)
+   ENDIF
+ENDFUNCTION
+
+DECLARE Total : REAL
+DECLARE Item : REAL
+Total ← 0
+FOR Count ← 1 TO 3
+   CALL ReadItem(Item)
+   Total ← Total + Item
+NEXT Count
+OUTPUT "Total ", Total
+OUTPUT "Paid ", Pay(Total)</pre></div>
+<div class="callout ms"><p>Header questions give one mark per part: <code>PROCEDURE Sub-A(Name : STRING, BYREF P2 : BOOLEAN)</code> and <code>FUNCTION Sub-B(P1 : REAL) RETURNS REAL</code>. Credit is for the keyword, the name, each parameter with its type, <code>BYREF</code> where a double arrow is drawn, and <code>RETURNS</code> with the type.</p></div>
+<div class="callout tip"><p>"Is it a function or a procedure?" Look for an upward arrow (a returned value). Return means function, and your reason must say so.</p></div>
+
+<h3 class="sub-title">Terminology: interface, parameter and argument</h3>
+<p class="explanation">A <strong>parameter</strong> is the name in the header that receives a value. An <strong>argument</strong> is the actual value or variable given when the module is called. The <strong>interface</strong> of a module is its name, its parameters and the type it returns. A structure chart shows the interface of every module.</p>
+
+<h3 class="sub-title">State-transition diagrams</h3>
+<p class="explanation">A <strong>state-transition diagram</strong> documents how a system or algorithm behaves over time. Its purpose is to show every <strong>state</strong> the system can be in, and which <strong>input</strong> or event causes a <strong>transition</strong> (a move) to another state, with any <strong>output</strong>. It makes it easy to check that all inputs are handled in every state.</p>
+<ul>
+<li><strong>State:</strong> a circle with its name.</li>
+<li><strong>Transition:</strong> an arrow from one state to the next, labelled <code>input / output</code>. If the state does not change, the arrow loops back to the same state.</li>
+<li><strong>Start:</strong> an arrow coming from nowhere into the first state.</li>
+<li>A final state has no arrows leaving it (it halts).</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="State-transition diagram of a turnstile with states Locked and Unlocked">
+<title>Turnstile state-transition diagram</title>
+<defs><marker id="arr-12-2-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<circle class="dg-fill" cx="170" cy="150" r="45"/><text class="dg-text dg-bold" x="170" y="155" text-anchor="middle">Locked</text>
+<circle class="dg-fill" cx="550" cy="150" r="45"/><text class="dg-text dg-bold" x="550" y="155" text-anchor="middle">Unlocked</text>
+<path class="dg-line" d="M40,150 L123,150" marker-end="url(#arr-12-2-b)"/>
+<text class="dg-small" x="40" y="140" text-anchor="start">start</text>
+<path class="dg-line" d="M205,115 C300,50 420,50 515,115" fill="none" marker-end="url(#arr-12-2-b)"/>
+<text class="dg-text" x="360" y="50" text-anchor="middle">coin / unlock</text>
+<path class="dg-line" d="M515,185 C420,250 300,250 205,185" fill="none" marker-end="url(#arr-12-2-b)"/>
+<text class="dg-text" x="360" y="262" text-anchor="middle">push / lock</text>
+<path class="dg-line" d="M150,109 C130,50 210,50 190,109" fill="none" marker-end="url(#arr-12-2-b)"/>
+<text class="dg-text" x="170" y="38" text-anchor="middle">push / none</text>
+<path class="dg-line" d="M530,109 C510,50 590,50 570,109" fill="none" marker-end="url(#arr-12-2-b)"/>
+<text class="dg-text" x="550" y="38" text-anchor="middle">coin / none</text>
+</svg>
+<figcaption>A turnstile. Inserting a coin unlocks it. Pushing through locks it again. Other inputs leave the state unchanged (the loops).</figcaption></figure>
+<p class="explanation">The same information can be written as a table of current state, input, output and next state.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Current state</th><th>Input</th><th>Output</th><th>Next state</th></tr></thead>
+<tbody>
+<tr><td>Locked</td><td>coin</td><td>unlock</td><td>Unlocked</td></tr>
+<tr><td>Locked</td><td>push</td><td>none</td><td>Locked</td></tr>
+<tr><td>Unlocked</td><td>push</td><td>lock</td><td>Locked</td></tr>
+<tr><td>Unlocked</td><td>coin</td><td>none</td><td>Unlocked</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Following a state-transition diagram">
+<div class="step"><p>Start in Locked. The inputs are: push, coin, push. What are the outputs and the final state?</p></div>
+<div class="step"><p>Push in Locked: loop, output none, still Locked.</p></div>
+<div class="step"><p>Coin in Locked: output unlock, now Unlocked.</p></div>
+<div class="step"><p>Push in Unlocked: output lock, now Locked.</p><p class="why">The outputs are none, unlock, lock, so two real outputs. The final state is Locked. Always write down the state after every input.</p></div>
+</div>
+<div class="callout ms"><p>Typical tasks: complete a diagram from a table of states, inputs, outputs and next states; fill in a table from a diagram; find the shortest input sequence between two states; count outputs. Marks are per correct state, per correctly labelled transition and per correct direction. Add every transition, including loops.</p></div>
+<div class="callout warn"><p>Draw the arrowhead at the next state, not the current one. A reversed arrow loses the mark.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">What does a diamond on a structure chart mean?</p><div class="mcq-options"><button data-why="Repetition is shown by a curved arrow.">One module is repeated</button><button data-correct>The module above calls one of the modules below it</button><button data-why="Parameters are shown by arrows beside the lines.">A parameter is passed by reference</button><button data-why="A halting state is in a state-transition diagram.">The program halts</button></div><p class="mcq-why">Selection: one of the lower modules is called depending on a condition.</p></div>
+<div class="mcq"><p class="mcq-q">A module has an upward arrow labelled Result (BOOLEAN) and a downward arrow labelled Code (STRING). It is written as:</p><div class="mcq-options"><button data-why="A procedure returns nothing.">PROCEDURE M(Code : STRING)</button><button data-why="A function must say RETURNS and the type.">FUNCTION M(Code : STRING)</button><button data-correct>FUNCTION M(Code : STRING) RETURNS BOOLEAN</button><button data-why="Result is returned, not passed in.">FUNCTION M(Result : BOOLEAN) RETURNS STRING</button></div><p class="mcq-why">A returned value makes it a function, with the passed-in parameter in brackets.</p></div>
+<div class="mcq"><p class="mcq-q">In a state-transition diagram, what is an arrow that returns to the same state?</p><div class="mcq-options"><button data-why="A start state has an arrow from nowhere.">The start state</button><button data-why="A halting state has no leaving arrows.">A halting state</button><button data-why="A parameter is not shown in this diagram.">A parameter</button><button data-correct>An input that does not change the state</button></div><p class="mcq-why">The loop shows an input that is handled but leaves the system in the same state.</p></div>
+<div class="mcq"><p class="mcq-q">A double-headed arrow beside a structure chart line shows:</p><div class="mcq-options"><button data-why="A value only passed in is a single downward arrow.">A value passed in only</button><button data-why="That is an upward arrow.">A value returned only</button><button data-why="Iteration is a curved arrow.">Iteration</button><button data-correct>A BYREF parameter that can be changed by the module</button></div><p class="mcq-why">A double arrow means the value goes in and the changed value comes back.</p></div>
+
+<!-- coverage: "use a structure chart to decompose a problem into sub-tasks and express the parameters passed" -> Reading and drawing a structure chart, Constructing a structure chart (h3s) -->
+<!-- coverage: "describe the purpose of a structure chart" -> Purpose of a structure chart (h3) -->
+<!-- coverage: "construct a structure chart for a given problem" -> Constructing a structure chart for a problem (derive) -->
+<!-- coverage: "derive equivalent pseudocode from a structure chart" -> Deriving pseudocode from a structure chart (h3, runner) -->
+<!-- coverage: "purpose of state-transition diagrams to document an algorithm" -> State-transition diagrams (h3, diagram, table, derive) -->

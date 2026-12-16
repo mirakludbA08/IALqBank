@@ -1,0 +1,142 @@
+<h2 class="section-title" id="sp-5-2"><span class="spec-badge"><small>Spec</small>5.2</span>Structured data</h2>
+
+<div class="callout spec"><ul>
+<li>Explain why databases are used to structure data.</li>
+<li>Know the parts of a relational database: tables, primary keys, foreign keys, composite keys, records and fields.</li>
+<li>Understand entities and the relationships between them: one-to-one, one-to-many and many-to-many.</li>
+<li>Read and draw entity relationship diagrams (ERDs) for a given scenario.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>database</strong> stores structured data in one place so it can be searched, updated and shared without repeating data.</li>
+<li>A <strong>table</strong> holds one entity. A <strong>record</strong> is one row. A <strong>field</strong> is one column.</li>
+<li>A <strong>primary key</strong> identifies each record. A <strong>foreign key</strong> is the primary key of another table. A <strong>composite key</strong> uses two or more fields together.</li>
+<li>Relationships are one-to-one, one-to-many or many-to-many. A many-to-many relationship is split with a linking table.</li>
+<li>In an ERD the foreign key goes in the table on the "many" side.</li>
+</ul>
+
+<h3 class="sub-title">Why databases are used</h3>
+<p class="explanation">A <strong>database</strong> is an organised collection of structured data. Compared with separate files or spreadsheets, a database:</p>
+<ul>
+<li>keeps each fact in one place, so there is less repeated data (less <strong>redundancy</strong>);</li>
+<li>means a change is made once and is correct everywhere, which keeps data consistent;</li>
+<li>lets users search and sort quickly with queries;</li>
+<li>lets many users share the same data at the same time;</li>
+<li>makes backup, security and access rights easier to manage;</li>
+<li>lets data be linked, for example a customer to their orders.</li>
+</ul>
+<p class="explanation">There are drawbacks too: it costs money, administrators and training are needed, and the data must be organised into fields before it can be stored.</p>
+
+<h3 class="sub-title">Structure of a relational database</h3>
+<p class="explanation">A <strong>relational database</strong> holds data in several tables that are linked to each other.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>A set of data about one type of thing (an entity), for example customers. Made of rows and columns.</td></tr>
+<tr><td><strong>Record</strong></td><td>One row of a table: all the data about one item, for example one customer.</td></tr>
+<tr><td><strong>Field</strong></td><td>One column of a table: one piece of data about each item, for example <code>phone</code>. It has a name and a data type.</td></tr>
+<tr><td><strong>Primary key</strong></td><td>A field whose value is unique for every record, so it identifies exactly one record. It cannot be empty.</td></tr>
+<tr><td><strong>Foreign key</strong></td><td>A field in one table that holds the primary key value of a record in another table. It makes the link between the tables.</td></tr>
+<tr><td><strong>Composite key</strong></td><td>A primary key made of two or more fields together. No single field is unique, but the combination is.</td></tr>
+</tbody></table></div>
+
+<div class="derive" data-title="Finding the keys in two tables">
+<div class="step"><p>Table <code>tbl_store</code> has fields <code>storeNum</code>, <code>town</code>. Table <code>tbl_employee</code> has fields <code>empNum</code>, <code>name</code>, <code>storeNum</code>. Name the primary keys and the foreign key.</p></div>
+<div class="step"><p>Each store has its own <code>storeNum</code> and each employee has their own <code>empNum</code>. So the primary keys are <code>storeNum</code> (in <code>tbl_store</code>) and <code>empNum</code> (in <code>tbl_employee</code>).</p></div>
+<div class="step"><p><code>storeNum</code> also appears in <code>tbl_employee</code>, where it is not the primary key. It points to a record in <code>tbl_store</code>, so it is the foreign key.</p><p class="why">A foreign key is always the primary key of another table. The same field name appears in both tables.</p></div>
+</div>
+
+<div class="derive" data-title="Finding a composite key">
+<div class="step"><p>A shift table has fields <code>employee</code>, <code>date</code>, <code>start</code>, <code>end</code>. An employee can work on many dates and start at different times. Which fields make the key?</p></div>
+<div class="step"><p>One employee appears many times, so <code>employee</code> alone is not unique. The same goes for <code>date</code> and <code>start</code>.</p></div>
+<div class="step"><p>One employee cannot start two shifts at the same time on the same day. So <code>employee</code>, <code>date</code> and <code>start</code> together are unique. They form the composite key.</p><p class="why">The <code>end</code> field is not needed, because the first three already give a unique combination. Each part of a composite key may also be a foreign key.</p></div>
+</div>
+
+<div class="callout ms"><p>Typical mark-scheme answers: name the primary key field (1), name the foreign key (1), and for a composite key give all the fields in it and no others (1). In a past question, both fields of a composite primary key in one table were also the composite foreign key in another table, and both fields were needed for the mark.</p></div>
+
+<div class="callout warn"><p>A leading zero is lost if a value such as <code>004512</code> is stored as an integer. Identifier numbers that are not used in calculations, such as employee numbers and phone numbers, should be stored as text. The mark scheme credits: leading 0 would be dropped (1), because integers cannot hold leading zeros so the value must be stored as text (1).</p></div>
+
+<div class="callout ms"><p>A past question asked which field in an online store database could be calculated rather than entered: <code>Stock_remaining</code>. A calculated field can be worked out from other data, so it does not need to be typed in. For a price or height, a decimal type (float, real, decimal) is correct, not integer. For names, a text type (string, varchar) is correct.</p></div>
+
+<h3 class="sub-title">Entities and relationships</h3>
+<p class="explanation">An <strong>entity</strong> is a thing the organisation holds data about, such as a customer, a book or a booking. Each entity becomes one table. A <strong>relationship</strong> says how records in one entity are linked to records in another.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Relationship</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>One-to-one (1:1)</strong></td><td>One record in A is linked to at most one record in B, and the other way round.</td><td>One employee has one staff car park pass.</td></tr>
+<tr><td><strong>One-to-many (1:M)</strong></td><td>One record in A is linked to many records in B, but each record in B links to one record in A.</td><td>One customer places many orders. Each order belongs to one customer.</td></tr>
+<tr><td><strong>Many-to-many (M:M)</strong></td><td>Many records in A link to many records in B.</td><td>A student takes many courses. A course has many students.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Resolving a many-to-many relationship</h3>
+<p class="explanation">A relational database cannot hold a many-to-many relationship directly. It is split into two one-to-many relationships by adding a <strong>linking table</strong> (also called a link or junction entity) between them. The linking table holds the primary key of each side as foreign keys. Together they usually form its composite primary key.</p>
+
+<h3 class="sub-title">Entity relationship diagrams</h3>
+<p class="explanation">An <strong>entity relationship diagram (ERD)</strong> shows the entities (boxes), their fields and the relationships (lines) between them. The exam gives the symbols in an appendix. In crow's foot style, which is used here:</p>
+<ul>
+<li>a box is an entity, with its name at the top and its fields underneath;</li>
+<li>a plain end (a bar) on a line means "one";</li>
+<li>a three-pronged "crow's foot" means "many";</li>
+<li>underline the primary key field;</li>
+<li>mark each foreign key with an asterisk (*).</li>
+</ul>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="ERD: Student one-to-many Enrolment, Course one-to-many Enrolment">
+<title>Many-to-many resolved with a linking table</title>
+<rect class="dg-box" x="20" y="30" width="160" height="110"/>
+<line class="dg-line" x1="20" y1="62" x2="180" y2="62"/>
+<text class="dg-text dg-bold" x="100" y="52" text-anchor="middle">Student</text>
+<text class="dg-small" x="100" y="92" text-anchor="middle">StudentID (PK)</text>
+<text class="dg-small" x="100" y="118" text-anchor="middle">StudentName</text>
+<rect class="dg-fill" x="280" y="30" width="160" height="110"/>
+<line class="dg-line" x1="280" y1="62" x2="440" y2="62"/>
+<text class="dg-text dg-bold" x="360" y="52" text-anchor="middle">Enrolment</text>
+<text class="dg-small" x="360" y="92" text-anchor="middle">StudentID (PK)*</text>
+<text class="dg-small" x="360" y="118" text-anchor="middle">CourseID (PK)*</text>
+<rect class="dg-box" x="540" y="30" width="160" height="110"/>
+<line class="dg-line" x1="540" y1="62" x2="700" y2="62"/>
+<text class="dg-text dg-bold" x="620" y="52" text-anchor="middle">Course</text>
+<text class="dg-small" x="620" y="92" text-anchor="middle">CourseID (PK)</text>
+<text class="dg-small" x="620" y="118" text-anchor="middle">CourseTitle</text>
+<line class="dg-line" x1="180" y1="100" x2="280" y2="100"/>
+<line class="dg-line" x1="198" y1="90" x2="198" y2="110"/>
+<line class="dg-line" x1="256" y1="100" x2="280" y2="86"/>
+<line class="dg-line" x1="256" y1="100" x2="280" y2="114"/>
+<line class="dg-line" x1="440" y1="100" x2="540" y2="100"/>
+<line class="dg-line" x1="522" y1="90" x2="522" y2="110"/>
+<line class="dg-line" x1="464" y1="100" x2="440" y2="86"/>
+<line class="dg-line" x1="464" y1="100" x2="440" y2="114"/>
+<text class="dg-small" x="360" y="176" text-anchor="middle">PK = primary key, * = foreign key. Bar = one, crow's foot = many.</text>
+</svg>
+<figcaption>Student and Course are many-to-many, so the linking table Enrolment sits between them. Each side is one-to-many, and the foreign keys are in Enrolment, on the "many" side.</figcaption>
+</figure>
+
+<h3 class="sub-title">Creating an ERD from a scenario</h3>
+<div class="derive" data-title="Drawing an ERD for a library">
+<div class="step"><p>A library has members and books. A member can borrow many books over time, and each book can be borrowed by many members over time. Each loan has a loan date. Draw the ERD.</p></div>
+<div class="step"><p>List the entities: Member, Book. Member and Book are many-to-many, because members borrow many books and books are borrowed by many members.</p></div>
+<div class="step"><p>Add a linking entity, Loan. Give each entity a primary key: <code>MemberID</code>, <code>BookID</code>. For Loan use a composite key such as <code>MemberID</code>, <code>BookID</code> and <code>LoanDate</code>.</p></div>
+<div class="step"><p>Mark <code>MemberID</code> and <code>BookID</code> in Loan as foreign keys with an asterisk. Draw Member 1:M Loan and Book 1:M Loan, with the crow's foot at the Loan end.</p><p class="why">The foreign key always sits on the "many" side. Use the field names given in the question and do not add extra links or fields.</p></div>
+</div>
+
+<h3 class="sub-title">Interpreting an ERD</h3>
+<p class="explanation">To read an ERD, look at each line. Find the end with a crow's foot: that table is the "many" side and holds the foreign key. Read the relationship in both directions, for example "one Customer places many Orders" and "each Order belongs to one Customer". A one-to-one relationship has a bar at both ends. The foreign key can then go in either table, and the tables could in theory be joined into one.</p>
+
+<div class="callout ms"><p>ERD completion questions (4 to 12 marks) credit, one mark each: primary keys underlined (with a composite key in a link table), foreign keys marked with an asterisk, every relationship line present, and the correct relationship type for each line. A linking entity is named appropriately (not a random entity). Extra attributes, extra relationships or wrong keys can lose the mark for a complete correct diagram.</p></div>
+
+<div class="callout tip"><p>Method for an ERD question: (1) underline a primary key in every table; (2) for each one-to-many line, put the primary key of the "one" table into the "many" table as a foreign key and star it; (3) check that every many-to-many has a linking table; (4) check there are no extra links.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">In a relational database, which term is one row of a table?</p><div class="mcq-options"><button data-why="A field is one column. It holds one type of data.">Field</button><button data-why="A key is a field (or fields) used to identify or link records.">Key</button><button data-correct>Record</button><button data-why="An entity is the thing the table is about. It is not a row.">Entity</button></div><p class="mcq-why">A record is a row and holds all the data about one item. A field is a column.</p></div>
+<div class="mcq"><p class="mcq-q">The table Order has fields OrderID, OrderDate and CustomerID. CustomerID is also the primary key of table Customer. What is CustomerID in Order?</p><div class="mcq-options"><button data-why="The primary key of Order is OrderID, because it identifies each order.">Primary key</button><button data-why="A composite key has two or more fields forming the key together. That does not apply here.">Composite key</button><button data-why="A record is a row, not a field.">Record</button><button data-correct>Foreign key</button></div><p class="mcq-why">A field that is the primary key of another table and is used to link the two is a foreign key.</p></div>
+<div class="mcq"><p class="mcq-q">One teacher teaches many classes, and each class has one teacher. Where does the foreign key go?</p><div class="mcq-options"><button data-why="Teacher is the one side. The foreign key does not go there.">In the Teacher table</button><button data-correct>In the Class table</button><button data-why="Both tables do not need one. Only the many side holds the foreign key.">In both tables</button><button data-why="A one-to-many relationship does not need a linking table.">In a new linking table</button></div><p class="mcq-why">The foreign key goes in the "many" table. Class holds TeacherID.</p></div>
+<div class="mcq"><p class="mcq-q">Actors appear in many films and each film has many actors. How is this stored in a relational database?</p><div class="mcq-options"><button data-why="Repeating fields makes the data hard to search and wastes space.">Add Film1, Film2, Film3 fields to the Actor table</button><button data-why="Merging the tables repeats data and breaks the structure.">Merge Actor and Film into one table</button><button data-correct>Add a linking table holding ActorID and FilmID</button><button data-why="A one-to-one relationship would be wrong, because the data is many-to-many.">Link them with a one-to-one relationship</button></div><p class="mcq-why">A many-to-many relationship is split into two one-to-many relationships using a linking table.</p></div>
+<div class="mcq"><p class="mcq-q">Why must an employee number such as 004512 be stored as text and not as an integer?</p><div class="mcq-options"><button data-why="Text is not smaller. The reason is about the value.">Text takes less storage</button><button data-why="Integers can be negative, but that is not the issue.">Integers cannot be negative</button><button data-why="Integers can be sorted. The issue is the leading zeros.">Integers cannot be sorted</button><button data-correct>Integers drop leading zeros</button></div><p class="mcq-why">An integer would store 4512 and lose the leading 00, so identifiers like this are stored as text.</p></div>
+
+<!-- coverage: "why databases are used to structure data" -> Why databases are used (h3) -->
+<!-- coverage: "tables, records, fields" -> Structure of a relational database (h3) -->
+<!-- coverage: "primary keys, foreign keys, composite keys" -> Structure of a relational database (h3) and worked examples -->
+<!-- coverage: "entities and relationships: one-to-one, one-to-many, many-to-many" -> Entities and relationships; Resolving a many-to-many relationship (h3) -->
+<!-- coverage: "interpret and create entity relationship diagrams" -> Entity relationship diagrams; Creating an ERD from a scenario; Interpreting an ERD (h3) -->

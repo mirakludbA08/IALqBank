@@ -1,0 +1,202 @@
+<h2 class="section-title" id="sp-8-3"><span class="spec-badge"><small>Spec</small>8.3</span>Data Definition Language (DDL) and Data Manipulation Language (DML)</h2>
+
+<div class="callout spec"><p>You must know that the DBMS creates and changes the database structure with its DDL and runs queries and changes data with its DML, and that SQL is the standard for both. You must read and write SQL DDL: CREATE DATABASE, CREATE TABLE with the data types CHARACTER, VARCHAR(n), BOOLEAN, INTEGER, REAL, DATE and TIME, ALTER TABLE, PRIMARY KEY and FOREIGN KEY. You must write SQL DML on at most two tables: SELECT ... FROM, WHERE, ORDER BY, GROUP BY, INNER JOIN, SUM, COUNT, AVG, and INSERT INTO, DELETE FROM and UPDATE.</p></div>
+
+<ul class="key-concepts">
+<li>DDL defines or changes structure (CREATE, ALTER). DML works with the data (SELECT, INSERT, UPDATE, DELETE).</li>
+<li>SQL (Structured Query Language) is the industry standard for both.</li>
+<li>A query reads like: SELECT fields FROM table WHERE condition GROUP BY field ORDER BY field.</li>
+<li>Text and dates are written in quotes. Numbers are not.</li>
+<li>To use two tables, join them: INNER JOIN ... ON table1.key = table2.key.</li>
+</ul>
+
+<h3 class="sub-title">DDL, DML and SQL</h3>
+<p class="explanation">The DBMS does all its work on the database through two languages.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>DDL (Data Definition Language)</th><th>DML (Data Manipulation Language)</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>Creates and modifies the <strong>structure</strong> of the database: databases, tables, fields, keys.</td><td>Queries the data and maintains it: reads, adds, changes and deletes <strong>records</strong>.</td></tr>
+<tr><td>SQL statements</td><td>CREATE DATABASE, CREATE TABLE, ALTER TABLE</td><td>SELECT, INSERT INTO, UPDATE, DELETE FROM</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>SQL (Structured Query Language)</strong> is the industry standard language for both DDL and DML. Other things DDL can create include indexes, views, users, primary and foreign keys and relationships.</p>
+<div class="callout ms"><p>A common question gives four statements and asks you to tick DDL or DML. CREATE TABLE, ALTER TABLE and CREATE DATABASE are DDL. SELECT is DML.</p></div>
+
+<h3 class="sub-title">Reading an SQL statement</h3>
+<p class="explanation">To understand a given statement, take it clause by clause and say in words what each does. SQL keywords are not case sensitive, but they are written in capitals here. Each statement ends with a semicolon.</p>
+<pre class="code" data-lang="sql"><code>SELECT FirstName, LastName
+FROM EMPLOYEE
+WHERE Salary &gt; 17500;</code></pre>
+<p class="explanation">Reading: "From the EMPLOYEE table, choose the records where Salary is over 17500, and show only the first and last name."</p>
+
+<h3 class="sub-title">Data types</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Holds</th><th>Example value</th></tr></thead>
+<tbody>
+<tr><td>CHARACTER (or CHAR(n))</td><td>A single character, or n characters of fixed length</td><td>'M'</td></tr>
+<tr><td>VARCHAR(n)</td><td>Text of variable length, up to n characters</td><td>'Ann Lee'</td></tr>
+<tr><td>BOOLEAN</td><td>TRUE or FALSE</td><td>TRUE</td></tr>
+<tr><td>INTEGER</td><td>A whole number</td><td>42</td></tr>
+<tr><td>REAL</td><td>A number with a decimal part</td><td>10000.50</td></tr>
+<tr><td>DATE</td><td>A date</td><td>'2023-09-09'</td></tr>
+<tr><td>TIME</td><td>A time of day</td><td>'19:30:00'</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Choose the type from the sample data. IDs that may contain letters or leading zeros (such as '0002') are VARCHAR, not INTEGER. Money is REAL. A yes/no field is BOOLEAN. Pick a sensible n for VARCHAR(n).</p></div>
+
+<h3 class="sub-title">CREATE DATABASE</h3>
+<pre class="code" data-lang="sql"><code>CREATE DATABASE SHOP;</code></pre>
+<p class="explanation">This makes a new, empty database called SHOP. Tables are then added to it.</p>
+
+<h3 class="sub-title">CREATE TABLE, with keys</h3>
+<p class="explanation">List the fields in brackets, separated by commas. Each field has a name and a data type. Put the primary key and foreign keys at the end.</p>
+<pre class="code" data-lang="sql"><code>CREATE TABLE SHOW (
+    ShowID INTEGER,
+    Title VARCHAR(40),
+    Rating CHAR(2),
+    PRIMARY KEY (ShowID)
+);
+
+CREATE TABLE PERFORMANCE (
+    PerformanceID INTEGER,
+    ShowID INTEGER,
+    PerfDate DATE,
+    PerfTime TIME,
+    PRIMARY KEY (PerformanceID),
+    FOREIGN KEY (ShowID) REFERENCES SHOW (ShowID)
+);</code></pre>
+<ul>
+<li><code>PRIMARY KEY (field)</code> marks the primary key. For a composite key list both fields: <code>PRIMARY KEY (StudentID, TestID)</code>.</li>
+<li><code>FOREIGN KEY (field) REFERENCES Table (Field)</code> makes a link to the primary key of another table. Create the referenced table first.</li>
+</ul>
+<div class="callout ms"><p>CREATE TABLE marks: CREATE TABLE with brackets (1); every field with a suitable type and commas (1 to 3); PRIMARY KEY (1); FOREIGN KEY ... REFERENCES (1); semicolon. Leaving out a comma or the brackets costs marks.</p></div>
+
+<h3 class="sub-title">ALTER TABLE</h3>
+<p class="explanation"><code>ALTER TABLE</code> changes the definition of a table that already exists. Here are the changes the syllabus lists.</p>
+<pre class="code" data-lang="sql"><code>-- add a new field
+ALTER TABLE CAMERA_DATA ADD NumberStored INTEGER;
+
+-- add a primary key
+ALTER TABLE APPOINTMENT ADD PRIMARY KEY (AppointmentID);
+
+-- add a foreign key
+ALTER TABLE EXAM_QUESTION
+ADD FOREIGN KEY (ExamID) REFERENCES EXAM (ExamID);</code></pre>
+<p class="explanation">This one adds a field and shows the result.</p>
+<div class="runner" data-lang="sql" data-title="ALTER TABLE adds a field"><pre class="runner-setup">CREATE TABLE STUDENT (StudentID INTEGER PRIMARY KEY, Name TEXT);
+INSERT INTO STUDENT VALUES (1, 'Ann'), (2, 'Raj');</pre><pre>ALTER TABLE STUDENT ADD Telephone VARCHAR(15);
+SELECT * FROM STUDENT;</pre></div>
+<div class="callout warn"><p>The runner uses SQLite, which cannot add a primary or foreign key with ALTER TABLE. The exam does accept the standard forms shown in the listing above.</p></div>
+
+<h3 class="sub-title">SELECT ... FROM ... WHERE</h3>
+<p class="explanation"><code>SELECT</code> chooses the fields to show. <code>FROM</code> names the table. <code>WHERE</code> keeps only records that meet a condition. <code>SELECT *</code> shows all fields.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>In WHERE</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>=  &lt;&gt;  &lt;  &lt;=  &gt;  &gt;=</code></td><td>Compare. <code>&lt;&gt;</code> is "not equal".</td></tr>
+<tr><td><code>AND</code>, <code>OR</code>, <code>NOT</code></td><td>Combine conditions. Use brackets when mixing AND with OR.</td></tr>
+<tr><td><code>BETWEEN a AND b</code></td><td>Within a range, including both ends.</td></tr>
+<tr><td><code>LIKE 'CAN%'</code></td><td>Match a pattern. % stands for any characters.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Text and dates go in quotes ('Leader'). Numbers do not (17500). <code>OR</code> must repeat the field: <code>Language = 'French' OR Language = 'English'</code>. With both AND and OR, use brackets: <code>Role = 'Leader' AND (Language = 'French' OR Language = 'English')</code>.</p></div>
+
+<h3 class="sub-title">ORDER BY</h3>
+<p class="explanation"><code>ORDER BY</code> sorts the results. Add <code>ASC</code> for ascending (the default) or <code>DESC</code> for descending. It comes after WHERE.</p>
+<pre class="code" data-lang="sql"><code>SELECT Time, PetID
+FROM APPOINTMENT
+WHERE StaffID = 'JK1' AND Date = '2021-02-02'
+ORDER BY Time DESC;</code></pre>
+
+<h3 class="sub-title">SUM, COUNT and AVG</h3>
+<p class="explanation">These aggregate functions work on many records and give one value.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Gives</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>SUM(field)</code></td><td>The total of the values</td><td><code>SELECT SUM(Amount) FROM INVOICE WHERE Paid = TRUE;</code></td></tr>
+<tr><td><code>COUNT(field)</code></td><td>How many records</td><td><code>SELECT COUNT(FilmID) FROM FILM_FACT;</code></td></tr>
+<tr><td><code>AVG(field)</code></td><td>The mean of the values</td><td><code>SELECT AVG(Mark) FROM STUDENT_TEST WHERE TestID = 'A7';</code></td></tr>
+</tbody></table></div>
+<p class="explanation">Give the result a title with <code>AS</code>: <code>SELECT SUM(TotalCost) AS TotalUnpaid</code>. Questions often say "with a suitable title".</p>
+<div class="runner" data-lang="sql" data-title="Aggregate functions"><pre class="runner-setup">CREATE TABLE STUDENT_TEST (StudentID INTEGER, TestID TEXT, Mark INTEGER);
+INSERT INTO STUDENT_TEST VALUES (1,'A7',60),(2,'A7',80),(3,'A7',70),(1,'B2',50);</pre><pre>SELECT COUNT(StudentID) AS Students, SUM(Mark) AS TotalMarks, AVG(Mark) AS MeanMark
+FROM STUDENT_TEST
+WHERE TestID = 'A7';</pre></div>
+
+<h3 class="sub-title">GROUP BY</h3>
+<p class="explanation"><code>GROUP BY</code> puts records with the same value of a field into a group, and the aggregate function is worked out for each group. The grouped field is also named in SELECT.</p>
+<pre class="code" data-lang="sql"><code>SELECT PlayerID, COUNT(EventID) AS NumberOfEvents
+FROM EVENT
+GROUP BY PlayerID;</code></pre>
+<p class="explanation">Reading: "For each player, count their events."</p>
+<div class="callout warn"><p>A field in SELECT that is not inside SUM, COUNT or AVG must appear in GROUP BY.</p></div>
+
+<h3 class="sub-title">INNER JOIN (two tables)</h3>
+<p class="explanation">When the data you need is in two tables, join them on the key that links them. <code>INNER JOIN</code> keeps only records that match in both tables. The condition after <code>ON</code> compares the foreign key with the primary key. Write the table name before a field when both tables have it (<code>STAFF.StaffID</code>).</p>
+<pre class="code" data-lang="sql"><code>SELECT SHOW.Title, COUNT(PERFORMANCE.PerformanceID) AS Performances
+FROM SHOW
+INNER JOIN PERFORMANCE ON SHOW.ShowID = PERFORMANCE.ShowID
+GROUP BY SHOW.Title;</code></pre>
+<p class="explanation">The older form is also accepted: list both tables after FROM and put the join condition in WHERE: <code>FROM SHOW, PERFORMANCE WHERE SHOW.ShowID = PERFORMANCE.ShowID</code>.</p>
+<div class="runner" data-lang="sql" data-title="INNER JOIN with GROUP BY"><pre class="runner-setup">CREATE TABLE SHOW (ShowID INTEGER PRIMARY KEY, Title TEXT);
+CREATE TABLE PERFORMANCE (PerformanceID INTEGER PRIMARY KEY, ShowID INTEGER, PerfDate TEXT);
+INSERT INTO SHOW VALUES (1,'Cats'),(2,'Oliver');
+INSERT INTO PERFORMANCE VALUES (1,1,'2024-05-01'),(2,1,'2024-05-02'),(3,2,'2024-05-01');</pre><pre>SELECT SHOW.Title, COUNT(PERFORMANCE.PerformanceID) AS Performances
+FROM SHOW
+INNER JOIN PERFORMANCE ON SHOW.ShowID = PERFORMANCE.ShowID
+GROUP BY SHOW.Title
+ORDER BY SHOW.Title;</pre></div>
+<div class="derive" data-title="Write a query on two tables">
+<div class="step"><p>Tables: CUSTOMER(CustomerID, CustomerName) and ORDERS(OrderID, CustomerID, TotalCost, Paid). Show each customer's name and the total cost of their unpaid orders, titled TotalUnpaid.</p></div>
+<div class="step"><p>Fields wanted: CustomerName and SUM(TotalCost) AS TotalUnpaid. Tables: both, joined on CustomerID.</p></div>
+<div class="step"><p>Condition: Paid = FALSE. Because SUM is used with another field, group by the customer.</p></div>
+<div class="step"><pre class="code" data-lang="sql"><code>SELECT CUSTOMER.CustomerName, SUM(ORDERS.TotalCost) AS TotalUnpaid
+FROM CUSTOMER
+INNER JOIN ORDERS ON CUSTOMER.CustomerID = ORDERS.CustomerID
+WHERE ORDERS.Paid = FALSE
+GROUP BY CUSTOMER.CustomerID, CUSTOMER.CustomerName;</code></pre><p class="why">Marks are for: SELECT with SUM and AS, the join, WHERE Paid, and GROUP BY.</p></div>
+</div>
+
+<h3 class="sub-title">INSERT INTO</h3>
+<p class="explanation"><code>INSERT INTO</code> adds a new record. Give the values in the same order as the fields of the table, in brackets. Text and dates are in quotes.</p>
+<pre class="code" data-lang="sql"><code>INSERT INTO PRODUCT
+VALUES ('P105', 'Desk lamp', 'S22', 40, 12.50);
+
+-- naming the fields is also correct
+INSERT INTO PRODUCT (ProductID, Name, SupplierID, Quantity, Cost)
+VALUES ('P105', 'Desk lamp', 'S22', 40, 12.50);</code></pre>
+
+<h3 class="sub-title">UPDATE</h3>
+<p class="explanation"><code>UPDATE</code> changes values in existing records. <code>SET</code> gives the new values. <code>WHERE</code> chooses which records change.</p>
+<pre class="code" data-lang="sql"><code>UPDATE CHARACTER
+SET Level = 3, Money = 10000.00
+WHERE CharacterID = '0002';</code></pre>
+
+<h3 class="sub-title">DELETE FROM</h3>
+<p class="explanation"><code>DELETE FROM</code> removes records that meet the condition.</p>
+<pre class="code" data-lang="sql"><code>DELETE FROM EVENT
+WHERE PlayerID = 'P07';</code></pre>
+<div class="callout warn"><p>Leave out WHERE in UPDATE or DELETE FROM and every record is changed or removed. Always check the WHERE.</p></div>
+<div class="runner" data-lang="sql" data-title="INSERT, UPDATE and DELETE"><pre class="runner-setup">CREATE TABLE CAR (RegistrationNumber TEXT PRIMARY KEY, ShopID INTEGER, Price REAL);
+INSERT INTO CAR VALUES ('AB12CDE', 1, 9000.00), ('XY99ZZZ', 2, 12000.00);</pre><pre>INSERT INTO CAR VALUES ('LM55NOP', 1, 7500.00);
+UPDATE CAR SET Price = 8000.00 WHERE RegistrationNumber = 'AB12CDE';
+DELETE FROM CAR WHERE ShopID = 2;
+SELECT * FROM CAR;</pre></div>
+
+<div class="callout ms"><p>SQL marks are given by clause: 1 for each correct SELECT part, FROM with the join, WHERE condition, GROUP BY or ORDER BY. For "correct the errors" questions the usual faults are SUM used instead of COUNT, missing table names on joined fields, OR instead of AND, and missing quotes around text.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which statement is DDL?</p><div class="mcq-options"><button data-why="SELECT reads data, so it is DML.">SELECT Name FROM STAFF;</button><button data-correct>ALTER TABLE STAFF ADD Phone VARCHAR(15);</button><button data-why="UPDATE changes records, so it is DML.">UPDATE STAFF SET Name = 'Sam' WHERE StaffID = 1;</button><button data-why="DELETE FROM removes records, so it is DML.">DELETE FROM STAFF WHERE StaffID = 1;</button></div><p class="mcq-why">DDL changes the structure of the database. ALTER TABLE changes a table's structure.</p></div>
+<div class="mcq"><p class="mcq-q">Which query gives the number of events for each player?</p><div class="mcq-options"><button data-why="Without GROUP BY this gives one count for all events.">SELECT PlayerID, COUNT(EventID) FROM EVENT;</button><button data-why="SUM adds values; it does not count records.">SELECT PlayerID, SUM(EventID) FROM EVENT GROUP BY PlayerID;</button><button data-correct>SELECT PlayerID, COUNT(EventID) FROM EVENT GROUP BY PlayerID;</button><button data-why="ORDER BY sorts the output. It does not make groups.">SELECT PlayerID, COUNT(EventID) FROM EVENT ORDER BY PlayerID;</button></div><p class="mcq-why">COUNT with GROUP BY gives one count per player.</p></div>
+<div class="mcq"><p class="mcq-q">Which WHERE clause finds leaders who speak French or English?</p><div class="mcq-options"><button data-why="AND binds before OR, so this finds French-speaking leaders and any English speaker.">WHERE Role = 'Leader' AND Language = 'French' OR Language = 'English'</button><button data-why="One field holds one value per record, so it cannot equal both 'French' and 'English'. This returns nothing.">WHERE Role = 'Leader' AND Language = 'French' AND Language = 'English'</button><button data-correct>WHERE Role = 'Leader' AND (Language = 'French' OR Language = 'English')</button><button data-why="OR here means any leader or any speaker of either language.">WHERE Role = 'Leader' OR Language = 'French' OR Language = 'English'</button></div><p class="mcq-why">The brackets make the OR happen first.</p></div>
+<div class="mcq"><p class="mcq-q">What does this do? <code>UPDATE ITEM SET Price = 5.00 WHERE ItemID = 'A1';</code></p><div class="mcq-options"><button data-why="Adding a record uses INSERT INTO.">Adds a new item A1</button><button data-why="Removing records uses DELETE FROM.">Deletes item A1</button><button data-why="Changing a field definition is ALTER TABLE.">Adds a Price field to the table</button><button data-correct>Sets the price of item A1 to 5.00</button></div><p class="mcq-why">UPDATE changes values in the records chosen by WHERE.</p></div>
+<div class="mcq"><p class="mcq-q">In CREATE TABLE, which clause links BOOKING.CustomerID to the CUSTOMER table?</p><div class="mcq-options"><button data-why="This marks a primary key, not a link.">PRIMARY KEY (CustomerID)</button><button data-correct>FOREIGN KEY (CustomerID) REFERENCES CUSTOMER (CustomerID)</button><button data-why="This is a query clause, not part of a table definition.">INNER JOIN CUSTOMER</button><button data-why="GROUP BY belongs in queries.">GROUP BY CustomerID</button></div><p class="mcq-why">A foreign key names the field and the primary key it references.</p></div>
+
+<!-- coverage: "DBMS carries out all creation/modification of the structure using its DDL" -> DDL, DML and SQL (h3) -->
+<!-- coverage: "DBMS carries out all queries and maintenance of data using its DML" -> DDL, DML and SQL (h3) -->
+<!-- coverage: "industry standard for both DDL and DML is SQL" -> DDL, DML and SQL (h3) -->
+<!-- coverage: "understand a given SQL statement" -> Reading an SQL statement (h3) -->
+<!-- coverage: "create a database (CREATE DATABASE)" -> CREATE DATABASE (h3) -->
+<!-- coverage: "CREATE TABLE with data types CHARACTER, VARCHAR(n), BOOLEAN, INTEGER, REAL, DATE, TIME" -> Data types and CREATE TABLE, with keys (h3) -->
+<!-- coverage: "change a table definition (ALTER TABLE)" -> ALTER TABLE (h3) -->
+<!-- coverage: "add a primary key (PRIMARY KEY (field))" -> CREATE TABLE, with keys; ALTER TABLE (h3) -->
+<!-- coverage: "add a foreign key (FOREIGN KEY (field) REFERENCES Table (Field))" -> CREATE TABLE, with keys; ALTER TABLE (h3) -->
+<!-- coverage: "SELECT... FROM, WHERE, ORDER BY, GROUP BY, INNER JOIN, SUM, COUNT, AVG" -> SELECT, ORDER BY, SUM COUNT AVG, GROUP BY, INNER JOIN (h3) -->
+<!-- coverage: "INSERT INTO, DELETE FROM, UPDATE" -> INSERT INTO, UPDATE, DELETE FROM (h3) -->

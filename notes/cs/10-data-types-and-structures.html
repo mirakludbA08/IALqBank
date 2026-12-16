@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data types and structures · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/10-data-types-and-structures">
+<meta name="description" content="Cambridge 9618 section 10: data types, records, arrays, text files and abstract data types (stack, queue, linked list) with worked pseudocode.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Data types and structures · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Cambridge 9618 section 10: data types, records, arrays, text files and abstract data types (stack, queue, linked list) with worked pseudocode.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/10-data-types-and-structures">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Data types and structures</h1>
+<p class="IntroductionText">This section is about how a program stores data. First you choose a data type for each value. Then you group values: a record holds different types under one name, and an array holds many values of one type. A text file keeps data after the program ends. Last, abstract data types (stack, queue and linked list) organise data with a fixed set of operations. Paper 2 tests the pseudocode for these, and Paper 4 asks you to write them as program code.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-10-1"><span class="spec-badge"><small>Spec</small>10.1</span>Data types and records</h2>
+
+<div class="callout spec"><ul>
+<li>Choose and use the right data type for a value: integer, real, char, string, Boolean, date.</li>
+<li>Know the pseudocode types: INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE, ARRAY, FILE.</li>
+<li>Explain why a record holds data of different types under one identifier.</li>
+<li>Write pseudocode to define a record, read from it and save to it.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Pick the type from what the value is and what you do with it, not from how it looks.</li>
+<li>Division gives a REAL, even when both numbers are integers.</li>
+<li>Values you never calculate with (phone numbers, IDs) are STRING.</li>
+<li>A record groups fields of different types; an array holds one type only.</li>
+<li>Define a record with TYPE ... ENDTYPE, then declare variables of that type.</li>
+<li>Use a dot to reach a field: <code>Student.Name</code>.</li>
+</ul>
+
+<h3 class="sub-title">The data types</h3>
+<p>A <strong>data type</strong> says what kind of value a variable holds and what you can do with it. The exam gives you a value or a description and asks for the most appropriate type.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Holds</th><th>Example value</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td><code>INTEGER</code></td><td>A whole number</td><td><code>27</code>, <code>-4</code></td><td>A count, an array index, a quantity</td></tr>
+<tr><td><code>REAL</code></td><td>A number that may have a fractional part</td><td><code>3.14</code>, <code>12.0</code></td><td>A price, an average, a measurement</td></tr>
+<tr><td><code>CHAR</code></td><td>One single character</td><td><code>'A'</code>, <code>'!'</code></td><td>A grade letter, a Y/N answer</td></tr>
+<tr><td><code>STRING</code></td><td>Zero or more characters</td><td><code>"Maria"</code>, <code>"07700 900123"</code></td><td>A name, an address, a phone number</td></tr>
+<tr><td><code>BOOLEAN</code></td><td>TRUE or FALSE only</td><td><code>TRUE</code></td><td>A flag or a yes/no fact</td></tr>
+<tr><td><code>DATE</code></td><td>A calendar date</td><td><code>17/11/2007</code></td><td>A date of birth, a due date</td></tr>
+<tr><td><code>ARRAY</code></td><td>A list of values of one type</td><td>see 10.2</td><td>Many related values</td></tr>
+<tr><td><code>FILE</code></td><td>A file held in backing storage</td><td>see 10.3</td><td>Data that must last</td></tr>
+</tbody></table></div>
+<p>A CHAR uses single quotes. A STRING uses double quotes. So <code>'7'</code> is a character, <code>"7"</code> is a string and <code>7</code> is an integer.</p>
+
+<h3 class="sub-title">Choosing the right type</h3>
+<p>Ask three questions about the value.</p>
+<ol>
+<li>Is it a number you calculate with? If it is whole, use INTEGER. If it can have a fractional part, or comes from a division, use REAL.</li>
+<li>Is it text, or a code you never calculate with? Use STRING (one character only: CHAR).</li>
+<li>Is it only ever true or false, or a date? Use BOOLEAN or DATE.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>Variable described</th><th>Type</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>MemberCount</td><td>INTEGER</td><td>Whole number of people</td></tr>
+<tr><td>TotalTakings</td><td>REAL</td><td>Money has pence</td></tr>
+<tr><td>BookingConfirmed</td><td>BOOLEAN</td><td>Only yes or no</td></tr>
+<tr><td>MemberDOB</td><td>DATE</td><td>A calendar date</td></tr>
+<tr><td>Average of three marks</td><td>REAL</td><td>A division can give a fraction</td></tr>
+<tr><td>A telephone number</td><td>STRING</td><td>You do not calculate with it, and it may start with 0</td></tr>
+<tr><td>A date written as text, <code>"18/04/2021"</code></td><td>STRING</td><td>It is in quotes, so it is text</td></tr>
+<tr><td>A loop counter such as <code>PCount</code></td><td>INTEGER</td><td>Counts whole steps</td></tr>
+</tbody></table></div>
+
+<div class="callout ms"><p>Past questions give a table of four to six variables and award one mark per row. Typical answers: a name is STRING, an array index is INTEGER, the result of a division is REAL, a yes/no flag is BOOLEAN, a single letter is CHAR. A value in quotation marks is a STRING (or CHAR if one character), even if it looks like a date or a number.</p></div>
+
+<div class="callout warn"><p>Do not write "number" or "text" as a data type. Use the exact names: INTEGER, REAL, STRING, CHAR. A quantity of items is INTEGER, not REAL.</p></div>
+
+<h3 class="sub-title">Declaring and using variables</h3>
+<p>A <strong>declaration</strong> is the statement that gives a variable its name and data type. Past papers ask for "the statement type that assigns a data type to a variable": the answer is declaration. Choose a name that shows what the variable is for (<code>CustomerName</code>, not <code>Temp</code>).</p>
+<pre class="code" data-lang="pseudocode"><code>DECLARE NumItems : INTEGER
+DECLARE Deposit : REAL
+DECLARE Grade : CHAR
+DECLARE CustomerName : STRING
+DECLARE NewCustomer : BOOLEAN
+DECLARE StartDate : DATE
+
+NumItems ← 5
+Grade ← 'B'
+NewCustomer ← TRUE
+StartDate ← SETDATE(17, 11, 2007)</code></pre>
+<p>Dates are assigned with the built-in function <code>SETDATE(day, month, year)</code>. This is how the mark scheme writes a DATE assignment.</p>
+
+<div class="callout warn"><p>A poor name does not say what the variable holds. <code>Temp</code> tells the reader nothing about its use, so a mark scheme may ask you to say why it is badly named.</p></div>
+
+<h3 class="sub-title">Extra: built-in functions and types</h3>
+<p><em>Extra, not a syllabus statement, but past questions on this spec point ask you to evaluate expressions. Each function returns a value of a known type.</em></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Expression</th><th>Result</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td><code>LENGTH("topic")</code></td><td>5</td><td>INTEGER</td></tr>
+<tr><td><code>LEFT("signature", 4)</code></td><td><code>"sign"</code></td><td>STRING</td></tr>
+<tr><td><code>MID("phenol", 3, 2)</code></td><td><code>"en"</code></td><td>STRING</td></tr>
+<tr><td><code>UCASE("dec")</code></td><td><code>"DEC"</code></td><td>STRING</td></tr>
+<tr><td><code>STR_TO_NUM("12")</code></td><td>12</td><td>INTEGER or REAL</td></tr>
+<tr><td><code>STR_TO_NUM("abc")</code></td><td>ERROR</td><td>not a number</td></tr>
+</tbody></table></div>
+<p>If an argument has the wrong type, such as adding a string to a number, the answer is ERROR.</p>
+
+<h3 class="sub-title">Why we need records</h3>
+<p>A <strong>record</strong> is a data structure that holds a set of related values, called <strong>fields</strong>, under one identifier. The fields can have different data types. A student has a name (STRING), a year (INTEGER) and a date of birth (DATE). An array cannot hold these together, because an array holds one data type only.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="A record called Student with three fields of different types">
+<defs><marker id="arr-10-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-accent" x="200" y="20" width="320" height="180"/>
+<text class="dg-bold" x="360" y="46" text-anchor="middle">Student (one record)</text>
+<rect class="dg-fill" x="220" y="62" width="280" height="36"/>
+<text class="dg-text" x="232" y="85" text-anchor="start">Name : STRING</text>
+<text class="dg-small" x="490" y="85" text-anchor="end">"Maria"</text>
+<rect class="dg-fill" x="220" y="104" width="280" height="36"/>
+<text class="dg-text" x="232" y="127" text-anchor="start">Year : INTEGER</text>
+<text class="dg-small" x="490" y="127" text-anchor="end">12</text>
+<rect class="dg-fill" x="220" y="146" width="280" height="36"/>
+<text class="dg-text" x="232" y="169" text-anchor="start">Born : DATE</text>
+<text class="dg-small" x="490" y="169" text-anchor="end">04/09/2008</text>
+<text class="dg-small" x="100" y="115" text-anchor="middle">one identifier</text>
+<line class="dg-line" x1="150" y1="112" x2="196" y2="112" marker-end="url(#arr-10-1-a)"/>
+</svg>
+<figcaption>One identifier, several fields, different types.</figcaption></figure>
+<p>Advantages of a record (these earn marks):</p>
+<ul>
+<li>Different data types are stored under one identifier.</li>
+<li>The related data stays together, so it is less likely to get out of step than separate arrays.</li>
+<li>The program is easier to maintain: a new field is added in one place.</li>
+</ul>
+
+<h3 class="sub-title">Defining a record</h3>
+<p>You first define a new type with <code>TYPE</code> and <code>ENDTYPE</code>, naming each field with its type. This is a <strong>user-defined data type</strong>. Then you declare variables of that type.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE TStudent
+    DECLARE Name : STRING
+    DECLARE Year : INTEGER
+    DECLARE Born : DATE
+ENDTYPE
+
+DECLARE Student : TStudent</code></pre>
+<div class="callout ms"><p>For "write pseudocode to declare the record type" the marks are for: TYPE and ENDTYPE, the type name, and each field with the correct data type (usually one mark per group of fields). A common lost mark is a wrong field type, for example an error code that should be INTEGER.</p></div>
+
+<h3 class="sub-title">Reading from and saving to a record</h3>
+<p>Use the variable name, a dot, then the field name. On the left of <code>←</code> you <strong>save</strong> a value into the field. On the right, or in an output, you <strong>read</strong> it.</p>
+<div class="derive" data-title="Save to and read from a record">
+<div class="step"><p>Store a student's details, then output the name and the year.</p></div>
+<div class="step"><p>Save: assign to each field.</p><pre class="code" data-lang="pseudocode"><code>Student.Name ← "Maria"
+Student.Year ← 12
+Student.Born ← SETDATE(4, 9, 2008)</code></pre></div>
+<div class="step"><p>Read: use the field in an expression or an output.</p><pre class="code" data-lang="pseudocode"><code>OUTPUT Student.Name, " is in year ", Student.Year
+Student.Year ← Student.Year + 1</code></pre><p class="why">The last line reads the old year, adds 1, and saves the result back into the same field.</p></div>
+</div>
+<div class="runner" data-lang="pseudocode" data-title="A record in use"><pre>TYPE TStudent
+    DECLARE Name : STRING
+    DECLARE Year : INTEGER
+ENDTYPE
+
+DECLARE Student : TStudent
+Student.Name ← "Maria"
+Student.Year ← 12
+OUTPUT Student.Name, " is in year ", Student.Year
+Student.Year ← Student.Year + 1
+OUTPUT "Next year: ", Student.Year</pre></div>
+
+<h3 class="sub-title">Arrays of records</h3>
+<p>To store many students, declare an array whose element type is the record. Each element is one whole record.</p>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Students : ARRAY[1:3000] OF TStudent
+
+Students[1].Name ← "Maria"
+Students[1].Year ← 12
+FOR Index ← 1 TO 3000
+    IF Students[Index].Name = "" THEN
+        OUTPUT "Element ", Index, " is unused"
+    ENDIF
+NEXT Index</code></pre>
+<p>Mark a record as <strong>unused</strong> with a value that cannot be real data, such as an empty string for a name or a club number outside the valid range (for example 0 when valid numbers are 1 to 99). The code can then recognise an empty element.</p>
+<div class="callout ms"><p>"Describe how to store the data for many customers": a record (different data types under one identifier) and an array of that record, with one element per customer. For a name and a score per student, an acceptable alternative is two parallel 1D arrays linked by the same index.</p></div>
+<div class="callout tip"><p>Read the question for a clue. "Different types of data about one thing" means a record. "Many values of the same type" means an array. "Many things, each with several fields" means an array of records.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which data type is most appropriate for the result of <code>Total / Count</code>, where both are integers?</p><div class="mcq-options"><button data-why="INTEGER cannot hold a fractional part, and a division can produce one.">INTEGER</button><button data-correct>REAL</button><button data-why="A STRING holds text, not a number to calculate with.">STRING</button><button data-why="BOOLEAN holds only TRUE or FALSE.">BOOLEAN</button></div><p class="mcq-why">A division can give a fraction, so the result is REAL.</p></div>
+<div class="mcq"><p class="mcq-q">A school stores each phone number as <code>"07700 900123"</code>. Why is STRING the right type?</p><div class="mcq-options"><button data-why="An INTEGER would drop the leading zero and cannot hold the space.">It is a whole number, so STRING is allowed</button><button data-why="Phone numbers are not dates.">It is a date</button><button data-correct>It is never used in calculations and may start with 0</button><button data-why="A CHAR holds exactly one character.">It is a single character</button></div><p class="mcq-why">Values you do not calculate with, and that may start with 0, are stored as STRING.</p></div>
+<div class="mcq"><p class="mcq-q">What is the main reason to use a record?</p><div class="mcq-options"><button data-why="Records do not make a program faster by themselves.">It makes the program run faster</button><button data-why="That describes an array, which holds one type only.">It stores many values of the same type</button><button data-why="A record does not hold a file.">It stores a file on disk</button><button data-correct>It holds fields of different data types under one identifier</button></div><p class="mcq-why">A record groups related fields of different types so they stay together.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement saves 12 into the Year field of the variable <code>Student</code>?</p><div class="mcq-options"><button data-why="This is the wrong order and wrong symbol for a field.">Year.Student ← 12</button><button data-correct>Student.Year ← 12</button><button data-why="The field must be reached with a dot, not brackets.">Student[Year] ← 12</button><button data-why="This declares a variable; it does not assign a value.">DECLARE Student.Year : 12</button></div><p class="mcq-why">The record variable comes first, then a dot, then the field name.</p></div>
+
+<h2 class="section-title" id="sp-10-2"><span class="spec-badge"><small>Spec</small>10.2</span>Arrays</h2>
+
+<div class="callout spec"><ul>
+<li>Use the terms index, lower bound and upper bound correctly.</li>
+<li>Choose a 1D or a 2D array for a task.</li>
+<li>Write pseudocode that declares and uses 1D and 2D arrays.</li>
+<li>Process array data: sort with a bubble sort, search with a linear search.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>An array holds many values of one data type under one identifier.</li>
+<li>The index picks one element; the lower and upper bound are its first and last valid index.</li>
+<li>Declare with <code>ARRAY[1:10] OF INTEGER</code> (1D) or <code>ARRAY[1:5, 1:3] OF STRING</code> (2D).</li>
+<li>Use a FOR loop to visit every element.</li>
+<li>Linear search checks each element in turn; bubble sort swaps neighbours that are out of order.</li>
+<li>A bubble sort stops early when a whole pass makes no swap.</li>
+</ul>
+
+<h3 class="sub-title">Array terms</h3>
+<ul>
+<li>An <strong>array</strong> is a data structure that stores a fixed number of values of the same data type under one identifier.</li>
+<li>An <strong>element</strong> is one value in the array.</li>
+<li>The <strong>index</strong> (or subscript) is the number that picks an element: in <code>Marks[3]</code> the index is 3.</li>
+<li>The <strong>lower bound</strong> is the smallest valid index. The <strong>upper bound</strong> is the largest.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 170" role="img" aria-label="A 1D array Marks with indexes 1 to 5">
+<text class="dg-bold" x="30" y="40" text-anchor="start">Marks</text>
+<rect class="dg-box" x="130" y="60" width="90" height="40"/>
+<rect class="dg-box" x="220" y="60" width="90" height="40"/>
+<rect class="dg-box" x="310" y="60" width="90" height="40"/>
+<rect class="dg-box" x="400" y="60" width="90" height="40"/>
+<rect class="dg-box" x="490" y="60" width="90" height="40"/>
+<text class="dg-text" x="175" y="86" text-anchor="middle">72</text>
+<text class="dg-text" x="265" y="86" text-anchor="middle">65</text>
+<text class="dg-text" x="355" y="86" text-anchor="middle">90</text>
+<text class="dg-text" x="445" y="86" text-anchor="middle">48</text>
+<text class="dg-text" x="535" y="86" text-anchor="middle">81</text>
+<text class="dg-small" x="175" y="120" text-anchor="middle">1</text>
+<text class="dg-small" x="265" y="120" text-anchor="middle">2</text>
+<text class="dg-small" x="355" y="120" text-anchor="middle">3</text>
+<text class="dg-small" x="445" y="120" text-anchor="middle">4</text>
+<text class="dg-small" x="535" y="120" text-anchor="middle">5</text>
+<text class="dg-small" x="175" y="150" text-anchor="middle">lower bound</text>
+<text class="dg-small" x="535" y="150" text-anchor="middle">upper bound</text>
+<text class="dg-small" x="355" y="150" text-anchor="middle">index</text>
+</svg>
+<figcaption>Marks has 5 elements. Marks[3] is 90.</figcaption></figure>
+<p>Number of elements = upper bound - lower bound + 1. An array <code>[0:99]</code> has 100 elements, not 99.</p>
+<div class="callout ms"><p>The exact terms are "lower bound" and "upper bound" for the smallest and largest subscript, and "index" (or subscript) for the variable such as <code>n</code> in <code>StockID[n]</code>. The data type of the items is the extra detail needed to declare an array.</p></div>
+
+<h3 class="sub-title">Choosing 1D or 2D</h3>
+<p>A <strong>1D array</strong> is a single list. A <strong>2D array</strong> is a table with rows and columns; you need two indexes, the row then the column. Still one data type only.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Task</th><th>Structure</th></tr></thead>
+<tbody>
+<tr><td>30 test scores for a class</td><td>1D array of INTEGER</td></tr>
+<tr><td>20 daily totals</td><td>1D array of REAL</td></tr>
+<tr><td>A table of 100 rows with 2 integers each (job number and time)</td><td>2D array of INTEGER</td></tr>
+<tr><td>A noughts and crosses board</td><td>2D array of CHAR</td></tr>
+<tr><td>A name and a score for each student (different types)</td><td>Record, or two parallel 1D arrays</td></tr>
+</tbody></table></div>
+<p><strong>Parallel arrays</strong> are separate 1D arrays where the same index refers to the same item in each. Records are usually better, because they stay in step.</p>
+<p>Why an array rather than 30 separate variables:</p>
+<ul>
+<li>Many values share one identifier.</li>
+<li>A loop can process them all, so the algorithm is shorter and simpler.</li>
+<li>The program is easier to write, test and maintain.</li>
+</ul>
+<div class="callout warn"><p>An array cannot hold mixed types. A 2D INTEGER array cannot hold string IDs. If you need both, use a record, or make the whole array STRING.</p></div>
+
+<h3 class="sub-title">Declaring and using 1D arrays</h3>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Marks : ARRAY[1:5] OF INTEGER
+DECLARE Prices : ARRAY[1:120] OF REAL
+
+Marks[1] ← 72
+Marks[2] ← 65
+Total ← Total + Marks[3]</code></pre>
+<p>The bounds and the data type are both needed. Loops fill and read an array.</p>
+<div class="runner" data-lang="pseudocode" data-title="Fill and total a 1D array"><pre>DECLARE Marks : ARRAY[1:5] OF INTEGER
+DECLARE Total : INTEGER
+DECLARE Index : INTEGER
+Total ← 0
+FOR Index ← 1 TO 5
+    Marks[Index] ← Index * 10
+    Total ← Total + Marks[Index]
+NEXT Index
+OUTPUT "Total = ", Total
+FOR Index ← 5 TO 1 STEP -1
+    OUTPUT Marks[Index]
+NEXT Index</pre></div>
+<div class="callout warn"><p>Keep the loop inside the bounds. An array declared <code>[1:50]</code> and a loop from 0 to 49 is an error, because index 0 does not exist and element 50 is never reached.</p></div>
+
+<h3 class="sub-title">Declaring and using 2D arrays</h3>
+<p>Put both bounds in the brackets, row first.</p>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Product : ARRAY[0:99, 0:9] OF INTEGER</code></pre>
+<p>This has 2 dimensions and 100 x 10 = 1000 elements. Process every element with <strong>nested loops</strong>: the outer loop picks the row, the inner loop picks the column.</p>
+<div class="runner" data-lang="pseudocode" data-title="Fill a 2D array with -1"><pre>DECLARE Jobs : ARRAY[1:3, 1:2] OF INTEGER
+DECLARE Row : INTEGER
+DECLARE Col : INTEGER
+FOR Row ← 1 TO 3
+    FOR Col ← 1 TO 2
+        Jobs[Row, Col] ← -1
+    NEXT Col
+NEXT Row
+Jobs[2, 1] ← 42
+FOR Row ← 1 TO 3
+    OUTPUT Jobs[Row, 1], " ", Jobs[Row, 2]
+NEXT Row</pre></div>
+<p>Arrays can be passed to procedures. Use <code>BYREF</code> if the procedure must change the array and the change must last.</p>
+<div class="callout example"><p>A lookup array: store the value for each month in <code>Days[1:12]</code>. The month number is the index, so <code>Days[Month]</code> replaces twelve IF statements. It needs fewer lines and is easier to test.</p></div>
+
+<h3 class="sub-title">Linear search</h3>
+<p>A <strong>linear search</strong> checks each element in order, from the first, until it finds the target or reaches the end. It works on unsorted data.</p>
+<div class="derive" data-title="Linear search for 15 in [4, 8, 15, 23]">
+<div class="step"><p>Set Index to 1 and Found to FALSE.</p></div>
+<div class="step"><p>Is Items[1] = 15? 4 is not 15. Index becomes 2.</p></div>
+<div class="step"><p>Items[2] = 8, not 15. Index becomes 3.</p></div>
+<div class="step"><p>Items[3] = 15: set Found to TRUE and stop.</p><p class="why">Stopping as soon as the item is found makes it efficient. If the loop reaches the end with Found still FALSE, the item is not in the array.</p></div>
+</div>
+<pre class="code" data-lang="pseudocode"><code>Found ← FALSE
+Index ← 1
+WHILE Index &lt;= 4 AND Found = FALSE
+    IF Items[Index] = Target THEN
+        Found ← TRUE
+    ELSE
+        Index ← Index + 1
+    ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+    OUTPUT "Found at ", Index
+ELSE
+    OUTPUT "Not found"
+ENDIF</code></pre>
+<div class="runner" data-lang="pseudocode" data-title="Linear search"><pre>DECLARE Items : ARRAY[1:4] OF INTEGER
+DECLARE Target : INTEGER
+DECLARE Index : INTEGER
+DECLARE Found : BOOLEAN
+Items[1] ← 4
+Items[2] ← 8
+Items[3] ← 15
+Items[4] ← 23
+Target ← 15
+Found ← FALSE
+Index ← 1
+WHILE Index &lt;= 4 AND Found = FALSE
+    IF Items[Index] = Target THEN
+        Found ← TRUE
+    ELSE
+        Index ← Index + 1
+    ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+    OUTPUT "Found at ", Index
+ELSE
+    OUTPUT "Not found"
+ENDIF</pre></div>
+<div class="cs-widget" data-widget="search"></div>
+<div class="callout ms"><p>Searching questions credit: a conditional loop that ends when the item is found or the last element is reached (not a loop that always runs to the end), a correct comparison using the index, a flag or an early return, and a "not found" result such as -1 or a message, output after the loop.</p></div>
+
+<h3 class="sub-title">Bubble sort</h3>
+<p>A <strong>bubble sort</strong> puts an array in order. It compares each pair of neighbours and swaps them if they are in the wrong order. After one pass the largest value has moved to the end. It repeats passes until the array is sorted.</p>
+<div class="derive" data-title="Bubble sort [5, 3, 8, 1] into ascending order">
+<div class="step"><p>Pass 1: compare 5 and 3: swap, giving 3 5 8 1. Compare 5 and 8: no swap. Compare 8 and 1: swap, giving 3 5 1 8.</p></div>
+<div class="step"><p>Pass 2: compare 3 and 5: no swap. Compare 5 and 1: swap, giving 3 1 5 8. The last pair is already in place, so it need not be checked.</p></div>
+<div class="step"><p>Pass 3: compare 3 and 1: swap, giving 1 3 5 8.</p></div>
+<div class="step"><p>Pass 4: no swaps happen, so the array is sorted.</p><p class="why">The 8 "bubbled" to the end in pass 1, the 5 in pass 2. A pass with no swaps proves the array is in order.</p></div>
+</div>
+<p>To swap two values you need a temporary variable, or the first value is lost.</p>
+<pre class="code" data-lang="pseudocode"><code>Temp ← Items[J]
+Items[J] ← Items[J + 1]
+Items[J + 1] ← Temp</code></pre>
+<p>The <strong>efficient</strong> version has two improvements: a flag that stops the sort when a pass makes no swap, and an inner loop whose limit shrinks by one each pass.</p>
+<div class="runner" data-lang="pseudocode" data-title="Efficient bubble sort"><pre>DECLARE Items : ARRAY[1:5] OF INTEGER
+DECLARE Last : INTEGER
+DECLARE J : INTEGER
+DECLARE Temp : INTEGER
+DECLARE Swapped : BOOLEAN
+Items[1] ← 5
+Items[2] ← 3
+Items[3] ← 8
+Items[4] ← 1
+Items[5] ← 9
+Last ← 4
+REPEAT
+    Swapped ← FALSE
+    FOR J ← 1 TO Last
+        IF Items[J] &gt; Items[J + 1] THEN
+            Temp ← Items[J]
+            Items[J] ← Items[J + 1]
+            Items[J + 1] ← Temp
+            Swapped ← TRUE
+        ENDIF
+    NEXT J
+    Last ← Last - 1
+UNTIL Swapped = FALSE OR Last = 0
+FOR J ← 1 TO 5
+    OUTPUT Items[J]
+NEXT J</pre></div>
+<div class="cs-widget" data-widget="sort"></div>
+<p>To sort a 2D array by one column, compare that column but swap the whole row. For a 2000 x 2 array of values and IDs, swap both columns, or the value and its ID will no longer match.</p>
+<pre class="code" data-lang="pseudocode"><code>IF Data[J, 1] &gt; Data[J + 1, 1] THEN
+    FOR Col ← 1 TO 2
+        Temp ← Data[J, Col]
+        Data[J, Col] ← Data[J + 1, Col]
+        Data[J + 1, Col] ← Temp
+    NEXT Col
+ENDIF</code></pre>
+<div class="callout ms"><p>A bubble sort of an array with 8 marks usually gets credit for: the procedure heading, an outer loop controlled by a flag, an inner loop over the pairs (1 to the upper bound minus 1), comparing the neighbours J and J+1, a swap using a temporary variable (of every column in 2D), setting and resetting the no-swap flag, and reducing the boundary after each pass.</p></div>
+<div class="callout tip"><p>A common error is an inner loop that goes up to the upper bound. Then <code>J + 1</code> is past the end of the array. Stop one before the last element.</p></div>
+
+<h3 class="sub-title">Processing array data</h3>
+<p>Most array questions use one pattern: a loop over every element that tests, counts or totals.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION CountMatches(Search : STRING) RETURNS INTEGER
+    DECLARE Count : INTEGER
+    DECLARE Index : INTEGER
+    Count ← 0
+    FOR Index ← 1 TO 150
+        IF Names[Index] = Search THEN
+            Count ← Count + 1
+        ENDIF
+    NEXT Index
+    RETURN Count
+ENDFUNCTION</code></pre>
+<p>Declare and set the counter before the loop. Output or return after the loop. For an average of a column, reset the total and count at the start of each column.</p>
+
+<div class="mcq"><p class="mcq-q">How many elements does <code>ARRAY[0:99, 0:9] OF INTEGER</code> have?</p><div class="mcq-options"><button data-why="This counts 99 + 9 and misses the zero indexes.">108</button><button data-why="This is 99 x 9, which ignores element 0 in both bounds.">891</button><button data-correct>1000</button><button data-why="This is the number of rows only.">100</button></div><p class="mcq-why">Rows: 0 to 99 is 100. Columns: 0 to 9 is 10. 100 x 10 = 1000.</p></div>
+<div class="mcq"><p class="mcq-q">In <code>StockID[n]</code>, what is <code>n</code> called?</p><div class="mcq-options"><button data-why="The bounds are the smallest and largest values of n.">The upper bound</button><button data-why="The element is the stored value, not the number that picks it.">The element</button><button data-why="A dimension is the number of directions, 1 or 2 here.">The dimension</button><button data-correct>The index</button></div><p class="mcq-why">The index (or subscript) selects which element is used.</p></div>
+<div class="mcq"><p class="mcq-q">Why does a bubble sort swap use a temporary variable?</p><div class="mcq-options"><button data-why="Speed is not the reason.">To make the sort faster</button><button data-why="The array is not copied.">To copy the whole array</button><button data-correct>Otherwise one of the two values is overwritten and lost</button><button data-why="The flag does that, not the temporary variable.">To count the swaps</button></div><p class="mcq-why">Assigning <code>A ← B</code> first would destroy the old value of A.</p></div>
+<div class="mcq"><p class="mcq-q">What makes a bubble sort "efficient"?</p><div class="mcq-options"><button data-why="Sorting descending is a different order, not more efficient.">It sorts in descending order</button><button data-why="That is not a bubble sort.">It searches for the target first</button><button data-why="It must still compare neighbours.">It compares every element with the first</button><button data-correct>It stops when a pass makes no swap and shortens each pass</button></div><p class="mcq-why">The no-swap flag ends the sort early, and the largest values are already in place so later passes are shorter.</p></div>
+
+<h2 class="section-title" id="sp-10-3"><span class="spec-badge"><small>Spec</small>10.3</span>Files</h2>
+
+<div class="callout spec"><ul>
+<li>Explain why files are needed.</li>
+<li>Write pseudocode that reads and writes text files made of one or more lines.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Variables and arrays are lost when the program ends. A file keeps data in backing storage.</li>
+<li>A text file is a sequence of lines. Read it line by line.</li>
+<li>Open a file in one mode: READ, WRITE or APPEND. WRITE erases what was there.</li>
+<li>Loop <code>WHILE NOT EOF(file)</code> to read to the end.</li>
+<li>Always close the file when you have finished.</li>
+<li>Join several items on one line with a separator character that never appears in the data.</li>
+</ul>
+
+<h3 class="sub-title">Why files are needed</h3>
+<p>Variables and arrays live in RAM, which is <strong>volatile</strong>: the data is lost when the program ends or the computer is switched off. A <strong>file</strong> is stored on backing storage, which is <strong>non-volatile</strong>.</p>
+<ul>
+<li><strong>Persistence:</strong> data is kept after the program ends, so it can be used the next time. A game can save its state and continue later.</li>
+<li><strong>No re-entry:</strong> an array of bookings can be written to a file at the end of the day and read back the next morning.</li>
+<li><strong>Volume and sharing:</strong> a file can hold more data than is sensible to type in each time, and different programs can use it.</li>
+</ul>
+<div class="callout ms"><p>The one-mark answer to "why store data in a file rather than an array" is: the data is retained after the program ends or the computer is switched off. Say "persists" or "is not lost". Do not just say "it is safer".</p></div>
+
+<h3 class="sub-title">File modes</h3>
+<p>You must open a file before using it, and say what you intend to do. This is the <strong>file mode</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>What it does</th><th>Existing contents</th></tr></thead>
+<tbody>
+<tr><td><code>READ</code></td><td>Reads data from the file only</td><td>Kept</td></tr>
+<tr><td><code>WRITE</code></td><td>Writes data, starting at the beginning. Creates the file if it does not exist</td><td>Deleted</td></tr>
+<tr><td><code>APPEND</code></td><td>Adds new lines at the end of the file</td><td>Kept</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Opening in WRITE mode wipes the file. To add to a file, use APPEND. To change a line in the middle, read the old file, write every line to a new file (with the change), then replace the old one.</p></div>
+
+<h3 class="sub-title">The file statements</h3>
+<p>A text file is read and written one line at a time. A line is a string.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Statement</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>OPENFILE "Names.txt" FOR READ</code></td><td>Open for reading (or WRITE or APPEND)</td></tr>
+<tr><td><code>READFILE "Names.txt", Line</code></td><td>Read the next line into the string variable <code>Line</code></td></tr>
+<tr><td><code>WRITEFILE "Names.txt", Line</code></td><td>Write a line to the file</td></tr>
+<tr><td><code>EOF("Names.txt")</code></td><td>TRUE when there is no more to read</td></tr>
+<tr><td><code>CLOSEFILE "Names.txt"</code></td><td>Close the file</td></tr>
+</tbody></table></div>
+<p>The file name can be a string in quotes, or a variable holding the name (for example a parameter).</p>
+
+<h3 class="sub-title">Writing a file</h3>
+<pre class="code" data-lang="pseudocode"><code>OPENFILE "Scores.txt" FOR WRITE
+WRITEFILE "Scores.txt", "Ali"
+WRITEFILE "Scores.txt", "Bea"
+CLOSEFILE "Scores.txt"</code></pre>
+<p>To add lines later without losing these, open with <code>FOR APPEND</code>.</p>
+
+<h3 class="sub-title">Reading a file to the end</h3>
+<p>The pattern never changes: open, loop until the end of the file, read a line, use it, close.</p>
+<div class="derive" data-title="Output every line of a file">
+<div class="step"><p>Open the file for reading.</p><pre class="code" data-lang="pseudocode"><code>OPENFILE FileName FOR READ</code></pre></div>
+<div class="step"><p>Repeat until there is nothing more to read, and read inside the loop.</p><pre class="code" data-lang="pseudocode"><code>WHILE NOT EOF(FileName)
+    READFILE FileName, ThisLine
+    OUTPUT ThisLine
+ENDWHILE</code></pre></div>
+<div class="step"><p>Close the file.</p><pre class="code" data-lang="pseudocode"><code>CLOSEFILE FileName</code></pre><p class="why">The WHILE tests EOF before each read. If the file is empty the loop body never runs, so an empty file is safe.</p></div>
+</div>
+<div class="runner" data-lang="pseudocode" data-title="Write a file, then read it back"><pre>DECLARE Line : STRING
+OPENFILE "Scores.txt" FOR WRITE
+WRITEFILE "Scores.txt", "Ali,12"
+WRITEFILE "Scores.txt", "Bea,18"
+WRITEFILE "Scores.txt", "Cy,7"
+CLOSEFILE "Scores.txt"
+OPENFILE "Scores.txt" FOR READ
+WHILE NOT EOF("Scores.txt")
+    READFILE "Scores.txt", Line
+    OUTPUT Line
+ENDWHILE
+CLOSEFILE "Scores.txt"</pre></div>
+
+<h3 class="sub-title">Common file tasks</h3>
+<p><strong>Count the lines.</strong></p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE CountLines(FileName : STRING)
+    DECLARE Count : INTEGER
+    DECLARE ThisLine : STRING
+    Count ← 0
+    OPENFILE FileName FOR READ
+    WHILE NOT EOF(FileName)
+        READFILE FileName, ThisLine
+        Count ← Count + 1
+    ENDWHILE
+    CLOSEFILE FileName
+    OUTPUT "The file has ", Count, " lines"
+ENDPROCEDURE</code></pre>
+<p>The message is output once, after the loop.</p>
+
+<p><strong>Search for a line.</strong> Stop when it is found, and return a value that shows failure otherwise.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION FindLine(FileName : STRING, Wanted : STRING) RETURNS STRING
+    DECLARE ThisLine : STRING
+    DECLARE Result : STRING
+    Result ← ""
+    OPENFILE FileName FOR READ
+    WHILE NOT EOF(FileName) AND Result = ""
+        READFILE FileName, ThisLine
+        IF LEFT(ThisLine, LENGTH(Wanted)) = Wanted THEN
+            Result ← ThisLine
+        ENDIF
+    ENDWHILE
+    CLOSEFILE FileName
+    RETURN Result
+ENDFUNCTION</code></pre>
+
+<p><strong>Copy a file, changing it on the way.</strong> Open one file for READ and the other for WRITE (both closed at the end). Each line is read, tested, and written.</p>
+<pre class="code" data-lang="pseudocode"><code>OPENFILE "Old.txt" FOR READ
+OPENFILE "New.txt" FOR WRITE
+WHILE NOT EOF("Old.txt")
+    READFILE "Old.txt", ThisLine
+    IF ThisLine &lt;&gt; "" THEN
+        WRITEFILE "New.txt", ThisLine
+    ENDIF
+ENDWHILE
+CLOSEFILE "Old.txt"
+CLOSEFILE "New.txt"</code></pre>
+<p>This copy skips blank lines. To insert a new line in order, write the new line just before the first old line that comes after it, and only once.</p>
+
+<p><strong>Output the last lines.</strong> Keep the most recent lines in variables and shuffle them each time.</p>
+<pre class="code" data-lang="pseudocode"><code>OPENFILE FileName FOR READ
+WHILE NOT EOF(FileName)
+    LineX ← LineY
+    LineY ← LineZ
+    READFILE FileName, LineZ
+ENDWHILE
+CLOSEFILE FileName
+OUTPUT LineX
+OUTPUT LineY
+OUTPUT LineZ</code></pre>
+
+<h3 class="sub-title">Several items on one line</h3>
+<p>A record has several fields but a text file line is one string. Two ways to pack fields into the line:</p>
+<ul>
+<li><strong>A separator (delimiter):</strong> <code>Ali,12</code>. Choose a character that cannot appear in the data. It tells the program where one item ends, so extraction is simple.</li>
+<li><strong>Fixed length fields:</strong> every item uses the same number of characters, padded if needed. Wasteful, but easy to cut with <code>LEFT</code> and <code>MID</code>. A length prefix (the length written first) lets items vary in size.</li>
+</ul>
+<p>Using one line per record is more compact and needs fewer file operations. Storing each item on its own line is simpler to read back but needs more operations. Extracting from a packed line needs a more complex algorithm.</p>
+<pre class="code" data-lang="pseudocode"><code>// Line holds "Ali,12": find the comma, then cut
+Pos ← 1
+WHILE MID(Line, Pos, 1) &lt;&gt; ","
+    Pos ← Pos + 1
+ENDWHILE
+Name ← LEFT(Line, Pos - 1)
+Score ← STR_TO_NUM(MID(Line, Pos + 1, LENGTH(Line) - Pos))</code></pre>
+<p>Remember to convert numbers: everything read from a text file is a STRING. Use <code>STR_TO_NUM</code> to calculate and <code>NUM_TO_STR</code> to write a number.</p>
+<div class="callout ms"><p>"Explain why a special character is put between items on a line": it separates the items, makes extraction easier, and it does not occur in the data (max 2 marks). A message such as "****" sent after the last line signals the end of transmission so the receiver can stop waiting.</p></div>
+
+<div class="callout ms"><p>File algorithms of 6 to 15 marks share the marking points: parameters and return type, open the file in the correct mode, loop until EOF (or until found), READFILE inside the loop, the processing, close the file, then output or return after the loop. Choose READ for reading, APPEND for adding, and WRITE only when the old contents may go.</p></div>
+<div class="callout tip"><p>Missing or empty file: test EOF straight after opening. If there is nothing to read, create the file and start your data from its first value.</p></div>
+
+<div class="mcq"><p class="mcq-q">Why store scores in a file rather than only in an array?</p><div class="mcq-options"><button data-why="Arrays are not slower to read in this sense, and speed is not the point.">A file is quicker to read</button><button data-why="Arrays can hold plenty of data. The reason is the loss of RAM contents.">An array cannot hold many items</button><button data-correct>The data is kept after the program ends or the computer is switched off</button><button data-why="Both can be used with loops.">A file can be used with loops</button></div><p class="mcq-why">Arrays are in volatile RAM. A file is on non-volatile backing storage.</p></div>
+<div class="mcq"><p class="mcq-q">A program must add a new name to the end of a file without losing the existing names. Which mode?</p><div class="mcq-options"><button data-why="READ cannot write.">READ</button><button data-why="WRITE deletes the existing contents.">WRITE</button><button data-correct>APPEND</button><button data-why="There is no such mode.">UPDATE</button></div><p class="mcq-why">APPEND adds to the end and keeps the existing contents.</p></div>
+<div class="mcq"><p class="mcq-q">Which loop reads a whole file correctly?</p><div class="mcq-options"><button data-why="This reads before testing, and READFILE is outside the loop so it only reads once.">READFILE F, L, then WHILE NOT EOF(F) with no read inside</button><button data-correct>WHILE NOT EOF(F), then READFILE F, L inside the loop</button><button data-why="FOR needs a known count, and EOF is the proper test.">FOR 1 TO 100 with READFILE</button><button data-why="This never reads a line, so it would loop forever.">WHILE EOF(F), then OUTPUT L</button></div><p class="mcq-why">The test for the end comes before each read, and the read is in the loop.</p></div>
+<div class="mcq"><p class="mcq-q">Why put a separator such as a comma between items on a line?</p><div class="mcq-options"><button data-why="It does not make the file smaller.">To compress the file</button><button data-why="It does not encrypt anything.">To encrypt the data</button><button data-why="Not needed; the file mode controls that.">To stop the file being overwritten</button><button data-correct>So the items can be told apart and extracted, because it never appears in the data</button></div><p class="mcq-why">Without a separator the program cannot tell where one item ends.</p></div>
+
+<h2 class="section-title" id="sp-10-4"><span class="spec-badge"><small>Spec</small>10.4</span>Introduction to Abstract Data Types (ADT)</h2>
+
+<div class="callout spec"><ul>
+<li>Know that an ADT is a collection of data and a set of operations on that data.</li>
+<li>Know that a stack, a queue and a linked list are ADTs; describe their key features and justify one for a situation.</li>
+<li>Use a stack, queue and linked list to store data: add, edit and delete items.</li>
+<li>Describe how each can be implemented using arrays.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>An ADT is data plus the operations allowed on it. How it is stored is hidden.</li>
+<li>Stack: last in, first out (LIFO). Operations: push and pop. One end only.</li>
+<li>Queue: first in, first out (FIFO). Add at the rear, remove from the front.</li>
+<li>Linked list: nodes, each holding data and a pointer to the next. Insert and delete change pointers only.</li>
+<li>All three can be built from arrays plus pointer variables.</li>
+<li>Check for full before adding and empty before removing.</li>
+</ul>
+
+<h3 class="sub-title">What an ADT is</h3>
+<p>An <strong>abstract data type (ADT)</strong> is a collection of data together with a set of operations that can be done on that data. It is "abstract" because the user needs only the operations, not how the data is stored. A stack can be built from an array today and from a linked list tomorrow, and the same operations still work.</p>
+<p>Arrays, stacks, queues, linked lists, binary trees and graphs are all examples. This section covers the stack, the queue and the linked list.</p>
+<div class="callout ms"><p>"Identify two ADTs other than array" gets the mark for any two of: stack, queue, linked list, binary tree, graph.</p></div>
+
+<h3 class="sub-title">Stack</h3>
+<p>A <strong>stack</strong> is a last in, first out (<strong>LIFO</strong>) structure. Items are added and removed at one end only, the <strong>top</strong>. Think of a pile of plates.</p>
+<ul>
+<li><strong>Push:</strong> add an item to the top.</li>
+<li><strong>Pop:</strong> remove and return the item at the top.</li>
+<li>A <strong>stack pointer</strong> (top of stack) holds the position of the top item.</li>
+<li>A stack is <strong>full</strong> when the pointer is at the last location, and <strong>empty</strong> when it is at its starting value.</li>
+</ul>
+<p>Uses: undo, the call stack that remembers where to return after a procedure call, recursion, interrupt handling, reversing data, and checking brackets.</p>
+
+<h3 class="sub-title">Queue</h3>
+<p>A <strong>queue</strong> is a first in, first out (<strong>FIFO</strong>) structure. Items join at the <strong>rear</strong> (tail) and leave from the <strong>front</strong> (head).</p>
+<ul>
+<li><strong>Enqueue:</strong> add an item at the rear.</li>
+<li><strong>Dequeue:</strong> remove and return the item at the front.</li>
+<li>A front pointer and a rear pointer track the two ends.</li>
+</ul>
+<p>Uses: print jobs (printed in the order received; with a stack the first job would wait for all later ones), keyboard buffers, and waiting lists.</p>
+
+<h3 class="sub-title">Linked list</h3>
+<p>A <strong>linked list</strong> is a list of <strong>nodes</strong>. Each node holds a data item and a <strong>pointer</strong> to the next node. A <strong>start pointer</strong> gives the first node. The last node has a <strong>null pointer</strong> (often 0 or -1) meaning "no next node". The nodes need not be next to each other in memory.</p>
+<ul>
+<li><strong>Add (insert):</strong> take a free node, store the data, and change pointers so that the previous node points to it and it points to the next one. No data is moved.</li>
+<li><strong>Delete:</strong> change the pointer of the previous node to skip the deleted node.</li>
+<li><strong>Edit:</strong> search along the pointers to the node, then overwrite its data.</li>
+</ul>
+<p>Compared with an array, a linked list is easier to insert into and delete from, because only pointers change and nothing shifts. But it needs extra storage for the pointers, and it is harder to program. It can only be searched from the start.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Stack</th><th>Queue</th><th>Linked list</th></tr></thead>
+<tbody>
+<tr><td>Order</td><td>LIFO</td><td>FIFO</td><td>Follows pointers; can keep items in order</td></tr>
+<tr><td>Add</td><td>Push at top</td><td>Enqueue at rear</td><td>Insert anywhere by changing pointers</td></tr>
+<tr><td>Remove</td><td>Pop from top</td><td>Dequeue from front</td><td>Delete anywhere by changing a pointer</td></tr>
+<tr><td>Pointers</td><td>Top</td><td>Front and rear</td><td>Start, null, free list</td></tr>
+<tr><td>Good for</td><td>Undo, recursion, subroutine calls</td><td>Print jobs, buffers</td><td>Ordered data with frequent insert and delete</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>To "identify another ADT and describe its features": name it (1), then features: queue has front and back pointers and FIFO; linked list has nodes with data and pointers, a null pointer at the end, and a free list. For "advantages and disadvantages of a linked list over an array": only pointers change so insert and delete are easier; but extra storage for pointers and it is more complex.</p></div>
+
+<h3 class="sub-title">Implementing a stack with an array</h3>
+<p>Use a 1D array for the items and an integer for the top pointer. Start with the pointer at 0 (empty).</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 230" role="img" aria-label="A stack stored in an array with a top of stack pointer">
+<defs><marker id="arr-10-4-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-bold" x="120" y="30" text-anchor="middle">Stack[1:5]</text>
+<rect class="dg-box" x="70" y="40" width="100" height="30"/>
+<rect class="dg-box" x="70" y="70" width="100" height="30"/>
+<rect class="dg-box" x="70" y="100" width="100" height="30"/>
+<rect class="dg-fill" x="70" y="130" width="100" height="30"/>
+<rect class="dg-fill" x="70" y="160" width="100" height="30"/>
+<text class="dg-small" x="55" y="60" text-anchor="end">5</text>
+<text class="dg-small" x="55" y="90" text-anchor="end">4</text>
+<text class="dg-small" x="55" y="120" text-anchor="end">3</text>
+<text class="dg-small" x="55" y="150" text-anchor="end">2</text>
+<text class="dg-small" x="55" y="180" text-anchor="end">1</text>
+<text class="dg-text" x="120" y="150" text-anchor="middle">"B"</text>
+<text class="dg-text" x="120" y="180" text-anchor="middle">"A"</text>
+<text class="dg-small" x="120" y="86" text-anchor="middle">empty</text>
+<line class="dg-line" x1="330" y1="145" x2="176" y2="145" marker-end="url(#arr-10-4-a)"/>
+<text class="dg-text" x="340" y="150" text-anchor="start">TopOfStack = 2</text>
+<text class="dg-small" x="340" y="190" text-anchor="start">push "C": TopOfStack becomes 3, Stack[3] ← "C"</text>
+<text class="dg-small" x="340" y="212" text-anchor="start">pop: return Stack[2], TopOfStack becomes 1</text>
+</svg>
+<figcaption>After pushing A then B. The pointer shows the top; items above it are not in use.</figcaption></figure>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Stack : ARRAY[1:5] OF STRING
+DECLARE TopOfStack : INTEGER
+TopOfStack ← 0
+
+FUNCTION Push(Item : STRING) RETURNS BOOLEAN
+    IF TopOfStack = 5 THEN
+        RETURN FALSE           // stack full
+    ENDIF
+    TopOfStack ← TopOfStack + 1
+    Stack[TopOfStack] ← Item
+    RETURN TRUE
+ENDFUNCTION
+
+FUNCTION Pop() RETURNS STRING
+    DECLARE Item : STRING
+    IF TopOfStack = 0 THEN
+        RETURN ""              // stack empty
+    ENDIF
+    Item ← Stack[TopOfStack]
+    TopOfStack ← TopOfStack - 1
+    RETURN Item
+ENDFUNCTION</code></pre>
+<div class="callout ms"><p>The marks for push: check full and return failure; increment the pointer; store the item at the pointer; return success. For pop: check empty; read the top item; decrement the pointer; return the item. Unused elements need no initialising: they cannot be popped and are overwritten by the first push. A popped item stays in the array but is no longer part of the stack.</p></div>
+<div class="derive" data-title="Stack trace: PUSH 7, PUSH 9, POP, PUSH 4">
+<div class="step"><p>Start: TopOfStack = 0, empty.</p></div>
+<div class="step"><p>PUSH 7: TopOfStack = 1, Stack[1] = 7. PUSH 9: TopOfStack = 2, Stack[2] = 9.</p></div>
+<div class="step"><p>POP: returns Stack[2] = 9, TopOfStack = 1. The 9 is still in the array but is ignored.</p></div>
+<div class="step"><p>PUSH 4: TopOfStack = 2, Stack[2] = 4 (overwrites the 9). The stack holds 7 at the bottom and 4 at the top.</p><p class="why">The last item in (4) will be the first out.</p></div>
+</div>
+<p>To reverse items, pop each one from the stack and enqueue it; then dequeue each and push it back. The stack order is reversed. Update the stack and queue pointers at every step.</p>
+
+<h3 class="sub-title">Implementing a queue with an array</h3>
+<p>Use an array, a <strong>front</strong> (head) pointer, a <strong>rear</strong> (tail) pointer, and often a count of items.</p>
+<ul>
+<li><strong>Linear queue:</strong> rear moves up each enqueue and front moves up each dequeue. Space at the start is wasted, and it is full when rear reaches the last location.</li>
+<li><strong>Circular queue:</strong> when a pointer passes the last location it wraps round to the first. Space freed by dequeues is reused.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="A circular queue in an array of 8 with front and rear pointers">
+<defs><marker id="arr-10-4-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="60" y="70" width="70" height="40"/>
+<rect class="dg-box" x="130" y="70" width="70" height="40"/>
+<rect class="dg-fill" x="200" y="70" width="70" height="40"/>
+<rect class="dg-fill" x="270" y="70" width="70" height="40"/>
+<rect class="dg-fill" x="340" y="70" width="70" height="40"/>
+<rect class="dg-fill" x="410" y="70" width="70" height="40"/>
+<rect class="dg-box" x="480" y="70" width="70" height="40"/>
+<rect class="dg-box" x="550" y="70" width="70" height="40"/>
+<text class="dg-text" x="235" y="96" text-anchor="middle">D3</text>
+<text class="dg-text" x="305" y="96" text-anchor="middle">D4</text>
+<text class="dg-text" x="375" y="96" text-anchor="middle">D1</text>
+<text class="dg-text" x="445" y="96" text-anchor="middle">D2</text>
+<text class="dg-small" x="95" y="125" text-anchor="middle">1</text>
+<text class="dg-small" x="165" y="125" text-anchor="middle">2</text>
+<text class="dg-small" x="235" y="125" text-anchor="middle">3</text>
+<text class="dg-small" x="305" y="125" text-anchor="middle">4</text>
+<text class="dg-small" x="375" y="125" text-anchor="middle">5</text>
+<text class="dg-small" x="445" y="125" text-anchor="middle">6</text>
+<text class="dg-small" x="515" y="125" text-anchor="middle">7</text>
+<text class="dg-small" x="585" y="125" text-anchor="middle">8</text>
+<line class="dg-line" x1="235" y1="45" x2="235" y2="66" marker-end="url(#arr-10-4-b)"/>
+<text class="dg-text" x="235" y="38" text-anchor="middle">Front</text>
+<line class="dg-line" x1="445" y1="45" x2="445" y2="66" marker-end="url(#arr-10-4-b)"/>
+<text class="dg-text" x="445" y="38" text-anchor="middle">Rear</text>
+<text class="dg-small" x="360" y="170" text-anchor="middle">NumItems = 4. Next enqueue goes to 7; after 8 the rear wraps to 1.</text>
+</svg>
+<figcaption>Circular queue of 8 locations. Four items are in use.</figcaption></figure>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Queue : ARRAY[1:8] OF INTEGER
+DECLARE Front, Rear, NumItems : INTEGER
+Front ← 1
+Rear ← 0
+NumItems ← 0
+
+FUNCTION Enqueue(Item : INTEGER) RETURNS BOOLEAN
+    IF NumItems = 8 THEN
+        RETURN FALSE            // queue full
+    ENDIF
+    Rear ← Rear + 1
+    IF Rear = 9 THEN
+        Rear ← 1                // wrap round
+    ENDIF
+    Queue[Rear] ← Item
+    NumItems ← NumItems + 1
+    RETURN TRUE
+ENDFUNCTION
+
+FUNCTION Dequeue() RETURNS INTEGER
+    DECLARE Item : INTEGER
+    IF NumItems = 0 THEN
+        RETURN -1               // queue empty
+    ENDIF
+    Item ← Queue[Front]
+    Front ← Front + 1
+    IF Front = 9 THEN
+        Front ← 1
+    ENDIF
+    NumItems ← NumItems - 1
+    RETURN Item
+ENDFUNCTION</code></pre>
+<div class="callout ms"><p>Enqueue marks: check not full; move the end pointer (wrapping to the start after the last location); store the item; update the count. In a linear queue with head and tail starting at -1, the first item sets head to 0. For dequeue, check not empty first.</p></div>
+<div class="cs-widget" data-widget="adt"></div>
+
+<h3 class="sub-title">Implementing a linked list with arrays</h3>
+<p>Use two parallel arrays: <code>Data</code> holds the items, <code>Pointer</code> holds the index of the next node. Variables <code>StartPointer</code> (first node) and <code>FreePointer</code> (first unused node) complete it. The null pointer is a value that is not a valid index, such as 0 (when indexes begin at 1) or -1.</p>
+<p>At the start, the list is empty: StartPointer is null, and every node is on the <strong>free list</strong>, with FreePointer at the first node. Each node's pointer leads to the next free node, and the last is null.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="A linked list of four items held in Data and Pointer arrays">
+<defs><marker id="arr-10-4-c" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-bold" x="110" y="24" text-anchor="middle">Data</text>
+<text class="dg-bold" x="210" y="24" text-anchor="middle">Pointer</text>
+<rect class="dg-box" x="60" y="34" width="100" height="30"/><rect class="dg-box" x="160" y="34" width="100" height="30"/>
+<rect class="dg-box" x="60" y="64" width="100" height="30"/><rect class="dg-box" x="160" y="64" width="100" height="30"/>
+<rect class="dg-box" x="60" y="94" width="100" height="30"/><rect class="dg-box" x="160" y="94" width="100" height="30"/>
+<rect class="dg-box" x="60" y="124" width="100" height="30"/><rect class="dg-box" x="160" y="124" width="100" height="30"/>
+<rect class="dg-box" x="60" y="154" width="100" height="30"/><rect class="dg-box" x="160" y="154" width="100" height="30"/>
+<text class="dg-small" x="45" y="54" text-anchor="end">1</text>
+<text class="dg-small" x="45" y="84" text-anchor="end">2</text>
+<text class="dg-small" x="45" y="114" text-anchor="end">3</text>
+<text class="dg-small" x="45" y="144" text-anchor="end">4</text>
+<text class="dg-small" x="45" y="174" text-anchor="end">5</text>
+<text class="dg-text" x="110" y="54" text-anchor="middle">Mars</text><text class="dg-text" x="210" y="54" text-anchor="middle">0</text>
+<text class="dg-text" x="110" y="84" text-anchor="middle">Earth</text><text class="dg-text" x="210" y="84" text-anchor="middle">4</text>
+<text class="dg-text" x="110" y="114" text-anchor="middle">-</text><text class="dg-text" x="210" y="114" text-anchor="middle">0</text>
+<text class="dg-text" x="110" y="144" text-anchor="middle">Jupiter</text><text class="dg-text" x="210" y="144" text-anchor="middle">1</text>
+<text class="dg-text" x="110" y="174" text-anchor="middle">-</text><text class="dg-text" x="210" y="174" text-anchor="middle">3</text>
+<text class="dg-text" x="340" y="60" text-anchor="start">StartPointer = 2</text>
+<text class="dg-text" x="340" y="90" text-anchor="start">FreePointer = 5</text>
+<text class="dg-small" x="340" y="125" text-anchor="start">List: Earth (2) to Jupiter (4) to Mars (1) to null (0)</text>
+<text class="dg-small" x="340" y="148" text-anchor="start">Free list: node 5 to node 3 to null</text>
+<text class="dg-small" x="340" y="171" text-anchor="start">Null pointer = 0, since 0 is not a valid index</text>
+</svg>
+<figcaption>The list is in alphabetical order, although the nodes are not in order in the arrays.</figcaption></figure>
+<p>Follow the list by starting at StartPointer and following each Pointer until you reach null. Here: 2 (Earth), then 4 (Jupiter), then 1 (Mars), then 0 (stop).</p>
+
+<div class="derive" data-title="Insert Neptune (alphabetical) into the list above">
+<div class="step"><p>Take the free node: <code>New ← FreePointer</code> is 5. Move the free pointer on: <code>FreePointer ← Pointer[5]</code>, which is 3.</p></div>
+<div class="step"><p>Store the data: <code>Data[5] ← "Neptune"</code>.</p></div>
+<div class="step"><p>Find the place: Neptune comes after Mars (node 1) and before nothing. The previous node is 1.</p></div>
+<div class="step"><p>Set the new node's pointer to what the previous node pointed to: <code>Pointer[5] ← Pointer[1]</code>, which is 0. Then point the previous node at the new one: <code>Pointer[1] ← 5</code>.</p><p class="why">Do the new node's pointer first. If you changed Pointer[1] first you would lose the rest of the list.</p></div>
+</div>
+<div class="derive" data-title="Delete Jupiter from the list above">
+<div class="step"><p>Find Jupiter (node 4) and the node before it, Earth (node 2).</p></div>
+<div class="step"><p>Skip it: <code>Pointer[2] ← Pointer[4]</code>, which is 1.</p></div>
+<div class="step"><p>Return node 4 to the free list: <code>Pointer[4] ← FreePointer</code>, then <code>FreePointer ← 4</code>.</p><p class="why">No data is moved. Only pointers change. If the deleted node is the first, set StartPointer to its pointer instead.</p></div>
+</div>
+<p>Searching follows the pointers until the item is found or the null pointer is reached.</p>
+<pre class="code" data-lang="pseudocode"><code>Found ← FALSE
+Current ← StartPointer
+WHILE Current &lt;&gt; 0 AND Found = FALSE
+    IF Data[Current] = SearchName THEN
+        Found ← TRUE
+    ELSE
+        Current ← Pointer[Current]
+    ENDIF
+ENDWHILE
+IF Found THEN
+    OUTPUT SearchName, " found at node ", Current
+ELSE
+    OUTPUT SearchName, " not found"
+ENDIF</code></pre>
+<p>Editing: search for the node as above, then assign <code>Data[Current] ← NewValue</code>. If the order matters, delete the old node and insert the new value in the right place.</p>
+<div class="callout ms"><p>"Explain how a linked list can be implemented": two parallel arrays (data and pointers) or an array of records; a start pointer; a null pointer value; a free list pointer; routines to add, delete and search. A null pointer of 0 is used because 0 is not a valid array index. A stack with an array: a 1D array sized to the stack, a stack pointer used as the index and initialised to empty, push and pop each with a full or empty check.</p></div>
+<div class="callout tip"><p>Trace questions: write the arrays and pointers in a table and change one value per step. Keep StartPointer, FreePointer and each Pointer value up to date after every operation.</p></div>
+
+<h3 class="sub-title">Choosing an ADT</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Situation</th><th>ADT</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Print jobs sent to one printer</td><td>Queue</td><td>Jobs print in the order received (FIFO)</td></tr>
+<tr><td>Undo button in an editor</td><td>Stack</td><td>The most recent action is undone first (LIFO)</td></tr>
+<tr><td>Return addresses for procedure calls</td><td>Stack</td><td>The last call to start is the first to finish</td></tr>
+<tr><td>Names kept in alphabetical order with frequent additions and removals</td><td>Linked list</td><td>Insert and delete only change pointers</td></tr>
+</tbody></table></div>
+
+<div class="mcq"><p class="mcq-q">Items A, B, C are pushed onto a stack in that order, then one POP is done. Which item is returned?</p><div class="mcq-options"><button data-why="A is at the bottom. A stack returns the most recent item.">A</button><button data-why="B is the second item pushed; it is the next item to come out.">B</button><button data-correct>C</button><button data-why="Nothing is lost; a POP returns the top item.">Nothing: the stack is empty</button></div><p class="mcq-why">A stack is last in, first out. C went in last, so it comes out first.</p></div>
+<div class="mcq"><p class="mcq-q">Which ADT is best for print jobs?</p><div class="mcq-options"><button data-correct>Queue</button><button data-why="A stack would print the newest job first, and the first job would wait for all later ones.">Stack</button><button data-why="A linked list could do it, but is not needed; the first-come order is the key feature.">Binary tree</button><button data-why="An ADT is a type of structure, not a single value.">Integer</button></div><p class="mcq-why">A queue is first in, first out, so jobs print in the order they were received.</p></div>
+<div class="mcq"><p class="mcq-q">Why is inserting into a linked list easier than into an array?</p><div class="mcq-options"><button data-why="It still needs storage for the pointers; it uses more, not less.">It uses less memory</button><button data-correct>Only pointers change; no other items need to move</button><button data-why="A linked list can only be searched from the start.">It can be searched faster</button><button data-why="The size of an array-based list is still limited.">It has no size limit</button></div><p class="mcq-why">An array must shift items to make a gap. A linked list changes the pointer of one node and sets that of the new node.</p></div>
+<div class="mcq"><p class="mcq-q">In an array-based circular queue of 8 locations, the rear is at location 8 and an item is enqueued (the queue is not full). Where does the rear go?</p><div class="mcq-options"><button data-why="Location 9 does not exist.">9</button><button data-why="That would put the item in the wrong place.">0</button><button data-correct>1</button><button data-why="The rear moves; it does not stay.">8</button></div><p class="mcq-why">A circular queue wraps round to the first location after the last.</p></div>
+<div class="mcq"><p class="mcq-q">What is an abstract data type?</p><div class="mcq-options"><button data-why="That describes a variable's data type, not an ADT.">A variable that can hold any value</button><button data-why="That describes a program, not an ADT.">A program with no data</button><button data-correct>A collection of data and the operations that can be done on it</button><button data-why="Hardware is not an ADT.">A part of backing storage</button></div><p class="mcq-why">The user needs the operations only, not how the data is stored.</p></div>
+</div>
+</main>
+</body>
+</html>

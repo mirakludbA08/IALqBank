@@ -12,13 +12,14 @@
   'use strict';
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const SUBJECTS = ['physics', 'chemistry', 'biology', 'maths', 'it'];
+  const SUBJECTS = ['physics', 'chemistry', 'biology', 'maths', 'it', 'cs'];
   const SEAL = {
     physics: 'IAL PREP · PHYSICS · UNITS 1 TO 6 · WPH11 TO WPH16 · ',
     chemistry: 'IAL PREP · CHEMISTRY · UNITS 1 TO 6 · WCH11 TO WCH16 · ',
     biology: 'IAL PREP · BIOLOGY · UNITS 1 TO 6 · WBI11 TO WBI16 · ',
     maths: 'IAL PREP · MATHS · PURE, MECHANICS, STATISTICS, DECISION · ',
     it: 'IAL PREP · INFORMATION TECHNOLOGY · UNITS 1 TO 4 · WIT11 TO WIT14 · ',
+    cs: 'IAL PREP · COMPUTER SCIENCE · CAMBRIDGE 9618 · PAPERS 1 TO 4 · ',
     home: 'IAL PREP · EDEXCEL INTERNATIONAL AS AND A LEVEL · '
   };
   const ICON = {
@@ -171,6 +172,11 @@
       return '<path d="M300,620H700M340,700V300" stroke-width="2.5"/>' +
         '<path d="' + pts((x) => [x, 620 - 0.0042 * Math.pow(x - 340, 2) * 1.15], 340, 650, 80) + '"/>' +
         '<path d="M420,640L680,370" stroke-width="3"/><circle cx="560" cy="511" r="9" fill="currentColor" stroke="none"/>';
+    }
+    if (s === 'cs') {
+      // A chip with its pins.
+      return '<rect x="390" y="390" width="220" height="220"/>' +
+        '<path d="M445,390V325M500,390V325M555,390V325M445,610V675M500,610V675M555,610V675M390,445H325M390,500H325M390,555H325M610,445H675M610,500H675M610,555H675"/>';
     }
     if (s === 'it') {
       // Code brackets with a slash between them.

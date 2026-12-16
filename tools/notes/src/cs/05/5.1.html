@@ -1,0 +1,126 @@
+<h2 class="section-title" id="sp-5-1"><span class="spec-badge"><small>Spec</small>5.1</span>Operating systems</h2>
+
+<div class="callout spec"><ul>
+<li>Explain why a computer needs an operating system.</li>
+<li>Explain the key tasks the OS manages: memory, files, security, hardware (input, output, peripherals) and processes.</li>
+<li>Know why utility software comes with an OS: disk formatter, virus checker, defragmenter, disk contents analysis and repair, file compression, back-up.</li>
+<li>Understand program libraries, and the benefits of library files, including Dynamic Link Library (DLL) files.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>The <strong>operating system (OS)</strong> hides the hardware, gives the user an interface and provides a platform for other software to run.</li>
+<li>The five key management tasks are memory, file, security, hardware (device) and process management.</li>
+<li><strong>Utility software</strong> helps set up, maintain, analyse and optimise the computer. It is not part of the core OS, but it usually comes with it.</li>
+<li>A <strong>program library</strong> holds pre-written, tested routines that a programmer calls instead of writing them again.</li>
+<li>A <strong>DLL</strong> is a library file kept separate from the program and loaded when needed. Several programs can share it.</li>
+</ul>
+
+<h3 class="sub-title">Why a computer needs an operating system</h3>
+<p class="explanation">Without an OS, every program would have to control the hardware directly. That is slow to write and very hard to get right. The OS sits between the hardware and the user and between the hardware and the programs.</p>
+<ul>
+<li>It <strong>hides the complexity of the hardware</strong>. A program asks to save a file and does not need to know how the disk works.</li>
+<li>It provides a <strong>platform</strong> on which application software runs.</li>
+<li>It provides a <strong>user interface</strong> (a GUI or a command line interface, CLI) so people can use the computer.</li>
+<li>It manages the computer's resources and lets several programs share them.</li>
+</ul>
+<div class="callout ms"><p>For "state one purpose of the OS" the marks are for: hiding hardware complexity, providing a platform for software, or providing a user interface. For "describe the purpose" (5 marks) name each task (user interface, memory, file, I/O and peripheral, process management) and add an explanation to each.</p></div>
+
+<h3 class="sub-title">Memory management</h3>
+<p class="explanation">The OS decides what is held in main memory (RAM) and where.</p>
+<ul>
+<li>It <strong>allocates RAM in blocks</strong> to programs as they need it (dynamic allocation), and takes the blocks back when a program has finished.</li>
+<li>It makes sure programs <strong>do not overwrite each other</strong>.</li>
+<li>It lets several programs be in memory at once, so <strong>multi-tasking</strong> is possible.</li>
+<li>When RAM is too small, it uses <strong>virtual memory</strong>. Parts of programs are swapped between RAM and the disk. Memory is divided into <strong>pages</strong> (equal size) or <strong>segments</strong> (different sizes).</li>
+</ul>
+
+<h3 class="sub-title">File management</h3>
+<ul>
+<li>It divides storage into <strong>allocation units</strong> and gives space to files.</li>
+<li>It keeps <strong>directory (folder) structures</strong> so files can be found, and a file system such as FAT or NTFS.</li>
+<li>It controls <strong>file names</strong> and <strong>access rights</strong> (who may read, write or share a file).</li>
+<li>It carries out <strong>file operations</strong>: open, close, read, write, copy, move, delete, rename.</li>
+</ul>
+
+<h3 class="sub-title">Security management</h3>
+<ul>
+<li>It <strong>validates users</strong> with a user name and password (or other methods) and gives each user the right level of access.</li>
+<li>It protects files and data from unauthorised access, and stops one process interfering with another.</li>
+<li>It can include firewall and anti-malware support, and keeps records (logs) of use.</li>
+</ul>
+
+<h3 class="sub-title">Hardware management (input, output and peripherals)</h3>
+<p class="explanation">A <strong>device driver</strong> is a small program that lets the OS talk to one particular device. The OS manages peripherals as follows.</p>
+<ul>
+<li>It installs and uses <strong>device drivers</strong> so new devices can be connected.</li>
+<li>It <strong>sends data to and receives data from</strong> devices, and sends control signals.</li>
+<li>It uses <strong>buffers</strong> and queues to cope with devices that work at different speeds (for example a fast CPU and a slow printer).</li>
+<li>It handles <strong>interrupts</strong> from devices, for example a key press or a printer that is out of paper.</li>
+<li>It allocates devices to processes and keeps track of device status.</li>
+</ul>
+<div class="callout warn"><p>The OS also does error detection and recovery (interrupts, run-time errors, hardware faults, restore points). Mark schemes accept it as "another key task", but "device management" and "error management" were not accepted as answers when the question asked for tasks other than those.</p></div>
+
+<h3 class="sub-title">Process management</h3>
+<p class="explanation">A <strong>process</strong> is a program that is being run. The CPU can run only one instruction at a time, so the OS shares the processor between processes.</p>
+<ul>
+<li><strong>Scheduling</strong>: decides which process runs next, using a queue and priorities.</li>
+<li><strong>Multi-tasking</strong>: processes are paused and switched quickly, so they appear to run at once.</li>
+<li>It gives each process <strong>fair access</strong> to the processor and other resources.</li>
+<li>It handles <strong>interrupts</strong> that need the processor's attention.</li>
+<li>It allocates resources (memory, devices) and lets processes <strong>share data</strong> while <strong>preventing interference</strong>.</li>
+</ul>
+<div class="callout ms"><p>For "explain how memory management and process management support multi-tasking": memory management holds several programs in RAM without overwriting and decides what is in RAM. Process management pauses and switches processes, schedules the next one and shares the processor.</p></div>
+
+<h3 class="sub-title">Utility software</h3>
+<p class="explanation"><strong>Utility software</strong> helps to set up, configure, analyse, optimise and maintain the computer. It is needed because the OS alone does not keep disks tidy, safe and free of malware.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Utility</th><th>What it does and why it is needed</th></tr></thead>
+<tbody>
+<tr><td>Disk formatter</td><td>Prepares a disk for use. It creates the file system and allocation table, divides the disk into tracks and sectors, and can check for errors. A new disk needs it before files can be stored.</td></tr>
+<tr><td>Virus checker</td><td>Scans files for malware, then quarantines or deletes it. It runs on a schedule and needs its virus definitions updated.</td></tr>
+<tr><td>Defragmentation software</td><td>Over time a file is split into pieces in different places (fragmented). Defragmentation rearranges them so each file is in contiguous sectors. Access is faster because the read head moves less.</td></tr>
+<tr><td>Disk contents analysis and disk repair</td><td>Analysis shows what uses the space and finds errors. Repair checks for errors and bad sectors, fixes them, may recover data or rebuild a directory, and marks bad sectors so they are not used again.</td></tr>
+<tr><td>File compression</td><td>Makes files smaller. This saves storage space and makes files faster to download or send.</td></tr>
+<tr><td>Back-up software</td><td>Copies files to another place, often automatically at regular intervals, so lost or damaged data can be restored. Copies can be kept off site.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Typical matching and "explain why" questions: formatter initialises a disk; defragmenter makes files contiguous for faster access; back-up copies data for recovery; disk repair finds bad sectors so they are no longer used; analysis finds errors and repair fixes them. Give the utility (1 mark) and its function and benefit (2 marks).</p></div>
+
+<h3 class="sub-title">Program libraries</h3>
+<p class="explanation">A <strong>program library</strong> is a collection of pre-written, tested routines (subroutines) that can be used by other programs. The programmer imports or references the library and calls its routines in their own program. Software under development is often built from existing library code, for example maths, graphics or sorting routines.</p>
+<p>Benefits to the developer:</p>
+<ul>
+<li>It <strong>saves development time</strong>, because the code is already written.</li>
+<li>The code is <strong>already tested</strong>, so it is more reliable and needs less testing.</li>
+<li>It gives access to <strong>complex routines</strong> that the programmer could not easily write.</li>
+<li>It uses the <strong>expertise of others</strong>, and routines can be reused by a whole team.</li>
+<li>The program is shorter and <strong>easier to read</strong>.</li>
+</ul>
+
+<h3 class="sub-title">Dynamic Link Library (DLL) files</h3>
+<p class="explanation">A <strong>DLL file</strong> is a library of compiled code that is kept separate from the program. It is loaded into memory <strong>when the program runs</strong> and needs it, and it can be shared by several programs.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefit of a DLL</th><th>Explanation</th></tr></thead>
+<tbody>
+<tr><td>Less memory</td><td>It is loaded only when needed, and one copy can serve several programs.</td></tr>
+<tr><td>Smaller executable file</td><td>The library code is not copied into the program.</td></tr>
+<tr><td>No recompiling</td><td>If the DLL is updated, the main program does not need to be recompiled.</td></tr>
+<tr><td>Independent maintenance</td><td>The DLL is updated separately, and every program that uses it gets the update.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>A DLL has a drawback. If the DLL file is missing, corrupted or changed outside the program, the program may fail to run. A question about a game asked for this as a reason not to use DLLs.</p></div>
+<div class="callout tip"><p>Always add an expansion to a benefit. "Saves time" earns the mark only if you also say that the code is already written and tested.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which task is carried out by defragmentation software?</p><div class="mcq-options"><button data-why="That is back-up software.">Copying files so they can be restored</button><button data-correct>Rearranging the parts of files so each file is stored together</button><button data-why="That is a virus checker.">Scanning files for malware</button><button data-why="That is a disk formatter.">Creating the file system on a new disk</button></div><p class="mcq-why">Making files contiguous means the read head moves less, so access is faster.</p></div>
+<div class="mcq"><p class="mcq-q">A printer is slower than the CPU. Which part of hardware management copes with this?</p><div class="mcq-options"><button data-why="Drivers let the OS talk to the device but do not cope with the speed difference.">Device driver</button><button data-why="Virtual memory deals with RAM, not device speeds.">Virtual memory</button><button data-correct>Buffer</button><button data-why="Access rights decide who may use files, not how fast data flows.">Access rights</button></div><p class="mcq-why">A buffer holds data temporarily so the CPU can carry on while the slow device catches up.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a benefit of using a DLL file?</p><div class="mcq-options"><button data-why="A missing DLL can stop the program, so it is not guaranteed.">The program can never fail</button><button data-why="The library code is not in the executable, so it is smaller, not larger.">The executable file is larger</button><button data-why="This is the opposite of the truth. A DLL update does not need the program to be recompiled.">The program must be recompiled after every DLL update</button><button data-correct>The DLL can be updated without recompiling the program</button></div><p class="mcq-why">The DLL is separate, so it can be replaced and every program that uses it gets the update.</p></div>
+<div class="mcq"><p class="mcq-q">Which OS task makes sure several programs in RAM do not overwrite each other?</p><div class="mcq-options"><button data-correct>Memory management</button><button data-why="File management deals with storage on disk.">File management</button><button data-why="Security management validates users and controls access.">Security management</button><button data-why="Hardware management handles devices and drivers.">Hardware management</button></div><p class="mcq-why">Memory management allocates separate blocks of RAM to each program.</p></div>
+
+<!-- coverage: "explain why a computer system requires an OS" -> Why a computer needs an operating system (h3) -->
+<!-- coverage: "key management tasks: memory management" -> Memory management (h3) -->
+<!-- coverage: "file management" -> File management (h3) -->
+<!-- coverage: "security management" -> Security management (h3) -->
+<!-- coverage: "hardware management (input/output/peripherals)" -> Hardware management (h3) -->
+<!-- coverage: "process management" -> Process management (h3) -->
+<!-- coverage: "utility software: disk formatter, virus checker, defragmentation, disk contents analysis/repair, file compression, back-up" -> Utility software (h3, table) -->
+<!-- coverage: "program libraries, software built from existing library code" -> Program libraries (h3) -->
+<!-- coverage: "benefits of library files including DLL" -> Program libraries and Dynamic Link Library (DLL) files (h3) -->

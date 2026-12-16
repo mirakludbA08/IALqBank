@@ -1,0 +1,123 @@
+<h2 class="section-title" id="sp-16-3"><span class="spec-badge"><small>Spec</small>16.3</span>Internet of Things</h2>
+
+<div class="callout spec"><ul>
+<li>Explain the concept of the Internet of Things (IoT).</li>
+<li>Explain its impact on individuals, organisations and data.</li>
+<li>Describe the infrastructure that makes it work: sensors, networks, embedded systems and storage.</li>
+<li>Describe some IoT security issues.</li>
+<li>Produce high-level designs for IoT systems.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>The <strong>Internet of Things</strong> is a network of connected devices that sense, share data and act, often with no human involved.</li>
+<li>The four parts of the infrastructure are sensors, networks, embedded systems and storage.</li>
+<li>IoT brings convenience and efficiency, but also privacy and security risks.</li>
+<li>Many IoT devices have weak security: default passwords, slow updates, exposed networks.</li>
+<li>A high-level design is a labelled block diagram with arrows showing which way data flows.</li>
+</ul>
+
+<h3 class="sub-title">The concept of the IoT</h3>
+<p class="explanation">The <strong>Internet of Things</strong> (IoT) is a network of interconnected physical devices, such as sensors and appliances, that collect and share data. They can act on that data by themselves, or be controlled remotely over the internet or a local network.</p>
+<div class="callout example"><p>A smart oven, a car, a farm moisture sensor, a theme park wristband and a front-door lock can all be IoT devices.</p></div>
+<div class="callout ms"><p>For "describe the Internet of Things" (2 marks): a network of interconnected sensors or devices, plus acting autonomously and sharing data, or being remotely controlled.</p></div>
+
+<h3 class="sub-title">Impact on individuals</h3>
+<ul>
+<li><strong>Positive</strong>: convenience (home heating, lighting, locks controlled from a phone); health tracking; safer homes; a large media library and live streaming in a car; over-the-air updates.</li>
+<li><strong>Negative</strong>: loss of privacy; hacking and unauthorised control; account and media security risks; a bad update could stop a device working ("bricking" it); dependence on the network.</li>
+</ul>
+
+<h3 class="sub-title">Impact on organisations</h3>
+<ul>
+<li><strong>Positive</strong>: automation of tracking and monitoring (stock, vehicles, machines); fewer staff needed for routine checks; better decisions from live data; less waste. Example: a farmer uses moisture, temperature and wind data to choose planting days, adjust for soil conditions and harvest at peak readiness.</li>
+<li><strong>Negative</strong>: cost of devices and network; skilled staff needed; devices are new targets for attackers; loss of the system halts work; legal duties to protect data.</li>
+</ul>
+
+<h3 class="sub-title">Impact on data</h3>
+<ul>
+<li>IoT creates a very large amount of data, often continuously (a form of big data).</li>
+<li>This data must be stored, processed and analysed, which needs storage and processing power.</li>
+<li>It can include personal data (location, habits, health), so it must be protected and used lawfully.</li>
+<li>Analysing it, for example with machine learning, can find useful patterns.</li>
+<li>Poor quality or hacked data leads to wrong decisions.</li>
+</ul>
+
+<h3 class="sub-title">The underlying infrastructure</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>Role</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><strong>Sensors</strong></td><td>Measure or detect something in the real world and turn it into data</td><td>Temperature, moisture, motion, light, sound, GPS, RFID reader, barcode reader</td></tr>
+<tr><td><strong>Networks</strong></td><td>Carry the data between devices, controllers and servers</td><td>Wi-Fi, Bluetooth, cellular, wired LAN, the internet; a hub or router links them</td></tr>
+<tr><td><strong>Embedded systems</strong></td><td>Small computers built inside a device to do one dedicated job, such as reading a sensor, processing data and controlling a device</td><td>Smart lock controller, car engine management chip, oven controller</td></tr>
+<tr><td><strong>Storage</strong></td><td>Keeps the data collected, locally or in the cloud, so it can be analysed</td><td>Database server, cloud server</td></tr>
+</tbody></table></div>
+<p class="explanation">An <strong>actuator</strong> is the part that acts, for example a door lock or a robot arm. The embedded system sends it commands.</p>
+
+<h3 class="sub-title">Security issues</h3>
+<ul>
+<li><strong>Default, weak or fixed passwords</strong> that users never change.</li>
+<li><strong>Slow or missing updates</strong> (patches), so known flaws stay open.</li>
+<li><strong>Network access</strong>: a hacked device (for example a smart oven) can give access to the home network and the data of other devices.</li>
+<li><strong>Exposed wireless links</strong>, such as a mesh Wi-Fi network.</li>
+<li><strong>Poorly documented interfaces</strong>, so staff do not know what is open.</li>
+<li><strong>Unsecured devices</strong> swapped in by users or suppliers.</li>
+<li><strong>Privacy</strong>: cameras, microphones and location data can be stolen.</li>
+</ul>
+<p class="explanation">Fixes: change defaults and use complex passwords, install updates, use cabling where possible, put devices on a separate network, protect devices physically, and keep a record of every device.</p>
+<div class="callout ms"><p>For "describe one way a smart oven poses a security risk" (2 marks, linked): a network connection, insecure software or a default password allows hackers access to the home network and other devices' data. For the 6-mark discussion, give device-specific risks (camera, lock, light, server) with a fix for each.</p></div>
+
+<h3 class="sub-title">High-level designs</h3>
+<p class="explanation">A <strong>high-level design</strong> is a simple block diagram. It shows the devices and servers, and arrows for the direction of data. It does not show wiring or code.</p>
+<ol>
+<li>List the inputs (sensors, readers, apps) and the outputs (locks, lights, robots).</li>
+<li>Connect each sensor to a controller or hub. A sensor only sends data, so its arrow is one-way, towards the hub.</li>
+<li>Connect the hub to the local (LAN) or cloud server. Outputs are controlled by the hub, so their arrows go both ways (commands out, status back).</li>
+<li>Connect the server to a database, with a two-way arrow.</li>
+<li>Connect user devices (PC or mobile app) to the server, with two-way arrows.</li>
+<li>Label every box clearly.</li>
+</ol>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="High-level IoT design: a sensor and a lock connect to a hub, the hub connects to a server, the server connects to a database and a mobile app.">
+<defs><marker id="arr-16-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="40" width="130" height="50" rx="6"/>
+<text class="dg-text" x="85" y="70" text-anchor="middle">Motion sensor</text>
+<rect class="dg-box" x="20" y="180" width="130" height="50" rx="6"/>
+<text class="dg-text" x="85" y="210" text-anchor="middle">Door lock</text>
+<rect class="dg-fill" x="230" y="110" width="130" height="60" rx="6"/>
+<text class="dg-bold" x="295" y="145" text-anchor="middle">Hub</text>
+<rect class="dg-accent" x="440" y="110" width="110" height="60" rx="6"/>
+<text class="dg-bold" x="495" y="145" text-anchor="middle">Server</text>
+<rect class="dg-box" x="590" y="40" width="110" height="50" rx="6"/>
+<text class="dg-text" x="645" y="70" text-anchor="middle">Database</text>
+<rect class="dg-box" x="590" y="180" width="110" height="50" rx="6"/>
+<text class="dg-text" x="645" y="210" text-anchor="middle">Mobile app</text>
+<line class="dg-line" x1="150" y1="65" x2="228" y2="120" marker-end="url(#arr-16-3-a)"/>
+<line class="dg-line" x1="152" y1="198" x2="228" y2="160" marker-end="url(#arr-16-3-a)"/>
+<line class="dg-line" x1="228" y1="168" x2="152" y2="208" marker-end="url(#arr-16-3-a)"/>
+<line class="dg-line" x1="360" y1="140" x2="438" y2="140" marker-end="url(#arr-16-3-a)"/>
+<line class="dg-line" x1="438" y1="150" x2="362" y2="150" marker-end="url(#arr-16-3-a)"/>
+<line class="dg-line" x1="530" y1="108" x2="598" y2="92" marker-end="url(#arr-16-3-a)"/>
+<line class="dg-line" x1="596" y1="98" x2="526" y2="114" marker-end="url(#arr-16-3-a)"/>
+<line class="dg-line" x1="530" y1="172" x2="598" y2="188" marker-end="url(#arr-16-3-a)"/>
+<line class="dg-line" x1="596" y1="182" x2="526" y2="166" marker-end="url(#arr-16-3-a)"/>
+<text class="dg-small" x="360" y="262" text-anchor="middle">Sensor arrows are one-way; a lock gets commands, so two-way</text>
+</svg>
+<figcaption>A simple IoT design. The sensor sends data in one direction. The lock, server, database and app link in both directions.</figcaption>
+</figure>
+
+<div class="callout ms"><p>Design questions are marked on labels and arrows. Marks are for: each device correctly labelled (RFID reader, barcode reader, GPS tracker, motion sensor, controller or hub, computer, server); sensors and readers with one-way arrows towards the hub; the hub and robots or locks, the server and the computer or app, and the server and the database with two-way arrows; and the sensors on a unit connecting only to their own unit. Extra, wrong connections lose marks.</p></div>
+<div class="callout tip"><p>Read the scenario and tick off every device it names. Give each a box, then check every arrow: does the data go one way (sensor to hub) or both (hub and lock)?</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which best describes the Internet of Things?</p><div class="mcq-options"><button data-why="That is just the World Wide Web.">A collection of web pages linked together</button><button data-why="That is cloud storage only.">A service that stores files online</button><button data-correct>A network of connected devices that sense and share data and can act on it</button><button data-why="That describes software that learns, not a network of devices.">Software that learns from labelled data</button></div><p class="mcq-why">IoT devices are interconnected, share data and can act autonomously or be remotely controlled.</p></div>
+<div class="mcq"><p class="mcq-q">What is the job of an embedded system in an IoT device?</p><div class="mcq-options"><button data-why="That is the role of storage.">Keep all data for years</button><button data-why="That is the role of the network.">Carry data between sites</button><button data-why="That is a sensor's role.">Measure the temperature</button><button data-correct>Run a dedicated small computer inside the device that processes data and controls it</button></div><p class="mcq-why">An embedded system is a small computer built into a device for one dedicated task.</p></div>
+<div class="mcq"><p class="mcq-q">Which is an IoT security issue?</p><div class="mcq-options"><button data-why="Regular updates are a protection, not an issue.">Regular software updates</button><button data-why="Complex passwords improve security.">Complex passwords</button><button data-correct>Default passwords never changed by the owner</button><button data-why="Cabling reduces exposure.">Using cabled connections</button></div><p class="mcq-why">Default passwords let attackers in and may reach the home network and other devices.</p></div>
+<div class="mcq"><p class="mcq-q">In a high-level IoT design, which arrow should a motion sensor to hub link have?</p><div class="mcq-options"><button data-why="A sensor only sends data; it does not need to receive any.">Two-way</button><button data-why="That is the wrong way; the sensor sends to the hub.">From the hub to the sensor</button><button data-correct>One-way, from the sensor to the hub</button><button data-why="Every link needs an arrow showing direction.">No arrow</button></div><p class="mcq-why">The sensor sends readings to the hub, so the arrow is one-way.</p></div>
+<div class="mcq"><p class="mcq-q">Which is an impact of IoT on data?</p><div class="mcq-options"><button data-why="IoT produces more data, not less.">There is much less data to store.</button><button data-correct>Large amounts of data, some personal, must be stored, analysed and protected.</button><button data-why="The data still needs protecting.">Data no longer needs protecting.</button><button data-why="The data is collected as devices run.">Data is only created once a year.</button></div><p class="mcq-why">IoT creates large, continuous, often personal data.</p></div>
+
+<!-- coverage: "16.3.1 concept of the IoT" -> The concept of the IoT (h3) -->
+<!-- coverage: "16.3.2 impact on individuals, organisations and data" -> Impact on individuals; Impact on organisations; Impact on data (h3) -->
+<!-- coverage: "a. sensors; b. networks; c. embedded systems; d. storage" -> The underlying infrastructure (table) -->
+<!-- coverage: "16.3.4 security issues related to the IoT" -> Security issues (h3) -->
+<!-- coverage: "16.3.5 produce high-level designs for IoT systems" -> High-level designs (h3, diagram) -->

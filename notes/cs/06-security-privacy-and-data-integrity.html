@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security, privacy and data integrity · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/06-security-privacy-and-data-integrity">
+<meta name="description" content="Computer Science 9618 revision notes on data security, threats and protection, validation, verification, check digits, parity and checksums.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Security, privacy and data integrity · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Computer Science 9618 revision notes on data security, threats and protection, validation, verification, check digits, parity and checksums.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/06-security-privacy-and-data-integrity">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Security, privacy and data integrity</h1>
+<p class="IntroductionText">This section is about keeping data and computer systems safe, private and correct. Spec point 6.1 covers security measures and the threats they defend against, such as malware, hackers, phishing and pharming. Spec point 6.2 covers integrity: validation and check digits when data is entered, verification when data is entered or transferred, and parity checks and checksums. It is examined mostly in Paper 1, and validation also appears in the programming questions of Paper 2 and Paper 4.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-6-1"><span class="spec-badge"><small>Spec</small>6.1</span>Data security</h2>
+
+<div class="callout spec"><ul>
+<li>Explain the difference between security, privacy and integrity of data.</li>
+<li>Explain why both the data and the computer system must be kept secure.</li>
+<li>Describe security measures for a computer system, from a stand-alone PC to a network: user accounts, passwords, digital signatures, biometrics, firewall, anti-virus, anti-spyware, encryption.</li>
+<li>Describe the threats from networks and the internet: viruses, spyware, hackers, phishing, pharming.</li>
+<li>Describe how each threat can be restricted.</li>
+<li>Describe security methods that protect the data itself: encryption and access rights.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Security keeps data safe from loss or damage. Privacy keeps data away from unauthorised people. Integrity keeps data accurate, complete and consistent.</li>
+<li>Both the data and the computer system need protecting: the system is the way in to the data.</li>
+<li>Each threat has a matching defence: virus with anti-virus, spyware with anti-spyware, hacker with firewall and strong passwords.</li>
+<li>Encryption does not stop interception. It makes intercepted data useless without the key.</li>
+<li>Phishing needs the user to act on an email. Pharming redirects the user automatically.</li>
+</ul>
+
+<h3 class="sub-title">Security, privacy and integrity</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Data security</strong></td><td>Protecting data from loss, damage, corruption and unauthorised access.</td><td>Backups, firewall, passwords.</td></tr>
+<tr><td><strong>Data privacy</strong></td><td>Data can only be accessed by, or disclosed to, authorised people.</td><td>Only the school office can see pupils' addresses.</td></tr>
+<tr><td><strong>Data integrity</strong></td><td>Data is accurate, complete, consistent and up to date.</td><td>Validation and verification on input (see 6.2).</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Mark schemes accept: "security prevents loss or damage of data; privacy prevents unauthorised access to data". For integrity they credit "accurate, complete, consistent". A matching question usually gives firewall, access rights and password as security, and double entry and presence check as integrity.</p></div>
+
+<h3 class="sub-title">Why the data and the system both need protecting</h3>
+<ul>
+<li>The <strong>data</strong> must be protected from being amended, deleted or stolen. Lost or changed data can harm people and the organisation.</li>
+<li>The <strong>computer system</strong> must be protected from unauthorised access and from malware being installed. A damaged or taken-over system gives an attacker access to all its data, and stops the organisation working.</li>
+</ul>
+<div class="callout tip"><p>A "why" question for two marks wants one point about the data and one about the system. Do not give two points about the data.</p></div>
+
+<h3 class="sub-title">Threats from networks and the internet</h3>
+<p><strong>Malware</strong> is software written to harm a system or steal data. Two kinds are on the syllabus.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Threat</th><th>What it is and what it does</th></tr></thead>
+<tbody>
+<tr><td><strong>Virus</strong></td><td>Malicious software that replicates by inserting a copy of itself into another file or program. It runs when that file is opened. It can damage or delete files and slow the computer.</td></tr>
+<tr><td><strong>Worm</strong> (extra, but examined)</td><td>Standalone malicious software that replicates itself and spreads across a network without needing a host file.</td></tr>
+<tr><td><strong>Spyware</strong></td><td>Software that secretly records what the user does (for example key presses) and sends the data to a third party.</td></tr>
+<tr><td><strong>Hacker</strong></td><td>A person who gains unauthorised access to a system, to steal, change or delete data, or to install malware.</td></tr>
+<tr><td><strong>Phishing</strong></td><td>A fake email, pretending to be from a real organisation, that asks the user to click a link or open an attachment. The link leads to a fake website that collects personal or financial data. It needs the user to act.</td></tr>
+<tr><td><strong>Pharming</strong></td><td>Malicious code installed on a computer, or altered DNS entries, redirects the browser to a fake website even when the user types the correct address. No user action is needed beyond browsing. The fake site collects personal data.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Past mark schemes credit these comparisons. Virus and spyware: both are malicious, installed without the user's knowledge, hidden in legitimate software and run in the background. A virus damages files and replicates, spyware sends recorded data to a third party. Phishing and pharming: both collect personal data using fake websites; phishing uses emails and needs the user to click, pharming redirects the browser automatically.</p></div>
+<p>Malware gets in through <strong>vulnerabilities</strong>. Typical ones are: removable media, email attachments, suspicious websites, outdated software or operating system, out-of-date anti-virus, a badly configured firewall, weak passwords and untrained staff.</p>
+
+<h3 class="sub-title">Security measures for computer systems</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Measure</th><th>How it protects</th></tr></thead>
+<tbody>
+<tr><td><strong>User accounts</strong></td><td>Each user has their own login. The system can give each user only the files and settings they need, and can record what each one does.</td></tr>
+<tr><td><strong>Passwords</strong></td><td>A secret string proves the user's identity. Strong passwords are long, mixed (upper and lower case, digits, symbols), not a word or a name, and changed regularly.</td></tr>
+<tr><td><strong>Biometrics</strong></td><td>The user is identified by a body feature such as a fingerprint, face or iris. It is hard to copy or lose, and can be used with a password (two-step authentication).</td></tr>
+<tr><td><strong>Digital signature</strong></td><td>Proves a message really came from the sender and was not changed. See below.</td></tr>
+<tr><td><strong>Firewall</strong></td><td>Hardware or software between the computer or network and the internet. It checks incoming and outgoing traffic against rules or allow and deny lists. It blocks traffic that does not match, blocks certain ports, and can stop unauthorised software from using the connection.</td></tr>
+<tr><td><strong>Anti-virus software</strong></td><td>Scans files and compares them with a database of known viruses. It quarantines or deletes what it finds. The database must be kept updated.</td></tr>
+<tr><td><strong>Anti-spyware</strong></td><td>Scans for and removes spyware, and can block it from being installed, in the same way.</td></tr>
+<tr><td><strong>Encryption</strong></td><td>Scrambles data (see below).</td></tr>
+</tbody></table></div>
+<p>From a stand-alone PC to a network, the same measures apply. On a network there are more entry points, so access rights, a firewall and encryption of traffic matter more. Physical measures (locked rooms, swipe cards) and backups also help, and the exam accepts them.</p>
+
+<h3 class="sub-title">Digital signatures</h3>
+<p>A <strong>digital signature</strong> is a way to show that a message is authentic (from the claimed sender) and unchanged.</p>
+<ol>
+<li>The sender runs the message through a hashing algorithm to make a short <strong>digest</strong>.</li>
+<li>The sender encrypts the digest with their <strong>private key</strong>. This is the signature, sent with the message.</li>
+<li>The receiver decrypts the signature with the sender's <strong>public key</strong>. Only the matching private key could have made a signature that this public key opens.</li>
+<li>The receiver hashes the message they received and compares it with the decrypted digest. If they match, the message is authentic and has not been altered.</li>
+</ol>
+
+<h3 class="sub-title">Encryption</h3>
+<p><strong>Encryption</strong> converts data (plain text) into a scrambled form (cipher text) using an algorithm and a key. Without the correct <strong>key</strong> the cipher text cannot be understood. The receiver uses the key to decrypt it back. It protects data in transit (for example an email, or traffic over a VPN) and data stored on a device (for example source code on a laptop). It does not stop the data being intercepted or stolen.</p>
+<div class="callout ms"><p>For "describe encryption" the marks are for: data scrambled using a key (algorithm); produces cipher text; cannot be understood if intercepted; key needed to decrypt it.</p></div>
+
+<h3 class="sub-title">Access rights</h3>
+<p><strong>Access rights</strong> set what each user or group may do with each file or folder: no access, read only, read and write, or full control (including delete). They protect privacy, because users see only the data they need. They protect integrity, because few people can change or delete data. In a database, access rights can be set per table or field.</p>
+
+<h3 class="sub-title">Restricting the risks: matching threat to measure</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Threat</th><th>Ways to restrict it</th></tr></thead>
+<tbody>
+<tr><td>Virus, worm, other malware</td><td>Anti-virus with regular updates; download only from reputable sources; do not open unknown attachments; avoid unknown removable media; keep software patched; restrict administrator rights; back up files.</td></tr>
+<tr><td>Spyware</td><td>Anti-spyware; firewall; do not install unknown software; keep software updated.</td></tr>
+<tr><td>Hacker</td><td>Firewall; strong passwords; two-step authentication or biometrics; access rights; encryption so stolen data is unreadable; log off or lock when away.</td></tr>
+<tr><td>Phishing</td><td>Do not click links or open attachments in unexpected emails; delete or report them; spam filter; check the sender and the web address.</td></tr>
+<tr><td>Pharming</td><td>Check the URL and look for https; use a reliable ISP; keep anti-virus and security software updated.</td></tr>
+<tr><td>Interception of data in transit</td><td>Encryption (and a VPN).</td></tr>
+<tr><td>Hardware failure or data loss</td><td>Regular backup stored elsewhere; disk mirroring (data is written to two disks at the same time, so the second holds a copy immediately if the first fails).</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>"Use a firewall" scores for a hacker but not for phishing, and "anti-virus" does not stop phishing. Always give a measure that fits the threat and say why it works. Do not answer "password" when the question says "other than authentication".</p></div>
+<div class="callout ms"><p>For "identify a threat, describe it, and give a measure" (3 marks per threat) the marks are: one for the threat, one for a matching description, one for a different measure. Do not give the same measure twice.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which statement defines data privacy?</p><div class="mcq-options"><button data-why="That describes integrity.">Data is accurate, complete and consistent.</button><button data-correct>Data can only be accessed by authorised people.</button><button data-why="That is part of security (backups and recovery).">Data can be restored after loss.</button><button data-why="That describes encryption, a security method.">Data is scrambled using a key.</button></div><p class="mcq-why">Privacy is about who may see the data. Security is about keeping it safe from loss, damage and misuse.</p></div>
+<div class="mcq"><p class="mcq-q">A user types the correct web address of their bank but is sent to a fake site. This is:</p><div class="mcq-options"><button data-why="Phishing needs the user to click a link in an email.">phishing</button><button data-why="Spyware records user activity; it does not itself redirect the browser.">spyware</button><button data-correct>pharming</button><button data-why="A digital signature checks authenticity of a message; it is not a threat.">a digital signature</button></div><p class="mcq-why">Pharming redirects the browser automatically, for example by changing DNS entries.</p></div>
+<div class="mcq"><p class="mcq-q">Which measure is best against a hacker trying to reach a network from the internet?</p><div class="mcq-options"><button data-why="Anti-spyware removes spyware; it does not filter incoming connections.">Anti-spyware</button><button data-why="Disk mirroring protects against disk failure, not against intruders.">Disk mirroring</button><button data-correct>A firewall</button><button data-why="Defragmenting speeds up disk access and has no security effect.">Defragmentation</button></div><p class="mcq-why">A firewall checks traffic against rules and blocks traffic that does not match.</p></div>
+<div class="mcq"><p class="mcq-q">Why does encryption protect an intercepted email?</p><div class="mcq-options"><button data-why="Encryption does not stop interception.">It stops anyone intercepting it.</button><button data-why="Encryption does not check the sender; a digital signature does that.">It proves who sent it.</button><button data-why="Backups copy data; encryption does not.">It makes a backup copy.</button><button data-correct>It is scrambled, so it cannot be understood without the key.</button></div><p class="mcq-why">The intercepted cipher text is meaningless without the decryption key.</p></div>
+<div class="mcq"><p class="mcq-q">Disk mirroring helps after a hardware failure because:</p><div class="mcq-options"><button data-why="That describes a periodic backup, which may be out of date.">a copy is made once a week</button><button data-why="Mirroring does not encrypt anything.">the data is encrypted on both disks</button><button data-correct>data is written to two disks at the same time, so a current copy is ready</button><button data-why="Mirroring has no effect on who can log in.">it limits who can log in</button></div><p class="mcq-why">The second disk can take over at once, with no data lost.</p></div>
+
+<h2 class="section-title" id="sp-6-2"><span class="spec-badge"><small>Spec</small>6.2</span>Data integrity</h2>
+
+<div class="callout spec"><ul>
+<li>Describe how validation and verification help protect the integrity of data.</li>
+<li>Describe and use validation checks: range, format, length, presence, existence, limit and check digit.</li>
+<li>Describe and use verification during data entry (visual check, double entry) and during data transfer (parity check on a byte and on a block, checksum).</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Validation checks that data is reasonable and allowed. Verification checks that data matches its source or was not changed in transfer.</li>
+<li>Validation cannot prove data is correct: a well-formed value can still be wrong.</li>
+<li>Know the seven validation checks and give an example of each.</li>
+<li>Verification on entry: visual check or double entry. Verification in transfer: parity byte, parity block, checksum.</li>
+<li>A parity block finds the wrong bit at the intersection of the failing row and column.</li>
+</ul>
+
+<h3 class="sub-title">Validation and verification</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Validation</th><th>Verification</th></tr></thead>
+<tbody>
+<tr><td>Checks that</td><td>data is reasonable, sensible and in the allowed form</td><td>data entered matches the original, or data received matches data sent</td></tr>
+<tr><td>Done by</td><td>the program, by rules</td><td>a person comparing, or the system comparing two copies</td></tr>
+<tr><td>Example</td><td>presence check, range check</td><td>double entry, parity check</td></tr>
+</tbody></table></div>
+<p>Both protect <strong>integrity</strong>: they stop wrong data entering the system, or being changed in transfer. Neither is a guarantee. A date of birth of 12/05/2008 passes every validation check even if the real date is 12/06/2008. A value copied exactly from a paper form is wrong if the form was wrong.</p>
+<div class="callout ms"><p>"Validation checks that data is reasonable or sensible. Verification checks that data entered matches the original." Marks for "why might the data still be wrong" are: validation only checks it is reasonable, not correct; verification only checks it matches the source, and the source itself may be wrong.</p></div>
+
+<h3 class="sub-title">Validation checks</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>What it tests</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Range check</strong></td><td>Value lies between a lowest and a highest value.</td><td>Mark between 0 and 100. Pseudocode <code>x &lt; 0 OR x &gt; 10</code> rejects values outside 0 to 10.</td></tr>
+<tr><td><strong>Limit check</strong></td><td>Value does not pass one limit (a single boundary).</td><td>Age must be at most 120. Quantity must be at least 1.</td></tr>
+<tr><td><strong>Format check</strong></td><td>Data follows a set pattern of characters.</td><td>Postcode pattern, a date as DD/MM/YYYY, an ID starting with CAM or VAR, an email with exactly one @ and a full stop.</td></tr>
+<tr><td><strong>Length check</strong></td><td>Data has an allowed number of characters.</td><td>Password of 8 to 20 characters; phone number of 11 digits.</td></tr>
+<tr><td><strong>Presence check</strong></td><td>A required field is not left empty.</td><td>Surname must be entered.</td></tr>
+<tr><td><strong>Existence check</strong></td><td>The value exists in a set or is a real item, for example a file, a record or a valid date.</td><td>The product code is in the product table; 31 June does not exist.</td></tr>
+<tr><td><strong>Check digit</strong></td><td>An extra digit calculated from the other digits is checked, to catch typing errors in codes.</td><td>The final digit of an ISBN or a patient ID.</td></tr>
+</tbody></table></div>
+<p>A <strong>type check</strong> (for example, digits only) is also accepted by mark schemes. A <strong>uniqueness check</strong> (no repeated key) is accepted too.</p>
+<div class="callout warn"><p>Range check needs two boundaries; limit check has one. If a question says "age must be between 18 and 65", the answer is range check. If the check depends on another value (a day that must suit the month), say that the day check depends on the month.</p></div>
+<div class="callout example"><p>Appointment booking, open 09:00 to 16:50 on weekdays. Range check on the time (09:00 to 16:50). Existence check that the date is a real day on which the surgery is open. Presence check that a name is entered.</p></div>
+
+<div class="runner" data-lang="python" data-title="Validating a username"><pre>def validate(name):
+    if name == "":                     # presence check
+        return "Empty: presence check failed"
+    if len(name) &lt; 4 or len(name) &gt; 10:   # length check
+        return "Length check failed"
+    if not name.isalnum():             # type check
+        return "Only letters and digits allowed"
+    return "Valid"
+
+for test in ["", "abc", "alice99", "bad name!"]:
+    print(repr(test), "->", validate(test))</pre></div>
+
+<h3 class="sub-title">Check digits</h3>
+<p>A <strong>check digit</strong> is calculated from the other digits of a code and added to it. When the code is entered, the system recalculates the check digit and compares. A mismatch means a typing or transposition error. Many systems use <strong>modulus 11</strong> with a weight for each position.</p>
+<div class="derive" data-title="Modulus-11 check digit for 786531 (weights 6 5 4 3 2 1)">
+<div class="step"><p>Find the check digit for the code 786531.</p></div>
+<div class="step"><p>Multiply each digit by its weight: 7×6=42, 8×5=40, 6×4=24, 5×3=15, 3×2=6, 1×1=1.</p></div>
+<div class="step"><p>Add them: 42 + 40 + 24 + 15 + 6 + 1 = 128.</p></div>
+<div class="step"><p>128 MOD 11 = 7 (11 × 11 = 121, and 128 - 121 = 7).</p></div>
+<div class="step"><p>Check digit = 11 - 7 = 4. The full code is 7865314.</p><p class="why">To validate, repeat the sum on the first six digits and see if the result equals the last digit. If the result is 10, the scheme usually writes X.</p></div>
+</div>
+<p>Another scheme from the exam: alternate weights 1 and 3 over the digits, add, take the remainder after dividing by 10, and compare with the last character.</p>
+<div class="runner" data-lang="pseudocode" data-title="Modulus-11 check digit"><pre>DECLARE Code : STRING
+DECLARE Sum, Pos, Check : INTEGER
+Code ← "786531"
+Sum ← 0
+FOR Pos ← 1 TO 6
+   Sum ← Sum + STR_TO_NUM(MID(Code, Pos, 1)) * (7 - Pos)
+NEXT Pos
+Check ← 11 - (Sum MOD 11)
+OUTPUT "Sum = " &amp; NUM_TO_STR(Sum)
+OUTPUT "Check digit = " &amp; NUM_TO_STR(Check)</pre></div>
+
+<h3 class="sub-title">Validation in a program</h3>
+<p>Validation can be done in the browser (<strong>client-side</strong>, for example with JavaScript, which gives quick feedback) or on the <strong>server</strong>. Server-side validation is still needed, because client-side checks can be bypassed. A typical routine uses a loop: input, test, warn and repeat if invalid, else return the value.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION GetValidFilename() RETURNS STRING
+   DECLARE Name : STRING
+   DECLARE Ok : BOOLEAN
+   REPEAT
+      OUTPUT "Enter filename (4 to 10 letters or digits)"
+      INPUT Name
+      Ok ← LENGTH(Name) &gt;= 4 AND LENGTH(Name) &lt;= 10
+      // then test each character with MID, ASC and IS_NUM
+      IF Ok = FALSE THEN
+         OUTPUT "Invalid, try again"
+      ENDIF
+   UNTIL Ok = TRUE
+   RETURN Name
+ENDFUNCTION</code></pre>
+<div class="callout ms"><p>For "write a validation function" the marks are for: a loop that repeats until valid; prompt and input; length test; looping through the characters with an extract; testing each is a letter or digit; a warning; returning the value (or a Boolean in every case). When asked for test data, give a value that fails each check, for example "127" for a length check and "12A" for a numeric check.</p></div>
+
+<h3 class="sub-title">Verification during data entry</h3>
+<ul>
+<li><strong>Visual check</strong>: the user reads the entered data on screen and compares it with the source document. It is slow and the user may miss a mistake.</li>
+<li><strong>Double entry</strong>: the data is typed twice (or by two people). The system compares the two copies and rejects any difference. It is more reliable, but takes twice as long.</li>
+</ul>
+<p>Neither checks that the data is sensible. They only check it matches the source.</p>
+
+<h3 class="sub-title">Verification during data transfer</h3>
+<p>Bits can be changed by interference while data travels. Extra bits are sent so the receiver can detect this. If an error is found, the receiver asks for the data to be sent again.</p>
+<p class="explanation"><strong>Parity check (byte)</strong></p>
+<p>A byte uses 7 bits for data and 1 bit as the <strong>parity bit</strong>. In <strong>even parity</strong> the parity bit makes the total number of 1s even. In <strong>odd parity</strong> it makes the total odd. The sender and receiver agree which. The receiver counts the 1s; the wrong count means an error.</p>
+<div class="derive" data-title="Parity bit for 1011001">
+<div class="step"><p>Find the parity bit for 1011001 under even parity, and under odd parity.</p></div>
+<div class="step"><p>Count the 1s: there are 4.</p></div>
+<div class="step"><p>Even parity: 4 is already even, so the parity bit is 0. Sent: 01011001 (parity bit first) or 10110010 (last).</p></div>
+<div class="step"><p>Odd parity: 4 is even, so add a 1 to make 5. The parity bit is 1.</p><p class="why">Count the 1s of all 8 bits to check: even parity must give an even total.</p></div>
+</div>
+<p>Limitation: if two bits change, the count is still right, so the error is missed. A parity bit also cannot say which bit is wrong.</p>
+<p class="explanation"><strong>Parity check (block)</strong></p>
+<p>A group of bytes is sent as a <strong>block</strong>. Each byte (row) has its own parity bit. A final <strong>parity byte</strong> holds a parity bit for each column. If one bit is wrong, one row and one column fail. The wrong bit is at their <strong>intersection</strong>, and can be corrected.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="An even-parity block with one wrong bit at the intersection of row 3 and column 5">
+<title>Even parity block</title>
+<text class="dg-bold" x="30" y="24" text-anchor="start">Block received (even parity)</text>
+<rect class="dg-fill" x="180" y="190" width="320" height="36"/>
+<rect class="dg-fill" x="460" y="38" width="40" height="188"/>
+<rect class="dg-box" x="180" y="38" width="320" height="188"/>
+<rect class="dg-accent" x="340" y="110" width="40" height="36"/>
+<text class="dg-text" x="170" y="68" text-anchor="end">Row 1</text>
+<text class="dg-text" x="170" y="104" text-anchor="end">Row 2</text>
+<text class="dg-text" x="170" y="140" text-anchor="end">Row 3</text>
+<text class="dg-text" x="170" y="176" text-anchor="end">Row 4</text>
+<text class="dg-text" x="170" y="212" text-anchor="end">Parity byte</text>
+<text class="dg-small" x="360" y="248" text-anchor="middle">Column 5 is the 5th bit. The last column is the parity bit of each row.</text>
+<text class="dg-text" x="200" y="68" text-anchor="middle">1</text><text class="dg-text" x="240" y="68" text-anchor="middle">0</text><text class="dg-text" x="280" y="68" text-anchor="middle">1</text><text class="dg-text" x="320" y="68" text-anchor="middle">1</text><text class="dg-text" x="360" y="68" text-anchor="middle">0</text><text class="dg-text" x="400" y="68" text-anchor="middle">0</text><text class="dg-text" x="440" y="68" text-anchor="middle">1</text><text class="dg-text" x="480" y="68" text-anchor="middle">0</text>
+<text class="dg-text" x="200" y="104" text-anchor="middle">0</text><text class="dg-text" x="240" y="104" text-anchor="middle">1</text><text class="dg-text" x="280" y="104" text-anchor="middle">1</text><text class="dg-text" x="320" y="104" text-anchor="middle">0</text><text class="dg-text" x="360" y="104" text-anchor="middle">1</text><text class="dg-text" x="400" y="104" text-anchor="middle">0</text><text class="dg-text" x="440" y="104" text-anchor="middle">0</text><text class="dg-text" x="480" y="104" text-anchor="middle">1</text>
+<text class="dg-text" x="200" y="140" text-anchor="middle">1</text><text class="dg-text" x="240" y="140" text-anchor="middle">1</text><text class="dg-text" x="280" y="140" text-anchor="middle">1</text><text class="dg-text" x="320" y="140" text-anchor="middle">0</text><text class="dg-text" x="360" y="140" text-anchor="middle">0</text><text class="dg-text" x="400" y="140" text-anchor="middle">1</text><text class="dg-text" x="440" y="140" text-anchor="middle">1</text><text class="dg-text" x="480" y="140" text-anchor="middle">0</text>
+<text class="dg-text" x="200" y="176" text-anchor="middle">0</text><text class="dg-text" x="240" y="176" text-anchor="middle">0</text><text class="dg-text" x="280" y="176" text-anchor="middle">0</text><text class="dg-text" x="320" y="176" text-anchor="middle">1</text><text class="dg-text" x="360" y="176" text-anchor="middle">0</text><text class="dg-text" x="400" y="176" text-anchor="middle">1</text><text class="dg-text" x="440" y="176" text-anchor="middle">0</text><text class="dg-text" x="480" y="176" text-anchor="middle">0</text>
+<text class="dg-text" x="200" y="212" text-anchor="middle">0</text><text class="dg-text" x="240" y="212" text-anchor="middle">0</text><text class="dg-text" x="280" y="212" text-anchor="middle">1</text><text class="dg-text" x="320" y="212" text-anchor="middle">0</text><text class="dg-text" x="360" y="212" text-anchor="middle">0</text><text class="dg-text" x="400" y="212" text-anchor="middle">0</text><text class="dg-text" x="440" y="212" text-anchor="middle">0</text><text class="dg-text" x="480" y="212" text-anchor="middle">1</text>
+</svg>
+<figcaption>The highlighted bit is the one found by the failing row and the failing column (the same block as the worked example below).</figcaption>
+</figure>
+<div class="derive" data-title="Finding the error in a parity block (even parity)">
+<div class="step"><p>Four bytes with even parity bit last, plus a parity byte, are sent. The parity byte is 00100001. Row 3 arrives as 11100110. Which bit is wrong?</p></div>
+<div class="step"><p>Rows as received: 10110010, 01101001, 11100110, 00010100. Count the 1s per row: 4, 4, 5, 2. Only row 3 is odd, so row 3 is wrong.</p></div>
+<div class="step"><p>Count the 1s in each column of the four rows plus the parity byte. Column 5 has 0+1+0+0 +0 = 1, which is odd. Every other column is even. So column 5 is wrong.</p></div>
+<div class="step"><p>The error is at row 3, column 5. The bit is 0 and should be 1.</p><p class="why">The data was 11101110 (6 ones). Two wrong bits in the same row, or four bits in a rectangle, would cancel out in the counts and go unseen.</p></div>
+</div>
+<div class="cs-widget" data-widget="parity"></div>
+<div class="callout ms"><p>For a parity block question the marks are: the row with the wrong parity; the column with the wrong parity; the error is at their intersection (1 mark for circling the bit). For "give a situation where it cannot detect corruption": errors in an even number of bits can cancel out. For parity bit calculation: count the 1s in the 7 bits; set the 8th bit so the total is odd (or even).</p></div>
+
+<p class="explanation"><strong>Checksum</strong></p>
+<p>A <strong>checksum</strong> is a value calculated from the data by an algorithm. The sender calculates it before sending and sends it with the data. The receiver recalculates it from the data received and compares. If they match, the transfer is verified. A mismatch means an error, and the data is sent again.</p>
+<div class="derive" data-title="A simple checksum">
+<div class="step"><p>Three bytes 72, 101 and 108 are sent. The checksum is their sum MOD 256. Find it.</p></div>
+<div class="step"><p>72 + 101 + 108 = 281.</p></div>
+<div class="step"><p>281 MOD 256 = 25. Send 72, 101, 108 and 25.</p><p class="why">If 101 arrives as 99, the receiver gets 279 MOD 256 = 23, which is not 25, so the error is detected. Real checksums use more complex algorithms, but the method is the same.</p></div>
+</div>
+<div class="callout tip"><p>Say all three steps for a checksum: calculated before sending, sent with the data, recalculated on receipt and compared. The marks are for these.</p></div>
+
+<div class="mcq"><p class="mcq-q">A program rejects an age of 250 because the maximum allowed is 120. Which check is this?</p><div class="mcq-options"><button data-why="A presence check tests that something was entered.">Presence check</button><button data-why="A format check tests the pattern of the characters.">Format check</button><button data-correct>Limit check (or range check)</button><button data-why="A double entry check is verification, not validation.">Double entry</button></div><p class="mcq-why">The value passes a boundary. A range check has a lower and an upper bound; a limit check has one.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about validation is correct?</p><div class="mcq-options"><button data-why="That is verification.">It checks the data matches the paper source.</button><button data-correct>It checks the data is reasonable, but cannot prove it is correct.</button><button data-why="Validation does not compare two copies.">It compares data typed twice.</button><button data-why="Validation does not scramble data; encryption does.">It scrambles the data in transit.</button></div><p class="mcq-why">A date such as 12/06/2008 passes all checks even if the real date is another one.</p></div>
+<div class="mcq"><p class="mcq-q">Seven data bits are 1101000. Under odd parity, what is the parity bit?</p><div class="mcq-options"><button data-why="There are three 1s, which is already odd, so no extra 1 is needed.">1</button><button data-correct>0</button><button data-why="A parity bit is one bit, 0 or 1.">3</button><button data-why="The count of ones is 3, not even.">It cannot be found</button></div><p class="mcq-why">1101000 has three 1s, which is odd already, so the parity bit is 0.</p></div>
+<div class="mcq"><p class="mcq-q">In a parity block with even parity, row 2 and column 4 both fail. The error is:</p><div class="mcq-options"><button data-why="Row 2 and column 4 are both involved; the error needs both.">anywhere in row 2</button><button data-why="Column 4 alone gives only the column.">anywhere in column 4</button><button data-why="The parity byte is only one row.">in the parity byte</button><button data-correct>at row 2, column 4</button></div><p class="mcq-why">The wrong bit is at the intersection of the failing row and failing column.</p></div>
+<div class="mcq"><p class="mcq-q">What does the receiver do with a checksum?</p><div class="mcq-options"><button data-why="The checksum is recalculated on receipt, not just read.">Read it as the data</button><button data-why="Encryption is a different process.">Use it as the decryption key</button><button data-correct>Recalculate it from the received data and compare it with the one sent</button><button data-why="The checksum is not deleted; it is compared.">Delete it before reading the data</button></div><p class="mcq-why">A match means the data has been transferred without error.</p></div>
+</div>
+</main>
+</body>
+</html>

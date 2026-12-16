@@ -1,0 +1,105 @@
+/* Computer Science and IT notes: code listings, drawn diagrams and the small extras these two
+   subjects need on top of css/styles.css. Loaded only by the pages tools/notes/build-cs-it-notes.py
+   writes. The code runner has its own css/coderun.css and the study tools css/cswidgets.css. */
+
+/* ---------- Code that is only read ---------- */
+.is-notes pre.code {
+  position: relative;
+  max-width: 100%;
+  margin: 18px 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+  font: 14.5px/1.6 ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+  tab-size: 4;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+}
+.is-notes pre.code[data-lang] { padding-top: 30px; }
+.is-notes pre.code[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 7px;
+  left: 16px;
+  color: var(--ink-3);
+  font: 700 11px/1 var(--f-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.is-notes pre.code[data-lang="text"]::before { content: none; }
+.is-notes pre.code[data-lang="text"] { padding-top: 14px; }
+.is-notes pre.code[data-lang="asm"]::before { content: 'assembly'; }
+.is-notes pre.code[data-lang="js"]::before { content: 'javascript'; }
+.is-notes pre.code code { font: inherit; background: none; border: 0; padding: 0; color: inherit; white-space: inherit; }
+.is-notes .page :not(pre) > code {
+  padding: 1px 5px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  font: 0.92em/1.4 ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.is-notes .callout pre.code { background: var(--panel-solid); }
+.is-notes .page h4 { margin: 22px 0 8px; font: 700 17px/1.35 var(--f-display); color: var(--ink); }
+
+/* ---------- Drawn diagrams ----------
+   These are drawn in the theme's own colours, so the turn-over that css/styles.css gives the older
+   subjects' black-on-white drawings is switched off for them. */
+html[data-subject="cs"].is-notes .diagram svg[viewBox],
+html[data-subject="it"].is-notes .diagram svg[viewBox] {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.is-notes .diagram svg .dg-box { fill: none; stroke: var(--ink-2); stroke-width: 1.6; }
+.is-notes .diagram svg .dg-fill { fill: var(--field-2); stroke: var(--ink-2); stroke-width: 1.6; }
+.is-notes .diagram svg .dg-accent { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 2; }
+.is-notes .diagram svg .dg-line { fill: none; stroke: var(--ink-2); stroke-width: 1.6; }
+.is-notes .diagram svg .dg-dash { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.is-notes .diagram svg .dg-arrow { fill: var(--ink-2); stroke: none; }
+.is-notes .diagram svg text { fill: var(--ink); font: 14px var(--f-text); stroke: none; }
+.is-notes .diagram svg text.dg-small { font-size: 12px; fill: var(--ink-2); }
+.is-notes .diagram svg text.dg-bold { font-weight: 700; }
+.is-notes .diagram svg line.dg-accent,
+.is-notes .diagram svg path.dg-accent:not([d$="z"]):not([d$="Z"]),
+.is-notes .diagram svg polyline.dg-accent { fill: none; }
+/* A wide drawing scrolls inside its own box on a phone rather than shrinking to nothing. */
+@media (max-width: 560px) {
+  html[data-subject="cs"].is-notes .diagram,
+  html[data-subject="it"].is-notes .diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  html[data-subject="cs"].is-notes .diagram svg[viewBox],
+  html[data-subject="it"].is-notes .diagram svg[viewBox] { min-width: 520px; }
+}
+
+/* ---------- The notes home ---------- */
+.is-notes .home-tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+.is-notes .home-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  color: var(--ink);
+  font: 700 15px/1 var(--f-display);
+  text-decoration: none;
+}
+.is-notes .home-tools a:hover, .is-notes .home-tools a:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+@media print {
+  .is-notes pre.code {
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 10.5pt;
+    break-inside: avoid;
+    background: #f6f6f4;
+    border-color: #bbb;
+    border-left-color: #000;
+  }
+  .is-notes .diagram svg[viewBox] { min-width: 0 !important; }
+}

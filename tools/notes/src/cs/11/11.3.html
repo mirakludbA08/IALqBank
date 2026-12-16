@@ -1,0 +1,202 @@
+<h2 class="section-title" id="sp-11-3"><span class="spec-badge"><small>Spec</small>11.3</span>Structured programming</h2>
+
+<div class="callout spec"><ul>
+<li>Define and use procedures (with none, one or more parameters) and functions (used in an expression, where the return value replaces the call).</li>
+<li>Explain where in building an algorithm a procedure or a function is the right choice.</li>
+<li>Use parameters, passed by value or by reference.</li>
+<li>Use the terms header, interface, parameter, argument and return value.</li>
+<li>Write efficient pseudocode.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>procedure</strong> does a task and is run with <code>CALL</code>. A <strong>function</strong> returns one value and is used inside an expression.</li>
+<li>A <strong>parameter</strong> is the name in the header. An <strong>argument</strong> is the value you give when you call.</li>
+<li>By value (<code>BYVAL</code>) passes a copy. By reference (<code>BYREF</code>) passes the variable itself, so the subroutine can change it.</li>
+<li>Variables declared inside a subroutine are <strong>local</strong>. They exist only while it runs.</li>
+<li>Split a program into subroutines to reuse code, reduce complexity and make testing easier.</li>
+</ul>
+
+<h3 class="sub-title">Why use subroutines</h3>
+<p class="explanation">A <strong>subroutine</strong> (also called a module) is a named block of code that does one job. Procedures and functions are the two kinds. In structured programming, the program is built from sequence, selection, iteration and subroutines, with a main program that calls them.</p>
+<p class="explanation">Reasons to use a subroutine:</p>
+<ul>
+<li>A task that is needed in several places is written once and called many times (reuse). There is no duplicated code. If it needs to change, you change it in one place, so there are no inconsistent copies.</li>
+<li>It reduces complexity. A big problem is split into small parts, each with a clear purpose.</li>
+<li>Each subroutine can be tested on its own, so testing and maintenance are easier.</li>
+<li>Different programmers can write different subroutines at the same time. A subroutine can also be kept in a library for other programs.</li>
+</ul>
+<div class="callout ms"><p>"State two reasons for using subroutines" is marked for: a repeated or reused task, a specific task, a simpler program, easier testing and maintenance. To describe moving repeated code into a module: create the module, replace each copy of the code with a call, pass in values as parameters, return a result if one is needed, and use local variables inside.</p></div>
+
+<h3 class="sub-title">Procedures</h3>
+<p class="explanation">A <strong>procedure</strong> is a subroutine that performs a task. It does not give back a value in its name. You <strong>define</strong> it once, then <strong>call</strong> it by name with <code>CALL</code>. A procedure may have none, one or more parameters.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE ShowLine()
+   OUTPUT "--------"
+ENDPROCEDURE
+
+PROCEDURE Greet(Name : STRING, Times : INTEGER)
+   DECLARE Count : INTEGER
+   FOR Count ← 1 TO Times
+      OUTPUT "Hello ", Name
+   NEXT Count
+ENDPROCEDURE
+
+CALL ShowLine()
+CALL Greet("Sam", 3)</code></pre>
+<p class="explanation">Use a procedure when the task <em>does</em> something (outputs, inputs, changes an array or a file) and you do not need one answer back. For example: display a menu, read data into an array, sort an array, output a table.</p>
+<div class="callout warn"><p>A procedure call is a statement on its own line. You cannot write <code>X ← CALL ShowLine()</code> or use a procedure inside an expression. The question "identify the module type" is answered by whether it returns a value.</p></div>
+
+<h3 class="sub-title">Functions</h3>
+<p class="explanation">A <strong>function</strong> is a subroutine that returns one value. The header gives the type of that value with <code>RETURNS</code>. The body ends its work with <code>RETURN</code>. A function is <strong>used in an expression</strong>: when it is called, the return value replaces the call.</p>
+<pre class="code" data-lang="pseudocode"><code>FUNCTION Average(A : REAL, B : REAL) RETURNS REAL
+   RETURN (A + B) / 2
+ENDFUNCTION
+
+Mean ← Average(4, 9)
+OUTPUT "The mean is ", Average(10, 20)
+IF Average(Mark1, Mark2) &gt;= 50 THEN
+   OUTPUT "Pass"
+ENDIF</code></pre>
+<p class="explanation">In <code>Mean ← Average(4, 9)</code>, the call is replaced by <code>6.5</code>, so the line works as <code>Mean ← 6.5</code>. Every route through a function must reach a <code>RETURN</code>.</p>
+<p class="explanation">Use a function when the subroutine calculates, tests or looks up a single result that the caller will use. For example: find a total, test whether a string is valid (return a BOOLEAN), convert a value, search for an item (return its position).</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Procedure</th><th>Function</th></tr></thead><tbody>
+<tr><td>Header</td><td><code>PROCEDURE Name(...)</code></td><td><code>FUNCTION Name(...) RETURNS Type</code></td></tr>
+<tr><td>Ends with</td><td><code>ENDPROCEDURE</code></td><td><code>ENDFUNCTION</code></td></tr>
+<tr><td>Returns a value</td><td>no</td><td>yes, with <code>RETURN</code></td></tr>
+<tr><td>Called by</td><td><code>CALL Name(...)</code> as a statement</td><td>inside an expression, such as <code>X ← Name(...)</code></td></tr>
+<tr><td>Use for</td><td>performing a task</td><td>producing one value</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Identify the module type that returns a value": function. "State why it is a function": it returns a value / it is called in an expression. If asked to change a procedure into a function, the change is a header with <code>FUNCTION</code> and <code>RETURNS</code> plus a <code>RETURN</code> statement, and <code>ENDFUNCTION</code>.</p></div>
+
+<h3 class="sub-title">Where to use a procedure or a function</h3>
+<p class="explanation">When you design an algorithm, look for these signs.</p>
+<ul>
+<li>A step is repeated in several places: make it a subroutine.</li>
+<li>A step is a clear, self-contained job: give it a name, such as <code>ReadData</code> or <code>IsValid</code>.</li>
+<li>The job produces one answer that the rest of the algorithm needs: make it a function.</li>
+<li>The job changes data or produces output and no single answer: make it a procedure.</li>
+<li>The job is complex: split it into smaller subroutines so each is easy to write and test.</li>
+</ul>
+
+<h3 class="sub-title">Terminology</h3>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Header</strong></td><td>the first line: keyword, name, parameters and (for a function) the return type</td><td><code>FUNCTION Area(W : REAL, H : REAL) RETURNS REAL</code></td></tr>
+<tr><td><strong>Interface</strong></td><td>what the subroutine shows to the rest of the program: its name, the parameters (names, types, how they are passed) and the return type. The caller needs to know only this, not the code inside</td><td>the header above</td></tr>
+<tr><td><strong>Parameter</strong></td><td>a variable named in the header. It receives a value when the subroutine is called</td><td><code>W</code> and <code>H</code></td></tr>
+<tr><td><strong>Argument</strong></td><td>the actual value or variable given in the call</td><td><code>3</code> and <code>Height</code> in <code>Area(3, Height)</code></td></tr>
+<tr><td><strong>Return value</strong></td><td>the value a function sends back to replace the call</td><td><code>RETURN W * H</code></td></tr>
+</tbody></table></div>
+<figure class="diagram"><svg viewBox="0 0 720 200" role="img" aria-label="A call passes arguments to the parameters of a function and the return value comes back to replace the call">
+<defs><marker id="arr-11-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="30" width="250" height="90"/>
+<text class="dg-bold" x="145" y="55" text-anchor="middle">Main program</text>
+<text class="dg-text" x="145" y="85" text-anchor="middle">Size ← Area(3, Height)</text>
+<text class="dg-small" x="145" y="108" text-anchor="middle">arguments: 3 and Height</text>
+<rect class="dg-fill" x="450" y="30" width="250" height="90"/>
+<text class="dg-bold" x="575" y="55" text-anchor="middle">Function Area</text>
+<text class="dg-small" x="575" y="80" text-anchor="middle">header: Area(W, H) RETURNS REAL</text>
+<text class="dg-small" x="575" y="100" text-anchor="middle">parameters: W and H</text>
+<line class="dg-line" x1="270" y1="50" x2="448" y2="50" marker-end="url(#arr-11-3-a)"/>
+<text class="dg-small" x="360" y="42" text-anchor="middle">call</text>
+<line class="dg-dash" x1="450" y1="100" x2="272" y2="100" marker-end="url(#arr-11-3-a)"/>
+<text class="dg-small" x="360" y="118" text-anchor="middle">return value</text>
+<text class="dg-small" x="360" y="170" text-anchor="middle">the return value replaces the call in the expression</text>
+</svg><figcaption>The call gives arguments to the parameters. The function sends back a return value that replaces the call.</figcaption></figure>
+<div class="callout ms"><p>"Give the term for Count and Message in a procedure header and explain their use": they are <strong>parameters</strong>, used to pass values into the procedure.</p></div>
+
+<h3 class="sub-title">Parameters: by value and by reference</h3>
+<p class="explanation">Parameters pass data into a subroutine. How they are passed matters.</p>
+<ul>
+<li><strong>By value</strong> (<code>BYVAL</code>): the subroutine gets a <em>copy</em> of the argument. Changing the parameter inside does not change the original variable. This is the default and the safe choice.</li>
+<li><strong>By reference</strong> (<code>BYREF</code>): the subroutine gets the <em>variable itself</em> (its address). Changing the parameter changes the original. Use it when a procedure must give results back, or must change a large array without copying it.</li>
+</ul>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE Double(BYVAL A : INTEGER, BYREF B : INTEGER)
+   A ← A * 2
+   B ← B * 2
+ENDPROCEDURE</code></pre>
+<p class="explanation">After <code>X ← 5</code>, <code>Y ← 5</code>, <code>CALL Double(X, Y)</code>, the variable <code>X</code> is still 5 (a copy was changed) and <code>Y</code> is now 10 (the original was changed).</p>
+<div class="runner" data-lang="pseudocode" data-title="By value and by reference"><pre>PROCEDURE Double(BYVAL A : INTEGER, BYREF B : INTEGER)
+   A ← A * 2
+   B ← B * 2
+ENDPROCEDURE
+
+FUNCTION Average(A : REAL, B : REAL) RETURNS REAL
+   RETURN (A + B) / 2
+ENDFUNCTION
+
+DECLARE X, Y : INTEGER
+X ← 5
+Y ← 5
+CALL Double(X, Y)
+OUTPUT "X = ", X, " and Y = ", Y
+OUTPUT "Mean of 4 and 9 is ", Average(4, 9)</pre></div>
+<div class="callout warn"><p>Past papers show a loop variable passed <code>BYREF</code> to a procedure that changes it. The procedure alters the loop's own variable, so the loop behaves in an unexpected way. Pass by value unless the subroutine truly needs to change the original.</p></div>
+
+<h3 class="sub-title">Local and global variables</h3>
+<p class="explanation">A <strong>local variable</strong> is declared inside a subroutine. It can be used only there, and exists only while the subroutine runs. A <strong>global variable</strong> is declared outside all subroutines. Every part of the program can use it, and it exists for the whole run.</p>
+<ul>
+<li>Local variables let different subroutines reuse the same names, keep each subroutine self-contained, and free the memory when the subroutine ends.</li>
+<li>A local variable starts again each call. If a global <code>MyString</code> that builds up text is made local, a new one is created at every call and the earlier contents are lost.</li>
+<li>Prefer parameters and local variables to globals. Globals can be changed from anywhere, which makes errors hard to trace.</li>
+</ul>
+<div class="callout ms"><p>One difference between local and global: scope (where it can be used) or lifetime (how long it exists in memory). Benefits of local: names can be reused, modules are self-contained, memory is reused.</p></div>
+
+<h3 class="sub-title">Writing efficient pseudocode</h3>
+<p class="explanation"><strong>Efficient</strong> code does its job with few steps and little memory, and is easy to follow. In the exam, you write efficient pseudocode when you:</p>
+<ul>
+<li>use the right loop: <code>FOR</code> when the count is known, with no extra counter lines;</li>
+<li>stop a search as soon as the item is found (a conditional loop, or <code>RETURN</code> at once), instead of checking everything;</li>
+<li>use a built-in function (<code>MOD</code>, <code>LENGTH</code>, <code>MID</code>) instead of long hand-made code;</li>
+<li>work out a value once, store it in a variable and reuse it, not repeat the same calculation in a loop;</li>
+<li>combine tests with <code>AND</code> and <code>OR</code>, or use <code>ELSE</code> or <code>CASE</code>, instead of many separate <code>IF</code> statements;</li>
+<li>move repeated code into a subroutine;</li>
+<li>use constants and meaningful names; declare variables; use indentation.</li>
+</ul>
+<div class="derive" data-title="Making a wrap-around index shorter"><div class="step"><p>A buffer has three lines. After line 3, the next line is 1. The code uses an IF to reset <code>LineNum</code>.</p><pre class="code" data-lang="pseudocode"><code>LineNum ← LineNum + 1
+IF LineNum &gt; 3
+   THEN
+      LineNum ← 1
+ENDIF</code></pre></div><div class="step"><p>The value cycles 1, 2, 3, 1, 2, 3. A remainder does this in one statement.</p><pre class="code" data-lang="pseudocode"><code>LineNum ← (LineNum MOD 3) + 1</code></pre><p class="why">3 MOD 3 is 0, then +1 gives 1. 1 MOD 3 is 1, then +1 gives 2. One statement replaces four lines.</p></div></div>
+
+<h3 class="sub-title">Worked examples</h3>
+<div class="derive" data-title="Write a function that counts a character"><div class="step"><p>Write <code>GetNum(Text, Target)</code> that returns how many times <code>Target</code> (a CHAR) appears in the string <code>Text</code>. The test is case-sensitive.</p></div><div class="step"><p>It gives one answer, so use a function. The header has two parameters and returns an INTEGER.</p><pre class="code" data-lang="pseudocode"><code>FUNCTION GetNum(Text : STRING, Target : CHAR) RETURNS INTEGER</code></pre></div><div class="step"><p>Use local variables for the index and the count. Loop over every position and compare one character at a time.</p><pre class="code" data-lang="pseudocode"><code>   DECLARE Index, Count : INTEGER
+   Count ← 0
+   FOR Index ← 1 TO LENGTH(Text)
+      IF MID(Text, Index, 1) = Target
+         THEN
+            Count ← Count + 1
+      ENDIF
+   NEXT Index
+   RETURN Count
+ENDFUNCTION</code></pre><p class="why">Initialise <code>Count</code> before the loop. Return after the loop ends, not inside it. A call such as <code>OUTPUT GetNum("banana", 'a')</code> outputs 3.</p></div></div>
+<div class="derive" data-title="Write a procedure with a loop and a total"><div class="step"><p>Write <code>Count()</code> that inputs values until 99 is entered, counts the odd and even values, and outputs both counts.</p></div><div class="step"><p>It outputs and returns nothing, so use a procedure. The number of inputs is unknown, so use a conditional loop. Declare and initialise the counts first.</p></div><div class="step"><p>Input once before the loop, test with <code>MOD</code>, and output after the loop.</p><pre class="code" data-lang="pseudocode"><code>PROCEDURE Count()
+   DECLARE Value, Odds, Evens : INTEGER
+   Odds ← 0
+   Evens ← 0
+   INPUT Value
+   WHILE Value &lt;&gt; 99
+      IF Value MOD 2 = 0
+         THEN
+            Evens ← Evens + 1
+         ELSE
+            Odds ← Odds + 1
+      ENDIF
+      INPUT Value
+   ENDWHILE
+   OUTPUT "Odd: ", Odds, " Even: ", Evens
+ENDPROCEDURE</code></pre><p class="why">The marks are for the heading and ending, declarations, the loop, the input inside it, the odd or even test, the counts set before the loop, and the output with a message.</p></div></div>
+<div class="callout tip"><p>In "write a subroutine" questions, read the name, the parameters and the return type in the question and copy them exactly. Check: header, local declarations, loop, test, <code>RETURN</code> on every path, and the matching <code>END</code> keyword. When a main program has to be written, call the subroutines in the order the question gives.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which statement is true of a function?</p><div class="mcq-options"><button data-why="A procedure does not return a value, so it cannot be used like this.">It is called with CALL as a separate statement</button><button data-correct>Its return value replaces the call in an expression</button><button data-why="A function can have none, one or more parameters.">It must have no parameters</button><button data-why="That is a procedure.">It never returns a value</button></div><p class="mcq-why">A function is used inside an expression, such as <code>Total ← Add(2, 3)</code>. The call is replaced by the value it returns.</p></div>
+<div class="mcq"><p class="mcq-q">In <code>CALL Greet("Sam", 3)</code> what are <code>"Sam"</code> and <code>3</code>?</p><div class="mcq-options"><button data-why="Parameters are the names in the header.">Parameters</button><button data-why="The return value is what a function sends back. A procedure call has none.">Return values</button><button data-why="The header is the first line of the definition.">The header</button><button data-correct>Arguments</button></div><p class="mcq-why">Arguments are the actual values given in the call. They are copied into the parameters.</p></div>
+<div class="mcq"><p class="mcq-q">A procedure has <code>BYREF N : INTEGER</code> and sets <code>N ← 0</code>. What happens to the variable passed in?</p><div class="mcq-options"><button data-why="A copy is only made for BYVAL.">It is unchanged</button><button data-why="Nothing in the call changes the data type.">It changes type</button><button data-correct>It also becomes 0</button><button data-why="Passing by reference does not cause an error. It is allowed.">The program gives an error</button></div><p class="mcq-why">By reference gives the procedure the original variable, so a change inside is a change to the caller's variable.</p></div>
+<div class="mcq"><p class="mcq-q">Which task is best written as a function?</p><div class="mcq-options"><button data-why="This outputs only. A procedure is better.">Display a menu on the screen</button><button data-why="This changes an array and gives no single value. A procedure is better.">Sort an array</button><button data-correct>Test whether a password is valid and give TRUE or FALSE</button><button data-why="This writes data to a file. A procedure is better.">Save all records to a file</button></div><p class="mcq-why">The job gives one answer (a BOOLEAN) that the caller uses in an IF. That is a function.</p></div>
+<div class="mcq"><p class="mcq-q">Give one benefit of a local variable over a global one.</p><div class="mcq-options"><button data-why="Globals are the ones available everywhere. Locals are not.">It can be used anywhere in the program</button><button data-why="Local variables do not keep their value between calls.">It keeps its value between calls</button><button data-why="Local variables need declaring just like global ones.">It does not need declaring</button><button data-correct>The name can be reused in other subroutines without clashing</button></div><p class="mcq-why">A local variable exists only inside its own subroutine, so subroutines stay self-contained and share no names by accident.</p></div>
+
+<!-- coverage: "define and use a procedure; a procedure may have none, one or more parameters" -> Procedures (h3) -->
+<!-- coverage: "explain where in the construction of an algorithm it would be appropriate to use a procedure" -> Where to use a procedure or a function (h3), Why use subroutines (h3) -->
+<!-- coverage: "use parameters; passed by reference or by value" -> Parameters: by value and by reference (h3) -->
+<!-- coverage: "define and use a function; used in an expression, return value replaces the call" -> Functions (h3) -->
+<!-- coverage: "explain where in the construction of an algorithm it is appropriate to use a function" -> Where to use a procedure or a function (h3), Functions (h3) -->
+<!-- coverage: "terminology: header, interface, parameter, argument, return value" -> Terminology (h3) with diagram -->
+<!-- coverage: "write efficient pseudocode" -> Writing efficient pseudocode (h3) -->

@@ -53,7 +53,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BANK = os.environ.get("IALQ_BANK", r"D:\IAL-drive-papers\bank")
 SITE = os.environ.get("IALQ_SITE") or os.path.abspath(os.path.join(HERE, "..", ".."))
 EXTRA = os.environ.get("IALQ_EXTRA") or os.path.join(os.path.dirname(SITE), "ialprep-bank")
-SUBJECTS = ("physics", "chemistry", "biology", "maths", "it")
+SUBJECTS = ("physics", "chemistry", "biology", "maths", "it", "cs")
 FILE_LIMIT = 20000      # files in one Cloudflare Pages project on the Free plan
 
 
@@ -122,7 +122,8 @@ def main():
             skipped += 1
             continue
         pid = r["paper_id"]
-        m = re.match(r"(W[A-Z]{2}\d{2})A?_([A-Za-z]+)(\d{4})$", pid)
+        # WPH11A_Jan2026 is Unit WPH11; a Cambridge paper, CS9618_12_Jun2023, is component CS9618_12
+        m = re.match(r"(W[A-Z]{2}\d{2})A?_([A-Za-z]+)(\d{4})$", pid) or re.match(r"(CS\d{4}_\d{2})_([A-Za-z]+)(\d{4})$", pid)
         unit_code, month, year = (m.group(1), m.group(2), int(m.group(3))) if m else (pid, "", 0)
         img_name = safe_file(r["id"]) + ".webp"
         src = r.get("screenshot")

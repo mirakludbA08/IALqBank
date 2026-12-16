@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manipulating data · Edexcel IAL IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/12-manipulating-data">
+<meta name="description" content="Data integrity, data dictionaries, validation, normalisation to third normal form, logical data models and Big Data for Edexcel IAL IT Unit 3.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Manipulating data · Edexcel IAL IT notes">
+<meta property="og:description" content="Data integrity, data dictionaries, validation, normalisation to third normal form, logical data models and Big Data for Edexcel IAL IT Unit 3.">
+<meta property="og:url" content="https://ialprep.com/notes/it/12-manipulating-data">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-it.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Manipulating data</h1>
+<p class="IntroductionText">This topic is about keeping data correct and useful. First you learn how to protect data integrity, describe data in a data dictionary and check input with validation. Then you learn how relational databases remove redundancy through normalisation and how to draw a logical data model. Last, you study Big Data: its features, the systems that support it and how it is used. It is examined in Unit 3 (WIT13), often as data dictionary, validation and third normal form questions.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-12-1"><span class="spec-badge"><small>Spec</small>12.1</span>Data integrity</h2>
+
+<div class="callout spec"><ul>
+<li>Why data integrity matters and how it is kept (data governance).</li>
+<li>What a data dictionary is, what it contains and what it is used for; how to read and write one.</li>
+<li>What validation is and why it is needed.</li>
+<li>How to read and design validation rules: presence, range, lookup, list, length, format and check digit.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Data integrity</strong> means data is accurate, complete, consistent and reliable.</li>
+<li>Data governance keeps integrity using policies, access rights, backups, audit trails and normalisation.</li>
+<li>A data dictionary describes every field: name, data type, size, key, validation and more.</li>
+<li>Validation checks data is reasonable. It does not prove data is true.</li>
+<li>Seven validation types: presence, range, lookup, list, length, format, check digit.</li>
+</ul>
+
+<h3 class="sub-title">Data integrity and why it matters</h3>
+<p class="explanation"><strong>Data integrity</strong> is the accuracy, completeness, consistency and reliability of data over its whole life. Decisions, reports and services all rely on it. Poor integrity can mean wrong bills, wrong medical records, lost customers, fines and bad business decisions.</p>
+<p class="explanation">Causes of weak integrity (besides users typing false or inaccurate data):</p>
+<ul>
+<li>Human transcription errors, such as typing 1956 instead of 1965.</li>
+<li>Malware, hacking, or a lack of access rights letting people change data.</li>
+<li>Processing or program errors, or a lack of validation.</li>
+<li>Undetected errors during transmission.</li>
+<li>Hardware failure, such as a disk fault.</li>
+</ul>
+<div class="callout ms"><p>"Give two causes of weak data integrity other than false or inaccurate data" gets 1 mark each for: transcription errors, malware or hacking or poor access rights, program errors or no validation, transmission errors, hardware failure.</p></div>
+
+<h3 class="sub-title">Maintaining integrity: data governance</h3>
+<p class="explanation"><strong>Data governance</strong> is the set of rules, roles and processes an organisation uses to keep its data accurate, secure and properly used. Methods include:</p>
+<ul>
+<li><strong>Validation</strong> on input (see below).</li>
+<li><strong>Removing redundancy</strong> by normalising the database, so each fact is stored once.</li>
+<li><strong>Access controls</strong> and <strong>least privilege</strong>: each user gets only the rights they need.</li>
+<li><strong>Audit trails</strong>: a record of who changed what and when.</li>
+<li><strong>Backups</strong> and an <strong>archive</strong>. An archive holds old data for the long term, often offline or in the cloud, in a different location, compressed, on slow media that is slow to restore.</li>
+<li><strong>User policies</strong>: staff rights and responsibilities, acceptable use, no password sharing, penalties for breaking the rules.</li>
+<li><strong>Password rules</strong>: a mix of digits, upper case and lower case, and a minimum length such as 8.</li>
+</ul>
+<div class="callout ms"><p>Past marks went for: normalise or remove redundancy, access controls, audit trails, backups, least privilege; archive stored offline or in the cloud at a different location; password rules with a mix of characters and minimum length 8.</p></div>
+
+<h3 class="sub-title">The data dictionary</h3>
+<p class="explanation">A <strong>data dictionary</strong> is a document that describes the structure of a database: every table and every field in it. It holds data about data (metadata).</p>
+<p class="explanation"><strong>Features</strong> (what it holds about each field): field name, data type, size or length, whether the field is required, validation rule or format, key status (primary or foreign), an example value, a description and sometimes an alias.</p>
+<p class="explanation"><strong>Functions</strong> (what it is for):</p>
+<ul>
+<li>It gives developers and users one agreed description of the data.</li>
+<li>It helps keep data consistent, because every field has a defined type and rule.</li>
+<li>It supports design and maintenance, so new staff can understand the database.</li>
+<li>It documents the validation rules that protect integrity.</li>
+</ul>
+<div class="callout ms"><p>"Give two items a data dictionary holds about each field": name, data type, size, required, validation rule, key status, example, description, alias (1 mark each).</p></div>
+
+<h3 class="sub-title">Interpreting and constructing a data dictionary</h3>
+<p class="explanation">To construct one, look at sample data or a form and decide for each field:</p>
+<ol>
+<li>A clear field name. Name the table too.</li>
+<li>The data type: text (string), integer, decimal or currency, date, Boolean.</li>
+<li>The size. Text needs a sensible maximum length. A date is usually 10 characters (dd/mm/yyyy).</li>
+<li>Whether it is the primary key, a foreign key or neither.</li>
+<li>Whether it is required, and any validation or format.</li>
+</ol>
+<div class="callout warn"><p>Numbers you never calculate with, such as phone numbers, must be text. An integer would drop a leading zero. Money should be decimal or currency, not integer. IDs that are counted up automatically are integers.</p></div>
+
+<div class="derive" data-title="Data dictionary for an Employee table">
+<div class="step"><p>Build a data dictionary for Employee with these fields: ID (allocated automatically, 1, 2, 3...), last name, phone (10 digits, 07 start), date of birth, drives (yes or no).</p></div>
+<div class="step"><p>ID: integer, size not needed, primary key, required.</p></div>
+<div class="step"><p>Last name: text, size 15 or more, required.</p></div>
+<div class="step"><p>Phone: text (so the leading 0 is kept), size 10 or 11, format check.</p></div>
+<div class="step"><p>Date of birth: date, size 10, format dd/mm/yyyy. Drives: Boolean.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Size</th><th>Key</th><th>Required</th><th>Validation</th></tr></thead><tbody>
+<tr><td>empID</td><td>Integer</td><td>-</td><td>Primary</td><td>Yes</td><td>Unique</td></tr>
+<tr><td>lastName</td><td>Text</td><td>15</td><td>-</td><td>Yes</td><td>Presence, length</td></tr>
+<tr><td>phone</td><td>Text</td><td>10</td><td>-</td><td>Yes</td><td>Format</td></tr>
+<tr><td>dob</td><td>Date</td><td>10</td><td>-</td><td>Yes</td><td>Format, range</td></tr>
+<tr><td>drives</td><td>Boolean</td><td>-</td><td>-</td><td>Yes</td><td>-</td></tr>
+</tbody></table></div>
+<p class="why">Marks go for suitable types, a primary key, sensible sizes and format validation.</p></div>
+</div>
+
+<div class="callout ms"><p>In data dictionary questions each mark is for one sensible choice: an appropriate type, a primary key shown, sensible text sizes, date format, email or other format validation, and a sensible table name.</p></div>
+
+<h3 class="sub-title">Data validation: concept and need</h3>
+<p class="explanation"><strong>Validation</strong> is an automatic check that data entered is reasonable and allowed. It is done by the software as data is input. Its need: it stops many errors before they enter the system, protects integrity, saves time fixing mistakes and stops programs failing on bad data.</p>
+<div class="callout warn"><p>Validation does not check that data is correct. A date of birth of 05/03/2008 passes validation even if the real date was 03/05/2008. Data can be <strong>valid but inaccurate</strong>: valid means it fits the rules and is plausible; accurate means it is true. Checking accuracy needs verification, such as double entry or proofreading.</p></div>
+
+<h3 class="sub-title">Validation rules</h3>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Presence</strong></td><td>Data must be entered; the field cannot be blank.</td><td>Equipment name, password</td></tr>
+<tr><td><strong>Range</strong></td><td>Number or date must lie between a minimum and a maximum.</td><td>Rental hours 1 to 12; age 0 to 120</td></tr>
+<tr><td><strong>Lookup</strong></td><td>Value must match one found in another table or stored list, often chosen from a drop-down.</td><td>Programme code checked against a Programme table</td></tr>
+<tr><td><strong>List</strong></td><td>Value must be one of a short fixed set of allowed values.</td><td>Size is S, M or L</td></tr>
+<tr><td><strong>Length</strong></td><td>Number of characters must be exact, or within a minimum and maximum.</td><td>Name 1 to 25 characters; phone 11 digits</td></tr>
+<tr><td><strong>Format</strong></td><td>Data must follow a set pattern of letters, digits and symbols.</td><td>Postcode; email with @; date dd/mm/yyyy; LLNNNNNNN</td></tr>
+<tr><td><strong>Check digit</strong></td><td>An extra digit, worked out from the other digits by a formula, is recalculated on entry and must match.</td><td>Credit card number; ISBN; barcode</td></tr>
+</tbody></table></div>
+<p class="explanation">Lookup and list are close. Use <em>list</em> for a small fixed set written into the rule; use <em>lookup</em> when the allowed values are held in a table that can change.</p>
+
+<div class="derive" data-title="Check digit worked example (modulus 11)">
+<div class="step"><p>An ID has digits 4 3 7 and a check digit. Weights are 4, 3, 2. Find the check digit.</p></div>
+<div class="step"><p>Multiply each digit by its weight: 4 x 4 = 16, 3 x 3 = 9, 7 x 2 = 14.</p></div>
+<div class="step"><p>Add: 16 + 9 + 14 = 39. Divide by 11: 39 = 3 x 11 + 6, so the remainder is 6.</p></div>
+<div class="step"><p>Check digit = 11 - 6 = 5. The full code is 4375.</p><p class="why">On entry the computer repeats the sum. If the answer differs from the last digit, the code has been mistyped.</p></div>
+</div>
+<p class="explanation">A check digit catches common mistakes such as a wrong digit or two swapped digits. It does not prove the number belongs to a real person or item.</p>
+
+<div class="derive" data-title="Choosing the validation for a form">
+<div class="step"><p>Name the validation for each field: Surname (up to 25 characters), Password (must be entered), Subject (from a set of options), Credit card number, Postcode.</p></div>
+<div class="step"><p>Surname: length check (0 &lt; length &lt;= 25). Password: presence check.</p></div>
+<div class="step"><p>Subject: list or lookup check. Credit card: check digit. Postcode: format check.</p></div>
+</div>
+<div class="callout tip"><p>Always say what the rule is, not only its name: "range check, hours between 1 and 12". Choose the check that fits the data. Do not say "validation" on its own.</p></div>
+
+<div class="callout example"><p>A shop form asks for quantity. A range check stops 0 or 5000. A presence check stops a blank. Neither stops the user typing 7 when they meant 17. That is accuracy, not validity.</p></div>
+
+<div class="mcq"><p class="mcq-q">A date of birth of 31/02/2000 is rejected. Which check is the most likely cause?</p><div class="mcq-options"><button data-why="Presence only checks that something was typed.">Presence check</button><button data-correct>Format or range check on the date</button><button data-why="A check digit applies to codes such as card numbers.">Check digit</button><button data-why="Lookup compares with values stored in another table.">Lookup check</button></div><p class="mcq-why">31/02 is not a possible date, so the date rules reject it.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about validation is correct?</p><div class="mcq-options"><button data-why="Validation cannot know the true value.">It proves data is correct.</button><button data-why="Verification is the check that data matches the source.">It compares data with the original source.</button><button data-correct>It checks data is reasonable and allowed, but not that it is true.</button><button data-why="Validation is done by software, not only by people.">It is only done by people reading the data.</button></div><p class="mcq-why">Data can be valid but inaccurate.</p></div>
+<div class="mcq"><p class="mcq-q">Which field should be stored as text, not as an integer?</p><div class="mcq-options"><button data-why="Quantity is counted and used in sums.">Quantity in stock</button><button data-why="Age is a number used in calculation.">Age</button><button data-why="Total spend should be decimal or currency.">Total spend</button><button data-correct>Mobile phone number</button></div><p class="mcq-why">Phone numbers are not calculated with and often start with 0, which an integer would drop.</p></div>
+<div class="mcq"><p class="mcq-q">Which is NOT normally held in a data dictionary?</p><div class="mcq-options"><button data-why="Data type is a standard entry.">Data type of a field</button><button data-why="Key status is a standard entry.">Whether a field is a primary key</button><button data-correct>The full list of customer records</button><button data-why="Validation rules are recorded for each field.">Validation rule of a field</button></div><p class="mcq-why">The dictionary describes the structure of the data, not the records.</p></div>
+<div class="mcq"><p class="mcq-q">The last digit of a barcode is recalculated from the other digits when scanned. This is a:</p><div class="mcq-options"><button data-why="Range checks that a value lies between limits.">Range check</button><button data-why="Length checks the number of characters.">Length check</button><button data-correct>Check digit</button><button data-why="Presence checks that data exists.">Presence check</button></div><p class="mcq-why">The extra digit is worked out by a formula and checked on input.</p></div>
+
+<h2 class="section-title" id="sp-12-2"><span class="spec-badge"><small>Spec</small>12.2</span>Relational databases</h2>
+
+<div class="callout spec"><ul>
+<li>What data redundancy is and the problems it causes.</li>
+<li>What normalisation is and why it is needed.</li>
+<li>How to normalise data into first, second and third normal forms.</li>
+<li>How to design a logical data model: normalised data, relations and relationships.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Redundancy</strong> is the same data stored more than once.</li>
+<li>Redundancy wastes storage and causes insert, update and delete anomalies and inconsistency.</li>
+<li><strong>Normalisation</strong> splits data into linked tables so each fact is stored once.</li>
+<li>1NF: no repeating groups. 2NF: no partial dependencies. 3NF: no non-key dependencies.</li>
+<li>Write tables as Table (<u>primary key</u>, field, foreign key*). Relationships are one-to-many, one-to-one or many-to-many.</li>
+</ul>
+
+<h3 class="sub-title">Data redundancy and its problems</h3>
+<p class="explanation"><strong>Data redundancy</strong> means the same data is stored more than once. A flat file where a customer's address is repeated on every order row is an example.</p>
+<p class="explanation">Problems:</p>
+<ul>
+<li><strong>Wasted storage</strong>, which costs money and slows searching and backups.</li>
+<li><strong>Inconsistency</strong>: one copy is changed and the others are not, so the database holds conflicting values and integrity is lost.</li>
+<li><strong>Update anomaly</strong>: changing one fact means changing many rows. Missing one causes errors.</li>
+<li><strong>Insert anomaly</strong>: you cannot add a fact without another. For example, you cannot add a new product until someone orders it.</li>
+<li><strong>Delete anomaly</strong>: deleting one record removes other facts too. Deleting the only order for a customer also deletes the customer.</li>
+</ul>
+<div class="callout ms"><p>"Explain one benefit of removing redundancy" is a linked 2 marks: less storage used; values cannot get out of step, so data is more consistent; faster queries. Say the benefit and then the reason.</p></div>
+
+<h3 class="sub-title">Normalisation: concept and need</h3>
+<p class="explanation"><strong>Normalisation</strong> is a step-by-step process that organises data into separate related tables so that redundancy is removed and each fact is held once. Tables are linked by keys.</p>
+<p class="explanation">Need: it reduces redundancy, avoids the anomalies above, improves consistency and integrity (related data is changed in one place) and makes the database easier to maintain.</p>
+<div class="callout ms"><p>A benefit "other than reduced redundancy" is credited as: improved consistency or fewer insert, update and delete anomalies, because related data changes together; or better integrity, because related data is held in one place. "More accurate" or "up to date" alone is not credited.</p></div>
+
+<h3 class="sub-title">Keys</h3>
+<ul>
+<li>A <strong>primary key</strong> uniquely identifies each record in a table. It is underlined.</li>
+<li>A <strong>composite key</strong> is a primary key made of two or more fields together.</li>
+<li>A <strong>foreign key</strong> is a field that holds the primary key of another table, creating a link. It is marked with a star (*).</li>
+</ul>
+<p class="explanation">The notation used in exams is one line per table: <code>Employee (<u>empID</u>, empName, postcode)</code>. A foreign key is shown as <code>empID*</code>. A composite key underlines every field in it.</p>
+
+<h3 class="sub-title">First, second and third normal form</h3>
+<div class="table-wrap"><table><thead><tr><th>Form</th><th>Rule</th><th>Fix</th></tr></thead><tbody>
+<tr><td><strong>1NF</strong></td><td>Every field holds one value (atomic). No repeating groups of fields or rows. There is a primary key.</td><td>Split repeats into separate rows; choose a key.</td></tr>
+<tr><td><strong>2NF</strong></td><td>In 1NF, and every non-key field depends on the <em>whole</em> key. No <strong>partial dependency</strong> (only matters with a composite key).</td><td>Move fields that depend on part of the key to their own table.</td></tr>
+<tr><td><strong>3NF</strong></td><td>In 2NF, and no non-key field depends on another non-key field (<strong>transitive dependency</strong>).</td><td>Move those fields to their own table; keep the link as a foreign key.</td></tr>
+</tbody></table></div>
+<p class="explanation">A way to remember 3NF: every non-key field depends on the key, the whole key and nothing but the key.</p>
+
+<div class="derive" data-title="Normalise an orders table to 3NF">
+<div class="step"><p>Unnormalised data: Order (OrderID, OrderDate, CustID, CustName, then for each item bought: ProdID, ProdName, Qty). One order can contain many items.</p></div>
+<div class="step"><p><strong>1NF.</strong> Remove the repeating group so each row holds one item. The key becomes OrderID and ProdID together.</p><p>Order (<u>OrderID</u>, <u>ProdID</u>, OrderDate, CustID, CustName, ProdName, Qty)</p></div>
+<div class="step"><p><strong>2NF.</strong> OrderDate, CustID and CustName depend only on OrderID. ProdName depends only on ProdID. Only Qty needs both. Split:</p><p>Order (<u>OrderID</u>, OrderDate, CustID, CustName)<br>OrderLine (<u>OrderID</u>*, <u>ProdID</u>*, Qty)<br>Product (<u>ProdID</u>, ProdName)</p></div>
+<div class="step"><p><strong>3NF.</strong> In Order, CustName depends on CustID, which is not the key. Move it out:</p><p>Order (<u>OrderID</u>, OrderDate, CustID*)<br>Customer (<u>CustID</u>, CustName)<br>OrderLine (<u>OrderID</u>*, <u>ProdID</u>*, Qty)<br>Product (<u>ProdID</u>, ProdName)</p><p class="why">Check: each fact (customer name, product name) is stored once, and every non-key field depends on its table's key only.</p></div>
+</div>
+
+<div class="derive" data-title="Normalise employees with several phone numbers and projects">
+<div class="step"><p>Flat data: empID, empName, postcode, telephone (several per employee), projID, projName (an employee works on several projects).</p></div>
+<div class="step"><p>Employee facts depend on empID alone: Employee (<u>empID</u>, empName, postcode).</p></div>
+<div class="step"><p>Telephone numbers repeat for an employee: Contact (<u>empID</u>*, <u>telephone</u>) with a composite key.</p></div>
+<div class="step"><p>Project facts depend on projID alone: Project (<u>projID</u>, projName). Which employee works on which project is a many-to-many link, so use Work (<u>empID</u>*, <u>projID</u>*).</p><p class="why">A many-to-many relationship is always broken into two one-to-many relationships with a linking table.</p></div>
+</div>
+<div class="callout ms"><p>For "write a third normal form model" the marks are for: the right number of tables, a primary key in each (composite where needed), only the correct foreign keys, every field in the right table with nothing missing or extra, and correct notation (one line per table, keys underlined, foreign keys starred). Without the parenthetical notation the maximum is reduced by one mark.</p></div>
+<div class="callout warn"><p>Common mistakes: forgetting the linking table for a many-to-many; leaving a repeating item inside a table; putting a foreign key in the wrong table (it goes on the "many" side); mixing two different valid solutions.</p></div>
+
+<h3 class="sub-title">Logical data model: relations and relationships</h3>
+<p class="explanation">A <strong>logical data model</strong> shows the entities (tables or relations), their attributes (fields), the keys and the relationships between entities. It does not say which DBMS will be used. It is drawn as an entity-relationship (E-R) diagram or written in the one-line notation.</p>
+<p class="explanation">An <strong>entity</strong> is something we store data about (Customer). A <strong>relation</strong> is the table that holds it. Relationship types:</p>
+<ul>
+<li><strong>One-to-one (1:1)</strong>: one record matches one record, such as one person and one passport.</li>
+<li><strong>One-to-many (1:M)</strong>: one customer places many orders. The foreign key sits in the "many" table.</li>
+<li><strong>Many-to-many (M:M)</strong>: a student takes many courses and a course has many students. It is replaced by a linking table.</li>
+</ul>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="E-R diagram: Customer one-to-many Order, Order one-to-many OrderLine, Product one-to-many OrderLine">
+<defs><marker id="arr-12-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="10" y="60" width="140" height="70" rx="6"/>
+<text class="dg-bold" x="80" y="85" text-anchor="middle">Customer</text>
+<text class="dg-small" x="80" y="108" text-anchor="middle">CustID, CustName</text>
+<rect class="dg-fill" x="200" y="60" width="140" height="70" rx="6"/>
+<text class="dg-bold" x="270" y="85" text-anchor="middle">Order</text>
+<text class="dg-small" x="270" y="108" text-anchor="middle">OrderID, CustID*</text>
+<rect class="dg-fill" x="390" y="60" width="140" height="70" rx="6"/>
+<text class="dg-bold" x="460" y="85" text-anchor="middle">OrderLine</text>
+<text class="dg-small" x="460" y="108" text-anchor="middle">OrderID*, ProdID*</text>
+<rect class="dg-fill" x="570" y="60" width="140" height="70" rx="6"/>
+<text class="dg-bold" x="640" y="85" text-anchor="middle">Product</text>
+<text class="dg-small" x="640" y="108" text-anchor="middle">ProdID, ProdName</text>
+<line class="dg-line" x1="150" y1="95" x2="200" y2="95"/>
+<line class="dg-line" x1="340" y1="95" x2="390" y2="95"/>
+<line class="dg-line" x1="530" y1="95" x2="570" y2="95"/>
+<path class="dg-line" d="M186,95 L200,85 M186,95 L200,105"/>
+<path class="dg-line" d="M376,95 L390,85 M376,95 L390,105"/>
+<path class="dg-line" d="M544,95 L530,85 M544,95 L530,105"/>
+<text class="dg-small" x="360" y="170" text-anchor="middle">A crow's foot is the "many" end. * marks a foreign key.</text>
+</svg>
+<figcaption>A logical data model for the orders example. Each line is a one-to-many relationship; 1 is at the "one" end and M at the "many" end.</figcaption></figure>
+
+<div class="derive" data-title="Designing a logical data model from a scenario">
+<div class="step"><p>A canoe shop has Equipment, Customers and Technicians. Customers rent equipment. Technicians inspect equipment. Draw the model.</p></div>
+<div class="step"><p>Customers and equipment are many-to-many (a customer rents many items; an item is rented many times). Add a Rental entity.</p></div>
+<div class="step"><p>Equipment and technicians are many-to-many through inspections. Add an Inspection entity.</p></div>
+<div class="step"><p>Relationships, all one-to-many: Equipment-Rental, Customer-Rental, Equipment-Inspection, Technician-Inspection. Foreign keys go in Rental and Inspection.</p><p class="why">Linking entities hold the foreign keys of both sides.</p></div>
+</div>
+<div class="callout ms"><p>E-R diagram questions credit: each entity with a primary key, all attributes present with none extra, foreign keys in the "many" entity, new entities where needed (such as Comment or Photographer), and the correct relationship type on each link.</p></div>
+
+<div class="callout ms"><p>The 6-mark "discuss problems of redundancy and how normalisation helps" is levelled. Cover wasted storage and cost, anomalies, inconsistency harming integrity; then normalisation splits data into tables linked by keys, stores each field once and reaches 3NF. A balanced, developed discussion reaches the top level.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which problem is an update anomaly?</p><div class="mcq-options"><button data-why="That describes wasted storage.">The database uses extra disk space.</button><button data-correct>A customer's address is changed on one row but not on others.</button><button data-why="That describes a delete anomaly.">Deleting an order removes the only copy of the customer.</button><button data-why="That describes an insert anomaly.">A new product cannot be added until it is ordered.</button></div><p class="mcq-why">An update anomaly appears when repeated data must be changed in many places.</p></div>
+<div class="mcq"><p class="mcq-q">A table has a composite key. A field depends on only part of the key. The table breaks:</p><div class="mcq-options"><button data-why="1NF is about repeating groups and atomic values.">1NF</button><button data-why="3NF is about dependence on non-key fields.">3NF</button><button data-correct>2NF</button><button data-why="Normal forms are not about validation.">Validation rules</button></div><p class="mcq-why">A partial dependency breaks second normal form.</p></div>
+<div class="mcq"><p class="mcq-q">In Order (OrderID, Date, CustID, CustName), CustName depends on CustID. What is this?</p><div class="mcq-options"><button data-why="A partial dependency needs a composite key.">A partial dependency</button><button data-why="A repeating group is several values in one row.">A repeating group</button><button data-why="A foreign key links tables; this is a dependency.">A foreign key</button><button data-correct>A transitive dependency, removed in 3NF</button></div><p class="mcq-why">A non-key field depends on another non-key field, so CustName moves to a Customer table.</p></div>
+<div class="mcq"><p class="mcq-q">How is a many-to-many relationship handled in a logical model?</p><div class="mcq-options"><button data-why="Two tables cannot hold a many-to-many link directly.">Put a foreign key in either table</button><button data-correct>Add a linking table with a foreign key to each side</button><button data-why="Duplicating records is redundancy.">Repeat the records in both tables</button><button data-why="Removing data loses information.">Delete one of the entities</button></div><p class="mcq-why">The linking table turns it into two one-to-many relationships.</p></div>
+
+<h2 class="section-title" id="sp-12-3"><span class="spec-badge"><small>Spec</small>12.3</span>Big Data</h2>
+
+<div class="callout spec"><ul>
+<li>What Big Data is and the issues in collecting it: volume, velocity, variety, veracity, value.</li>
+<li>The infrastructure and services behind it: collection, storage, transmission.</li>
+<li>The impact of storing it: access, processing time, transmission time, security.</li>
+<li>Data mining, data warehousing and data analytics (descriptive, predictive, prescriptive).</li>
+<li>How individuals, organisations and society use it: healthcare, infrastructure planning, transportation, fraud detection.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Big Data</strong> is data so large, fast or varied that ordinary tools cannot handle it.</li>
+<li>The five Vs: volume, velocity, variety, veracity, value.</li>
+<li>It needs systems for collection, storage and transmission.</li>
+<li>Storing it affects access, processing time, transmission time and security.</li>
+<li>Analytics: descriptive (what happened), predictive (what will happen), prescriptive (what to do).</li>
+</ul>
+
+<h3 class="sub-title">The concept of Big Data and the five Vs</h3>
+<p class="explanation"><strong>Big Data</strong> means very large and complex sets of data, often from many sources, that are too big or too fast for traditional database tools to store and process. Each of its features also causes an issue when collecting the data.</p>
+<div class="table-wrap"><table><thead><tr><th>V</th><th>Meaning</th><th>Issue when collecting</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Volume</strong></td><td>The amount of data.</td><td>Needs huge storage and processing power.</td><td>Millions of road sensor readings a day</td></tr>
+<tr><td><strong>Velocity</strong></td><td>The speed data arrives and must be processed.</td><td>Data can be out of date before it is used; systems must keep up in real time.</td><td>Live traffic and card payments</td></tr>
+<tr><td><strong>Variety</strong></td><td>Many types and formats: text, images, video, sensor data, structured and unstructured.</td><td>Hard to combine and store in one structure.</td><td>Accident reports, camera images and social media posts</td></tr>
+<tr><td><strong>Veracity</strong></td><td>How accurate and trustworthy the data is.</td><td>Errors, bias, duplicates and missing values give wrong conclusions.</td><td>Unreliable social media posts</td></tr>
+<tr><td><strong>Value</strong></td><td>How useful the data is to the organisation.</td><td>Collecting and keeping data costs money, so it must give worthwhile insight.</td><td>Customer buying patterns that raise sales</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Past questions gave four situations and asked which V each shows (volume, variety, veracity, velocity; 1 mark each, with value given as the example). Another asked for two characteristics other than volume (any two of velocity, variety, veracity, value).</p></div>
+<div class="callout tip"><p>Match the clue to the V: "a lot of" is volume; "fast, live, real time" is velocity; "different types or formats" is variety; "can we trust it, errors" is veracity; "is it worth it, useful" is value.</p></div>
+
+<h3 class="sub-title">Infrastructure and services</h3>
+<p class="explanation">Big Data only works because of supporting systems.</p>
+<ul>
+<li><strong>Collection</strong>: sensors, Internet of Things devices, web forms, transactions, logs, mobile apps and social media, plus data bought or licensed from others. Collection must be automatic and continuous.</li>
+<li><strong>Storage</strong>: very high capacity storage such as large servers, data centres, multi-site storage and cloud storage. Data warehouses and distributed systems hold it.</li>
+<li><strong>Transmission</strong>: fast, high-capacity networks (fibre, fast WAN, internet links) to move data from the source to storage and then to users.</li>
+</ul>
+<p class="explanation">Other infrastructure needs: strong processing power and analysis software.</p>
+<div class="derive" data-title="Bottlenecks and solutions">
+<div class="step"><p>Name an infrastructure bottleneck and a matching solution.</p></div>
+<div class="step"><p>Slow disks: change to faster SSDs. On-site space runs out: use cloud overflow storage.</p></div>
+<div class="step"><p>Slow network: fibre links and faster switches. Poor internet connection: a better internet service provider. Too little processing power: add more processors.</p><p class="why">Each problem needs a matching fix. A software answer alone was not credited.</p></div>
+</div>
+
+<h3 class="sub-title">Impact of storing Big Data</h3>
+<div class="table-wrap"><table><thead><tr><th>Impact</th><th>Effect</th></tr></thead><tbody>
+<tr><td><strong>Access</strong></td><td>Finding and retrieving the right data is slow in huge stores unless it is indexed. Access must be controlled so only authorised users get it.</td></tr>
+<tr><td><strong>Processing time</strong></td><td>More data takes longer to search and analyse. Faster hardware and parallel processing are needed.</td></tr>
+<tr><td><strong>Transmission time</strong></td><td>Moving very large amounts across a network takes a long time and needs high bandwidth.</td></tr>
+<tr><td><strong>Security</strong></td><td>A large store is a target for hackers. A breach exposes many people. Data needs encryption, access control, backups and compliance with data protection law.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Data mining, data warehousing and data analytics</h3>
+<p class="explanation"><strong>Data warehousing</strong> is storing data from many sources in one large central database, organised for analysis and reporting. It holds historical data, not just live data.</p>
+<p class="explanation"><strong>Data mining</strong> is searching large data sets, such as a warehouse, for hidden patterns, trends and relationships using software, for example finding which products are bought together.</p>
+<p class="explanation"><strong>Data analytics</strong> is analysing data to draw conclusions and support decisions. There are three types.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Question answered</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Descriptive</strong></td><td>What happened?</td><td>Report of last year's fraud cases or hospital admissions</td></tr>
+<tr><td><strong>Predictive</strong></td><td>What is likely to happen?</td><td>Predict which patients may be re-admitted, or next month's demand</td></tr>
+<tr><td><strong>Prescriptive</strong></td><td>What should we do?</td><td>Recommend extra staff on the busiest wards, or the best delivery route</td></tr>
+</tbody></table></div>
+<p class="explanation">Analytics tool functions include reports and dashboards, natural language search, text analysis, machine learning, modelling and security controls.</p>
+
+<h3 class="sub-title">Uses of Big Data</h3>
+<div class="table-wrap"><table><thead><tr><th>Area</th><th>Use</th></tr></thead><tbody>
+<tr><td><strong>Healthcare</strong></td><td>National electronic health records show disease trends, predict outbreaks, tailor treatment and plan services. Benefits patients, staff and governments.</td></tr>
+<tr><td><strong>Infrastructure planning</strong></td><td>Population, usage and sensor data decide where to build roads, schools, power and water systems.</td></tr>
+<tr><td><strong>Transportation</strong></td><td>Live traffic data and GPS give route planning, timetables, congestion control and predicted maintenance.</td></tr>
+<tr><td><strong>Fraud detection</strong></td><td>Mining past fraud builds models. New transactions are compared with them and unusual ones are flagged or blocked.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain one way Big Data is used in fraud detection" (2 linked marks): data mining builds fraud models that are applied to new data; or pattern recognition on known fraud is used to test future transactions; or descriptive analytics of past fraud is compared with current behaviour. The answer must be about Big Data.</p></div>
+<div class="callout ms"><p>Levelled questions (6 and 12 marks) on a bank or on health records reward: how data is obtained (own and bought data), how it is stored (cloud, with volume and velocity issues), descriptive, predictive and prescriptive examples, benefits to citizens, workers and governments, tool functions and a supported conclusion.</p></div>
+<div class="callout example"><p>A bank's card system checks each payment against the customer's normal spending in milliseconds. A purchase abroad at 3 am for a large sum is flagged and the customer is texted. This uses velocity, mining and predictive analytics.</p></div>
+
+<div class="mcq"><p class="mcq-q">A traffic system receives thousands of readings every second and must act on them at once. Which V is this?</p><div class="mcq-options"><button data-why="Volume is the amount, not the speed.">Volume</button><button data-why="Veracity is about trust in the data.">Veracity</button><button data-correct>Velocity</button><button data-why="Variety is the range of formats.">Variety</button></div><p class="mcq-why">Velocity is the speed data arrives and must be processed.</p></div>
+<div class="mcq"><p class="mcq-q">A hospital uses past data to predict next winter's bed demand. This is:</p><div class="mcq-options"><button data-why="Descriptive reports on the past only.">Descriptive analytics</button><button data-why="Prescriptive recommends actions.">Prescriptive analytics</button><button data-correct>Predictive analytics</button><button data-why="Warehousing is storage, not analysis.">Data warehousing</button></div><p class="mcq-why">It forecasts what is likely to happen.</p></div>
+<div class="mcq"><p class="mcq-q">Which best describes data mining?</p><div class="mcq-options"><button data-why="That is data warehousing.">Storing data from many sources centrally</button><button data-correct>Searching large data sets for hidden patterns</button><button data-why="That is part of transmission.">Sending data over a network</button><button data-why="That is validation.">Checking data entered is reasonable</button></div><p class="mcq-why">Mining finds patterns and relationships in stored data.</p></div>
+<div class="mcq"><p class="mcq-q">Which solution matches the bottleneck "slow internet connection"?</p><div class="mcq-options"><button data-why="That fixes slow disks, not the connection.">Change to SSDs</button><button data-why="That adds processing, not bandwidth.">Add more processors</button><button data-correct>Use a better internet service provider or faster links</button><button data-why="That fixes lack of on-site space.">Use cloud overflow storage</button></div><p class="mcq-why">The fix must match the problem: network speed needs better connectivity.</p></div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<h2 class="section-title" id="sp-5-3"><span class="spec-badge"><small>Spec</small>5.3</span>Structured query language (SQL)</h2>
+
+<div class="callout spec"><ul>
+<li>Know how and why SQL is used to manipulate data and data structures.</li>
+<li>Choose and use SQL commands to: run queries and subqueries; create tables with suitable data types; insert, amend and delete records; link tables with UNION and JOIN; use the wildcards % and _; and group, order and count.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>SQL</strong> (structured query language) is the standard language for creating, filling, changing and searching relational databases.</li>
+<li>A query follows the order <code>SELECT ... FROM ... WHERE ... GROUP BY ... ORDER BY</code>.</li>
+<li><code>%</code> stands for any number of characters, <code>_</code> for exactly one character. Use them with <code>LIKE</code>.</li>
+<li><code>JOIN</code> links two tables side by side on a key. <code>UNION</code> stacks the results of two queries.</li>
+<li>Text and dates go in quotes. Numbers do not. A semicolon ends a statement.</li>
+</ul>
+
+<h3 class="sub-title">How and why SQL is used</h3>
+<p class="explanation"><strong>SQL</strong> is a language used to work with relational databases. Its commands do two jobs:</p>
+<ul>
+<li>manipulate <strong>data</strong>: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>;</li>
+<li>manipulate the <strong>data structure</strong> (tables): <code>CREATE TABLE</code>.</li>
+</ul>
+<p class="explanation">You write what you want and the database system works out how to do it.</p>
+
+<div class="callout ms"><p>For "give three reasons why SQL is used to manipulate data" the credited points were: it is designed for manipulating data; it is proven and reliable; it has a large community and many examples; it is simple to start with; it has a powerful instruction set; one stated example command such as <code>SELECT ... FROM ... WHERE</code>.</p></div>
+
+<h3 class="sub-title">Creating tables and data types</h3>
+<p class="explanation">The <code>CREATE TABLE</code> command makes a table. Give each field a name and a <strong>data type</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Holds</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>INT</code></td><td>Whole numbers</td><td>Number in stock</td></tr>
+<tr><td><code>FLOAT</code>, <code>DECIMAL</code></td><td>Numbers with a fractional part</td><td>Price, height</td></tr>
+<tr><td><code>VARCHAR(n)</code></td><td>Text up to n characters</td><td>Name, licence plate</td></tr>
+<tr><td><code>CHAR(n)</code></td><td>Text of exactly n characters</td><td>A fixed code</td></tr>
+<tr><td><code>DATE</code></td><td>A date</td><td>2024-05-31</td></tr>
+<tr><td><code>BOOLEAN</code></td><td>True or false</td><td>Paid or not</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="sql"><code>CREATE TABLE tbl_vehicle (
+    vehicleID INT PRIMARY KEY,
+    licencePlate VARCHAR(8),
+    ownerID INT
+);</code></pre>
+<p class="explanation"><code>PRIMARY KEY</code> marks the primary key. A foreign key can be declared with <code>FOREIGN KEY (ownerID) REFERENCES tbl_owner(ownerID)</code>. A composite key is written <code>PRIMARY KEY (empNum, shiftDate)</code>.</p>
+
+<div class="callout warn"><p>Choose the type to suit the data. Use text for identifiers with leading zeros and phone numbers. Use a decimal type, not <code>INT</code>, for heights and prices. Use at least 7 characters for a licence plate.</p></div>
+
+<h3 class="sub-title">Insert, amend and delete</h3>
+<ul>
+<li><strong>INSERT</strong> adds a record. <strong>UPDATE</strong> changes existing records. <strong>DELETE</strong> removes records.</li>
+</ul>
+<pre class="code" data-lang="sql"><code>INSERT INTO tbl_vehicle (vehicleID, licencePlate, ownerID)
+VALUES (12, 'AB12CDE', 305);
+
+UPDATE tbl_vehicle
+SET ownerID = 410
+WHERE vehicleID = 12;
+
+DELETE FROM tbl_vehicle
+WHERE vehicleID = 12;</code></pre>
+<p class="explanation">Quote text and dates (<code>'AB12CDE'</code>). Do not quote numbers.</p>
+
+<div class="callout warn"><p>Always include <code>WHERE</code> with <code>UPDATE</code> and <code>DELETE</code>. Without it, every record in the table is changed or deleted.</p></div>
+
+<div class="callout ms"><p>A 6-mark question asked for three statements: <code>CREATE TABLE tbl_vehicle</code> with suitable fields and data types (integer, varchar of 7 or more characters, integer); <code>INSERT INTO</code> with a field list and <code>VALUES</code> with the plate in quotes and the numbers not; and <code>SELECT * FROM tbl_vehicle</code>. The clause order must be correct.</p></div>
+
+<h3 class="sub-title">Queries with SELECT</h3>
+<p class="explanation">A <strong>query</strong> asks the database for data. <code>SELECT</code> lists the fields, <code>FROM</code> names the table and <code>WHERE</code> sets conditions. <code>SELECT *</code> means all fields.</p>
+<ul>
+<li>Comparisons: <code>=</code>, <code>&lt;&gt;</code> (not equal), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.</li>
+<li>Combine conditions with <code>AND</code>, <code>OR</code>, <code>NOT</code>.</li>
+<li><code>DISTINCT</code> removes duplicate rows from the result.</li>
+</ul>
+<pre class="code" data-lang="sql"><code>SELECT stockName, stockPrice
+FROM tbl_cups
+WHERE numInStock &lt; 10 AND stockPrice &gt; 12.00;</code></pre>
+<div class="callout ms"><p>For a query that lists low-stock items over a price, the marks were for <code>WHERE numInStock &lt; 10</code> and <code>AND stockPrice &gt; 12.00</code>. For "count books published on or after 1965" they were <code>SELECT COUNT(*) FROM tbl_book</code> and <code>WHERE published &gt;= '1965-01-01'</code>: field name unquoted, the full date.</p></div>
+
+<h3 class="sub-title">Wildcards</h3>
+<p class="explanation">A <strong>wildcard</strong> stands in for unknown characters in a text search. Use it with <code>LIKE</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Wildcard</th><th>Matches</th><th>Example</th><th>Finds</th></tr></thead>
+<tbody>
+<tr><td><code>%</code></td><td>Any number of characters, including none</td><td><code>LIKE 'OHS%'</code></td><td>OHS, OHS12, OHSabc</td></tr>
+<tr><td><code>_</code></td><td>Exactly one character</td><td><code>LIKE 'B_T'</code></td><td>BAT, BET, BIT, BOT</td></tr>
+<tr><td>Both</td><td></td><td><code>LIKE '%7_'</code></td><td>Any text with 7 in the second-last place</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="sql"><code>DELETE FROM tbl_arrival
+WHERE sourceStation LIKE 'OHS%';</code></pre>
+<div class="callout ms"><p>For "delete rows whose station begins with OHS" one mark each: <code>DELETE</code>, <code>FROM tbl_arrival</code>, <code>WHERE sourceStation</code>, and a suitable wildcard such as <code>LIKE 'OHS%'</code>. Minor syntax slips, order and capitals are ignored. For a part number that is partly unreadable, use <code>_</code> for each missing character.</p></div>
+
+<h3 class="sub-title">Ordering, grouping and counting</h3>
+<ul>
+<li><code>ORDER BY field</code> sorts the result. It is ascending by default. Add <code>DESC</code> for descending. It comes last in the query.</li>
+<li><code>COUNT(*)</code> counts rows. <code>COUNT(field)</code> counts non-empty values.</li>
+<li><code>GROUP BY field</code> puts rows with the same value into groups, so a function such as <code>COUNT</code> works on each group.</li>
+</ul>
+<p class="explanation">A group query lists the grouped field and the function in <code>SELECT</code>:</p>
+<pre class="code" data-lang="sql"><code>SELECT mfgName, COUNT(mfgName)
+FROM tbl_cups
+GROUP BY mfgName;</code></pre>
+<p class="explanation">This gives the number of designs for each manufacturer. The clause order is always <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>ORDER BY</code>.</p>
+
+<div class="runner" data-lang="sql" data-title="Group, count and order"><pre class="runner-setup">CREATE TABLE tbl_cups (cupID INT PRIMARY KEY, mfgName VARCHAR(20), numInStock INT, stockPrice DECIMAL(5,2));
+INSERT INTO tbl_cups VALUES (1, 'Brixton', 4, 14.50);
+INSERT INTO tbl_cups VALUES (2, 'Brixton', 20, 9.00);
+INSERT INTO tbl_cups VALUES (3, 'Alder', 7, 12.75);
+INSERT INTO tbl_cups VALUES (4, 'Cawley', 30, 6.50);
+INSERT INTO tbl_cups VALUES (5, 'Alder', 9, 18.00);</pre><pre>SELECT mfgName, COUNT(*)
+FROM tbl_cups
+GROUP BY mfgName
+ORDER BY mfgName;</pre></div>
+
+<h3 class="sub-title">Linking tables: JOIN</h3>
+<p class="explanation">A <strong>JOIN</strong> combines fields from two tables into one result. The tables are matched where the foreign key equals the primary key.</p>
+<pre class="code" data-lang="sql"><code>SELECT plant.officialName, supplier.supplierName, supplier.phone
+FROM plant
+INNER JOIN supplier ON plant.supplierID = supplier.supplierID
+WHERE plant.officialName LIKE 'Mimosa%'
+ORDER BY supplier.supplierName;</code></pre>
+<p class="explanation">Put the table name before a field name (<code>supplier.phone</code>) to make clear which table it is from. Another way to join is <code>FROM plant, supplier WHERE plant.supplierID = supplier.supplierID</code>.</p>
+
+<div class="runner" data-lang="sql" data-title="Join two tables"><pre class="runner-setup">CREATE TABLE supplier (supplierID INT PRIMARY KEY, supplierName VARCHAR(20), phone VARCHAR(12));
+CREATE TABLE plant (plantID INT PRIMARY KEY, officialName VARCHAR(30), heightM DECIMAL(3,1), supplierID INT);
+INSERT INTO supplier VALUES (1, 'Greenleaf', '01234 567890');
+INSERT INTO supplier VALUES (2, 'Abbott Plants', '01987 654321');
+INSERT INTO plant VALUES (10, 'Mimosa pudica', 0.4, 1);
+INSERT INTO plant VALUES (11, 'Mimosa tenuiflora', 2.5, 2);
+INSERT INTO plant VALUES (12, 'Rose', 1.0, 1);</pre><pre>SELECT plant.officialName, supplier.supplierName, supplier.phone
+FROM plant
+INNER JOIN supplier ON plant.supplierID = supplier.supplierID
+WHERE plant.officialName LIKE 'Mimosa%'
+ORDER BY supplier.supplierName;</pre></div>
+
+<div class="callout ms"><p>For a join question the marks were: correct fields only from the correct tables; the condition on the name using a wildcard; <code>AND</code> to combine conditions; a correct join on <code>supplierID</code>; and <code>ORDER BY</code> the supplier name. Syntax errors were tolerated if the intent was clear. Only select the fields asked for.</p></div>
+
+<h3 class="sub-title">Linking tables: UNION</h3>
+<p class="explanation"><strong>UNION</strong> joins the results of two <code>SELECT</code> queries one below the other. Both queries must have the same number of fields, with matching types. <code>UNION</code> removes duplicates. <code>UNION ALL</code> keeps them.</p>
+<pre class="code" data-lang="sql"><code>SELECT title FROM tbl_book
+UNION
+SELECT title FROM tbl_dvd;</code></pre>
+<p class="explanation">This lists each title once, whether it is held as a book, a DVD or both.</p>
+<div class="callout tip"><p>JOIN adds columns (fields from two tables side by side). UNION adds rows (results of two queries stacked). In the exam, "unique titles in one or both" means <code>UNION</code> (<code>UNION ALL</code> was also accepted).</p></div>
+
+<h3 class="sub-title">Subqueries</h3>
+<p class="explanation">A <strong>subquery</strong> is a query inside another query, written in brackets. The inner query runs first and its result is used by the outer query.</p>
+<pre class="code" data-lang="sql"><code>SELECT cupID, stockPrice
+FROM tbl_cups
+WHERE stockPrice &gt; (SELECT AVG(stockPrice) FROM tbl_cups);</code></pre>
+<p class="explanation">The inner query finds the average price. The outer query lists the cups that cost more than that average. A subquery can also return a list, used with <code>IN</code>:</p>
+<pre class="code" data-lang="sql"><code>SELECT plantID, officialName
+FROM plant
+WHERE supplierID IN (SELECT supplierID FROM supplier
+                     WHERE supplierName = 'Greenleaf');</code></pre>
+
+<div class="runner" data-lang="sql" data-title="A subquery"><pre class="runner-setup">CREATE TABLE tbl_cups (cupID INT PRIMARY KEY, mfgName VARCHAR(20), numInStock INT, stockPrice DECIMAL(5,2));
+INSERT INTO tbl_cups VALUES (1, 'Brixton', 4, 14.50);
+INSERT INTO tbl_cups VALUES (2, 'Brixton', 20, 9.00);
+INSERT INTO tbl_cups VALUES (3, 'Alder', 7, 12.75);
+INSERT INTO tbl_cups VALUES (4, 'Cawley', 30, 6.50);
+INSERT INTO tbl_cups VALUES (5, 'Alder', 9, 18.00);</pre><pre>SELECT cupID, stockPrice
+FROM tbl_cups
+WHERE stockPrice &gt; (SELECT AVG(stockPrice) FROM tbl_cups);</pre></div>
+
+<div class="callout tip"><p>Build a query in steps. Write the <code>SELECT</code> and <code>FROM</code> first, then the join, then <code>WHERE</code>, then <code>GROUP BY</code> and <code>ORDER BY</code>. Check that every table and field name is exactly as in the question.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which statement removes the record for vehicle 12 only?</p><div class="mcq-options"><button data-why="Without WHERE this deletes every record in the table.">DELETE FROM tbl_vehicle;</button><button data-why="SELECT only reads records. It does not delete them.">SELECT * FROM tbl_vehicle WHERE vehicleID = 12;</button><button data-correct>DELETE FROM tbl_vehicle WHERE vehicleID = 12;</button><button data-why="UPDATE changes values. It does not remove a record.">UPDATE tbl_vehicle SET vehicleID = 12;</button></div><p class="mcq-why">DELETE with a WHERE condition removes only the matching record.</p></div>
+<div class="mcq"><p class="mcq-q">Which pattern matches CAT, COT and CUT but not COAT?</p><div class="mcq-options"><button data-why="% matches any number of characters, so it would also match COAT.">LIKE 'C%T'</button><button data-correct>LIKE 'C_T'</button><button data-why="This only matches text that is exactly CAT.">= 'CAT'</button><button data-why="% at the end would match COAT and anything after it.">LIKE 'C%'</button></div><p class="mcq-why">The underscore matches exactly one character, so only three-letter words fit.</p></div>
+<div class="mcq"><p class="mcq-q">What does this give? SELECT town, COUNT(*) FROM tbl_shop GROUP BY town;</p><div class="mcq-options"><button data-why="That would be COUNT(*) with no GROUP BY.">The total number of shops</button><button data-why="Nothing in the query sorts the result.">The towns in alphabetical order only</button><button data-correct>The number of shops in each town</button><button data-why="GROUP BY does not delete rows.">Only the first shop in each town</button></div><p class="mcq-why">GROUP BY makes a group for each town and COUNT(*) counts the rows in each group.</p></div>
+<div class="mcq"><p class="mcq-q">You want one list of all titles held in tbl_book and tbl_dvd. Which keyword do you use?</p><div class="mcq-options"><button data-why="JOIN puts fields from two tables side by side. It does not stack two lists.">JOIN</button><button data-why="GROUP BY gathers rows from one result. It does not combine two queries.">GROUP BY</button><button data-correct>UNION</button><button data-why="ORDER BY sorts a result. It does not combine tables.">ORDER BY</button></div><p class="mcq-why">UNION stacks the results of two SELECT queries into one list.</p></div>
+<div class="mcq"><p class="mcq-q">Which is correct for adding a record with a text plate?</p><div class="mcq-options"><button data-why="Text must be in quotes.">INSERT INTO tbl_vehicle VALUES (12, AB12CDE, 305);</button><button data-why="INSERT needs INTO and VALUES, not SET.">INSERT tbl_vehicle SET plate = 'AB12CDE';</button><button data-why="This is not valid SQL for adding a record.">ADD (12, 'AB12CDE', 305) TO tbl_vehicle;</button><button data-correct>INSERT INTO tbl_vehicle VALUES (12, 'AB12CDE', 305);</button></div><p class="mcq-why">Text goes in quotes, numbers do not.</p></div>
+
+<!-- coverage: "how and why SQL is used to manipulate data and data structures" -> How and why SQL is used (h3) -->
+<!-- coverage: "perform queries and subqueries" -> Queries with SELECT; Subqueries (h3) -->
+<!-- coverage: "create tables using appropriate data types" -> Creating tables and data types (h3) -->
+<!-- coverage: "populate tables/insert, amend, delete" -> Insert, amend and delete (h3) -->
+<!-- coverage: "link tables (UNION, JOIN)" -> Linking tables: JOIN; Linking tables: UNION (h3) -->
+<!-- coverage: "use wildcards (% and _)" -> Wildcards (h3) -->
+<!-- coverage: "group, order, count" -> Ordering, grouping and counting (h3) -->

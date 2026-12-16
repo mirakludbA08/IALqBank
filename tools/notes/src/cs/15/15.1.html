@@ -1,0 +1,158 @@
+<h2 class="section-title" id="sp-15-1"><span class="spec-badge"><small>Spec</small>15.1</span>Processors, parallel processing and virtual machines</h2>
+
+<div class="callout spec"><p>You must be able to compare RISC and CISC processors, including how each handles an interrupt. You must explain why pipelining and many registers matter in RISC. You must name and describe the four parallel architectures (SISD, SIMD, MISD, MIMD) and the features of a massively parallel computer. Finally, you must explain what a virtual machine is, give examples of its use, and state its benefits and limitations.</p></div>
+
+<ul class="key-concepts">
+<li>RISC: few, simple, fixed-length instructions, many registers, hard-wired control, pipelining. CISC: many, complex, variable-length instructions, few registers, microprogrammed control.</li>
+<li>Pipelining overlaps the stages of several instructions, so more instructions finish per unit of time.</li>
+<li>With a pipeline, an interrupt means the instructions still in the pipeline are usually discarded and fetched again later.</li>
+<li>SISD: one instruction, one data stream. SIMD: one instruction, many data streams. MISD: many instructions, one data stream. MIMD: many instructions, many data streams.</li>
+<li>A massively parallel computer has a very large number of separate processors, joined by a network, that pass messages while working on the same program.</li>
+<li>A virtual machine is software that behaves like a computer. It runs a guest OS on top of a host OS.</li>
+</ul>
+
+<h3 class="sub-title">RISC and CISC</h3>
+<p class="explanation">A processor has an <strong>instruction set</strong>: the list of machine-code instructions it understands. Two design philosophies exist. A <strong>RISC</strong> (Reduced Instruction Set Computer) processor has a small set of simple instructions. A <strong>CISC</strong> (Complex Instruction Set Computer) processor has a large set of instructions, some of which do a lot of work in one go.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>RISC</th><th>CISC</th></tr></thead>
+<tbody>
+<tr><td>Number of instructions</td><td>Few, simple</td><td>Many, complex</td></tr>
+<tr><td>Instruction length</td><td>Fixed length</td><td>Variable length</td></tr>
+<tr><td>Cycles per instruction</td><td>Usually one clock cycle</td><td>Often several clock cycles</td></tr>
+<tr><td>Instruction formats</td><td>Few</td><td>Many</td></tr>
+<tr><td>Addressing modes</td><td>Few</td><td>Many</td></tr>
+<tr><td>General-purpose registers</td><td>Many</td><td>Fewer</td></tr>
+<tr><td>Control unit</td><td>Hard-wired (built from logic gates)</td><td>Microprogrammed (microcode stored in ROM)</td></tr>
+<tr><td>Decoding</td><td>Simple and fast</td><td>Complex</td></tr>
+<tr><td>Pipelining</td><td>Easy, because instructions are alike</td><td>Harder, because instructions differ in length and time</td></tr>
+<tr><td>Emphasis</td><td>On the hardware: simple, fast circuits</td><td>On the software: one instruction does more, so programs are shorter</td></tr>
+</tbody></table></div>
+<p class="explanation">A <strong>hard-wired</strong> control unit generates its signals directly with gates, so it is fast but hard to change. A <strong>microprogrammed</strong> control unit runs small stored programs (microcode) to carry out each complex instruction, so it is flexible but slower.</p>
+<div class="callout ms"><p>For "identify four features of a RISC processor" the marks go to any four of: few instruction formats, single-cycle instructions, fixed-length instructions, many general-purpose registers, pipelining, hard-wired control unit, few addressing modes. For CISC: many formats, large instruction set, many addressing modes, variable-length or multi-cycle instructions, complex decoding, microprogrammed control unit.</p></div>
+<div class="callout warn"><p>Do not write "RISC is faster" or "CISC is better" alone. Give a paired feature, such as "fixed-length instructions in RISC and variable-length in CISC". A difference question needs both sides.</p></div>
+
+<h3 class="sub-title">Interrupt handling on CISC and RISC</h3>
+<p class="explanation">An <strong>interrupt</strong> is a signal that asks the processor to stop what it is doing and run an <strong>interrupt service routine (ISR)</strong>. The processor checks for interrupts at the end of each fetch-execute cycle.</p>
+<p class="explanation">On a CISC processor (no pipeline in the simple model) the steps are:</p>
+<ol>
+<li>The current instruction finishes.</li>
+<li>The processor sees an interrupt and decides its priority is high enough.</li>
+<li>The contents of the registers, including the program counter, are saved (on a stack).</li>
+<li>The address of the ISR is loaded into the program counter and the ISR runs.</li>
+<li>The saved values are restored and the interrupted program carries on with its next instruction.</li>
+</ol>
+<p class="explanation">A RISC processor does the same, but it has a pipeline, so several instructions are part-way through when the interrupt arrives. This adds complexity. Usually the instruction that is finishing is completed, and the other instructions in the pipeline are <strong>discarded</strong>. The ISR then runs. Afterwards the processor resumes at the next instruction that was not completed, so the discarded instructions are fetched again from the start.</p>
+<div class="callout ms"><p>For "explain how pipelining affects interrupt handling for RISC processors" the marks are for: extra complexity because instructions are in the pipeline; the instructions in the pipeline are usually discarded (except the last one); the ISR is run; the processor resumes with the next instruction afterwards.</p></div>
+
+<h3 class="sub-title">Pipelining and registers in RISC</h3>
+<p class="explanation"><strong>Pipelining</strong> means that several instructions are being processed at the same time, each in a different stage. The fetch-execute cycle is split into stages, and each stage takes one clock cycle. While one instruction is being decoded, the next is already being fetched. This raises <strong>throughput</strong> (instructions finished per second). It does not make a single instruction faster.</p>
+<p class="explanation">The five stages used in the exam are:</p>
+<ul>
+<li><strong>IF</strong>: instruction fetch.</li>
+<li><strong>ID</strong>: instruction decode.</li>
+<li><strong>OF</strong>: operand fetch.</li>
+<li><strong>IE</strong>: instruction execute.</li>
+<li><strong>WB</strong>: write back (store the result).</li>
+</ul>
+<p class="explanation">Pipelining suits RISC because every instruction has the same length and takes one cycle per stage, so the stages stay in step.</p>
+<p class="explanation">RISC processors also have <strong>many general-purpose registers</strong>. Registers are the fastest storage in the computer. Keeping operands and results in registers means fewer slow trips to main memory, so each stage can finish in one clock cycle and the pipeline keeps moving.</p>
+
+<div class="derive" data-title="Four instructions through a five-stage pipeline">
+<div class="step"><p>Instructions A, B, C and D go through the five stages IF, ID, OF, IE, WB. Each stage takes one interval. Draw the pipeline and find how many intervals are saved.</p></div>
+<div class="step"><p>A starts in interval 1. B starts one interval later, C one later still, D one later again. Each instruction moves one stage right each interval.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Stage</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+<tbody>
+<tr><td>IF</td><td>A</td><td>B</td><td>C</td><td>D</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>ID</td><td></td><td>A</td><td>B</td><td>C</td><td>D</td><td></td><td></td><td></td></tr>
+<tr><td>OF</td><td></td><td></td><td>A</td><td>B</td><td>C</td><td>D</td><td></td><td></td></tr>
+<tr><td>IE</td><td></td><td></td><td></td><td>A</td><td>B</td><td>C</td><td>D</td><td></td></tr>
+<tr><td>WB</td><td></td><td></td><td></td><td></td><td>A</td><td>B</td><td>C</td><td>D</td></tr>
+</tbody></table></div></div>
+<div class="step"><p>With the pipeline, all four finish after 8 intervals. Without it, each instruction needs 5 intervals in turn: 4 &times; 5 = 20 intervals. Saved: 20 &minus; 8 = 12 intervals.</p><p class="why">For n instructions and s stages, the pipelined time is s + (n &minus; 1). Six instructions on five stages take 5 + 5 = 10 intervals.</p></div>
+</div>
+<div class="callout tip"><p>In a pipeline table, each instruction is a diagonal staircase: one stage lower in each following interval. Start the next instruction one column to the right. Check that the last instruction ends in the last column.</p></div>
+<div class="callout ms"><p>For "describe pipelining" the marks are for: instructions are split into stages; one stage per clock cycle; the next instruction starts before the previous one has finished; several instructions are processed at the same time, so throughput increases.</p></div>
+
+<h3 class="sub-title">The four basic computer architectures</h3>
+<p class="explanation">Flynn's classification sorts computers by how many instruction streams and data streams they handle at once.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Name</th><th>Meaning</th><th>Description</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>SISD</strong></td><td>Single Instruction, Single Data</td><td>One processor runs one instruction at a time on one piece of data. Processing is sequential.</td><td>Early single-core PC, a washing machine controller</td></tr>
+<tr><td><strong>SIMD</strong></td><td>Single Instruction, Multiple Data</td><td>Many processing units run the same instruction at the same time on different data items.</td><td>Graphics card processing pixels, 3D graphics</td></tr>
+<tr><td><strong>MISD</strong></td><td>Multiple Instruction, Single Data</td><td>Several processors run different instructions on the same data stream. Very rare.</td><td>Fault-tolerant systems that check the same data in different ways</td></tr>
+<tr><td><strong>MIMD</strong></td><td>Multiple Instruction, Multiple Data</td><td>Many processors run different instructions on different data, independently.</td><td>Multi-core PC, most modern parallel systems</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Read the name as "how many instructions, how many data". Same instruction + different data = SIMD. Different instructions + same data = MISD.</p></div>
+<div class="callout ms"><p>For "describe SISD and MIMD" each gets 2 marks: SISD has one processor, a single instruction on a single data item, in sequence. MIMD has many processors executing different instructions on different data independently.</p></div>
+
+<h3 class="sub-title">Massively parallel computers</h3>
+<p class="explanation">A <strong>massively parallel computer</strong> has a very large number of separate processors (or whole computers) that work on the same problem at the same time. Its characteristics are:</p>
+<ul>
+<li>many processors or computers connected together;</li>
+<li>simultaneous, coordinated computation on the same program;</li>
+<li>a network infrastructure joins the processors;</li>
+<li>processors communicate by passing messages, because they do not share one memory.</li>
+</ul>
+<p class="explanation">Typical uses are weather forecasting and scientific simulation, which split into many small parts.</p>
+<div class="callout warn"><p>A single processor with four cores is not massively parallel. It is one processor, and its cores share the same bus. Massively parallel means many separate processors. The exam has asked exactly this.</p></div>
+
+<h3 class="sub-title">Virtual machines</h3>
+<p class="explanation">A <strong>virtual machine (VM)</strong> is software that imitates (emulates) a whole computer, including its processor, memory and storage. The real computer is the <strong>host</strong>. The operating system inside the VM is the <strong>guest OS</strong>. The <strong>VM software</strong> (also called a hypervisor) creates and manages each VM and translates the guest's instructions into instructions the host hardware understands.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 310" role="img" aria-label="A host computer with a host OS and VM software running three guest operating systems, each with an application">
+<rect class="dg-fill" x="40" y="260" width="640" height="40"/>
+<text class="dg-text" x="360" y="285" text-anchor="middle">Physical hardware</text>
+<rect class="dg-box" x="40" y="210" width="640" height="40"/>
+<text class="dg-text" x="360" y="235" text-anchor="middle">Host OS (controls the real resources)</text>
+<rect class="dg-accent" x="40" y="160" width="640" height="40"/>
+<text class="dg-text" x="360" y="185" text-anchor="middle">VM software (creates and manages the virtual machines)</text>
+<rect class="dg-box" x="60" y="20" width="190" height="130"/>
+<text class="dg-bold" x="155" y="45" text-anchor="middle">Guest OS 1</text>
+<rect class="dg-fill" x="85" y="70" width="140" height="60"/>
+<text class="dg-text" x="155" y="105" text-anchor="middle">Application</text>
+<rect class="dg-box" x="265" y="20" width="190" height="130"/>
+<text class="dg-bold" x="360" y="45" text-anchor="middle">Guest OS 2</text>
+<rect class="dg-fill" x="290" y="70" width="140" height="60"/>
+<text class="dg-text" x="360" y="105" text-anchor="middle">Application</text>
+<rect class="dg-box" x="470" y="20" width="190" height="130"/>
+<text class="dg-bold" x="565" y="45" text-anchor="middle">Guest OS 3</text>
+<rect class="dg-fill" x="495" y="70" width="140" height="60"/>
+<text class="dg-text" x="565" y="105" text-anchor="middle">Application</text>
+</svg>
+<figcaption>Each guest OS thinks it has its own hardware. In fact the VM software shares the host's hardware between them.</figcaption>
+</figure>
+<div class="callout ms"><p>For "explain the roles of the host OS and guest OS" the marks are for: the host OS controls the real (physical) resources and runs the VM software; the guest OS runs inside the VM and controls the virtual hardware, under the host's control. The VM software creates and manages the VMs, translates guest instructions to host instructions, emulates the hardware and protects each VM from the others.</p></div>
+<p class="explanation">Examples of the role of VMs:</p>
+<ul>
+<li>Testing software on several operating systems on one machine, without buying several computers.</li>
+<li>Running old (legacy) software that will not run on the current OS.</li>
+<li>Running several servers on one physical machine to save money and power.</li>
+<li>Safe testing of suspicious software, because the VM is isolated from the host.</li>
+<li>The Java Virtual Machine, which lets the same Java program run on different processors.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Limitations</th></tr></thead>
+<tbody>
+<tr><td>Compatibility: run software made for another OS</td><td>Slower than running directly on hardware, because of the extra translation layer</td></tr>
+<tr><td>Protection: a crash or virus in one VM does not harm the host or other VMs</td><td>Setup and management can be complex</td></tr>
+<tr><td>Lower cost: one machine does the work of several</td><td>Some hardware or software is not supported by the VM</td></tr>
+<tr><td>Easy to copy, back up and delete</td><td>A fault or attack on the host affects every VM on it</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "outline two benefits and two limitations" the marks are one each: benefits such as compatibility, protection or isolation, and cost; limitations such as slower performance, setup complexity and unsupported hardware or software.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which feature belongs to a RISC processor?</p><div class="mcq-options"><button data-why="Variable-length instructions are a CISC feature.">Variable-length instructions</button><button data-why="Microprogrammed control is a CISC feature. RISC uses a hard-wired control unit.">A microprogrammed control unit</button><button data-correct>Many general-purpose registers</button><button data-why="Many addressing modes belong to CISC. RISC has few.">Many addressing modes</button></div><p class="mcq-why">RISC keeps data in many registers so that instructions can finish in one cycle and be pipelined.</p></div>
+<div class="mcq"><p class="mcq-q">Six instructions go through a five-stage pipeline with no delays. How many clock cycles are needed in total?</p><div class="mcq-options"><button data-why="30 is the time with no pipelining (6 &times; 5).">30</button><button data-why="That would be s + n, which counts one cycle too many.">11</button><button data-correct>10</button><button data-why="Six cycles is only the time to start all six instructions.">6</button></div><p class="mcq-why">The first instruction takes 5 cycles. Each of the other 5 finishes one cycle after the one before: 5 + 5 = 10.</p></div>
+<div class="mcq"><p class="mcq-q">A graphics card applies the same operation to thousands of pixels at once. Which architecture is this?</p><div class="mcq-options"><button data-why="SISD handles one data item at a time.">SISD</button><button data-why="MISD is different instructions on the same data.">MISD</button><button data-why="MIMD uses different instructions on different data.">MIMD</button><button data-correct>SIMD</button></div><p class="mcq-why">One instruction, many data items: SIMD.</p></div>
+<div class="mcq"><p class="mcq-q">An interrupt arrives while a RISC pipeline is full. What usually happens to the instructions in the pipeline?</p><div class="mcq-options"><button data-why="They are not all completed: that would delay the ISR.">All are completed before the ISR runs</button><button data-correct>Most are discarded and fetched again later</button><button data-why="Pipeline contents are not copied to a printer buffer.">They are moved to the printer buffer</button><button data-why="The program does not restart from its first instruction.">The whole program restarts</button></div><p class="mcq-why">The instruction that is finishing is completed. The others are discarded, the ISR runs, and the program resumes with the next instruction that was not completed.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a limitation of a virtual machine?</p><div class="mcq-options"><button data-why="Isolation is a benefit.">A crash in a guest does not affect the host</button><button data-why="Running several OSs is a benefit.">Several operating systems can run on one computer</button><button data-why="Saving money on hardware is a benefit.">Fewer physical computers are needed</button><button data-correct>It runs more slowly than the same software on real hardware</button></div><p class="mcq-why">The VM software must translate guest instructions for the host, which costs time.</p></div>
+
+<!-- coverage: "Differences between RISC and CISC" -> RISC and CISC (h3), table -->
+<!-- coverage: "Understand interrupt handling on CISC and RISC processors" -> Interrupt handling on CISC and RISC (h3) -->
+<!-- coverage: "importance/use of pipelining and registers in RISC processors" -> Pipelining and registers in RISC (h3), worked pipeline example -->
+<!-- coverage: "four basic computer architectures SISD, SIMD, MISD, MIMD" -> The four basic computer architectures (h3) -->
+<!-- coverage: "characteristics of massively parallel computers" -> Massively parallel computers (h3) -->
+<!-- coverage: "concept of a virtual machine; examples of the role of virtual machines" -> Virtual machines (h3), diagram and examples list -->
+<!-- coverage: "benefits and limitations of virtual machines" -> Virtual machines (h3), benefits and limitations table -->

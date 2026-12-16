@@ -1,0 +1,189 @@
+<h2 class="section-title" id="sp-16-2"><span class="spec-badge"><small>Spec</small>16.2</span>Translation software</h2>
+
+<div class="callout spec"><ul>
+<li>How an interpreter runs a program without making a translated copy.</li>
+<li>The stages of compilation: lexical analysis, syntax analysis, code generation and optimisation.</li>
+<li>How a language's grammar is written with syntax diagrams or Backus-Naur Form (BNF).</li>
+<li>How Reverse Polish Notation (RPN) is used to evaluate expressions.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>An interpreter translates and runs the source code one statement at a time. It produces no executable file, so it must translate again on every run.</li>
+<li>A compiler works in stages: lexical analysis, syntax analysis, code generation, optimisation.</li>
+<li>Syntax diagrams and BNF are two ways to write the same grammar rules. BNF rules are often recursive for repetition.</li>
+<li>RPN puts the operator after its operands. It needs no brackets and no precedence rules.</li>
+<li>An RPN expression is evaluated with a stack: push operands, and at an operator pop two, apply it and push the result.</li>
+</ul>
+
+<h3 class="sub-title">How an interpreter works</h3>
+<p class="explanation">A <strong>translator</strong> turns a program written in a high-level language (the <strong>source code</strong>) into machine code that the processor can run. An <strong>interpreter</strong> does this without producing a translated version of the whole program.</p>
+<p class="explanation">An interpreter executes a program like this:</p>
+<ol>
+<li>It reads one statement (one line) of the source code.</li>
+<li>It translates that statement.</li>
+<li>It checks for errors. If there is a syntax error it halts and reports an error message.</li>
+<li>If there is no error, it executes the statement straight away.</li>
+<li>It moves on to the next statement and repeats until the program ends.</li>
+</ol>
+<p class="explanation">No executable file is stored. If a statement is inside a loop, it is translated again every time the loop repeats. Every time the program is run, all of it is translated again. This makes interpreted programs slower to run than compiled ones, but it makes testing easy, because the program can be run and stopped part-way.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Interpreter</th><th>Compiler</th></tr></thead><tbody>
+<tr><td>Translates</td><td>One statement at a time, while running</td><td>The whole program before it runs</td></tr>
+<tr><td>Output</td><td>No executable file stored</td><td>An executable file (object code)</td></tr>
+<tr><td>Errors</td><td>Stops at the first error found</td><td>Reports errors for the whole program after compiling</td></tr>
+<tr><td>Running again</td><td>Translated again each time</td><td>The executable runs without retranslating</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe how an interpreter executes a program" the marks are for: translated one line at a time; executed if there is no syntax error; no executable version stored; halts with an error message when an error is found; retranslated on every run and on every iteration of a loop (max 4).</p></div>
+
+<h3 class="sub-title">Stages of compilation</h3>
+<p class="explanation">A <strong>compiler</strong> translates the whole source program into an executable form before it is run. It works in four stages, and the output of each stage is the input of the next.</p>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Input</th><th>What it does</th></tr></thead><tbody>
+<tr><td>1. Lexical analysis</td><td>Source code</td><td>Removes whitespace and comments; breaks the code into categorised tokens; puts identifiers in the symbol table; reports invalid tokens.</td></tr>
+<tr><td>2. Syntax analysis</td><td>Token stream</td><td>Checks the tokens against the grammar of the language; builds a parse tree; reports syntax errors.</td></tr>
+<tr><td>3. Code generation</td><td>Parse tree</td><td>Produces the object code, the executable (machine code) form.</td></tr>
+<tr><td>4. Optimisation</td><td>Object code</td><td>Improves the code to take less time or less memory.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Lexical analysis</h3>
+<p class="explanation"><strong>Lexical analysis</strong> is the first stage. The <strong>lexer</strong> reads the source code character by character and splits it into <strong>tokens</strong>, which are the smallest meaningful units: keywords, identifiers, operators, constants and symbols. It:</p>
+<ul>
+<li>removes whitespace and comments, which the computer does not need;</li>
+<li>gives each token a category (for example keyword, identifier, operator);</li>
+<li>enters identifiers (variable names and so on) in a <strong>symbol table</strong>, and keywords and symbols are matched against a keyword table and symbol table;</li>
+<li>reports a token that is not valid (for example an unknown symbol);</li>
+<li>passes the stream of tokens to syntax analysis.</li>
+</ul>
+<div class="derive" data-title="Tokens for one statement">
+<div class="step"><p>Break the statement <code>Total ← Total + 5 // add</code> into tokens.</p></div>
+<div class="step"><p>The comment <code>// add</code> and the spaces are removed.</p></div>
+<div class="step"><p>The tokens are: <code>Total</code> (identifier), <code>←</code> (assignment operator), <code>Total</code> (identifier), <code>+</code> (operator), <code>5</code> (constant).</p><p class="why">Each identifier is stored once in the symbol table. Keywords such as <code>IF</code> or <code>FOR</code> are replaced by a code number from the keyword table, and symbols by a code number from the symbol table. A past question asked for a token stream written as one byte per cell using these tables.</p></div>
+</div>
+
+<h3 class="sub-title">Syntax analysis</h3>
+<p class="explanation"><strong>Syntax analysis</strong> (parsing) is the stage after lexical analysis. It takes the stream of tokens and checks that they follow the rules (the grammar) of the language. If they do, it builds a <strong>parse tree</strong> showing the structure of the program. If not, it reports a syntax error. For example, <code>IF x > 5 THEN</code> without an <code>ENDIF</code> later breaks the rules.</p>
+
+<h3 class="sub-title">Code generation and optimisation</h3>
+<p class="explanation"><strong>Code generation</strong> turns the checked, parsed program into <strong>object code</strong>, an executable form in machine code. <strong>Optimisation</strong> then improves that code to minimise the time it takes to run or the memory it uses, without changing what the program does. For example it can remove an instruction that repeats a calculation whose result is already known.</p>
+<div class="callout ms"><p>Matching questions pair: lexical analysis with tokens, syntax analysis with parsing, code generation with the executable form, optimisation with minimising time or memory. "Identify two stages other than lexical and syntax analysis": code generation and optimisation.</p></div>
+
+<h3 class="sub-title">Syntax diagrams</h3>
+<p class="explanation">The <strong>grammar</strong> of a language is its set of rules saying which strings are valid. One way to show them is a <strong>syntax diagram</strong>. You follow the arrows from the start to the end. Each box is a part that must appear (a rectangle for a rule such as a letter or a digit; a rounded or circled item for a fixed symbol). A path that branches gives a choice. A path that loops back allows repeats. A path that skips a box makes that box optional.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 180" role="img" aria-label="Syntax diagram for label: a letter, then a digit, then an optional second digit">
+<defs><marker id="arr-16-2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-bold dg-text" x="20" y="30" text-anchor="start">label</text>
+<line class="dg-line" x1="20" y1="110" x2="118" y2="110" marker-end="url(#arr-16-2-a)"/>
+<rect class="dg-box" x="120" y="90" width="100" height="40"/>
+<text class="dg-text" x="170" y="116" text-anchor="middle">letter</text>
+<line class="dg-line" x1="220" y1="110" x2="298" y2="110" marker-end="url(#arr-16-2-a)"/>
+<rect class="dg-box" x="300" y="90" width="100" height="40"/>
+<text class="dg-text" x="350" y="116" text-anchor="middle">digit</text>
+<line class="dg-line" x1="400" y1="110" x2="478" y2="110" marker-end="url(#arr-16-2-a)"/>
+<rect class="dg-box" x="480" y="90" width="100" height="40"/>
+<text class="dg-text" x="530" y="116" text-anchor="middle">digit</text>
+<line class="dg-line" x1="580" y1="110" x2="700" y2="110" marker-end="url(#arr-16-2-a)"/>
+<polyline class="dg-line" points="440,110 440,50 640,50 640,110" fill="none" marker-end="url(#arr-16-2-a)"/>
+<text class="dg-small" x="540" y="42" text-anchor="middle">skip: second digit is optional</text>
+</svg>
+<figcaption>A label is a letter followed by one digit, or by two digits. A1 and A12 are valid; 1A and A123 are not.</figcaption></figure>
+<p class="explanation">To check whether a string is valid, follow the diagram one character at a time. The string is invalid if a character does not match the next box, or characters are left over, or the string ends before the diagram does. In exam answers say which character breaks the rule: "9K is not valid because a variable must begin with a letter, not a digit."</p>
+
+<h3 class="sub-title">Backus-Naur Form (BNF)</h3>
+<p class="explanation"><strong>Backus-Naur Form (BNF)</strong> writes the same grammar as text rules. Each rule has a name in angle brackets on the left, the symbol <code>::=</code> meaning "is defined as", and the definition on the right. The symbol <code>|</code> means "or". Items written side by side must appear in that order.</p>
+<pre class="code" data-lang="text"><code>&lt;digit&gt;  ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+&lt;letter&gt; ::= A | B | C | D
+&lt;label&gt;  ::= &lt;letter&gt;&lt;digit&gt; | &lt;letter&gt;&lt;digit&gt;&lt;digit&gt;</code></pre>
+<p class="explanation">The last rule is the BNF of the syntax diagram above. A rule can use itself in its own definition. This is <strong>recursion</strong>, and it is how BNF shows repetition:</p>
+<pre class="code" data-lang="text"><code>&lt;word&gt;     ::= &lt;letter&gt; | &lt;word&gt;&lt;letter&gt;
+&lt;variable&gt; ::= &lt;word&gt; | &lt;word&gt;&lt;digit&gt;</code></pre>
+<p class="explanation">A <code>&lt;word&gt;</code> is one letter, or a word followed by one more letter, so it is one or more letters. A variable is a word, or a word followed by a digit.</p>
+<div class="derive" data-title="Is ABC7 a valid variable?">
+<div class="step"><p>Use the rules above. Is <code>ABC7</code> a valid <code>&lt;variable&gt;</code>?</p></div>
+<div class="step"><p><code>ABC7</code> is a <code>&lt;word&gt;&lt;digit&gt;</code> if <code>ABC</code> is a word and 7 is a digit. 7 is a digit.</p></div>
+<div class="step"><p><code>ABC</code> is <code>&lt;word&gt;&lt;letter&gt;</code> where <code>AB</code> is a word and C is a letter. <code>AB</code> is <code>&lt;word&gt;&lt;letter&gt;</code> where <code>A</code> is a word (the single letter case). So it is valid.</p><p class="why">The recursive rule lets the word grow one letter at a time. <code>7ABC</code> would be invalid: no rule allows a digit at the start.</p></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Syntax diagram</th><th>BNF</th></tr></thead><tbody>
+<tr><td>Choice between branches</td><td><code>|</code> between alternatives</td></tr>
+<tr><td>Boxes in a row</td><td>Items side by side</td></tr>
+<tr><td>A path that skips a box</td><td>An extra alternative without that item</td></tr>
+<tr><td>A loop that goes back</td><td>A recursive rule</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>When asked for BNF from a diagram, write one rule for every named box, list every terminal choice with <code>|</code>, and turn each skip or loop into an alternative or a recursive rule. When a diagram has an optional or alternative part on both sides (for example variable or unsigned integer either side of an operator), either write all the combinations or add a helper rule such as <code>&lt;operand&gt; ::= &lt;variable&gt; | &lt;unsigned integer&gt;</code>.</p></div>
+<div class="callout warn"><p>Common slips: writing <code>=</code> instead of <code>::=</code>; leaving out the angle brackets round rule names; forgetting the case where a digit is optional; writing the loop as a diagram idea ("repeat") instead of a recursive rule.</p></div>
+
+<h3 class="sub-title">Reverse Polish Notation (RPN)</h3>
+<p class="explanation">In everyday (<strong>infix</strong>) notation the operator is between its operands: <code>5 + 2</code>. In <strong>Reverse Polish Notation (RPN)</strong>, also called postfix, the operator comes after its operands: <code>5 2 +</code>. Why RPN is used:</p>
+<ul>
+<li>It is unambiguous: there is only one way to read it.</li>
+<li>It needs no brackets.</li>
+<li>It needs no precedence rules (such as multiply before add), because the order of the operators is the order of calculation.</li>
+</ul>
+<p class="explanation">This makes it simple for a computer to evaluate, and a compiler can change infix into RPN during translation.</p>
+
+<h3 class="sub-title">Converting infix to RPN</h3>
+<p class="explanation">Work on the part that is calculated first, write its operands then its operator, then treat that whole result as one operand.</p>
+<div class="derive" data-title="Infix to RPN: (7 + 3) - (2 * 8)">
+<div class="step"><p>Write <code>((7 + 3) - (2 * 8)) / 6</code> in RPN.</p></div>
+<div class="step"><p>The brackets first: <code>7 + 3</code> becomes <code>7 3 +</code>. <code>2 * 8</code> becomes <code>2 8 *</code>.</p></div>
+<div class="step"><p>Subtract the second from the first: <code>7 3 + 2 8 * -</code>.</p></div>
+<div class="step"><p>Divide by 6: <code>7 3 + 2 8 * - 6 /</code>.</p><p class="why">Operators of the same precedence are done left to right: <code>7 - 2 + 8</code> is <code>7 2 - 8 +</code>.</p></div>
+</div>
+
+<h3 class="sub-title">Evaluating RPN with a stack</h3>
+<p class="explanation">A <strong>stack</strong> is a last in first out structure. To evaluate an RPN expression:</p>
+<ol>
+<li>Read the expression from left to right.</li>
+<li>If the item is a value (an operand), push it on the stack.</li>
+<li>If the item is an operator, pop the top two values, apply the operator and push the result.</li>
+<li>Repeat until the end. One value is left: the answer.</li>
+</ol>
+<p class="explanation">The first value popped is the right-hand operand and the second popped is the left-hand operand. This matters for subtraction and division. A binary tree can also be used to hold the expression for evaluation.</p>
+<div class="derive" data-title="Evaluate 6 2 - 3 4 + * 7 /">
+<div class="step"><p>Show the stack as <code>6 2 - 3 4 + * 7 /</code> is evaluated.</p></div>
+<div class="step"><p>Push 6, push 2. Stack (bottom to top): 6, 2.</p></div>
+<div class="step"><p><code>-</code>: pop 2, pop 6, work out 6 - 2 = 4, push 4. Stack: 4.</p></div>
+<div class="step"><p>Push 3, push 4. Stack: 4, 3, 4. Then <code>+</code>: pop 4 and 3, push 7. Stack: 4, 7.</p></div>
+<div class="step"><p><code>*</code>: pop 7 and 4, push 28. Stack: 28. Push 7. Stack: 28, 7.</p></div>
+<div class="step"><p><code>/</code>: pop 7 and 28, work out 28 / 7 = 4. Stack: 4. The answer is 4.</p><p class="why">The infix form is <code>((6 - 2) * (3 + 4)) / 7</code>. Check: 4 * 7 = 28, and 28 / 7 = 4.</p></div>
+</div>
+<div class="callout ms"><p>"Explain how a stack evaluates RPN": scan left to right; push operands; on an operator, pop two values, apply the operator, push the result; repeat until one value remains (max 3). In trace questions, one mark is given for each correct stack state, and the stack holds values only, not operators. "Why RPN?" gets: unambiguous, no brackets, no precedence rules. A stack (popping operands in reverse of the order pushed) is the data structure to name.</p></div>
+
+<h3 class="sub-title">Converting RPN back to infix</h3>
+<p class="explanation">Do the stack process with text: when an operator comes, pop two expressions, join them with the operator in brackets, push that back. For <code>a b - c d + * a /</code> the result is <code>((a - b) * (c + d)) / a</code>.</p>
+
+<div class="cs-widget" data-widget="rpn"></div>
+
+<div class="runner" data-lang="python" data-title="Evaluate RPN with a stack"><pre>def rpn(expression):
+    stack = []
+    for item in expression.split():
+        if item in "+-*/":
+            right = stack.pop()
+            left = stack.pop()
+            if item == "+": stack.append(left + right)
+            elif item == "-": stack.append(left - right)
+            elif item == "*": stack.append(left * right)
+            else: stack.append(left / right)
+        else:
+            stack.append(float(item))
+        print(item, stack)
+    return stack[0]
+
+print("Answer:", rpn("6 2 - 3 4 + * 7 /"))</pre></div>
+
+<h3 class="sub-title">Quick check</h3>
+
+<div class="mcq"><p class="mcq-q">Which statement about an interpreter is correct?</p><div class="mcq-options"><button data-why="An interpreter does not produce a stored executable file.">It produces an executable file that can be run many times</button><button data-why="That describes a compiler. An interpreter checks and runs each statement as it goes.">It translates the whole program before running any of it</button><button data-correct>It translates and runs one statement at a time, and halts if it finds an error</button><button data-why="It is the compiler that passes through optimisation as a stage; an interpreter does not generate a stored object code.">It stores optimised object code for later use</button></div><p class="mcq-why">An interpreter translates each line, executes it if there is no error, and repeats this for each run and each loop iteration.</p></div>
+
+<div class="mcq"><p class="mcq-q">In which stage of compilation are comments and whitespace removed and tokens produced?</p><div class="mcq-options"><button data-why="Syntax analysis takes the tokens and parses them against the grammar.">Syntax analysis</button><button data-why="Code generation produces object code.">Code generation</button><button data-why="Optimisation improves object code for speed or size.">Optimisation</button><button data-correct>Lexical analysis</button></div><p class="mcq-why">Lexical analysis is the first stage: it removes whitespace and comments, splits the code into tokens and builds the symbol table.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which BNF rule defines a word as one or more letters?</p><div class="mcq-options"><button data-why="This is not recursive: it allows one letter followed by one letter, not any number.">&lt;word&gt; ::= &lt;letter&gt;&lt;letter&gt;</button><button data-correct>&lt;word&gt; ::= &lt;letter&gt; | &lt;word&gt;&lt;letter&gt;</button><button data-why="The rule is defined only in terms of itself, so it can never produce a first letter.">&lt;word&gt; ::= &lt;word&gt;&lt;letter&gt;</button><button data-why="This allows a letter or the word '&lt;letter&gt;' with a digit, which is not what is asked.">&lt;word&gt; ::= &lt;letter&gt; | &lt;digit&gt;</button></div><p class="mcq-why">The first alternative gives a single letter. The second adds one letter to an existing word, so any length is possible.</p></div>
+
+<div class="mcq"><p class="mcq-q">What is the value of the RPN expression <code>8 2 / 3 -</code>?</p><div class="mcq-options"><button data-why="This takes 2 / 8 and then subtracts: the first value popped is the right operand, not the left.">-2.75</button><button data-why="That ignores the division: 8 / 2 = 4 first, then 4 - 3.">5</button><button data-why="That works out 2 / 3 first, but the expression divides 8 by 2.">7.33</button><button data-correct>1</button></div><p class="mcq-why">Push 8, 2. At /, pop 2 and 8 and push 8 / 2 = 4. Push 3. At -, pop 3 and 4 and push 4 - 3 = 1.</p></div>
+
+<!-- coverage: "how an interpreter can execute programs without producing a translated version" -> How an interpreter works (h3) -->
+<!-- coverage: "stages in the compilation of a program" -> Stages of compilation (h3) -->
+<!-- coverage: "lexical analysis" -> Lexical analysis (h3) and tokens worked example -->
+<!-- coverage: "syntax analysis" -> Syntax analysis (h3) -->
+<!-- coverage: "code generation and optimisation" -> Code generation and optimisation (h3) -->
+<!-- coverage: "grammar expressed using syntax diagrams" -> Syntax diagrams (h3) and diagram -->
+<!-- coverage: "grammar expressed using BNF" -> Backus-Naur Form (BNF) (h3) and recursive rules -->
+<!-- coverage: "RPN used to carry out the evaluation of expressions" -> Reverse Polish Notation, Converting infix to RPN, Evaluating RPN with a stack, Converting RPN back to infix (h3), rpn widget and Python runner -->

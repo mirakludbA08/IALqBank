@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const LABELS = { physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', maths: 'Maths', it: 'IT' };
+  const LABELS = { physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', maths: 'Maths', it: 'IT', cs: 'Computer Science' };
   const read = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } };
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);

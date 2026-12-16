@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardware · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/03-hardware">
+<meta name="description" content="Cambridge 9618 CS hardware notes: input, output, memory, storage, embedded systems, sensors, feedback, logic gates, truth tables and logic circuits.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Hardware · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Cambridge 9618 CS hardware notes: input, output, memory, storage, embedded systems, sensors, feedback, logic gates, truth tables and logic circuits.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/03-hardware">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Hardware</h1>
+<p class="IntroductionText">This section is about the physical parts of a computer system and how they work. First you meet the components: input and output devices, primary memory (RAM and ROM), secondary storage, embedded systems and sensors. Then you study logic gates, the tiny switches that all processors are built from, and learn to draw circuits and truth tables. Both topics are examined in Paper 1, and logic circuits appear in almost every paper.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-3-1"><span class="spec-badge"><small>Spec</small>3.1</span>Computers and their components</h2>
+
+<div class="callout spec"><ul>
+<li>Why a computer needs input, output, primary memory and secondary (including removable) storage.</li>
+<li>What an embedded system is, with its benefits and drawbacks.</li>
+<li>How these devices work in principle: laser printer, 3D printer, microphone, speakers, magnetic hard disk, solid state (flash) memory, optical disc reader/writer, touchscreen, virtual reality headset.</li>
+<li>Why buffers are used.</li>
+<li>RAM and ROM; SRAM and DRAM; PROM, EPROM and EEPROM.</li>
+<li>Monitoring and control systems: sensors, actuators and feedback.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Input gets data in, output gives results out, primary memory holds what the CPU is using now, secondary storage keeps data permanently.</li>
+<li>An embedded system is a computer built into a larger device to do one dedicated task.</li>
+<li>A buffer is temporary storage that lets two devices of different speeds work together.</li>
+<li>RAM is volatile and read/write. ROM is non-volatile and holds start-up instructions. SRAM is fast and costly; DRAM is cheap, dense and needs refreshing.</li>
+<li>A monitoring system only records and reports. A control system also changes the process through actuators, using feedback.</li>
+</ul>
+
+<h3 class="sub-title">Input, output, primary memory and secondary storage</h3>
+<p>A computer needs four kinds of part to be useful.</p>
+<ul>
+<li>An <strong>input device</strong> sends data into the computer (keyboard, microphone, sensor).</li>
+<li>An <strong>output device</strong> presents results to the user or another system (monitor, speakers, printer).</li>
+<li><strong>Primary memory</strong> is memory the CPU can reach directly. It holds the programs and data in use right now. It is RAM and ROM.</li>
+<li><strong>Secondary storage</strong> keeps programs and data permanently, even when the power is off. The CPU cannot read it directly: data must be copied into primary memory first. It is larger and cheaper per byte than primary memory, but slower.</li>
+</ul>
+<p><strong>Removable storage</strong> can be taken out of the computer, such as a USB flash drive, an external hard disk or an optical disc. It is used to back up data, move data between computers and keep copies safe.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Device</th><th>Input, output or both</th></tr></thead>
+<tbody>
+<tr><td>Keyboard, microphone</td><td>Input</td></tr>
+<tr><td>LCD monitor, speakers, printer</td><td>Output</td></tr>
+<tr><td>Touchscreen</td><td>Both</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>A question on a car computer asked what mileage data is held in each type of storage. Current journey miles are in primary memory (RAM). Total miles since the car was built are in secondary storage, because they must survive the engine being switched off.</p></div>
+
+<h3 class="sub-title">Embedded systems</h3>
+<p>An <strong>embedded system</strong> is a computer system (a microprocessor with memory and software) built into a larger device to carry out one specific task. Examples: a washing machine controller, a video doorbell, a television, a car lane detection system.</p>
+<p>Typical features, all credited by mark schemes:</p>
+<ul>
+<li>it is built into the device;</li>
+<li>it does a dedicated task (or a small fixed set of tasks);</li>
+<li>its software is stored in ROM or flash and is not easily changed by the owner;</li>
+<li>it has limited processing power and memory.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Cheap to make in large numbers</td><td>Firmware is hard to update</td></tr>
+<tr><td>Small, and uses little power</td><td>Hard to repair; needs specialist skills</td></tr>
+<tr><td>Reliable, because it does one task</td><td>Cannot be adapted to other tasks</td></tr>
+<tr><td>Fast to start and quick to respond</td><td>Often thrown away when faulty, causing electronic waste</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Do not say an embedded system is "small" and stop. Say what makes it embedded: it is part of a larger device and does one dedicated job.</p></div>
+
+<h3 class="sub-title">Principal operations of hardware devices</h3>
+<p>The exam asks you to describe how a device works in principle, using the right key terms. Learn the points below.</p>
+
+<h4>Laser printer</h4>
+<ol>
+<li>The drum (a rotating cylinder) is given an electrostatic charge.</li>
+<li>A laser beam, steered by a rotating mirror, scans the drum. It removes the charge where the page image should be, so the image is a pattern of charge on the drum.</li>
+<li>Toner (fine powder) sticks to the charged areas of the drum.</li>
+<li>The paper is given a charge and rolls past the drum. The toner moves onto the paper.</li>
+<li>The paper passes through a fuser (heated rollers). The heat melts the toner so it sticks to the paper.</li>
+<li>The drum is cleaned of spare toner and the charge is removed, ready for the next page.</li>
+</ol>
+
+<h4>3D printer</h4>
+<p>A 3D printer is <strong>additive</strong>: it builds an object by adding material, not by cutting it away.</p>
+<ol>
+<li>A digital 3D model (for example from CAD software) is sliced into thin layers.</li>
+<li>The print head or laser moves in x, y and z directions under the control of motors.</li>
+<li>The object is built layer by layer, from the bottom up. Each layer is fused or cured to the one below.</li>
+</ol>
+<p>Methods differ in how material is added: melted filament pushed through a nozzle (FDM), liquid resin hardened by light (SLA, DLP), or powder fused by a laser (SLS). A temperature sensor stops the material overheating or being too cool to bond.</p>
+
+<h4>Microphone</h4>
+<ol>
+<li>Sound waves make a diaphragm vibrate.</li>
+<li>The vibration moves a coil in a magnetic field (or changes the capacitance between plates, or deforms a crystal).</li>
+<li>This produces a varying electrical signal that matches the sound. An analogue-to-digital converter turns it into digital data.</li>
+</ol>
+
+<h4>Speakers</h4>
+<ol>
+<li>Digital sound data is converted to an analogue electrical signal by a digital-to-analogue converter, then amplified.</li>
+<li>The signal flows through a coil attached to a cone, inside a magnetic field.</li>
+<li>The changing current makes the coil (an electromagnet) move back and forth.</li>
+<li>The cone moves with it and makes the air vibrate, producing sound waves.</li>
+</ol>
+
+<h4>Magnetic hard disk</h4>
+<ul>
+<li>Several <strong>platters</strong> with a magnetisable surface are stacked on a <strong>spindle</strong> and spin at high speed.</li>
+<li>Each surface is divided into circular <strong>tracks</strong>, which are split into <strong>sectors</strong>.</li>
+<li>A <strong>read/write head</strong> on an arm moves across the surface, very close to it.</li>
+<li>Writing: the head makes a changing magnetic field (by varying the current) that sets tiny areas of the surface to one of two magnetic polarities, representing 0 and 1.</li>
+<li>Reading: the head senses the pattern of magnetised areas and turns it into electrical signals.</li>
+</ul>
+
+<h4>Solid state (flash) memory</h4>
+<p>Flash memory has no moving parts. It is made of transistors that can trap an electric charge in a floating gate. The charge is the stored bit.</p>
+<ul>
+<li>The memory is arranged as a grid of cells (NAND or NOR type).</li>
+<li>Writing traps charge in a cell; reading checks whether charge is present (a transistor that conducts or not).</li>
+<li>Erasing removes the charge, in whole blocks.</li>
+<li>The data stays when the power is off. Used in SSDs, USB drives and memory cards.</li>
+</ul>
+
+<h4>Optical disc reader/writer</h4>
+<ul>
+<li>The disc is spun. Data is stored along a single <strong>spiral track</strong> as <strong>pits</strong> (dips) and <strong>lands</strong> (flat areas).</li>
+<li>Reading: a laser shines on the track through an optical head. Pits and lands reflect the light differently, and a sensor reads the reflections as 0s and 1s.</li>
+<li>Writing: a stronger laser burns marks into a dye layer (CD-R, DVD-R), or changes the state of a layer (rewritable discs), so that the marks reflect light differently.</li>
+</ul>
+
+<h4>Touchscreen</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>How it senses a touch</th></tr></thead>
+<tbody>
+<tr><td>Resistive</td><td>Two flexible layers are separated by a small gap. A touch presses the top layer onto the bottom layer, completing a circuit at that point. The voltage gives the horizontal and vertical position.</td></tr>
+<tr><td>Capacitive</td><td>The screen holds an electric field. A finger is conductive, so it changes the capacitance (and current) at that point. The processor works out the coordinates from the change.</td></tr>
+</tbody></table></div>
+<p>A touchscreen is both an input device (touch) and an output device (the display).</p>
+
+<h4>Virtual reality (VR) headset</h4>
+<ul>
+<li>Two small <strong>screens</strong> (one for each eye) show slightly different images, giving a 3D view.</li>
+<li>A <strong>gyroscope and accelerometer</strong> detect the direction the head turns and how fast it moves. The view changes to match.</li>
+<li>Digital cameras (or external sensors) track the head and the controllers.</li>
+<li>Speakers or headphones give sound, and a microphone may take input.</li>
+</ul>
+<div class="callout ms"><p>For "describe the principal operation of an optical disc reader/writer" the marks are for: disc spun, laser, optical head, spiral track, pits and lands reflecting differently. For a magnetic hard disk: platters, spindle, rotating, read/write head on an arm, tracks and sectors, magnetic patterns.</p></div>
+
+<h3 class="sub-title">Buffers</h3>
+<p>A <strong>buffer</strong> is a temporary store in memory that holds data while it moves between two devices or processes. Devices work at different speeds, so a buffer lets the faster one carry on without waiting.</p>
+<ol>
+<li>The sender (for example the CPU) fills the buffer at high speed.</li>
+<li>The CPU is then free to do other work.</li>
+<li>The slower receiver (for example a printer, hard disk or VR headset) reads data from the buffer at its own speed.</li>
+<li>When the buffer is empty or full, an interrupt can be sent to ask for more data or to pause the sender.</li>
+</ol>
+<p>Examples: a printer buffer, a keyboard buffer, a video streaming buffer, and the buffer used when writing to a disk or to the VR headset.</p>
+<div class="callout ms"><p>A typical 3 or 4 mark answer: devices work at different speeds; the buffer is temporary storage; the computer sends data at high speed without waiting; data passes to the device at the device's slower rate.</p></div>
+
+<h3 class="sub-title">RAM and ROM</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>RAM (Random Access Memory)</th><th>ROM (Read Only Memory)</th></tr></thead>
+<tbody>
+<tr><td>Read and write</td><td>Both</td><td>Read only (in normal use)</td></tr>
+<tr><td>Volatile</td><td>Yes: contents lost when power is off</td><td>No: contents kept without power</td></tr>
+<tr><td>Holds</td><td>Running programs, the OS in use, open files, data being processed</td><td>Bootstrap (start-up) instructions, BIOS, firmware, fixed data such as fonts</td></tr>
+</tbody></table></div>
+<p>Use in devices:</p>
+<ul>
+<li>PC: RAM holds the OS and open programs; ROM holds the bootstrap that starts the computer.</li>
+<li>Washing machine: RAM holds the chosen programme, sensor readings and time left; ROM holds the start-up and control program.</li>
+<li>Laser printer: RAM holds the page being printed (the print buffer) and progress; ROM holds the printer's own software, boot instructions and fonts.</li>
+<li>3D printer: RAM holds the layer data and print progress; ROM holds the operating software and boot instructions.</li>
+</ul>
+
+<h3 class="sub-title">SRAM and DRAM</h3>
+<p>Both are types of RAM.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>SRAM (static)</th><th>DRAM (dynamic)</th></tr></thead>
+<tbody>
+<tr><td>Built from</td><td>Flip-flops (several transistors per bit)</td><td>One transistor and one capacitor per bit</td></tr>
+<tr><td>Refresh</td><td>Not needed</td><td>Needed: the capacitor leaks, so it is recharged many times a second</td></tr>
+<tr><td>Speed</td><td>Faster access</td><td>Slower access</td></tr>
+<tr><td>Cost and density</td><td>More expensive, lower capacity per chip</td><td>Cheaper, higher capacity per chip</td></tr>
+<tr><td>Power</td><td>Lower power when idle</td><td>Higher power because of refreshing</td></tr>
+<tr><td>Typical use</td><td>CPU cache, small fast memory, registers in some devices</td><td>Main memory of PCs, laptops, phones, games consoles</td></tr>
+</tbody></table></div>
+<p>Why choose one over the other:</p>
+<ul>
+<li>Where speed matters most and the amount is small (CPU cache), use SRAM.</li>
+<li>Where a large amount is needed at low cost (main memory, or an embedded system with a tight budget), use DRAM.</li>
+</ul>
+
+<h3 class="sub-title">PROM, EPROM and EEPROM</h3>
+<p>These are types of ROM that can be programmed.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Programmed</th><th>Erased</th></tr></thead>
+<tbody>
+<tr><td>PROM (Programmable ROM)</td><td>Once only, after manufacture</td><td>Cannot be erased</td></tr>
+<tr><td>EPROM (Erasable PROM)</td><td>Can be reprogrammed</td><td>By ultraviolet light; the chip must be removed from the device</td></tr>
+<tr><td>EEPROM (Electrically Erasable PROM)</td><td>Can be reprogrammed</td><td>Electrically, while still in the device</td></tr>
+</tbody></table></div>
+<div class="callout example"><p>A VR headset or an embedded controller uses EEPROM so the firmware can be updated electrically, in place, without removing the chip.</p></div>
+
+<h3 class="sub-title">Monitoring and control systems</h3>
+<p>A <strong>monitoring system</strong> collects data with sensors, processes it and reports it (display, log or alert). It does not change the thing being measured. Example: a hospital heart-rate monitor, a video doorbell that only records.</p>
+<p>A <strong>control system</strong> also acts to change the process. The processor compares the sensor readings with set values and sends signals to actuators. Example: a greenhouse that switches heaters and vents on and off to hold a temperature range.</p>
+<p>In short: monitoring outputs do not affect the inputs; control outputs do.</p>
+
+<h4>Sensors and actuators</h4>
+<p>A <strong>sensor</strong> measures a physical quantity and produces an electrical signal (often analogue, converted to digital). An <strong>actuator</strong> turns a signal from the processor into physical action (a motor, a valve, a heater, a switch, a pushing arm).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sensor</th><th>Measures</th><th>Example use</th></tr></thead>
+<tbody>
+<tr><td>Temperature</td><td>Heat</td><td>Greenhouse, 3D printer, oven</td></tr>
+<tr><td>Pressure</td><td>Force on the sensor, such as weight</td><td>Item removed from a shelf, robot collision, burglar alarm mat</td></tr>
+<tr><td>Infra-red</td><td>Reflected or interrupted infra-red light, heat from people</td><td>Counting items on a conveyor belt, obstacle detection, motion detector</td></tr>
+<tr><td>Sound</td><td>Noise level</td><td>Alarm triggered by breaking glass, a clap switch</td></tr>
+</tbody></table></div>
+
+<h4>Feedback</h4>
+<p><strong>Feedback</strong> means the output of the system affects its later input. The sensors measure the result of the actuators' action, and the processor adjusts its next action. This keeps the system within the set conditions, and it adjusts automatically.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="A control loop: sensor to processor to actuator to process, and back to the sensor as feedback">
+<defs><marker id="arr-3-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="60" width="130" height="50"/><text class="dg-text" x="85" y="90" text-anchor="middle">Sensor</text>
+<rect class="dg-fill" x="200" y="60" width="130" height="50"/><text class="dg-text" x="265" y="90" text-anchor="middle">Processor</text>
+<rect class="dg-box" x="380" y="60" width="130" height="50"/><text class="dg-text" x="445" y="90" text-anchor="middle">Actuator</text>
+<rect class="dg-accent" x="560" y="60" width="140" height="50"/><text class="dg-text" x="630" y="90" text-anchor="middle">Process</text>
+<line class="dg-line" x1="150" y1="85" x2="198" y2="85" marker-end="url(#arr-3-1-a)"/>
+<line class="dg-line" x1="330" y1="85" x2="378" y2="85" marker-end="url(#arr-3-1-a)"/>
+<line class="dg-line" x1="510" y1="85" x2="558" y2="85" marker-end="url(#arr-3-1-a)"/>
+<polyline class="dg-dash" points="630,110 630,170 85,170 85,112" marker-end="url(#arr-3-1-a)"/>
+<text class="dg-small" x="360" y="190" text-anchor="middle">Feedback: the result is measured again</text>
+</svg>
+<figcaption>A control system with feedback. The sensor reads the process, the processor decides, the actuator acts, and the effect is sensed again.</figcaption></figure>
+<div class="callout ms"><p>"Importance of feedback" is credited for: the system operates within given criteria; the output affects the next input; conditions are adjusted automatically. "Control" is credited with: automatic control through actuators, with feedback, to keep a range.</p></div>
+<div class="callout tip"><p>When asked whether a scenario is monitoring or control, pick one and justify. Look for whether an actuator changes the process. Either answer can be credited if the reason fits (for example a doorbell: monitoring because its outputs do not affect inputs).</p></div>
+
+<div class="mcq"><p class="mcq-q">Which statement about secondary storage is correct?</p><div class="mcq-options"><button data-why="That describes RAM. Secondary storage keeps data when the power is off.">It is read directly by the CPU and loses data when power is off</button><button data-correct>It keeps data permanently, and data is copied to primary memory before the CPU uses it</button><button data-why="Registers are in the CPU. Secondary storage is separate and slower.">It is built into the CPU as registers</button><button data-why="ROM is primary memory, and secondary storage can be written to.">It is the same as ROM</button></div><p class="mcq-why">The CPU can only access primary memory directly, so programs and data are loaded from secondary storage first.</p></div>
+<div class="mcq"><p class="mcq-q">Why is SRAM used for CPU cache rather than DRAM?</p><div class="mcq-options"><button data-why="SRAM is more expensive per bit, not cheaper.">It is cheaper per bit</button><button data-why="SRAM needs no refresh but that is not the main reason; the key point is speed.">It stores more bits in the same space</button><button data-correct>It has faster access because it needs no refreshing</button><button data-why="Both SRAM and DRAM are volatile.">It keeps data when the power is off</button></div><p class="mcq-why">Cache must keep up with the CPU. SRAM is faster, and only a small amount is needed, so the higher cost is acceptable.</p></div>
+<div class="mcq"><p class="mcq-q">What is the main purpose of a buffer when a computer sends data to a printer?</p><div class="mcq-options"><button data-why="A buffer does not make the printer faster.">It makes the printer print faster</button><button data-why="Data in a buffer is not permanent storage.">It stores the data permanently</button><button data-why="Encryption is not the job of a buffer.">It encrypts the data</button><button data-correct>It holds data temporarily so the computer is not held up by the slower printer</button></div><p class="mcq-why">The computer fills the buffer quickly and carries on. The printer reads from the buffer at its own speed.</p></div>
+<div class="mcq"><p class="mcq-q">A greenhouse switches a heater on when the temperature falls below 18 degrees Celsius and off when it reaches 22. This is:</p><div class="mcq-options"><button data-why="A monitoring system would only record or report the temperature.">A monitoring system, because it uses a temperature sensor</button><button data-correct>A control system, because an actuator changes the temperature and the sensor feeds the result back</button><button data-why="An embedded system can be a control system, but this option does not say what type of control it is. The key idea is the actuator and feedback.">A buffer</button><button data-why="Feedback is part of the design, but it does not need an input device such as a keyboard.">An input device only</button></div><p class="mcq-why">The output (heat) affects the next input (temperature), which is feedback in a control system.</p></div>
+<div class="mcq"><p class="mcq-q">Which ROM type can be erased with ultraviolet light after being removed from the device?</p><div class="mcq-options"><button data-why="PROM can be programmed only once and cannot be erased.">PROM</button><button data-why="EEPROM is erased electrically and can stay in the device.">EEPROM</button><button data-correct>EPROM</button><button data-why="DRAM is a type of RAM, not ROM.">DRAM</button></div><p class="mcq-why">EPROM needs UV light. EEPROM is erased electrically in place.</p></div>
+
+<h2 class="section-title" id="sp-3-2"><span class="spec-badge"><small>Spec</small>3.2</span>Logic gates and logic circuits</h2>
+
+<div class="callout spec"><ul>
+<li>Draw and recognise the symbols for NOT, AND, OR, NAND, NOR and XOR gates.</li>
+<li>Define what each gate does, and write its truth table. All gates except NOT have two inputs.</li>
+<li>Construct a logic circuit from a problem statement, a logic expression or a truth table.</li>
+<li>Construct a truth table from a problem statement, a logic circuit or a logic expression.</li>
+<li>Construct a logic expression from a problem statement, a logic circuit or a truth table.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A logic gate takes one or two binary inputs (0 or 1) and gives one output.</li>
+<li>AND: 1 only if both inputs are 1. OR: 1 if at least one input is 1. XOR: 1 if the inputs differ.</li>
+<li>NAND, NOR and NOT give the opposite of AND, OR and a plain wire.</li>
+<li>A truth table for n inputs has 2<sup>n</sup> rows. List the inputs in binary counting order.</li>
+<li>For a circuit, work from the inputs to the output, one gate at a time, with a working column for each gate.</li>
+</ul>
+
+<h3 class="sub-title">Gate symbols</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="Symbols of the NOT, AND, OR, NAND, NOR and XOR logic gates">
+<g transform="translate(40,10)">
+<line class="dg-line" x1="0" y1="40" x2="20" y2="40"/>
+<polygon class="dg-box" points="20,10 70,40 20,70"/>
+<circle class="dg-box" cx="75" cy="40" r="5"/>
+<line class="dg-line" x1="80" y1="40" x2="110" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">NOT</text>
+</g>
+<g transform="translate(280,10)">
+<line class="dg-line" x1="0" y1="25" x2="20" y2="25"/><line class="dg-line" x1="0" y1="55" x2="20" y2="55"/>
+<path class="dg-box" d="M20,10 H50 A30,30 0 0 1 50,70 H20 Z"/>
+<line class="dg-line" x1="80" y1="40" x2="110" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">AND</text>
+</g>
+<g transform="translate(520,10)">
+<line class="dg-line" x1="0" y1="25" x2="26" y2="25"/><line class="dg-line" x1="0" y1="55" x2="26" y2="55"/>
+<path class="dg-box" d="M20,10 Q50,10 85,40 Q50,70 20,70 Q35,40 20,10 Z"/>
+<line class="dg-line" x1="85" y1="40" x2="115" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">OR</text>
+</g>
+<g transform="translate(40,150)">
+<line class="dg-line" x1="0" y1="25" x2="20" y2="25"/><line class="dg-line" x1="0" y1="55" x2="20" y2="55"/>
+<path class="dg-box" d="M20,10 H50 A30,30 0 0 1 50,70 H20 Z"/>
+<circle class="dg-box" cx="85" cy="40" r="5"/>
+<line class="dg-line" x1="90" y1="40" x2="120" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">NAND</text>
+</g>
+<g transform="translate(280,150)">
+<line class="dg-line" x1="0" y1="25" x2="26" y2="25"/><line class="dg-line" x1="0" y1="55" x2="26" y2="55"/>
+<path class="dg-box" d="M20,10 Q50,10 85,40 Q50,70 20,70 Q35,40 20,10 Z"/>
+<circle class="dg-box" cx="90" cy="40" r="5"/>
+<line class="dg-line" x1="95" y1="40" x2="125" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">NOR</text>
+</g>
+<g transform="translate(520,150)">
+<line class="dg-line" x1="0" y1="25" x2="18" y2="25"/><line class="dg-line" x1="0" y1="55" x2="18" y2="55"/>
+<path class="dg-line" d="M12,10 Q27,40 12,70"/>
+<path class="dg-box" d="M20,10 Q50,10 85,40 Q50,70 20,70 Q35,40 20,10 Z"/>
+<line class="dg-line" x1="85" y1="40" x2="115" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">XOR</text>
+</g>
+</svg>
+<figcaption>The six gate symbols. A small circle on the output means "invert" (NOT, NAND, NOR). XOR is an OR with an extra curved line at the inputs.</figcaption></figure>
+
+<h3 class="sub-title">What each gate does</h3>
+<p>A <strong>logic gate</strong> is a circuit that takes binary inputs and gives one binary output, following a fixed rule. 1 means true or on, 0 means false or off.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Gate</th><th>Function</th></tr></thead>
+<tbody>
+<tr><td>NOT (one input)</td><td>Output is the opposite of the input.</td></tr>
+<tr><td>AND</td><td>Output is 1 only when both inputs are 1.</td></tr>
+<tr><td>OR</td><td>Output is 1 when at least one input is 1 (0 only when both are 0).</td></tr>
+<tr><td>NAND</td><td>Output is 0 only when both inputs are 1. It is AND followed by NOT.</td></tr>
+<tr><td>NOR</td><td>Output is 1 only when both inputs are 0. It is OR followed by NOT.</td></tr>
+<tr><td>XOR (EOR)</td><td>Output is 1 only when the two inputs are different (0 when they are the same).</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Truth tables for the gates</h3>
+<p>A <strong>truth table</strong> lists every possible combination of inputs and the output for each.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>NOT A</th></tr></thead>
+<tbody><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the operation of NAND, NOR, XOR, OR" earns one mark each: NAND output 0 only when both inputs are 1; NOR output 1 only when both inputs are 0; XOR output 1 when the inputs differ; OR output 0 only when both inputs are 0. A mark scheme may also ask you to give the inputs that make a gate output 1, such as AND: 1,1 and NOR: 0,0.</p></div>
+<div class="callout tip"><p>To remember: AND needs all inputs 1. OR needs any input 1. The N in NAND and NOR means the answer is flipped. XOR means "one or the other, but not both".</p></div>
+<div class="cs-widget" data-widget="logic"></div>
+
+<h3 class="sub-title">Writing logic expressions</h3>
+<p>A <strong>logic expression</strong> describes a circuit in words. Write the gate names in capitals and use brackets so the order is clear: <code>X = (A XOR B) AND NOT C</code>. Evaluate brackets first. NOT binds to the item that follows it: <code>NOT C</code> only changes C, while <code>NOT (A AND B)</code> changes the whole bracket.</p>
+
+<h3 class="sub-title">Constructing a truth table</h3>
+<p><strong>From a logic expression or a circuit</strong>, follow these steps.</p>
+<ol>
+<li>Count the inputs, n. The table has 2<sup>n</sup> rows (8 for three inputs, 16 for four).</li>
+<li>List the input combinations in binary counting order: 000, 001, 010, and so on.</li>
+<li>Add a working column for each gate or bracket, working from the inputs towards the output.</li>
+<li>The last column is the output.</li>
+</ol>
+<div class="derive" data-title="Truth table for X = (A XOR B) AND NOT C">
+<div class="step"><p>There are three inputs, so 8 rows. Make working columns P = A XOR B and Q = NOT C. Then X = P AND Q.</p></div>
+<div class="step"><p>Fill P. XOR is 1 when A and B differ. P for rows 000 to 111: 0, 0, 1, 1, 1, 1, 0, 0.</p></div>
+<div class="step"><p>Fill Q. It is the opposite of C: 1, 0, 1, 0, 1, 0, 1, 0.</p></div>
+<div class="step"><p>X = P AND Q: 0, 0, 1, 0, 1, 0, 0, 0.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>P</th><th>Q</th><th>X</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p class="why">Check: X is 1 only when A and B differ and C is 0. Rows 010 and 100 do that.</p></div>
+</div>
+<p><strong>From a problem statement</strong>: first turn the words into an expression (see below), then build the table in the same way. Words and the gates they suggest: "and", "both" mean AND; "or", "either" mean OR; "not", "is off" mean NOT; "one or the other but not both" means XOR.</p>
+<div class="callout ms"><p>Truth-table questions give working columns and are marked in blocks: one mark for correct working columns, then one mark for the first four rows of the output and one for the second four rows. A wrong working column can cost marks even if the final column is right, so fill the working space carefully.</p></div>
+<div class="callout warn"><p>Keep the rows in the same order as the question (usually 000 to 111). Do not skip the working columns, as one slip in a bracket spoils the whole output column.</p></div>
+
+<h3 class="sub-title">Constructing a logic expression</h3>
+<h4>From a logic circuit</h4>
+<p>Start at the inputs. Write the expression for each gate. Use that as the input for the next gate. The final gate gives the whole expression.</p>
+<div class="derive" data-title="Expression from a circuit">
+<div class="step"><p>A circuit has an AND gate with inputs A and B, and a NOT gate with input C. A XOR gate takes the outputs of these two. A NOR gate then takes the XOR output and input B. Find X.</p></div>
+<div class="step"><p>First gates: <code>A AND B</code> and <code>NOT C</code>.</p></div>
+<div class="step"><p>XOR joins them: <code>(A AND B) XOR (NOT C)</code>.</p></div>
+<div class="step"><p>NOR joins that with B: <code>X = ((A AND B) XOR (NOT C)) NOR B</code>.</p><p class="why">Work left to right, innermost brackets first, and give every gate its own bracket.</p></div>
+</div>
+<h4>From a truth table</h4>
+<p>One reliable method (sum of products):</p>
+<ol>
+<li>Pick each row where the output is 1.</li>
+<li>For each such row, write an AND of all the inputs, using NOT on any input that is 0 in that row.</li>
+<li>Join the row terms with OR.</li>
+<li>Simplify if you can.</li>
+</ol>
+<div class="derive" data-title="Expression from a truth table">
+<div class="step"><p>The output X is 1 for the rows A B C = 0 0 1 and 1 0 1, and 0 for all others. Find the expression.</p></div>
+<div class="step"><p>Row 001: <code>NOT A AND NOT B AND C</code>. Row 101: <code>A AND NOT B AND C</code>.</p></div>
+<div class="step"><p>Join them: <code>(NOT A AND NOT B AND C) OR (A AND NOT B AND C)</code>.</p></div>
+<div class="step"><p>Both terms contain <code>NOT B AND C</code>, and A takes both values, so A does not matter. <code>X = NOT B AND C</code>.</p><p class="why">Check with the table: X is 1 when B is 0 and C is 1, whatever A is. That matches rows 001 and 101.</p></div>
+</div>
+<p>Small tables often match one gate directly. If the output is 1 only for inputs 01 and 10, it is XOR. If it is the opposite of an AND table, it is NAND. A table in which the output is always the opposite of B is just <code>NOT B</code>.</p>
+<h4>From a problem statement</h4>
+<p>Give each condition a letter, translate each phrase to a gate, then join them.</p>
+<div class="derive" data-title="Expression from a problem statement">
+<div class="step"><p>A safe opens (X = 1) when the key switch K is on, and either the code C is correct or the override O is on.</p></div>
+<div class="step"><p>"Either the code is correct or the override is on" is <code>C OR O</code>.</p></div>
+<div class="step"><p>"The key is on, and ..." joins with AND: <code>X = K AND (C OR O)</code>.</p><p class="why">The brackets matter. Without them it would mean (K AND C) OR O, where the override alone opens the safe.</p></div>
+</div>
+
+<h3 class="sub-title">Constructing a logic circuit</h3>
+<p>Draw from a problem statement, a logic expression or a truth table. For a statement or truth table, first write the expression, then draw it.</p>
+<ol>
+<li>Put the inputs down the left side, with the output on the right.</li>
+<li>Find the gate that is applied last (the outermost one). That gate gives the output.</li>
+<li>Its inputs are the sub-expressions. Draw the gates for those, and repeat until you reach plain inputs.</li>
+<li>Use only the gates the expression uses. Do not add extra gates.</li>
+<li>Check by tracing the expression back through the circuit.</li>
+</ol>
+<div class="derive" data-title="Circuit for X = NOT ((A AND B) OR (C AND D))">
+<div class="step"><p>The last operation is NOT, so the output comes from a NOT gate.</p></div>
+<div class="step"><p>Its input is an OR of two terms: <code>(A AND B)</code> and <code>(C AND D)</code>.</p></div>
+<div class="step"><p>So draw two AND gates (A, B into the first; C, D into the second). Feed both outputs into an OR gate. Feed the OR output into a NOT gate. The NOT output is X.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="Circuit: two AND gates feeding an OR gate feeding a NOT gate">
+<defs><marker id="arr-3-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-text" x="30" y="45" text-anchor="middle">A</text><text class="dg-text" x="30" y="85" text-anchor="middle">B</text>
+<text class="dg-text" x="30" y="135" text-anchor="middle">C</text><text class="dg-text" x="30" y="175" text-anchor="middle">D</text>
+<line class="dg-line" x1="45" y1="40" x2="130" y2="40"/><line class="dg-line" x1="45" y1="80" x2="130" y2="80"/>
+<line class="dg-line" x1="45" y1="130" x2="130" y2="130"/><line class="dg-line" x1="45" y1="170" x2="130" y2="170"/>
+<rect class="dg-fill" x="130" y="25" width="90" height="70"/><text class="dg-bold" x="175" y="66" text-anchor="middle">AND</text>
+<rect class="dg-fill" x="130" y="115" width="90" height="70"/><text class="dg-bold" x="175" y="156" text-anchor="middle">AND</text>
+<polyline class="dg-line" points="220,60 300,60 300,80 340,80"/>
+<polyline class="dg-line" points="220,150 300,150 300,120 340,120"/>
+<rect class="dg-fill" x="340" y="65" width="90" height="70"/><text class="dg-bold" x="385" y="106" text-anchor="middle">OR</text>
+<line class="dg-line" x1="430" y1="100" x2="500" y2="100"/>
+<rect class="dg-fill" x="500" y="75" width="90" height="50"/><text class="dg-bold" x="545" y="106" text-anchor="middle">NOT</text>
+<line class="dg-line" x1="590" y1="100" x2="660" y2="100" marker-end="url(#arr-3-2-a)"/>
+<text class="dg-text" x="685" y="105" text-anchor="middle">X</text>
+</svg>
+<figcaption>Boxes are used here for the gates; in the exam, draw the standard symbols.</figcaption></figure>
+<p class="why">Mark scheme: one mark for both AND gates with the right inputs, one for the OR and NOT gates, with no extra gates.</p></div>
+</div>
+<p><strong>From a truth table</strong>: write the expression (sum of products, simplified), then draw it as above. <strong>From a problem statement</strong>: translate the sentence to an expression first, for example "X is 1 when T is on and W is not, and either R or M is off" gives <code>X = (T AND NOT W) AND (NOT R OR NOT M)</code>, which needs a NOT on W, a NOT on R, a NOT on M, an OR, and two ANDs.</p>
+<div class="callout tip"><p>A circuit that uses only NAND or only NOR gates is also possible, but the exam asks for the six gates above. Draw clear symbols, mark every input, and label the output.</p></div>
+<div class="callout warn"><p>Common mistakes: forgetting a NOT on an input; drawing XOR as OR; putting NAND where NOT (A AND B) is needed in a different place; writing a bracket for the NOT of a whole expression only around part of it.</p></div>
+
+<div class="mcq"><p class="mcq-q">For which inputs does a NOR gate give output 1?</p><div class="mcq-options"><button data-why="That is an AND gate input pair. NOR gives 0 here.">Both inputs 1</button><button data-why="NOR gives 0 if at least one input is 1.">The inputs are different</button><button data-correct>Both inputs 0</button><button data-why="NOR gives 0 if at least one input is 1.">At least one input 1</button></div><p class="mcq-why">NOR is OR followed by NOT. OR is 0 only when both inputs are 0, so NOR is 1 only then.</p></div>
+<div class="mcq"><p class="mcq-q">How many rows does the truth table for a circuit with four inputs have?</p><div class="mcq-options"><button data-why="That is 2 to the power 3, for three inputs.">8</button><button data-why="That would be 4 x 2. Rows double with each input.">8 or 12</button><button data-correct>16</button><button data-why="That is 4 squared times 2. The number of rows is 2 to the power of the number of inputs.">32</button></div><p class="mcq-why">With n inputs there are 2<sup>n</sup> rows, so 2<sup>4</sup> = 16.</p></div>
+<div class="mcq"><p class="mcq-q">What is the output of X = (A XOR B) AND NOT C when A = 1, B = 0 and C = 0?</p><div class="mcq-options"><button data-why="A XOR B is 1, and NOT C is 1, so the AND is 1.">0</button><button data-why="A XOR B is 1 and NOT C is 1.">Cannot be found</button><button data-correct>1</button><button data-why="A truth table output is only 0 or 1.">2</button></div><p class="mcq-why">A XOR B = 1 (they differ). NOT C = 1. 1 AND 1 = 1.</p></div>
+<div class="mcq"><p class="mcq-q">The output of a gate is 1 only when its two inputs are different. Which gate is it?</p><div class="mcq-options"><button data-why="OR is also 1 when both inputs are 1.">OR</button><button data-why="NAND is 1 when both inputs are 0.">NAND</button><button data-why="NOR is 1 when both inputs are 0.">NOR</button><button data-correct>XOR</button></div><p class="mcq-why">XOR gives 1 for 01 and 10 only.</p></div>
+<div class="mcq"><p class="mcq-q">A truth table has output 1 only for the row A = 1, B = 1. The simplest expression is:</p><div class="mcq-options"><button data-why="OR is 1 for three of the four rows.">A OR B</button><button data-correct>A AND B</button><button data-why="NAND is 0 only for A = 1, B = 1.">A NAND B</button><button data-why="XOR is 0 when both inputs are 1.">A XOR B</button></div><p class="mcq-why">AND is 1 only when both inputs are 1.</p></div>
+</div>
+</main>
+</body>
+</html>

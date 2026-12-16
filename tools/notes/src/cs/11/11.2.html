@@ -1,0 +1,165 @@
+<h2 class="section-title" id="sp-11-2"><span class="spec-badge"><small>Spec</small>11.2</span>Constructs</h2>
+
+<div class="callout spec"><ul>
+<li>Write pseudocode for selection: <code>IF</code> with <code>ELSE</code>, nested <code>IF</code>, and <code>CASE</code>.</li>
+<li>Write pseudocode for iteration: a count-controlled loop, a post-condition loop and a pre-condition loop.</li>
+<li>Explain why one loop structure suits a problem better than another.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>There are three constructs: <strong>sequence</strong> (one step after another), <strong>selection</strong> (choose) and <strong>iteration</strong> (repeat).</li>
+<li><code>IF</code> and <code>CASE</code> are selection. <code>FOR</code>, <code>WHILE</code> and <code>REPEAT</code> are iteration.</li>
+<li><code>FOR</code> is count-controlled: use it when the number of repeats is known.</li>
+<li><code>WHILE</code> tests at the start and may run zero times. <code>REPEAT ... UNTIL</code> tests at the end and always runs at least once.</li>
+<li>A <code>CASE</code> tests its clauses in order and stops at the first match. <code>OTHERWISE</code> catches everything else.</li>
+</ul>
+
+<h3 class="sub-title">The three constructs</h3>
+<p class="explanation"><strong>Sequence</strong> means the statements run one after another, in order. <strong>Selection</strong> means the program chooses which statements to run, using a condition. <strong>Iteration</strong> means the program repeats statements. Every algorithm is built from these three, plus subroutines (see 11.3).</p>
+<div class="callout ms"><p>A common question shows pseudocode and asks you to tick which constructs it uses. <code>Index ← Index + 1</code> is assignment. <code>IF</code> and <code>CASE</code> are selection. <code>FOR</code>, <code>WHILE</code> and <code>REPEAT</code> are iteration. A <code>CALL</code> or function call is a subroutine. One extract can use several, such as a <code>FOR</code> loop containing an <code>IF</code>: tick both selection and iteration.</p></div>
+
+<h3 class="sub-title">Selection: IF, ELSE and nested IF</h3>
+<p class="explanation">An <strong>IF</strong> statement runs its statements only when its condition is TRUE. The <code>ELSE</code> clause runs when the condition is FALSE. Every <code>IF</code> ends with <code>ENDIF</code>.</p>
+<pre class="code" data-lang="pseudocode"><code>IF Mark &gt;= 50
+   THEN
+      OUTPUT "Pass"
+   ELSE
+      OUTPUT "Fail"
+ENDIF</code></pre>
+<p class="explanation">A <strong>nested IF</strong> is an IF inside another IF. Use it when there are more than two outcomes, or when a second test only matters after the first.</p>
+<pre class="code" data-lang="pseudocode"><code>IF Mark &gt;= 70
+   THEN
+      Grade ← "A"
+   ELSE
+      IF Mark &gt;= 50
+         THEN
+            Grade ← "B"
+         ELSE
+            Grade ← "C"
+      ENDIF
+ENDIF</code></pre>
+<p class="explanation">Conditions can use <code>AND</code>, <code>OR</code> and <code>NOT</code>. A test for a lower-case letter is <code>IF (Ch &gt;= 'a') AND (Ch &lt;= 'z')</code>. To test a range, you need both ends. Put each comparison in brackets.</p>
+<div class="callout tip"><p>The mark scheme often accepts the simpler form of a condition. <code>NOT (Exempt = FALSE)</code> simplifies to <code>Exempt</code>, and <code>NOT Exempt</code> replaces <code>Exempt = FALSE</code>. Learn to simplify negated conditions.</p></div>
+
+<h3 class="sub-title">Selection: CASE</h3>
+<p class="explanation">A <strong>CASE</strong> structure chooses between many values of one variable. It is clearer than a long chain of nested <code>IF</code> statements. Each clause gives a value, a list of values, or a range written with <code>TO</code>. <code>OTHERWISE</code> runs when no clause matches. It must be last. A CASE ends with <code>ENDCASE</code>.</p>
+<pre class="code" data-lang="pseudocode"><code>CASE OF Score
+   &gt; 74      : Grade ← "Distinction"
+   60 TO 74  : Grade ← "Merit"
+   40 TO 59  : Grade ← "Pass"
+   OTHERWISE : Grade ← "Fail"
+ENDCASE</code></pre>
+<pre class="code" data-lang="pseudocode"><code>CASE OF Choice
+   'A' : CALL AddItem()
+   'D' : CALL DeleteItem()
+   OTHERWISE : CALL Error(Choice)
+ENDCASE</code></pre>
+<div class="callout warn"><p>CASE clauses are tested in order, and the first match wins. If a clause for values below 50 comes before a clause for values below 20, the second is never reached. The mark scheme asks for exactly this when a clause "is never performed". Put the most specific clause first.</p></div>
+<div class="callout ms"><p>You may be asked to rewrite a <code>CASE</code> as <code>IF ... THEN ... ELSE ... ENDIF</code>, or the reverse. Test each value in turn, give each the same assignment, and put the <code>OTHERWISE</code> action in the final <code>ELSE</code>. Rewriting a nested IF as a CASE earns marks for the right ranges, the right assignments and <code>OTHERWISE</code>. For "give the keyword that could replace the final condition", the answer is <code>OTHERWISE</code>.</p></div>
+
+<h3 class="sub-title">Iteration: count-controlled loop (FOR)</h3>
+<p class="explanation">A <strong>count-controlled loop</strong> repeats a set number of times. It uses a counter that goes from a start value to an end value. The default step is 1. Use <code>STEP</code> to change it. The loop ends with <code>NEXT</code>.</p>
+<pre class="code" data-lang="pseudocode"><code>FOR Count ← 1 TO 10
+   OUTPUT Count
+NEXT Count
+
+FOR Odd ← 101 TO 199 STEP 2
+   OUTPUT Odd
+NEXT Odd</code></pre>
+
+<h3 class="sub-title">Iteration: pre-condition loop (WHILE)</h3>
+<p class="explanation">A <strong>pre-condition loop</strong> tests its condition before each pass. If the condition is FALSE at the start, the body never runs. It repeats while the condition is TRUE.</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT Number
+WHILE Number &lt;&gt; 0
+   Total ← Total + Number
+   INPUT Number
+ENDWHILE</code></pre>
+<p class="explanation">Notice the first <code>INPUT</code> is before the loop. This is needed so the condition has a value to test.</p>
+
+<h3 class="sub-title">Iteration: post-condition loop (REPEAT ... UNTIL)</h3>
+<p class="explanation">A <strong>post-condition loop</strong> tests its condition after each pass. The body always runs at least once. It repeats until the condition is TRUE, so the condition says when to stop.</p>
+<pre class="code" data-lang="pseudocode"><code>REPEAT
+   OUTPUT "Enter 1 to 20"
+   INPUT Quantity
+UNTIL (Quantity &gt;= 1) AND (Quantity &lt;= 20)</code></pre>
+<div class="callout warn"><p><code>WHILE</code> repeats while the condition is TRUE. <code>REPEAT ... UNTIL</code> stops when the condition is TRUE. Students often write the wrong way round. To change one into the other, negate the condition.</p></div>
+<div class="table-wrap"><table><thead><tr><th></th><th>FOR (count-controlled)</th><th>WHILE (pre-condition)</th><th>REPEAT (post-condition)</th></tr></thead><tbody>
+<tr><td>Test</td><td>counter reaches the end value</td><td>before each pass</td><td>after each pass</td></tr>
+<tr><td>Minimum passes</td><td>0 (if start is past end)</td><td>0</td><td>1</td></tr>
+<tr><td>Repeats</td><td>a known number of times</td><td>while the condition is TRUE</td><td>until the condition is TRUE</td></tr>
+<tr><td>Use for</td><td>every item of an array, 100 inputs</td><td>read until a sentinel; may need no pass</td><td>validation; menus; run at least once</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Choosing the best loop</h3>
+<p class="explanation">To justify a choice, say what is known about the number of repeats.</p>
+<ul>
+<li>The number of passes is known before the loop starts (for example, 100 inputs, or every element of an array): use a <strong>count-controlled loop</strong>. You do not need your own counter, and the code is shorter.</li>
+<li>The number of passes is not known, and the loop could need no passes (for example, read until the end of a file, or until zero is entered): use a <strong>pre-condition loop</strong>.</li>
+<li>The number of passes is not known, but the body must run at least once (for example, ask for a number until it is valid): use a <strong>post-condition loop</strong>.</li>
+</ul>
+<div class="callout ms"><p>Typical marks: "count-controlled (FOR) loop" (1) "because the number of iterations is known" (2). Or "a pre- or post-condition loop" (1) "because the number of iterations is unknown / it ends on a particular input" (1). Always give the reason, not only the name. When a <code>WHILE</code> loop already has a counter that starts, increases and is tested, the better choice is a <code>FOR</code> loop. The lines for the initial value, the increment and the test can be removed.</p></div>
+
+<h3 class="sub-title">Worked example: input 100 numbers</h3>
+<div class="derive" data-title="Sum the positive integers from 100 inputs"><div class="step"><p>Write pseudocode that inputs 100 integers, adds up the positive ones and outputs the total.</p></div><div class="step"><p>The number of inputs is known (100), so use a count-controlled loop. Declare the variables and initialise the total.</p><pre class="code" data-lang="pseudocode"><code>DECLARE Total, Number, Count : INTEGER
+Total ← 0</code></pre></div><div class="step"><p>Loop 100 times. Each time, prompt, input, and test the value.</p><pre class="code" data-lang="pseudocode"><code>FOR Count ← 1 TO 100
+   OUTPUT "Enter a whole number"
+   INPUT Number
+   IF Number &gt; 0
+      THEN
+         Total ← Total + Number
+   ENDIF
+NEXT Count</code></pre></div><div class="step"><p>Output the total after the loop, not inside it.</p><pre class="code" data-lang="pseudocode"><code>OUTPUT "The total is ", Total</code></pre><p class="why">Initialise before the loop, accumulate inside it, report after it. The same plan works for counting and averages.</p></div></div>
+
+<div class="derive" data-title="Guessing game with a post-condition loop"><div class="step"><p>The computer picks a random whole number from 1 to 100. The user guesses until correct, with "too high" or "too low" hints.</p></div><div class="step"><p>The user must guess at least once, so use <code>REPEAT ... UNTIL</code>. <code>RAND(100)</code> gives 0 up to just below 100, so <code>INT(RAND(100)) + 1</code> gives 1 to 100.</p></div><div class="step"><p>Write the full algorithm.</p><pre class="code" data-lang="pseudocode"><code>DECLARE Secret, Guess : INTEGER
+Secret ← INT(RAND(100)) + 1
+REPEAT
+   OUTPUT "Guess the number"
+   INPUT Guess
+   IF Guess &gt; Secret
+      THEN
+         OUTPUT "Too high"
+   ENDIF
+   IF Guess &lt; Secret
+      THEN
+         OUTPUT "Too low"
+   ENDIF
+UNTIL Guess = Secret
+OUTPUT "Correct"</code></pre><p class="why">The marks are for declarations, the random number in range, the loop with prompt and input inside, both checks with messages, and the final message.</p></div></div>
+
+<div class="callout example"><p>A lift door uses a pre-condition loop: while the door sensor is blocked, keep the door open. A cash machine that asks for a PIN uses a post-condition loop: it must ask at least once. A program that prints a times table uses a count-controlled loop: it prints exactly 12 lines.</p></div>
+
+<h3 class="sub-title">Try it</h3>
+<div class="runner" data-lang="pseudocode" data-title="Three loops and a CASE"><pre>DECLARE I, Total, N : INTEGER
+Total ← 0
+FOR I ← 1 TO 5
+   Total ← Total + I
+NEXT I
+OUTPUT "Sum 1 to 5 = ", Total
+N ← 1
+WHILE N &lt; 50
+   N ← N * 2
+ENDWHILE
+OUTPUT "First power of 2 over 50: ", N
+I ← 0
+REPEAT
+   I ← I + 3
+UNTIL I &gt; 10
+OUTPUT "Multiple of 3 over 10: ", I
+CASE OF I
+   1 TO 9 : OUTPUT "single digit"
+   10 TO 99 : OUTPUT "two digits"
+   OTHERWISE : OUTPUT "other"
+ENDCASE</pre></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which loop is best for reading numbers until the user types 0, when the user may type 0 first?</p><div class="mcq-options"><button data-why="The number of inputs is not known, so a count-controlled loop does not fit.">FOR loop</button><button data-why="REPEAT always runs once, so it would treat the first 0 as data unless you add an extra test.">REPEAT ... UNTIL loop</button><button data-correct>WHILE loop</button><button data-why="A CASE structure is selection, not a loop.">CASE structure</button></div><p class="mcq-why">The number of passes is unknown and might be zero, so a pre-condition (WHILE) loop fits.</p></div>
+<div class="mcq"><p class="mcq-q">What is true of a post-condition loop?</p><div class="mcq-options"><button data-why="That describes a pre-condition loop.">The condition is tested before the first pass</button><button data-why="It repeats until the condition is TRUE, not while it is TRUE.">It repeats while the condition is TRUE</button><button data-why="That is a count-controlled loop.">It always runs a fixed number of times</button><button data-correct>The body always runs at least once</button></div><p class="mcq-why">The test is at the end, so the body has already run once when the condition is first checked.</p></div>
+<div class="mcq"><p class="mcq-q">A CASE has clauses <code>&lt; 50</code> then <code>&lt; 20</code> (in that order). Score is 10. Which clause runs?</p><div class="mcq-options"><button data-why="Both match, but clauses are tested in order and the first match wins.">The <code>&lt; 20</code> clause</button><button data-correct>The <code>&lt; 50</code> clause</button><button data-why="Both run is not possible. Only one clause of a CASE runs.">Both clauses</button><button data-why="OTHERWISE only runs when no clause matches. 10 matches the first.">OTHERWISE</button></div><p class="mcq-why">Clauses are tested in order. 10 is less than 50, so the first clause runs and the second is never reached.</p></div>
+<div class="mcq"><p class="mcq-q">How many times does <code>FOR I ← 3 TO 9 STEP 2</code> run the loop body?</p><div class="mcq-options"><button data-why="That would be 3 to 9 with a step of 1 (7 times).">7</button><button data-why="I takes the values 3, 5, 7, 9. Count them all.">3</button><button data-correct>4</button><button data-why="I does not take the value 4. It goes 3, 5, 7, 9.">5</button></div><p class="mcq-why">I takes the values 3, 5, 7 and 9, which is 4 passes.</p></div>
+
+<!-- coverage: "IF statement including the ELSE clause and nested IF statements" -> Selection: IF, ELSE and nested IF (h3) -->
+<!-- coverage: "CASE structure" -> Selection: CASE (h3) -->
+<!-- coverage: "count-controlled loop" -> Iteration: count-controlled loop (FOR) (h3) -->
+<!-- coverage: "post-condition loop" -> Iteration: post-condition loop (REPEAT ... UNTIL) (h3) -->
+<!-- coverage: "pre-condition loop" -> Iteration: pre-condition loop (WHILE) (h3) -->
+<!-- coverage: "justify why one loop structure may be better suited to solve a problem than the others" -> Choosing the best loop (h3) -->

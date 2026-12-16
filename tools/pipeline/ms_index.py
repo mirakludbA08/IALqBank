@@ -163,9 +163,12 @@ def find_headers(pages):
     return out
 
 
-def index_ms(path, strict=False):
+def index_ms(path, strict=False, max_q=None):
     """strict: the mark scheme has free text (notes) after each table (Maths), so a label counts
-    only when it sits in a table row, found from the vertical rules."""
+    only when it sits in a table row, found from the vertical rules.
+    max_q: the paper's last question number, when the caller knows it. A higher number in the first
+    column is then not a label: a trace table's line numbers ("40", "41", ... down a Cambridge
+    Computer Science answer) would otherwise outnumber the real questions after it."""
     doc = fitz.open(path)
     pages = [Page(pg) for pg in doc]
     n_words = sum(len(p.words) for p in pages)
@@ -216,6 +219,8 @@ def index_ms(path, strict=False):
             if strict:
                 in_tbl = bool(c and c[2] == "v" and p.in_table(ln[0], c[0])) or has_header_above(p, ln[0])
             labels.append({"page": pi, "y0": ln[0], "y1": ln[1], "x0": first[0], "text": lab_txt, "tbl": in_tbl, **parse_label(lab_txt)})
+    if max_q:
+        labels = [c for c in labels if c["q"] is None or c["q"] <= max_q]
     # Question numbers only go up. Take each full label (with its number) as the current question;
     # a label without a number (b, (ii)) belongs to the current question.
     ordered = sorted(labels, key=lambda c: (c["page"], c["y0"]))

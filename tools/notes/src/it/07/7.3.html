@@ -1,0 +1,240 @@
+<h2 class="section-title" id="sp-7-3"><span class="spec-badge"><small>Spec</small>7.3</span>Page components</h2>
+
+<div class="callout spec"><ul>
+<li>Add images: file format, size, resolution, original proportions, position and the alt attribute.</li>
+<li>Build tables with rows, data, headings, body and footers, and merged cells.</li>
+<li>Build forms: structure, elements, controls, buttons, grouping, input types, text areas and drop-down lists.</li>
+<li>Explain how a form sends data to the server, and form validation.</li>
+<li>Add audio and video: several formats, embedding, controls, attributes and the <code>source</code> element.</li>
+<li>Use inline frames to add content from other websites.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Set only the width or the height of an image, or the picture is stretched. Always write <code>alt</code>.</li>
+<li>A table is built from rows (<code>tr</code>) holding headings (<code>th</code>) and data cells (<code>td</code>). Merge cells with <code>colspan</code> and <code>rowspan</code>.</li>
+<li>A form has an <code>action</code> (where to send) and a <code>method</code> (GET or POST).</li>
+<li>Validation checks the data before it is sent, for example <code>required</code>.</li>
+<li><code>audio</code> and <code>video</code> use <code>controls</code> and several <code>source</code> elements. An <code>iframe</code> shows another page inside yours.</li>
+</ul>
+
+<h3 class="sub-title">Adding images</h3>
+<p>The <code>&lt;img&gt;</code> element is self-closing. Its <code>src</code> attribute gives the file and <code>alt</code> gives text to use instead of the picture.</p>
+<pre class="code" data-lang="html"><code>&lt;img src="images/cat.jpg" alt="A grey cat asleep on a sofa" width="300"&gt;</code></pre>
+<h4>File format</h4>
+<div class="table-wrap"><table><thead><tr><th>Format</th><th>Best for</th></tr></thead><tbody>
+<tr><td>JPEG (<code>.jpg</code>)</td><td>Photographs. Small files because of lossy compression.</td></tr>
+<tr><td>PNG (<code>.png</code>)</td><td>Logos, screenshots and images that need a transparent background. Lossless.</td></tr>
+<tr><td>GIF (<code>.gif</code>)</td><td>Simple images with few colours, and short animations.</td></tr>
+<tr><td>SVG (<code>.svg</code>)</td><td>Drawings made of shapes. They scale without losing quality.</td></tr>
+</tbody></table></div>
+<h4>Image size</h4>
+<p>Image size means the display size set with the <code>width</code> and <code>height</code> attributes, in pixels. It also means the file size. Large files make a page slow to load, so reduce the pixel size and compress the image before you add it.</p>
+<h4>Resolution</h4>
+<p><b>Resolution</b> is the number of pixels in the image, such as 600 x 438. More pixels give more detail and a bigger file. Do not make a small image display much larger than its real size, or it looks blurred. Do not use a huge image for a small space, as that wastes download time.</p>
+<h4>Retain original proportions</h4>
+<p>The <b>aspect ratio</b> is the width divided by the height. If you set both <code>width</code> and <code>height</code> to values that do not match it, the image is stretched or squashed. To keep the proportions, set only one of them, and the browser scales the other. Or set both in the original ratio.</p>
+<div class="derive" data-title="Keep the proportions of a 600 x 438 image"><div class="step"><p>The image is 600 wide and 438 high. The tag says <code>width="300" height="100"</code>. Is it right?</p></div><div class="step"><p>The original ratio is 600 : 438. Halving the width gives 300, so the height should be half of 438, which is 219. A height of 100 squashes the image.</p></div><div class="step"><p>Fix: remove the height, or set <code>height="219"</code>, or use the original 600 x 438.</p><p class="why">Past mark scheme: remove the height, or set it to auto or 219, or restore the original size, or remove both.</p></div></div>
+<h4>Position images</h4>
+<ul>
+<li>An <code>img</code> is inline, so it sits in the line of text where you put it.</li>
+<li>Place it inside a <code>p</code> or other block to control where it appears.</li>
+<li>Use CSS to position it, for example <code>float: right;</code> or <code>text-align: center;</code> on the parent.</li>
+<li>The old <code>align</code> attribute does the same job but is outdated.</li>
+</ul>
+<h4>The alt attribute</h4>
+<p>The <b>alt</b> (alternative text) attribute describes the image. It is shown if the image does not load. Screen readers read it to blind users, and search engines use it. Describe what the image shows and why it is there. For a purely decorative image use <code>alt=""</code>.</p>
+
+<h3 class="sub-title">Tables</h3>
+<p>A <b>table</b> shows information in rows and columns. The elements are:</p>
+<div class="table-wrap"><table><thead><tr><th>Element</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>table</code></td><td>The whole table</td></tr>
+<tr><td><code>tr</code></td><td>A table row</td></tr>
+<tr><td><code>th</code></td><td>A heading cell (bold and centred by default)</td></tr>
+<tr><td><code>td</code></td><td>A data cell</td></tr>
+<tr><td><code>thead</code>, <code>tbody</code>, <code>tfoot</code></td><td>Group the heading rows, the body rows and the footer rows</td></tr>
+<tr><td><code>caption</code></td><td>A title for the table</td></tr>
+</tbody></table></div>
+<p>Use <code>colspan</code> to merge cells across columns and <code>rowspan</code> to merge them down rows. A cell that is merged means you write fewer cells in that row. A table border can be added with the CSS <code>border</code> property or the old <code>border="1"</code> attribute, which past papers accepted.</p>
+<div class="callout ms"><p>Table for "Some of our services" with data Ironing and Laundry: a heading cell (<code>th</code> or <code>thead</code>), the heading spanning both columns with <code>colspan="2"</code>, a border, and at least one data item.</p></div>
+<div class="callout warn"><p>The attribute is <code>colspan</code>, not <code>col</code>. A stray <code>&lt;tr&gt;</code> where a <code>&lt;td&gt;</code> should be was another past error.</p></div>
+
+<div class="runner" data-lang="web" data-title="Image and table"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8"&gt;
+        &lt;title&gt;Image and table&lt;/title&gt;
+        &lt;style&gt;
+            table, th, td { border: 1px solid black; border-collapse: collapse; padding: 4px; }
+        &lt;/style&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='438'%3E%3Crect width='600' height='438' fill='%2390caf9'/%3E%3Ccircle cx='300' cy='219' r='120' fill='%23ffffff'/%3E%3C/svg%3E" alt="A white circle on a blue background" width="300"&gt;
+        &lt;table&gt;
+            &lt;caption&gt;Our services&lt;/caption&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;&lt;th colspan="2"&gt;Some of our services&lt;/th&gt;&lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;tr&gt;&lt;td&gt;Ironing&lt;/td&gt;&lt;td&gt;Laundry&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td rowspan="2"&gt;Cleaning&lt;/td&gt;&lt;td&gt;Weekly&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td&gt;Monthly&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+            &lt;tfoot&gt;
+                &lt;tr&gt;&lt;td colspan="2"&gt;Call us for prices&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tfoot&gt;
+        &lt;/table&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<p>Change <code>width="300"</code> to <code>width="300" height="100"</code> and see the picture squashed. Then remove the height again.</p>
+
+<h3 class="sub-title">Forms</h3>
+<h4>Form structure</h4>
+<p>A <b>form</b> collects data from the user. The <code>&lt;form&gt;</code> element wraps all the form elements. Its main attributes are <code>action</code> (the address of the program on the server that receives the data) and <code>method</code> (<code>get</code> or <code>post</code>).</p>
+<h4>Form elements and controls</h4>
+<p>A <b>form control</b> is an element the user uses to enter or choose data: <code>input</code>, <code>textarea</code>, <code>select</code> and <code>button</code>. A <code>&lt;label&gt;</code> names a control. Link them by giving the control an <code>id</code> and the label a <code>for</code> with the same value. Clicking the label then selects the control, and screen readers read it out. Each control needs a <code>name</code> attribute, as that is the name sent to the server.</p>
+<h4>Organise and group form elements</h4>
+<p>Use <code>&lt;fieldset&gt;</code> to group related controls in a box, and <code>&lt;legend&gt;</code> for the title of the group. Radio buttons that share a <code>name</code> work as one group.</p>
+<h4>Input types</h4>
+<div class="table-wrap"><table><thead><tr><th>type</th><th>Control</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>One line of text</td></tr>
+<tr><td><code>password</code></td><td>Text hidden as dots</td></tr>
+<tr><td><code>email</code></td><td>Text checked as an email address</td></tr>
+<tr><td><code>number</code></td><td>A number, with <code>min</code>, <code>max</code> and <code>value</code></td></tr>
+<tr><td><code>date</code></td><td>A date picker</td></tr>
+<tr><td><code>checkbox</code></td><td>Tick box, many can be chosen</td></tr>
+<tr><td><code>radio</code></td><td>One choice from a group</td></tr>
+<tr><td><code>range</code></td><td>A slider</td></tr>
+<tr><td><code>color</code></td><td>A colour picker</td></tr>
+<tr><td><code>file</code></td><td>Choose a file to upload</td></tr>
+<tr><td><code>hidden</code></td><td>Sends a value but is not shown</td></tr>
+</tbody></table></div>
+<h4>Text areas and drop-down lists</h4>
+<ul>
+<li><b>Text area</b> (<code>&lt;textarea rows="4" cols="30"&gt;</code>): a box for several lines of text. It has a closing tag.</li>
+<li><b>Drop-down list</b>: <code>&lt;select&gt;</code> holding one <code>&lt;option&gt;</code> for each choice. Add <code>selected</code> to set the default, and <code>&lt;optgroup&gt;</code> to group options.</li>
+</ul>
+<h4>Form buttons</h4>
+<div class="table-wrap"><table><thead><tr><th>Button</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>&lt;input type="submit"&gt;</code> or <code>&lt;button type="submit"&gt;</code></td><td>Sends the form to the server</td></tr>
+<tr><td><code>&lt;input type="reset"&gt;</code></td><td>Puts every control back to its default value</td></tr>
+<tr><td><code>&lt;button type="button"&gt;</code></td><td>Does nothing alone. Used with a script.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"What happens when reset is clicked after 21 is entered in a number input with default value 18": the value returns to the default, 18.</p></div>
+
+<div class="runner" data-lang="web" data-title="A form"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8"&gt;
+        &lt;title&gt;Sign up&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;form action="/signup" method="post"&gt;
+            &lt;fieldset&gt;
+                &lt;legend&gt;Your details&lt;/legend&gt;
+                &lt;p&gt;&lt;label for="nm"&gt;Name&lt;/label&gt;
+                   &lt;input type="text" id="nm" name="name" required&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;label for="em"&gt;Email&lt;/label&gt;
+                   &lt;input type="email" id="em" name="email" required&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;label for="ag"&gt;Age&lt;/label&gt;
+                   &lt;input type="number" id="ag" name="age" min="11" max="19" value="18"&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;input type="radio" id="d1" name="level" value="as" checked&gt;&lt;label for="d1"&gt;AS&lt;/label&gt;
+                   &lt;input type="radio" id="d2" name="level" value="a2"&gt;&lt;label for="d2"&gt;A2&lt;/label&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;label for="ct"&gt;Centre&lt;/label&gt;
+                   &lt;select id="ct" name="centre"&gt;
+                       &lt;option value="lon"&gt;London&lt;/option&gt;
+                       &lt;option value="dub"&gt;Dubai&lt;/option&gt;
+                   &lt;/select&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;textarea name="note" rows="3" cols="30"&gt;Comments&lt;/textarea&gt;&lt;/p&gt;
+            &lt;/fieldset&gt;
+            &lt;input type="submit" value="Send"&gt;
+            &lt;input type="reset"&gt;
+        &lt;/form&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<p>Type a wrong email, or leave the name empty, and press Send to see the browser validation. Change the age and press Reset to see it return to 18.</p>
+
+<h3 class="sub-title">How web forms work</h3>
+<h4>Sending information from the browser to the server</h4>
+<ol>
+<li>The user fills in the form and clicks submit.</li>
+<li>The browser collects each control as a pair: its <code>name</code> and its value.</li>
+<li>The browser sends the pairs in an HTTP request to the address in <code>action</code>, using the <code>method</code>.</li>
+<li>A program on the server processes the data and sends a response page back.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>GET</th><th>POST</th></tr></thead><tbody>
+<tr><td>Data is added to the URL (<code>?name=Sam&amp;age=18</code>)</td><td>Data is sent in the body of the message</td></tr>
+<tr><td>Length is limited, and data is visible</td><td>No small limit, and data is not shown in the URL</td></tr>
+<tr><td>Can be bookmarked and cached</td><td>Cannot be bookmarked</td></tr>
+<tr><td>Used to retrieve data, such as a search. Should not change server state.</td><td>Used to submit data, such as a sign-up, which can change the server</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain one difference between GET and POST": a linked pair such as GET sends data in the URL whereas POST sends it in the message body; or GET retrieves whereas POST submits; or GET is length limited whereas POST can change server state. Never send passwords with GET.</p></div>
+<h4>Form validation</h4>
+<p><b>Validation</b> checks that the data is reasonable before it is accepted. It stops empty or wrong entries. It can be done in the browser (client side) with HTML attributes or JavaScript, and again on the server, because browser checks can be bypassed.</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Check</th></tr></thead><tbody>
+<tr><td><code>required</code></td><td>The field must not be empty</td></tr>
+<tr><td><code>type="email"</code></td><td>The text must look like an email address</td></tr>
+<tr><td><code>min</code>, <code>max</code></td><td>A number or date must be inside the range</td></tr>
+<tr><td><code>minlength</code>, <code>maxlength</code></td><td>Limits on the number of characters</td></tr>
+<tr><td><code>pattern</code></td><td>The text must match a pattern, such as <code>[0-9]{4}</code></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Audio and video</h3>
+<h4>Multiple file formats</h4>
+<p>Browsers do not all play the same formats, so prepare each file in more than one. Convert and compress the file first so it loads quickly.</p>
+<div class="table-wrap"><table><thead><tr><th>Media</th><th>Common formats</th><th>type value</th></tr></thead><tbody>
+<tr><td>Audio</td><td>MP3, OGG, WAV</td><td><code>audio/mpeg</code>, <code>audio/ogg</code>, <code>audio/wav</code></td></tr>
+<tr><td>Video</td><td>MP4, WebM, OGG</td><td><code>video/mp4</code>, <code>video/webm</code>, <code>video/ogg</code></td></tr>
+</tbody></table></div>
+<h4>Embed, controls and attributes</h4>
+<p>Embed with <code>&lt;audio&gt;</code> or <code>&lt;video&gt;</code>. The <code>src</code> attribute gives the URL or path of the file. Attributes go in the opening tag.</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>controls</code></td><td>Shows the play, pause, volume and progress controls</td></tr>
+<tr><td><code>autoplay</code></td><td>Starts playing by itself (browsers may block it)</td></tr>
+<tr><td><code>loop</code></td><td>Plays again when it ends, so it plays continuously</td></tr>
+<tr><td><code>muted</code></td><td>Starts with the sound off</td></tr>
+<tr><td><code>preload</code></td><td>Whether to load the file in advance</td></tr>
+<tr><td><code>width</code>, <code>height</code>, <code>poster</code></td><td>Size of a video, and the picture shown before it plays</td></tr>
+</tbody></table></div>
+<h4>The source element</h4>
+<p>The <code>&lt;source&gt;</code> element goes inside <code>audio</code> or <code>video</code> to give several files. The browser plays the first one it supports. Text after the sources is shown if the browser cannot play media at all.</p>
+<pre class="code" data-lang="html"><code>&lt;audio controls&gt;
+    &lt;source src="space.mp3" type="audio/mpeg"&gt;
+    &lt;source src="space.ogg" type="audio/ogg"&gt;
+    Your browser does not support audio.
+&lt;/audio&gt;
+
+&lt;video controls loop width="320" poster="cover.png"&gt;
+    &lt;source src="film.mp4" type="video/mp4"&gt;
+    &lt;source src="film.webm" type="video/webm"&gt;
+&lt;/video&gt;</code></pre>
+<h4>Customise controls</h4>
+<p>The default controls differ by browser. To customise them, leave off <code>controls</code>, add your own buttons and use JavaScript to call <code>play()</code> and <code>pause()</code> on the element. CSS can style the element, such as a border. Past practical: a 3 pixel solid black border, <code>controls</code> and <code>loop</code> on a video.</p>
+<pre class="code" data-lang="html"><code>&lt;video id="v" src="film.mp4" style="border: 3px solid black" loop&gt;&lt;/video&gt;
+&lt;button onclick="document.getElementById('v').play()"&gt;Play&lt;/button&gt;
+&lt;button onclick="document.getElementById('v').pause()"&gt;Pause&lt;/button&gt;</code></pre>
+<div class="callout ms"><p>"Write the HTML for an audio tag referring to space.mp3 with controls": <code>&lt;audio controls&gt;&lt;/audio&gt;</code> (1) and a <code>source</code> element or <code>src</code> of space.mp3 (1). For <code>src</code> the purpose is to give the URL or path of the file.</p></div>
+
+<h3 class="sub-title">Inline frames</h3>
+<p>An <b>inline frame</b> (<code>&lt;iframe&gt;</code>) shows another web page inside a fixed-size frame on your page. Use it to add dynamic content from external websites, such as a map, a video or a form that the other site keeps up to date. The <code>src</code> attribute gives the page, and <code>width</code> and <code>height</code> give the frame size. <code>title</code> describes it for screen readers.</p>
+<pre class="code" data-lang="html"><code>&lt;iframe src="https://www.example.com/map" width="400" height="300" title="Map of the school"&gt;
+&lt;/iframe&gt;</code></pre>
+<ul>
+<li>The content stays on the other site, so it updates by itself.</li>
+<li>To hide scrollbars, the old attribute is <code>scrolling="no"</code>. The value <code>none</code> is wrong.</li>
+<li>Other embedding tags: <code>object</code> embeds multimedia, and <code>embed</code> is a container for an external application or plug-in.</li>
+</ul>
+<div class="callout ms"><p>"Explain how a named tag can add embedded content": name the tag (1) and give its use (1), for example iframe embeds another document in a fixed-size frame. A past practical needed <code>src</code> spelt correctly, and <code>scrolling="no"</code>.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">An image is 600 x 438. Which tag keeps its proportions?</p><div class="mcq-options"><button data-why="This stretches the picture, since the ratio is not 600 to 438.">&lt;img src="a.png" alt="" width="300" height="100"&gt;</button><button data-correct>&lt;img src="a.png" alt="" width="300"&gt;</button><button data-why="This squashes the picture.">&lt;img src="a.png" alt="" width="600" height="100"&gt;</button><button data-why="This is not square, so a square size stretches it.">&lt;img src="a.png" alt="" width="300" height="300"&gt;</button></div><p class="mcq-why">With only one dimension set, the browser scales the other to keep the ratio.</p></div>
+<div class="mcq"><p class="mcq-q">Which attribute merges a cell across two columns?</p><div class="mcq-options"><button data-why="rowspan merges cells down rows.">rowspan="2"</button><button data-why="col is not an attribute of td.">col="2"</button><button data-correct>colspan="2"</button><button data-why="width only sets the size.">width="2"</button></div><p class="mcq-why"><code>colspan</code> spans columns and <code>rowspan</code> spans rows.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a difference between GET and POST?</p><div class="mcq-options"><button data-why="This is the wrong way round.">GET sends data in the body, POST in the URL</button><button data-why="Both are used with forms.">Only POST can be used in a form</button><button data-correct>GET puts data in the URL, POST puts it in the message body</button><button data-why="Neither is encrypted by itself.">POST always encrypts the data</button></div><p class="mcq-why">GET data is visible in the URL, so it is not for passwords.</p></div>
+<div class="mcq"><p class="mcq-q">Which attribute stops a form being sent with a blank name field?</p><div class="mcq-options"><button data-why="hidden hides the control.">hidden</button><button data-why="readonly stops editing.">readonly</button><button data-why="checked is for tick boxes and radio buttons.">checked</button><button data-correct>required</button></div><p class="mcq-why"><code>required</code> is a client-side validation attribute.</p></div>
+<div class="mcq"><p class="mcq-q">Why use several <code>source</code> elements inside a <code>video</code>?</p><div class="mcq-options"><button data-why="That is done by the loop attribute.">To play the video several times</button><button data-why="Quality is not chosen by the number of sources.">To make the video bigger</button><button data-why="Controls are added with the controls attribute.">To show the controls</button><button data-correct>So the browser can play the first format it supports</button></div><p class="mcq-why">Browsers differ in the formats they support, so give MP4 and WebM.</p></div>
+
+<!-- coverage: "images: file format, image size, resolution, retain original proportions, position images, alt tag" -> Adding images (h3, h4s) -->
+<!-- coverage: "tables: rows, data, headings, body and footers, combine multiple cells" -> Tables (h3) -->
+<!-- coverage: "forms: structure, elements, controls, buttons, organise and group, input types, text areas, drop-down lists" -> Forms (h3, h4s) -->
+<!-- coverage: "how information is sent from browser to server; form validation" -> How web forms work (h3) -->
+<!-- coverage: "audio and video: multiple formats, embed, controls, customise controls, attributes, source element" -> Audio and video (h3, h4s) -->
+<!-- coverage: "inline frames for dynamic content from external websites" -> Inline frames (h3) -->

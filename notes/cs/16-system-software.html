@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System software · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/16-system-software">
+<meta name="description" content="Cambridge 9618 A Level revision notes on operating system purposes, scheduling, memory management, compilers, interpreters, BNF and Reverse Polish Notation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="System software · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Cambridge 9618 A Level revision notes on operating system purposes, scheduling, memory management, compilers, interpreters, BNF and Reverse Polish Notation.">
+<meta property="og:url" content="https://ialprep.com/notes/cs/16-system-software">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">System software</h1>
+<p class="IntroductionText">System software runs the computer and prepares programs to run on it. This section covers what an operating system does (sharing the processor and memory between processes, handling interrupts and hiding the hardware) and how translation software (interpreters and compilers) turns source code into action. It also covers how a language's grammar is written down (syntax diagrams and BNF) and how Reverse Polish Notation evaluates expressions. It is examined in Paper 3 (Advanced Theory).</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-16-1"><span class="spec-badge"><small>Spec</small>16.1</span>Purposes of an operating system (OS)</h2>
+
+<div class="callout spec"><ul>
+<li>How an OS gets the most from the computer's resources: multi-tasking, processes, process states, scheduling routines, and interrupt handling by the kernel.</li>
+<li>How the user interface hides the hardware from the user.</li>
+<li>Process management.</li>
+<li>Virtual memory, paging and segmentation: what they are, how they differ, how pages are replaced and how disk thrashing happens.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>process</strong> is a program that is being run. It is always in one of three states: running, ready or blocked.</li>
+<li>The scheduler decides which ready process gets the processor next. Round robin, shortest job first (SJF), first come first served (FCFS) and shortest remaining time (SRT) are the routines to know.</li>
+<li>The kernel handles interrupts: it saves the state of the running process, runs the interrupt service routine (ISR), then restores a process.</li>
+<li>Paging uses fixed-size blocks. Segmentation uses variable-size blocks.</li>
+<li>Virtual memory uses disk space to extend RAM. Too much swapping causes disk thrashing.</li>
+</ul>
+
+<h3 class="sub-title">Maximising the use of resources</h3>
+<p class="explanation">An <strong>operating system (OS)</strong> manages the processor, memory, storage and input/output devices. Its aim is to keep these resources busy and share them fairly, so that no resource sits idle while work is waiting.</p>
+<p class="explanation">The OS can do this because the processor is far faster than input and output. While one program waits for the disk, the processor can run another.</p>
+
+<h3 class="sub-title">Multi-tasking and processes</h3>
+<p class="explanation">A <strong>program</strong> is a set of instructions stored on disk. A <strong>process</strong> is a program that has been loaded into memory and is being (or is ready to be) executed. Each process has its own data, such as its register values and its position in the program.</p>
+<p class="explanation"><strong>Multi-tasking</strong> means that more than one process is carried out at the same time, or appears to be. On one processor the OS shares processor time between processes by switching quickly from one to another. Each process gets a short turn, so the user sees them all making progress.</p>
+<p class="explanation">The OS implements multi-tasking by:</p>
+<ul>
+<li>sharing the processor time and other resources between the processes;</li>
+<li>using a scheduling routine to choose which process runs next;</li>
+<li>letting a higher-priority task interrupt a lower-priority one.</li>
+</ul>
+<p class="explanation">The benefit is that more tasks are completed than if each ran from start to finish one after another, because the processor is not left idle while a process waits.</p>
+
+<h3 class="sub-title">Process states</h3>
+<p class="explanation">At any moment a process is in one of three states:</p>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><strong>Running</strong></td><td>The process is being executed by the processor.</td></tr>
+<tr><td><strong>Ready</strong></td><td>The process could run, but is queued waiting for the processor.</td></tr>
+<tr><td><strong>Blocked</strong></td><td>The process is waiting for an event, such as a disk read, a key press or a message, and cannot run even if the processor is free.</td></tr>
+</tbody></table></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Process state diagram: ready to running, running to ready, running to blocked, blocked to ready">
+<defs><marker id="arr-16-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="40" y="100" width="130" height="50"/>
+<text class="dg-text dg-bold" x="105" y="130" text-anchor="middle">Ready</text>
+<rect class="dg-fill" x="520" y="100" width="130" height="50"/>
+<text class="dg-text dg-bold" x="585" y="130" text-anchor="middle">Running</text>
+<rect class="dg-fill" x="280" y="200" width="130" height="50"/>
+<text class="dg-text dg-bold" x="345" y="230" text-anchor="middle">Blocked</text>
+<line class="dg-line" x1="170" y1="112" x2="518" y2="112" marker-end="url(#arr-16-1-a)"/>
+<text class="dg-small" x="345" y="104" text-anchor="middle">processor free, head of queue</text>
+<line class="dg-line" x1="520" y1="140" x2="172" y2="140" marker-end="url(#arr-16-1-a)"/>
+<text class="dg-small" x="345" y="158" text-anchor="middle">time slice used up / pre-empted</text>
+<line class="dg-line" x1="585" y1="150" x2="412" y2="215" marker-end="url(#arr-16-1-a)"/>
+<text class="dg-small" x="540" y="205" text-anchor="middle">waits for I/O or event</text>
+<line class="dg-line" x1="278" y1="215" x2="120" y2="152" marker-end="url(#arr-16-1-a)"/>
+<text class="dg-small" x="160" y="205" text-anchor="middle">event has happened</text>
+</svg>
+<figcaption>A process never goes straight from blocked to running: it must join the ready queue first.</figcaption></figure>
+
+<div class="table-wrap"><table><thead><tr><th>Change</th><th>Condition</th></tr></thead><tbody>
+<tr><td>Ready to running</td><td>The processor is free and this process is at the head of the ready queue (or has the highest priority).</td></tr>
+<tr><td>Running to ready</td><td>The process uses up its time slice, or a higher-priority process pre-empts it.</td></tr>
+<tr><td>Running to blocked</td><td>The process requests an input/output operation (such as a disk read) or waits for another event.</td></tr>
+<tr><td>Blocked to ready</td><td>The resource or event the process was waiting for becomes available.</td></tr>
+</tbody></table></div>
+
+<div class="callout ms"><p>Typical question: "Identify the state of each task and give a reason." A task waiting for a timer (for example 10 seconds to pass) is <strong>ready</strong> once it is allowed to run but not yet running. A task currently doing its job is <strong>running</strong>. A task waiting for a connection or a device is <strong>blocked</strong>. Always give the state and the reason. For "explain what happens when the running process requests a disk read": it is halted and moves to blocked. When it uses up its time slice: it is halted and moves to ready until its next slice.</p></div>
+
+<h3 class="sub-title">The need for scheduling</h3>
+<p class="explanation"><strong>Scheduling</strong> is the way the OS decides which process uses the processor and for how long. It is needed because there are usually more ready processes than processors. Reasons it is necessary:</p>
+<ul>
+<li>it gives the appearance of several tasks running at once (multi-tasking);</li>
+<li>it keeps the processor busy, so CPU idle time is minimal;</li>
+<li>it lets high-priority processes run first;</li>
+<li>it gives every process fair access, so none waits for ever (<strong>starvation</strong>);</li>
+<li>it makes execution efficient, with short waiting times and all processes finishing.</li>
+</ul>
+<p class="explanation">The <strong>scheduler</strong> is the part of the OS that does this. Each process has a <strong>burst time</strong>: the processor time it needs. A <strong>time slice</strong> (or quantum) is the fixed length of time a process may run before it is stopped.</p>
+<p class="explanation">A scheduling routine is <strong>pre-emptive</strong> if the OS can take the processor away from a running process. It is <strong>non-pre-emptive</strong> if the process keeps the processor until it finishes or blocks.</p>
+
+<h3 class="sub-title">Scheduling routines</h3>
+<div class="table-wrap"><table><thead><tr><th>Routine</th><th>Function</th><th>Benefit</th><th>Drawback</th></tr></thead><tbody>
+<tr><td><strong>Round robin</strong></td><td>Ready processes wait in a queue. Each runs for a fixed time slice, then (if not finished) its state is saved and it goes to the back of the queue. Pre-emptive.</td><td>No starvation; every process gets a turn; short response time.</td><td>Switching between processes has an overhead; a poor time-slice length wastes time.</td></tr>
+<tr><td><strong>Shortest job first (SJF)</strong></td><td>The ready process with the shortest burst time is chosen first. Non-pre-emptive: it runs until it finishes or blocks.</td><td>Short jobs wait less; low average waiting time; high throughput.</td><td>Long jobs may be starved; burst time must be known or estimated.</td></tr>
+<tr><td><strong>First come first served (FCFS)</strong></td><td>Processes run in the order they arrive, using a simple queue. Non-pre-emptive.</td><td>Simple, low overhead, fair in order of arrival.</td><td>A long process makes short ones wait (a long average wait).</td></tr>
+<tr><td><strong>Shortest remaining time (SRT)</strong></td><td>Pre-emptive version of SJF. The process with the least time left runs. If a new, shorter process arrives, it replaces the current one.</td><td>Short jobs finish quickly; minimal waiting time.</td><td>Long jobs may be starved; more switching.</td></tr>
+</tbody></table></div>
+
+<div class="derive" data-title="Compare FCFS, SJF and round robin">
+<div class="step"><p>Three processes all arrive at time 0: A needs 5 units, B needs 2, C needs 4. Find the average waiting time for FCFS, SJF and round robin (time slice 2). Waiting time = finishing time minus burst time.</p></div>
+<div class="step"><p>FCFS runs A, B, C. A finishes at 5, B at 7, C at 11. Waits: A = 0, B = 5, C = 7. Average = 12 / 3 = 4.</p></div>
+<div class="step"><p>SJF runs B, C, A. B finishes at 2, C at 6, A at 11. Waits: B = 0, C = 2, A = 6. Average = 8 / 3 = about 2.67.</p></div>
+<div class="step"><p>Round robin (slice 2) runs A (0 to 2), B (2 to 4, finished), C (4 to 6), A (6 to 8), C (8 to 10, finished), A (10 to 11, finished). Finishing times: B 4, C 10, A 11. Waits: B = 2, C = 6, A = 6. Average = 14 / 3 = about 4.67.</p><p class="why">SJF gave the lowest average wait, as expected. Round robin was not the fastest on average, but no process waited for a long time before first running.</p></div>
+</div>
+
+<div class="derive" data-title="Shortest remaining time">
+<div class="step"><p>Process A arrives at time 0 and needs 6 units. Process B arrives at time 2 and needs 2 units. Show the order of running with SRT.</p></div>
+<div class="step"><p>0 to 2: A runs. At time 2, A has 4 units left.</p></div>
+<div class="step"><p>B arrives needing 2, which is less than 4. B pre-empts A and runs from 2 to 4.</p></div>
+<div class="step"><p>4 to 8: A resumes and finishes.</p><p class="why">With SJF (non-pre-emptive) A would have kept the processor until time 6 and B would have waited 4 units.</p></div>
+</div>
+
+<div class="callout ms"><p>For "explain the function of ... scheduling and give a benefit" the marks are for the function (up to 3: for example for round robin, a queue, a fixed time slice, pre-emption, state saved and restored) and one for a benefit. Name pre-emptive or non-pre-emptive and mention the burst time for SJF and SRT. Do not give the same benefit for two different routines in a "describe three routines" question.</p></div>
+
+<h3 class="sub-title">Interrupts and the kernel</h3>
+<p class="explanation">The <strong>kernel</strong> is the central part of the OS. It always stays in memory and controls the other parts, such as memory, processes and devices. An <strong>interrupt</strong> is a signal sent to the processor to say that something needs attention at once (a timer ending, a key press, an I/O device finishing, an error).</p>
+<p class="explanation">The kernel acts as the <strong>interrupt handler</strong>:</p>
+<ol>
+<li>It receives the interrupt signal.</li>
+<li>It checks the priority of the interrupt compared with the running process.</li>
+<li>If the interrupt has the higher priority, it saves the state of the interrupted process (registers and program counter).</li>
+<li>It finds the correct <strong>interrupt service routine (ISR)</strong> using the interrupt dispatch table, and runs it.</li>
+<li>It restores the saved state, and the interrupted process (or the next process chosen) carries on.</li>
+</ol>
+<p class="explanation">Interrupts are used for <strong>low-level scheduling</strong>. A hardware timer sends an interrupt when a time slice ends. The ISR changes the running process to ready, the scheduler picks the next process, and the timer restarts. When an I/O device finishes, its interrupt moves the waiting process from blocked to ready.</p>
+<div class="callout example"><p>A sensor system measures temperature every 10 seconds. A timer counts the 10 seconds and sends an interrupt. The ISR makes the measuring task ready (or running), control returns to the OS, and the timer is restarted.</p></div>
+
+<h3 class="sub-title">How the user interface hides the hardware</h3>
+<p class="explanation">The <strong>user interface (UI)</strong> lets the user work with the computer without knowing how the hardware works. The user does not need to know where a file is stored on disk, how a printer is driven, or how the screen is refreshed.</p>
+<ul>
+<li>A graphical user interface (GUI) uses windows, icons and menus. The user clicks an icon to open a file instead of typing machine-level commands.</li>
+<li>The OS and device drivers turn simple actions (save, print) into the many hardware operations needed.</li>
+<li>Files and folders give a simple view of storage, hiding sectors and tracks.</li>
+<li>It makes the computer easier to use and more accessible, for example for a student with no technical knowledge.</li>
+</ul>
+<div class="callout ms"><p>For "state one benefit of a user interface and give an example" one mark is for the benefit (hides hardware complexity, or accessibility) and one for an example (a GUI, icons).</p></div>
+
+<h3 class="sub-title">Process management</h3>
+<p class="explanation"><strong>Process management</strong> is the OS job of creating processes, giving them the processor and memory they need, scheduling them, switching between them and ending them. In summary the OS:</p>
+<ul>
+<li>keeps track of each process and its state (a process control block stores its registers and state);</li>
+<li>schedules processes so the processor is used fully and fairly;</li>
+<li>handles interrupts and moves processes between running, ready and blocked;</li>
+<li>allocates and frees memory and other resources for each process.</li>
+</ul>
+
+<h3 class="sub-title">Memory management and virtual memory</h3>
+<p class="explanation">The OS must make the best use of primary memory (RAM) and of disk. Techniques for memory include a cache, virtual memory with paging, and dividing memory into partitions and freeing partitions no longer used. For disk they include disk caching, compression and defragmentation.</p>
+<p class="explanation"><strong>Virtual memory</strong> uses secondary storage (disk) to extend RAM. The processor appears to have more memory than there really is. Only the part of a program in use is kept in RAM. The rest stays on disk and is swapped in when needed.</p>
+<p class="explanation">An OS needs virtual memory when RAM is running low or many processes are running. Data and programs that are not needed at the moment are moved from RAM to virtual memory.</p>
+
+<h3 class="sub-title">Paging</h3>
+<p class="explanation"><strong>Paging</strong> splits memory into blocks of the same fixed size.</p>
+<ul>
+<li>A <strong>page</strong> is a fixed-size block of the program (of virtual memory).</li>
+<li>A <strong>page frame</strong> is a block of main memory of the same size, which can hold one page.</li>
+<li>The <strong>page table</strong> maps each page to the frame that holds it (or shows that it is on disk). The OS also keeps track of which frames are free.</li>
+</ul>
+<p class="explanation">When a process needs a page that is not in RAM (a <strong>page fault</strong>), the OS loads it from disk into a free frame. If no frame is free, a page already in RAM is swapped out. Pages are chosen for swapping out by a <strong>page replacement algorithm</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Page that is replaced</th></tr></thead><tbody>
+<tr><td><strong>First in first out (FIFO)</strong></td><td>The page that has been in memory longest.</td></tr>
+<tr><td><strong>Least recently used (LRU)</strong></td><td>The page that has not been used for the longest time.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Page replacement with three frames">
+<div class="step"><p>Pages are requested in the order 1, 2, 3, 1, 4. There are three frames. Which page is replaced when 4 is requested, using FIFO and using LRU?</p></div>
+<div class="step"><p>Pages 1, 2 and 3 fill the three frames. The second request for 1 is already in memory, so nothing changes.</p></div>
+<div class="step"><p>Page 4 is not in memory and there is no free frame. FIFO replaces page 1, because it was loaded first. LRU replaces page 2, because page 1 was used again recently and page 2 has not been used since it was loaded.</p><p class="why">FIFO looks at when a page was loaded. LRU looks at when it was last used.</p></div>
+</div>
+
+<h3 class="sub-title">Segmentation</h3>
+<p class="explanation"><strong>Segmentation</strong> divides the logical address space of a program into variable-sized, named <strong>segments</strong>, such as the main code, a function or a data table. Segments are loaded into physical memory. An address has two parts: the segment name or number and an offset within that segment. A <strong>segment map table</strong> holds where each segment is in memory and is used to translate the address into a physical address.</p>
+
+<h3 class="sub-title">Paging compared with segmentation</h3>
+<div class="table-wrap"><table><thead><tr><th></th><th>Paging</th><th>Segmentation</th></tr></thead><tbody>
+<tr><td>Block size</td><td>Fixed, all the same</td><td>Variable</td></tr>
+<tr><td>Who decides the division</td><td>The OS, with no regard to program structure</td><td>Follows the logical parts of the program (often set by the compiler)</td></tr>
+<tr><td>Address</td><td>Page number and offset</td><td>Segment number or name and offset</td></tr>
+<tr><td>Table used</td><td>Page table</td><td>Segment map table</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Disk thrashing</h3>
+<p class="explanation"><strong>Disk thrashing</strong> happens when virtual memory is in use and main memory is full. Pages are swapped between RAM and disk constantly, because each page that is swapped in is needed again straight after another has been swapped out. The disk head moves a great deal, and the computer spends more time swapping pages than doing useful processing, so it slows down badly.</p>
+<p class="explanation">It occurs when too many processes are running, or a process needs more memory than RAM can give. Closing programs or adding RAM reduces it.</p>
+<div class="callout warn"><p>Do not say thrashing "damages the disk". It is a performance problem: constant paging and little useful work.</p></div>
+
+<div class="callout tip"><p>Match the term to its one-line description: multi-tasking is many programs appearing to run at once; paging is same-size blocks; virtual memory is secondary storage simulating main memory; scheduling is deciding which process runs next; interrupt handling is the kernel dealing with a signal that needs attention.</p></div>
+
+<div class="mcq"><p class="mcq-q">A process is waiting for a disk read to finish. Which state is it in?</p><div class="mcq-options"><button data-why="A running process is being executed by the processor. This one cannot continue until the read finishes.">Running</button><button data-correct>Blocked</button><button data-why="Ready means it could run if given the processor. This process cannot run until its I/O is complete.">Ready</button><button data-why="Terminated is not one of the three states in the syllabus, and the process has not finished.">Terminated</button></div><p class="mcq-why">A process waiting for an event such as I/O is blocked. When the read finishes it moves to ready, not straight to running.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which scheduling routine is pre-emptive and gives each process a fixed time slice?</p><div class="mcq-options"><button data-why="FCFS runs each process in arrival order until it finishes. It is non-pre-emptive.">First come first served</button><button data-why="SJF picks the shortest burst time and is non-pre-emptive.">Shortest job first</button><button data-correct>Round robin</button><button data-why="SRT is pre-emptive but is based on remaining time, not a fixed time slice.">Shortest remaining time</button></div><p class="mcq-why">Round robin uses a queue and a fixed time slice. When the slice ends, the process's state is saved and it joins the back of the queue.</p></div>
+
+<div class="mcq"><p class="mcq-q">What is the main difference between paging and segmentation?</p><div class="mcq-options"><button data-why="Both can be used with virtual memory.">Paging needs virtual memory but segmentation does not</button><button data-why="This is reversed: paging uses fixed-size blocks.">Paging uses variable-size blocks and segmentation uses fixed-size blocks</button><button data-why="Both use a table (page table or segment map table) to translate addresses.">Segmentation does not use a table</button><button data-correct>Paging uses fixed-size blocks and segmentation uses variable-size blocks</button></div><p class="mcq-why">Pages are all the same size. Segments vary in size because they follow the logical parts of the program.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which statement describes disk thrashing?</p><div class="mcq-options"><button data-why="That describes a full disk, not thrashing.">The hard disk runs out of free space</button><button data-correct>More time is spent swapping pages between RAM and disk than processing</button><button data-why="Defragmentation reorganises files on disk. Thrashing is excessive paging.">Files on the disk are broken into many pieces</button><button data-why="Starvation is a scheduling problem where a process never gets the processor.">A process never gets the processor</button></div><p class="mcq-why">When RAM is full and virtual memory is heavily used, pages are swapped constantly, the disk head moves a lot and little useful work is done.</p></div>
+
+<div class="mcq"><p class="mcq-q">What does the kernel do first when it receives an interrupt from a device?</p><div class="mcq-options"><button data-why="Interrupts are not ignored; the kernel must decide how to respond.">Ignores it until the process finishes</button><button data-why="Restoring the state happens at the end, after the ISR has run.">Restores the interrupted process</button><button data-correct>Checks its priority against the running process and saves the process state if it is to be handled</button><button data-why="The computer does not restart; the kernel handles the interrupt and carries on.">Restarts the computer</button></div><p class="mcq-why">The kernel receives the signal, checks priority, saves the interrupted process's state, runs the ISR found through the interrupt dispatch table, then restores a process.</p></div>
+
+<h2 class="section-title" id="sp-16-2"><span class="spec-badge"><small>Spec</small>16.2</span>Translation software</h2>
+
+<div class="callout spec"><ul>
+<li>How an interpreter runs a program without making a translated copy.</li>
+<li>The stages of compilation: lexical analysis, syntax analysis, code generation and optimisation.</li>
+<li>How a language's grammar is written with syntax diagrams or Backus-Naur Form (BNF).</li>
+<li>How Reverse Polish Notation (RPN) is used to evaluate expressions.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>An interpreter translates and runs the source code one statement at a time. It produces no executable file, so it must translate again on every run.</li>
+<li>A compiler works in stages: lexical analysis, syntax analysis, code generation, optimisation.</li>
+<li>Syntax diagrams and BNF are two ways to write the same grammar rules. BNF rules are often recursive for repetition.</li>
+<li>RPN puts the operator after its operands. It needs no brackets and no precedence rules.</li>
+<li>An RPN expression is evaluated with a stack: push operands, and at an operator pop two, apply it and push the result.</li>
+</ul>
+
+<h3 class="sub-title">How an interpreter works</h3>
+<p class="explanation">A <strong>translator</strong> turns a program written in a high-level language (the <strong>source code</strong>) into machine code that the processor can run. An <strong>interpreter</strong> does this without producing a translated version of the whole program.</p>
+<p class="explanation">An interpreter executes a program like this:</p>
+<ol>
+<li>It reads one statement (one line) of the source code.</li>
+<li>It translates that statement.</li>
+<li>It checks for errors. If there is a syntax error it halts and reports an error message.</li>
+<li>If there is no error, it executes the statement straight away.</li>
+<li>It moves on to the next statement and repeats until the program ends.</li>
+</ol>
+<p class="explanation">No executable file is stored. If a statement is inside a loop, it is translated again every time the loop repeats. Every time the program is run, all of it is translated again. This makes interpreted programs slower to run than compiled ones, but it makes testing easy, because the program can be run and stopped part-way.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Interpreter</th><th>Compiler</th></tr></thead><tbody>
+<tr><td>Translates</td><td>One statement at a time, while running</td><td>The whole program before it runs</td></tr>
+<tr><td>Output</td><td>No executable file stored</td><td>An executable file (object code)</td></tr>
+<tr><td>Errors</td><td>Stops at the first error found</td><td>Reports errors for the whole program after compiling</td></tr>
+<tr><td>Running again</td><td>Translated again each time</td><td>The executable runs without retranslating</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe how an interpreter executes a program" the marks are for: translated one line at a time; executed if there is no syntax error; no executable version stored; halts with an error message when an error is found; retranslated on every run and on every iteration of a loop (max 4).</p></div>
+
+<h3 class="sub-title">Stages of compilation</h3>
+<p class="explanation">A <strong>compiler</strong> translates the whole source program into an executable form before it is run. It works in four stages, and the output of each stage is the input of the next.</p>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Input</th><th>What it does</th></tr></thead><tbody>
+<tr><td>1. Lexical analysis</td><td>Source code</td><td>Removes whitespace and comments; breaks the code into categorised tokens; puts identifiers in the symbol table; reports invalid tokens.</td></tr>
+<tr><td>2. Syntax analysis</td><td>Token stream</td><td>Checks the tokens against the grammar of the language; builds a parse tree; reports syntax errors.</td></tr>
+<tr><td>3. Code generation</td><td>Parse tree</td><td>Produces the object code, the executable (machine code) form.</td></tr>
+<tr><td>4. Optimisation</td><td>Object code</td><td>Improves the code to take less time or less memory.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Lexical analysis</h3>
+<p class="explanation"><strong>Lexical analysis</strong> is the first stage. The <strong>lexer</strong> reads the source code character by character and splits it into <strong>tokens</strong>, which are the smallest meaningful units: keywords, identifiers, operators, constants and symbols. It:</p>
+<ul>
+<li>removes whitespace and comments, which the computer does not need;</li>
+<li>gives each token a category (for example keyword, identifier, operator);</li>
+<li>enters identifiers (variable names and so on) in a <strong>symbol table</strong>, and keywords and symbols are matched against a keyword table and symbol table;</li>
+<li>reports a token that is not valid (for example an unknown symbol);</li>
+<li>passes the stream of tokens to syntax analysis.</li>
+</ul>
+<div class="derive" data-title="Tokens for one statement">
+<div class="step"><p>Break the statement <code>Total ← Total + 5 // add</code> into tokens.</p></div>
+<div class="step"><p>The comment <code>// add</code> and the spaces are removed.</p></div>
+<div class="step"><p>The tokens are: <code>Total</code> (identifier), <code>←</code> (assignment operator), <code>Total</code> (identifier), <code>+</code> (operator), <code>5</code> (constant).</p><p class="why">Each identifier is stored once in the symbol table. Keywords such as <code>IF</code> or <code>FOR</code> are replaced by a code number from the keyword table, and symbols by a code number from the symbol table. A past question asked for a token stream written as one byte per cell using these tables.</p></div>
+</div>
+
+<h3 class="sub-title">Syntax analysis</h3>
+<p class="explanation"><strong>Syntax analysis</strong> (parsing) is the stage after lexical analysis. It takes the stream of tokens and checks that they follow the rules (the grammar) of the language. If they do, it builds a <strong>parse tree</strong> showing the structure of the program. If not, it reports a syntax error. For example, <code>IF x > 5 THEN</code> without an <code>ENDIF</code> later breaks the rules.</p>
+
+<h3 class="sub-title">Code generation and optimisation</h3>
+<p class="explanation"><strong>Code generation</strong> turns the checked, parsed program into <strong>object code</strong>, an executable form in machine code. <strong>Optimisation</strong> then improves that code to minimise the time it takes to run or the memory it uses, without changing what the program does. For example it can remove an instruction that repeats a calculation whose result is already known.</p>
+<div class="callout ms"><p>Matching questions pair: lexical analysis with tokens, syntax analysis with parsing, code generation with the executable form, optimisation with minimising time or memory. "Identify two stages other than lexical and syntax analysis": code generation and optimisation.</p></div>
+
+<h3 class="sub-title">Syntax diagrams</h3>
+<p class="explanation">The <strong>grammar</strong> of a language is its set of rules saying which strings are valid. One way to show them is a <strong>syntax diagram</strong>. You follow the arrows from the start to the end. Each box is a part that must appear (a rectangle for a rule such as a letter or a digit; a rounded or circled item for a fixed symbol). A path that branches gives a choice. A path that loops back allows repeats. A path that skips a box makes that box optional.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 180" role="img" aria-label="Syntax diagram for label: a letter, then a digit, then an optional second digit">
+<defs><marker id="arr-16-2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-bold dg-text" x="20" y="30" text-anchor="start">label</text>
+<line class="dg-line" x1="20" y1="110" x2="118" y2="110" marker-end="url(#arr-16-2-a)"/>
+<rect class="dg-box" x="120" y="90" width="100" height="40"/>
+<text class="dg-text" x="170" y="116" text-anchor="middle">letter</text>
+<line class="dg-line" x1="220" y1="110" x2="298" y2="110" marker-end="url(#arr-16-2-a)"/>
+<rect class="dg-box" x="300" y="90" width="100" height="40"/>
+<text class="dg-text" x="350" y="116" text-anchor="middle">digit</text>
+<line class="dg-line" x1="400" y1="110" x2="478" y2="110" marker-end="url(#arr-16-2-a)"/>
+<rect class="dg-box" x="480" y="90" width="100" height="40"/>
+<text class="dg-text" x="530" y="116" text-anchor="middle">digit</text>
+<line class="dg-line" x1="580" y1="110" x2="700" y2="110" marker-end="url(#arr-16-2-a)"/>
+<polyline class="dg-line" points="440,110 440,50 640,50 640,110" fill="none" marker-end="url(#arr-16-2-a)"/>
+<text class="dg-small" x="540" y="42" text-anchor="middle">skip: second digit is optional</text>
+</svg>
+<figcaption>A label is a letter followed by one digit, or by two digits. A1 and A12 are valid; 1A and A123 are not.</figcaption></figure>
+<p class="explanation">To check whether a string is valid, follow the diagram one character at a time. The string is invalid if a character does not match the next box, or characters are left over, or the string ends before the diagram does. In exam answers say which character breaks the rule: "9K is not valid because a variable must begin with a letter, not a digit."</p>
+
+<h3 class="sub-title">Backus-Naur Form (BNF)</h3>
+<p class="explanation"><strong>Backus-Naur Form (BNF)</strong> writes the same grammar as text rules. Each rule has a name in angle brackets on the left, the symbol <code>::=</code> meaning "is defined as", and the definition on the right. The symbol <code>|</code> means "or". Items written side by side must appear in that order.</p>
+<pre class="code" data-lang="text"><code>&lt;digit&gt;  ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+&lt;letter&gt; ::= A | B | C | D
+&lt;label&gt;  ::= &lt;letter&gt;&lt;digit&gt; | &lt;letter&gt;&lt;digit&gt;&lt;digit&gt;</code></pre>
+<p class="explanation">The last rule is the BNF of the syntax diagram above. A rule can use itself in its own definition. This is <strong>recursion</strong>, and it is how BNF shows repetition:</p>
+<pre class="code" data-lang="text"><code>&lt;word&gt;     ::= &lt;letter&gt; | &lt;word&gt;&lt;letter&gt;
+&lt;variable&gt; ::= &lt;word&gt; | &lt;word&gt;&lt;digit&gt;</code></pre>
+<p class="explanation">A <code>&lt;word&gt;</code> is one letter, or a word followed by one more letter, so it is one or more letters. A variable is a word, or a word followed by a digit.</p>
+<div class="derive" data-title="Is ABC7 a valid variable?">
+<div class="step"><p>Use the rules above. Is <code>ABC7</code> a valid <code>&lt;variable&gt;</code>?</p></div>
+<div class="step"><p><code>ABC7</code> is a <code>&lt;word&gt;&lt;digit&gt;</code> if <code>ABC</code> is a word and 7 is a digit. 7 is a digit.</p></div>
+<div class="step"><p><code>ABC</code> is <code>&lt;word&gt;&lt;letter&gt;</code> where <code>AB</code> is a word and C is a letter. <code>AB</code> is <code>&lt;word&gt;&lt;letter&gt;</code> where <code>A</code> is a word (the single letter case). So it is valid.</p><p class="why">The recursive rule lets the word grow one letter at a time. <code>7ABC</code> would be invalid: no rule allows a digit at the start.</p></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Syntax diagram</th><th>BNF</th></tr></thead><tbody>
+<tr><td>Choice between branches</td><td><code>|</code> between alternatives</td></tr>
+<tr><td>Boxes in a row</td><td>Items side by side</td></tr>
+<tr><td>A path that skips a box</td><td>An extra alternative without that item</td></tr>
+<tr><td>A loop that goes back</td><td>A recursive rule</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>When asked for BNF from a diagram, write one rule for every named box, list every terminal choice with <code>|</code>, and turn each skip or loop into an alternative or a recursive rule. When a diagram has an optional or alternative part on both sides (for example variable or unsigned integer either side of an operator), either write all the combinations or add a helper rule such as <code>&lt;operand&gt; ::= &lt;variable&gt; | &lt;unsigned integer&gt;</code>.</p></div>
+<div class="callout warn"><p>Common slips: writing <code>=</code> instead of <code>::=</code>; leaving out the angle brackets round rule names; forgetting the case where a digit is optional; writing the loop as a diagram idea ("repeat") instead of a recursive rule.</p></div>
+
+<h3 class="sub-title">Reverse Polish Notation (RPN)</h3>
+<p class="explanation">In everyday (<strong>infix</strong>) notation the operator is between its operands: <code>5 + 2</code>. In <strong>Reverse Polish Notation (RPN)</strong>, also called postfix, the operator comes after its operands: <code>5 2 +</code>. Why RPN is used:</p>
+<ul>
+<li>It is unambiguous: there is only one way to read it.</li>
+<li>It needs no brackets.</li>
+<li>It needs no precedence rules (such as multiply before add), because the order of the operators is the order of calculation.</li>
+</ul>
+<p class="explanation">This makes it simple for a computer to evaluate, and a compiler can change infix into RPN during translation.</p>
+
+<h3 class="sub-title">Converting infix to RPN</h3>
+<p class="explanation">Work on the part that is calculated first, write its operands then its operator, then treat that whole result as one operand.</p>
+<div class="derive" data-title="Infix to RPN: (7 + 3) - (2 * 8)">
+<div class="step"><p>Write <code>((7 + 3) - (2 * 8)) / 6</code> in RPN.</p></div>
+<div class="step"><p>The brackets first: <code>7 + 3</code> becomes <code>7 3 +</code>. <code>2 * 8</code> becomes <code>2 8 *</code>.</p></div>
+<div class="step"><p>Subtract the second from the first: <code>7 3 + 2 8 * -</code>.</p></div>
+<div class="step"><p>Divide by 6: <code>7 3 + 2 8 * - 6 /</code>.</p><p class="why">Operators of the same precedence are done left to right: <code>7 - 2 + 8</code> is <code>7 2 - 8 +</code>.</p></div>
+</div>
+
+<h3 class="sub-title">Evaluating RPN with a stack</h3>
+<p class="explanation">A <strong>stack</strong> is a last in first out structure. To evaluate an RPN expression:</p>
+<ol>
+<li>Read the expression from left to right.</li>
+<li>If the item is a value (an operand), push it on the stack.</li>
+<li>If the item is an operator, pop the top two values, apply the operator and push the result.</li>
+<li>Repeat until the end. One value is left: the answer.</li>
+</ol>
+<p class="explanation">The first value popped is the right-hand operand and the second popped is the left-hand operand. This matters for subtraction and division. A binary tree can also be used to hold the expression for evaluation.</p>
+<div class="derive" data-title="Evaluate 6 2 - 3 4 + * 7 /">
+<div class="step"><p>Show the stack as <code>6 2 - 3 4 + * 7 /</code> is evaluated.</p></div>
+<div class="step"><p>Push 6, push 2. Stack (bottom to top): 6, 2.</p></div>
+<div class="step"><p><code>-</code>: pop 2, pop 6, work out 6 - 2 = 4, push 4. Stack: 4.</p></div>
+<div class="step"><p>Push 3, push 4. Stack: 4, 3, 4. Then <code>+</code>: pop 4 and 3, push 7. Stack: 4, 7.</p></div>
+<div class="step"><p><code>*</code>: pop 7 and 4, push 28. Stack: 28. Push 7. Stack: 28, 7.</p></div>
+<div class="step"><p><code>/</code>: pop 7 and 28, work out 28 / 7 = 4. Stack: 4. The answer is 4.</p><p class="why">The infix form is <code>((6 - 2) * (3 + 4)) / 7</code>. Check: 4 * 7 = 28, and 28 / 7 = 4.</p></div>
+</div>
+<div class="callout ms"><p>"Explain how a stack evaluates RPN": scan left to right; push operands; on an operator, pop two values, apply the operator, push the result; repeat until one value remains (max 3). In trace questions, one mark is given for each correct stack state, and the stack holds values only, not operators. "Why RPN?" gets: unambiguous, no brackets, no precedence rules. A stack (popping operands in reverse of the order pushed) is the data structure to name.</p></div>
+
+<h3 class="sub-title">Converting RPN back to infix</h3>
+<p class="explanation">Do the stack process with text: when an operator comes, pop two expressions, join them with the operator in brackets, push that back. For <code>a b - c d + * a /</code> the result is <code>((a - b) * (c + d)) / a</code>.</p>
+
+<div class="cs-widget" data-widget="rpn"></div>
+
+<div class="runner" data-lang="python" data-title="Evaluate RPN with a stack"><pre>def rpn(expression):
+    stack = []
+    for item in expression.split():
+        if item in "+-*/":
+            right = stack.pop()
+            left = stack.pop()
+            if item == "+": stack.append(left + right)
+            elif item == "-": stack.append(left - right)
+            elif item == "*": stack.append(left * right)
+            else: stack.append(left / right)
+        else:
+            stack.append(float(item))
+        print(item, stack)
+    return stack[0]
+
+print("Answer:", rpn("6 2 - 3 4 + * 7 /"))</pre></div>
+
+<div class="mcq"><p class="mcq-q">Which statement about an interpreter is correct?</p><div class="mcq-options"><button data-why="An interpreter does not produce a stored executable file.">It produces an executable file that can be run many times</button><button data-why="That describes a compiler. An interpreter checks and runs each statement as it goes.">It translates the whole program before running any of it</button><button data-correct>It translates and runs one statement at a time, and halts if it finds an error</button><button data-why="It is the compiler that passes through optimisation as a stage; an interpreter does not generate a stored object code.">It stores optimised object code for later use</button></div><p class="mcq-why">An interpreter translates each line, executes it if there is no error, and repeats this for each run and each loop iteration.</p></div>
+
+<div class="mcq"><p class="mcq-q">In which stage of compilation are comments and whitespace removed and tokens produced?</p><div class="mcq-options"><button data-why="Syntax analysis takes the tokens and parses them against the grammar.">Syntax analysis</button><button data-why="Code generation produces object code.">Code generation</button><button data-why="Optimisation improves object code for speed or size.">Optimisation</button><button data-correct>Lexical analysis</button></div><p class="mcq-why">Lexical analysis is the first stage: it removes whitespace and comments, splits the code into tokens and builds the symbol table.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which BNF rule defines a word as one or more letters?</p><div class="mcq-options"><button data-why="This is not recursive: it allows one letter followed by one letter, not any number.">&lt;word&gt; ::= &lt;letter&gt;&lt;letter&gt;</button><button data-correct>&lt;word&gt; ::= &lt;letter&gt; | &lt;word&gt;&lt;letter&gt;</button><button data-why="The rule is defined only in terms of itself, so it can never produce a first letter.">&lt;word&gt; ::= &lt;word&gt;&lt;letter&gt;</button><button data-why="This allows a letter or the word '&lt;letter&gt;' with a digit, which is not what is asked.">&lt;word&gt; ::= &lt;letter&gt; | &lt;digit&gt;</button></div><p class="mcq-why">The first alternative gives a single letter. The second adds one letter to an existing word, so any length is possible.</p></div>
+
+<div class="mcq"><p class="mcq-q">What is the value of the RPN expression <code>8 2 / 3 -</code>?</p><div class="mcq-options"><button data-why="This takes 2 / 8 and then subtracts: the first value popped is the right operand, not the left.">-2.75</button><button data-why="That ignores the division: 8 / 2 = 4 first, then 4 - 3.">5</button><button data-why="That works out 2 / 3 first, but the expression divides 8 by 2.">7.33</button><button data-correct>1</button></div><p class="mcq-why">Push 8, 2. At /, pop 2 and 8 and push 8 / 2 = 4. Push 3. At -, pop 3 and 4 and push 4 - 3 = 1.</p></div>
+</div>
+</main>
+</body>
+</html>

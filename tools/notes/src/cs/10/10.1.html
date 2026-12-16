@@ -1,0 +1,175 @@
+<h2 class="section-title" id="sp-10-1"><span class="spec-badge"><small>Spec</small>10.1</span>Data types and records</h2>
+
+<div class="callout spec"><ul>
+<li>Choose and use the right data type for a value: integer, real, char, string, Boolean, date.</li>
+<li>Know the pseudocode types: INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE, ARRAY, FILE.</li>
+<li>Explain why a record holds data of different types under one identifier.</li>
+<li>Write pseudocode to define a record, read from it and save to it.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Pick the type from what the value is and what you do with it, not from how it looks.</li>
+<li>Division gives a REAL, even when both numbers are integers.</li>
+<li>Values you never calculate with (phone numbers, IDs) are STRING.</li>
+<li>A record groups fields of different types; an array holds one type only.</li>
+<li>Define a record with TYPE ... ENDTYPE, then declare variables of that type.</li>
+<li>Use a dot to reach a field: <code>Student.Name</code>.</li>
+</ul>
+
+<h3 class="sub-title">The data types</h3>
+<p>A <strong>data type</strong> says what kind of value a variable holds and what you can do with it. The exam gives you a value or a description and asks for the most appropriate type.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Holds</th><th>Example value</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td><code>INTEGER</code></td><td>A whole number</td><td><code>27</code>, <code>-4</code></td><td>A count, an array index, a quantity</td></tr>
+<tr><td><code>REAL</code></td><td>A number that may have a fractional part</td><td><code>3.14</code>, <code>12.0</code></td><td>A price, an average, a measurement</td></tr>
+<tr><td><code>CHAR</code></td><td>One single character</td><td><code>'A'</code>, <code>'!'</code></td><td>A grade letter, a Y/N answer</td></tr>
+<tr><td><code>STRING</code></td><td>Zero or more characters</td><td><code>"Maria"</code>, <code>"07700 900123"</code></td><td>A name, an address, a phone number</td></tr>
+<tr><td><code>BOOLEAN</code></td><td>TRUE or FALSE only</td><td><code>TRUE</code></td><td>A flag or a yes/no fact</td></tr>
+<tr><td><code>DATE</code></td><td>A calendar date</td><td><code>17/11/2007</code></td><td>A date of birth, a due date</td></tr>
+<tr><td><code>ARRAY</code></td><td>A list of values of one type</td><td>see 10.2</td><td>Many related values</td></tr>
+<tr><td><code>FILE</code></td><td>A file held in backing storage</td><td>see 10.3</td><td>Data that must last</td></tr>
+</tbody></table></div>
+<p>A CHAR uses single quotes. A STRING uses double quotes. So <code>'7'</code> is a character, <code>"7"</code> is a string and <code>7</code> is an integer.</p>
+
+<h3 class="sub-title">Choosing the right type</h3>
+<p>Ask three questions about the value.</p>
+<ol>
+<li>Is it a number you calculate with? If it is whole, use INTEGER. If it can have a fractional part, or comes from a division, use REAL.</li>
+<li>Is it text, or a code you never calculate with? Use STRING (one character only: CHAR).</li>
+<li>Is it only ever true or false, or a date? Use BOOLEAN or DATE.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>Variable described</th><th>Type</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>MemberCount</td><td>INTEGER</td><td>Whole number of people</td></tr>
+<tr><td>TotalTakings</td><td>REAL</td><td>Money has pence</td></tr>
+<tr><td>BookingConfirmed</td><td>BOOLEAN</td><td>Only yes or no</td></tr>
+<tr><td>MemberDOB</td><td>DATE</td><td>A calendar date</td></tr>
+<tr><td>Average of three marks</td><td>REAL</td><td>A division can give a fraction</td></tr>
+<tr><td>A telephone number</td><td>STRING</td><td>You do not calculate with it, and it may start with 0</td></tr>
+<tr><td>A date written as text, <code>"18/04/2021"</code></td><td>STRING</td><td>It is in quotes, so it is text</td></tr>
+<tr><td>A loop counter such as <code>PCount</code></td><td>INTEGER</td><td>Counts whole steps</td></tr>
+</tbody></table></div>
+
+<div class="callout ms"><p>Past questions give a table of four to six variables and award one mark per row. Typical answers: a name is STRING, an array index is INTEGER, the result of a division is REAL, a yes/no flag is BOOLEAN, a single letter is CHAR. A value in quotation marks is a STRING (or CHAR if one character), even if it looks like a date or a number.</p></div>
+
+<div class="callout warn"><p>Do not write "number" or "text" as a data type. Use the exact names: INTEGER, REAL, STRING, CHAR. A quantity of items is INTEGER, not REAL.</p></div>
+
+<h3 class="sub-title">Declaring and using variables</h3>
+<p>A <strong>declaration</strong> is the statement that gives a variable its name and data type. Past papers ask for "the statement type that assigns a data type to a variable": the answer is declaration. Choose a name that shows what the variable is for (<code>CustomerName</code>, not <code>Temp</code>).</p>
+<pre class="code" data-lang="pseudocode"><code>DECLARE NumItems : INTEGER
+DECLARE Deposit : REAL
+DECLARE Grade : CHAR
+DECLARE CustomerName : STRING
+DECLARE NewCustomer : BOOLEAN
+DECLARE StartDate : DATE
+
+NumItems ← 5
+Grade ← 'B'
+NewCustomer ← TRUE
+StartDate ← SETDATE(17, 11, 2007)</code></pre>
+<p>Dates are assigned with the built-in function <code>SETDATE(day, month, year)</code>. This is how the mark scheme writes a DATE assignment.</p>
+
+<div class="callout warn"><p>A poor name does not say what the variable holds. <code>Temp</code> tells the reader nothing about its use, so a mark scheme may ask you to say why it is badly named.</p></div>
+
+<h3 class="sub-title">Extra: built-in functions and types</h3>
+<p><em>Extra, not a syllabus statement, but past questions on this spec point ask you to evaluate expressions. Each function returns a value of a known type.</em></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Expression</th><th>Result</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td><code>LENGTH("topic")</code></td><td>5</td><td>INTEGER</td></tr>
+<tr><td><code>LEFT("signature", 4)</code></td><td><code>"sign"</code></td><td>STRING</td></tr>
+<tr><td><code>MID("phenol", 3, 2)</code></td><td><code>"en"</code></td><td>STRING</td></tr>
+<tr><td><code>UCASE("dec")</code></td><td><code>"DEC"</code></td><td>STRING</td></tr>
+<tr><td><code>STR_TO_NUM("12")</code></td><td>12</td><td>INTEGER or REAL</td></tr>
+<tr><td><code>STR_TO_NUM("abc")</code></td><td>ERROR</td><td>not a number</td></tr>
+</tbody></table></div>
+<p>If an argument has the wrong type, such as adding a string to a number, the answer is ERROR.</p>
+
+<h3 class="sub-title">Why we need records</h3>
+<p>A <strong>record</strong> is a data structure that holds a set of related values, called <strong>fields</strong>, under one identifier. The fields can have different data types. A student has a name (STRING), a year (INTEGER) and a date of birth (DATE). An array cannot hold these together, because an array holds one data type only.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="A record called Student with three fields of different types">
+<defs><marker id="arr-10-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-accent" x="200" y="20" width="320" height="180"/>
+<text class="dg-bold" x="360" y="46" text-anchor="middle">Student (one record)</text>
+<rect class="dg-fill" x="220" y="62" width="280" height="36"/>
+<text class="dg-text" x="232" y="85" text-anchor="start">Name : STRING</text>
+<text class="dg-small" x="490" y="85" text-anchor="end">"Maria"</text>
+<rect class="dg-fill" x="220" y="104" width="280" height="36"/>
+<text class="dg-text" x="232" y="127" text-anchor="start">Year : INTEGER</text>
+<text class="dg-small" x="490" y="127" text-anchor="end">12</text>
+<rect class="dg-fill" x="220" y="146" width="280" height="36"/>
+<text class="dg-text" x="232" y="169" text-anchor="start">Born : DATE</text>
+<text class="dg-small" x="490" y="169" text-anchor="end">04/09/2008</text>
+<text class="dg-small" x="100" y="115" text-anchor="middle">one identifier</text>
+<line class="dg-line" x1="150" y1="112" x2="196" y2="112" marker-end="url(#arr-10-1-a)"/>
+</svg>
+<figcaption>One identifier, several fields, different types.</figcaption></figure>
+<p>Advantages of a record (these earn marks):</p>
+<ul>
+<li>Different data types are stored under one identifier.</li>
+<li>The related data stays together, so it is less likely to get out of step than separate arrays.</li>
+<li>The program is easier to maintain: a new field is added in one place.</li>
+</ul>
+
+<h3 class="sub-title">Defining a record</h3>
+<p>You first define a new type with <code>TYPE</code> and <code>ENDTYPE</code>, naming each field with its type. This is a <strong>user-defined data type</strong>. Then you declare variables of that type.</p>
+<pre class="code" data-lang="pseudocode"><code>TYPE TStudent
+    DECLARE Name : STRING
+    DECLARE Year : INTEGER
+    DECLARE Born : DATE
+ENDTYPE
+
+DECLARE Student : TStudent</code></pre>
+<div class="callout ms"><p>For "write pseudocode to declare the record type" the marks are for: TYPE and ENDTYPE, the type name, and each field with the correct data type (usually one mark per group of fields). A common lost mark is a wrong field type, for example an error code that should be INTEGER.</p></div>
+
+<h3 class="sub-title">Reading from and saving to a record</h3>
+<p>Use the variable name, a dot, then the field name. On the left of <code>←</code> you <strong>save</strong> a value into the field. On the right, or in an output, you <strong>read</strong> it.</p>
+<div class="derive" data-title="Save to and read from a record">
+<div class="step"><p>Store a student's details, then output the name and the year.</p></div>
+<div class="step"><p>Save: assign to each field.</p><pre class="code" data-lang="pseudocode"><code>Student.Name ← "Maria"
+Student.Year ← 12
+Student.Born ← SETDATE(4, 9, 2008)</code></pre></div>
+<div class="step"><p>Read: use the field in an expression or an output.</p><pre class="code" data-lang="pseudocode"><code>OUTPUT Student.Name, " is in year ", Student.Year
+Student.Year ← Student.Year + 1</code></pre><p class="why">The last line reads the old year, adds 1, and saves the result back into the same field.</p></div>
+</div>
+<div class="runner" data-lang="pseudocode" data-title="A record in use"><pre>TYPE TStudent
+    DECLARE Name : STRING
+    DECLARE Year : INTEGER
+ENDTYPE
+
+DECLARE Student : TStudent
+Student.Name ← "Maria"
+Student.Year ← 12
+OUTPUT Student.Name, " is in year ", Student.Year
+Student.Year ← Student.Year + 1
+OUTPUT "Next year: ", Student.Year</pre></div>
+
+<h3 class="sub-title">Arrays of records</h3>
+<p>To store many students, declare an array whose element type is the record. Each element is one whole record.</p>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Students : ARRAY[1:3000] OF TStudent
+
+Students[1].Name ← "Maria"
+Students[1].Year ← 12
+FOR Index ← 1 TO 3000
+    IF Students[Index].Name = "" THEN
+        OUTPUT "Element ", Index, " is unused"
+    ENDIF
+NEXT Index</code></pre>
+<p>Mark a record as <strong>unused</strong> with a value that cannot be real data, such as an empty string for a name or a club number outside the valid range (for example 0 when valid numbers are 1 to 99). The code can then recognise an empty element.</p>
+<div class="callout ms"><p>"Describe how to store the data for many customers": a record (different data types under one identifier) and an array of that record, with one element per customer. For a name and a score per student, an acceptable alternative is two parallel 1D arrays linked by the same index.</p></div>
+<div class="callout tip"><p>Read the question for a clue. "Different types of data about one thing" means a record. "Many values of the same type" means an array. "Many things, each with several fields" means an array of records.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which data type is most appropriate for the result of <code>Total / Count</code>, where both are integers?</p><div class="mcq-options"><button data-why="INTEGER cannot hold a fractional part, and a division can produce one.">INTEGER</button><button data-correct>REAL</button><button data-why="A STRING holds text, not a number to calculate with.">STRING</button><button data-why="BOOLEAN holds only TRUE or FALSE.">BOOLEAN</button></div><p class="mcq-why">A division can give a fraction, so the result is REAL.</p></div>
+<div class="mcq"><p class="mcq-q">A school stores each phone number as <code>"07700 900123"</code>. Why is STRING the right type?</p><div class="mcq-options"><button data-why="An INTEGER would drop the leading zero and cannot hold the space.">It is a whole number, so STRING is allowed</button><button data-why="Phone numbers are not dates.">It is a date</button><button data-correct>It is never used in calculations and may start with 0</button><button data-why="A CHAR holds exactly one character.">It is a single character</button></div><p class="mcq-why">Values you do not calculate with, and that may start with 0, are stored as STRING.</p></div>
+<div class="mcq"><p class="mcq-q">What is the main reason to use a record?</p><div class="mcq-options"><button data-why="Records do not make a program faster by themselves.">It makes the program run faster</button><button data-why="That describes an array, which holds one type only.">It stores many values of the same type</button><button data-why="A record does not hold a file.">It stores a file on disk</button><button data-correct>It holds fields of different data types under one identifier</button></div><p class="mcq-why">A record groups related fields of different types so they stay together.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement saves 12 into the Year field of the variable <code>Student</code>?</p><div class="mcq-options"><button data-why="This is the wrong order and wrong symbol for a field.">Year.Student ← 12</button><button data-correct>Student.Year ← 12</button><button data-why="The field must be reached with a dot, not brackets.">Student[Year] ← 12</button><button data-why="This declares a variable; it does not assign a value.">DECLARE Student.Year : 12</button></div><p class="mcq-why">The record variable comes first, then a dot, then the field name.</p></div>
+
+<!-- coverage: "select and use appropriate data types ... integer, real, char, string, Boolean, date" -> The data types, Choosing the right type (h3) -->
+<!-- coverage: "pseudocode types INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE, ARRAY, FILE" -> The data types (table) -->
+<!-- coverage: "purpose of a record structure to hold a set of data of different data types under one identifier" -> Why we need records (h3) -->
+<!-- coverage: "write pseudocode to define a record structure" -> Defining a record (h3) -->
+<!-- coverage: "write pseudocode to read data from a record structure and save data to a record structure" -> Reading from and saving to a record, Arrays of records (h3) -->

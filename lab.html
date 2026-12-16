@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code lab: Computer Science · IAL Prep</title>
+    <meta name="description" content="Write and run Cambridge International A Level Computer Science (9618) pseudocode, Python, SQL and assembly language in your browser, with exam-style starter examples.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="IAL Prep">
+    <meta property="og:title" content="Code lab">
+    <meta property="og:description" content="Write and run Cambridge International A Level Computer Science (9618) pseudocode, Python, SQL and assembly language in your browser, with exam-style starter examples.">
+    <meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/control.css?v=20261216-cs2">
+    <link rel="stylesheet" href="css/styles.css?v=20261205-w1">
+    <link rel="stylesheet" href="css/nav.css?v=20261120-c1">
+    <link rel="stylesheet" href="css/coderun.css?v=20261216-cl2">
+    <script src="js/theme.js?v=20261205-og1"></script>
+    <script src="js/motion.js?v=20261114-d5"></script>
+    <script src="js/sitemap.js?v=20261216-cs2" defer></script>
+    <script src="js/nav.js?v=20261216-cs2" defer></script>
+    <script src="js/control.js?v=20261216-cs2" defer></script>
+    <script src="js/coderun.js?v=20261216-cl2" defer></script>
+</head>
+<body class="lab" data-subject="cs">
+    <script>
+        // The subject comes from the address (lab?s=it); Computer Science when it is missing.
+        document.body.dataset.subject = new URLSearchParams(location.search).get('s') === 'it' ? 'it' : 'cs';
+    </script>
+    <main class="lab-main">
+        <header class="lab-head ctl-in">
+            <div class="lab-subjects-row">
+                <nav id="lab-subjects" class="ctl-tabs" aria-label="Subject">
+                    <span class="ctl-ink" aria-hidden="true"></span>
+                    <a class="ctl-tab" href="lab?s=cs" data-s="cs">Computer Science</a>
+                    <a class="ctl-tab" href="lab?s=it" data-s="it">IT</a>
+                </nav>
+            </div>
+            <h1 id="lab-title" class="lab-title" data-type-in>Code lab</h1>
+            <p id="lab-lede" class="lab-lede">Write code and run it here, in your browser. Start from an example or type your own. Your code is kept on this device, one program per language.</p>
+            <div class="lab-langs-row">
+                <div id="lab-langs" class="ctl-tabs lab-langs" role="tablist" aria-label="Language">
+                    <span class="ctl-ink" aria-hidden="true"></span>
+                </div>
+            </div>
+        </header>
+
+        <div class="lab-cols">
+            <aside class="lab-side ctl-in" aria-labelledby="lab-ex-title">
+                <h2 id="lab-ex-title" class="ctl-label">Examples</h2>
+                <p class="cr-hint lab-ex-hint">An example replaces the code in the box. You can bring your code back straight after.</p>
+                <ul id="lab-examples" class="lab-examples"></ul>
+            </aside>
+            <section class="lab-work-col ctl-in" aria-label="Code">
+                <div id="lab-work" class="lab-work" role="tabpanel"></div>
+                <div id="lab-undo" class="lab-undo" role="status" hidden>
+                    <p id="lab-undo-text"></p>
+                    <button id="lab-undo-btn" class="ctl-btn" type="button">Bring my code back</button>
+                </div>
+                <div class="lab-tools">
+                    <button id="lab-download" class="ctl-btn" type="button">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12"/></svg>
+                        Download code
+                    </button>
+                    <p id="lab-saved" class="lab-note" aria-live="polite">Saved in this browser as you type.</p>
+                </div>
+                <div id="lab-help" class="lab-help"></div>
+            </section>
+        </div>
+    </main>
+
+    <script type="application/json" id="lab-examples-data">{"pseudocode":[{"title":"Linear search","note":"INPUT, WHILE, an array","input":"15","code":"DECLARE Items : ARRAY[1:8] OF INTEGER\nDECLARE Target, Index : INTEGER\nDECLARE Found : BOOLEAN\nItems[1] ← 4\nItems[2] ← 8\nItems[3] ← 15\nItems[4] ← 16\nItems[5] ← 23\nItems[6] ← 42\nItems[7] ← 7\nItems[8] ← 11\nOUTPUT \"Number to find?\"\nINPUT Target\nFound ← FALSE\nIndex ← 1\nWHILE Index <= 8 AND Found = FALSE\n    IF Items[Index] = Target\n      THEN\n        Found ← TRUE\n      ELSE\n        Index ← Index + 1\n    ENDIF\nENDWHILE\nIF Found = TRUE\n  THEN\n    OUTPUT Target, \" is at index \", Index\n  ELSE\n    OUTPUT Target, \" is not in the array\"\nENDIF"},{"title":"Bubble sort","note":"Nested loops, a swap, a flag","code":"DECLARE Items : ARRAY[1:6] OF INTEGER\nDECLARE J, Temp, Last : INTEGER\nDECLARE Swapped : BOOLEAN\nItems[1] ← 31\nItems[2] ← 12\nItems[3] ← 45\nItems[4] ← 7\nItems[5] ← 23\nItems[6] ← 18\nLast ← 5\nREPEAT\n    Swapped ← FALSE\n    FOR J ← 1 TO Last\n        IF Items[J] > Items[J + 1]\n          THEN\n            Temp ← Items[J]\n            Items[J] ← Items[J + 1]\n            Items[J + 1] ← Temp\n            Swapped ← TRUE\n        ENDIF\n    NEXT J\n    Last ← Last - 1\nUNTIL Swapped = FALSE OR Last = 0\nFOR J ← 1 TO 6\n    OUTPUT Items[J]\nNEXT J"},{"title":"A function with a loop","note":"FUNCTION, RETURNS, string functions","code":"FUNCTION CountVowels(Word : STRING) RETURNS INTEGER\n    DECLARE Count, Pos : INTEGER\n    DECLARE Letter : CHAR\n    Count ← 0\n    FOR Pos ← 1 TO LENGTH(Word)\n        Letter ← LCASE(MID(Word, Pos, 1))\n        IF Letter = 'a' OR Letter = 'e' OR Letter = 'i' OR Letter = 'o' OR Letter = 'u'\n          THEN\n            Count ← Count + 1\n        ENDIF\n    NEXT Pos\n    RETURN Count\nENDFUNCTION\n\nFUNCTION Factorial(N : INTEGER) RETURNS INTEGER\n    IF N <= 1\n      THEN\n        RETURN 1\n      ELSE\n        RETURN N * Factorial(N - 1)\n    ENDIF\nENDFUNCTION\n\nOUTPUT \"Vowels in Programming: \", CountVowels(\"Programming\")\nOUTPUT \"5! = \", Factorial(5)"},{"title":"A stack with an array","note":"PROCEDURE, BYREF, a top pointer","code":"CONSTANT MaxSize = 5\nDECLARE Stack : ARRAY[1:5] OF INTEGER\nDECLARE TopPointer : INTEGER\nDECLARE Value : INTEGER\nTopPointer ← 0\n\nPROCEDURE Push(NewItem : INTEGER)\n    IF TopPointer = MaxSize\n      THEN\n        OUTPUT \"Stack full: \", NewItem, \" not added\"\n      ELSE\n        TopPointer ← TopPointer + 1\n        Stack[TopPointer] ← NewItem\n    ENDIF\nENDPROCEDURE\n\nPROCEDURE Pop(BYREF Item : INTEGER)\n    IF TopPointer = 0\n      THEN\n        OUTPUT \"Stack empty\"\n        Item ← -1\n      ELSE\n        Item ← Stack[TopPointer]\n        TopPointer ← TopPointer - 1\n    ENDIF\nENDPROCEDURE\n\nCALL Push(12)\nCALL Push(7)\nCALL Push(30)\nCALL Pop(Value)\nOUTPUT \"Popped \", Value\nOUTPUT \"Top pointer is now \", TopPointer"},{"title":"Records in an array","note":"TYPE, an array of records, a total","code":"TYPE TStudent\n    DECLARE Name : STRING\n    DECLARE Mark : INTEGER\nENDTYPE\n\nDECLARE Class : ARRAY[1:3] OF TStudent\nDECLARE I, Total : INTEGER\nClass[1].Name ← \"Amira\"\nClass[1].Mark ← 82\nClass[2].Name ← \"Ben\"\nClass[2].Mark ← 58\nClass[3].Name ← \"Chen\"\nClass[3].Mark ← 91\nTotal ← 0\nFOR I ← 1 TO 3\n    OUTPUT Class[I].Name, \": \", Class[I].Mark\n    Total ← Total + Class[I].Mark\nNEXT I\nOUTPUT \"Mean mark: \", Total / 3"},{"title":"Write and read a text file","note":"OPENFILE, WRITEFILE, READFILE, EOF","code":"DECLARE Line : STRING\nDECLARE Count : INTEGER\nOPENFILE \"Names.txt\" FOR WRITE\nWRITEFILE \"Names.txt\", \"Amira\"\nWRITEFILE \"Names.txt\", \"Ben\"\nCLOSEFILE \"Names.txt\"\nOPENFILE \"Names.txt\" FOR APPEND\nWRITEFILE \"Names.txt\", \"Chen\"\nCLOSEFILE \"Names.txt\"\n\nCount ← 0\nOPENFILE \"Names.txt\" FOR READ\nWHILE NOT EOF(\"Names.txt\")\n    READFILE \"Names.txt\", Line\n    Count ← Count + 1\n    OUTPUT Count, \". \", Line\nENDWHILE\nCLOSEFILE \"Names.txt\""}],"python":[{"title":"Linear search","note":"input(), a for loop, a list","input":"23","code":"items = [4, 8, 15, 16, 23, 42]\ntarget = int(input(\"Number to find? \"))\nfound_at = -1\nfor index in range(len(items)):\n    if items[index] == target:\n        found_at = index\n        break\nif found_at == -1:\n    print(target, \"is not in the list\")\nelse:\n    print(target, \"is at index\", found_at)"},{"title":"Bubble sort","note":"Nested loops and a swap","code":"items = [31, 12, 45, 7, 23, 18]\nlast = len(items) - 1\nswapped = True\nwhile swapped and last > 0:\n    swapped = False\n    for j in range(last):\n        if items[j] > items[j + 1]:\n            items[j], items[j + 1] = items[j + 1], items[j]\n            swapped = True\n    last = last - 1\nprint(items)"},{"title":"Functions and recursion","note":"def, return, a recursive call","code":"def count_vowels(word):\n    count = 0\n    for letter in word.lower():\n        if letter in \"aeiou\":\n            count = count + 1\n    return count\n\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(\"Vowels in Programming:\", count_vowels(\"Programming\"))\nprint(\"5! =\", factorial(5))"},{"title":"A stack class","note":"OOP: a class, methods, encapsulation","code":"class Stack:\n    def __init__(self, size):\n        self.__items = [None] * size\n        self.__top = -1\n\n    def push(self, item):\n        if self.__top == len(self.__items) - 1:\n            print(\"Stack full\")\n        else:\n            self.__top += 1\n            self.__items[self.__top] = item\n\n    def pop(self):\n        if self.__top == -1:\n            print(\"Stack empty\")\n            return None\n        item = self.__items[self.__top]\n        self.__top -= 1\n        return item\n\ns = Stack(3)\ns.push(\"A\")\ns.push(\"B\")\nprint(\"Popped\", s.pop())\nprint(\"Popped\", s.pop())\ns.pop()"},{"title":"Files and exceptions","note":"open(), try and except","code":"with open(\"scores.txt\", \"w\") as f:\n    f.write(\"Amira,82\\n\")\n    f.write(\"Ben,58\\n\")\n\ntotal = 0\nwith open(\"scores.txt\") as f:\n    for line in f:\n        name, mark = line.strip().split(\",\")\n        total = total + int(mark)\nprint(\"Total:\", total)\n\ntry:\n    with open(\"missing.txt\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"missing.txt does not exist\")"}],"sql":[{"title":"Select, filter and sort","note":"SELECT, WHERE, ORDER BY","setup":"CREATE TABLE Student (\n    StudentID INTEGER PRIMARY KEY,\n    FirstName TEXT NOT NULL,\n    LastName TEXT NOT NULL,\n    Form TEXT NOT NULL\n);\nCREATE TABLE Result (\n    ResultID INTEGER PRIMARY KEY,\n    StudentID INTEGER NOT NULL REFERENCES Student(StudentID),\n    Subject TEXT NOT NULL,\n    Mark INTEGER NOT NULL\n);\nINSERT INTO Student VALUES (1, 'Amira', 'Hassan', '12A');\nINSERT INTO Student VALUES (2, 'Ben', 'Okafor', '12A');\nINSERT INTO Student VALUES (3, 'Chen', 'Li', '12B');\nINSERT INTO Student VALUES (4, 'Dina', 'Rahman', '12B');\nINSERT INTO Student VALUES (5, 'Eli', 'Novak', '13A');\nINSERT INTO Result VALUES (1, 1, 'Computer Science', 82);\nINSERT INTO Result VALUES (2, 1, 'Maths', 74);\nINSERT INTO Result VALUES (3, 2, 'Computer Science', 58);\nINSERT INTO Result VALUES (4, 3, 'Computer Science', 91);\nINSERT INTO Result VALUES (5, 3, 'Physics', 66);\nINSERT INTO Result VALUES (6, 4, 'Maths', 47);\nINSERT INTO Result VALUES (7, 5, 'Physics', 79);\nINSERT INTO Result VALUES (8, 5, 'Computer Science', 63);","code":"-- Students in form 12A or 12B, by last name\nSELECT FirstName, LastName, Form\nFROM Student\nWHERE Form = '12A' OR Form = '12B'\nORDER BY LastName;"},{"title":"Join two tables","note":"INNER JOIN on the foreign key","setup":"CREATE TABLE Student (\n    StudentID INTEGER PRIMARY KEY,\n    FirstName TEXT NOT NULL,\n    LastName TEXT NOT NULL,\n    Form TEXT NOT NULL\n);\nCREATE TABLE Result (\n    ResultID INTEGER PRIMARY KEY,\n    StudentID INTEGER NOT NULL REFERENCES Student(StudentID),\n    Subject TEXT NOT NULL,\n    Mark INTEGER NOT NULL\n);\nINSERT INTO Student VALUES (1, 'Amira', 'Hassan', '12A');\nINSERT INTO Student VALUES (2, 'Ben', 'Okafor', '12A');\nINSERT INTO Student VALUES (3, 'Chen', 'Li', '12B');\nINSERT INTO Student VALUES (4, 'Dina', 'Rahman', '12B');\nINSERT INTO Student VALUES (5, 'Eli', 'Novak', '13A');\nINSERT INTO Result VALUES (1, 1, 'Computer Science', 82);\nINSERT INTO Result VALUES (2, 1, 'Maths', 74);\nINSERT INTO Result VALUES (3, 2, 'Computer Science', 58);\nINSERT INTO Result VALUES (4, 3, 'Computer Science', 91);\nINSERT INTO Result VALUES (5, 3, 'Physics', 66);\nINSERT INTO Result VALUES (6, 4, 'Maths', 47);\nINSERT INTO Result VALUES (7, 5, 'Physics', 79);\nINSERT INTO Result VALUES (8, 5, 'Computer Science', 63);","code":"-- Every Computer Science mark with the student's name\nSELECT Student.FirstName, Student.LastName, Result.Mark\nFROM Student\nINNER JOIN Result ON Student.StudentID = Result.StudentID\nWHERE Result.Subject = 'Computer Science'\nORDER BY Result.Mark DESC;"},{"title":"Count, average and group","note":"COUNT, AVG, SUM, GROUP BY","setup":"CREATE TABLE Student (\n    StudentID INTEGER PRIMARY KEY,\n    FirstName TEXT NOT NULL,\n    LastName TEXT NOT NULL,\n    Form TEXT NOT NULL\n);\nCREATE TABLE Result (\n    ResultID INTEGER PRIMARY KEY,\n    StudentID INTEGER NOT NULL REFERENCES Student(StudentID),\n    Subject TEXT NOT NULL,\n    Mark INTEGER NOT NULL\n);\nINSERT INTO Student VALUES (1, 'Amira', 'Hassan', '12A');\nINSERT INTO Student VALUES (2, 'Ben', 'Okafor', '12A');\nINSERT INTO Student VALUES (3, 'Chen', 'Li', '12B');\nINSERT INTO Student VALUES (4, 'Dina', 'Rahman', '12B');\nINSERT INTO Student VALUES (5, 'Eli', 'Novak', '13A');\nINSERT INTO Result VALUES (1, 1, 'Computer Science', 82);\nINSERT INTO Result VALUES (2, 1, 'Maths', 74);\nINSERT INTO Result VALUES (3, 2, 'Computer Science', 58);\nINSERT INTO Result VALUES (4, 3, 'Computer Science', 91);\nINSERT INTO Result VALUES (5, 3, 'Physics', 66);\nINSERT INTO Result VALUES (6, 4, 'Maths', 47);\nINSERT INTO Result VALUES (7, 5, 'Physics', 79);\nINSERT INTO Result VALUES (8, 5, 'Computer Science', 63);","code":"-- How many results each subject has, and the average mark\nSELECT Subject, COUNT(*) AS Results, AVG(Mark) AS Average, SUM(Mark) AS Total\nFROM Result\nGROUP BY Subject\nORDER BY Subject;"},{"title":"Change the data","note":"INSERT, UPDATE, DELETE","setup":"CREATE TABLE Student (\n    StudentID INTEGER PRIMARY KEY,\n    FirstName TEXT NOT NULL,\n    LastName TEXT NOT NULL,\n    Form TEXT NOT NULL\n);\nCREATE TABLE Result (\n    ResultID INTEGER PRIMARY KEY,\n    StudentID INTEGER NOT NULL REFERENCES Student(StudentID),\n    Subject TEXT NOT NULL,\n    Mark INTEGER NOT NULL\n);\nINSERT INTO Student VALUES (1, 'Amira', 'Hassan', '12A');\nINSERT INTO Student VALUES (2, 'Ben', 'Okafor', '12A');\nINSERT INTO Student VALUES (3, 'Chen', 'Li', '12B');\nINSERT INTO Student VALUES (4, 'Dina', 'Rahman', '12B');\nINSERT INTO Student VALUES (5, 'Eli', 'Novak', '13A');\nINSERT INTO Result VALUES (1, 1, 'Computer Science', 82);\nINSERT INTO Result VALUES (2, 1, 'Maths', 74);\nINSERT INTO Result VALUES (3, 2, 'Computer Science', 58);\nINSERT INTO Result VALUES (4, 3, 'Computer Science', 91);\nINSERT INTO Result VALUES (5, 3, 'Physics', 66);\nINSERT INTO Result VALUES (6, 4, 'Maths', 47);\nINSERT INTO Result VALUES (7, 5, 'Physics', 79);\nINSERT INTO Result VALUES (8, 5, 'Computer Science', 63);","code":"INSERT INTO Student VALUES (6, 'Farah', 'Iqbal', '13A');\nINSERT INTO Result VALUES (9, 6, 'Maths', 88);\nUPDATE Result SET Mark = 61 WHERE ResultID = 3;\nDELETE FROM Result WHERE Mark < 50;"},{"title":"Make a table","note":"CREATE TABLE with keys","setup":"CREATE TABLE Student (\n    StudentID INTEGER PRIMARY KEY,\n    FirstName TEXT NOT NULL,\n    LastName TEXT NOT NULL,\n    Form TEXT NOT NULL\n);\nCREATE TABLE Result (\n    ResultID INTEGER PRIMARY KEY,\n    StudentID INTEGER NOT NULL REFERENCES Student(StudentID),\n    Subject TEXT NOT NULL,\n    Mark INTEGER NOT NULL\n);\nINSERT INTO Student VALUES (1, 'Amira', 'Hassan', '12A');\nINSERT INTO Student VALUES (2, 'Ben', 'Okafor', '12A');\nINSERT INTO Student VALUES (3, 'Chen', 'Li', '12B');\nINSERT INTO Student VALUES (4, 'Dina', 'Rahman', '12B');\nINSERT INTO Student VALUES (5, 'Eli', 'Novak', '13A');\nINSERT INTO Result VALUES (1, 1, 'Computer Science', 82);\nINSERT INTO Result VALUES (2, 1, 'Maths', 74);\nINSERT INTO Result VALUES (3, 2, 'Computer Science', 58);\nINSERT INTO Result VALUES (4, 3, 'Computer Science', 91);\nINSERT INTO Result VALUES (5, 3, 'Physics', 66);\nINSERT INTO Result VALUES (6, 4, 'Maths', 47);\nINSERT INTO Result VALUES (7, 5, 'Physics', 79);\nINSERT INTO Result VALUES (8, 5, 'Computer Science', 63);","code":"-- A third table, linked to Student by a foreign key\nCREATE TABLE Club (\n    ClubID INTEGER PRIMARY KEY,\n    ClubName TEXT NOT NULL,\n    LeaderID INTEGER,\n    FOREIGN KEY (LeaderID) REFERENCES Student(StudentID)\n);\nINSERT INTO Club VALUES (1, 'Robotics', 3);\nINSERT INTO Club VALUES (2, 'Chess', 1);\nSELECT Club.ClubName, Student.FirstName AS Leader\nFROM Club\nINNER JOIN Student ON Club.LeaderID = Student.StudentID;"}],"asm":[{"title":"Count down in a loop","note":"LDD, DEC, CMP, JPN, STO","code":"        LDD COUNT\nLOOP:   DEC ACC\n        CMP #0\n        JPN LOOP\n        STO COUNT\n        END\nCOUNT:  3"},{"title":"Add up a list (indexed)","note":"LDR, LDX, INC IX, a counter","code":"        LDM #0\n        STO TOTAL\n        LDR #0\nLOOP:   LDX NUMS\n        ADD TOTAL\n        STO TOTAL\n        INC IX\n        LDD COUNT\n        DEC ACC\n        STO COUNT\n        CMP #0\n        JPN LOOP\n        LDD TOTAL\n        ADD #48\n        OUT\n        END\nTOTAL:  0\nCOUNT:  3\nNUMS:   2\nN2:     3\nN3:     4"},{"title":"Key in and output a letter","note":"IN, OUT, character codes","input":"a","code":"        IN\n        SUB #32\n        OUT\n        END"},{"title":"Test a bit with a mask","note":"AND, CMP, JPE","code":"// Output A if bit 7 of NUM is 1, B if it is 0\n        LDD NUM\n        AND #B10000000\n        CMP #0\n        JPE ZERO\n        LDM #65\n        OUT\n        END\nZERO:   LDM #66\n        OUT\n        END\nNUM:    B10011100"},{"title":"Indirect addressing","note":"LDI, a pointer, CMI","code":"// PTR holds 10, the address of LETTER\n        LDI PTR\n        OUT\n        LDM #76\n        CMI PTR\n        JPE SAME\n        END\nSAME:   LDM #33\n        OUT\n        END\nPTR:    10\nLETTER: 76"}],"web":[{"title":"A form checked by JavaScript","note":"form, input, validation","code":"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Sign up<\/title>\n<style>\n  body { font-family: Arial, sans-serif; margin: 16px; }\n  label { display: block; margin-top: 10px; }\n  .error { color: #b00020; }\n<\/style>\n<\/head>\n<body>\n<h1>Club sign-up<\/h1>\n<form id=\"signup\">\n  <label for=\"name\">Name<\/label>\n  <input id=\"name\" type=\"text\">\n  <label for=\"age\">Age (11 to 19)<\/label>\n  <input id=\"age\" type=\"number\">\n  <p><button type=\"submit\">Join<\/button><\/p>\n  <p id=\"message\"><\/p>\n<\/form>\n<script>\ndocument.getElementById(\"signup\").addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  var name = document.getElementById(\"name\").value.trim();\n  var age = Number(document.getElementById(\"age\").value);\n  var message = document.getElementById(\"message\");\n  if (name === \"\") {\n    message.textContent = \"Enter your name.\";\n    message.className = \"error\";\n  } else if (!(age >= 11 && age <= 19)) {\n    message.textContent = \"Age must be from 11 to 19.\";\n    message.className = \"error\";\n  } else {\n    message.textContent = \"Welcome, \" + name + \"!\";\n    message.className = \"\";\n  }\n});\n<\/script>\n<\/body>\n<\/html>"},{"title":"Styling with CSS","note":"selectors, classes, the box model","code":"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Boxes<\/title>\n<style>\n  body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 16px; }\n  .card {\n    background: white;\n    border: 2px solid #333;\n    padding: 12px;\n    margin-bottom: 12px;\n    width: 220px;\n  }\n  .card h2 { margin-top: 0; font-size: 18px; }\n  #special { border-color: darkorange; }\n<\/style>\n<\/head>\n<body>\n<div class=\"card\"><h2>Padding<\/h2><p>Space inside the border.<\/p><\/div>\n<div class=\"card\" id=\"special\"><h2>Margin<\/h2><p>Space outside the border.<\/p><\/div>\n<\/body>\n<\/html>"},{"title":"A table of data","note":"table, th, td, a caption","code":"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Results<\/title>\n<style>\n  table { border-collapse: collapse; font-family: Arial, sans-serif; }\n  th, td { border: 1px solid #555; padding: 6px 10px; }\n  th { background: #ddd; }\n<\/style>\n<\/head>\n<body>\n<table>\n  <caption>Test results<\/caption>\n  <tr><th>Name<\/th><th>Mark<\/th><\/tr>\n  <tr><td>Amira<\/td><td>82<\/td><\/tr>\n  <tr><td>Ben<\/td><td>58<\/td><\/tr>\n<\/table>\n<\/body>\n<\/html>"},{"title":"A button that changes the page","note":"events, the DOM, a counter","code":"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Counter<\/title>\n<\/head>\n<body style=\"font-family: Arial, sans-serif\">\n<p>Clicks: <span id=\"count\">0<\/span><\/p>\n<button id=\"add\">Add one<\/button>\n<button id=\"reset\">Reset<\/button>\n<script>\nvar clicks = 0;\nvar countSpan = document.getElementById(\"count\");\ndocument.getElementById(\"add\").addEventListener(\"click\", function () {\n  clicks = clicks + 1;\n  countSpan.textContent = clicks;\n});\ndocument.getElementById(\"reset\").addEventListener(\"click\", function () {\n  clicks = 0;\n  countSpan.textContent = clicks;\n});\n<\/script>\n<\/body>\n<\/html>"},{"title":"A list built by a loop","note":"arrays, for loops, createElement","code":"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Shopping list<\/title>\n<\/head>\n<body style=\"font-family: Arial, sans-serif\">\n<h1>Shopping list<\/h1>\n<ul id=\"list\"><\/ul>\n<script>\nvar items = [\"Bread\", \"Milk\", \"Apples\", \"Rice\"];\nvar list = document.getElementById(\"list\");\nfor (var i = 0; i < items.length; i++) {\n  var li = document.createElement(\"li\");\n  li.textContent = (i + 1) + \". \" + items[i];\n  list.appendChild(li);\n}\nconsole.log(\"Items listed: \" + items.length);\n<\/script>\n<\/body>\n<\/html>"}],"js":[{"title":"Variables, loops and totals","note":"let, const, for, if","code":"const prices = [4.5, 12, 9.99, 3];\nlet total = 0;\nfor (let i = 0; i < prices.length; i++) {\n  total = total + prices[i];\n}\nconsole.log(\"Total: \" + total.toFixed(2));\nif (total > 25) {\n  console.log(\"Free delivery\");\n} else {\n  console.log(\"Delivery costs 3.50\");\n}"},{"title":"Functions","note":"parameters, return values","code":"function grade(mark) {\n  if (mark >= 70) { return \"A\"; }\n  if (mark >= 60) { return \"B\"; }\n  if (mark >= 50) { return \"C\"; }\n  return \"U\";\n}\nconst marks = [82, 58, 91, 47];\nfor (const m of marks) {\n  console.log(m + \" -> \" + grade(m));\n}"},{"title":"Checking input with a pattern","note":"regular expressions, test()","code":"// A UK-style postcode check (simplified)\nconst pattern = /^[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}$/;\nconst tests = [\"SW1A 1AA\", \"M1 1AE\", \"12345\", \"sw1a 1aa\"];\ntests.forEach(function (t) {\n  console.log(t + \": \" + (pattern.test(t) ? \"valid\" : \"not valid\"));\n});"},{"title":"Objects and arrays of objects","note":"properties, methods, sorting","code":"const students = [\n  { name: \"Amira\", mark: 82 },\n  { name: \"Ben\", mark: 58 },\n  { name: \"Chen\", mark: 91 }\n];\nstudents.sort(function (a, b) { return b.mark - a.mark; });\nstudents.forEach(function (s, i) {\n  console.log((i + 1) + \". \" + s.name + \" (\" + s.mark + \")\");\n});\nconst best = students[0];\nconsole.log(\"Top: \" + best.name);"},{"title":"Reading input","note":"prompt() reads the Input box","input":"Sam\n17","code":"const name = prompt(\"Name? \");\nconst age = Number(prompt(\"Age? \"));\nif (Number.isNaN(age)) {\n  console.log(\"That age is not a number.\");\n} else {\n  console.log(\"Hello \" + name + \", next year you will be \" + (age + 1) + \".\");\n}"}]}</script>
+    <script>
+    (function () {
+        'use strict';
+        var S = document.body.dataset.subject === 'it' ? 'it' : 'cs';
+        var EX = JSON.parse(document.getElementById('lab-examples-data').textContent);
+        var LANGS = { cs: ['pseudocode', 'python', 'sql', 'asm'], it: ['web', 'js', 'sql'] };
+        var TABS = { pseudocode: 'Pseudocode', python: 'Python', sql: 'SQL', asm: 'Assembly', web: 'Web page (HTML, CSS, JavaScript)', js: 'JavaScript' };
+        var HELP = {
+            pseudocode: 'Cambridge International pseudocode, as in the 9618 pseudocode guide: keywords in capitals, ← (or <-) to assign, DECLARE before use. It runs here line by line, so an error names its line. Not run here: CLASS, pointers, sets and random files (use Python for objects). Ctrl and Enter also runs the code.',
+            python: 'Python 3 with the standard library, run in your browser. The first Run downloads Python (about 10 MB); after that it starts quickly. A program is stopped after 10 seconds. input() reads the Input box, one line at a time.',
+            sql: 'SQLite. The Tables part runs first, every time, so each Run starts from the same data: edit it to add tables or rows. A SELECT shows its rows; INSERT, UPDATE and DELETE say how many rows changed.',
+            asm: 'The Cambridge assembly language of syllabus 4.2. Each line is one memory address, in order, from address 0. Step runs one instruction at a time and shows the registers and memory. IN takes the next character from the Input box.',
+            web: 'A whole HTML document with its CSS and JavaScript. The page updates as you type. alert() and console.log() messages appear under it.',
+            js: 'JavaScript on its own, without a web page: console.log() shows a value. prompt() reads the Input box, one line at a time. A program is stopped after 5 seconds.'
+        };
+        var params = new URLSearchParams(location.search);
+        var langs = LANGS[S];
+        var lang = langs.indexOf(params.get('l')) >= 0 ? params.get('l') : null;
+        var KEY = 'ialqb_lab_';
+        var store = {
+            get: function (l) { try { return JSON.parse(localStorage.getItem(KEY + l) || 'null'); } catch (e) { return null; } },
+            set: function (l, v) { try { localStorage.setItem(KEY + l, JSON.stringify(v)); return true; } catch (e) { return false; } }
+        };
+        if (!lang) {
+            try { lang = localStorage.getItem(KEY + 'last_' + S); } catch (e) { lang = null; }
+            if (langs.indexOf(lang) < 0) lang = langs[0];
+        }
+
+        // Title and description for the subject.
+        var desc = S === 'it'
+            ? 'Write and run Edexcel IAL Information Technology web pages (HTML, CSS and JavaScript), JavaScript and SQL in your browser, with exam-style starter examples.'
+            : 'Write and run Cambridge International A Level Computer Science (9618) pseudocode, Python, SQL and assembly language in your browser, with exam-style starter examples.';
+        document.title = 'Code lab: ' + (S === 'it' ? 'IT' : 'Computer Science') + ' · IAL Prep';
+        document.querySelector('meta[name="description"]').setAttribute('content', desc);
+        document.querySelector('meta[property="og:description"]').setAttribute('content', desc);
+        document.getElementById('lab-lede').textContent = S === 'it'
+            ? 'Write code and run it here, in your browser: web pages, JavaScript and SQL for Edexcel IAL IT. Start from an example or type your own. Your code is kept on this device, one program per language.'
+            : 'Write code and run it here, in your browser: pseudocode, Python, SQL and assembly language for Cambridge A Level Computer Science. Start from an example or type your own. Your code is kept on this device, one program per language.';
+        Array.prototype.forEach.call(document.querySelectorAll('#lab-subjects .ctl-tab'), function (a) {
+            if (a.getAttribute('data-s') === S) a.setAttribute('aria-current', 'page');
+        });
+
+        var tabsEl = document.getElementById('lab-langs');
+        var exEl = document.getElementById('lab-examples');
+        var work = document.getElementById('lab-work');
+        var undoBox = document.getElementById('lab-undo');
+        var undoText = document.getElementById('lab-undo-text');
+        var saved = document.getElementById('lab-saved');
+        var runner = null;
+        var undoState = null;
+        var saveT = 0;
+
+        langs.forEach(function (l) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ctl-tab';
+            b.id = 'lab-tab-' + l;
+            b.setAttribute('role', 'tab');
+            b.setAttribute('aria-controls', 'lab-work');
+            b.setAttribute('data-l', l);
+            b.textContent = TABS[l];
+            b.addEventListener('click', function () { if (l !== lang) choose(l, true); });
+            tabsEl.appendChild(b);
+        });
+        tabsEl.addEventListener('keydown', function (e) {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+            var i = langs.indexOf(lang);
+            var n = e.key === 'Home' ? 0 : e.key === 'End' ? langs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + langs.length) % langs.length;
+            e.preventDefault();
+            choose(langs[n], true);
+            document.getElementById('lab-tab-' + langs[n]).focus();
+        });
+
+        function exampleList() { return EX[lang] || []; }
+        function current() {
+            return { code: runner.getCode(), setup: runner.getSetup(), input: runner.getInput() };
+        }
+        function save() {
+            if (!runner) return;
+            var c = current();
+            var ok = store.set(lang, { code: c.code, setup: c.setup, input: c.input, ex: runner.exIndex });
+            saved.textContent = ok ? 'Saved in this browser as you type.' : 'This browser is not letting the page save, so copy or download your code to keep it.';
+        }
+        function build(code, setup, input, title, exIndex) {
+            work.textContent = '';
+            var div = document.createElement('div');
+            div.className = 'runner';
+            div.setAttribute('data-lang', lang);
+            div.setAttribute('data-title', title);
+            if (lang === 'sql') {
+                var sp = document.createElement('pre');
+                sp.className = 'runner-setup';
+                sp.textContent = setup || '';
+                div.appendChild(sp);
+            }
+            var p = document.createElement('pre');
+            p.textContent = code;
+            div.appendChild(p);
+            work.appendChild(div);
+            runner = window.IALCode.mount(div);
+            runner.exIndex = exIndex;
+            runner.setInput(input || '');
+            runner.onChange(function () { clearTimeout(saveT); saveT = setTimeout(save, 400); });
+            var inBox = div.querySelector('.cr-in');
+            if (inBox) inBox.addEventListener('input', function () { clearTimeout(saveT); saveT = setTimeout(save, 400); });
+            markExample(exIndex);
+        }
+        function markExample(i) {
+            Array.prototype.forEach.call(exEl.querySelectorAll('.lab-ex'), function (b, k) {
+                if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+            });
+        }
+        function isExampleText(c) {
+            return exampleList().some(function (e) { return e.code.replace(/\s+$/, '') === c.code.replace(/\s+$/, '') && (lang !== 'sql' || (e.setup || '').replace(/\s+$/, '') === c.setup.replace(/\s+$/, '')); });
+        }
+        function loadExample(i) {
+            var e = exampleList()[i];
+            var before = current();
+            var mine = before.code.trim() && !isExampleText(before);
+            build(e.code, e.setup || '', e.input || '', e.title, i);
+            save();
+            if (mine) {
+                undoState = { lang: lang, state: before };
+                undoText.textContent = 'The example "' + e.title + '" replaced your code.';
+                undoBox.hidden = false;
+            } else {
+                undoBox.hidden = true;
+                undoState = null;
+            }
+        }
+        document.getElementById('lab-undo-btn').addEventListener('click', function () {
+            if (!undoState || undoState.lang !== lang) return;
+            var s = undoState.state;
+            build(s.code, s.setup, s.input, 'Your code', null);
+            save();
+            undoBox.hidden = true;
+            undoState = null;
+            work.querySelector('.cr-main .cr-code').focus();
+        });
+
+        function choose(l, user) {
+            if (runner) save();
+            lang = l;
+            try { localStorage.setItem(KEY + 'last_' + S, l); } catch (e) { /* not saved */ }
+            if (user) {
+                var u = new URL(location.href);
+                u.searchParams.set('s', S);
+                u.searchParams.set('l', l);
+                history.replaceState(null, '', u.pathname + u.search);
+            }
+            Array.prototype.forEach.call(tabsEl.querySelectorAll('.ctl-tab'), function (b) {
+                var on = b.getAttribute('data-l') === l;
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+                b.tabIndex = on ? 0 : -1;
+            });
+            work.setAttribute('aria-labelledby', 'lab-tab-' + l);
+            if (window.CTL) window.CTL.placeInk(tabsEl, user);
+            undoBox.hidden = true;
+            undoState = null;
+            // The examples.
+            exEl.textContent = '';
+            exampleList().forEach(function (e, i) {
+                var li = document.createElement('li');
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'lab-ex';
+                b.textContent = e.title;
+                var sm = document.createElement('small');
+                sm.textContent = e.note;
+                b.appendChild(sm);
+                b.addEventListener('click', function () { loadExample(i); });
+                li.appendChild(b);
+                exEl.appendChild(li);
+            });
+            document.getElementById('lab-help').innerHTML = '';
+            var hp = document.createElement('p');
+            hp.textContent = HELP[l];
+            document.getElementById('lab-help').appendChild(hp);
+            // The student's own code, or the first example.
+            var s = store.get(l);
+            if (s && typeof s.code === 'string') {
+                var ex = typeof s.ex === 'number' && exampleList()[s.ex] ? exampleList()[s.ex] : null;
+                build(s.code, s.setup || (ex && ex.setup) || (exampleList()[0] && exampleList()[0].setup) || '', s.input || '', ex ? ex.title : 'Your code', ex ? s.ex : null);
+            } else {
+                var e0 = exampleList()[0];
+                build(e0.code, e0.setup || '', e0.input || '', e0.title, 0);
+            }
+        }
+
+        document.getElementById('lab-download').addEventListener('click', function () {
+            if (!runner) return;
+            var c = current();
+            var text = lang === 'sql' ? '-- Tables\n' + c.setup.replace(/\s+$/, '') + '\n\n-- Query\n' + c.code : c.code;
+            if (!/\n$/.test(text)) text += '\n';
+            var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = window.IALCode.files[lang];
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        });
+        window.addEventListener('pagehide', save);
+
+        function start() {
+            if (!window.IALCode) { work.textContent = 'The code runner did not load. Reload the page to try again.'; return; }
+            choose(lang, false);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+    })();
+    </script>
+</body>
+</html>

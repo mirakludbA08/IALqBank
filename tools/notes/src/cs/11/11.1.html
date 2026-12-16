@@ -1,0 +1,148 @@
+<h2 class="section-title" id="sp-11-1"><span class="spec-badge"><small>Spec</small>11.1</span>Programming basics</h2>
+
+<div class="callout spec"><ul>
+<li>Turn a design (a program flowchart or structured English) into pseudocode.</li>
+<li>Write pseudocode to declare and set constants, declare variables, assign values, use arithmetic and logical operators, take input from the keyboard and give output to the screen.</li>
+<li>Use built-in functions and library routines.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>variable</strong> can change while the program runs. A <strong>constant</strong> is set once and never changes.</li>
+<li>Declare first: <code>DECLARE Count : INTEGER</code>. Assign with <code>←</code>: <code>Count ← 0</code>.</li>
+<li>Use the right data type. Mixing types (for example adding a number to a string) is an error.</li>
+<li><code>DIV</code> gives the whole-number part of a division. <code>MOD</code> gives the remainder.</li>
+<li>String positions start at 1. <code>MID("Hello", 2, 3)</code> is <code>"ell"</code>.</li>
+<li>Choose meaningful identifier names. <code>I1</code>, <code>I2</code> and <code>I3</code> are poor names.</li>
+</ul>
+
+<h3 class="sub-title">Variables, data types and identifiers</h3>
+<p class="explanation">A <strong>variable</strong> is a named place in memory that holds a value. Its name is an <strong>identifier</strong>. A good identifier says what the variable is used for, such as <code>TotalCost</code>. This makes the program easier to read, debug, modify and test.</p>
+<p class="explanation">A <strong>data type</strong> says what kind of value a variable holds. You must <strong>declare</strong> a variable, which means state its name and type, before you use it.</p>
+<div class="table-wrap"><table><thead><tr><th>Data type</th><th>Holds</th><th>Example value</th></tr></thead><tbody>
+<tr><td><code>INTEGER</code></td><td>a whole number</td><td><code>27</code></td></tr>
+<tr><td><code>REAL</code></td><td>a number with a fractional part</td><td><code>3.14</code></td></tr>
+<tr><td><code>CHAR</code></td><td>one character (single quotes)</td><td><code>'A'</code></td></tr>
+<tr><td><code>STRING</code></td><td>text (double quotes)</td><td><code>"Court1"</code></td></tr>
+<tr><td><code>BOOLEAN</code></td><td>true or false</td><td><code>TRUE</code></td></tr>
+<tr><td><code>DATE</code></td><td>a calendar date</td><td><code>04/02/2025</code></td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="pseudocode"><code>DECLARE Score : INTEGER
+DECLARE Name : STRING
+DECLARE Passed : BOOLEAN</code></pre>
+
+<h3 class="sub-title">Constants</h3>
+<p class="explanation">A <strong>constant</strong> is a named value that is declared and set once. The program cannot change it afterwards. You declare and initialise it in one statement.</p>
+<pre class="code" data-lang="pseudocode"><code>CONSTANT TaxRate ← 0.2
+CONSTANT MaxItems ← 100</code></pre>
+<p class="explanation">Use a constant instead of typing the same value in many places. The benefits are:</p>
+<ul>
+<li>the value is entered once, so it cannot be typed differently in different places;</li>
+<li>it cannot be changed by accident;</li>
+<li>to update it, you change one line (easy maintenance);</li>
+<li>the name explains the meaning, so the program is easier to understand.</li>
+</ul>
+<div class="callout ms"><p>"Identify a better way to represent fixed tax rates (or postal costs)" earns 1 mark for "use constants". Then up to 3 marks for the benefits above. Say "this program" and mention the actual values, such as the tax rates.</p></div>
+
+<h3 class="sub-title">Assignment and initialisation</h3>
+<p class="explanation"><strong>Assignment</strong> stores a value in a variable. Use the arrow <code>←</code>. The left side is the variable. The right side is a value or an expression. The first time you give a variable a value is <strong>initialisation</strong>. Always initialise counters and totals before a loop.</p>
+<pre class="code" data-lang="pseudocode"><code>Total ← 0
+Name ← "Amy"
+Area ← Width * Height</code></pre>
+<div class="callout warn"><p>The arrow <code>←</code> assigns. A single <code>=</code> only compares. Writing <code>Total = 0</code> as an assignment is an error that the exam asks you to spot.</p></div>
+
+<h3 class="sub-title">Operators and expressions</h3>
+<p class="explanation">An <strong>expression</strong> is a combination of values, variables and operators that gives one value. Brackets are worked out first.</p>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Operators</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Arithmetic</td><td><code>+ - * /</code> and <code>^</code></td><td><code>/</code> always gives a REAL. <code>^</code> is a power.</td></tr>
+<tr><td>Whole-number division</td><td><code>DIV</code></td><td><code>17 DIV 5</code> is <code>3</code></td></tr>
+<tr><td>Remainder</td><td><code>MOD</code></td><td><code>17 MOD 5</code> is <code>2</code></td></tr>
+<tr><td>Comparison</td><td><code>= &lt;&gt; &lt; &lt;= &gt; &gt;=</code></td><td>give TRUE or FALSE</td></tr>
+<tr><td>Logical</td><td><code>AND OR NOT</code></td><td>work only on BOOLEAN values</td></tr>
+<tr><td>String join</td><td><code>&amp;</code></td><td>joins two strings. <code>"Sub" &amp; "set"</code> is <code>"Subset"</code></td></tr>
+</tbody></table></div>
+<p class="explanation">Logical operators follow these rules. <code>AND</code> is TRUE only if both sides are TRUE. <code>OR</code> is TRUE if at least one side is TRUE. <code>NOT</code> reverses a value.</p>
+<div class="callout tip"><p><code>MOD</code> is very useful. <code>N MOD 2 = 0</code> tests for an even number. <code>N MOD 10</code> gives the last digit. <code>(X MOD 3) + 1</code> gives a value that cycles through 1, 2, 3.</p></div>
+<div class="callout warn"><p>Each operator needs the right types. <code>&amp;</code> needs strings on both sides, so <code>"Item" &amp; 3</code> is an error (use <code>NUM_TO_STR(3)</code>). <code>OR 4</code> is an error because 4 is not BOOLEAN. You cannot multiply a string. Mark schemes ask "describe the error or write NO ERROR".</p></div>
+
+<h3 class="sub-title">Input and output</h3>
+<p class="explanation"><strong>Input</strong> reads a value from the keyboard into a variable. <strong>Output</strong> shows values on the console. You can list several items after <code>OUTPUT</code>, separated by commas. Give the user a prompt before the input.</p>
+<pre class="code" data-lang="pseudocode"><code>OUTPUT "Enter your age"
+INPUT Age
+OUTPUT "You are ", Age, " years old"</code></pre>
+
+<h3 class="sub-title">Built-in functions and library routines</h3>
+<p class="explanation">A <strong>built-in function</strong> is a ready-made routine that you call by name. It takes values in brackets and returns a result. A <strong>library routine</strong> is a tested routine stored in a library that your program can use. You do not write it yourself, so you save time and reduce errors. In the exam, any function not in the pseudocode guide is given to you, and string functions are always given.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>What it does</th><th>Example and result</th></tr></thead><tbody>
+<tr><td><code>LENGTH(s)</code></td><td>number of characters in string <code>s</code></td><td><code>LENGTH("Kipper")</code> gives <code>6</code></td></tr>
+<tr><td><code>LEFT(s, n)</code></td><td>first <code>n</code> characters</td><td><code>LEFT("Stepwise", 2)</code> gives <code>"St"</code></td></tr>
+<tr><td><code>RIGHT(s, n)</code></td><td>last <code>n</code> characters</td><td><code>RIGHT("ABC123", 3)</code> gives <code>"123"</code></td></tr>
+<tr><td><code>MID(s, start, n)</code></td><td><code>n</code> characters from position <code>start</code> (first position is 1)</td><td><code>MID("Concatenate", 6, 3)</code> gives <code>"ate"</code></td></tr>
+<tr><td><code>UCASE(c)</code>, <code>LCASE(c)</code></td><td>change one CHAR to upper or lower case</td><td><code>LCASE('A')</code> gives <code>'a'</code></td></tr>
+<tr><td><code>TO_UPPER(s)</code>, <code>TO_LOWER(s)</code></td><td>change a whole STRING to upper or lower case</td><td><code>TO_LOWER("SI")</code> gives <code>"si"</code></td></tr>
+<tr><td><code>NUM_TO_STR(x)</code></td><td>number to string</td><td><code>NUM_TO_STR(27)</code> gives <code>"27"</code></td></tr>
+<tr><td><code>STR_TO_NUM(s)</code></td><td>string to number</td><td><code>STR_TO_NUM("27")</code> gives <code>27</code></td></tr>
+<tr><td><code>IS_NUM(s)</code></td><td>TRUE if the string can be a number</td><td><code>IS_NUM("45000")</code> gives <code>TRUE</code></td></tr>
+<tr><td><code>ASC(c)</code></td><td>character to its character code</td><td><code>ASC('C')</code> gives <code>67</code></td></tr>
+<tr><td><code>CHR(n)</code></td><td>character code to character</td><td><code>CHR(68)</code> gives <code>'D'</code></td></tr>
+<tr><td><code>INT(x)</code></td><td>whole-number part (decimals dropped)</td><td><code>INT(27.509)</code> gives <code>27</code></td></tr>
+<tr><td><code>RAND(x)</code></td><td>random real from 0 up to (not including) <code>x</code></td><td><code>INT(RAND(6)) + 1</code> gives 1 to 6</td></tr>
+<tr><td><code>DAY(d)</code>, <code>MONTH(d)</code>, <code>YEAR(d)</code></td><td>part of a DATE, as an INTEGER</td><td><code>MONTH(04/02/2025)</code> gives <code>2</code></td></tr>
+<tr><td><code>DAYINDEX(d)</code></td><td>day of the week: Sunday is 1, Monday is 2, up to Saturday 7</td><td>Thursday gives <code>5</code></td></tr>
+<tr><td><code>SETDATE(d, m, y)</code></td><td>builds a DATE</td><td><code>SETDATE(4, 2, 2025)</code></td></tr>
+<tr><td><code>TODAY()</code></td><td>today's date</td><td>used to get the current date</td></tr>
+</tbody></table></div>
+<p class="explanation">Functions can be nested. The inside one is worked out first. <code>STR_TO_NUM(MID("Court1.4Upper", 6, 3))</code> first gives <code>"1.4"</code>, then <code>1.4</code>.</p>
+<div class="callout ms"><p>The most common question gives four expressions and asks for the value or data type of each, or asks you to complete an expression so that it gives a stated value. One mark per row. Check the type of each argument: <code>IS_NUM</code> takes a string, <code>CHR</code> takes an integer, <code>LCASE</code> takes a char, and <code>MID</code> needs enough characters from its start position.</p></div>
+<div class="callout warn"><p>Common errors to spot: <code>LEFT</code> asking for more characters than the string has; <code>MID</code> with a start of 0; a missing closing quote or bracket; <code>CHR('A')</code> (CHR needs an integer, use <code>ASC</code>); <code>IS_NUM(12)</code> (needs a string); comparing <code>MONTH(d)</code> (an integer) with a quoted string.</p></div>
+
+<h3 class="sub-title">Worked example: evaluating expressions</h3>
+<div class="derive" data-title="Values of expressions"><div class="step"><p>Given <code>Speed ← 4</code>, <code>Status ← TRUE</code>, <code>Code ← "AB12"</code>. Find the type of <code>Speed * 2.5</code>, <code>NOT Status</code>, <code>RIGHT(Code, 2)</code>, <code>IS_NUM(Code)</code>.</p></div><div class="step"><p><code>Speed * 2.5</code> is <code>10.0</code>. A number with a decimal part is REAL.</p></div><div class="step"><p><code>NOT Status</code> is FALSE. Type BOOLEAN. <code>RIGHT(Code, 2)</code> is <code>"12"</code>. Type STRING.</p></div><div class="step"><p><code>IS_NUM(Code)</code> is FALSE because <code>"AB12"</code> is not a number. The type is BOOLEAN.</p><p class="why">The type of the result depends on the function, not on the value. IS_NUM always gives BOOLEAN. RIGHT always gives STRING.</p></div></div>
+
+<h3 class="sub-title">From a design to pseudocode</h3>
+<p class="explanation">A design can be a <strong>program flowchart</strong> or <strong>structured English</strong>. Both show the steps in order. In a flowchart, a rectangle is a process (assignment), a parallelogram is input or output, and a diamond is a decision (IF or a loop test). In structured English, the steps are written as short sentences with words such as "if", "repeat" and "until".</p>
+<div class="table-wrap"><table><thead><tr><th>Design says</th><th>Pseudocode</th></tr></thead><tbody>
+<tr><td>Parallelogram "Input X" or "read X"</td><td><code>INPUT X</code></td></tr>
+<tr><td>Parallelogram "Print X" or "display X"</td><td><code>OUTPUT X</code></td></tr>
+<tr><td>Rectangle "Total = Total + X" or "add X to total"</td><td><code>Total ← Total + X</code></td></tr>
+<tr><td>Diamond with Yes and No branches</td><td><code>IF ... THEN ... ELSE ... ENDIF</code> or a loop condition</td></tr>
+<tr><td>Arrow going back to an earlier step</td><td>a loop</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Structured English to pseudocode"><div class="step"><p>Structured English: "Ask the user for a price. Add 20% tax. Output the final price."</p></div><div class="step"><p>Plan the identifiers: a constant <code>TaxRate</code>, and variables <code>Price</code> and <code>Final</code>, both REAL.</p></div><div class="step"><p>Write each sentence as one or more statements.</p><pre class="code" data-lang="pseudocode"><code>CONSTANT TaxRate ← 0.2
+DECLARE Price : REAL
+DECLARE Final : REAL
+OUTPUT "Enter the price"
+INPUT Price
+Final ← Price + Price * TaxRate
+OUTPUT "Final price: ", Final</code></pre><p class="why">One sentence in the design becomes one statement, in the same order. Declare everything you use. Do not add steps the design does not have.</p></div></div>
+<div class="callout tip"><p>When you write pseudocode for a question, declare your variables, initialise totals and counters, and use the exact names the question gives. Marks are given for the declarations as well as the logic.</p></div>
+
+<h3 class="sub-title">Try it</h3>
+<div class="runner" data-lang="pseudocode" data-title="Constants, expressions and functions"><pre>CONSTANT TaxRate ← 0.2
+DECLARE Price : REAL
+DECLARE Word : STRING
+Price ← 50
+OUTPUT "With tax: ", Price + Price * TaxRate
+OUTPUT 17 DIV 5, " remainder ", 17 MOD 5
+Word ← "Programming"
+OUTPUT LENGTH(Word)
+OUTPUT LEFT(Word, 3) &amp; "..."
+OUTPUT MID(Word, 4, 4)
+OUTPUT TO_UPPER(RIGHT(Word, 4))
+OUTPUT INT(27.509)
+OUTPUT IS_NUM("45000")</pre></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">What is the value of <code>(20 MOD 3) + 1</code>?</p><div class="mcq-options"><button data-why="That is 20 DIV 3 (6) plus 1 is 7. MOD gives the remainder.">7</button><button data-correct>3</button><button data-why="20 MOD 3 is 2, not 1. Then you add 1.">2</button><button data-why="That ignores the + 1. 20 MOD 3 is 2.">21</button></div><p class="mcq-why">20 divided by 3 is 6 remainder 2, so 20 MOD 3 is 2. Add 1 to get 3.</p></div>
+<div class="mcq"><p class="mcq-q">Why is a constant better than typing a tax rate in several places?</p><div class="mcq-options"><button data-why="Constants do not make the program run faster. The benefit is for the programmer.">The program runs faster</button><button data-why="A constant can be changed by editing its declaration, not while the program runs.">The value can change as the program runs</button><button data-correct>The value is entered once, so it is easy to update and cannot be typed inconsistently</button><button data-why="Variables and constants both use memory. Memory is not the reason.">It uses no memory</button></div><p class="mcq-why">One declaration means one place to change and no mismatched copies. The name also explains the value.</p></div>
+<div class="mcq"><p class="mcq-q">What is the value of <code>MID("Elwood", 3, 2)</code>?</p><div class="mcq-options"><button data-why="That is MID(..., 2, 2). Position 1 is the first character.">"lw"</button><button data-why="That is the single character at position 3.">"w"</button><button data-correct>"wo"</button><button data-why="That is MID(..., 3, 3).">"woo"</button></div><p class="mcq-why">The positions are E=1, l=2, w=3, o=4. Start at position 3 and take 2 characters: "wo".</p></div>
+<div class="mcq"><p class="mcq-q">Which statement has an error?</p><div class="mcq-options"><button data-why="This is correct. NUM_TO_STR gives a string, so the join works.">Label ← "No." &amp; NUM_TO_STR(5)</button><button data-why="This is correct. LENGTH gives an integer and * 2 is valid.">Size ← LENGTH("Hello") * 2</button><button data-correct>Total = 0</button><button data-why="This is correct. IS_NUM takes a string and gives a BOOLEAN.">Ok ← IS_NUM("45")</button></div><p class="mcq-why">Assignment uses the arrow. <code>=</code> is a comparison, so it cannot set a value.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>IS_NUM("12a")</code> return?</p><div class="mcq-options"><button data-why="The string contains a letter, so it is not a number.">TRUE</button><button data-correct>FALSE</button><button data-why="IS_NUM returns a BOOLEAN, not a number.">12</button><button data-why="IS_NUM returns a BOOLEAN. It does not cause an error for a string.">ERROR</button></div><p class="mcq-why">IS_NUM tests whether a string could be read as a number. It gives TRUE or FALSE.</p></div>
+
+<!-- coverage: "implement and write pseudocode from a given design presented as a program flowchart or structured English" -> From a design to pseudocode (h3) -->
+<!-- coverage: "any functions not given in the pseudocode guide will be provided; string manipulation functions will always be given" -> Built-in functions and library routines (h3), intro paragraph -->
+<!-- coverage: "declaration and initialisation of constants" -> Constants (h3) -->
+<!-- coverage: "declaration of variables" -> Variables, data types and identifiers (h3) -->
+<!-- coverage: "assignment of values to variables" -> Assignment and initialisation (h3) -->
+<!-- coverage: "expressions involving any of the arithmetic or logical operators" -> Operators and expressions (h3) -->
+<!-- coverage: "input from the keyboard and output to the console" -> Input and output (h3) -->
+<!-- coverage: "use built-in functions and library routines" -> Built-in functions and library routines (h3) -->

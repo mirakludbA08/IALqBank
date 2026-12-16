@@ -11,7 +11,7 @@
 
   const SITE = window.IALQB_SITE;
   if (!SITE) return;
-  const ORDER = ['physics', 'chemistry', 'biology', 'maths', 'it'];
+  const ORDER = ['physics', 'chemistry', 'biology', 'maths', 'it', 'cs'];
   // CRAZY mode (the old design, set by js/theme.js): the bar is built as the old design built it.
   const OG = window.IALQB_OG === true;
   // Subjects with a unit video on videos.html, and the unit it opens at (add one as each goes live).
@@ -222,7 +222,7 @@
       const isMaths = key === 'maths';
       cols.appendChild(column('site-nav-' + key + '-bank-' + gi, group.name, group.units.map((u) => item(
         bankUrl(key, u[0]),
-        isMaths ? u[1] : 'Unit ' + u[0],
+        isMaths ? u[1] : (s.unitWord || 'Unit') + ' ' + u[0],
         doneNote((prog.units || {})[u[0]])
       ))));
     });
@@ -240,6 +240,8 @@
     if (s.unitPages !== false) more.push(item(link(key + '/'), 'Units at a glance'));
     more.push(item(link('papers.html?s=' + key), 'Past papers'));
     if (s.report) more.push(item(link('report.html?s=' + key), 'Study report'));
+    // The code lab (lab.html): write and run code, for the subjects that have one.
+    if (s.lab) more.push(item(link('lab.html?s=' + key), 'Code lab'));
     // The unit videos page (videos.html), for subjects that have a unit video so far.
     const unitVideo = UNIT_VIDEOS[key];
     if (unitVideo) more.push(item(link('videos.html?u=' + unitVideo), 'Unit videos'));
@@ -374,7 +376,7 @@
       const btn = el('button', 'site-nav-trigger' + (key === pageSubject ? ' is-current' : ''));
       btn.type = 'button';
       btn.innerHTML = '<span></span>' + CHEVRON;
-      btn.firstChild.textContent = SITE[key].label;
+      btn.firstChild.textContent = SITE[key].short || SITE[key].label;
       btn.dataset.key = key;
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-controls', 'site-nav-panel-' + key);

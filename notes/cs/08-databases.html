@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Databases · Cambridge International AS & A Level Computer Science notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/cs/08-databases">
+<meta name="description" content="Cambridge 9618 databases revision: relational model, keys, E-R diagrams, normalisation to 3NF, DBMS features, and SQL (DDL and DML).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Databases · Cambridge International AS & A Level Computer Science notes">
+<meta property="og:description" content="Cambridge 9618 databases revision: relational model, keys, E-R diagrams, normalisation to 3NF, DBMS features, and SQL (DDL and DML).">
+<meta property="og:url" content="https://ialprep.com/notes/cs/08-databases">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
+<script src="../../js/sitemap.js?v=20261216-n2"></script>
+<script src="../../js/notes-cs.js?v=20261216-n2"></script>
+<script src="../../js/script.js?v=20261216-n2" defer></script>
+<script src="../../js/coderun.js?v=20261216-n2" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-n2" defer></script>
+<script src="../../js/control.js?v=20261216-cs2" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Databases</h1>
+<p class="IntroductionText">This section is about storing data so that it can be found, changed and kept correct. First you learn why a relational database beats a file-based approach, and how to design one with keys, E-R diagrams and normalisation. Then you see what a DBMS does for you, and finally you write SQL to build tables and to query and change data. It is examined in Paper 1 and Paper 2, where SQL writing and database design are common long questions.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-8-1"><span class="spec-badge"><small>Spec</small>8.1</span>Database concepts</h2>
+
+<div class="callout spec"><p>You must be able to: explain the limits of a file-based approach; describe how a relational database fixes them; use the terms entity, table, record, field, tuple, attribute, primary key, candidate key, secondary key, foreign key, relationship (one-to-many, one-to-one, many-to-many), referential integrity and indexing; draw an E-R diagram; explain 1NF, 2NF and 3NF; say why tables are or are not in 3NF; and produce a normalised design (3NF) from a description, data or tables.</p></div>
+
+<ul class="key-concepts">
+<li>A file-based approach has redundancy, inconsistency, program-data dependence, hard complex queries and poor privacy. A relational database fixes these with linked tables.</li>
+<li>A primary key identifies each record uniquely. A foreign key is a field that matches the primary key of another table.</li>
+<li>Referential integrity means every foreign key value has a matching primary key value.</li>
+<li>A many-to-many relationship cannot be stored directly. Split it with a link table that has a composite primary key.</li>
+<li>1NF: no repeating groups, atomic fields. 2NF: no partial dependencies. 3NF: no non-key (transitive) dependencies.</li>
+</ul>
+
+<h3 class="sub-title">Limitations of a file-based approach</h3>
+<p class="explanation">In a <strong>file-based approach</strong>, each program or department keeps its own data files (for example, one flat file per department). This causes problems.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Limitation</th><th>What it means</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Data redundancy</td><td>The same data is stored more than once, which wastes space.</td><td>A customer's address is held in the sales file and the delivery file.</td></tr>
+<tr><td>Data inconsistency</td><td>The copies disagree, because one was updated and the other was not.</td><td>The customer moves. Sales has the new address; delivery has the old one.</td></tr>
+<tr><td>Program-data dependence</td><td>The file structure is written into each program. Changing the file means rewriting the programs.</td><td>Adding a mobile phone field breaks every program that reads the file.</td></tr>
+<tr><td>Hard to query</td><td>Complex questions need a new program, because files are not linked.</td><td>"Which customers bought product X in May?" needs custom code.</td></tr>
+<tr><td>Poor privacy and security</td><td>Access is usually to the whole file. You cannot easily show each user only their part.</td><td>A clerk who can open the staff file sees every salary.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe three drawbacks" the marks are 1 for naming the drawback and 1 for describing it, in the scenario. Generic answers with no link to the scenario lose marks.</p></div>
+
+<h3 class="sub-title">How a relational database addresses them</h3>
+<p class="explanation">A <strong>relational database</strong> stores data in tables that are linked by keys. Each feature answers one limitation.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Limitation</th><th>Relational feature</th></tr></thead>
+<tbody>
+<tr><td>Redundancy</td><td>Each fact is stored once, in one table. Other tables link to it with a foreign key.</td></tr>
+<tr><td>Inconsistency</td><td>Data changed in one place is correct everywhere. Referential integrity stops mismatched links.</td></tr>
+<tr><td>Program-data dependence</td><td>The DBMS holds the structure, so programs do not depend on how data is stored (program-data independence).</td></tr>
+<tr><td>Hard to query</td><td>Linked tables can be joined, so complex ad hoc queries are written in SQL.</td></tr>
+<tr><td>Privacy</td><td>Access rights and views show each user only the data they need.</td></tr>
+</tbody></table></div>
+<p class="explanation">Other credited benefits: concurrent access by many users, and easier backup and recovery.</p>
+<div class="callout ms"><p>Mark schemes give 1 mark for the point and 1 for the reason, for example "less redundancy (1) because each customer is stored once and linked by a key (1)".</p></div>
+
+<h3 class="sub-title">Terminology of the relational model</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Entity</td><td>A real-life object or thing about which data is stored. Each entity becomes a table.</td><td>CUSTOMER, BOOKING</td></tr>
+<tr><td>Table</td><td>A set of records about one entity, laid out in rows and columns.</td><td>The CUSTOMER table</td></tr>
+<tr><td>Record (tuple)</td><td>One row of a table: all the data about one instance of the entity. <strong>Tuple</strong> is the formal word for a row.</td><td>One customer's row</td></tr>
+<tr><td>Field (attribute)</td><td>One column of a table: one item of data about the entity. <strong>Attribute</strong> is the formal word.</td><td>CustomerName</td></tr>
+<tr><td>Primary key</td><td>A field (or fields) whose value is unique for every record. It identifies the record.</td><td>CustomerID</td></tr>
+<tr><td>Candidate key</td><td>Any field (or set) that could be the primary key, because it is unique for each record.</td><td>CardNumber, as well as CardID</td></tr>
+<tr><td>Secondary key</td><td>A candidate key that was not chosen as the primary key. It can also mean a field used for searching, which is indexed.</td><td>Email, if CustomerID is the primary key</td></tr>
+<tr><td>Foreign key</td><td>A field in one table that holds the primary key value of a record in another table. It makes the link.</td><td>CustomerID in BOOKING</td></tr>
+<tr><td>Referential integrity</td><td>Every foreign key value must match an existing primary key value in the linked table.</td><td>A BOOKING cannot name a CustomerID that is not in CUSTOMER</td></tr>
+<tr><td>Indexing</td><td>Making a separate sorted list (an index) of the values of a field, with pointers to the records. Searches on that field become faster.</td><td>An index on Surname</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>A <strong>composite primary key</strong> uses two or more fields together. In a link table, neither field alone is unique, but the pair is. Questions ask "why does FILM_ACTOR have a composite key?" Answer: neither key alone identifies a record, but the combination does.</p></div>
+<p class="explanation">An index speeds up reading but takes extra space and must be updated when records change. That is why only fields that are searched often are indexed.</p>
+
+<h3 class="sub-title">Relationships and E-R diagrams</h3>
+<p class="explanation">A <strong>relationship</strong> is a link between two entities. There are three types.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Meaning</th><th>Example</th><th>How it is stored</th></tr></thead>
+<tbody>
+<tr><td>One-to-one (1:1)</td><td>One record in A links to at most one record in B, and the reverse.</td><td>EMPLOYEE and LOGIN_DATA</td><td>The primary key of one is the foreign key in the other.</td></tr>
+<tr><td>One-to-many (1:M)</td><td>One record in A links to many in B. Each record in B links to one in A.</td><td>CUSTOMER and ORDER</td><td>The primary key of the "one" side is a foreign key in the "many" side.</td></tr>
+<tr><td>Many-to-many (M:M)</td><td>Many records in A link to many in B.</td><td>STUDENT and EXAM</td><td>Cannot be stored directly. Use a link table.</td></tr>
+</tbody></table></div>
+<p class="explanation">An <strong>entity-relationship (E-R) diagram</strong> documents a database design. Each box is an entity (a table). Each line is a relationship. The "many" end has a crow's foot (three prongs). The "one" end has a plain line.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="E-R diagram: one CUSTOMER has many ORDER records">
+<defs><marker id="arr-8-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="50" y="60" width="170" height="60"/>
+<text class="dg-text dg-bold" x="135" y="96" text-anchor="middle">CUSTOMER</text>
+<rect class="dg-box" x="500" y="60" width="170" height="60"/>
+<text class="dg-text dg-bold" x="585" y="96" text-anchor="middle">ORDER</text>
+<line class="dg-line" x1="220" y1="90" x2="500" y2="90"/>
+<line class="dg-line" x1="470" y1="90" x2="500" y2="72"/>
+<line class="dg-line" x1="470" y1="90" x2="500" y2="90"/>
+<line class="dg-line" x1="470" y1="90" x2="500" y2="108"/>
+<line class="dg-line" x1="236" y1="78" x2="236" y2="102"/>
+<text class="dg-small" x="236" y="138" text-anchor="middle">one</text>
+<text class="dg-small" x="470" y="138" text-anchor="middle">many</text>
+<text class="dg-small" x="360" y="76" text-anchor="middle">places</text>
+</svg>
+<figcaption>One customer places many orders. The crow's foot is at the ORDER end; the foreign key CustomerID is in ORDER.</figcaption></figure>
+<p class="explanation">To show a many-to-many relationship, add a link table between the two entities. Each original entity then has a one-to-many relationship with the link table.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="E-R diagram: STUDENT and EXAM linked by a link table STUDENT_EXAM">
+<rect class="dg-box" x="20" y="65" width="150" height="60"/>
+<text class="dg-text dg-bold" x="95" y="100" text-anchor="middle">STUDENT</text>
+<rect class="dg-fill" x="285" y="65" width="150" height="60"/>
+<text class="dg-text dg-bold" x="360" y="95" text-anchor="middle">STUDENT_EXAM</text>
+<rect class="dg-box" x="550" y="65" width="150" height="60"/>
+<text class="dg-text dg-bold" x="625" y="100" text-anchor="middle">EXAM</text>
+<line class="dg-line" x1="170" y1="95" x2="285" y2="95"/>
+<line class="dg-line" x1="255" y1="95" x2="285" y2="77"/>
+<line class="dg-line" x1="255" y1="95" x2="285" y2="113"/>
+<line class="dg-line" x1="550" y1="95" x2="435" y2="95"/>
+<line class="dg-line" x1="465" y1="95" x2="435" y2="77"/>
+<line class="dg-line" x1="465" y1="95" x2="435" y2="113"/>
+<text class="dg-small" x="360" y="155" text-anchor="middle">link table: composite key (StudentID, ExamID)</text>
+</svg>
+<figcaption>A many-to-many relationship becomes two one-to-many relationships through a link table.</figcaption></figure>
+<div class="callout ms"><p>In "complete the E-R diagram" questions there is 1 mark per correct relationship, with the correct cardinality. Look at the foreign keys: the table holding the foreign key is on the "many" side. If extra relationships are drawn, the maximum mark drops.</p></div>
+<div class="callout tip"><p>To find a relationship, ask both ways. "Can one customer have many orders?" Yes. "Can one order have many customers?" No. So it is one-to-many.</p></div>
+
+<h3 class="sub-title">Normalisation</h3>
+<p class="explanation"><strong>Normalisation</strong> is the process of organising data into tables to remove redundancy and the problems it causes. You move through normal forms in order. Each form includes the one before.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Form</th><th>The table must have</th></tr></thead>
+<tbody>
+<tr><td>1NF</td><td>A primary key; every field holds one value only (atomic); no repeating groups of fields.</td></tr>
+<tr><td>2NF</td><td>1NF, and no partial dependencies: every non-key field depends on the whole of the primary key. (This only matters with a composite key.)</td></tr>
+<tr><td>3NF</td><td>2NF, and no non-key dependencies (transitive dependencies): no non-key field depends on another non-key field. Every field depends on the key, the whole key and nothing but the key.</td></tr>
+</tbody></table></div>
+<p class="explanation">A <strong>partial dependency</strong> is a field that depends on only part of a composite key. A <strong>non-key (transitive) dependency</strong> is a field that depends on another non-key field.</p>
+
+<div class="derive" data-title="Normalising a student table to 3NF">
+<div class="step"><p>Unnormalised table: STUDENT(StudentName, Class, ClassTeacher, Subject1, Code1, Subject2, Code2). One row per student, for example "Ann Lee", 12A, Mr Rao, Maths, M1, Physics, P1.</p></div>
+<div class="step"><p>To 1NF. Split StudentName into FirstName and LastName (atomic). Remove the repeating group Subject and Code: one row per student per subject. Choose a key: (StudentID, Code).</p><p>STUDENT(StudentID, Code, FirstName, LastName, Class, ClassTeacher, Subject)</p></div>
+<div class="step"><p>To 2NF. FirstName, LastName, Class and ClassTeacher depend only on StudentID, and Subject depends only on Code. These are partial dependencies, so split them out.</p><p>STUDENT(StudentID, FirstName, LastName, Class, ClassTeacher)<br>SUBJECT(Code, Subject)<br>STUDENT_SUBJECT(StudentID, Code)</p></div>
+<div class="step"><p>To 3NF. ClassTeacher depends on Class, which is not the key. Move it out.</p><p>STUDENT(StudentID, FirstName, LastName, Class)<br>CLASS(Class, ClassTeacher)<br>SUBJECT(Code, Subject)<br>STUDENT_SUBJECT(StudentID, Code)</p><p class="why">Check: in each table every field depends on the key, the whole key and nothing but the key. STUDENT.Class is a foreign key to CLASS, and STUDENT_SUBJECT has two foreign keys.</p></div>
+</div>
+
+<div class="callout ms"><p>To change a table into 1NF the marks are: remove repeating groups, make fields atomic (split a full name), identify a primary key. For "describe 3NF" the marks are: atomic or no repeating groups, no partial dependencies, no transitive dependencies.</p></div>
+
+<h3 class="sub-title">Is a set of tables in 3NF?</h3>
+<p class="explanation">To explain why tables are or are not in 3NF, check in order and give an example from the tables.</p>
+<ol>
+<li>Is there a primary key in each table, and are all fields single-valued with no repeated groups? If not, it fails 1NF.</li>
+<li>If the key is composite, does any field depend on only part of it? If so, it fails 2NF.</li>
+<li>Does any non-key field depend on another non-key field (for example CourseName depending on CourseID in a table keyed by BookingID)? If so, it fails 3NF.</li>
+<li>If all three checks pass, say "in 3NF: every field depends on the primary key only", and quote an example.</li>
+</ol>
+<div class="callout warn"><p>Do not say a table is in 3NF "because it has a primary key". You must say there are no repeating groups, no partial dependencies and no non-key dependencies, and refer to the actual fields.</p></div>
+
+<h3 class="sub-title">Producing a normalised design</h3>
+<p class="explanation">From a description, data or tables, follow these steps.</p>
+<ol>
+<li>List the entities (the things data is kept about). Each is a table.</li>
+<li>Give each table a primary key, and put each attribute in the table it describes.</li>
+<li>Find the relationships. Place the foreign key on the "many" side.</li>
+<li>Replace each many-to-many relationship with a link table whose key is composite, holding the two foreign keys. Data about the link (such as a score or a mark) goes in the link table.</li>
+<li>Check 1NF, 2NF and 3NF.</li>
+<li>Write the design as TableName(PrimaryKey, Field, Field, ...), underlining primary keys, and mark foreign keys.</li>
+</ol>
+<div class="derive" data-title="Design a quiz website database in 3NF">
+<div class="step"><p>Users take quizzes. Each user has a username, email, date of birth and rating. Each quiz has an ID, date and file name. A user can take many quizzes, a quiz is taken by many users, and each attempt has a score.</p></div>
+<div class="step"><p>Entities: USER and QUIZ. Users and quizzes are many-to-many, so add a link table.</p></div>
+<div class="step"><p>USER(<u>Username</u>, Email, DateOfBirth, Rating)<br>QUIZ(<u>QuizID</u>, Date, Filename)<br>USER_QUIZ(<u>Username</u>, <u>QuizID</u>, Score)</p><p class="why">USER_QUIZ has a composite primary key. Username is a foreign key to USER and QuizID is a foreign key to QUIZ. Score depends on both, so it belongs here.</p></div>
+</div>
+
+<p class="explanation">Try the design in SQL. This query joins a link table to its two parent tables.</p>
+<div class="runner" data-lang="sql" data-title="Link table joins two tables"><pre class="runner-setup">CREATE TABLE USER (Username TEXT PRIMARY KEY, Email TEXT);
+CREATE TABLE QUIZ (QuizID INTEGER PRIMARY KEY, Filename TEXT);
+CREATE TABLE USER_QUIZ (Username TEXT, QuizID INTEGER, Score INTEGER, PRIMARY KEY (Username, QuizID));
+INSERT INTO USER VALUES ('kat123', 'kat@x.com'), ('sam9', 'sam@x.com');
+INSERT INTO QUIZ VALUES (1, 'maths.txt'), (2, 'space.txt');
+INSERT INTO USER_QUIZ VALUES ('kat123', 1, 8), ('kat123', 2, 6), ('sam9', 1, 9);</pre><pre>SELECT USER.Username, QUIZ.Filename, USER_QUIZ.Score
+FROM USER_QUIZ
+INNER JOIN USER ON USER_QUIZ.Username = USER.Username
+INNER JOIN QUIZ ON USER_QUIZ.QuizID = QUIZ.QuizID;</pre></div>
+
+<div class="callout example"><p>A school keeps "Student, Teacher, Room, Subject" in one flat file. Teacher and Room are repeated on every line. If a teacher changes room, many lines must change, and some may be missed. Splitting into TEACHER, ROOM and STUDENT tables stores each fact once.</p></div>
+
+<div class="mcq"><p class="mcq-q">A table has the composite key (StudentID, CourseID). The field CourseName depends only on CourseID. What is wrong?</p><div class="mcq-options"><button data-why="Atomic fields and no repeating groups are the 1NF rules. The problem here is a different one.">It is not in 1NF</button><button data-correct>It has a partial dependency, so it is not in 2NF</button><button data-why="A transitive dependency is a non-key field depending on another non-key field. CourseID is part of the key.">It has a transitive dependency, so it is not in 3NF</button><button data-why="A foreign key is not the problem. The issue is how CourseName depends on the key.">It lacks a foreign key</button></div><p class="mcq-why">CourseName depends on part of the key only, which is a partial dependency. Move CourseID and CourseName to a new table.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the best way to store a many-to-many relationship between STUDENT and EXAM?</p><div class="mcq-options"><button data-why="A foreign key on one side gives only a one-to-many relationship.">Put ExamID in STUDENT</button><button data-why="This would be a repeating group, which breaks 1NF.">Add Exam1, Exam2, Exam3 fields to STUDENT</button><button data-why="Copying the data causes redundancy and inconsistency.">Store each exam inside every student record</button><button data-correct>Add a link table with StudentID and ExamID as a composite key</button></div><p class="mcq-why">A link table turns the many-to-many relationship into two one-to-many relationships.</p></div>
+<div class="mcq"><p class="mcq-q">What does referential integrity ensure?</p><div class="mcq-options"><button data-why="That describes a unique primary key.">Every primary key value is unique</button><button data-correct>Every foreign key value matches an existing primary key value</button><button data-why="That is a validation rule, not referential integrity.">Every field has a valid data type</button><button data-why="Passwords relate to security, not integrity.">Only authorised users can change data</button></div><p class="mcq-why">A BOOKING cannot refer to a CustomerID that is not in CUSTOMER.</p></div>
+<div class="mcq"><p class="mcq-q">A table has CustomerID and CardNumber, and both are unique for each customer. CustomerID is chosen as the primary key. What is CardNumber?</p><div class="mcq-options"><button data-why="A foreign key links to a primary key in another table.">A foreign key</button><button data-why="Composite keys use more than one field together.">A composite key</button><button data-correct>A candidate key (a secondary key)</button><button data-why="A tuple is a whole row.">A tuple</button></div><p class="mcq-why">It could have been the primary key, so it is a candidate key. It was not chosen, so it is a secondary key.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a limitation of a file-based approach?</p><div class="mcq-options"><button data-why="Linked tables belong to a relational database.">Data is stored once and linked</button><button data-why="Views belong to a relational database.">Users see only the data they need</button><button data-correct>The same data is held in several files and can disagree</button><button data-why="Program-data independence is a benefit of a database, not a limitation.">Programs do not depend on the file structure</button></div><p class="mcq-why">That is redundancy leading to inconsistency.</p></div>
+
+<h2 class="section-title" id="sp-8-2"><span class="spec-badge"><small>Spec</small>8.2</span>Database management systems (DBMS)</h2>
+
+<div class="callout spec"><p>You must be able to explain the features of a DBMS that solve the problems of a file-based approach: data management (including the data dictionary), data modelling, the logical schema, data integrity, and data security (including backup and access rights for individuals and groups). You must also explain how two DBMS software tools are used in practice: the developer interface and the query processor.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>DBMS</strong> is the software that creates, manages and controls access to a database.</li>
+<li>The <strong>data dictionary</strong> stores metadata: data about the data and its structure.</li>
+<li>The <strong>logical schema</strong> is the overall design of the database, independent of any DBMS (for example an E-R diagram).</li>
+<li>Integrity means data is accurate and consistent. Security means data is protected from unauthorised access and loss.</li>
+<li>The <strong>developer interface</strong> is used to build the database. The <strong>query processor</strong> runs queries.</li>
+</ul>
+
+<h3 class="sub-title">What a DBMS is</h3>
+<p class="explanation">A <strong>database management system (DBMS)</strong> sits between the users or programs and the stored data. Every request for data goes through it. Because it controls everything in one place, it can solve the problems of a file-based approach: redundancy, inconsistency, program-data dependence, poor privacy and hard queries.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="Users and programs send requests to the DBMS, which reads and writes the database and holds the data dictionary">
+<defs><marker id="arr-8-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="30" y="30" width="160" height="50"/>
+<text class="dg-text" x="110" y="60" text-anchor="middle">Users</text>
+<rect class="dg-box" x="30" y="130" width="160" height="50"/>
+<text class="dg-text" x="110" y="160" text-anchor="middle">Application programs</text>
+<rect class="dg-fill" x="280" y="60" width="170" height="100"/>
+<text class="dg-text dg-bold" x="365" y="100" text-anchor="middle">DBMS</text>
+<text class="dg-small" x="365" y="124" text-anchor="middle">data dictionary</text>
+<text class="dg-small" x="365" y="142" text-anchor="middle">query processor</text>
+<rect class="dg-box" x="540" y="75" width="150" height="70"/>
+<text class="dg-text" x="615" y="115" text-anchor="middle">Database</text>
+<line class="dg-line" x1="190" y1="55" x2="280" y2="95" marker-end="url(#arr-8-2-a)"/>
+<line class="dg-line" x1="190" y1="155" x2="280" y2="125" marker-end="url(#arr-8-2-a)"/>
+<line class="dg-line" x1="450" y1="110" x2="540" y2="110" marker-end="url(#arr-8-2-a)"/>
+</svg>
+<figcaption>All access to the data goes through the DBMS.</figcaption></figure>
+
+<h3 class="sub-title">Data management and the data dictionary</h3>
+<p class="explanation"><strong>Data management</strong> means the DBMS stores the data, keeps it organised in tables, and controls how it is stored, found, changed and deleted. Programs do not touch the files directly, so the stored structure can change without rewriting every program (program-data independence).</p>
+<p class="explanation">The DBMS keeps a <strong>data dictionary</strong>: a store of <strong>metadata</strong>, which is data about the database and its structure. It is used by the DBMS and by the designer.</p>
+<ul>
+<li>table names and field names</li>
+<li>data type and size of each field</li>
+<li>validation rules and other constraints</li>
+<li>primary keys and foreign keys</li>
+<li>relationships between tables</li>
+<li>views and access rights</li>
+</ul>
+<div class="callout ms"><p>"Describe the purpose and contents of the data dictionary": 1 mark for "stores metadata about the database", then up to 2 for contents such as field names, table names, data types, validation rules, keys, relationships.</p></div>
+<div class="callout warn"><p>The data dictionary does not hold the records themselves, such as a customer's name. It holds information about the structure, such as "CustomerName is VARCHAR(30)".</p></div>
+
+<h3 class="sub-title">Data modelling and the logical schema</h3>
+<p class="explanation"><strong>Data modelling</strong> is analysing the data an organisation needs and showing how it is organised: the entities, their attributes and the relationships. The model is drawn before the database is built, often as an E-R diagram.</p>
+<p class="explanation">A <strong>schema</strong> describes the structure of a database. The <strong>logical schema</strong> is the overall (conceptual) view of the structure: the tables, fields, keys and relationships. It is independent of any particular DBMS and of how the data is physically stored. An E-R diagram is an example. The designer uses it to build the database in a chosen DBMS.</p>
+<p class="explanation">Extra, for older papers: a database can have three levels of schema.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Level</th><th>Describes</th></tr></thead>
+<tbody>
+<tr><td>External</td><td>What each user or group sees (their view of the data).</td></tr>
+<tr><td>Conceptual (logical)</td><td>The whole database design, independent of the DBMS.</td></tr>
+<tr><td>Internal (physical)</td><td>How and where the data is stored on disk.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Identify the DBMS feature that describes the relationship between data and its structure": logical schema. For "describe the logical schema" the marks are for: an overview of the structure, shown for example as an E-R diagram, and independent of the DBMS.</p></div>
+
+<h3 class="sub-title">Data integrity</h3>
+<p class="explanation"><strong>Data integrity</strong> means the data is accurate, consistent and up to date. The DBMS keeps integrity in several ways.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>How it protects the data</th></tr></thead>
+<tbody>
+<tr><td>Validation rules</td><td>Reject data that is not allowed, such as a rating outside 1 to 5 (range check) or the wrong type.</td></tr>
+<tr><td>Data types</td><td>A field accepts only its declared type, so a date field will not take text.</td></tr>
+<tr><td>Primary keys</td><td>Stop two records having the same key.</td></tr>
+<tr><td>Referential integrity</td><td>Every foreign key must match a primary key. The DBMS refuses a booking for a customer who does not exist.</td></tr>
+<tr><td>Cascading update and delete</td><td>If a primary key changes or a record is deleted, the matching foreign key records are changed or deleted too, so no link is left broken.</td></tr>
+<tr><td>Normalisation and one copy of data</td><td>A fact stored once cannot disagree with itself.</td></tr>
+<tr><td>Record locking</td><td>When one user edits a record, others cannot change it at the same moment.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Security and integrity are different. <strong>Security</strong> guards against unauthorised access or loss. <strong>Integrity</strong> means the data is accurate and consistent. Mark schemes ask for this difference.</p></div>
+
+<h3 class="sub-title">Data security</h3>
+<p class="explanation"><strong>Data security</strong> protects the database from unauthorised access, damage and loss. The DBMS provides:</p>
+<ul>
+<li><strong>Access rights</strong> (permissions): each user or group of users gets an account with set rights, such as read only, read and write, or no access, to each table or view. A receptionist may see appointments but not salaries.</li>
+<li><strong>Views</strong>: a stored query that shows only some fields or records. A shop manager sees only their own shop's records.</li>
+<li><strong>Passwords</strong> (authentication): users must log in to prove who they are.</li>
+<li><strong>Encryption</strong>: the stored data is scrambled so it is unreadable if stolen.</li>
+<li><strong>Backup procedures</strong>: copies of the database are made regularly (for example a full copy each night plus incremental copies), stored safely off-site. After a failure or corruption, the DBMS restores the data from the backup (recovery).</li>
+<li><strong>Record or table locking</strong>: prevents simultaneous changes that could corrupt data.</li>
+</ul>
+<div class="callout ms"><p>"Describe how access rights protect the database": different accounts or logins have different rights (read only, write, no access), and views limit users to the data they need. Always describe the method; a name alone gets half the marks. "Methods other than authentication" means backup, access rights, views, locking or encryption, not passwords.</p></div>
+
+<h3 class="sub-title">Developer interface</h3>
+<p class="explanation">The <strong>developer interface</strong> is the part of the DBMS that a database designer or developer uses to build and change the database and its user screens. In practice the designer uses it to:</p>
+<ul>
+<li>create, modify and delete tables, fields, keys and relationships</li>
+<li>set data types and validation rules</li>
+<li>design input forms (with drop-down lists, check boxes and buttons)</li>
+<li>design reports and menus</li>
+<li>write and save queries</li>
+</ul>
+<div class="callout example"><p>A hotel designer uses the developer interface to build a BOOKING table, create a form with a drop-down list of room types for staff to book rooms, and design a report listing tonight's arrivals.</p></div>
+
+<h3 class="sub-title">Query processor</h3>
+<p class="explanation">The <strong>query processor</strong> is the part of the DBMS that takes a query from the user, runs it against the database and returns the results. A query may be written in SQL or built by example (query by example, QBE). In practice it:</p>
+<ol>
+<li>lets the user enter search criteria (for example all rooms booked on 5 May)</li>
+<li>searches the database for the data that meets the criteria</li>
+<li>organises the results (sorted, grouped or calculated) for display</li>
+</ol>
+<div class="callout ms"><p>"Describe the purpose of a query processor": allows the user to enter criteria (1), searches for data meeting the criteria (1), organises the results for display (1). Max 2 if no example. For a scenario, add an example, such as a hotel searching for guests arriving today.</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Developer interface</th><th>Query processor</th></tr></thead>
+<tbody>
+<tr><td>Used to build and change the database, forms, reports and menus</td><td>Used to ask questions of the data and get results</td></tr>
+<tr><td>Used by the designer or developer</td><td>Used by users, and by programs sending SQL</td></tr>
+</tbody></table></div>
+
+<div class="mcq"><p class="mcq-q">Which item would be stored in a data dictionary?</p><div class="mcq-options"><button data-why="This is a record held in a table, not metadata.">The name "Ann Lee" in a CUSTOMER record</button><button data-correct>The data type of the field CustomerName</button><button data-why="This is data held in a table.">A booking made last Tuesday</button><button data-why="This is data held in a table.">The total of all invoices</button></div><p class="mcq-why">The data dictionary stores metadata about structure, such as field names, data types and validation rules.</p></div>
+<div class="mcq"><p class="mcq-q">A designer wants to build a form with a drop-down list. Which DBMS tool is used?</p><div class="mcq-options"><button data-why="The query processor runs queries; it does not design screens.">Query processor</button><button data-why="The data dictionary stores metadata; it is not a design tool.">Data dictionary</button><button data-correct>Developer interface</button><button data-why="A logical schema is a design, not a tool for building forms.">Logical schema</button></div><p class="mcq-why">The developer interface is used to create tables, forms, reports and menus.</p></div>
+<div class="mcq"><p class="mcq-q">Which feature is a DBMS security feature that is not authentication?</p><div class="mcq-options"><button data-why="Validation is an integrity feature.">Validation rule on a field</button><button data-why="Logging in with a password is authentication.">Password</button><button data-correct>Views and access rights</button><button data-why="Normalisation reduces redundancy; it is not a security feature.">Normalisation</button></div><p class="mcq-why">Access rights and views limit what each user can see or change.</p></div>
+<div class="mcq"><p class="mcq-q">What does the logical schema describe?</p><div class="mcq-options"><button data-why="That is the internal (physical) view.">Where the files are on the disk</button><button data-why="That is an external view.">What one user sees on screen</button><button data-why="That is the data itself, not its structure.">The records in each table</button><button data-correct>The tables, fields, keys and relationships, independent of the DBMS</button></div><p class="mcq-why">An E-R diagram is an example of a logical schema.</p></div>
+
+<h2 class="section-title" id="sp-8-3"><span class="spec-badge"><small>Spec</small>8.3</span>Data Definition Language (DDL) and Data Manipulation Language (DML)</h2>
+
+<div class="callout spec"><p>You must know that the DBMS creates and changes the database structure with its DDL and runs queries and changes data with its DML, and that SQL is the standard for both. You must read and write SQL DDL: CREATE DATABASE, CREATE TABLE with the data types CHARACTER, VARCHAR(n), BOOLEAN, INTEGER, REAL, DATE and TIME, ALTER TABLE, PRIMARY KEY and FOREIGN KEY. You must write SQL DML on at most two tables: SELECT ... FROM, WHERE, ORDER BY, GROUP BY, INNER JOIN, SUM, COUNT, AVG, and INSERT INTO, DELETE FROM and UPDATE.</p></div>
+
+<ul class="key-concepts">
+<li>DDL defines or changes structure (CREATE, ALTER). DML works with the data (SELECT, INSERT, UPDATE, DELETE).</li>
+<li>SQL (Structured Query Language) is the industry standard for both.</li>
+<li>A query reads like: SELECT fields FROM table WHERE condition GROUP BY field ORDER BY field.</li>
+<li>Text and dates are written in quotes. Numbers are not.</li>
+<li>To use two tables, join them: INNER JOIN ... ON table1.key = table2.key.</li>
+</ul>
+
+<h3 class="sub-title">DDL, DML and SQL</h3>
+<p class="explanation">The DBMS does all its work on the database through two languages.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>DDL (Data Definition Language)</th><th>DML (Data Manipulation Language)</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>Creates and modifies the <strong>structure</strong> of the database: databases, tables, fields, keys.</td><td>Queries the data and maintains it: reads, adds, changes and deletes <strong>records</strong>.</td></tr>
+<tr><td>SQL statements</td><td>CREATE DATABASE, CREATE TABLE, ALTER TABLE</td><td>SELECT, INSERT INTO, UPDATE, DELETE FROM</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>SQL (Structured Query Language)</strong> is the industry standard language for both DDL and DML. Other things DDL can create include indexes, views, users, primary and foreign keys and relationships.</p>
+<div class="callout ms"><p>A common question gives four statements and asks you to tick DDL or DML. CREATE TABLE, ALTER TABLE and CREATE DATABASE are DDL. SELECT is DML.</p></div>
+
+<h3 class="sub-title">Reading an SQL statement</h3>
+<p class="explanation">To understand a given statement, take it clause by clause and say in words what each does. SQL keywords are not case sensitive, but they are written in capitals here. Each statement ends with a semicolon.</p>
+<pre class="code" data-lang="sql"><code>SELECT FirstName, LastName
+FROM EMPLOYEE
+WHERE Salary &gt; 17500;</code></pre>
+<p class="explanation">Reading: "From the EMPLOYEE table, choose the records where Salary is over 17500, and show only the first and last name."</p>
+
+<h3 class="sub-title">Data types</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Holds</th><th>Example value</th></tr></thead>
+<tbody>
+<tr><td>CHARACTER (or CHAR(n))</td><td>A single character, or n characters of fixed length</td><td>'M'</td></tr>
+<tr><td>VARCHAR(n)</td><td>Text of variable length, up to n characters</td><td>'Ann Lee'</td></tr>
+<tr><td>BOOLEAN</td><td>TRUE or FALSE</td><td>TRUE</td></tr>
+<tr><td>INTEGER</td><td>A whole number</td><td>42</td></tr>
+<tr><td>REAL</td><td>A number with a decimal part</td><td>10000.50</td></tr>
+<tr><td>DATE</td><td>A date</td><td>'2023-09-09'</td></tr>
+<tr><td>TIME</td><td>A time of day</td><td>'19:30:00'</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Choose the type from the sample data. IDs that may contain letters or leading zeros (such as '0002') are VARCHAR, not INTEGER. Money is REAL. A yes/no field is BOOLEAN. Pick a sensible n for VARCHAR(n).</p></div>
+
+<h3 class="sub-title">CREATE DATABASE</h3>
+<pre class="code" data-lang="sql"><code>CREATE DATABASE SHOP;</code></pre>
+<p class="explanation">This makes a new, empty database called SHOP. Tables are then added to it.</p>
+
+<h3 class="sub-title">CREATE TABLE, with keys</h3>
+<p class="explanation">List the fields in brackets, separated by commas. Each field has a name and a data type. Put the primary key and foreign keys at the end.</p>
+<pre class="code" data-lang="sql"><code>CREATE TABLE SHOW (
+    ShowID INTEGER,
+    Title VARCHAR(40),
+    Rating CHAR(2),
+    PRIMARY KEY (ShowID)
+);
+
+CREATE TABLE PERFORMANCE (
+    PerformanceID INTEGER,
+    ShowID INTEGER,
+    PerfDate DATE,
+    PerfTime TIME,
+    PRIMARY KEY (PerformanceID),
+    FOREIGN KEY (ShowID) REFERENCES SHOW (ShowID)
+);</code></pre>
+<ul>
+<li><code>PRIMARY KEY (field)</code> marks the primary key. For a composite key list both fields: <code>PRIMARY KEY (StudentID, TestID)</code>.</li>
+<li><code>FOREIGN KEY (field) REFERENCES Table (Field)</code> makes a link to the primary key of another table. Create the referenced table first.</li>
+</ul>
+<div class="callout ms"><p>CREATE TABLE marks: CREATE TABLE with brackets (1); every field with a suitable type and commas (1 to 3); PRIMARY KEY (1); FOREIGN KEY ... REFERENCES (1); semicolon. Leaving out a comma or the brackets costs marks.</p></div>
+
+<h3 class="sub-title">ALTER TABLE</h3>
+<p class="explanation"><code>ALTER TABLE</code> changes the definition of a table that already exists. Here are the changes the syllabus lists.</p>
+<pre class="code" data-lang="sql"><code>-- add a new field
+ALTER TABLE CAMERA_DATA ADD NumberStored INTEGER;
+
+-- add a primary key
+ALTER TABLE APPOINTMENT ADD PRIMARY KEY (AppointmentID);
+
+-- add a foreign key
+ALTER TABLE EXAM_QUESTION
+ADD FOREIGN KEY (ExamID) REFERENCES EXAM (ExamID);</code></pre>
+<p class="explanation">This one adds a field and shows the result.</p>
+<div class="runner" data-lang="sql" data-title="ALTER TABLE adds a field"><pre class="runner-setup">CREATE TABLE STUDENT (StudentID INTEGER PRIMARY KEY, Name TEXT);
+INSERT INTO STUDENT VALUES (1, 'Ann'), (2, 'Raj');</pre><pre>ALTER TABLE STUDENT ADD Telephone VARCHAR(15);
+SELECT * FROM STUDENT;</pre></div>
+<div class="callout warn"><p>The runner uses SQLite, which cannot add a primary or foreign key with ALTER TABLE. The exam does accept the standard forms shown in the listing above.</p></div>
+
+<h3 class="sub-title">SELECT ... FROM ... WHERE</h3>
+<p class="explanation"><code>SELECT</code> chooses the fields to show. <code>FROM</code> names the table. <code>WHERE</code> keeps only records that meet a condition. <code>SELECT *</code> shows all fields.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>In WHERE</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>=  &lt;&gt;  &lt;  &lt;=  &gt;  &gt;=</code></td><td>Compare. <code>&lt;&gt;</code> is "not equal".</td></tr>
+<tr><td><code>AND</code>, <code>OR</code>, <code>NOT</code></td><td>Combine conditions. Use brackets when mixing AND with OR.</td></tr>
+<tr><td><code>BETWEEN a AND b</code></td><td>Within a range, including both ends.</td></tr>
+<tr><td><code>LIKE 'CAN%'</code></td><td>Match a pattern. % stands for any characters.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Text and dates go in quotes ('Leader'). Numbers do not (17500). <code>OR</code> must repeat the field: <code>Language = 'French' OR Language = 'English'</code>. With both AND and OR, use brackets: <code>Role = 'Leader' AND (Language = 'French' OR Language = 'English')</code>.</p></div>
+
+<h3 class="sub-title">ORDER BY</h3>
+<p class="explanation"><code>ORDER BY</code> sorts the results. Add <code>ASC</code> for ascending (the default) or <code>DESC</code> for descending. It comes after WHERE.</p>
+<pre class="code" data-lang="sql"><code>SELECT Time, PetID
+FROM APPOINTMENT
+WHERE StaffID = 'JK1' AND Date = '2021-02-02'
+ORDER BY Time DESC;</code></pre>
+
+<h3 class="sub-title">SUM, COUNT and AVG</h3>
+<p class="explanation">These aggregate functions work on many records and give one value.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Gives</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>SUM(field)</code></td><td>The total of the values</td><td><code>SELECT SUM(Amount) FROM INVOICE WHERE Paid = TRUE;</code></td></tr>
+<tr><td><code>COUNT(field)</code></td><td>How many records</td><td><code>SELECT COUNT(FilmID) FROM FILM_FACT;</code></td></tr>
+<tr><td><code>AVG(field)</code></td><td>The mean of the values</td><td><code>SELECT AVG(Mark) FROM STUDENT_TEST WHERE TestID = 'A7';</code></td></tr>
+</tbody></table></div>
+<p class="explanation">Give the result a title with <code>AS</code>: <code>SELECT SUM(TotalCost) AS TotalUnpaid</code>. Questions often say "with a suitable title".</p>
+<div class="runner" data-lang="sql" data-title="Aggregate functions"><pre class="runner-setup">CREATE TABLE STUDENT_TEST (StudentID INTEGER, TestID TEXT, Mark INTEGER);
+INSERT INTO STUDENT_TEST VALUES (1,'A7',60),(2,'A7',80),(3,'A7',70),(1,'B2',50);</pre><pre>SELECT COUNT(StudentID) AS Students, SUM(Mark) AS TotalMarks, AVG(Mark) AS MeanMark
+FROM STUDENT_TEST
+WHERE TestID = 'A7';</pre></div>
+
+<h3 class="sub-title">GROUP BY</h3>
+<p class="explanation"><code>GROUP BY</code> puts records with the same value of a field into a group, and the aggregate function is worked out for each group. The grouped field is also named in SELECT.</p>
+<pre class="code" data-lang="sql"><code>SELECT PlayerID, COUNT(EventID) AS NumberOfEvents
+FROM EVENT
+GROUP BY PlayerID;</code></pre>
+<p class="explanation">Reading: "For each player, count their events."</p>
+<div class="callout warn"><p>A field in SELECT that is not inside SUM, COUNT or AVG must appear in GROUP BY.</p></div>
+
+<h3 class="sub-title">INNER JOIN (two tables)</h3>
+<p class="explanation">When the data you need is in two tables, join them on the key that links them. <code>INNER JOIN</code> keeps only records that match in both tables. The condition after <code>ON</code> compares the foreign key with the primary key. Write the table name before a field when both tables have it (<code>STAFF.StaffID</code>).</p>
+<pre class="code" data-lang="sql"><code>SELECT SHOW.Title, COUNT(PERFORMANCE.PerformanceID) AS Performances
+FROM SHOW
+INNER JOIN PERFORMANCE ON SHOW.ShowID = PERFORMANCE.ShowID
+GROUP BY SHOW.Title;</code></pre>
+<p class="explanation">The older form is also accepted: list both tables after FROM and put the join condition in WHERE: <code>FROM SHOW, PERFORMANCE WHERE SHOW.ShowID = PERFORMANCE.ShowID</code>.</p>
+<div class="runner" data-lang="sql" data-title="INNER JOIN with GROUP BY"><pre class="runner-setup">CREATE TABLE SHOW (ShowID INTEGER PRIMARY KEY, Title TEXT);
+CREATE TABLE PERFORMANCE (PerformanceID INTEGER PRIMARY KEY, ShowID INTEGER, PerfDate TEXT);
+INSERT INTO SHOW VALUES (1,'Cats'),(2,'Oliver');
+INSERT INTO PERFORMANCE VALUES (1,1,'2024-05-01'),(2,1,'2024-05-02'),(3,2,'2024-05-01');</pre><pre>SELECT SHOW.Title, COUNT(PERFORMANCE.PerformanceID) AS Performances
+FROM SHOW
+INNER JOIN PERFORMANCE ON SHOW.ShowID = PERFORMANCE.ShowID
+GROUP BY SHOW.Title
+ORDER BY SHOW.Title;</pre></div>
+<div class="derive" data-title="Write a query on two tables">
+<div class="step"><p>Tables: CUSTOMER(CustomerID, CustomerName) and ORDERS(OrderID, CustomerID, TotalCost, Paid). Show each customer's name and the total cost of their unpaid orders, titled TotalUnpaid.</p></div>
+<div class="step"><p>Fields wanted: CustomerName and SUM(TotalCost) AS TotalUnpaid. Tables: both, joined on CustomerID.</p></div>
+<div class="step"><p>Condition: Paid = FALSE. Because SUM is used with another field, group by the customer.</p></div>
+<div class="step"><pre class="code" data-lang="sql"><code>SELECT CUSTOMER.CustomerName, SUM(ORDERS.TotalCost) AS TotalUnpaid
+FROM CUSTOMER
+INNER JOIN ORDERS ON CUSTOMER.CustomerID = ORDERS.CustomerID
+WHERE ORDERS.Paid = FALSE
+GROUP BY CUSTOMER.CustomerID, CUSTOMER.CustomerName;</code></pre><p class="why">Marks are for: SELECT with SUM and AS, the join, WHERE Paid, and GROUP BY.</p></div>
+</div>
+
+<h3 class="sub-title">INSERT INTO</h3>
+<p class="explanation"><code>INSERT INTO</code> adds a new record. Give the values in the same order as the fields of the table, in brackets. Text and dates are in quotes.</p>
+<pre class="code" data-lang="sql"><code>INSERT INTO PRODUCT
+VALUES ('P105', 'Desk lamp', 'S22', 40, 12.50);
+
+-- naming the fields is also correct
+INSERT INTO PRODUCT (ProductID, Name, SupplierID, Quantity, Cost)
+VALUES ('P105', 'Desk lamp', 'S22', 40, 12.50);</code></pre>
+
+<h3 class="sub-title">UPDATE</h3>
+<p class="explanation"><code>UPDATE</code> changes values in existing records. <code>SET</code> gives the new values. <code>WHERE</code> chooses which records change.</p>
+<pre class="code" data-lang="sql"><code>UPDATE CHARACTER
+SET Level = 3, Money = 10000.00
+WHERE CharacterID = '0002';</code></pre>
+
+<h3 class="sub-title">DELETE FROM</h3>
+<p class="explanation"><code>DELETE FROM</code> removes records that meet the condition.</p>
+<pre class="code" data-lang="sql"><code>DELETE FROM EVENT
+WHERE PlayerID = 'P07';</code></pre>
+<div class="callout warn"><p>Leave out WHERE in UPDATE or DELETE FROM and every record is changed or removed. Always check the WHERE.</p></div>
+<div class="runner" data-lang="sql" data-title="INSERT, UPDATE and DELETE"><pre class="runner-setup">CREATE TABLE CAR (RegistrationNumber TEXT PRIMARY KEY, ShopID INTEGER, Price REAL);
+INSERT INTO CAR VALUES ('AB12CDE', 1, 9000.00), ('XY99ZZZ', 2, 12000.00);</pre><pre>INSERT INTO CAR VALUES ('LM55NOP', 1, 7500.00);
+UPDATE CAR SET Price = 8000.00 WHERE RegistrationNumber = 'AB12CDE';
+DELETE FROM CAR WHERE ShopID = 2;
+SELECT * FROM CAR;</pre></div>
+
+<div class="callout ms"><p>SQL marks are given by clause: 1 for each correct SELECT part, FROM with the join, WHERE condition, GROUP BY or ORDER BY. For "correct the errors" questions the usual faults are SUM used instead of COUNT, missing table names on joined fields, OR instead of AND, and missing quotes around text.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which statement is DDL?</p><div class="mcq-options"><button data-why="SELECT reads data, so it is DML.">SELECT Name FROM STAFF;</button><button data-correct>ALTER TABLE STAFF ADD Phone VARCHAR(15);</button><button data-why="UPDATE changes records, so it is DML.">UPDATE STAFF SET Name = 'Sam' WHERE StaffID = 1;</button><button data-why="DELETE FROM removes records, so it is DML.">DELETE FROM STAFF WHERE StaffID = 1;</button></div><p class="mcq-why">DDL changes the structure of the database. ALTER TABLE changes a table's structure.</p></div>
+<div class="mcq"><p class="mcq-q">Which query gives the number of events for each player?</p><div class="mcq-options"><button data-why="Without GROUP BY this gives one count for all events.">SELECT PlayerID, COUNT(EventID) FROM EVENT;</button><button data-why="SUM adds values; it does not count records.">SELECT PlayerID, SUM(EventID) FROM EVENT GROUP BY PlayerID;</button><button data-correct>SELECT PlayerID, COUNT(EventID) FROM EVENT GROUP BY PlayerID;</button><button data-why="ORDER BY sorts the output. It does not make groups.">SELECT PlayerID, COUNT(EventID) FROM EVENT ORDER BY PlayerID;</button></div><p class="mcq-why">COUNT with GROUP BY gives one count per player.</p></div>
+<div class="mcq"><p class="mcq-q">Which WHERE clause finds leaders who speak French or English?</p><div class="mcq-options"><button data-why="AND binds before OR, so this finds French-speaking leaders and any English speaker.">WHERE Role = 'Leader' AND Language = 'French' OR Language = 'English'</button><button data-why="One field holds one value per record, so it cannot equal both 'French' and 'English'. This returns nothing.">WHERE Role = 'Leader' AND Language = 'French' AND Language = 'English'</button><button data-correct>WHERE Role = 'Leader' AND (Language = 'French' OR Language = 'English')</button><button data-why="OR here means any leader or any speaker of either language.">WHERE Role = 'Leader' OR Language = 'French' OR Language = 'English'</button></div><p class="mcq-why">The brackets make the OR happen first.</p></div>
+<div class="mcq"><p class="mcq-q">What does this do? <code>UPDATE ITEM SET Price = 5.00 WHERE ItemID = 'A1';</code></p><div class="mcq-options"><button data-why="Adding a record uses INSERT INTO.">Adds a new item A1</button><button data-why="Removing records uses DELETE FROM.">Deletes item A1</button><button data-why="Changing a field definition is ALTER TABLE.">Adds a Price field to the table</button><button data-correct>Sets the price of item A1 to 5.00</button></div><p class="mcq-why">UPDATE changes values in the records chosen by WHERE.</p></div>
+<div class="mcq"><p class="mcq-q">In CREATE TABLE, which clause links BOOKING.CustomerID to the CUSTOMER table?</p><div class="mcq-options"><button data-why="This marks a primary key, not a link.">PRIMARY KEY (CustomerID)</button><button data-correct>FOREIGN KEY (CustomerID) REFERENCES CUSTOMER (CustomerID)</button><button data-why="This is a query clause, not part of a table definition.">INNER JOIN CUSTOMER</button><button data-why="GROUP BY belongs in queries.">GROUP BY CustomerID</button></div><p class="mcq-why">A foreign key names the field and the primary key it references.</p></div>
+</div>
+</main>
+</body>
+</html>

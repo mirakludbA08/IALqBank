@@ -15,8 +15,10 @@
     chemistry: { label: 'Chemistry', notes: 'notes/chemistry/', bank: true },
     biology: { label: 'Biology', notes: 'notes/biology/', bank: true },
     maths: { label: 'Maths', bank: true },
-    // IT: a question bank and past papers only, no study report.
-    it: { label: 'IT', bank: true, report: false, drive: false }
+    // IT: notes, a question bank and past papers, no study report.
+    it: { label: 'IT', notes: 'notes/it/', bank: true, report: false, drive: false },
+    // Computer Science: Cambridge (CAIE 9618 and 9608) papers, in the extra bank like IT's.
+    cs: { label: 'Computer Science', notes: 'notes/cs/', bank: true, report: false, drive: false, board: 'Cambridge International AS & A Level' }
   };
   const RELEASES = 'https://ialprep.com/paper-pdf/';   // functions/paper-pdf (the PDFs are in Cloudflare R2)
   const SESSIONS = { Jan: 'January', Jun: 'May/June', Oct: 'October' };
@@ -63,8 +65,8 @@
   // The page's title, description and address for search engines; years ("2019 to 2026") once the list is in.
   function describe(years) {
     const s = SUBJECTS[subject];
-    seo(s.label + ' past papers · Edexcel IAL · IAL Prep',
-      'Every Edexcel IAL ' + s.label + ' past paper and mark scheme' + (years ? ', ' + years : '') + ', to download free.',
+    seo(s.label + ' past papers · ' + (s.board ? 'Cambridge' : 'Edexcel IAL') + ' · IAL Prep',
+      'Every ' + (s.board || 'Edexcel IAL') + ' ' + s.label + ' past paper and mark scheme' + (years ? ', ' + years : '') + ', to download free.',
       'papers?s=' + subject);
   }
 
@@ -98,7 +100,11 @@
   const url = (file) => {
     // A list with "base" (IT: tools/papers/stage-it-papers.py) keeps its files at that address, in
     // the extra bank, not behind /paper-pdf/.
-    if (data.base) return data.base + encodeURIComponent(file.file);
+    // (A local preview, tools/serve.py, has the extra bank's folder at /_xbank/.)
+    if (data.base) {
+      const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+      return (local ? data.base.replace('https://ialprep-bank.pages.dev/', '/_xbank/') : data.base) + encodeURIComponent(file.file);
+    }
     const id = drive[data.tag + '/' + file.file];
     return id ? 'https://drive.google.com/file/d/' + id + '/view' : VIEW + data.tag + '/' + encodeURIComponent(file.file);
   };

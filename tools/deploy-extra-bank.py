@@ -47,7 +47,7 @@ import sys
 SITE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 EXTRA = os.path.abspath(os.environ.get("IALQ_EXTRA") or os.path.join(os.path.dirname(SITE), "ialprep-bank"))
 PROJECT = os.environ.get("IALQ_EXTRA_PROJECT", "ialprep-bank")
-SUBJECTS = ("physics", "chemistry", "biology", "maths", "it")
+SUBJECTS = ("physics", "chemistry", "biology", "maths", "it", "cs")
 FILE_LIMIT = 20000
 SIZE_LIMIT = 25 * 1024 * 1024
 

@@ -14,7 +14,7 @@ import subprocess
 SITE = 'https://ialprep.com/'
 SUBJECTS = ['physics', 'chemistry', 'biology', 'maths']
 # Subjects with a question bank and past papers only: no study report, unit pages or notes.
-BANK_ONLY = ['it']
+BANK_ONLY = ['it', 'cs']
 
 
 def changed(path):

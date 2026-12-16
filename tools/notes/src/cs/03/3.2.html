@@ -1,0 +1,210 @@
+<h2 class="section-title" id="sp-3-2"><span class="spec-badge"><small>Spec</small>3.2</span>Logic gates and logic circuits</h2>
+
+<div class="callout spec"><ul>
+<li>Draw and recognise the symbols for NOT, AND, OR, NAND, NOR and XOR gates.</li>
+<li>Define what each gate does, and write its truth table. All gates except NOT have two inputs.</li>
+<li>Construct a logic circuit from a problem statement, a logic expression or a truth table.</li>
+<li>Construct a truth table from a problem statement, a logic circuit or a logic expression.</li>
+<li>Construct a logic expression from a problem statement, a logic circuit or a truth table.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A logic gate takes one or two binary inputs (0 or 1) and gives one output.</li>
+<li>AND: 1 only if both inputs are 1. OR: 1 if at least one input is 1. XOR: 1 if the inputs differ.</li>
+<li>NAND, NOR and NOT give the opposite of AND, OR and a plain wire.</li>
+<li>A truth table for n inputs has 2<sup>n</sup> rows. List the inputs in binary counting order.</li>
+<li>For a circuit, work from the inputs to the output, one gate at a time, with a working column for each gate.</li>
+</ul>
+
+<h3 class="sub-title">Gate symbols</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="Symbols of the NOT, AND, OR, NAND, NOR and XOR logic gates">
+<g transform="translate(40,10)">
+<line class="dg-line" x1="0" y1="40" x2="20" y2="40"/>
+<polygon class="dg-box" points="20,10 70,40 20,70"/>
+<circle class="dg-box" cx="75" cy="40" r="5"/>
+<line class="dg-line" x1="80" y1="40" x2="110" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">NOT</text>
+</g>
+<g transform="translate(280,10)">
+<line class="dg-line" x1="0" y1="25" x2="20" y2="25"/><line class="dg-line" x1="0" y1="55" x2="20" y2="55"/>
+<path class="dg-box" d="M20,10 H50 A30,30 0 0 1 50,70 H20 Z"/>
+<line class="dg-line" x1="80" y1="40" x2="110" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">AND</text>
+</g>
+<g transform="translate(520,10)">
+<line class="dg-line" x1="0" y1="25" x2="26" y2="25"/><line class="dg-line" x1="0" y1="55" x2="26" y2="55"/>
+<path class="dg-box" d="M20,10 Q50,10 85,40 Q50,70 20,70 Q35,40 20,10 Z"/>
+<line class="dg-line" x1="85" y1="40" x2="115" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">OR</text>
+</g>
+<g transform="translate(40,150)">
+<line class="dg-line" x1="0" y1="25" x2="20" y2="25"/><line class="dg-line" x1="0" y1="55" x2="20" y2="55"/>
+<path class="dg-box" d="M20,10 H50 A30,30 0 0 1 50,70 H20 Z"/>
+<circle class="dg-box" cx="85" cy="40" r="5"/>
+<line class="dg-line" x1="90" y1="40" x2="120" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">NAND</text>
+</g>
+<g transform="translate(280,150)">
+<line class="dg-line" x1="0" y1="25" x2="26" y2="25"/><line class="dg-line" x1="0" y1="55" x2="26" y2="55"/>
+<path class="dg-box" d="M20,10 Q50,10 85,40 Q50,70 20,70 Q35,40 20,10 Z"/>
+<circle class="dg-box" cx="90" cy="40" r="5"/>
+<line class="dg-line" x1="95" y1="40" x2="125" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">NOR</text>
+</g>
+<g transform="translate(520,150)">
+<line class="dg-line" x1="0" y1="25" x2="18" y2="25"/><line class="dg-line" x1="0" y1="55" x2="18" y2="55"/>
+<path class="dg-line" d="M12,10 Q27,40 12,70"/>
+<path class="dg-box" d="M20,10 Q50,10 85,40 Q50,70 20,70 Q35,40 20,10 Z"/>
+<line class="dg-line" x1="85" y1="40" x2="115" y2="40"/>
+<text class="dg-bold" x="55" y="100" text-anchor="middle">XOR</text>
+</g>
+</svg>
+<figcaption>The six gate symbols. A small circle on the output means "invert" (NOT, NAND, NOR). XOR is an OR with an extra curved line at the inputs.</figcaption></figure>
+
+<h3 class="sub-title">What each gate does</h3>
+<p>A <strong>logic gate</strong> is a circuit that takes binary inputs and gives one binary output, following a fixed rule. 1 means true or on, 0 means false or off.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Gate</th><th>Function</th></tr></thead>
+<tbody>
+<tr><td>NOT (one input)</td><td>Output is the opposite of the input.</td></tr>
+<tr><td>AND</td><td>Output is 1 only when both inputs are 1.</td></tr>
+<tr><td>OR</td><td>Output is 1 when at least one input is 1 (0 only when both are 0).</td></tr>
+<tr><td>NAND</td><td>Output is 0 only when both inputs are 1. It is AND followed by NOT.</td></tr>
+<tr><td>NOR</td><td>Output is 1 only when both inputs are 0. It is OR followed by NOT.</td></tr>
+<tr><td>XOR (EOR)</td><td>Output is 1 only when the two inputs are different (0 when they are the same).</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Truth tables for the gates</h3>
+<p>A <strong>truth table</strong> lists every possible combination of inputs and the output for each.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>NOT A</th></tr></thead>
+<tbody><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the operation of NAND, NOR, XOR, OR" earns one mark each: NAND output 0 only when both inputs are 1; NOR output 1 only when both inputs are 0; XOR output 1 when the inputs differ; OR output 0 only when both inputs are 0. A mark scheme may also ask you to give the inputs that make a gate output 1, such as AND: 1,1 and NOR: 0,0.</p></div>
+<div class="callout tip"><p>To remember: AND needs all inputs 1. OR needs any input 1. The N in NAND and NOR means the answer is flipped. XOR means "one or the other, but not both".</p></div>
+<div class="cs-widget" data-widget="logic"></div>
+
+<h3 class="sub-title">Writing logic expressions</h3>
+<p>A <strong>logic expression</strong> describes a circuit in words. Write the gate names in capitals and use brackets so the order is clear: <code>X = (A XOR B) AND NOT C</code>. Evaluate brackets first. NOT binds to the item that follows it: <code>NOT C</code> only changes C, while <code>NOT (A AND B)</code> changes the whole bracket.</p>
+
+<h3 class="sub-title">Constructing a truth table</h3>
+<p><strong>From a logic expression or a circuit</strong>, follow these steps.</p>
+<ol>
+<li>Count the inputs, n. The table has 2<sup>n</sup> rows (8 for three inputs, 16 for four).</li>
+<li>List the input combinations in binary counting order: 000, 001, 010, and so on.</li>
+<li>Add a working column for each gate or bracket, working from the inputs towards the output.</li>
+<li>The last column is the output.</li>
+</ol>
+<div class="derive" data-title="Truth table for X = (A XOR B) AND NOT C">
+<div class="step"><p>There are three inputs, so 8 rows. Make working columns P = A XOR B and Q = NOT C. Then X = P AND Q.</p></div>
+<div class="step"><p>Fill P. XOR is 1 when A and B differ. P for rows 000 to 111: 0, 0, 1, 1, 1, 1, 0, 0.</p></div>
+<div class="step"><p>Fill Q. It is the opposite of C: 1, 0, 1, 0, 1, 0, 1, 0.</p></div>
+<div class="step"><p>X = P AND Q: 0, 0, 1, 0, 1, 0, 0, 0.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>P</th><th>Q</th><th>X</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p class="why">Check: X is 1 only when A and B differ and C is 0. Rows 010 and 100 do that.</p></div>
+</div>
+<p><strong>From a problem statement</strong>: first turn the words into an expression (see below), then build the table in the same way. Words and the gates they suggest: "and", "both" mean AND; "or", "either" mean OR; "not", "is off" mean NOT; "one or the other but not both" means XOR.</p>
+<div class="callout ms"><p>Truth-table questions give working columns and are marked in blocks: one mark for correct working columns, then one mark for the first four rows of the output and one for the second four rows. A wrong working column can cost marks even if the final column is right, so fill the working space carefully.</p></div>
+<div class="callout warn"><p>Keep the rows in the same order as the question (usually 000 to 111). Do not skip the working columns, as one slip in a bracket spoils the whole output column.</p></div>
+
+<h3 class="sub-title">Constructing a logic expression</h3>
+<h4>From a logic circuit</h4>
+<p>Start at the inputs. Write the expression for each gate. Use that as the input for the next gate. The final gate gives the whole expression.</p>
+<div class="derive" data-title="Expression from a circuit">
+<div class="step"><p>A circuit has an AND gate with inputs A and B, and a NOT gate with input C. A XOR gate takes the outputs of these two. A NOR gate then takes the XOR output and input B. Find X.</p></div>
+<div class="step"><p>First gates: <code>A AND B</code> and <code>NOT C</code>.</p></div>
+<div class="step"><p>XOR joins them: <code>(A AND B) XOR (NOT C)</code>.</p></div>
+<div class="step"><p>NOR joins that with B: <code>X = ((A AND B) XOR (NOT C)) NOR B</code>.</p><p class="why">Work left to right, innermost brackets first, and give every gate its own bracket.</p></div>
+</div>
+<h4>From a truth table</h4>
+<p>One reliable method (sum of products):</p>
+<ol>
+<li>Pick each row where the output is 1.</li>
+<li>For each such row, write an AND of all the inputs, using NOT on any input that is 0 in that row.</li>
+<li>Join the row terms with OR.</li>
+<li>Simplify if you can.</li>
+</ol>
+<div class="derive" data-title="Expression from a truth table">
+<div class="step"><p>The output X is 1 for the rows A B C = 0 0 1 and 1 0 1, and 0 for all others. Find the expression.</p></div>
+<div class="step"><p>Row 001: <code>NOT A AND NOT B AND C</code>. Row 101: <code>A AND NOT B AND C</code>.</p></div>
+<div class="step"><p>Join them: <code>(NOT A AND NOT B AND C) OR (A AND NOT B AND C)</code>.</p></div>
+<div class="step"><p>Both terms contain <code>NOT B AND C</code>, and A takes both values, so A does not matter. <code>X = NOT B AND C</code>.</p><p class="why">Check with the table: X is 1 when B is 0 and C is 1, whatever A is. That matches rows 001 and 101.</p></div>
+</div>
+<p>Small tables often match one gate directly. If the output is 1 only for inputs 01 and 10, it is XOR. If it is the opposite of an AND table, it is NAND. A table in which the output is always the opposite of B is just <code>NOT B</code>.</p>
+<h4>From a problem statement</h4>
+<p>Give each condition a letter, translate each phrase to a gate, then join them.</p>
+<div class="derive" data-title="Expression from a problem statement">
+<div class="step"><p>A safe opens (X = 1) when the key switch K is on, and either the code C is correct or the override O is on.</p></div>
+<div class="step"><p>"Either the code is correct or the override is on" is <code>C OR O</code>.</p></div>
+<div class="step"><p>"The key is on, and ..." joins with AND: <code>X = K AND (C OR O)</code>.</p><p class="why">The brackets matter. Without them it would mean (K AND C) OR O, where the override alone opens the safe.</p></div>
+</div>
+
+<h3 class="sub-title">Constructing a logic circuit</h3>
+<p>Draw from a problem statement, a logic expression or a truth table. For a statement or truth table, first write the expression, then draw it.</p>
+<ol>
+<li>Put the inputs down the left side, with the output on the right.</li>
+<li>Find the gate that is applied last (the outermost one). That gate gives the output.</li>
+<li>Its inputs are the sub-expressions. Draw the gates for those, and repeat until you reach plain inputs.</li>
+<li>Use only the gates the expression uses. Do not add extra gates.</li>
+<li>Check by tracing the expression back through the circuit.</li>
+</ol>
+<div class="derive" data-title="Circuit for X = NOT ((A AND B) OR (C AND D))">
+<div class="step"><p>The last operation is NOT, so the output comes from a NOT gate.</p></div>
+<div class="step"><p>Its input is an OR of two terms: <code>(A AND B)</code> and <code>(C AND D)</code>.</p></div>
+<div class="step"><p>So draw two AND gates (A, B into the first; C, D into the second). Feed both outputs into an OR gate. Feed the OR output into a NOT gate. The NOT output is X.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="Circuit: two AND gates feeding an OR gate feeding a NOT gate">
+<defs><marker id="arr-3-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-text" x="30" y="45" text-anchor="middle">A</text><text class="dg-text" x="30" y="85" text-anchor="middle">B</text>
+<text class="dg-text" x="30" y="135" text-anchor="middle">C</text><text class="dg-text" x="30" y="175" text-anchor="middle">D</text>
+<line class="dg-line" x1="45" y1="40" x2="130" y2="40"/><line class="dg-line" x1="45" y1="80" x2="130" y2="80"/>
+<line class="dg-line" x1="45" y1="130" x2="130" y2="130"/><line class="dg-line" x1="45" y1="170" x2="130" y2="170"/>
+<rect class="dg-fill" x="130" y="25" width="90" height="70"/><text class="dg-bold" x="175" y="66" text-anchor="middle">AND</text>
+<rect class="dg-fill" x="130" y="115" width="90" height="70"/><text class="dg-bold" x="175" y="156" text-anchor="middle">AND</text>
+<polyline class="dg-line" points="220,60 300,60 300,80 340,80"/>
+<polyline class="dg-line" points="220,150 300,150 300,120 340,120"/>
+<rect class="dg-fill" x="340" y="65" width="90" height="70"/><text class="dg-bold" x="385" y="106" text-anchor="middle">OR</text>
+<line class="dg-line" x1="430" y1="100" x2="500" y2="100"/>
+<rect class="dg-fill" x="500" y="75" width="90" height="50"/><text class="dg-bold" x="545" y="106" text-anchor="middle">NOT</text>
+<line class="dg-line" x1="590" y1="100" x2="660" y2="100" marker-end="url(#arr-3-2-a)"/>
+<text class="dg-text" x="685" y="105" text-anchor="middle">X</text>
+</svg>
+<figcaption>Boxes are used here for the gates; in the exam, draw the standard symbols.</figcaption></figure>
+<p class="why">Mark scheme: one mark for both AND gates with the right inputs, one for the OR and NOT gates, with no extra gates.</p></div>
+</div>
+<p><strong>From a truth table</strong>: write the expression (sum of products, simplified), then draw it as above. <strong>From a problem statement</strong>: translate the sentence to an expression first, for example "X is 1 when T is on and W is not, and either R or M is off" gives <code>X = (T AND NOT W) AND (NOT R OR NOT M)</code>, which needs a NOT on W, a NOT on R, a NOT on M, an OR, and two ANDs.</p>
+<div class="callout tip"><p>A circuit that uses only NAND or only NOR gates is also possible, but the exam asks for the six gates above. Draw clear symbols, mark every input, and label the output.</p></div>
+<div class="callout warn"><p>Common mistakes: forgetting a NOT on an input; drawing XOR as OR; putting NAND where NOT (A AND B) is needed in a different place; writing a bracket for the NOT of a whole expression only around part of it.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">For which inputs does a NOR gate give output 1?</p><div class="mcq-options"><button data-why="That is an AND gate input pair. NOR gives 0 here.">Both inputs 1</button><button data-why="NOR gives 0 if at least one input is 1.">The inputs are different</button><button data-correct>Both inputs 0</button><button data-why="NOR gives 0 if at least one input is 1.">At least one input 1</button></div><p class="mcq-why">NOR is OR followed by NOT. OR is 0 only when both inputs are 0, so NOR is 1 only then.</p></div>
+<div class="mcq"><p class="mcq-q">How many rows does the truth table for a circuit with four inputs have?</p><div class="mcq-options"><button data-why="That is 2 to the power 3, for three inputs.">8</button><button data-why="That would be 4 x 2. Rows double with each input.">8 or 12</button><button data-correct>16</button><button data-why="That is 4 squared times 2. The number of rows is 2 to the power of the number of inputs.">32</button></div><p class="mcq-why">With n inputs there are 2<sup>n</sup> rows, so 2<sup>4</sup> = 16.</p></div>
+<div class="mcq"><p class="mcq-q">What is the output of X = (A XOR B) AND NOT C when A = 1, B = 0 and C = 0?</p><div class="mcq-options"><button data-why="A XOR B is 1, and NOT C is 1, so the AND is 1.">0</button><button data-why="A XOR B is 1 and NOT C is 1.">Cannot be found</button><button data-correct>1</button><button data-why="A truth table output is only 0 or 1.">2</button></div><p class="mcq-why">A XOR B = 1 (they differ). NOT C = 1. 1 AND 1 = 1.</p></div>
+<div class="mcq"><p class="mcq-q">The output of a gate is 1 only when its two inputs are different. Which gate is it?</p><div class="mcq-options"><button data-why="OR is also 1 when both inputs are 1.">OR</button><button data-why="NAND is 1 when both inputs are 0.">NAND</button><button data-why="NOR is 1 when both inputs are 0.">NOR</button><button data-correct>XOR</button></div><p class="mcq-why">XOR gives 1 for 01 and 10 only.</p></div>
+<div class="mcq"><p class="mcq-q">A truth table has output 1 only for the row A = 1, B = 1. The simplest expression is:</p><div class="mcq-options"><button data-why="OR is 1 for three of the four rows.">A OR B</button><button data-correct>A AND B</button><button data-why="NAND is 0 only for A = 1, B = 1.">A NAND B</button><button data-why="XOR is 0 when both inputs are 1.">A XOR B</button></div><p class="mcq-why">AND is 1 only when both inputs are 1.</p></div>
+
+<!-- coverage: "use the logic gate symbols NOT, AND, OR, NAND, NOR, XOR" -> Gate symbols (h3, diagram) -->
+<!-- coverage: "understand and define the functions of the gates; all except NOT have two inputs" -> What each gate does (h3) -->
+<!-- coverage: "construct the truth table for each gate" -> Truth tables for the gates (h3) + logic widget -->
+<!-- coverage: "construct a logic circuit from problem statement, expression, truth table" -> Constructing a logic circuit (h3) -->
+<!-- coverage: "construct a truth table from problem statement, circuit, expression" -> Constructing a truth table (h3) -->
+<!-- coverage: "construct a logic expression from problem statement, circuit, truth table" -> Constructing a logic expression (h3, three h4) -->

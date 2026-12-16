@@ -27,8 +27,16 @@ SUBJECTS = {
     "chemistry": {"root": r"D:\IALqBank_D\Chem", "code": "WCH"},
     "biology": {"root": r"D:\IALqBank_D\Bio\Biology", "code": "WBI"},
     "maths": {"root": r"D:\IALqBank_D\Maths\Math", "code": "W(?:MA|ME|ST|FM|DM)"},
+    # IT papers are only ever read from the release staging folders (--release).
+    "it": {"root": r"D:\IALqBank_D\IT", "code": "WIT"},
+    # Cambridge (CAIE) Computer Science, syllabuses 9608 and 9618: staged papers only (--release).
+    "cs": {"root": r"D:\IALqBank_D\CS", "code": "CS"},
 }
-BANK = r"D:\IAL-drive-papers\bank"
+# Cambridge papers are laid out differently from Pearson's: see split_questions_caie. Set by main().
+CAIE = False
+CAIE_NOISE = re.compile(r"^\u00a9 UCLES|^\d{4}/\d{2}/[A-Z]/[A-Z]/\d{2}|^\[Turn over|^PMT$|^\d{1,2}$|^BLANK PAGE|^DO NOT WRITE IN THIS")
+# IALQ_BANK and IALQ_RELEASE name the working folders on a computer without the D: drive layout.
+BANK = os.environ.get("IALQ_BANK") or r"D:\IAL-drive-papers\bank"
 DPI = 110
 XH = "{http://www.w3.org/1999/xhtml}"
 
@@ -107,7 +115,7 @@ def inventory(subject):
     return out
 
 
-RELEASE = r"D:\IALqBank_D\_release"
+RELEASE = os.environ.get("IALQ_RELEASE") or r"D:\IALqBank_D\_release"
 
 
 def release_inventory(subject, min_year=2025):
@@ -118,6 +126,9 @@ def release_inventory(subject, min_year=2025):
     d = os.path.join(RELEASE, subject)
     for fn in sorted(os.listdir(d)):
         m = re.match(r"^(W[A-Z]{2}\d{2})(A?)_([A-Za-z]+)(\d{4})_QP\.pdf$", fn)
+        if not m:
+            # a Cambridge paper: CS9618_12_Jun2023 (syllabus, component, session)
+            m = re.match(r"^(CS\d{4}_\d{2})()_([A-Za-z]+)(\d{4})_QP\.pdf$", fn)
         if not m or int(m.group(4)) < min_year:
             continue
         unit, var, month, year = m.group(1), m.group(2), m.group(3), m.group(4)
@@ -132,12 +143,63 @@ def run(cmd):
     return subprocess.run(cmd, capture_output=True, check=False)
 
 
+# What the splitter looks for, as a scan read by OCR gives it (the words run together).
+OCR_FIXES = [
+    (re.compile(r"\(?\s*Total\s*for\s*Question\s*(\d+)\s*[=:]\s*(\d+)\s*marks?\s*\)?", re.I), r"(Total for Question \1 = \2 marks)"),
+    (re.compile(r"TOTAL\s*FOR\s*PAPER\s*[=:]\s*(\d+)\s*MARKS", re.I), r"TOTAL FOR PAPER = \1 MARKS"),
+    (re.compile(r"Answer\s*ALL\s*questions"), "Answer ALL questions"),
+    (re.compile(r"DO\s*NOT\s*WRITE\s*IN\s*THIS\s*AREA", re.I), "DO NOT WRITE IN THIS AREA"),
+    (re.compile(r"^(DO|AREA|DOI|NOT\s*WRITE\s*IN\s*THIS\s*AREA)$", re.I), "DO NOT WRITE IN THIS AREA"),
+    (re.compile(r"^Turn\s*over$", re.I), "Turn over"),
+    (re.compile(r"^BLANK\s*PAGE$", re.I), "BLANK PAGE"),
+    (re.compile(r"^Question\s*(\d+)\s*continued", re.I), r"Question \1 continued"),
+    (re.compile(r"^(\d{1,2})?\s*(\*?\([a-z]{1,4}\))\s*(\([ivx]{1,4}\))?\s*"),
+     lambda m: " ".join(g for g in m.groups() if g) + " "),
+]
+_OCR = []
+
+
+def bbox_pages_ocr(pdf, dpi=150):
+    """The text lines of a scanned paper (a PDF of pictures, with no text of its own), read with
+    RapidOCR (pip install rapidocr-onnxruntime). The words of a line come back run together, which
+    is enough to find the questions and parts; OCR_FIXES puts back the spaces the splitter needs."""
+    import numpy as np
+    import pymupdf
+    from rapidocr_onnxruntime import RapidOCR
+    if not _OCR:
+        _OCR.append(RapidOCR())
+    k = 72.0 / dpi
+    pages = []
+    with pymupdf.open(pdf) as doc:
+        for pg in doc:
+            pix = pg.get_pixmap(dpi=dpi)
+            img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)[:, :, :3]
+            res, _ = _OCR[0](img)
+            lines = []
+            for box, text, _score in res or []:
+                # the OCR sometimes gives a bracket as its full-width form: "(d\uff09"
+                text = text.strip().replace("\uff08", "(").replace("\uff09", ")")
+                for pat, rep in OCR_FIXES:
+                    text = pat.sub(rep, text)
+                words = text.split()
+                if not words:
+                    continue
+                xs = [p[0] * k for p in box]
+                ys = [p[1] * k for p in box]
+                lines.append({"x0": min(xs), "y0": min(ys), "x1": max(xs), "y1": max(ys), "words": words, "text": " ".join(words)})
+            lines.sort(key=lambda l: (round(l["y0"] / 3), l["x0"]))
+            pages.append({"w": pg.rect.width, "h": pg.rect.height, "lines": lines})
+    return pages
+
+
 def bbox_pages_fitz(pdf):
     """The text lines of every page, read with PyMuPDF (no outside program, nothing written to
-    disk). Used when pdftotext cannot run (PP_FITZ=1, or it failed)."""
+    disk). Used when pdftotext cannot run (PP_FITZ=1, or it failed). A scan is read by OCR."""
     import pymupdf
     pages = []
     with pymupdf.open(pdf) as doc:
+        if sum(len(pg.get_text()) for pg in doc) < 20 * len(doc):
+            return bbox_pages_ocr(pdf)
         for pg in doc:
             lines = []
             for b in pg.get_text("dict")["blocks"]:
@@ -148,9 +210,16 @@ def bbox_pages_fitz(pdf):
                     if not words:
                         continue
                     x0, y0, x1, y1 = ln["bbox"]
-                    lines.append({"x0": x0, "y0": y0, "x1": x1, "y1": y1, "words": words, "text": " ".join(words)})
+                    first = next((sp for sp in ln["spans"] if sp["text"].strip()), ln["spans"][0])
+                    lines.append({"x0": x0, "y0": y0, "x1": x1, "y1": y1, "words": words, "text": " ".join(words),
+                                  "bold": bool(first.get("flags", 0) & 16) or "bold" in first.get("font", "").lower()})
             lines.sort(key=lambda l: (round(l["y0"] / 3), l["x0"]))
             pages.append({"w": pg.rect.width, "h": pg.rect.height, "lines": lines})
+    # A file set in one font throughout (Cambridge's papers from late 2024) says nothing about bold.
+    if not any(l["bold"] for p in pages for l in p["lines"]):
+        for p in pages:
+            for l in p["lines"]:
+                l["bold"] = None
     return pages
 
 
@@ -190,15 +259,24 @@ def bbox_pages_pdftotext(pdf, tmp_xml):
     return pages
 
 
-def part_label(words, x0):
-    """Return the part label if this line starts a part, e.g. '(a)' or '(ii)'."""
+def part_label(words, x0, current=None):
+    """Return the part label if this line starts a part, e.g. '(a)' or '(ii)'.
+
+    Papers from late 2026 and the IT database papers print the question number, and the part's
+    letter again, in front of every label: "2 (a) (ii) Which row ...". With current, the label of
+    the part that is open, such a line gives "ii" (a sub-part of it); a new letter gives the letter."""
     if words and x0 < 140:
-        w = words[0]
-        if w == "*" and len(words) > 1:
-            w = words[1]
+        ws = list(words)
+        if ws[0] == "*" and len(ws) > 1:
+            ws = ws[1:]
+        if re.fullmatch(r"\d{1,2}", ws[0]) and len(ws) > 1 and re.fullmatch(r"\*?\(([a-z]{1,4})\)", ws[1]):
+            ws = ws[1:]
         # a leading asterisk marks the extended-writing (quality of written communication) part
-        m = re.fullmatch(r"\*?\(([a-z]{1,4})\)", w)
+        m = re.fullmatch(r"\*?\(([a-z]{1,4})\)", ws[0])
         if m:
+            m2 = re.fullmatch(r"\*?\(([ivx]{1,4})\)", ws[1]) if len(ws) > 1 else None
+            if m2 and current is not None and m.group(1) == current:
+                return m2.group(1)
             return m.group(1)
     return None
 
@@ -225,14 +303,59 @@ def first_question_line(pages, last_page):
     return None
 
 
+def caie_markers(pages):
+    """Cambridge papers print no "Total for Question" line. A question starts at its number, alone
+    at the left margin ("3", then the text beside it), in bold and in order from 1; it ends at its
+    last marks box, and its marks are the sum of its boxes. A marks box is "[4]" at the right margin,
+    or at the end of a row of dots wherever that row is (a narrow column has them too). The numbers
+    down the side of a listing ("09", "10", not bold) and the cells of an array drawn across the page
+    ("[1] [2] ... [10]") are neither. Returns the end markers split_questions works from, and where
+    Question 1 starts."""
+    starts = []
+    boxes = []
+    for pi, p in enumerate(pages):
+        if pi == 0:
+            continue        # the cover
+        for ln in p["lines"]:
+            txt = ln["text"].strip()
+            m = re.match(r"^([1-9]\d?)(\s|$)", txt)
+            if (m and 46 <= ln["x0"] <= 56 and 45 < ln["y0"] < p["h"] - 60 and ln.get("bold") is not False
+                    and int(m.group(1)) == len(starts) + 1):
+                starts.append((pi, ln["y0"]))
+            b = re.search(r"\.{3,}\s*\[(\d{1,2})\]$", txt)
+            if not b and ln["x1"] > 541:
+                b = re.search(r"(?:^|\s)\[(\d{1,2})\]$", txt)
+            if b and starts:
+                boxes.append((pi, ln["y1"], int(b.group(1))))
+    markers = []
+    for k, st in enumerate(starts):
+        nxt = starts[k + 1] if k + 1 < len(starts) else (len(pages), 0)
+        mine = [b for b in boxes if st <= (b[0], b[1]) < nxt]
+        if mine:
+            end = max((b[0], b[1]) for b in mine)
+        elif k + 1 < len(starts):
+            end = (nxt[0], nxt[1] - 12)
+        else:
+            end = (st[0], pages[st[0]]["h"] - 60)
+        markers.append((end[0], end[1], k + 1, sum(b[2] for b in mine)))
+    return markers, (starts[0][0], starts[0][1] - 2) if starts else None
+
+
 def split_questions(pages):
     """Regions are cut at the 'Total for Question N' markers, which every IAL paper prints."""
     markers = []
     first_start = None
-    for pi, p in enumerate(pages):
+    paper_end = None
+    if CAIE:
+        markers, first_start = caie_markers(pages)
+        pages_scan = []
+    else:
+        pages_scan = pages
+    for pi, p in enumerate(pages_scan):
         for ln in p["lines"]:
             txt = ln["text"].strip()
-            m = re.search(r"Total for Question (\d+)\s*(?:=|is)\s*(\d+)\s*marks?", txt, re.I)
+            # "for" is optional: one 2026 paper prints "(Total Question 1 = 2 marks)".
+            m = re.search(r"Total (?:for )?Question (\d+)\s*(?:=|is)\s*(\d+)\s*marks?", txt, re.I)
             m2 = re.fullmatch(r"\(?\s*Total\s+(\d+)\s+marks?\s*\)?", txt, re.I)
             if m:
                 markers.append((pi, ln["y1"], int(m.group(1)), int(m.group(2))))
@@ -241,6 +364,11 @@ def split_questions(pages):
                 markers.append((pi, ln["y1"], None, int(m2.group(1))))
             elif first_start is None and re.search(r"Answer ALL questions|^SECTION A", txt):
                 first_start = (pi, ln["y1"])
+            elif paper_end is None and markers and re.match(r"TOTAL FOR PAPER\s*(=|is|:)", txt, re.I):
+                paper_end = (pi, ln["y1"])
+    # What follows "TOTAL FOR PAPER" is not the paper: the answer book's copy of the questions.
+    if paper_end:
+        markers = [m for m in markers if (m[0], m[1]) <= paper_end]
     if not markers:
         return []
     markers.sort(key=lambda t: (t[0], t[1]))
@@ -248,6 +376,12 @@ def split_questions(pages):
     # starts at its number, which can be a page or more before its Total line.
     if first_start is None or first_start > (markers[0][0], markers[0][1]):
         first_start = first_question_line(pages, markers[0][0]) or first_start
+    else:
+        # Question 1's own number line, when it is found under the instructions: the picture then
+        # starts at the question, not at "Answer ALL questions ... put a cross in the box".
+        num = first_question_line(pages, markers[0][0])
+        if num and first_start <= num < (markers[0][0], markers[0][1]):
+            first_start = num
     # a duplicated or out-of-order number (e.g. "19" read as "1") continues the sequence instead
     fixed = []
     last = 0
@@ -269,10 +403,10 @@ def split_questions(pages):
                 if pos <= prev or pos > end:
                     continue
                 txt = ln["text"].strip()
-                if NOISE.search(txt) or not txt:
+                if (CAIE_NOISE if CAIE else NOISE).search(txt) or not txt:
                     continue
                 q["lines"].append((pi, ln["y0"], txt))
-                lab = part_label(ln["words"], ln["x0"])
+                lab = part_label(ln["words"], ln["x0"], q["parts"][-1]["label"] if q["parts"] else None)
                 if not lab and marks > 3 and next_letter < 26 and ln["x0"] < 140 and len(ln["words"]) > 1:
                     w0 = ln["words"][0]
                     if len(w0) == 1 and "A" <= w0 <= "Z" and chr(ord(w0) + 29) == LETTERS[next_letter] and is_garbled(" ".join(ln["words"][1:])):
@@ -324,6 +458,9 @@ def strips_for_range(a, b, pages, imgs):
         im = Image.open(imgs[pi])
         ph = pages[pi]["h"]
         top, bottom = 30, ph - 38
+        if CAIE:
+            # under the page number at the head, above the copyright and paper code at the foot
+            top, bottom = 50, ph - 52
         if pi == a[0]:
             top = max(0, a[1] - 6)
         else:
@@ -510,15 +647,17 @@ def process(subject, entry):
 
 
 def main():
-    global TRIM_ANSWER_SPACE
+    global TRIM_ANSWER_SPACE, CAIE
     subject = sys.argv[1]
+    CAIE = subject == "cs"
     TRIM_ANSWER_SPACE = subject == "maths"
     only = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].isdigit() else None
     limit = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else None
     release = "--release" in sys.argv
     if release:
         # 2025 and 2026 papers: skip the ones already split
-        inv = [e for e in release_inventory(subject)
+        # IT has no papers but the staged ones, so every year of it is read from there.
+        inv = [e for e in release_inventory(subject, 0 if subject in ("it", "cs") else 2025)
                if not os.path.exists(os.path.join(BANK, subject, "_raw", e["paper_id"], "paper.json"))]
         sys.argv = [a for a in sys.argv if a != "--release"]
         only = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].isdigit() else None

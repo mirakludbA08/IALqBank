@@ -1,0 +1,201 @@
+<h2 class="section-title" id="sp-1-1"><span class="spec-badge"><small>Spec</small>1.1</span>Data representation</h2>
+
+<div class="callout spec"><ul>
+<li>Know the binary prefixes (kibi, mebi, gibi, tebi) and how they differ from the decimal prefixes (kilo, mega, giga, tera).</li>
+<li>Use binary, denary and hexadecimal, Binary Coded Decimal (BCD), and one's and two's complement for negative numbers. Convert between them.</li>
+<li>Add and subtract binary integers, positive and negative, and explain how overflow happens.</li>
+<li>Describe where BCD and hexadecimal are used in practice.</li>
+<li>Show how characters are stored in binary using ASCII, extended ASCII and Unicode.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Binary prefixes use powers of 2 (kibi = 1024). Decimal prefixes use powers of 10 (kilo = 1000).</li>
+<li>Hexadecimal is a short way to write binary: 1 hex digit = 4 bits.</li>
+<li>Two's complement: the left-hand bit has a negative weight. In 8 bits the range is -128 to 127.</li>
+<li>To subtract, add the two's complement of the number being subtracted. Overflow happens when the result does not fit in the bits available.</li>
+<li>BCD stores each denary digit in its own 4 bits.</li>
+<li>A character set gives every character a unique code: ASCII (7 bits), extended ASCII (8 bits), Unicode (up to 32 bits).</li>
+</ul>
+
+<h3 class="sub-title">Binary magnitudes: prefixes</h3>
+<p>A <strong>bit</strong> is one binary digit (0 or 1). A <strong>byte</strong> is 8 bits. Large amounts of data use prefixes. There are two families, and they are not the same size.</p>
+<ul>
+<li><strong>Decimal prefixes</strong> (kilo, mega, giga, tera) go up in steps of 1000, powers of 10.</li>
+<li><strong>Binary prefixes</strong> (kibi, mebi, gibi, tebi) go up in steps of 1024, powers of 2. Memory is built in powers of 2, so these fit it naturally.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Decimal prefix</th><th>Size in bytes</th><th>Binary prefix</th><th>Size in bytes</th></tr></thead>
+<tbody>
+<tr><td>kilobyte (kB)</td><td>10<sup>3</sup> = 1000</td><td>kibibyte (KiB)</td><td>2<sup>10</sup> = 1024</td></tr>
+<tr><td>megabyte (MB)</td><td>10<sup>6</sup> = 1 000 000</td><td>mebibyte (MiB)</td><td>2<sup>20</sup> = 1 048 576</td></tr>
+<tr><td>gigabyte (GB)</td><td>10<sup>9</sup></td><td>gibibyte (GiB)</td><td>2<sup>30</sup></td></tr>
+<tr><td>terabyte (TB)</td><td>10<sup>12</sup></td><td>tebibyte (TiB)</td><td>2<sup>40</sup></td></tr>
+</tbody></table></div>
+<p>Each binary unit is 1024 of the one below: 1 tebibyte = 1024 gibibytes, 1 gibibyte = 1024 mebibytes, 1 mebibyte = 1024 kibibytes. Each decimal unit is 1000 of the one below: 1 terabyte = 1000 gigabytes.</p>
+<div class="derive" data-title="Which is larger: 3300 kibibytes or 3300 kilobytes?">
+<div class="step"><p>Change both to bytes.</p></div>
+<div class="step"><p>3300 KiB = 3300 x 1024 = 3 379 200 bytes. 3300 kB = 3300 x 1000 = 3 300 000 bytes.</p></div>
+<div class="step"><p>3300 kibibytes is larger.</p><p class="why">A kibibyte is 1024 bytes and a kilobyte is 1000 bytes, so the same number of kibibytes is always more data.</p></div>
+</div>
+<div class="derive" data-title="How many bits in 1 kibibyte?">
+<div class="step"><p>1 KiB = 1024 bytes and 1 byte = 8 bits.</p></div>
+<div class="step"><p>1024 x 8 = 8192 bits.</p><p class="why">A kilobyte would be 1000 x 8 = 8000 bits.</p></div>
+</div>
+<div class="callout ms"><p>"State one difference between a tebibyte and a terabyte" gets the mark for: the tebibyte is a binary prefix (1024 gibibytes, 2<sup>40</sup> bytes) and the terabyte is a decimal prefix (1000 gigabytes, 10<sup>12</sup> bytes). Always say which one is binary and which is decimal.</p></div>
+
+<h3 class="sub-title">Number systems</h3>
+<p>A <strong>number base</strong> says how many different digits a system uses. You need four ways of writing numbers.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>System</th><th>Digits</th><th>Place values (right to left)</th></tr></thead>
+<tbody>
+<tr><td>Denary (base 10)</td><td>0 to 9</td><td>1, 10, 100, 1000 ...</td></tr>
+<tr><td>Binary (base 2)</td><td>0 and 1</td><td>1, 2, 4, 8, 16, 32, 64, 128 ...</td></tr>
+<tr><td>Hexadecimal (base 16)</td><td>0 to 9 and A to F (A = 10, B = 11, C = 12, D = 13, E = 14, F = 15)</td><td>1, 16, 256, 4096 ...</td></tr>
+</tbody></table></div>
+<p>With <em>n</em> bits there are 2<sup><em>n</em></sup> different patterns. So 8 bits give 256 patterns (unsigned 0 to 255) and 16 bits give 65 536.</p>
+
+<h3 class="sub-title">Converting between bases</h3>
+<p><strong>Binary to denary:</strong> add the place values where there is a 1. <strong>Denary to binary:</strong> subtract the largest place value that fits, write 1, and repeat. Write 0 for place values you skip.</p>
+<div class="derive" data-title="Denary 77 to 8-bit binary">
+<div class="step"><p>Place values: 128, 64, 32, 16, 8, 4, 2, 1.</p></div>
+<div class="step"><p>128 is too big (0). 64 fits (1), remainder 13. 32 and 16 are too big (0, 0). 8 fits (1), remainder 5. 4 fits (1), remainder 1. 2 is too big (0). 1 fits (1).</p></div>
+<div class="step"><p>Answer: 0100 1101.</p><p class="why">Check: 64 + 8 + 4 + 1 = 77.</p></div>
+</div>
+<p><strong>Binary to hexadecimal:</strong> split the bits into groups of 4 from the right and change each group to one hex digit. <strong>Hexadecimal to binary</strong> is the reverse.</p>
+<div class="derive" data-title="Binary 0111 1110 to hexadecimal, and denary 241 to hexadecimal">
+<div class="step"><p>0111 = 7 and 1110 = 14 = E, so 0111 1110 is 7E.</p></div>
+<div class="step"><p>For 241: 241 divided by 16 is 15 remainder 1. 15 is F. So 241 is F1.</p></div>
+<div class="step"><p>Answers: 7E and F1.</p><p class="why">Check F1: 15 x 16 + 1 = 241.</p></div>
+</div>
+<div class="derive" data-title="Hexadecimal 1FAB to denary">
+<div class="step"><p>Place values: 4096, 256, 16, 1. Digits: 1, F (15), A (10), B (11).</p></div>
+<div class="step"><p>1 x 4096 = 4096. 15 x 256 = 3840. 10 x 16 = 160. 11 x 1 = 11.</p></div>
+<div class="step"><p>4096 + 3840 + 160 + 11 = 8107.</p></div>
+</div>
+<div class="derive" data-title="Denary 558 to 12-bit binary and hexadecimal">
+<div class="step"><p>Place values for 12 bits: 2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1.</p></div>
+<div class="step"><p>558 = 512 + 32 + 8 + 4 + 2. So the bits are 0010 0010 1110.</p></div>
+<div class="step"><p>Groups: 0010 = 2, 0010 = 2, 1110 = E. Answer: binary 0010 0010 1110, hex 22E.</p></div>
+</div>
+<div class="callout tip"><p>To go between denary and hex, go through binary: it is easy to check. Always write the answer in the number of bits the question asks for, filling the left with 0s.</p></div>
+<div class="cs-widget" data-widget="binary"></div>
+
+<h3 class="sub-title">Binary Coded Decimal (BCD)</h3>
+<p><strong>Binary Coded Decimal</strong> stores each denary digit separately as a 4-bit binary number. It does not convert the whole number to binary.</p>
+<div class="derive" data-title="Denary 964 to BCD, and BCD 0101 0111 0011 to denary">
+<div class="step"><p>9 = 1001, 6 = 0110, 4 = 0100.</p></div>
+<div class="step"><p>So 964 in BCD is 1001 0110 0100.</p></div>
+<div class="step"><p>The other way: 0101 = 5, 0111 = 7, 0011 = 3, so the denary value is 573.</p><p class="why">Pure binary of 964 would be 11 1100 0100. BCD uses more bits but each group is just one denary digit.</p></div>
+</div>
+<p>The patterns 1010 to 1111 are never used in BCD, because no denary digit is above 9.</p>
+
+<h3 class="sub-title">Negative numbers: one's and two's complement</h3>
+<p>Plain binary has no sign. To store negative integers we use a code where the left-hand bit shows the sign (1 means negative).</p>
+<p><strong>One's complement:</strong> to make a negative number, write the positive number in binary and flip every bit.</p>
+<div class="derive" data-title="-120 in 8-bit one's complement">
+<div class="step"><p>+120 = 0111 1000.</p></div>
+<div class="step"><p>Flip every bit: 1000 0111.</p></div>
+</div>
+<p>One's complement has two zeros (0000 0000 and 1111 1111), which wastes a pattern and complicates arithmetic. Its range in 8 bits is -127 to +127.</p>
+<p><strong>Two's complement:</strong> the left-hand bit has a <em>negative</em> place value. In 8 bits the place values are -128, 64, 32, 16, 8, 4, 2, 1. There is only one zero. To make a negative number, flip every bit and add 1.</p>
+<div class="derive" data-title="-100 in 8-bit two's complement">
+<div class="step"><p>+100 = 0110 0100.</p></div>
+<div class="step"><p>Flip every bit: 1001 1011.</p></div>
+<div class="step"><p>Add 1: 1001 1100.</p><p class="why">Check: -128 + 16 + 8 + 4 = -100.</p></div>
+</div>
+<div class="derive" data-title="Two's complement 1110 0010 to denary">
+<div class="step"><p>Bits set: -128, 64, 32 and 2.</p></div>
+<div class="step"><p>-128 + 64 + 32 + 2 = -30.</p></div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>8-bit pattern</th><th>Unsigned</th><th>Two's complement</th></tr></thead>
+<tbody>
+<tr><td>0000 0000</td><td>0</td><td>0</td></tr>
+<tr><td>0111 1111</td><td>127</td><td>127 (largest)</td></tr>
+<tr><td>1000 0000</td><td>128</td><td>-128 (smallest)</td></tr>
+<tr><td>1111 1111</td><td>255 (largest)</td><td>-1</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>In two's complement the smallest 8-bit value is 1000 0000 = -128, and the largest is 0111 1111 = 127. Do not mix up the unsigned range (0 to 255) with the two's complement range.</p></div>
+
+<h3 class="sub-title">Binary addition</h3>
+<p>Add column by column from the right. The rules are 0+0 = 0, 0+1 = 1, 1+1 = 10 (write 0, carry 1) and 1+1+1 = 11 (write 1, carry 1). Show your carries: marks are given for working.</p>
+<div class="derive" data-title="00100011 + 00001111">
+<div class="step"><p>This is 35 + 15.</p></div>
+<div class="step"><p>Column by column from the right: 1+1 = 0 carry 1. 1+1+1 = 1 carry 1. 0+1+1 = 0 carry 1. 0+1+1 = 0 carry 1. 0+0+1 = 1. Then 1, 0, 0.</p></div>
+<div class="step"><p>Answer: 0011 0010.</p><p class="why">Check: 32 + 16 + 2 = 50.</p></div>
+</div>
+
+<h3 class="sub-title">Binary subtraction and overflow</h3>
+<p>The computer subtracts by adding the negative: <em>A - B = A + (-B)</em>. Find -B using two's complement, add, and throw away any carry out of the left-hand bit.</p>
+<div class="derive" data-title="100 - 10 in 8-bit binary">
+<div class="step"><p>100 = 0110 0100. 10 = 0000 1010.</p></div>
+<div class="step"><p>-10: flip 0000 1010 to get 1111 0101, then add 1: 1111 0110.</p></div>
+<div class="step"><p>0110 0100 + 1111 0110 = 1 0101 1010. Discard the ninth bit (the carry out).</p></div>
+<div class="step"><p>Answer: 0101 1010 = 90.</p></div>
+</div>
+<div class="derive" data-title="12 - 127 in 8-bit binary">
+<div class="step"><p>12 = 0000 1100. 127 = 0111 1111.</p></div>
+<div class="step"><p>-127: flip 0111 1111 to get 1000 0000, then add 1: 1000 0001.</p></div>
+<div class="step"><p>0000 1100 + 1000 0001 = 1000 1101.</p></div>
+<div class="step"><p>Answer: 1000 1101, which is -128 + 13 = -115.</p></div>
+</div>
+<p>You can also subtract directly by borrowing, as in denary. The mark scheme accepts either method if the working is shown.</p>
+<p><strong>Overflow</strong> happens when the result of a calculation is too large (or too small) to fit in the number of bits available. An extra bit is carried out and the stored answer is wrong.</p>
+<div class="derive" data-title="Overflow in 8-bit unsigned addition: 200 + 100">
+<div class="step"><p>200 = 1100 1000. 100 = 0110 0100.</p></div>
+<div class="step"><p>The sum is 1 0010 1100. That needs 9 bits.</p></div>
+<div class="step"><p>The register keeps only 0010 1100 = 44. The carry bit 1 is the overflow. The true answer, 300, is greater than 255.</p></div>
+</div>
+<p>In two's complement, overflow also occurs when adding two numbers of the same sign gives an answer of the opposite sign, for example 0111 1111 + 0000 0001 = 1000 0000 (127 + 1 gives -128).</p>
+<div class="callout ms"><p>"State how overflow can occur" is credited for: the result of the calculation is larger than the maximum value that can be stored in the bits available (for example greater than 255 in 8 bits).</p></div>
+
+<h3 class="sub-title">Where BCD and hexadecimal are used</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Representation</th><th>Practical uses</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>BCD</td><td>Digital clocks, calculators and other seven-segment displays; electronic meters; money values in banking and tills</td><td>Each denary digit converts to and from binary easily, so it is simple to drive a display. Decimal fractions such as 0.1 are stored exactly, so money has no rounding error.</td></tr>
+<tr><td>Hexadecimal</td><td>Colour codes in web pages (#FF0000), memory addresses and memory dumps, MAC addresses, error codes, machine code and assembly listings, debugging</td><td>It is much shorter than binary (4 bits per digit) and easier to read and copy without mistakes, but converts to binary easily.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"State two benefits of using BCD" is credited for: easy conversion to and from denary, simpler encoding and decoding, easier to show on a digital display, and exact storage of monetary values (maximum 2).</p></div>
+
+<h3 class="sub-title">Character sets</h3>
+<p>A <strong>character set</strong> is a list of the characters a computer can use, where each character has a unique binary code. A letter must be stored as its code because a computer can only store and process binary. Using one agreed set means all programs and devices read the same code in the same way.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Character set</th><th>Bits per character</th><th>Number of characters</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>ASCII</td><td>7</td><td>128 (2<sup>7</sup>)</td><td>English letters, digits, punctuation and control codes.</td></tr>
+<tr><td>Extended ASCII</td><td>8</td><td>256 (2<sup>8</sup>)</td><td>Adds 128 more, such as accented letters (&uuml; is 11111100, FC) and symbols.</td></tr>
+<tr><td>Unicode</td><td>8, 16 or 32 (depending on the encoding)</td><td>Over a million possible</td><td>Covers the characters of almost every language, plus symbols and emojis.</td></tr>
+</tbody></table></div>
+<p>In ASCII the codes of letters run in order: A is 65, B is 66, and so on. Lower-case a is 97. The digit characters also run in order, from "0" at 48. You do not need to memorise codes: the exam gives the ones you need.</p>
+<div class="derive" data-title="Store the word HOUSE in ASCII">
+<div class="step"><p>Look up each letter: H = 72, O = 79, U = 85, S = 83, E = 69.</p></div>
+<div class="step"><p>Change each to binary: 01001000, 01001111, 01010101, 01010011, 01000101.</p></div>
+<div class="step"><p>Store the codes one after another in the same order as the letters.</p><p class="why">Check H: 64 + 8 = 72. Each character takes one byte (7 bits plus a leading 0).</p></div>
+</div>
+<p><strong>Advantages of Unicode over ASCII:</strong> it has a wider range of characters, so it supports many languages, and it includes symbols and emojis. Its disadvantage is that each character can take more bits, so files are larger.</p>
+<div class="callout ms"><p>"Describe a character set" is credited for: a set of characters, each with a unique code. "Give two advantages of Unicode" is credited for: wider range of characters, more languages, and emojis or symbols. Name the set and give its bit width or size to earn the mark for a difference.</p></div>
+<div class="runner" data-lang="python" data-title="Bases and character codes"><pre>n = 558
+print(bin(n), hex(n))
+print(int("1FAB", 16))
+print(format(100, "08b"), format((-100) &amp; 0xFF, "08b"))
+for ch in "HOUSE":
+    print(ch, ord(ch), format(ord(ch), "08b"))</pre></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which unit is exactly 1024 bytes?</p><div class="mcq-options"><button data-why="A kilobyte is a decimal unit of 1000 bytes.">Kilobyte</button><button data-correct>Kibibyte</button><button data-why="A mebibyte is 1024 x 1024 bytes.">Mebibyte</button><button data-why="A megabyte is 1 000 000 bytes.">Megabyte</button></div><p class="mcq-why">The prefix "kibi" is the binary prefix, a power of 2 (2<sup>10</sup>).</p></div>
+<div class="mcq"><p class="mcq-q">What is the denary value of the 8-bit two's complement number 1000 0000?</p><div class="mcq-options"><button data-why="128 is the unsigned value. In two's complement the left bit is negative.">128</button><button data-why="Two's complement has only one zero.">0</button><button data-why="-127 is the smallest value in one's complement, not two's complement.">-127</button><button data-correct>-128</button></div><p class="mcq-why">The left bit has place value -128 and all other bits are 0.</p></div>
+<div class="mcq"><p class="mcq-q">What is 1010 1111 in hexadecimal?</p><div class="mcq-options"><button data-correct>AF</button><button data-why="The groups are the wrong way round. The left group 1010 is A.">FA</button><button data-why="1010 is 10, which is the single digit A, not the two digits 1 and 5.">A15</button><button data-why="The left group 1010 is 10 = A, not B.">BF</button></div><p class="mcq-why">1010 = 10 = A and 1111 = 15 = F.</p></div>
+<div class="mcq"><p class="mcq-q">An 8-bit register holds 1111 1111 and 0000 0001 is added as unsigned numbers. What happens?</p><div class="mcq-options"><button data-why="The register cannot hold 256 in 8 bits.">The result is 256</button><button data-why="The result is not 1, because the carry is lost but the other bits are all 0.">The result is 1</button><button data-correct>Overflow: the stored result is 0000 0000 with a carry out</button><button data-why="A negative result does not apply to unsigned numbers.">The result is -1</button></div><p class="mcq-why">255 + 1 = 256 needs 9 bits. Only the lower 8 bits (all zero) are kept, and the carry is the overflow.</p></div>
+<div class="mcq"><p class="mcq-q">Which shows the denary number 59 in BCD?</p><div class="mcq-options"><button data-why="This is the pure binary for 59 (11 1011), not BCD.">0011 1011</button><button data-why="This is BCD for 95. The digits are the wrong way round.">1001 0101</button><button data-why="Each BCD group holds one denary digit, and 5 = 0101 and 9 = 1001.">0101 0101</button><button data-correct>0101 1001</button></div><p class="mcq-why">5 = 0101 and 9 = 1001.</p></div>
+
+<!-- coverage: "binary magnitudes and the difference between binary prefixes and decimal prefixes" -> Binary magnitudes: prefixes (h3) -->
+<!-- coverage: "kibi and kilo; mebi and mega; gibi and giga; tebi and tera" -> prefix table and worked examples -->
+<!-- coverage: "different number systems; binary, denary, hexadecimal" -> Number systems, Converting between bases (h3) -->
+<!-- coverage: "Binary Coded Decimal (BCD)" -> Binary Coded Decimal (h3) -->
+<!-- coverage: "one's and two's complement representation" -> Negative numbers (h3) -->
+<!-- coverage: "binary addition and subtraction; positive and negative binary integers" -> Binary addition, Binary subtraction and overflow (h3) -->
+<!-- coverage: "how overflow can occur" -> Binary subtraction and overflow (h3) -->
+<!-- coverage: "practical applications where BCD and hexadecimal are used" -> Where BCD and hexadecimal are used (h3) -->
+<!-- coverage: "convert an integer value from one number base/representation to another" -> Converting between bases; BCD; complement worked examples -->
+<!-- coverage: "represent character data in its internal binary form; ASCII, extended ASCII and Unicode" -> Character sets (h3) -->

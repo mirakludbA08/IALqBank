@@ -1,0 +1,155 @@
+<h2 class="section-title" id="sp-13-3"><span class="spec-badge"><small>Spec</small>13.3</span>Floating-point numbers, representation and manipulation</h2>
+
+<div class="callout spec"><ul>
+<li>Describe how a real number is stored as a mantissa and an exponent, both in two's complement, and what happens when more bits go to one part than the other.</li>
+<li>Convert between binary floating-point and denary, in both directions.</li>
+<li>Normalise a floating-point number, and explain why.</li>
+<li>Explain why a stored value may only be an approximation, how overflow and underflow occur, and how rounding errors arise.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A floating-point number is <strong>mantissa</strong> x 2<sup>exponent</sup>. The mantissa gives the digits (precision). The exponent gives the size (range).</li>
+<li>Both parts are in two's complement. The binary point sits just after the first (sign) bit of the mantissa.</li>
+<li>A <strong>normalised</strong> number has its first two mantissa bits different: 01... (positive) or 10... (negative).</li>
+<li>More mantissa bits give more precision. More exponent bits give more range. With a fixed total, one is traded for the other.</li>
+<li>Many numbers (such as 0.1) cannot be stored exactly, so there are rounding errors. Too large is overflow. Too small is underflow.</li>
+</ul>
+
+<h3 class="sub-title">The format of a floating-point number</h3>
+<p class="explanation">A <strong>floating-point</strong> number stores a real number in two parts, like standard form in denary.</p>
+<ul>
+<li>The <strong>mantissa</strong> holds the significant digits as a fraction. It is in two's complement, so the first bit is the sign: 0 for positive, 1 for negative.</li>
+<li>The <strong>exponent</strong> holds the power of 2 by which the binary point is moved. It is also in two's complement, so it may be negative.</li>
+<li>The value is mantissa x 2<sup>exponent</sup>. A positive exponent moves the point right. A negative exponent moves it left.</li>
+</ul>
+<figure class="diagram"> <svg viewBox="0 0 720 200" role="img" aria-label="A floating-point number: 10 bit mantissa then 6 bit exponent"><rect class="dg-accent" x="40" y="60" width="50" height="60"/><text class="dg-bold" x="65" y="96" text-anchor="middle">0</text><rect class="dg-fill" x="90" y="60" width="400" height="60"/><text class="dg-text" x="290" y="96" text-anchor="middle">1 1 0 0 1 0 1 0 1</text><rect class="dg-box" x="520" y="60" width="160" height="60"/><text class="dg-text" x="600" y="96" text-anchor="middle">0 0 0 1 0 1</text><text class="dg-small" x="65" y="145" text-anchor="middle">sign bit</text><text class="dg-small" x="290" y="145" text-anchor="middle">rest of mantissa (10 bits in all)</text><text class="dg-small" x="600" y="145" text-anchor="middle">exponent (6 bits)</text><text class="dg-small" x="90" y="45" text-anchor="middle">binary point</text><line class="dg-dash" x1="90" y1="50" x2="90" y2="60"/></svg> <figcaption>A 10-bit mantissa and a 6-bit exponent. The binary point is fixed just after the sign bit, then moved by the exponent.</figcaption></figure>
+
+<h3 class="sub-title">Changing the allocation of bits</h3>
+<p class="explanation">The total number of bits is fixed (for example 16). The split between mantissa and exponent changes what can be stored.</p>
+<div class="table-wrap"><table><thead><tr><th>Change</th><th>Effect</th></tr></thead><tbody>
+<tr><td>More bits for the mantissa</td><td>More significant digits, so greater <strong>precision</strong> (accuracy). Smaller range.</td></tr>
+<tr><td>More bits for the exponent</td><td>Larger and smaller numbers can be stored, so wider <strong>range</strong>. Less precision.</td></tr>
+</tbody></table></div>
+<p class="explanation">If extra bits are added to the whole number, adding them to the exponent only increases the range and does not affect precision.</p>
+<div class="callout ms"><p>For "describe the effect of changing the split of bits": more mantissa bits give more precision; more exponent bits give a wider range; range and accuracy trade off (max 2 marks).</p></div>
+
+<h3 class="sub-title">Floating-point to denary</h3>
+<ol>
+<li>Convert the exponent from two's complement to denary.</li>
+<li>Write the mantissa with the binary point after the first bit.</li>
+<li>Move the point right by the exponent (left if negative). Add zeros if you run out of bits.</li>
+<li>Add the place values. The first (sign) bit has a negative place value.</li>
+</ol>
+<div class="derive" data-title="Floating-point to denary (positive)">
+<div class="step"><p>Mantissa 0110010000, exponent 000101 (10-bit mantissa, 6-bit exponent). Find the denary value.</p></div>
+<div class="step"><p>Exponent 000101 = 5. Move the binary point 5 places right: <code>0.110010000</code> becomes <code>011001.0000</code>.</p></div>
+<div class="step"><p>Place values for 011001: -32, 16, 8, 4, 2, 1. So 16 + 8 + 1 = 25.</p><p class="why">Check: 0.11001 binary is 0.78125, and 0.78125 x 2<sup>5</sup> = 25.</p></div>
+</div>
+<div class="derive" data-title="Floating-point to denary (negative)">
+<div class="step"><p>Mantissa 1001110000, exponent 000010. Find the denary value.</p></div>
+<div class="step"><p>Exponent = 2. Move the point 2 places right: <code>100.1110000</code>.</p></div>
+<div class="step"><p>Place values: -4, 2, 1 for 100 gives -4. The fraction .111 is 0.5 + 0.25 + 0.125 = 0.875. Total -4 + 0.875 = -3.125.</p><p class="why">The sign bit is 1 so the mantissa is negative. The answer must be negative.</p></div>
+</div>
+<div class="derive" data-title="A negative exponent">
+<div class="step"><p>Mantissa 0100000000, exponent 111111. Find the denary value.</p></div>
+<div class="step"><p>111111 in two's complement is -32 + 16 + 8 + 4 + 2 + 1 = -1. Move the point 1 place left: <code>0.0100000000</code>.</p></div>
+<div class="step"><p>0.01 binary = 0.25.</p><p class="why">The mantissa 0.1 binary is 0.5, and 0.5 x 2<sup>-1</sup> = 0.25.</p></div>
+</div>
+<div class="callout ms"><p>"Showing working" marks: exponent converted to denary (1), point moved the correct number of places (1), correct answer (1).</p></div>
+
+<h3 class="sub-title">Denary to floating-point</h3>
+<ol>
+<li>Convert the number (ignoring its sign) to binary, with a 0 sign bit at the front.</li>
+<li>If the number is negative, convert it to two's complement (invert all the bits and add 1).</li>
+<li>Move the binary point to just after the first bit, so the first two bits differ. The number of places moved is the exponent (positive if moved left).</li>
+<li>Fill the mantissa with zeros on the right to its full length. Write the exponent in two's complement.</li>
+</ol>
+<div class="derive" data-title="Denary 6.5 to 10-bit mantissa, 6-bit exponent">
+<div class="step"><p>Write 6.5 in this system.</p></div>
+<div class="step"><p>6.5 = 110.1 in binary. With a sign bit: <code>0110.1</code>.</p></div>
+<div class="step"><p>Move the point to after the first bit: <code>0.1101</code>. The point moved 3 places left, so the exponent is 3 = 000011.</p></div>
+<div class="step"><p>Mantissa padded to 10 bits: 0110100000. Answer: mantissa 0110100000, exponent 000011.</p><p class="why">Check: 0.1101 = 0.8125, and 0.8125 x 8 = 6.5.</p></div>
+</div>
+<div class="derive" data-title="Denary -25.3125 to floating-point">
+<div class="step"><p>Write -25.3125 in a 10-bit mantissa, 6-bit exponent system.</p></div>
+<div class="step"><p>25.3125 = 11001.0101 binary. With a sign bit: <code>011001.0101</code>.</p></div>
+<div class="step"><p>Two's complement: invert to <code>100110.1010</code>, add 1 at the end: <code>100110.1011</code>.</p></div>
+<div class="step"><p>Move the point to after the first bit: <code>1.001101011</code>. It moved 5 places left, so the exponent is 5 = 000101.</p><p class="why">Answer: mantissa 1001101011, exponent 000101. The first two bits 10 differ, so it is normalised.</p></div>
+</div>
+<div class="derive" data-title="Denary 0.1875 (a negative exponent)">
+<div class="step"><p>Write 0.1875 with a 10-bit mantissa and 6-bit exponent.</p></div>
+<div class="step"><p>0.1875 = 0.0011 binary. With the sign bit: <code>0.0011</code>.</p></div>
+<div class="step"><p>To make the first two bits differ, move the point 2 places right: <code>0.11</code>. Moving right means the exponent is -2, which is 111110.</p><p class="why">Answer: mantissa 0110000000, exponent 111110. Check: 0.75 x 2<sup>-2</sup> = 0.1875.</p></div>
+</div>
+<div class="callout tip"><p>A quicker way for a negative number: normalise the positive number first, then take the two's complement of the mantissa only. The exponent stays the same. (-96.75 and +96.75 share the same exponent.)</p></div>
+<div class="cs-widget" data-widget="float"></div>
+
+<h3 class="sub-title">Normalisation</h3>
+<p class="explanation"><strong>Normalising</strong> means shifting the binary point so that the mantissa uses all its bits for significant digits. A normalised number has its first two bits different: it starts 01 if positive and 10 if negative.</p>
+<div class="table-wrap"><table><thead><tr><th>Number</th><th>Mantissa</th><th>Normalised?</th></tr></thead><tbody>
+<tr><td>Positive</td><td>0110100000</td><td>Yes (01)</td></tr>
+<tr><td>Positive</td><td>0011010000</td><td>No (00)</td></tr>
+<tr><td>Negative</td><td>1001101011</td><td>Yes (10)</td></tr>
+<tr><td>Negative</td><td>1110100000</td><td>No (11)</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>To normalise:</strong> shift the mantissa left until the first two bits differ. Fill the right with zeros. Subtract one from the exponent for each place shifted.</p>
+<div class="derive" data-title="Normalise a positive number">
+<div class="step"><p>Mantissa 0001100000, exponent 000101 (= 5). Normalise it.</p></div>
+<div class="step"><p>The first two bits are 00. Shift left 2 places: 0110000000. The exponent falls by 2 to 3 = 000011.</p><p class="why">Check: before, 0.1875 x 32 = 6. After, 0.75 x 8 = 6. The value has not changed.</p></div>
+</div>
+<div class="derive" data-title="Normalise a negative number">
+<div class="step"><p>Mantissa 1110100000, exponent 000100 (= 4). Normalise it.</p></div>
+<div class="step"><p>The first two bits are 11. Shift left 2 places, dropping the 1s: 1010000000. The exponent is 4 - 2 = 2 = 000010.</p><p class="why">Check: -0.1875 x 16 = -3 and -0.75 x 4 = -3.</p></div>
+</div>
+<p class="explanation"><strong>Reasons for normalisation:</strong></p>
+<ul>
+<li>It gives the maximum number of significant bits, so the best precision for the bits available.</li>
+<li>It removes wasted leading zeros (or ones).</li>
+<li>It avoids several different representations of the same number.</li>
+<li>It gives the widest range for the bits used.</li>
+</ul>
+<div class="callout ms"><p>For "describe a problem of unnormalised numbers": loss of precision, redundant leading zeros or ones, bits lost at the right, multiple representations of one number.</p></div>
+
+<h3 class="sub-title">Largest and smallest values</h3>
+<p class="explanation">Using a 10-bit mantissa and 6-bit exponent (exponent range -32 to +31):</p>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Mantissa</th><th>Exponent</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Largest positive</td><td>0111111111</td><td>011111</td><td>(511/512) x 2<sup>31</sup></td></tr>
+<tr><td>Smallest positive (normalised)</td><td>0100000000</td><td>100000</td><td>0.5 x 2<sup>-32</sup></td></tr>
+<tr><td>Most negative</td><td>1000000000</td><td>011111</td><td>-1 x 2<sup>31</sup></td></tr>
+</tbody></table></div>
+<p class="explanation">For an 8-bit mantissa and 8-bit exponent the largest positive is 01111111 with exponent 01111111, that is 127/128 x 2<sup>127</sup>.</p>
+
+<h3 class="sub-title">Approximation, rounding errors, overflow and underflow</h3>
+<p class="explanation">The mantissa has a fixed number of bits. A binary number can only be exact if it is a sum of powers of 2 that fit in those bits. Otherwise it is an <strong>approximation</strong>.</p>
+<ul>
+<li>Some denary fractions (0.1, 0.2) are endless in binary, like 1/3 in denary.</li>
+<li>Even a number with a finite binary form needs more mantissa bits than are available. The least significant bits are cut off (truncated) or rounded.</li>
+<li>The closest value that can be stored is kept. The difference is a <strong>rounding error</strong>. It reduces precision, and errors can build up over many calculations.</li>
+</ul>
+<div class="derive" data-title="Why 65.2 is not stored exactly">
+<div class="step"><p>Store +65.2 in a 12-bit mantissa, 4-bit exponent system.</p></div>
+<div class="step"><p>65 = 1000001. 0.2 = 0.0011 0011 0011... (it never ends). So 65.2 = <code>1000001.0011 0011...</code></p></div>
+<div class="step"><p>Normalised: the point moves 7 places, exponent 0111. The mantissa has 12 bits: sign bit, then 11 digits <code>1000001 0011</code>. Stored: mantissa 010000010011, exponent 0111.</p></div>
+<div class="step"><p>The stored value is 1000001.0011 = 65.1875, not 65.2.</p><p class="why">The remaining bits 0011... were lost. This is a rounding error.</p></div>
+</div>
+<ul>
+<li><strong>Overflow</strong> happens when a number is too large for the format: its exponent is bigger than the largest the exponent bits can store. The result cannot be represented.</li>
+<li><strong>Underflow</strong> happens when a number is too small (too close to zero): its exponent is more negative than the smallest the exponent bits can store. It is stored as zero or fails.</li>
+<li>More exponent bits reduce both problems. More mantissa bits reduce rounding errors.</li>
+</ul>
+<div class="callout warn"><p>Do not say a number is "too long" without saying why. State that the mantissa needs more bits than it has (for example 13 needed, only 10 available), so the least significant bits are truncated and precision is lost.</p></div>
+<div class="callout example"><p>Extra, not on the syllabus: because of rounding, a program should not test two real numbers with <code>=</code>. It is safer to test whether their difference is very small.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which of these mantissas is a normalised positive number?</p><div class="mcq-options"><button data-why="It starts 00, so it is not normalised.">0010110000</button><button data-correct>0110100000</button><button data-why="It starts 11, so it is a negative number that is not normalised.">1110010000</button><button data-why="It starts 00, so it is not normalised.">0011000000</button></div><p class="mcq-why">A normalised positive mantissa starts 01. A normalised negative mantissa starts 10.</p></div>
+<div class="mcq"><p class="mcq-q">Mantissa 0110000000 and exponent 000011 are stored (10-bit mantissa, 6-bit exponent). What is the value?</p><div class="mcq-options"><button data-why="0.75 is the mantissa. You have not applied the exponent.">0.75</button><button data-why="This uses an exponent of 2. The exponent 000011 is 3.">3</button><button data-why="12 would need an exponent of 4 with mantissa 0.75.">12</button><button data-correct>6</button></div><p class="mcq-why">The mantissa is 0.11 binary = 0.75. The exponent is 3, so 0.75 x 2<sup>3</sup> = 6.</p></div>
+<div class="mcq"><p class="mcq-q">A 16-bit format moves 2 bits from the mantissa to the exponent. What is the effect?</p><div class="mcq-options"><button data-why="Fewer mantissa bits reduce precision, they do not increase it.">More precision and a wider range</button><button data-why="Fewer mantissa bits means less precision. More exponent bits means more range, so this is the wrong way round.">More precision and a smaller range</button><button data-correct>A wider range but less precision</button><button data-why="Changing the split always changes what can be stored.">No change to range or precision</button></div><p class="mcq-why">The exponent controls range. The mantissa controls precision. They trade off.</p></div>
+<div class="mcq"><p class="mcq-q">What is underflow?</p><div class="mcq-options"><button data-correct>A number is too close to zero to be stored, because the exponent cannot be small enough</button><button data-why="That describes overflow.">A number is too large for the exponent to store</button><button data-why="That describes a rounding error.">The least significant bits of the mantissa are lost</button><button data-why="That is not a floating-point error.">The mantissa has too many leading zeros</button></div><p class="mcq-why">Underflow is the small-number counterpart of overflow.</p></div>
+<div class="mcq"><p class="mcq-q">Why is 0.1 only approximately stored in binary?</p><div class="mcq-options"><button data-why="Binary can store fractions; it uses place values 1/2, 1/4, 1/8 and so on.">Binary cannot store fractions</button><button data-why="Normalisation does not change values; it only shifts the point.">Normalising changes the value</button><button data-correct>0.1 is not a sum of powers of two that fits in the mantissa bits</button><button data-why="The exponent affects range, not whether 0.1 is exact.">The exponent is too small</button></div><p class="mcq-why">0.1 is an endless fraction in binary, so the stored value is the closest one that fits.</p></div>
+
+<!-- coverage: "describe the format of binary floating-point real numbers; use two's complement form" -> The format of a floating-point number (h3) -->
+<!-- coverage: "understand the effects of changing the allocation of bits to mantissa and exponent" -> Changing the allocation of bits (h3) -->
+<!-- coverage: "convert binary floating-point real numbers into denary and vice versa" -> Floating-point to denary; Denary to floating-point (h3) -->
+<!-- coverage: "normalise floating-point numbers; understand the reasons for normalisation" -> Normalisation (h3); Largest and smallest values -->
+<!-- coverage: "consequences of a binary representation only being an approximation; underflow and overflow" -> Approximation, rounding errors, overflow and underflow (h3) -->
+<!-- coverage: "binary representations can give rise to rounding errors" -> Approximation, rounding errors, overflow and underflow (h3, 65.2 example) -->

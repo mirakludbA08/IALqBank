@@ -1,0 +1,104 @@
+<h2 class="section-title" id="sp-9-1"><span class="spec-badge"><small>Spec</small>9.1</span>Computational thinking skills</h2>
+
+<div class="callout spec"><ul>
+<li>Explain why abstraction is needed, what it is for, and what it gives you.</li>
+<li>Build an abstract model of a system, keeping only the essential details.</li>
+<li>Describe and use decomposition: split a problem into sub-problems, each of which becomes a program module (a procedure or a function).</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Abstraction</strong> means filtering out unnecessary detail and keeping only what is needed to solve the problem.</li>
+<li>Abstraction makes a problem simpler, so it is easier and quicker to design and solve.</li>
+<li><strong>Decomposition</strong> means breaking a problem into smaller sub-problems.</li>
+<li>Each sub-problem becomes a module: a procedure (does a job) or a function (returns a value).</li>
+<li>Always name the skill when asked, and always tie your answer to the scenario in the question.</li>
+</ul>
+
+<h3 class="sub-title">Abstraction</h3>
+<p class="explanation">A real problem has far more detail than a program can use. <strong>Abstraction</strong> is the process of removing the details that are not needed and keeping the essential ones. The result is an <strong>abstract model</strong> of the system.</p>
+<p class="explanation">A map of the London Underground is the classic example. It shows stations and lines. It leaves out real distances, streets and buildings, because a traveller does not need them to plan a journey.</p>
+
+<h3 class="sub-title">Why abstraction is needed, and its purpose</h3>
+<ul>
+<li><strong>Purpose:</strong> to filter out unnecessary information, so that only what is needed remains.</li>
+<li>The problem becomes simpler, so it is easier and quicker to design and solve.</li>
+<li>Less data has to be stored and processed, so the program can be smaller and faster.</li>
+<li>The model can be tailored to the user and to what they actually need.</li>
+<li>It stops the designer being distracted by detail that has no effect on the solution.</li>
+</ul>
+
+<h3 class="sub-title">Producing an abstract model</h3>
+<ol>
+<li>State exactly what the system must do.</li>
+<li>List all the details you could record about it.</li>
+<li>Keep an item only if the program needs it to do its job. Give a reason for each.</li>
+<li>Decide the operations (actions) the program must perform on the kept data.</li>
+</ol>
+
+<div class="derive" data-title="Abstract model of a library loan">
+<div class="step"><p>A school library program must record book loans so it can send overdue emails. Which data should the model keep?</p></div>
+<div class="step"><p>Keep: student ID (to know who has the book), student email (to send the reminder), book ID (to know which book), loan date and due date (to work out if it is overdue).</p></div>
+<div class="step"><p>Leave out: the student's home address, the colour of the book cover, the book's weight. None of them affects whether an email is sent.</p></div>
+<div class="step"><p>Operations needed: create a loan, return a book, find overdue loans, send an email.</p><p class="why">Every item kept has a use in the task. Every item left out has no use in the task. That is what "essential details only" means.</p></div>
+</div>
+
+<div class="callout ms"><p>Typical marks. "Explain abstraction": filtering out unnecessary information and keeping what is needed (1). "State an advantage": easier to design or solve (1). "Identify and justify three data items": each item must be sensible for the scenario and come with a reason, for example "email address, so the reminder can be sent". For "items not needed", give a reason too, for example "postal address, because the message is sent by email". Operations are actions, for example "create hire", "return car", "cancel hire", "process payment", "clear the loan".</p></div>
+
+<div class="callout warn"><p>A bare list of items gets no marks. "Name" on its own is not enough: say why the program needs it. Do not say abstraction "hides" everything: it removes what is not relevant to the task.</p></div>
+
+<h3 class="sub-title">Decomposition</h3>
+<p class="explanation"><strong>Decomposition</strong> is breaking a large problem down into smaller sub-problems. If a sub-problem is still too big, break it down again. Stop when each piece is simple enough to write as one module.</p>
+<p class="explanation">Each sub-problem becomes a <strong>program module</strong>, which is a self-contained part of the program. In 9618 a module is a <strong>procedure</strong> (carries out a task) or a <strong>function</strong> (returns one value). Each module is given a clear name, such as <code>GetStudentEmail</code>, <code>CreateEmail</code> or <code>SendEmail</code>.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Decomposition of an overdue email program into four modules">
+<defs><marker id="arr-9-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-accent" x="230" y="20" width="260" height="50" rx="4"/>
+<text class="dg-bold" x="360" y="50" text-anchor="middle">SendOverdueEmails</text>
+<line class="dg-line" x1="360" y1="70" x2="360" y2="100"/>
+<line class="dg-line" x1="95" y1="100" x2="625" y2="100"/>
+<line class="dg-line" x1="95" y1="100" x2="95" y2="130" marker-end="url(#arr-9-1-a)"/>
+<line class="dg-line" x1="275" y1="100" x2="275" y2="130" marker-end="url(#arr-9-1-a)"/>
+<line class="dg-line" x1="450" y1="100" x2="450" y2="130" marker-end="url(#arr-9-1-a)"/>
+<line class="dg-line" x1="625" y1="100" x2="625" y2="130" marker-end="url(#arr-9-1-a)"/>
+<rect class="dg-fill" x="10" y="130" width="170" height="50" rx="4"/>
+<text class="dg-text" x="95" y="160" text-anchor="middle">GetOverdueLoan</text>
+<rect class="dg-fill" x="190" y="130" width="170" height="50" rx="4"/>
+<text class="dg-text" x="275" y="160" text-anchor="middle">GetStudentEmail</text>
+<rect class="dg-fill" x="365" y="130" width="170" height="50" rx="4"/>
+<text class="dg-text" x="450" y="160" text-anchor="middle">CreateEmail</text>
+<rect class="dg-fill" x="540" y="130" width="170" height="50" rx="4"/>
+<text class="dg-text" x="625" y="160" text-anchor="middle">SendEmail</text>
+<text class="dg-small" x="360" y="220" text-anchor="middle">Each box is a module. A box can be split again if it is still too big.</text>
+</svg>
+<figcaption>A problem decomposed into four sub-problems. Each becomes a procedure or function.</figcaption></figure>
+
+<h3 class="sub-title">Benefits of decomposition</h3>
+<ul>
+<li>Easier to understand: each part is small, so the whole task is easier to follow.</li>
+<li>Easier to solve, design and program, because you deal with one part at a time.</li>
+<li>Easier to test, debug and maintain: a fault can be traced to one module.</li>
+<li>The work can be shared between different programmers or teams, and the parts solved separately.</li>
+<li>A module that is needed in several places can be written once and reused.</li>
+</ul>
+
+<div class="callout ms"><p>"Describe decomposition" (2 or 3 marks): breaking the problem into sub-problems or sub-tasks (1), which makes it easier to understand, solve, program or test (1), and which leads to modules, or to work being given to different people (1). If the question names a scenario, such as a stock control program, mention it: marks are capped if you do not.</p></div>
+
+<div class="callout tip"><p>"Identify three sub-modules and describe each use" earns one mark per module, for a sensible name plus what it does. Use verb names like <code>ScanCard</code> or <code>CalculateDiscount</code>, then add "this finds the points the customer has earned".</p></div>
+
+<div class="callout tip"><p>Do not confuse the two skills. Abstraction decides what to leave out. Decomposition decides how to split what is left. Splitting a problem into sub-tasks, and refining it in steps, is also called top-down design, stepwise refinement or modularisation (see 9.2).</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+
+<div class="mcq"><p class="mcq-q">A designer of a bus timetable app leaves out the colour of each bus. Which skill is this?</p><div class="mcq-options"><button data-why="Decomposition splits a problem into sub-problems. Nothing was split here.">Decomposition</button><button data-correct>Abstraction</button><button data-why="Iteration is repeating a set of instructions in a program.">Iteration</button><button data-why="Validation checks that data is reasonable when it is entered.">Validation</button></div><p class="mcq-why">The colour is not needed for the task, so it was filtered out. That is abstraction.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which is a benefit of decomposing a large problem?</p><div class="mcq-options"><button data-why="Decomposition does not remove the need to test.">The program no longer needs testing</button><button data-why="The detail is still there; it is split up, not removed.">Unnecessary detail is removed</button><button data-correct>Different programmers can work on different modules</button><button data-why="Decomposition does not change the processor's speed.">The processor runs faster</button></div><p class="mcq-why">Separate modules can be given to separate people, tested alone, and reused.</p></div>
+
+<div class="mcq"><p class="mcq-q">A program emails customers about offers. Which item is least needed in the model?</p><div class="mcq-options"><button data-why="The email address is needed to send the message.">Email address</button><button data-why="The name is needed to address the customer.">Customer name</button><button data-why="Contact preference decides whether to send an email at all.">Contact preference</button><button data-correct>Postal address</button></div><p class="mcq-why">The messages are emailed, so the postal address has no use in this task.</p></div>
+
+<div class="mcq"><p class="mcq-q">What does a module in a decomposed program become?</p><div class="mcq-options"><button data-why="A module is a part of a program, not a hardware device.">A hardware component</button><button data-why="A module is written in the program; it is not a database table.">A database table</button><button data-why="Comments are notes in the code; they do not carry out a task.">A comment</button><button data-correct>A procedure or a function</button></div><p class="mcq-why">Each sub-problem is written as a procedure (does a task) or a function (returns a value).</p></div>
+
+<!-- coverage: "Need for and benefits of using abstraction" -> Why abstraction is needed, and its purpose (h3) -->
+<!-- coverage: "Describe the purpose of abstraction" -> Abstraction; Why abstraction is needed, and its purpose (h3) -->
+<!-- coverage: "Produce an abstract model of a system by only including essential details" -> Producing an abstract model (h3) with worked example -->
+<!-- coverage: "Describe and use decomposition; break down problems into sub-problems leading to the concept of a program module (procedure / function)" -> Decomposition; Benefits of decomposition (h3) -->

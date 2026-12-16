@@ -1,0 +1,252 @@
+<h2 class="section-title" id="sp-15-2"><span class="spec-badge"><small>Spec</small>15.2</span>Boolean algebra and logic circuits</h2>
+
+<div class="callout spec"><ul>
+<li>Produce truth tables for logic circuits, including the half adder and full adder, and gates with more than two inputs.</li>
+<li>Explain SR and JK flip-flops: draw the circuit, derive the truth table, and say why they are used to store data.</li>
+<li>Use Boolean algebra, including De Morgan's laws, to simplify a circuit or expression.</li>
+<li>Use Karnaugh maps (K-maps) to simplify logic problems, and say why they help.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A truth table lists every input combination (2<sup>n</sup> rows for n inputs). Work out one column per gate.</li>
+<li>Half adder: Sum = A XOR B, Carry = A AND B. Full adder adds a carry-in: Sum = (A XOR B) XOR Cin.</li>
+<li>A flip-flop is a circuit with two stable states that stores one bit.</li>
+<li>De Morgan: NOT(A AND B) = NOT A OR NOT B, and NOT(A OR B) = NOT A AND NOT B.</li>
+<li>A K-map uses Gray-code order, groups 1s in rectangles of 1, 2, 4, 8 or 16, and gives a simplified sum-of-products.</li>
+</ul>
+
+<h3 class="sub-title">Notation used here</h3>
+<p class="explanation">In this page, <code>A.B</code> means A AND B, <code>A + B</code> means A OR B, and <code>&not;A</code> means NOT A (the exam draws a bar over the letter). A <strong>sum-of-products</strong> (SOP) expression is a set of AND terms joined by OR, for example <code>A.B + &not;C</code>. A <strong>minterm</strong> is an AND term containing every input, one for each row where the output is 1.</p>
+
+<h3 class="sub-title">Truth tables for logic circuits</h3>
+<p class="explanation">A <strong>truth table</strong> shows the output for every possible combination of inputs. With n inputs there are 2<sup>n</sup> rows. Write the rows in binary counting order. For a circuit with several gates, add a <strong>working column</strong> for the output of each gate, and fill them from left to right.</p>
+<p class="explanation">Gates may have <strong>more than two inputs</strong>. A 3-input AND is 1 only when all three inputs are 1. A 3-input OR is 0 only when all three are 0. A 3-input NOR is 1 only when all three are 0. A 3-input NAND is 0 only when all three are 1.</p>
+<div class="derive" data-title="Truth table for X = (A AND B) OR (NOT C)">
+<div class="step"><p>Complete the truth table. Use working columns P = A.B and Q = &not;C.</p></div>
+<div class="step"><p>Three inputs give 8 rows. Calculate P and Q on each row, then X = P + Q.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>P = A.B</th><th>Q = &not;C</th><th>X = P + Q</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody></table></div></div>
+<div class="step"><p>The sum-of-products is one minterm for each row where X = 1: <code>&not;A.&not;B.&not;C + &not;A.B.&not;C + A.&not;B.&not;C + A.B.&not;C + A.B.C</code>.</p><p class="why">In a minterm, write the letter plain if the input is 1 and with NOT if the input is 0. Five rows have X = 1, so there are five minterms.</p></div>
+</div>
+<div class="callout ms"><p>Truth-table marks usually go: one mark for the working columns, then one mark for each block of output rows. For "write the sum-of-products expression" you get about one mark per two correct minterms, and extra minterms lose the mark.</p></div>
+<div class="cs-widget" data-widget="logic"></div>
+
+<h3 class="sub-title">Half adder</h3>
+<p class="explanation">A <strong>half adder</strong> adds two single bits. It has two inputs (A, B) and two outputs: <strong>Sum</strong> (S) and <strong>Carry</strong> (C).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>Sum = A XOR B</th><th>Carry = A.B</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p class="explanation">It is built from one XOR gate (Sum) and one AND gate (Carry). It is called "half" because it has no carry-in, so it cannot be chained to add longer numbers.</p>
+<div class="callout ms"><p>The exam gives a circuit with two inputs and two outputs E and F. The marks are: E = XOR and F = AND in the table (one mark per column); the circuit is a half adder; E is the sum and F is the carry.</p></div>
+
+<h3 class="sub-title">Full adder</h3>
+<p class="explanation">A <strong>full adder</strong> adds two bits and a <strong>carry-in</strong> (Cin) from the previous column. It has three inputs and two outputs: Sum and carry-out (Cout).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>Cin</th><th>Sum</th><th>Cout</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p class="explanation">The Sum is 1 when an odd number of inputs are 1. The expressions are:</p>
+<ul>
+<li>Sum = (A XOR B) XOR Cin</li>
+<li>Cout = ((A XOR B) AND Cin) OR (A AND B)</li>
+</ul>
+<p class="explanation">A full adder is two half adders and an OR gate. The first half adder adds A and B. The second adds that sum to Cin. The OR gate combines the two carries. Full adders chained together (carry-out into the next carry-in) add binary numbers of any length.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="A full adder made from two half adders and an OR gate">
+<defs><marker id="arr-15-2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-text" x="40" y="105" text-anchor="end">A</text>
+<text class="dg-text" x="40" y="135" text-anchor="end">B</text>
+<text class="dg-text" x="40" y="39" text-anchor="end">Cin</text>
+<line class="dg-line" x1="50" y1="100" x2="140" y2="100" marker-end="url(#arr-15-2-a)"/>
+<line class="dg-line" x1="50" y1="130" x2="140" y2="130" marker-end="url(#arr-15-2-a)"/>
+<rect class="dg-fill" x="140" y="80" width="120" height="70"/>
+<text class="dg-small" x="200" y="108" text-anchor="middle">Half adder 1</text>
+<text class="dg-small" x="200" y="128" text-anchor="middle">S above, C below</text>
+<line class="dg-line" x1="50" y1="35" x2="330" y2="35" marker-end="url(#arr-15-2-a)"/>
+<polyline class="dg-line" points="260,100 300,100 300,70 330,70" marker-end="url(#arr-15-2-a)"/>
+<rect class="dg-fill" x="330" y="20" width="120" height="70"/>
+<text class="dg-small" x="390" y="48" text-anchor="middle">Half adder 2</text>
+<text class="dg-small" x="390" y="68" text-anchor="middle">S above, C below</text>
+<line class="dg-line" x1="450" y1="35" x2="650" y2="35" marker-end="url(#arr-15-2-a)"/>
+<text class="dg-text" x="660" y="39" text-anchor="start">Sum</text>
+<polyline class="dg-line" points="450,70 500,70 500,115 540,115" marker-end="url(#arr-15-2-a)"/>
+<polyline class="dg-line" points="260,130 520,130 520,145 540,145" marker-end="url(#arr-15-2-a)"/>
+<rect class="dg-accent" x="540" y="100" width="70" height="60"/>
+<text class="dg-text" x="575" y="135" text-anchor="middle">OR</text>
+<line class="dg-line" x1="610" y1="130" x2="650" y2="130" marker-end="url(#arr-15-2-a)"/>
+<text class="dg-text" x="660" y="134" text-anchor="start">Cout</text>
+</svg>
+<figcaption>The sum of half adder 1 and Cin go into half adder 2. The two carries go through an OR gate.</figcaption>
+</figure>
+<div class="callout ms"><p>For a full adder circuit the marks are: name it as a full adder; X (or Sum) is the sum and Y (or Cout) is the carry-out; the third input R (Cin) is the carry-in. Expressions such as X = (P XOR Q) XOR R and Y = ((P XOR Q) AND R) OR (P AND Q) are credited.</p></div>
+
+<h3 class="sub-title">Flip-flops: SR</h3>
+<p class="explanation">A <strong>flip-flop</strong> is a logic circuit with two stable states, so it can remember one bit. Its output depends on its inputs and on its previous output. An <strong>SR flip-flop</strong> has a <strong>Set</strong> input (S), a <strong>Reset</strong> input (R) and two outputs, Q and &not;Q (always opposite).</p>
+<p class="explanation">It is built from two cross-coupled NOR gates: the output of each gate is fed back into an input of the other.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="An SR flip-flop made from two cross-coupled NOR gates">
+<defs><marker id="arr-15-2-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-bold" x="90" y="70" text-anchor="end">R (Reset)</text>
+<line class="dg-line" x1="100" y1="65" x2="250" y2="65" marker-end="url(#arr-15-2-b)"/>
+<rect class="dg-box" x="250" y="50" width="80" height="60"/>
+<text class="dg-text" x="290" y="85" text-anchor="middle">NOR</text>
+<line class="dg-line" x1="330" y1="80" x2="560" y2="80" marker-end="url(#arr-15-2-b)"/>
+<text class="dg-bold" x="575" y="85" text-anchor="start">Q</text>
+<text class="dg-bold" x="90" y="220" text-anchor="end">S (Set)</text>
+<line class="dg-line" x1="100" y1="215" x2="250" y2="215" marker-end="url(#arr-15-2-b)"/>
+<rect class="dg-box" x="250" y="170" width="80" height="60"/>
+<text class="dg-text" x="290" y="205" text-anchor="middle">NOR</text>
+<line class="dg-line" x1="330" y1="200" x2="560" y2="200" marker-end="url(#arr-15-2-b)"/>
+<text class="dg-bold" x="575" y="205" text-anchor="start">&not;Q</text>
+<polyline class="dg-dash" points="420,80 420,135 215,160 215,185 250,185" marker-end="url(#arr-15-2-b)"/>
+<polyline class="dg-dash" points="480,200 480,150 235,130 235,95 250,95" marker-end="url(#arr-15-2-b)"/>
+<circle class="dg-fill" cx="420" cy="80" r="4"/>
+<circle class="dg-fill" cx="480" cy="200" r="4"/>
+</svg>
+<figcaption>Q feeds back to the lower gate and &not;Q feeds back to the upper gate. The dashed feedback lines cross but are not joined.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>S</th><th>R</th><th>Q (next)</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>no change</td><td>Holds (remembers) the stored bit</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>Set: stores 1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>Reset: stores 0</td></tr>
+<tr><td>1</td><td>1</td><td>undefined</td><td>Invalid: both outputs would be 0, and the result is unpredictable when the inputs return to 0</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Setting an SR flip-flop (NOR design)">
+<div class="step"><p>Start with S = 1 and R = 0. What are Q and &not;Q?</p></div>
+<div class="step"><p>The lower NOR gate has inputs S = 1 and Q. A NOR with a 1 input always gives 0, so &not;Q = 0.</p></div>
+<div class="step"><p>The upper NOR gate has inputs R = 0 and &not;Q = 0. NOR(0, 0) = 1, so Q = 1.</p><p class="why">Now set S back to 0. The lower gate has inputs 0 and Q = 1, so &not;Q stays 0, and Q stays 1. The circuit remembers the 1.</p></div>
+</div>
+<div class="callout ms"><p>For "draw a logic circuit for an SR flip-flop" the marks are for: two cross-coupled gates (NAND or NOR are both accepted), each with two inputs, the correct feedback connections, and inputs labelled S (Set) and R (Reset). "State the purpose of a flip-flop": to store a single binary digit (one bit).</p></div>
+
+<h3 class="sub-title">Flip-flops: JK</h3>
+<p class="explanation">A <strong>JK flip-flop</strong> improves on the SR flip-flop. It has inputs J (like Set), K (like Reset) and a <strong>clock</strong> input, and outputs Q and &not;Q. Inside, two AND gates sit in front of an SR flip-flop. The upper gate has inputs J, clock and &not;Q, and drives S. The lower gate has inputs K, clock and Q, and drives R. Because the gates use the fed-back outputs, J = K = 1 is allowed: the output <strong>toggles</strong> (flips). There is no invalid state.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>J</th><th>K</th><th>Q (next, on a clock pulse)</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>Q (no change)</td><td>Hold</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+<tr><td>1</td><td>1</td><td>&not;Q</td><td>Toggle</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Why J = K = 1 toggles">
+<div class="step"><p>Suppose Q = 0 (so &not;Q = 1), J = 1, K = 1 and the clock is 1. What is the next Q?</p></div>
+<div class="step"><p>Upper AND = J.clock.&not;Q = 1.1.1 = 1, so S = 1. Lower AND = K.clock.Q = 1.1.0 = 0, so R = 0.</p></div>
+<div class="step"><p>S = 1, R = 0 sets the SR flip-flop, so Q becomes 1.</p><p class="why">If Q had been 1, the upper AND would be 0 and the lower AND would be 1, which resets Q to 0. Either way Q flips.</p></div>
+</div>
+
+<h3 class="sub-title">Flip-flops as data storage</h3>
+<p class="explanation">Each flip-flop keeps one bit for as long as power is on. It does not need to be refreshed. Eight flip-flops side by side store a byte, and groups of flip-flops make registers. Flip-flops are also used in fast memory such as cache and SRAM. The exam answer is: circuits with two states, used as storage elements (memory), each storing 1 bit.</p>
+
+<h3 class="sub-title">Boolean algebra and De Morgan's laws</h3>
+<p class="explanation"><strong>Boolean algebra</strong> is the algebra of true/false values. We use it to rewrite a logic expression as a simpler one, which needs fewer gates. These rules are always true:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Law</th><th>AND form</th><th>OR form</th></tr></thead>
+<tbody>
+<tr><td>Commutative</td><td>A.B = B.A</td><td>A + B = B + A</td></tr>
+<tr><td>Associative</td><td>(A.B).C = A.(B.C)</td><td>(A + B) + C = A + (B + C)</td></tr>
+<tr><td>Distributive</td><td>A.(B + C) = A.B + A.C</td><td>A + B.C = (A + B).(A + C)</td></tr>
+<tr><td>Identity</td><td>A.1 = A</td><td>A + 0 = A</td></tr>
+<tr><td>Null</td><td>A.0 = 0</td><td>A + 1 = 1</td></tr>
+<tr><td>Idempotent</td><td>A.A = A</td><td>A + A = A</td></tr>
+<tr><td>Complement</td><td>A.&not;A = 0</td><td>A + &not;A = 1</td></tr>
+<tr><td>Double negation</td><td colspan="2">&not;(&not;A) = A</td></tr>
+<tr><td>Absorption</td><td>A.(A + B) = A</td><td>A + A.B = A</td></tr>
+<tr><td>Redundancy</td><td>A.(&not;A + B) = A.B</td><td>A + &not;A.B = A + B</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>De Morgan's laws</strong> show how NOT works over AND and OR:</p>
+<ul>
+<li>&not;(A.B) = &not;A + &not;B (NOT of an AND is the OR of the NOTs).</li>
+<li>&not;(A + B) = &not;A.&not;B (NOT of an OR is the AND of the NOTs).</li>
+</ul>
+<p class="explanation">To apply them: break the bar over the whole term, and change the operator (AND becomes OR, OR becomes AND). They extend to more inputs: &not;(A + B + C) = &not;A.&not;B.&not;C.</p>
+<div class="derive" data-title="Simplify NOT(NOT A + B).(A + NOT C)">
+<div class="step"><p>Simplify X = &not;(&not;A + B).(A + &not;C), showing each law used.</p></div>
+<div class="step"><p>Apply De Morgan to the first bracket: &not;(&not;A + B) = &not;(&not;A).&not;B = A.&not;B (double negation). So X = A.&not;B.(A + &not;C).</p></div>
+<div class="step"><p>Expand with the distributive law: X = A.&not;B.A + A.&not;B.&not;C. Idempotent law (A.A = A): X = A.&not;B + A.&not;B.&not;C.</p></div>
+<div class="step"><p>Absorption (P + P.Q = P with P = A.&not;B): X = A.&not;B.</p><p class="why">Check with A = 1, B = 0, C = 1: the original gives &not;(0 + 0).(1 + 0) = 1.1 = 1, and A.&not;B = 1. They agree.</p></div>
+</div>
+<div class="derive" data-title="Simplify A.B.C + A.B.NOT C + A.NOT B.C">
+<div class="step"><p>Simplify Z = A.B.C + A.B.&not;C + A.&not;B.C.</p></div>
+<div class="step"><p>Take A.B out of the first two terms: A.B.(C + &not;C) + A.&not;B.C. The complement law gives C + &not;C = 1, so Z = A.B + A.&not;B.C.</p></div>
+<div class="step"><p>Take A out: Z = A.(B + &not;B.C). The redundancy law gives B + &not;B.C = B + C.</p></div>
+<div class="step"><p>Z = A.(B + C), or A.B + A.C.</p><p class="why">A K-map of the same function gives the same answer, which is a good way to check.</p></div>
+</div>
+<div class="callout ms"><p>For "simplify using Boolean algebra, showing working" the marks are for each law correctly applied (De Morgan, distributive, idempotent, complement, absorption or redundancy), then one mark for the final answer. If you skip the working you lose the working marks, even with a right answer.</p></div>
+<div class="callout tip"><p>Typical moves: duplicate a term (A = A + A), factor out a shared letter, replace X + &not;X with 1, and replace X.1 with X. If you see a bar over a bracket, use De Morgan first.</p></div>
+
+<h3 class="sub-title">Karnaugh maps</h3>
+<p class="explanation">A <strong>Karnaugh map (K-map)</strong> is a grid that shows a truth table so that simplifying becomes a matter of circling groups of 1s. Its benefits compared with algebra are: it is quicker, it is systematic, it needs no laws to be remembered, mistakes are easier to see, and it gives the simplest sum-of-products with the fewest gates.</p>
+<ol>
+<li>Draw the grid: 2 variables give 4 cells, 3 give 8, 4 give 16.</li>
+<li>Label the rows and columns in <strong>Gray code</strong> (00, 01, 11, 10), so that only one variable changes between neighbouring cells. Never write 00, 01, 10, 11.</li>
+<li>Put a 1 in the cell of each truth-table row where the output is 1 (and 0 or blank elsewhere).</li>
+<li>Loop groups of 1s. A group must be a rectangle of 1, 2, 4, 8 or 16 cells (powers of two). No diagonals, no 0s inside.</li>
+<li>Make each group as large as possible. Groups may overlap. Every 1 must be in at least one group.</li>
+<li>Edges <strong>wrap around</strong>: the left and right columns are neighbours, so are the top and bottom rows, and all four corners together form a group.</li>
+<li>For each group, keep only the variables that do not change inside it. Write them as an AND term, and join the terms with OR.</li>
+</ol>
+<div class="derive" data-title="K-map for X = (A AND B) OR NOT C">
+<div class="step"><p>Use the truth table from earlier: X is 1 for ABC = 000, 010, 100, 110, 111. Draw the 3-variable map and simplify.</p></div>
+<div class="step"><p>Rows are A, columns are BC in Gray order.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A \ BC</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+</tbody></table></div></div>
+<div class="step"><p>Group 1: the four cells in columns 00 and 10 (they are neighbours by wrap-around). In this group A and B change but C = 0 stays, so the term is &not;C.</p><p>Group 2: the two cells in row A = 1, columns 11 and 10. A = 1 and B = 1 stay, C changes, so the term is A.B.</p></div>
+<div class="step"><p>X = &not;C + A.B.</p><p class="why">This matches the algebra answer, and it needs two gates instead of five minterms.</p></div>
+</div>
+<p class="explanation">For four variables the grid is 4 &times; 4. Rows are AB and columns are CD, both in Gray order (00, 01, 11, 10). Here is a map with a 2 &times; 2 block in the middle and four corners:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>AB \ CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+<tbody>
+<tr><td>00</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>01</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>11</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>10</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p class="explanation">The middle block (B = 1 and D = 1) gives B.D. The four corners (B = 0 and D = 0) give &not;B.&not;D. So Z = B.D + &not;B.&not;D.</p>
+<div class="callout ms"><p>A K-map question has three parts: (i) fill the map from the truth table or expression (2 marks, 1 mark if one cell is wrong); (ii) draw the loops (1 mark per correct loop); (iii) write the simplified sum-of-products (one mark per correct term, and nothing extra). A further part may ask you to simplify the result again with Boolean algebra.</p></div>
+<div class="callout warn"><p>Common mistakes: a group of 3 or 6 cells, forgetting the wrap-around, and listing the variables that change instead of the ones that stay the same.</p></div>
+<div class="cs-widget" data-widget="kmap"></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A half adder has inputs A = 1 and B = 1. What are its Sum and Carry?</p><div class="mcq-options"><button data-why="Sum = 1 and Carry = 1 would be 3, but 1 + 1 is 2 (binary 10).">Sum 1, Carry 1</button><button data-correct>Sum 0, Carry 1</button><button data-why="1 + 1 in binary is 10, so the carry is 1.">Sum 1, Carry 0</button><button data-why="The carry is the AND of the inputs, which is 1 here.">Sum 0, Carry 0</button></div><p class="mcq-why">1 + 1 = binary 10: the sum bit is 0 (XOR) and the carry bit is 1 (AND).</p></div>
+<div class="mcq"><p class="mcq-q">What is the full adder output when A = 1, B = 1 and Cin = 1?</p><div class="mcq-options"><button data-why="That would be 1 + 1 + 1 = 3 with no carry, which is wrong. 3 is binary 11.">Sum 0, Cout 0</button><button data-why="Sum 0, Cout 1 is binary 10, which is 2. The total is 3.">Sum 0, Cout 1</button><button data-why="Sum 1, Cout 0 is binary 01, which is 1.">Sum 1, Cout 0</button><button data-correct>Sum 1, Cout 1</button></div><p class="mcq-why">1 + 1 + 1 = 3 = binary 11, so both Sum and Cout are 1.</p></div>
+<div class="mcq"><p class="mcq-q">What is the result of applying De Morgan's law to NOT(A + B + C)?</p><div class="mcq-options"><button data-why="This changes the operator but forgets to NOT the whole expression correctly; the bar is dropped.">A.B.C</button><button data-why="De Morgan changes OR into AND, not into another OR.">NOT A + NOT B + NOT C</button><button data-correct>NOT A . NOT B . NOT C</button><button data-why="This is NOT(A.B.C) with the operators changed the wrong way.">NOT(A.B.C)</button></div><p class="mcq-why">Break the bar and change OR to AND: NOT A . NOT B . NOT C.</p></div>
+<div class="mcq"><p class="mcq-q">An SR flip-flop has S = 0 and R = 0. What does it do?</p><div class="mcq-options"><button data-why="Set needs S = 1.">It sets Q to 1</button><button data-why="Reset needs R = 1.">It resets Q to 0</button><button data-correct>It keeps the bit it already stores</button><button data-why="The invalid state is S = 1 and R = 1.">It enters the invalid state</button></div><p class="mcq-why">With both inputs 0 the feedback holds the previous state, which is how it remembers one bit.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a valid group on a K-map?</p><div class="mcq-options"><button data-why="Groups must be powers of two (1, 2, 4, 8, 16). Three is not allowed.">A rectangle of three 1s</button><button data-why="Diagonal cells are not neighbours, so they cannot form a group.">Two 1s touching only at a corner</button><button data-correct>The four corner cells of a 4 &times; 4 map</button><button data-why="A group may not contain a 0.">A block of four cells that includes a 0</button></div><p class="mcq-why">The edges wrap around, so the four corners are all neighbours and form a group of four.</p></div>
+
+<!-- coverage: "Produce truth tables for logic circuits including half adders and full adders" -> Truth tables, Half adder, Full adder (h3) -->
+<!-- coverage: "May include logic gates with more than two inputs" -> Truth tables for logic circuits (h3), 3-input gates paragraph and worked example -->
+<!-- coverage: "flip-flop (SR, JK); draw a logic circuit and derive a truth table" -> Flip-flops: SR (diagram, table), Flip-flops: JK (table, derivation) -->
+<!-- coverage: "role of flip-flops as data storage elements" -> Flip-flops as data storage (h3) -->
+<!-- coverage: "Boolean algebra; De Morgan's laws; perform Boolean algebra using De Morgan's laws" -> Boolean algebra and De Morgan's laws (h3), laws table and worked examples -->
+<!-- coverage: "Simplify a logic circuit/expression using Boolean algebra" -> Boolean algebra and De Morgan's laws (h3), two worked simplifications -->
+<!-- coverage: "benefits of using Karnaugh maps; solve logic problems using Karnaugh maps" -> Karnaugh maps (h3), rules, worked 3-variable and 4-variable examples -->
