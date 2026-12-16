@@ -12,6 +12,14 @@
   const SITE = window.IALQB_SITE;
   if (!SITE) return;
   const ORDER = ['physics', 'chemistry', 'biology', 'maths', 'it', 'cs'];
+  // IT is taught to two boards, kept as two subjects that share a family in js/sitemap.js:
+  // Cambridge 9626 ('it') and Edexcel ('it-edexcel'). The menu has one IT, whose panel opens with a
+  // switch between them; the home page's IT card has the same switch (js/landing.js). The board
+  // last used is kept in ialqb_board_<family>, so both open at it.
+  const familyOf = (key) => {
+    const f = SITE[key] && SITE[key].family;
+    return f ? Object.keys(SITE).filter((k) => SITE[k].family === f) : [key];
+  };
   // CRAZY mode (the old design, set by js/theme.js): the bar is built as the old design built it.
   const OG = window.IALQB_OG === true;
   // Subjects with a unit video on videos.html, and the unit it opens at (add one as each goes live).
@@ -36,6 +44,84 @@
   const pageSubject = window.NOTES_SUBJECT || (SITE[params.get('s')] ? params.get('s') : (appPage ? 'physics' : null));
 
   const readJson = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } };
+
+  /* Until 2026-12-16 the site's IT was Edexcel's, saved under "it"; from then "it" is Cambridge 9626
+     and Edexcel IT is "it-edexcel". Once per browser, whatever was saved for Edexcel IT (its
+     question ids start WIT1) moves to "it-edexcel", so a student's ticks, reviews and place stay
+     with the board they belong to. */
+  (function moveEdexcelIt() {
+    try {
+      if (localStorage.getItem('ialqb_it_split')) return;
+      const E = 'it-edexcel';
+      const isEdx = (id) => /^WIT1/.test(String(id));
+      const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+      let moved = 0;
+      ['ialqb_tb_done_', 'ialqb_tb_later_', 'ialqb_tb_sel_', 'ialqb_papers_done_'].forEach((p) => {
+        const old = readJson(p + 'it');
+        if (!Array.isArray(old) || !old.some(isEdx)) return;
+        const mine = readJson(p + E);
+        const into = Array.isArray(mine) ? mine : [];
+        old.filter(isEdx).forEach((id) => { if (into.indexOf(id) < 0) into.push(id); });
+        write(p + E, into);
+        write(p + 'it', old.filter((id) => !isEdx(id)));
+        moved++;
+      });
+      const rev = readJson('ialqb_review_it');
+      if (rev && typeof rev === 'object' && !Array.isArray(rev) && Object.keys(rev).some(isEdx)) {
+        const into = readJson('ialqb_review_' + E) || {};
+        Object.keys(rev).filter(isEdx).forEach((id) => { into[id] = rev[id]; delete rev[id]; });
+        write('ialqb_review_' + E, into);
+        write('ialqb_review_it', rev);
+      }
+      // Progress counts and the places last studied, when they are Edexcel's.
+      const done = readJson('ialqb_tb_done_' + E) || [];
+      const cam = (readJson('ialqb_tb_done_it') || []).length;
+      if (moved && done.length && !cam) {
+        ['ialqb_tb_progress_', 'ialqb_tb_total_'].forEach((p) => {
+          const v = localStorage.getItem(p + 'it');
+          if (v != null) { localStorage.setItem(p + E, v); localStorage.removeItem(p + 'it'); }
+        });
+      }
+      const OLD_NOTES = /^notes\/it\/(0[1-9]|1[0-9])-(hardware-and-software|networks|the-online-environment|it-systems|data-and-databases|wider-issues|understanding-the-functionality-of-html|understanding-the-functionality-of-css|understanding-the-functions-of-javascript|designing-web-pages|the-semantic-web|manipulating-data|enabling-technologies|using-it-systems-in-organisations|systems-development|emerging-technologies|use-of-features-of-database-solutions|relational-database-concepts|database-solutions)\.html/;
+      const fix = (p) => {
+        if (!p || p.s !== 'it') return null;
+        if (p.kind === 'notes' && OLD_NOTES.test(p.href || '')) return Object.assign({}, p, { s: E, href: p.href.replace('notes/it/', 'notes/' + E + '/') });
+        if (p.kind === 'papers' && /\bWIT1|Unit \d/.test(p.name || '')) return Object.assign({}, p, { s: E, href: String(p.href || '').replace('s=it', 's=' + E) });
+        if (isEdx(p.item || '')) return Object.assign({}, p, { s: E });
+        return null;
+      };
+      ['ialqb_last', 'ialqb_place_it', 'ialqb_last_it'].forEach((k) => {
+        const v = readJson(k);
+        const f = fix(v && v.s ? v : v ? Object.assign({ s: 'it' }, v) : null);
+        if (!f) return;
+        if (k === 'ialqb_last') write(k, f);
+        else { if (!v.s) delete f.s; write(k.replace(/it$/, E), f); localStorage.removeItem(k); }
+      });
+      // The study planner's saved exams and tests: an Edexcel unit (WIT11 to WIT14) is Edexcel IT's.
+      const plan = readJson('ialqb_plan');
+      if (plan && typeof plan === 'object') {
+        let changed = false;
+        ['exams', 'tests'].forEach((k) => (Array.isArray(plan[k]) ? plan[k] : []).forEach((x) => {
+          if (x && x.s === 'it' && /^WIT1/.test(String(x.u))) { x.s = E; changed = true; }
+        }));
+        if (changed) { write('ialqb_plan', plan); localStorage.removeItem('ialqb_plan_day'); }
+      }
+      localStorage.setItem('ialqb_it_split', '1');
+    } catch (e) { /* storage blocked: nothing to move */ }
+  })();
+
+  // The board in use in each family: this page's when it is one of them, else the one last used.
+  const boardOf = (key) => {
+    const fam = familyOf(key);
+    if (fam.length < 2) return key;
+    if (fam.indexOf(pageSubject) >= 0) return pageSubject;
+    let saved = null;
+    try { saved = localStorage.getItem('ialqb_board_' + SITE[key].family); } catch (e) { /* storage blocked */ }
+    return fam.indexOf(saved) >= 0 ? saved : fam[0];
+  };
+  if (pageSubject && familyOf(pageSubject).length > 1) {
+    try { localStorage.setItem('ialqb_board_' + SITE[pageSubject].family, pageSubject); } catch (e) { /* storage blocked */ }
+  }
 
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -112,6 +198,7 @@
       const light = theme === 'light';
       b.innerHTML = (light ? MOON : SUN) + '<span>' + (light ? 'Dark mode' : 'Light mode') + '</span>';
       b.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+      b.title = light ? 'Dark mode' : 'Light mode';
     };
     paint(T.get());
     T.onChange(paint);
@@ -206,14 +293,54 @@
   const doneNote = (p) => (p && p[0] ? p[0].toLocaleString() + ' of ' + p[1].toLocaleString() + ' done' : null);
 
   function panel(key) {
-    const s = SITE[key];
-    const prog = progressOf(key);
     const box = el('div', 'site-nav-panel');
     box.id = 'site-nav-panel-' + key;
     box.dataset.navSubject = key;
     box.dataset.subject = key;   // the subject's accent (css/control.css)
     box.hidden = true;
+    const fam = familyOf(key);
+    if (fam.length < 2) { fillPanel(box, key); return box; }
 
+    // A subject taught to two boards: a switch, then each board's columns, one shown at a time.
+    const on = boardOf(key);
+    const sw = el('div', 'site-nav-boards');
+    sw.setAttribute('role', 'group');
+    sw.setAttribute('aria-label', SITE[key].label + ': exam board');
+    box.appendChild(sw);
+    const parts = fam.map((k) => {
+      const b = el('button', 'site-nav-board-pick', SITE[k].boardName || SITE[k].label);
+      b.type = 'button';
+      b.dataset.pick = k;
+      sw.appendChild(b);
+      const part = el('div', 'site-nav-board');
+      part.dataset.board = k;
+      fillPanel(part, k);
+      box.appendChild(part);
+      return [b, part];
+    });
+    const show = (k, keep) => {
+      parts.forEach(([b, part]) => {
+        b.setAttribute('aria-pressed', String(b.dataset.pick === k));
+        part.hidden = part.dataset.board !== k;
+      });
+      if (keep) {
+        try { localStorage.setItem('ialqb_board_' + SITE[key].family, k); } catch (e) { /* storage blocked */ }
+        // The home page's IT card follows (js/landing.js), and this follows the card.
+        window.dispatchEvent(new CustomEvent('ialqb-board', { detail: { family: SITE[key].family, board: k } }));
+      }
+    };
+    sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.pick, true); });
+    window.addEventListener('ialqb-board', (e) => {
+      if (e.detail && e.detail.family === SITE[key].family && fam.indexOf(e.detail.board) >= 0) show(e.detail.board, false);
+    });
+    show(on, false);
+    return box;
+  }
+
+  // One subject's columns and foot, in box (a panel, or one board's part of it).
+  function fillPanel(box, key) {
+    const s = SITE[key];
+    const prog = progressOf(key);
     const cols = el('div', 'site-nav-cols');
     if (key === 'maths') {
       box.classList.add('is-strands');
@@ -264,7 +391,6 @@
     }
     foot.appendChild(side);
     box.appendChild(foot);
-    return box;
   }
 
   /* ---------- Where you left off ----------
@@ -289,9 +415,21 @@
       const label = SITE[p.s].label;
       if (p.kind === 'notes') return [label + ' notes', label + ' notes: ' + (p.name || 'notes') + (p.sectionName ? ', ' + p.sectionName : '')];
       if (p.kind === 'papers') return [label + ' papers', label + ' past papers' + (p.name ? ' (' + p.name + ')' : '')];
-      const names = bankTopics(p).map((k) => k.split(' > ').pop());
-      const where = !names.length ? 'all topics' : names.length <= 2 ? names.join(' and ') : names[0] + ' and ' + (names.length - 1) + ' more';
+      const where = PLACE.parts(p).where;
       return [label, label + ' question bank: ' + where + (p.name ? ', at "' + p.name + '"' : '')];
+    },
+    // The same in three parts, for the landing page's card: what it is, where in it, and the
+    // question or section reached.
+    parts(p) {
+      const label = SITE[p.s].label;
+      if (p.kind === 'notes') return { what: label + ' notes', where: p.name || '', at: p.sectionName || '' };
+      if (p.kind === 'papers') return { what: label + ' past papers', where: p.name || '', at: '' };
+      // The readable names the bank saves with the place; for a place saved before it did, a spec
+      // point's key ("S25 - a be able to use the equation for viscous dra", cut short) gives its code.
+      const names = p.names && p.names.length ? p.names
+        : bankTopics(p).map((k) => { const last = k.split(' > ').pop(); const m = /^(\S+)\s+-\s+/.exec(last); return m ? m[1] : last; });
+      const where = !names.length ? 'all topics' : names.length <= 2 ? names.join(' and ') : names[0] + ' and ' + (names.length - 1) + ' more';
+      return { what: label + ' question bank', where: where, at: p.name ? '“' + p.name + '”' : '' };
     },
     save(p) {
       p.at = Date.now();
@@ -312,6 +450,7 @@
     a.appendChild(el('span', 'site-nav-continue-label', 'Continue'));
     a.appendChild(el('span', 'site-nav-continue-where', words[0]));
     a.title = 'Back to ' + words[1];
+    a.dataset.subject = last.s;    // its edge in that subject's colour (css/nav.css)
     return a;
   }
 
@@ -373,7 +512,7 @@
     const list = el('ul', 'site-nav-list');
     ORDER.forEach((key) => {
       const li = el('li', 'site-nav-item');
-      const btn = el('button', 'site-nav-trigger' + (key === pageSubject ? ' is-current' : ''));
+      const btn = el('button', 'site-nav-trigger' + (familyOf(key).indexOf(pageSubject) >= 0 ? ' is-current' : ''));
       btn.type = 'button';
       btn.innerHTML = '<span></span>' + CHEVRON;
       btn.firstChild.textContent = SITE[key].short || SITE[key].label;
@@ -389,9 +528,7 @@
 
     const end = el('div', 'site-nav-end');
     end.appendChild(plannerLink());
-    const about = el('a', 'site-nav-about', 'About');
-    about.href = link('index.html#about');
-    end.appendChild(about);
+    // About is in the foot of every page (footer()), and the last row of the phone menu.
     const cont = continueLink();
     if (cont) end.appendChild(cont);
     // Settings (settings.html): light or dark mode, and how the question bank shows mark schemes.
@@ -408,6 +545,27 @@
     burger.type = 'button';
     burger.setAttribute('aria-controls', 'site-nav-menu');
     end.appendChild(burger);
+    // On a phone the bar keeps Continue and Menu: the planner, Settings and light / dark move into
+    // the menu, as its last rows (css/nav.css shows them there only).
+    const extra = (node) => {
+      if (!node) return;
+      const li = el('li', 'site-nav-item site-nav-extra');
+      node.className = 'site-nav-extra-link';
+      li.appendChild(node);
+      list.appendChild(li);
+    };
+    const planRow = plannerLink();
+    planRow.querySelector('.site-nav-planner-t').textContent = 'Study planner';
+    extra(planRow);
+    const setRow = el('a');
+    setRow.href = link('settings.html');
+    setRow.innerHTML = SLIDERS + '<span>Settings</span>';
+    if (file === 'settings.html') setRow.setAttribute('aria-current', 'page');
+    extra(setRow);
+    extra(themeButton());
+    const aboutRow = el('a', null, 'About IAL Prep');
+    aboutRow.href = link('index.html#about');
+    extra(aboutRow);
 
     bar.append(logo, menu, end);
     header.appendChild(bar);
@@ -491,7 +649,15 @@
     const priv = el('a', 'site-foot-privacy', 'Privacy');
     priv.href = link('privacy.html');
     if (file === 'privacy.html') priv.setAttribute('aria-current', 'page');
-    inner.append(mail, note, priv);
+    // About (the home page's own section): the bar has no room for it (CRAZY mode's bar keeps it).
+    if (OG) inner.append(mail, note, priv);
+    else {
+      const about = el('a', 'site-foot-privacy', 'About');
+      about.href = link('index.html#about');
+      const links = el('p', 'site-foot-links');
+      links.append(about, priv);
+      inner.append(mail, note, links);
+    }
     foot.appendChild(inner);
     const column = document.querySelector('main.content');
     (column || document.body).appendChild(foot);
@@ -588,6 +754,27 @@
     else if (wide.addListener) wide.addListener(onWidth);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
-  else build();
+  /* A page of a subject taught to two boards (IT) that has a twin on the other board (the question
+     bank, past papers, study report and notes home) gets a switch under its heading, to the same
+     page for the other board. A notes topic page has no twin: the menu's switch covers it. */
+  function boardSwitch() {
+    const fam = pageSubject ? familyOf(pageSubject) : [];
+    if (fam.length < 2) return;
+    const notesHome = !!window.NOTES_SUBJECT && /\/notes\/[^/]+\/(index(\.html)?)?$/.test(location.pathname);
+    const h1 = document.querySelector('main h1') || document.querySelector('h1');
+    if (!h1 || !(appPage || notesHome) || document.querySelector('.board-switch')) return;
+    const box = el('nav', 'board-switch');
+    box.setAttribute('aria-label', (SITE[pageSubject].short || SITE[pageSubject].label) + ': exam board');
+    fam.forEach((k) => {
+      const a = el('a', null, SITE[k].boardName || SITE[k].label);
+      a.href = notesHome ? link(SITE[k].notesHome || SITE[k].notesDir || '') : link(file + '?s=' + k);
+      if (k === pageSubject) a.setAttribute('aria-current', 'page');
+      box.appendChild(a);
+    });
+    h1.after(box);
+  }
+
+  function start() { build(); boardSwitch(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

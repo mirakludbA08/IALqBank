@@ -39,8 +39,9 @@
     const total = q.marks != null ? q.marks : '?';
     const parts = [q.img || q.question ? 'the question' : null, q.mcq != null ? null : 'my answer', q.msPicture ? 'the official mark scheme' : null].filter(Boolean);
     const L = [];
-    // Computer Science (9618) and IT (9626) are Cambridge's; every other subject is Pearson's.
-    const caie = q.subject === 'Computer Science' || q.subject === 'IT';
+    // Computer Science (9618) and IT (9626) are Cambridge's; every other subject is Pearson's,
+    // Edexcel IT included (js/topicbank.js passes the board).
+    const caie = q.board ? q.board === 'Cambridge' : q.subject === 'Computer Science' || q.subject === 'IT';
     const board = caie ? 'Cambridge International AS & A Level ' : 'Pearson Edexcel International A Level ';
     L.push('Mark my answer to this ' + board + q.subject + ' question: ' + q.title +
       (q.name ? ' (' + q.name + ')' : '') + (q.marks != null ? ', ' + marksText(q.marks) : '') + '.');

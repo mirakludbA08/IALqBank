@@ -38,15 +38,15 @@
 }
 .topicbank.tb-mock .tb-subjects-row { display: none; }
 .topicbank .tb-title {
-  margin: 4px 0 0;
-  font: 700 clamp(28px, 2.8vw, 40px)/1.04 var(--f-display);
+  margin: 0;
+  font: 700 clamp(26px, 2.3vw, 32px)/1.04 var(--f-display);
   letter-spacing: -0.012em;
 }
 .topicbank .tb-lede {
   max-width: 78ch;
-  margin: 10px 0 0;
-  color: var(--ink-2);
-  font-size: 16px;
+  margin: 4px 0 0;
+  color: var(--ink-3);
+  font-size: 14px;
 }
 .topicbank .tb-lede a { color: var(--ink); font-weight: 600; }
 .topicbank .tb-views { margin-top: 18px; border-bottom: 1px solid var(--line); width: max-content; max-width: 100%; }
@@ -73,7 +73,9 @@
 .topicbank .tb-empty { padding: 22px; border: 1px dashed var(--line-2); }
 
 /* ---------- Unit tabs ---------- */
-.topicbank .tb-units-row { margin-top: 26px; }
+.topicbank .tb-units-row { margin-top: 14px; }
+/* The [ and ] keys still switch Units (the ? list says so); their hints by the tabs are left out. */
+.topicbank .tb-units-row > .ctl-key.is-hint { display: none; }
 .topicbank .tb-units {
   flex: 1;
   overflow-x: auto;
@@ -96,8 +98,10 @@
   color: var(--ink-2);
   font-size: 14px;
 }
+.topicbank .tb-unit-name[hidden] { display: none; }
 .topicbank .tb-unit-name b { color: var(--ink); font-weight: 600; }
-.topicbank .tb-unit-mock { margin-left: auto; color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.topicbank .tb-unit-mock { flex: none; margin-left: auto; color: var(--ink); font-size: 14px; font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
+.topicbank .tb-unit-mock[hidden] { display: none; }
 .topicbank .tb-unit-mock:hover { color: var(--accent); }
 .topicbank .pb-mock { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
 
@@ -234,6 +238,22 @@
 }
 .topicbank .is-started > .tree-count { color: var(--accent); }
 .topicbank .is-full > .tree-count { color: var(--accent); }
+/* A Unit's row (js/topicbank.js rowParts): "Unit 1" over its name, cut at two lines, and its part
+   done as a percentage (dim while none is done). */
+.topicbank .tree-unit-t b { display: block; color: inherit; font: 700 14.5px/1.2 var(--f-display); }
+.topicbank .tree-unit-t span {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--ink-3);
+  font: 400 12.5px/1.3 var(--f-text);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.topicbank .is-pc > .tree-count { font-weight: 700; }
+.topicbank .is-pc:not(.is-started):not(.is-full) > .tree-count { font-weight: 400; }
+.topicbank .is-on .tree-unit-t span { color: var(--tab-on-ink); opacity: 0.72; }
 /* The tick box sits in a label (.tree-hit) that is its hit area: the box itself on a mouse, a 44px
    square on touch (with the row laid out to make room for it). */
 .topicbank .tree-hit { display: grid; place-items: center; width: 16px; height: 16px; cursor: pointer; }
@@ -316,17 +336,22 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 18px;
-  margin: 0 0 18px;
-  padding: 14px 16px;
+  gap: 8px 16px;
+  margin: 0 0 12px;
+  padding: 7px 8px 7px 14px;
   border: 1px solid var(--line-2);
+  border-left: 3px solid var(--accent);
   background: var(--panel);
 }
 .topicbank .tb-resume[hidden] { display: none; }
-.topicbank .tb-resume p { flex: 1 1 280px; margin: 0; color: var(--ink); font-size: 15px; }
-.topicbank .tb-resume-actions { display: flex; gap: 8px; }
+.topicbank .tb-resume p { flex: 1 1 280px; margin: 0; color: var(--ink-2); font-size: 14px; }
+.topicbank .tb-resume p b { color: var(--ink); font-weight: 700; }
+.topicbank .tb-resume-actions { display: flex; gap: 6px; }
+.topicbank .tb-resume-actions .ctl-btn { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.topicbank .tb-resume-actions .tb-resume-x { width: 36px; padding: 0; justify-content: center; }
+.topicbank .tb-resume-x svg { width: 16px; height: 16px; }
 
-.topicbank .tb-point { padding: 2px 0 18px; border-bottom: 1px solid var(--line); }
+.topicbank .tb-point { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
 .topicbank .tb-point-name {
   display: flex;
   align-items: baseline;
@@ -340,13 +365,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 18px;
-  margin: 10px 0 0;
+  margin: 0;
   color: var(--ink-2);
   font-size: 14px;
 }
 .topicbank .tb-point-facts b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .topicbank .tb-point-facts a { color: var(--ink); font-weight: 600; }
-.topicbank .tb-point .ctl-meter { margin-top: 14px; }
+.topicbank .tb-point .ctl-meter { flex: 1 0 100%; margin-top: 8px; }
+.topicbank .tb-point-showing { color: var(--ink-3); }
 
 /* The prebuilt paper of the topic chosen. */
 .topicbank .tb-topic-pdfs {
@@ -398,14 +424,16 @@
 .topicbank .pb-btn small { font-size: 12px; font-weight: 500; opacity: 0.75; font-variant-numeric: tabular-nums; }
 
 /* ---------- Search and count ---------- */
-.topicbank .tb-listbar { display: flex; gap: 8px; margin-top: 18px; }
+.topicbank .tb-listbar { display: flex; gap: 8px; margin: 12px 0 14px; }
 .topicbank .tb-search { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; }
 .topicbank .tb-search > svg { position: absolute; left: 12px; width: 18px; height: 18px; color: var(--ink-3); pointer-events: none; }
 .topicbank .tb-search .ctl-field { padding-left: 40px; padding-right: 44px; }
 .topicbank .tb-search .ctl-key { position: absolute; right: 10px; }
 .topicbank .tb-search .ctl-field:focus ~ .ctl-key { opacity: 0; }
 .topicbank .tb-open-sheet { display: none; min-height: 44px; }
-.topicbank .tb-countbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 12px; }
+/* The count under the search is the same as the heading's facts, which also say "showing 30":
+   it stays for screen readers, which read it out as the list changes. */
+.topicbank .tb-countbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .topicbank .tb-count {
   display: flex;
   flex-wrap: wrap;
@@ -639,6 +667,22 @@
 .topicbank .qcard-learn-t b { color: var(--accent); font-weight: 700; }
 .topicbank .qcard-learn-notes { flex: 0 1 auto; }
 .topicbank .qcard-learn-list { flex: none; color: var(--ink-2); }
+/* The leaner card (js/topicbank.js): the same links, small, at the end of the line under the name. */
+.topicbank .qcard-meta .qcard-learn-a {
+  gap: 5px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
+.topicbank .qcard-meta .qcard-learn-a:hover { background: none; color: var(--ink); text-decoration-color: currentColor; }
+.topicbank .qcard-meta .qcard-learn-a svg { width: 14px; height: 14px; color: var(--ink-3); }
+.topicbank .qcard-meta .qcard-learn-notes { margin-left: 4px; }
 
 .topicbank .qcard-notes { margin-top: 12px; border-top: 1px solid var(--line); }
 .topicbank .qcard-notes > summary {
@@ -904,6 +948,18 @@
 .topicbank .qcard-actions .act[aria-pressed="true"] .act-box svg { stroke-dashoffset: 0; }
 .topicbank .qcard-actions .ctl-key { margin-left: 2px; }
 .topicbank .qcard-notes .ctl-key { margin-left: 4px; }
+/* The mark scheme's button. While it is shut, its panel's own heading is hidden and the panel takes
+   no room (not in whiteboard mode, where the shut panel is the cover beside the question). */
+.topicbank .qcard-actions .act-ms { margin-left: auto; gap: 8px; padding-left: 12px; }
+.topicbank .qcard-actions .act-ms + .act-aim,
+.topicbank .qcard-actions .act-ms ~ .act-aim { margin-left: 0; }
+.topicbank .act-ms .qcard-chev { margin-left: 0; }
+.topicbank .act-ms[aria-expanded="true"] { border-color: var(--line-3); color: var(--ink); }
+.topicbank .act-ms[aria-expanded="true"] .qcard-chev { transform: rotate(180deg); }
+.topicbank:not(.tb-focus) .qcard:has(.act-ms) .qcard-notes:not([open]) { margin: 0; border: 0; }
+.topicbank:not(.tb-focus) .qcard:has(.act-ms) .qcard-notes:not([open]) > summary { display: none; }
+/* The keys' hints only on the question the keys act on. */
+.topicbank .qcard:not(.is-current) .qcard-actions .ctl-key.is-hint { display: none; }
 
 /* ---------- Filters ---------- */
 .topicbank .tb-marks { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-flow: row; }
@@ -922,7 +978,7 @@
   transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 .topicbank .tb-years button:hover { color: var(--ink); border-color: var(--line-3); }
-.topicbank .tb-years button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
+.topicbank .tb-years button[aria-pressed="true"] { border-color: var(--tab-on); background: var(--tab-on); color: var(--tab-on-ink); box-shadow: none; }
 .topicbank .tb-years .is-all { grid-column: span 2; }
 .topicbank .tb-info { min-height: 62px; margin: 14px 0 0; padding-top: 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
 .topicbank .tb-keys-label { margin-top: 22px; }
@@ -1060,6 +1116,10 @@
 .topicbank.tb-mock .tb-tab { display: none; }
 @media (pointer: coarse) {
   .topicbank .tb-tab { width: 44px; padding: 14px 0; }
+}
+/* Room for the edge tabs, only where they show: on a phone they are hidden, and the room left for
+   them was a 52px empty strip down the right of every question. */
+@media (pointer: coarse) and (min-width: 861px) {
   .topicbank.tb-fsheet .tb-main,
   .topicbank.tb-reading .tb-main { padding-right: 52px; }
   .topicbank.tb-reading .tb-main { padding-left: 52px; }
@@ -1650,4 +1710,83 @@ html.tb-zoom-open body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .topicbank .wb-bar { animation: ctl-fade 0.15s ease both; }
+}
+
+/* ---------- Phones ----------
+   The title without its line, the three views on one line under short names, the place to pick up
+   on one line, the search with the spec points and filters as two square icon buttons beside it,
+   and the bar along the foot as four equal buttons, each an icon over a short name. */
+.topicbank .tb-short,
+.topicbank .tb-bar-ic { display: none; }
+.topicbank .tb-open-sheet svg { width: 18px; height: 18px; }
+@media (max-width: 600px) {
+  .topicbank .tb-lede { display: none; }
+  .topicbank .tb-title { margin-top: 10px; font-size: 26px; }
+  .topicbank .tb-head > .tb-views { width: 100%; margin-top: 10px; }
+  .topicbank .tb-views .ctl-tab { flex: 1 1 auto; padding: 9px 8px 8px; font-size: 14px; white-space: nowrap; }
+  .topicbank .tb-views .tb-long,
+  .topicbank .tb-resume .tb-long { display: none; }
+  .topicbank .tb-views .tb-short { display: inline; }
+  .topicbank .tb-units-row { margin-top: 12px; }
+  .topicbank .tb-units-row .tb-unit-mock { display: none; }   /* the Units need the row; the mock paper maker is on Past papers */
+  .topicbank .tb-cols,
+  .topicbank.tb-fsheet .tb-cols { margin-top: 12px; }
+  .topicbank .tb-resume { flex-wrap: nowrap; gap: 6px; padding: 3px 3px 3px 12px; }
+  .topicbank .tb-resume p { flex: 1 1 auto; min-width: 0; overflow: hidden; font-size: 13.5px; text-overflow: ellipsis; white-space: nowrap; }
+  .topicbank .tb-resume-actions .ctl-btn { min-height: 44px; }
+  .topicbank .tb-resume-actions .tb-resume-x { width: 44px; }
+  .topicbank .tb-point-name { font-size: 20px; }
+  .topicbank .tb-point-facts { gap: 2px 12px; font-size: 13px; }
+  .topicbank .tb-listbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; }
+  .topicbank .tb-search { flex-basis: auto; }
+  .topicbank .tb-open-sheet { flex: none; width: 44px; padding: 0; justify-content: center; }
+  .topicbank .tb-open-sheet[hidden] { display: none; }
+  .topicbank .tb-open-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 520px) {
+  .topicbank .tb-dl-mid {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 4px;
+    width: 100%;
+    margin-left: 0;
+  }
+  .topicbank .tb-dl-mid > .ctl-btn {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 50px;
+    padding: 5px 2px 4px;
+    font-size: 11.5px;
+    line-height: 1.1;
+  }
+  .topicbank .tb-dl-mid > .ctl-btn[hidden] { display: none; }
+  .topicbank .tb-dl-mid .ctl-key,
+  .topicbank .tb-dl-mid .tb-fx-t,
+  .topicbank .tb-dl-mid .tb-focus-t { display: none; }
+  .topicbank .tb-dl-mid .tb-short,
+  .topicbank .tb-dl-mid .tb-bar-ic { display: block; }
+  .topicbank .tb-dl-mid .ctl-btn svg { width: 18px; height: 18px; }
+  .topicbank .tb-dl-mid .tb-ink-state { position: absolute; top: 3px; right: 3px; min-width: 0; padding: 2px 3px 1px; font-size: 9px; }
+}
+
+/* Tablets and phones: the search and the Spec points and Filters buttons stay in reach. Their bar
+   sticks under the site's bar while the questions scroll, on one row (a phone shows the buttons as
+   icons, as above), and a question scrolled to stops below it. */
+@media (max-width: 860px) {
+  .topicbank .tb-listbar {
+    position: sticky;
+    z-index: 30;
+    top: var(--site-nav-h);
+    flex-wrap: nowrap;
+    margin: 12px 0 14px;
+    padding: 8px;
+    border: 1px solid var(--line-2);
+    background: var(--panel-solid);
+  }
+  .topicbank .tb-search { flex: 1 1 auto; min-width: 0; }
+  .topicbank .tb-open-sheet { flex: none; }
+  .topicbank .qcard { scroll-margin-top: calc(var(--site-nav-h) + 84px); }
 }

@@ -126,7 +126,8 @@
 [data-subject="chemistry"] { --accent: #2fd4a5; --accent-ink: #04170f; }
 [data-subject="biology"]   { --accent: #b6e14b; --accent-ink: #111a02; }
 [data-subject="maths"]     { --accent: #b49cff; --accent-ink: #120a26; }
-[data-subject="it"]        { --accent: #ffb454; --accent-ink: #1f1300; }
+[data-subject="it"],
+[data-subject="it-edexcel"] { --accent: #ffb454; --accent-ink: #1f1300; }   /* both IT boards */
 [data-subject="cs"]        { --accent: #ff8fb8; --accent-ink: #2a0713; }
 /* In light mode; the notes pages set data-subject on <html> itself, hence the second selector of each.
    A step darker than the dark mode's, so each keeps 4.5:1 on the darkest part of the grey ground
@@ -140,7 +141,9 @@
 :root[data-theme="light"] [data-subject="maths"],
 :root[data-theme="light"][data-subject="maths"]       { --accent: #5a37b5; --accent-ink: #fff; }
 :root[data-theme="light"] [data-subject="it"],
-:root[data-theme="light"][data-subject="it"]          { --accent: #734400; --accent-ink: #fff; }
+:root[data-theme="light"][data-subject="it"],
+:root[data-theme="light"] [data-subject="it-edexcel"],
+:root[data-theme="light"][data-subject="it-edexcel"]  { --accent: #734400; --accent-ink: #fff; }
 :root[data-theme="light"] [data-subject="cs"],
 :root[data-theme="light"][data-subject="cs"]          { --accent: #a3154a; --accent-ink: #fff; }
 
@@ -353,8 +356,10 @@ input, textarea { caret-color: var(--accent); }
   transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 .ctl-seg > button:hover { color: var(--ink); border-color: var(--line-3); }
+/* The option chosen is a white block (black in light mode), as a chosen tab is: one look for
+   "selected" across the site. */
 .ctl-seg > button[aria-checked="true"],
-.ctl-seg > button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
+.ctl-seg > button[aria-pressed="true"] { border-color: var(--tab-on); background: var(--tab-on); color: var(--tab-on-ink); box-shadow: none; }
 @media (pointer: coarse) { .ctl-seg > button { min-height: 44px; } }
 
 /* Progress: a thin bar with a bright tick at the end of the fill. */

@@ -29,7 +29,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
-PREFIX = {'physics': 'WPH1', 'chemistry': 'WCH1', 'biology': 'WBI1', 'it': '9626/', 'cs': '9618/'}
+PREFIX = {'physics': 'WPH1', 'chemistry': 'WCH1', 'biology': 'WBI1', 'it': '9626/', 'it-edexcel': 'WIT1', 'cs': '9618/'}
 # IT and Computer Science: their questions are in the extra bank (IALQ_EXTRA, or ialprep-bank beside
 # the repository), they have no AI practice questions or unit pages, and the planner is told how
 # long each paper is ("dur", minutes) because a student may give the exam date themselves.
@@ -40,6 +40,8 @@ EXTRA = os.environ.get('IALQ_EXTRA') or os.path.join(os.path.dirname(ROOT), 'ial
 EXTRA_SUBJECTS = {
     'it': {'dur': {'1': 105, '2': 150, '3': 105, '4': 150}, 'word': 'Paper', 'pp': 'P'},
     'cs': {'dur': {'1': 90, '2': 120, '3': 90, '4': 150}, 'word': 'Paper', 'pp': 'P'},
+    # Edexcel IT (WIT11 to WIT14): units, in the extra bank; 2 h written papers, 3 h onscreen ones.
+    'it-edexcel': {'dur': {'1': 120, '2': 180, '3': 120, '4': 180}},
 }
 MATHS_CODES = {
     'P1': 'WMA11', 'P2': 'WMA12', 'P3': 'WMA13', 'P4': 'WMA14', 'FP1': 'WFM01', 'FP2': 'WFM02', 'FP3': 'WFM03',
@@ -83,7 +85,8 @@ def build(subject):
     names = load('data/specnames-%s.json' % subject)
     # The unit pages' full names (the bank cuts some at 70 characters).
     sitemap = open('js/sitemap.js', encoding='utf-8').read()
-    marks = {s: sitemap.find('\n  %s: {' % s) for s in ('physics', 'chemistry', 'biology', 'maths', 'it', 'cs')}
+    marks = {s: sitemap.find('\n  %s: {' % (s if s.isalpha() else "'%s'" % s))
+             for s in ('physics', 'chemistry', 'biology', 'maths', 'it', 'it-edexcel', 'cs')}
     start = marks[subject]
     end = min([i for i in marks.values() if i > start] or [len(sitemap)])
     sitemap = sitemap[start:end]
@@ -158,7 +161,7 @@ def build(subject):
 
 
 def main():
-    for subject in (sys.argv[1:] or ['physics', 'chemistry', 'biology', 'maths', 'it', 'cs']):
+    for subject in (sys.argv[1:] or ['physics', 'chemistry', 'biology', 'maths', 'it', 'it-edexcel', 'cs']):
         data = build(subject)
         text = json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
         path = 'data/plan-%s.json' % subject

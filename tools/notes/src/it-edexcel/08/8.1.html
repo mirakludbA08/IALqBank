@@ -1,0 +1,178 @@
+<h2 class="section-title" id="sp-8-1"><span class="spec-badge"><small>Spec</small>8.1</span>Writing CSS</h2>
+
+<div class="callout spec"><ul>
+<li>Know why CSS is used: page layout and a consistent design.</li>
+<li>Link CSS to HTML in three ways: inline, internal and external (with folder structure, naming and relative paths).</li>
+<li>Write a rule: selector, property, value.</li>
+<li>Use the selectors: type, class, ID, universal, attribute, child, descendant, adjacent sibling, general sibling and multiple selectors.</li>
+<li>Understand the cascade and inheritance, and the box model.</li>
+<li>Write attribute selectors for existence, equality, space, prefix, substring and suffix.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>CSS separates content (HTML) from presentation (CSS).</li>
+<li>An external style sheet is best: one file changes every page.</li>
+<li>A rule is <code>selector { property: value; }</code>.</li>
+<li>A class uses <code>.</code> and can be reused; an ID uses <code>#</code> and must be unique.</li>
+<li>Child <code>&gt;</code>, descendant (space), adjacent sibling <code>+</code>, general sibling <code>~</code>.</li>
+<li>Every element is a box: content, padding, border, margin.</li>
+</ul>
+
+<h3 class="sub-title">Purpose of CSS</h3>
+<p class="explanation"><strong>CSS</strong> is the language that styles an HTML page. It has two main purposes.</p>
+<ul>
+<li><strong>Control page layout:</strong> where elements sit, their size, spacing and columns.</li>
+<li><strong>Consistent page design:</strong> one rule (for example for all <code>h1</code> headings) styles every matching element on every page, so the site looks the same throughout.</li>
+</ul>
+
+<h3 class="sub-title">Referencing CSS in HTML</h3>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Where it goes</th><th>Use and drawback</th></tr></thead><tbody>
+<tr><td><strong>Inline style</strong></td><td><code>style</code> attribute on one element</td><td>Affects only that element. Hard to maintain, mixes CSS with HTML.</td></tr>
+<tr><td><strong>Internal style sheet</strong></td><td><code>&lt;style&gt;</code> element in the <code>&lt;head&gt;</code></td><td>Affects one page. A design change must be repeated on every page.</td></tr>
+<tr><td><strong>External style sheet</strong></td><td>A separate <code>.css</code> file, linked with <code>&lt;link&gt;</code> in the <code>&lt;head&gt;</code></td><td>Affects every page that links it. Change once, whole site updates. Best for consistency.</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="html"><code>&lt;!-- inline --&gt;
+&lt;p style="color: red;"&gt;Hello&lt;/p&gt;
+
+&lt;!-- internal, in the head --&gt;
+&lt;style&gt;
+  p { color: red; }
+&lt;/style&gt;
+
+&lt;!-- external, in the head --&gt;
+&lt;link rel="stylesheet" href="css/styles.css"&gt;</code></pre>
+<div class="callout ms"><p>For "explain one disadvantage of internal compared with external style sheets" the marks are for a linked point: changes must be made on every page's internal sheet instead of once (1+1), or it causes inconsistency or errors, or CSS mixed with HTML is harder to find.</p></div>
+
+<h3 class="sub-title">External style sheets: folder structure, names and relative paths</h3>
+<p class="explanation">A site is a folder of files. A clear <strong>folder structure</strong> keeps them tidy, for example:</p>
+<pre class="code" data-lang="text"><code>mysite/
+    index.html
+    about.html
+    css/
+        styles.css
+    images/
+        logo.png
+    pages/
+        contact.html</code></pre>
+<ul>
+<li><strong>Naming conventions:</strong> use lower case, no spaces (use <code>-</code> or <code>_</code>), and meaningful names, such as <code>main-styles.css</code>. Servers can treat <code>Logo.PNG</code> and <code>logo.png</code> as different files.</li>
+<li>A <strong>relative path</strong> says where a file is from the current file, not from the drive or full web address. <code>css/styles.css</code> means "into the css folder". <code>../css/styles.css</code> means "go up one folder, then into css". Relative paths keep working when the whole site is moved. An absolute path (a full address) does not.</li>
+</ul>
+<p class="explanation">From <code>pages/contact.html</code> the link is <code>&lt;link rel="stylesheet" href="../css/styles.css"&gt;</code>.</p>
+
+<h3 class="sub-title">Writing CSS rules</h3>
+<p class="explanation">A <strong>rule</strong> has a <strong>selector</strong> (which elements), then braces holding <strong>declarations</strong>. Each declaration is a <strong>property</strong> (what to change), a colon, a <strong>value</strong> (what to change it to) and a semicolon.</p>
+<pre class="code" data-lang="css"><code>h1 {            /* selector */
+    color: blue;        /* property: value; */
+    font-size: 30px;
+}</code></pre>
+
+<h3 class="sub-title">CSS selectors</h3>
+<div class="table-wrap"><table><thead><tr><th>Selector</th><th>Example</th><th>Selects</th></tr></thead><tbody>
+<tr><td><strong>Type</strong></td><td><code>p</code></td><td>All elements of that type (all paragraphs).</td></tr>
+<tr><td><strong>Class</strong></td><td><code>.note</code></td><td>Elements with <code>class="note"</code>. Reusable, and an element may have several classes.</td></tr>
+<tr><td><strong>ID</strong></td><td><code>#top</code></td><td>The one element with <code>id="top"</code>. An ID must be unique on the page.</td></tr>
+<tr><td><strong>Universal</strong></td><td><code>*</code></td><td>Every element.</td></tr>
+<tr><td><strong>Attribute</strong></td><td><code>a[target]</code></td><td>Elements with a given attribute (see below).</td></tr>
+<tr><td><strong>Child</strong></td><td><code>header &gt; p</code></td><td>A <code>p</code> directly inside <code>header</code> only (not deeper).</td></tr>
+<tr><td><strong>Descendant</strong></td><td><code>header p</code></td><td>Any <code>p</code> inside <code>header</code>, at any depth.</td></tr>
+<tr><td><strong>Adjacent sibling</strong></td><td><code>div + p</code></td><td>The first <code>p</code> immediately after a <code>div</code>, with the same parent.</td></tr>
+<tr><td><strong>General sibling</strong></td><td><code>div ~ p</code></td><td>Every <code>p</code> after a <code>div</code>, with the same parent.</td></tr>
+<tr><td><strong>Multiple</strong></td><td><code>h1, h2, p</code></td><td>A comma list: the same rule applies to each selector.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Class and ID: an ID identifies one unique element, a class can be used on many; an element has one ID but can have several classes; the syntax is <code>#</code> versus <code>.</code>. For <code>header &gt; p</code> say the rule applies only to the <code>p</code> directly inside the header. For <code>div + p</code> say it applies to the first paragraph after the div, and state the value set (for example 40px).</p></div>
+<div class="callout warn"><p>The adjacent sibling <code>+</code> selects one element. The general sibling <code>~</code> selects all later siblings. Both ignore elements inside the div: the paragraph must come after it, at the same level.</p></div>
+
+<div class="runner" data-lang="web" data-title="Try the selectors"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+* { font-family: Arial; }
+p { color: gray; }
+.note { background: #fff3b0; }
+#top { font-size: 24px; }
+header &gt; p { color: green; }
+div + p { color: red; }
+div ~ p { font-weight: bold; }
+h2, h3 { color: purple; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header&gt;&lt;p id="top"&gt;Child of header&lt;/p&gt;&lt;div&gt;&lt;p&gt;Descendant of header&lt;/p&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;h2&gt;Heading 2&lt;/h2&gt;&lt;h3&gt;Heading 3&lt;/h3&gt;
+&lt;div&gt;A div&lt;/div&gt;
+&lt;p class="note"&gt;Adjacent sibling (first p after the div)&lt;/p&gt;
+&lt;p&gt;Later sibling&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Cascade and inheritance</h3>
+<p class="explanation">Efficient style sheets use <strong>general rules</strong> for most elements and <strong>specific rules</strong> for a few. Two ideas make this work.</p>
+<ul>
+<li><strong>Inheritance:</strong> a child element takes some property values (such as <code>color</code> and <code>font-family</code>) from its parent unless it sets its own. Set the font once on <code>body</code> and every element inside uses it. A child is inside a parent. Some properties, such as <code>border</code> and <code>margin</code>, are not inherited.</li>
+<li><strong>Cascade:</strong> when several rules apply to the same element, the browser picks one. It prefers the more specific selector (ID beats class beats type), and if equally specific, the rule written later. Inline styles beat internal and external rules.</li>
+</ul>
+<pre class="code" data-lang="css"><code>body { font-family: Arial; color: #333; }  /* general: inherited by all */
+p.warning { color: red; }                  /* specific: overrides colour for these */</code></pre>
+<div class="callout ms"><p>Parent and child: the child is inside (a sub-element of) the parent and inherits its property values (1) unless the child overrides them (1).</p></div>
+
+<h3 class="sub-title">The CSS box model</h3>
+<p class="explanation">Every element is drawn as a rectangular box with four layers, from inside out.</p>
+<figure class="diagram"><svg viewBox="0 0 720 300" role="img" aria-label="Box model: content inside padding inside border inside margin">
+<rect class="dg-dash" x="140" y="10" width="440" height="280"/>
+<text class="dg-small" x="360" y="30" text-anchor="middle">margin (space outside the border)</text>
+<rect class="dg-accent" x="180" y="45" width="360" height="215"/>
+<text class="dg-small" x="360" y="65" text-anchor="middle">border</text>
+<rect class="dg-fill" x="220" y="80" width="280" height="150"/>
+<text class="dg-small" x="360" y="100" text-anchor="middle">padding (space inside the border)</text>
+<rect class="dg-box" x="270" y="115" width="180" height="85"/>
+<text class="dg-bold" x="360" y="163" text-anchor="middle">content</text>
+</svg><figcaption>Content, then padding, then border, then margin. Padding takes the element's background; margin is transparent.</figcaption></figure>
+<ul>
+<li><strong>Content:</strong> the text or image, sized by <code>width</code> and <code>height</code>.</li>
+<li><strong>Padding:</strong> clear space between content and border.</li>
+<li><strong>Border:</strong> a line around the padding.</li>
+<li><strong>Margin:</strong> clear space outside the border, separating the box from others.</li>
+</ul>
+<p class="explanation">By default <code>width</code> sets the content only, so the full width is content + padding + border (+ margin). <code>box-sizing: border-box</code> makes <code>width</code> include padding and border.</p>
+<div class="runner" data-lang="web" data-title="Box model"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+div { width: 200px; padding: 20px; border: 5px solid navy; margin: 30px; background: #cfe8ff; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div&gt;Change the padding, border and margin values.&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Attribute selectors</h3>
+<p class="explanation">An <strong>attribute selector</strong> chooses elements by an attribute or its value, written in square brackets.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Syntax</th><th>Matches</th></tr></thead><tbody>
+<tr><td>Existence</td><td><code>[title]</code></td><td>Has the attribute, whatever its value.</td></tr>
+<tr><td>Equality</td><td><code>[type="text"]</code></td><td>Value is exactly "text".</td></tr>
+<tr><td>Space</td><td><code>[class~="big"]</code></td><td>Value is a list of words separated by spaces, and one word is "big".</td></tr>
+<tr><td>Prefix</td><td><code>[alt^="bees"]</code></td><td>Value begins with "bees".</td></tr>
+<tr><td>Substring</td><td><code>[title*="pea"]</code></td><td>Value contains "pea" anywhere.</td></tr>
+<tr><td>Suffix</td><td><code>[alt$="bees"]</code></td><td>Value ends with "bees".</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For <code>img[alt^="bees"]</code> versus <code>img[alt$="bees"]</code>: the first selects images whose alt value begins with "bees" (1), the second those whose alt value ends with "bees" (1). If no value begins with the given text, the answer is that no image is affected (1) because none begin with it (1).</p></div>
+<div class="runner" data-lang="web" data-title="Attribute selectors"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+[title] { border: 2px solid gray; }
+[lang="en"] { background: #e0ffe0; }
+[class~="big"] { font-size: 24px; }
+[title^="sun"] { color: orange; }
+[title*="moon"] { color: blue; }
+[title$="star"] { color: red; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p title="sunrise"&gt;prefix sun&lt;/p&gt;
+&lt;p title="full moon night"&gt;substring moon&lt;/p&gt;
+&lt;p title="pole star"&gt;suffix star&lt;/p&gt;
+&lt;p lang="en" class="note big"&gt;equality and space&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which method of adding CSS is best for keeping a whole website consistent?</p><div class="mcq-options"><button data-why="An inline style affects one element only.">Inline styles</button><button data-correct>An external style sheet</button><button data-why="Internal sheets must be copied to each page.">Internal style sheets on each page</button><button data-why="HTML attributes do not give one central place for styles.">HTML attributes only</button></div><p class="mcq-why">One linked .css file is changed once and every page updates.</p></div>
+<div class="mcq"><p class="mcq-q">Which selector chooses only a paragraph directly inside a header?</p><div class="mcq-options"><button data-why="A space is the descendant selector: it also matches deeper paragraphs.">header p</button><button data-why="+ selects the next sibling, not a child.">header + p</button><button data-correct>header &gt; p</button><button data-why="~ selects later siblings, not children.">header ~ p</button></div><p class="mcq-why">&gt; is the child selector.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>img[alt$="bees"]</code> select?</p><div class="mcq-options"><button data-why="That would be ^= (prefix).">Images whose alt begins with "bees"</button><button data-why="That would be *= (substring).">Images whose alt contains "bees"</button><button data-why="That would be equality, [alt=&quot;bees&quot;].">Images whose alt is exactly "bees"</button><button data-correct>Images whose alt ends with "bees"</button></div><p class="mcq-why">$= is the suffix match.</p></div>
+<div class="mcq"><p class="mcq-q">In the box model, which layer is between the content and the border?</p><div class="mcq-options"><button data-correct>Padding</button><button data-why="Margin is outside the border.">Margin</button><button data-why="The border is outside the padding.">Outline</button><button data-why="Selector is not a layer.">Selector</button></div><p class="mcq-why">Order from inside: content, padding, border, margin.</p></div>
+<div class="mcq"><p class="mcq-q">A child element takes its parent's font because of:</p><div class="mcq-options"><button data-why="Specificity decides between competing rules.">Specificity</button><button data-why="That is a width and height setting.">The box model</button><button data-correct>Inheritance</button><button data-why="That is a type of selector.">The universal selector</button></div><p class="mcq-why">Inherited properties pass from parent to child unless overridden.</p></div>
+
+<!-- coverage: "purpose of CSS: control page layout, consistent page design" -> Purpose of CSS (h3) -->
+<!-- coverage: "inline styles, internal style sheets, external style sheets" -> Referencing CSS in HTML (h3) -->
+<!-- coverage: "folder structure, naming conventions, relative path" -> External style sheets: folder structure, names and relative paths (h3) -->
+<!-- coverage: "selectors, properties, values" -> Writing CSS rules (h3) -->
+<!-- coverage: "type, class, ID, universal, attribute, child, descendant, adjacent sibling, general sibling, multiple selectors" -> CSS selectors (h3) -->
+<!-- coverage: "cascade, inheritance" -> Cascade and inheritance (h3) -->
+<!-- coverage: "CSS Box Model" -> The CSS box model (h3) -->
+<!-- coverage: "attribute selectors: existence, equality, space, prefix, substring, suffix" -> Attribute selectors (h3) -->

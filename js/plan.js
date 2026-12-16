@@ -41,8 +41,9 @@
 
   const src = document.currentScript && document.currentScript.src;
   const ROOT = src ? new URL('../', src) : new URL('./', location.href);
-  const SUBJECTS = { physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', maths: 'Maths', it: 'IT', cs: 'Computer Science' };
-  const NO_MOCK = { it: true, cs: true };   // no mock paper maker: a timed paper is a past paper
+  // IT has two boards, kept as two subjects: Cambridge 9626 ('it') and Edexcel ('it-edexcel').
+  const SUBJECTS = { physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', maths: 'Maths', it: 'Cambridge IT', 'it-edexcel': 'Edexcel IT', cs: 'Computer Science' };
+  const NO_MOCK = { it: true, 'it-edexcel': true, cs: true };   // no mock paper maker: a timed paper is a past paper
   const K = { plan: 'ialqb_plan', conf: 'ialqb_plan_conf', day: 'ialqb_plan_day', act: 'ialqb_activity' };
   const SLACK = 0.85;       // share of the day's time that gets planned
   const BLOCK = 25;         // minutes in a practice block

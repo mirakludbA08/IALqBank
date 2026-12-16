@@ -463,7 +463,7 @@
     const cp = /^CP\d+/.exec(shown);
     if (cp) return (links.cp || {})[cp[0]] || null;
     if (SUBJECT === 'physics') return /^S\d+$/.test(shown) ? shown : null;
-    const prefix = { chemistry: 'C', biology: 'B', cs: 'CS', it: 'IT' }[SUBJECT];
+    const prefix = { chemistry: 'C', biology: 'B', cs: 'CS', it: 'IT', 'it-edexcel': 'IT' }[SUBJECT];
     return prefix && /^\d+\.\d+$/.test(shown) ? prefix + shown : null;
   }
   function addQuestionLinks(heads) {
@@ -497,9 +497,10 @@
 
   /* ---------- Each spec point's explainer video ----------
      data/explainers.json (tools/build-explainers.py) lists every spec point's video by page and
-     heading id. A finished one shows its player under the heading straight away, with a bar above
-     it: "Hide the explainer 1:53" (folds the player away and pauses it; "Show the explainer" brings
-     it back) and the speed, 0.5x to 2x (remembered in ialqb_video_rate, for every video). The player
+     heading id. A finished one starts folded under its heading, as a card with its cover, "Watch
+     the explainer" and its length; a press opens and plays it, and from then on every video starts
+     open (ialqb_video_open) until one is folded again. Open, a bar above the player holds
+     "Hide the explainer 1:53" (folds the player away and pauses it) and the speed, 0.5x to 2x (remembered in ialqb_video_rate, for every video). The player
      shows the video's cover picture (explainer/<id>.jpg, its title card) and loads nothing more until
      play is pressed, so a page with fifteen of them stays light. The video comes from R2 at
      /explainer/<id>.mp4 (functions/explainer), or from YouTube when the entry carries a YouTube id
@@ -540,6 +541,10 @@
   let explainerPage = '';      // this page as both lists name it ("notes/chemistry/11-kinetics")
   const unitVideos = {};       // data/unit-videos.json's units by key ("chem-4")
   const notesKey = (file) => (window.NOTES_DIR || 'pages/') + file.replace(/\.html$/, '');
+  // Whether the videos start open: once a reader opens one, they all do, until one is folded again.
+  function videoOpen() {
+    try { return localStorage.getItem('ialqb_video_open') === '1'; } catch (e) { return false; }
+  }
   function autoNext() {
     try { return localStorage.getItem('ialqb_video_auto') !== '0'; } catch (e) { return true; }
   }
@@ -626,11 +631,17 @@
     const what = chap ? chap.unit.subject.replace(/^./, (s) => s.toUpperCase()) + ' ' + chap.unit.unit + ' video: spec point ' + shown
       : 'Explainer video: spec point ' + shown;
     const bar = el('div', 'sp-video-bar');
+    // Folded (the start, until a video is opened: ialqb_video_open), the button is a card: the
+    // video's cover, "Watch the explainer" and its length. Open, it is the bar's "Hide the explainer".
     const btn = el('button', 'sp-video-toggle',
-      '<span class="sp-video-play">' + PLAY_ICON + '</span><span class="sp-video-label">Hide the ' + noun + '</span>' +
-      (time ? '<span class="sp-video-time">' + time + '</span>' : ''));
+      '<span class="sp-video-thumb" aria-hidden="true"><img alt="" loading="lazy" decoding="async"></span>' +
+      '<span class="sp-video-play">' + PLAY_ICON + '</span><span class="sp-video-words"><span class="sp-video-label">Hide the ' + noun + '</span>' +
+      (time ? '<span class="sp-video-time">' + time + '</span>' : '') +
+      '<span class="sp-video-sub">' + (time ? time + ' · ' : '') + 'spec point ' + shown + '</span></span>');
     btn.type = 'button';
     btn.setAttribute('aria-expanded', 'true');
+    btn.querySelector('.sp-video-thumb img').src = yt ? 'https://i.ytimg.com/vi/' + encodeURIComponent(yt) + '/mqdefault.jpg'
+      : new URL(base + id + '.jpg' + ver, ROOT).href;
     const speed = el('div', 'sp-video-speed', '<span class="sp-video-speed-name">Speed</span><div class="ctl-seg"></div>');
     speed.setAttribute('role', 'group');
     speed.setAttribute('aria-label', 'Playback speed');
@@ -737,17 +748,31 @@
     }
     box.appendChild(frame);
 
-    btn.addEventListener('click', () => {
-      const open = frame.hidden;
+    const fold = (open) => {
       frame.hidden = !open;
       controls.hidden = !open;
       box.classList.toggle('is-hidden', !open);
       btn.setAttribute('aria-expanded', String(open));
-      btn.querySelector('.sp-video-label').textContent = (open ? 'Hide the ' : 'Show the ') + noun;
+      btn.querySelector('.sp-video-label').textContent = (open ? 'Hide the ' : 'Watch the ') + noun;
+    };
+    if (!videoOpen()) fold(false);
+    btn.addEventListener('click', (e) => {
+      const open = frame.hidden;
+      fold(open);
       if (!open) {
         const vid = frame.querySelector('video');
         if (vid) vid.pause();
         ytCommand(frame, 'pauseVideo');
+      }
+      // Pressed by the reader (not opened by the previous / next buttons): remembered for every
+      // video, and opening one plays it.
+      if (!e.isTrusted) return;
+      try { localStorage.setItem('ialqb_video_open', open ? '1' : '0'); } catch (err) { /* storage blocked */ }
+      if (open) {
+        const vid = frame.querySelector('video');
+        const cover = frame.querySelector('.sp-video-cover');
+        if (vid) vid.play().catch(() => { /* the browser wants a press on the player itself */ });
+        else if (cover) cover.click();
       }
     });
     return box;
@@ -773,7 +798,7 @@
         if (!document.querySelector('link[href*="css/explainer.css"]')) {
           const css = el('link');
           css.rel = 'stylesheet';
-          css.href = new URL('css/explainer.css?v=20261202-u1', ROOT).href;
+          css.href = new URL('css/explainer.css?v=20261216-ui1', ROOT).href;
           document.head.appendChild(css);
         }
         explainerPages = (data && data.pages) || {};

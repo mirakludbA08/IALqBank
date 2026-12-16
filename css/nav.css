@@ -258,10 +258,19 @@ body { padding-top: var(--site-nav-h); }
   .site-nav-planner { padding: 7px 9px; }
   .site-nav-planner-t { display: none; }
 }
-.site-nav-continue { max-width: 250px; background: var(--tab-on); border-color: var(--tab-on); color: var(--tab-on-ink); }
-.site-nav-continue:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Continue: outlined, its left edge in the colour of the subject it goes back to (js/nav.js sets
+   data-subject on it). A white block on this site means "selected", so it is not one. */
+.site-nav-continue { max-width: 250px; border-left: 3px solid var(--accent); }
+.site-nav-continue:hover { border-color: var(--accent); background: var(--field); color: var(--ink); }
 .site-nav-continue-label { font-family: var(--f-display); font-weight: 700; }
-.site-nav-continue-where { overflow: hidden; font-weight: 500; text-overflow: ellipsis; opacity: 0.75; }
+.site-nav-continue-where { overflow: hidden; color: var(--ink-2); font-weight: 500; text-overflow: ellipsis; }
+/* About is in the foot of every page now; light / dark is its icon alone (its name is its label and
+   tooltip). */
+.site-nav-end > .site-nav-about { display: none; }
+.site-nav-theme { justify-content: center; width: 38px; padding: 7px 0; }
+.site-nav-theme span { display: none; }
+/* The phone menu's own rows (the planner, Settings, light / dark, About): only in the phone menu. */
+.site-nav-extra { display: none; }
 .site-nav-theme svg,
 .site-nav-settings svg,
 .site-nav-planner svg,
@@ -357,12 +366,45 @@ body { padding-top: var(--site-nav-h); }
 }
 @keyframes site-nav-sheet { from { opacity: 0; transform: translateY(-8px); } }
 
+/* Phones: the bar is the logo, Continue and Menu (with its word); the planner, Settings and light /
+   dark are rows at the end of the menu. */
+@media (max-width: 600px) {
+  .site-nav-end > .site-nav-planner,
+  .site-nav-end > .site-nav-settings,
+  .site-nav-end > .site-nav-theme { display: none; }
+  .site-nav-extra { display: block; }
+  .site-nav-extra-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 20px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: 600 16px/1.2 var(--f-text);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .site-nav-extra:first-of-type,
+  .site-nav-item:not(.site-nav-extra) + .site-nav-extra > .site-nav-extra-link { border-top: 1px solid var(--line-2); }
+  .site-nav-extra-link:hover { background: var(--field); }
+  .site-nav-extra-link:focus-visible { outline: 1px solid var(--accent); outline-offset: -3px; }
+  .site-nav-extra-link svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; color: var(--ink-2); }
+  .site-nav-extra-link .site-nav-planner-t { display: inline; font: inherit; }
+  .site-nav-extra-link .site-nav-planner-n { display: inline; margin-left: auto; }
+  .site-nav-extra-link .site-nav-planner-n[hidden] { display: none; }
+  .site-nav-extra-link[aria-current="page"] { color: var(--accent); }
+  .site-nav-burger { gap: 8px; }
+}
 @media (max-width: 420px) {
   .site-nav-logo { gap: 8px; font-size: 18px; }
   .site-nav-mark { width: 24px; height: 24px; }
   .site-nav-continue { padding: 7px 10px; }
   .site-nav-continue-where { display: none; }
-  .site-nav-burger span { display: none; }
 }
 
 @media (pointer: coarse) and (min-width: 901px) {
@@ -471,6 +513,7 @@ body.has-resume .site-nav-continue { display: none; }
 .site-foot a:hover { color: var(--ink); }
 .site-foot a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 .site-foot-privacy { flex: none; }
+.site-foot-links { display: flex; flex: none; gap: 6px 20px; }
 /* Notes pages: at the end of the content column, which has its own side padding. */
 main.content > .site-foot { margin-top: 40px; }
 main.content > .site-foot .site-foot-in { padding-left: 0; padding-right: 0; }
@@ -499,3 +542,55 @@ html[data-textsize="large"] .site-foot { font-size: 15px; }
   .site-nav, .site-foot { display: none !important; }
   body { padding-top: 0 !important; }
 }
+
+/* A subject taught to two boards (IT: Cambridge 9626 and Edexcel, js/nav.js): a switch at the top
+   of its panel, then the chosen board's columns. The board in use is the filled one, as a chosen
+   tab is everywhere on the site. */
+.site-nav-boards {
+  display: flex;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  margin: 14px 20px 0;
+  border: 1px solid var(--line-2);
+}
+.site-nav-board-pick {
+  min-height: 34px;
+  padding: 8px 14px 7px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: 700 14px/1 var(--f-display);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.site-nav-board-pick + .site-nav-board-pick { border-left: 1px solid var(--line-2); }
+.site-nav-board-pick:hover { background: var(--field); color: var(--ink); }
+.site-nav-board-pick[aria-pressed="true"] { background: var(--tab-on); color: var(--tab-on-ink); }
+.site-nav-board-pick:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.site-nav-board[hidden] { display: none; }
+@media (max-width: 900px) {
+  .site-nav-boards { margin: 12px 20px 2px; }
+}
+
+/* The same switch under the heading of an IT page that has a twin on the other board (js/nav.js
+   boardSwitch): two links, the board of this page filled. */
+.board-switch {
+  display: flex;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: 100%;
+  margin: 10px 0 4px;
+  border: 1px solid var(--line-2);
+}
+.board-switch a {
+  padding: 7px 12px 6px;
+  color: var(--ink-2);
+  font: 700 13.5px/1 var(--f-display);
+  text-decoration: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.board-switch a + a { border-left: 1px solid var(--line-2); }
+.board-switch a:hover { background: var(--field); color: var(--ink); }
+.board-switch a[aria-current="page"] { background: var(--tab-on); color: var(--tab-on-ink); }
+.board-switch a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }

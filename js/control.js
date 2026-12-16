@@ -12,13 +12,14 @@
   'use strict';
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const SUBJECTS = ['physics', 'chemistry', 'biology', 'maths', 'it', 'cs'];
+  const SUBJECTS = ['physics', 'chemistry', 'biology', 'maths', 'it', 'it-edexcel', 'cs'];
   const SEAL = {
     physics: 'IAL PREP · PHYSICS · UNITS 1 TO 6 · WPH11 TO WPH16 · ',
     chemistry: 'IAL PREP · CHEMISTRY · UNITS 1 TO 6 · WCH11 TO WCH16 · ',
     biology: 'IAL PREP · BIOLOGY · UNITS 1 TO 6 · WBI11 TO WBI16 · ',
     maths: 'IAL PREP · MATHS · PURE, MECHANICS, STATISTICS, DECISION · ',
     it: 'IAL PREP · INFORMATION TECHNOLOGY · CAMBRIDGE 9626 · PAPERS 1 TO 4 · ',
+    'it-edexcel': 'IAL PREP · INFORMATION TECHNOLOGY · EDEXCEL · UNITS 1 TO 4 · WIT11 TO WIT14 · ',
     cs: 'IAL PREP · COMPUTER SCIENCE · CAMBRIDGE 9618 · PAPERS 1 TO 4 · ',
     home: 'IAL PREP · EDEXCEL INTERNATIONAL AS AND A LEVEL · '
   };
@@ -178,7 +179,7 @@
       return '<rect x="390" y="390" width="220" height="220"/>' +
         '<path d="M445,390V325M500,390V325M555,390V325M445,610V675M500,610V675M555,610V675M390,445H325M390,500H325M390,555H325M610,445H675M610,500H675M610,555H675"/>';
     }
-    if (s === 'it') {
+    if (s === 'it' || s === 'it-edexcel') {
       // Code brackets with a slash between them.
       return '<path d="M430,360L300,500L430,640"/><path d="M570,360L700,500L570,640"/>' +
         '<path d="M545,330L455,670" stroke-width="4"/>';

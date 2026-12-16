@@ -1,0 +1,288 @@
+<h2 class="section-title" id="sp-9-3"><span class="spec-badge"><small>Spec</small>9.3</span>Programmed functionality</h2>
+
+<div class="callout spec"><ul>
+<li>Know how to <strong>add JavaScript</strong> to a web page.</li>
+<li>Be able to program with: comments, assignment, 1D and 2D data structures, selection, repetition, iteration, variables, subprograms and object orientation.</li>
+<li>Understand how <strong>events</strong> trigger functions: UI, keyboard, mouse, focus and blur, and form events.</li>
+<li>Combine JavaScript with HTML and CSS to build page components: slideshows, modal boxes, modal images, filter lists, sort lists, pop-ups and tabbed content.</li>
+<li>Understand <strong>error handling</strong> and how to <strong>debug</strong> JavaScript.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>JavaScript goes in a <code>&lt;script&gt;</code> element, in an external <code>.js</code> file, or in an event attribute.</li>
+<li>Variables hold data; arrays hold lists; <code>if</code> chooses; loops repeat; functions group code.</li>
+<li>An <strong>event</strong> (click, keydown, submit, and so on) calls a function.</li>
+<li>Page components are HTML for structure, CSS for looks (often a hidden class) and JavaScript to toggle them.</li>
+<li><code>try ... catch</code> handles errors; the browser console shows them.</li>
+</ul>
+
+<h3 class="sub-title">Adding JavaScript to a web page</h3>
+<div class="table-wrap"><table><thead><tr><th>Way</th><th>Example</th><th>Use</th></tr></thead><tbody>
+<tr><td>Internal script</td><td><code>&lt;script&gt; ... &lt;/script&gt;</code> inside the HTML</td><td>Small, one page only</td></tr>
+<tr><td>External script</td><td><code>&lt;script src="main.js"&gt;&lt;/script&gt;</code></td><td>Shared by many pages; easier to maintain</td></tr>
+<tr><td>Inline in an event attribute</td><td><code>&lt;button onclick="go()"&gt;</code></td><td>Starting a function from an element</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="html"><code>&lt;body&gt;
+  &lt;p id="out"&gt;&lt;/p&gt;
+  &lt;script src="main.js"&gt;&lt;/script&gt;   &lt;!-- last in body, so the elements exist --&gt;
+&lt;/body&gt;</code></pre>
+<div class="callout tip"><p>Put the script at the end of <code>&lt;body&gt;</code> (or use <code>defer</code> in the head). A script that runs before the elements exist cannot find them.</p></div>
+
+<h3 class="sub-title">Comments</h3>
+<p class="explanation">A <strong>comment</strong> is text the browser ignores. It explains the code. Marks are given for comments in practical work.</p>
+<pre class="code" data-lang="js"><code>// A single-line comment
+/* A comment that
+   covers several lines */</code></pre>
+
+<h3 class="sub-title">Variables and assignment</h3>
+<p class="explanation">A <strong>variable</strong> is a named store for a value. <strong>Assignment</strong> puts a value in it using <code>=</code>. Declare with <code>let</code> (can change), <code>const</code> (cannot be reassigned) or older <code>var</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Example</th></tr></thead><tbody>
+<tr><td>number</td><td><code>let age = 15;</code> and <code>let price = 2.5;</code></td></tr>
+<tr><td>string</td><td><code>let name = "Mobin";</code></td></tr>
+<tr><td>boolean</td><td><code>let done = false;</code></td></tr>
+</tbody></table></div>
+<p class="explanation">Assignment operators: <code>=</code>, <code>+=</code>, <code>-=</code>, <code>++</code>, <code>--</code>. Arithmetic: <code>+ - * / %</code>. Comparison: <code>== === != !== &lt; &lt;= &gt; &gt;=</code>. Logic: <code>&amp;&amp; || !</code>. The <code>+</code> operator also <strong>concatenates</strong> (joins) strings: <code>"Total: " + total</code>.</p>
+<div class="callout warn"><p>Values from a form are <strong>strings</strong>. <code>"3" + "2"</code> is <code>"32"</code>. Convert with <code>Number(text)</code>, <code>parseInt(text)</code> or <code>parseFloat(text)</code> before adding.</p></div>
+<div class="callout ms"><p>In a past question the purpose of <code>+</code> in an alert line was credited as: it <strong>concatenates</strong> the message string with the value of <code>totalCharges</code>.</p></div>
+
+<h3 class="sub-title">1D and 2D data structures</h3>
+<p class="explanation">An <strong>array</strong> holds a list of values, numbered from 0. A <strong>2D array</strong> is an array of arrays: a table with rows and columns.</p>
+<pre class="code" data-lang="js"><code>let names = ["Ada", "Ben", "Cy"];   // 1D array
+names[0];                           // "Ada"
+names.length;                       // 3
+names.push("Di");                   // add to the end
+
+let people = [["Caroline", 15], ["Paul", 17]];   // 2D array
+people[1][0];                       // "Paul" (row 1, column 0)
+people[0][1];                       // 15</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Array method</th><th>Does</th></tr></thead><tbody>
+<tr><td><code>push(x)</code> / <code>pop()</code></td><td>add to / remove from the end</td></tr>
+<tr><td><code>sort()</code></td><td>sorts alphabetically (built in). It compares items as text, so numbers need <code>sort((a, b) =&gt; a - b)</code>: without it, 10 comes before 9.</td></tr>
+<tr><td><code>join(", ")</code></td><td>turns the array into one string</td></tr>
+<tr><td><code>indexOf(x)</code></td><td>position of x, or -1</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For a 2D array of two names and ages the marks were: a suitably named array, and correct nested contents such as <code>[["Caroline",15],["Paul",17]]</code>. For the sorting practical: use the built-in <code>sort</code>, not a manual sort.</p></div>
+
+<h3 class="sub-title">Selection</h3>
+<p class="explanation"><strong>Selection</strong> chooses which code runs, using <code>if</code>, <code>else if</code>, <code>else</code> or <code>switch</code>. The first true condition runs and the rest are skipped.</p>
+<pre class="code" data-lang="js"><code>if (mark &gt;= 80) {
+  grade = "A";
+} else if (mark &gt;= 60) {
+  grade = "B";
+} else {
+  grade = "C";
+}
+
+switch (day) {
+  case "Sat":
+  case "Sun": type = "weekend"; break;
+  default:    type = "weekday";
+}</code></pre>
+<div class="callout warn"><p>Order and gaps matter. In a past grade program, input 40 gave D instead of E because there was no check for "less than 50" between the "&lt;40" and "&lt;60" tests. 40 is below 60 so D was returned. A further branch was needed.</p></div>
+<div class="callout ms"><p>To "describe how the code works" for a given input: say the input is checked against the first condition, say whether it is true, say which message runs, and say the later conditions are not checked.</p></div>
+
+<h3 class="sub-title">Repetition and iteration</h3>
+<p class="explanation"><strong>Repetition</strong> runs code again while a condition is true (<code>while</code>, <code>do ... while</code>). <strong>Iteration</strong> steps through a set of values, usually with a counter (<code>for</code>) or through an array (<code>for ... of</code>, <code>forEach</code>).</p>
+<pre class="code" data-lang="js"><code>let n = 1;
+while (n &lt;= 3) {          // repetition: test first
+  console.log(n);
+  n++;
+}
+do { n--; } while (n &gt; 0);   // runs at least once
+
+for (let i = 0; i &lt; names.length; i++) {   // iteration with a counter
+  console.log(names[i]);
+}
+for (const name of names) {                // iteration over an array
+  console.log(name);
+}</code></pre>
+<div class="callout tip"><p>For a trace table, write the variables in columns and update a row each time round the loop. The condition is tested before each pass of <code>while</code> and <code>for</code>.</p></div>
+
+<h3 class="sub-title">Subprograms (functions)</h3>
+<p class="explanation">A <strong>subprogram</strong> is a named block of code you can call many times. In JavaScript it is a <strong>function</strong>. <strong>Parameters</strong> are the names in the definition. <strong>Arguments</strong> are the values passed in the call. A function can <code>return</code> a value.</p>
+<pre class="code" data-lang="js"><code>function describeTree(treeName, heightMetres) {   // parameters
+  return treeName + " is " + heightMetres + " m tall";
+}
+let text = describeTree("Ash", 35);                // arguments</code></pre>
+<div class="callout ms"><p>The difference between arguments and parameters scored 1 + 1 only when examples came from the given code: parameters are <code>treeName</code> and <code>heightMetres</code> in the definition; arguments are <code>"Ash"</code> and <code>35</code> in the call.</p></div>
+<p class="explanation">Built-in pop-up functions: <code>alert("Hi")</code> shows a message; <code>confirm("Sure?")</code> gives <code>true</code> or <code>false</code>; <code>prompt("Name?")</code> returns the typed text. <code>window.open("success.html")</code> opens a page in a new window.</p>
+<div class="callout ms"><p>Built-in pop-ups other than alert: confirm and prompt. To open <code>success.html</code> in a new window: an element pointing to the page, and an <code>onclick</code> calling <code>window.open</code>.</p></div>
+
+<h3 class="sub-title">Object orientation</h3>
+<p class="explanation">An <strong>object</strong> groups related <strong>properties</strong> (data) and <strong>methods</strong> (functions). A <strong>class</strong> is a template for making many objects, each with <code>new</code>. Inside a method, <code>this</code> means the current object.</p>
+<pre class="code" data-lang="js"><code>class Balloon {
+  constructor(colour) {
+    this.colour = colour;   // property
+    this.x = 0;
+  }
+  moveRight() {             // method
+    this.x += 10;
+  }
+}
+let b = new Balloon("red");
+b.moveRight();              // b.x is now 10</code></pre>
+<p class="explanation">A simple object can also be written directly: <code>let car = { make: "Ford", speed: 0, go() { this.speed += 5; } };</code>. The DOM itself is made of objects: <code>document</code> and every element.</p>
+
+<div class="runner" data-lang="js" data-title="Variables, arrays, loops, functions, objects"><pre>// variables and assignment
+let total = 0;
+const prices = [4, 12, 9];        // 1D array
+const grid = [["Ann", 15], ["Raj", 17]];   // 2D array
+
+for (let i = 0; i &lt; prices.length; i++) {   // iteration
+  total += prices[i];
+}
+console.log("Total: " + total);               // concatenation
+
+function grade(mark) {                        // subprogram
+  if (mark &gt;= 50) { return "Pass"; }         // selection
+  return "Fail";
+}
+console.log(grade(total));
+console.log(grid[1][0] + " is " + grid[1][1]);
+
+class Counter {                               // object orientation
+  constructor() { this.n = 0; }
+  add() { this.n++; return this; }
+}
+console.log(new Counter().add().add().n);</pre></div>
+
+<h3 class="sub-title">Events</h3>
+<p class="explanation">An <strong>event</strong> is something that happens on the page. An <strong>event handler</strong> is the function that runs in response. Attach one with an HTML attribute (<code>onclick="go()"</code>) or with <code>addEventListener</code>.</p>
+<pre class="code" data-lang="js"><code>const btn = document.getElementById("btn");
+btn.addEventListener("click", function (event) {
+  console.log("Clicked");
+});</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Group</th><th>Events</th><th>Fires when</th></tr></thead><tbody>
+<tr><td>UI events</td><td><code>load</code>, <code>resize</code>, <code>scroll</code>, <code>unload</code></td><td>the page loads, the window changes size, the page scrolls. <code>unload</code> (leaving the page) is an older event that browsers are dropping.</td></tr>
+<tr><td>Keyboard events</td><td><code>keydown</code>, <code>keyup</code>, <code>keypress</code></td><td>a key is pressed or released (<code>event.key</code> says which). <code>keypress</code> is an older event that browsers are dropping: use <code>keydown</code>.</td></tr>
+<tr><td>Mouse events</td><td><code>click</code>, <code>dblclick</code>, <code>mousedown</code>, <code>mouseup</code>, <code>mouseover</code>, <code>mouseout</code>, <code>mousemove</code></td><td>the mouse clicks, enters or leaves an element, or moves</td></tr>
+<tr><td>Focus and blur events</td><td><code>focus</code>, <code>blur</code></td><td>an element is selected (gets focus) or the user leaves it (blur)</td></tr>
+<tr><td>Form events</td><td><code>submit</code>, <code>reset</code>, <code>change</code>, <code>input</code>, <code>select</code></td><td>a form is sent or cleared, or a field value changes</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="js"><code>window.onload = function () { console.log("Page ready"); };           // UI
+document.addEventListener("keydown", e =&gt; console.log(e.key));        // keyboard
+img.onmouseover = function () { img.style.opacity = 0.5; };            // mouse
+box.addEventListener("focus", () =&gt; box.style.background = "yellow"); // focus
+box.addEventListener("blur",  () =&gt; box.style.background = "");       // blur
+form.addEventListener("submit", function (e) {                         // form
+  if (!/^\d{11}$/.test(mobile.value)) { e.preventDefault(); }          // stop sending
+});</code></pre>
+<div class="callout tip"><p><code>focus</code> and <code>blur</code> are good for validation: check a field as soon as the user leaves it (<code>blur</code>).</p></div>
+
+<h3 class="sub-title">Page components: HTML, CSS and JavaScript together</h3>
+<p class="explanation">Most components follow one recipe. HTML holds the content. CSS hides or styles it (often a class such as <code>.hidden { display: none; }</code>). JavaScript changes the class or content when an event happens.</p>
+
+<h3 class="sub-title">Slideshows</h3>
+<p class="explanation">Keep the images in an array and an index. Buttons change the index. Wrap round at the ends.</p>
+<pre class="code" data-lang="js"><code>let slideIndex = 0;
+const slides = ["a.jpg", "b.jpg", "c.jpg", "d.jpg"];
+function move(direction) {            // direction is 1 (forward) or -1 (back)
+  slideIndex = slideIndex + direction;
+  if (slideIndex &gt;= slides.length) { slideIndex = 0; }            // wrap forward
+  if (slideIndex &lt; 0) { slideIndex = slides.length - 1; }         // wrap back
+  document.getElementById("pic").src = slides[slideIndex];
+}</code></pre>
+<div class="callout ms"><p>Slideshow marks: a back button calling <code>move</code> and passing a backward direction; wrapping to image four from the first; forward works and wraps; existing variables used.</p></div>
+
+<h3 class="sub-title">Modal boxes, modal images and pop-ups</h3>
+<p class="explanation">A <strong>modal box</strong> is a window shown on top of the page; the user must deal with it before going on. A <strong>modal image</strong> is a picture shown large over a dimmed page, with a close cross and a caption. A <strong>pop-up</strong> is a small message that appears on the page (or the built-in <code>alert</code>, <code>confirm</code> and <code>prompt</code>).</p>
+<pre class="code" data-lang="css"><code>.modal { display: none; position: fixed; top: 0; left: 0;
+         width: 100%; height: 100%; background: black; }
+.modal.open { display: block; }</code></pre>
+<pre class="code" data-lang="js"><code>function createModalImage(img) {
+  document.body.style.background = "black";                 // dim the page
+  document.getElementById("cross").style.display = "block"; // close cross
+  const big = document.getElementById("modalImg");
+  big.src = img.src;                                        // enlarge
+  document.getElementById("caption").textContent = img.alt; // white caption text
+}
+function closeModal() { document.getElementById("modal").classList.remove("open"); }</code></pre>
+<div class="callout ms"><p>Modal image marks: <code>createModalImage</code> called on click, page background set to black, cross image displayed, caption displayed.</p></div>
+
+<h3 class="sub-title">Filter lists and sort lists</h3>
+<p class="explanation">A <strong>filter list</strong> hides items that do not match what the user types. A <strong>sort list</strong> puts items in order.</p>
+<pre class="code" data-lang="js"><code>// Filter: show only items containing the typed text
+function filterList() {
+  const text = document.getElementById("search").value.toLowerCase();
+  const items = document.querySelectorAll("#list li");
+  for (const li of items) {
+    li.style.display = li.textContent.toLowerCase().includes(text) ? "" : "none";
+  }
+}
+
+// Sort: put the array in alphabetical order, then show it
+let fruit = ["pear", "apple", "fig"];
+function showSorted() {
+  fruit.sort();
+  document.getElementById("out").textContent = fruit.join(", ");
+}</code></pre>
+
+<h3 class="sub-title">Tabbed content</h3>
+<p class="explanation"><strong>Tabbed content</strong> shows one panel at a time. Buttons act as tabs. Clicking one hides every panel, then shows the chosen one.</p>
+<div class="runner" data-lang="web" data-title="Tabbed content"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.panel { display: none; padding: 8px; border: 1px solid gray; }
+.panel.active { display: block; }
+button.active { font-weight: bold; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;button onclick="openTab('t1', this)" class="active"&gt;Cats&lt;/button&gt;
+&lt;button onclick="openTab('t2', this)"&gt;Dogs&lt;/button&gt;
+&lt;div id="t1" class="panel active"&gt;Cats purr.&lt;/div&gt;
+&lt;div id="t2" class="panel"&gt;Dogs bark.&lt;/div&gt;
+&lt;script&gt;
+function openTab(id, btn) {
+  var panels = document.getElementsByClassName("panel");
+  for (var i = 0; i &lt; panels.length; i++) {
+    panels[i].classList.remove("active");     // hide all
+  }
+  var tabs = document.getElementsByTagName("button");
+  for (var j = 0; j &lt; tabs.length; j++) {
+    tabs[j].classList.remove("active");
+  }
+  document.getElementById(id).classList.add("active");  // show one
+  btn.classList.add("active");
+}
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Error handling and debugging</h3>
+<p class="explanation">There are three kinds of error. A <strong>syntax error</strong> breaks the rules of the language (a missing bracket) and the script will not run. A <strong>runtime error</strong> happens while running (using a variable that does not exist). A <strong>logic error</strong> runs but gives the wrong answer (using <code>&lt;</code> instead of <code>&lt;=</code>).</p>
+<p class="explanation"><strong>Error handling</strong> stops an error from crashing the program. Put risky code in <code>try</code>. If it fails, <code>catch</code> runs. <code>finally</code> always runs. You can raise your own error with <code>throw</code>.</p>
+<pre class="code" data-lang="js"><code>try {
+  const data = JSON.parse(text);       // may fail
+  if (data.age &lt; 0) { throw new Error("Age cannot be negative"); }
+} catch (err) {
+  document.getElementById("msg").textContent = "Problem: " + err.message;
+} finally {
+  console.log("Finished checking");
+}</code></pre>
+<p class="explanation"><strong>Debugging</strong> is finding and fixing errors. Methods:</p>
+<ul>
+<li>Open the browser <strong>console</strong> (developer tools, F12) to read error messages and line numbers.</li>
+<li>Use <code>console.log(variable)</code> to see values as the code runs.</li>
+<li>Use a <strong>breakpoint</strong> in the debugger to pause and <strong>step</strong> line by line, watching variables.</li>
+<li>Use a trace table by hand to follow variables.</li>
+<li>Test with normal, boundary and invalid data.</li>
+<li>Check the basics: spelling, matching ids, brackets, quotes and capital letters.</li>
+</ul>
+<div class="callout tip"><p>A function that "does nothing" often has a wrong id or a script placed before the element. Look at the console first.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">In <code>function area(w, h) { ... }</code> called as <code>area(3, 4)</code>, what are <code>3</code> and <code>4</code>?</p><div class="mcq-options"><button data-why="Parameters are the names w and h in the definition.">Parameters</button><button data-correct>Arguments</button><button data-why="They are values, not names of variables.">Variables</button><button data-why="Methods belong to objects.">Methods</button></div><p class="mcq-why">Arguments are the values passed in the call.</p></div>
+<div class="mcq"><p class="mcq-q">Which event runs code when the user leaves a text box?</p><div class="mcq-options"><button data-why="focus fires when the user enters the box.">focus</button><button data-why="click fires on a mouse click.">click</button><button data-correct>blur</button><button data-why="load fires when the page loads.">load</button></div><p class="mcq-why"><code>blur</code> is the opposite of <code>focus</code>.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>people[1][0]</code> access in <code>[["Ann",15],["Raj",17]]</code>?</p><div class="mcq-options"><button data-why="Ann is at [0][0].">"Ann"</button><button data-why="17 is at [1][1].">17</button><button data-why="15 is at [0][1].">15</button><button data-correct>"Raj"</button></div><p class="mcq-why">The first index is the row (starts at 0), the second the column.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>catch</code> do in a <code>try ... catch</code>?</p><div class="mcq-options"><button data-why="try holds the risky code.">Holds the code that might fail</button><button data-correct>Runs if the code in try causes an error</button><button data-why="finally always runs.">Always runs, whatever happens</button><button data-why="It does not repair the code.">Fixes the syntax error</button></div><p class="mcq-why">The program carries on instead of crashing.</p></div>
+<div class="mcq"><p class="mcq-q">Why can <code>"3" + "2"</code> from two form fields give 32?</p><div class="mcq-options"><button data-why="The numbers are small enough.">JavaScript cannot add small numbers</button><button data-why="Brackets are not the problem.">There are no brackets</button><button data-correct>Form values are strings, and + joins strings</button><button data-why="It is not a syntax error.">It is a syntax error</button></div><p class="mcq-why">Convert with <code>Number()</code> first.</p></div>
+
+<!-- coverage: "understand how to add JavaScript to web pages" -> Adding JavaScript to a web page (h3) -->
+<!-- coverage: comments -> Comments (h3) -->
+<!-- coverage: assignment; variables -> Variables and assignment (h3) -->
+<!-- coverage: 1D and 2D data structures -> 1D and 2D data structures (h3) -->
+<!-- coverage: selection -> Selection (h3) -->
+<!-- coverage: repetition; iteration -> Repetition and iteration (h3) -->
+<!-- coverage: subprograms -> Subprograms (functions) (h3) -->
+<!-- coverage: object orientation -> Object orientation (h3) -->
+<!-- coverage: events: UI, keyboard, mouse, focus and blur, form -> Events (h3) -->
+<!-- coverage: slideshows -> Slideshows (h3); modal boxes, modal images, pop-ups -> Modal boxes, modal images and pop-ups (h3) -->
+<!-- coverage: filter lists, sort lists -> Filter lists and sort lists (h3); tabbed content -> Tabbed content (h3) -->
+<!-- coverage: error handling and debug JavaScript -> Error handling and debugging (h3) -->

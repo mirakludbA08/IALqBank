@@ -1,0 +1,121 @@
+<h2 class="section-title" id="sp-8-3"><span class="spec-badge"><small>Spec</small>8.3</span>Positioning content</h2>
+
+<div class="callout spec"><ul>
+<li>Control where elements go: normal flow, relative, absolute and fixed positioning, floats and overlapping.</li>
+<li>Control box appearance: display, width, height, borders, margins and padding.</li>
+<li>Design for different screen sizes: fixed width, liquid, layout grids and CSS frameworks.</li>
+<li>Use responsive design techniques.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Normal flow: block elements stack down, inline elements sit side by side.</li>
+<li><code>relative</code> offsets from the normal place; <code>absolute</code> is placed inside the nearest positioned ancestor; <code>fixed</code> stays in the window.</li>
+<li><code>float</code> moves an element left or right so text wraps round it; <code>clear</code> stops the wrap.</li>
+<li><code>z-index</code> sets which overlapping element is on top.</li>
+<li>Responsive design uses percentages, flexible images and media queries (for example a 600px breakpoint).</li>
+</ul>
+
+<h3 class="sub-title">Normal flow</h3>
+<p class="explanation"><strong>Normal flow</strong> is how the browser places elements when you give no position rules: in the order written in the HTML, top to bottom. <strong>Block</strong> elements (<code>div</code>, <code>p</code>, <code>h1</code>) start a new line and fill the width. <strong>Inline</strong> elements (<code>span</code>, <code>a</code>, <code>img</code>) sit along the line. This is <code>position: static</code>, the default.</p>
+
+<h3 class="sub-title">Relative, absolute and fixed positioning</h3>
+<p class="explanation">Set <code>position</code>, then move the element with <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Placed from</th><th>Space left behind?</th></tr></thead><tbody>
+<tr><td><strong>relative</strong></td><td>Its own normal position.</td><td>Yes. Other elements act as if it had not moved.</td></tr>
+<tr><td><strong>absolute</strong></td><td>The nearest ancestor that is positioned (not <code>static</code>), or the page if none.</td><td>No. It is taken out of the flow.</td></tr>
+<tr><td><strong>fixed</strong></td><td>The browser window (viewport). It stays there when the page scrolls.</td><td>No.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>To place text on an image so it stays put when the window resizes, make the container <code>position: relative</code> and the text <code>position: absolute; left: 10px; bottom: 30px;</code>. The mark scheme credits left 10px, bottom 30px, and relative on the parent with absolute on the text.</p></div>
+<div class="runner" data-lang="web" data-title="Relative, absolute and fixed"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.photo { position: relative; width: 300px; height: 150px; background: linear-gradient(to right, teal, navy); }
+.caption { position: absolute; left: 10px; bottom: 30px; color: purple; background: white; }
+.shifted { position: relative; left: 40px; top: 10px; background: #ffe9a8; }
+.badge { position: fixed; right: 10px; top: 10px; background: black; color: white; padding: 4px; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="photo"&gt;&lt;span class="caption"&gt;Absolute in relative&lt;/span&gt;&lt;/div&gt;
+&lt;p&gt;Normal flow paragraph&lt;/p&gt;
+&lt;p class="shifted"&gt;Relative: moved 40px right&lt;/p&gt;
+&lt;p&gt;Normal flow again&lt;/p&gt;
+&lt;div class="badge"&gt;Fixed&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Floating elements</h3>
+<p class="explanation"><code>float: left</code> or <code>float: right</code> moves an element to that side and lets following text wrap around it. Give a floated image a width. <code>clear: both</code> on a later element stops it sitting beside the float. A common use is a picture beside a paragraph, and in the exam pages, floated images at widths of 600px and above.</p>
+
+<h3 class="sub-title">Overlapping elements</h3>
+<p class="explanation">Positioned elements can overlap. <code>z-index</code> is a whole number: the higher number is in front. It only works on positioned elements. A later element in the HTML is in front if the z-index values are equal.</p>
+<div class="runner" data-lang="web" data-title="Float and overlap"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.pic { float: left; width: 80px; height: 80px; background: orange; margin: 0 10px 5px 0; }
+.stack { position: relative; width: 300px; height: 150px; background: black; margin-top: 20px; clear: both; }
+.square { position: absolute; left: 50px; top: 25px; width: 100px; height: 100px; background: blue; z-index: 1; }
+.circle { position: absolute; left: 75px; top: 50px; width: 50px; height: 50px; background: yellow; border-radius: 50%; z-index: 2; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="pic"&gt;&lt;/div&gt;
+&lt;p&gt;This text wraps around the floated box. Add more words here to see it wrap under the box when the text is long enough to pass its bottom edge.&lt;/p&gt;
+&lt;div class="stack"&gt;&lt;div class="square"&gt;&lt;/div&gt;&lt;div class="circle"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Box properties: display, size, borders, margins and padding</h3>
+<ul>
+<li><strong><code>display</code>:</strong> <code>block</code> (new line, can be sized), <code>inline</code> (in a line, width and height ignored), <code>inline-block</code> (in a line but can be sized), <code>none</code> (removed from the page), and <code>flex</code> or <code>grid</code> for layouts.</li>
+<li><strong><code>width</code> and <code>height</code>:</strong> size of the content box (unless <code>box-sizing: border-box</code>). Also <code>max-width</code> and <code>min-width</code>.</li>
+<li><strong>Borders:</strong> <code>border: 2px solid black</code>, or one side, such as <code>border-bottom</code>.</li>
+<li><strong>Margins</strong> (outside) and <strong>padding</strong> (inside): one value for all sides, two values (top and bottom, then left and right), or four values (top, right, bottom, left, clockwise). <code>margin: 0 auto</code> centres a block that has a width.</li>
+</ul>
+<div class="callout ms"><p>"Explain one reason for using padding": one mark for a reason (easier to read, neater, less crowded, easier to click) and one for expansion (it creates space around or between content, so content does not touch the border or overlap).</p></div>
+
+<h3 class="sub-title">Designing for different screen sizes</h3>
+<div class="table-wrap"><table><thead><tr><th>Approach</th><th>How it works</th><th>Good / bad</th></tr></thead><tbody>
+<tr><td><strong>Fixed width layout</strong></td><td>Widths in pixels, for example a 960px page.</td><td>Full control of the design. On small screens the user scrolls sideways; on large screens there is wasted space.</td></tr>
+<tr><td><strong>Liquid layout</strong></td><td>Widths in percentages, so columns stretch and shrink.</td><td>Fills any screen. Can look stretched or squashed at extremes.</td></tr>
+<tr><td><strong>Layout grid</strong></td><td>The page is split into columns (often 12). Elements span whole columns. CSS Grid or Flexbox can do this.</td><td>Tidy alignment and a consistent structure.</td></tr>
+<tr><td><strong>CSS framework</strong></td><td>A ready-made library of CSS (a grid and styled components), such as Bootstrap.</td><td>Faster development, consistent house style, tested on many browsers, responsive ready. Extra file size and less control.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain one reason for using a CSS framework" needs a linked explanation, for example faster development because the code is already written, consistency, cross-browser behaviour, or responsive ready. "Easier to make changes" and "good for beginners" are not credited. For a 9-mark "assess" question on fixed, liquid and responsive layouts: fixed gives control but causes scrolling and white space, liquid uses percentages but loses control, responsive uses breakpoints and suits an audience that mostly uses phones. Give a balanced, evidenced judgement.</p></div>
+
+<h3 class="sub-title">Responsive design techniques</h3>
+<p class="explanation"><strong>Responsive design</strong> makes one page adapt its layout to the screen. The techniques are:</p>
+<ol>
+<li>The viewport meta tag in the head: <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>. Without it phones show a zoomed-out desktop page.</li>
+<li>Flexible widths in percentages and relative units.</li>
+<li>Flexible images: <code>img { max-width: 100%; height: auto; }</code> or <code>width: 100%</code>.</li>
+<li><strong>Media queries</strong> that apply rules only above or below a <strong>breakpoint</strong>, such as 600px: <code>@media (min-width: 600px) { ... }</code>.</li>
+</ol>
+<p class="explanation">The usual method is "mobile first": write the small-screen CSS first, then add a media query for wider screens, where for example images float.</p>
+<div class="runner" data-lang="web" data-title="Responsive layout (resize the pane)"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;style&gt;
+body { font-family: Arial; font-size: 16px; margin: 0; }
+header, footer { background: #234; color: white; text-align: center; padding: 10px; }
+.pic { width: 100%; height: 80px; background: orange; }
+p { padding: 10px; }
+@media (min-width: 600px) {
+  body { font-size: 20px; }
+  .pic { float: left; width: 40%; margin: 10px; }
+  footer { clear: both; }
+}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header&gt;&lt;h1&gt;Responsive page&lt;/h1&gt;&lt;/header&gt;
+&lt;div class="pic"&gt;&lt;/div&gt;
+&lt;p&gt;Under 600px the picture is full width above this text. At 600px and above the picture floats left and the font is larger.&lt;/p&gt;
+&lt;footer&gt;Footer&lt;/footer&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+<div class="callout warn"><p>A media query changes the layout only when the screen width matches. Do not write separate pages for phones: one HTML file with one set of media queries is the aim.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which position value keeps an element in the same place in the window when the page scrolls?</p><div class="mcq-options"><button data-why="Relative moves from its normal place and scrolls with the page.">relative</button><button data-why="Absolute is placed inside a positioned ancestor and scrolls with it.">absolute</button><button data-why="Static is normal flow.">static</button><button data-correct>fixed</button></div><p class="mcq-why">Fixed is positioned against the viewport.</p></div>
+<div class="mcq"><p class="mcq-q">An absolutely positioned element is placed from:</p><div class="mcq-options"><button data-correct>The nearest positioned ancestor</button><button data-why="That describes relative positioning.">Its own normal position</button><button data-why="That describes fixed.">The window always</button><button data-why="Floats do not set the origin.">The nearest float</button></div><p class="mcq-why">If no ancestor is positioned, the page itself is used.</p></div>
+<div class="mcq"><p class="mcq-q">Which layout uses percentage widths so it stretches to fit the screen?</p><div class="mcq-options"><button data-why="Fixed layouts use pixels.">Fixed width</button><button data-correct>Liquid</button><button data-why="That is not a layout type.">Absolute grid</button><button data-why="Framework is a library, not a width method.">Framework</button></div><p class="mcq-why">Liquid layouts flex with the window.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>@media (min-width: 600px)</code> do?</p><div class="mcq-options"><button data-why="That would be max-width.">Applies rules only when the screen is under 600px</button><button data-why="Media queries do not set the width.">Makes every element 600px wide</button><button data-correct>Applies its rules when the screen is 600px wide or more</button><button data-why="Printing needs @media print.">Applies rules only when printing</button></div><p class="mcq-why">min-width means "at least this wide".</p></div>
+<div class="mcq"><p class="mcq-q">Two overlapping positioned boxes: which is in front?</p><div class="mcq-options"><button data-why="The lower z-index is behind.">The one with the lower z-index</button><button data-correct>The one with the higher z-index</button><button data-why="Margin does not set stacking order.">The one with the bigger margin</button><button data-why="Overlapping boxes still have an order.">Neither, it is random</button></div><p class="mcq-why">A higher z-index is nearer the viewer.</p></div>
+
+<!-- coverage: "normal flow" -> Normal flow (h3) -->
+<!-- coverage: "relative, absolute, fixed positioning" -> Relative, absolute and fixed positioning (h3) -->
+<!-- coverage: "floating elements" -> Floating elements (h3) -->
+<!-- coverage: "overlapping elements" -> Overlapping elements (h3) -->
+<!-- coverage: "box model: display, width, height, borders, margins and padding" -> Box properties (h3) -->
+<!-- coverage: "fixed width layouts, liquid layouts, layout grids, CSS frameworks" -> Designing for different screen sizes (h3) -->
+<!-- coverage: "responsive design techniques" -> Responsive design techniques (h3) -->

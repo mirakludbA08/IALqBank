@@ -16,9 +16,9 @@ the repository) and their spec point names in data/<subject>.json's taxonomy. Co
 units are Cambridge's Papers 1 to 4, so its report says "paper" where the others say "unit". """
 import collections, io, json, os, re, sys
 
-SUBJECTS = {'physics': 'Physics', 'chemistry': 'Chemistry', 'biology': 'Biology', 'maths': 'Maths', 'it': 'IT', 'cs': 'Computer Science'}
+SUBJECTS = {'physics': 'Physics', 'chemistry': 'Chemistry', 'biology': 'Biology', 'maths': 'Maths', 'it': 'IT', 'it-edexcel': 'Edexcel IT', 'cs': 'Computer Science'}
 EXTRA_BANK = os.environ.get('IALQ_EXTRA') or os.path.join(os.path.dirname(os.getcwd()), 'ialprep-bank')
-EXTRA_SUBJECTS = ('it', 'cs')
+EXTRA_SUBJECTS = ('it', 'it-edexcel', 'cs')
 WORD = {'cs': 'paper', 'it': 'paper'}      # what the subject calls a unit
 TOP_POINTS = 6
 EXTRA = json.load(io.open('tools/reports/names.json', encoding='utf-8'))

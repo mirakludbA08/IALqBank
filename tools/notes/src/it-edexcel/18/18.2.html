@@ -1,0 +1,122 @@
+<h2 class="section-title" id="sp-18-2"><span class="spec-badge"><small>Spec</small>18.2</span>Relational data structures</h2>
+
+<div class="callout spec"><ul>
+<li>Know why data is split into linked tables and what a relational structure does.</li>
+<li>Set up relationships (many-to-one, many-to-many, one-to-one), keys (primary, foreign, composite) and referential integrity.</li>
+<li>Judge whether a relational structure suits a given scenario.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Splitting data into linked tables stops the same data being typed again and again.</li>
+<li>A <strong>primary key</strong> uniquely identifies each record. A <strong>foreign key</strong> is a primary key from another table, used to link.</li>
+<li>A <strong>composite key</strong> is two or more fields that together make the primary key.</li>
+<li>Many-to-many cannot be stored directly. Add a link table with a composite key.</li>
+<li><strong>Referential integrity</strong> stops a foreign key holding a value that does not exist in the table it points to.</li>
+</ul>
+
+<h3 class="sub-title">Need for and function of relational structures</h3>
+<p>A <strong>flat file</strong> keeps everything in one table. Then details repeat. If a sponsor gives money five times, the sponsor's name and telephone are typed five times.</p>
+<p>A <strong>relational structure</strong> splits the data into several tables, each about one thing, and links them. The function is to store each fact once.</p>
+<div class="table-wrap"><table><thead><tr><th>Problem with one big table</th><th>How linked tables help</th></tr></thead><tbody>
+<tr><td>Duplicated data wastes storage.</td><td>Each detail is stored once.</td></tr>
+<tr><td>Typing errors and mismatches (Nicole / Nicola) give inconsistent data.</td><td>Change it in one place only, so data stays consistent.</td></tr>
+<tr><td>Changing a detail means editing many records.</td><td>Edit one record.</td></tr>
+<tr><td>Deleting a record may remove other facts you wanted to keep.</td><td>Facts are held separately.</td></tr>
+<tr><td>Hard to record many values for one item.</td><td>Link tables hold any number of related records.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Primary, foreign and composite keys</h3>
+<ul>
+<li>A <strong>primary key</strong> is a field whose value is different in every record, so it identifies one record only. It cannot be empty. Examples: <code>StaffID</code>, <code>SponsorID</code>. Often an AutoNumber is used.</li>
+<li>A <strong>foreign key</strong> is a field in one table that holds the primary key value of a record in another table. It makes the link. Example: <code>CategoryID</code> in the Sponsor table points to the Category table.</li>
+<li>A <strong>composite key</strong> uses two or more fields together as the primary key, because no single field is unique. Example: in a Donation table, <code>CompetitionID</code> plus <code>SponsorID</code> is unique for each donation, though each alone repeats.</li>
+</ul>
+<div class="callout warn"><p>The foreign key must have a data type that matches the primary key (a Text key must match a Text key; an AutoNumber key is matched by a Number foreign key, not another AutoNumber). The mark scheme credits matching key types.</p></div>
+
+<h3 class="sub-title">Relationships</h3>
+<p>A <strong>relationship</strong> says how records in one table match records in another.</p>
+<div class="table-wrap"><table><thead><tr><th>Relationship</th><th>Meaning</th><th>Example</th><th>How it is built</th></tr></thead><tbody>
+<tr><td>One-to-many (seen from the other side, many-to-one)</td><td>One record in table A matches many in table B. Many in B match one in A.</td><td>One category has many sponsors. Many sponsors belong to one category.</td><td>Put the primary key of the "one" table as a foreign key in the "many" table.</td></tr>
+<tr><td>Many-to-many</td><td>Many records in A match many in B.</td><td>A member attends many classes. A class has many members.</td><td>Not allowed directly. Create a link table holding both keys; they form a composite key. This gives two one-to-many relationships.</td></tr>
+<tr><td>One-to-one</td><td>One record in A matches one in B.</td><td>One staff member has one parking permit.</td><td>Use the same primary key in both tables. Used to separate rarely used or private fields.</td></tr>
+</tbody></table></div>
+
+<figure class="diagram"><svg viewBox="0 0 720 230" role="img" aria-label="Entity relationship diagram: Member to Attendance is one-to-many, Class to Attendance is one-to-many">
+<defs><marker id="arr-18-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="50" width="190" height="110"/>
+<text class="dg-bold" x="115" y="75" text-anchor="middle">Member</text>
+<line class="dg-line" x1="20" y1="85" x2="210" y2="85"/>
+<text class="dg-text" x="35" y="110" text-anchor="start">MemberID (PK)</text>
+<text class="dg-text" x="35" y="135" text-anchor="start">Surname</text>
+<rect class="dg-accent" x="265" y="50" width="190" height="110"/>
+<text class="dg-bold" x="360" y="75" text-anchor="middle">Attendance</text>
+<line class="dg-line" x1="265" y1="85" x2="455" y2="85"/>
+<text class="dg-text" x="280" y="110" text-anchor="start">MemberID (PK, FK)</text>
+<text class="dg-text" x="280" y="135" text-anchor="start">ClassID (PK, FK)</text>
+<rect class="dg-box" x="510" y="50" width="190" height="110"/>
+<text class="dg-bold" x="605" y="75" text-anchor="middle">Class</text>
+<line class="dg-line" x1="510" y1="85" x2="700" y2="85"/>
+<text class="dg-text" x="525" y="110" text-anchor="start">ClassID (PK)</text>
+<text class="dg-text" x="525" y="135" text-anchor="start">ClassDate</text>
+<line class="dg-line" x1="210" y1="105" x2="265" y2="105"/>
+<line class="dg-line" x1="510" y1="105" x2="455" y2="105"/>
+<path class="dg-line" d="M249,105 L265,94 M249,105 L265,116"/>
+<path class="dg-line" d="M471,105 L455,94 M471,105 L455,116"/>
+<text class="dg-small" x="360" y="200" text-anchor="middle">Many members to many classes, built with a link table</text>
+</svg><figcaption>A many-to-many relationship is split into two one-to-many relationships by a link table. PK = primary key, FK = foreign key.</figcaption></figure>
+
+<div class="runner" data-lang="sql" data-title="Tables linked by keys"><pre class="runner-setup">CREATE TABLE Category (CategoryID INTEGER PRIMARY KEY, CategoryName TEXT);
+CREATE TABLE Sponsor (
+    SponsorID INTEGER PRIMARY KEY,
+    SponsorName TEXT,
+    Telephone TEXT,
+    CategoryID INTEGER REFERENCES Category(CategoryID)
+);
+CREATE TABLE Donation (
+    CompetitionID INTEGER,
+    SponsorID INTEGER REFERENCES Sponsor(SponsorID),
+    Amount REAL,
+    PRIMARY KEY (CompetitionID, SponsorID)
+);
+INSERT INTO Category VALUES (1, 'Local business'), (2, 'Charity');
+INSERT INTO Sponsor VALUES (10, 'Bright Ltd', '01611234567', 1), (11, 'Helping Hands', '01617654321', 2);
+INSERT INTO Donation VALUES (1, 10, 500), (2, 10, 750), (1, 11, 300);</pre><pre>SELECT s.SponsorName, c.CategoryName, d.CompetitionID, d.Amount
+FROM Donation d
+JOIN Sponsor s ON d.SponsorID = s.SponsorID
+JOIN Category c ON s.CategoryID = c.CategoryID;</pre></div>
+<p>Sponsor details are stored once. Bright Ltd gave twice but its name and telephone appear only once in the Sponsor table.</p>
+
+<div class="derive" data-title="Build a structure from a flat list"><div class="step"><p>A sponsor list has the fields: SponsorName, Telephone, Category, CompetitionID, AmountDonated. Sponsors repeat. Make an efficient structure.</p></div><div class="step"><p>Category repeats text: make a Category table (CategoryID as primary key, CategoryName).</p></div><div class="step"><p>Make a Sponsor table (SponsorID primary key, name, telephone as Text, CategoryID as foreign key).</p></div><div class="step"><p>Make a Donation table (CompetitionID, SponsorID, Amount as Currency). Use CompetitionID plus SponsorID as the composite key.</p></div><div class="step"><p>Set one-to-many relationships Category to Sponsor and Sponsor to Donation, and enforce referential integrity.</p><p class="why">This matches the mark scheme: category table, sponsor table with foreign key, donation table with composite key, 1:M relationships, Text for telephone and Currency for amount.</p></div></div>
+
+<h3 class="sub-title">Referential integrity</h3>
+<p><strong>Referential integrity</strong> is a rule that every foreign key value must match an existing primary key value in the related table. In the software you tick "Enforce Referential Integrity" when creating the relationship.</p>
+<ul>
+<li>You cannot add a donation for a SponsorID that does not exist.</li>
+<li>You cannot delete a sponsor that still has donations (unless cascade delete is chosen).</li>
+<li>It stops <strong>orphan records</strong>: records that point to something that is gone.</li>
+</ul>
+<div class="callout tip"><p>Cascade update changes the foreign keys if a primary key changes. Cascade delete removes the linked records when the parent is deleted. Use cascade delete carefully, as it can remove data you meant to keep.</p></div>
+<div class="callout ms"><p>Mark schemes for the build tasks credit: sensible table and field names used consistently, correct fields in each table, 1:M relationships, a primary key on each table, a composite key on the link table, correct data types, and referential integrity enforced.</p></div>
+
+<h3 class="sub-title">Evaluating a relational structure</h3>
+<p>For a written evaluation, link your points to the scenario. Check these.</p>
+<ul>
+<li><strong>Duplication.</strong> Is any detail stored more than once?</li>
+<li><strong>Keys.</strong> Does each table have a suitable primary key? Are foreign keys and composite keys used where needed, with matching types?</li>
+<li><strong>Referential integrity.</strong> Is it applied on every link, so there are no orphan records?</li>
+<li><strong>Data types.</strong> Currency for amounts, Text for telephone, Date/Time for dates.</li>
+<li><strong>Can it record what the user needs?</strong> A common question asks why a structure cannot record members attending classes. The answer is often that a many-to-many link is missing, or a key cannot repeat. Recommend a link table with a composite key.</li>
+</ul>
+<div class="callout ms"><p>Level 3 answers (top marks) give a balanced judgement with evidence from the scenario: strengths and weaknesses, and a justified recommendation. Name the tables and keys you would add.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">What is a foreign key?</p><div class="mcq-options"><button data-why="That describes a primary key.">A field that makes every record in its own table unique</button><button data-correct>A field that holds the primary key value of a record in another table</button><button data-why="That describes a composite key.">Two fields used together as a key</button><button data-why="That is validation, not a key.">A field that can only hold certain values</button></div><p class="mcq-why">The foreign key is how the two tables are linked.</p></div>
+<div class="mcq"><p class="mcq-q">Students take many courses and each course has many students. How should this be stored?</p><div class="mcq-options"><button data-why="This repeats data and cannot store a list neatly.">List all course names in one student field</button><button data-why="Many-to-many cannot be built directly with a single foreign key.">Put a CourseID foreign key in the student table only</button><button data-why="A one-to-one relationship would allow only one course per student.">A one-to-one link between the tables</button><button data-correct>A link table holding StudentID and CourseID as a composite key</button></div><p class="mcq-why">The link table turns a many-to-many relationship into two one-to-many relationships.</p></div>
+<div class="mcq"><p class="mcq-q">What does enforcing referential integrity prevent?</p><div class="mcq-options"><button data-why="That is a range check.">Numbers entered outside a range</button><button data-why="That is a presence check.">Leaving a field empty</button><button data-correct>A foreign key value with no matching primary key in the related table</button><button data-why="Referential integrity does not control data types.">Using the wrong data type</button></div><p class="mcq-why">It stops orphan records.</p></div>
+<div class="mcq"><p class="mcq-q">Why is CompetitionID plus SponsorID a good composite key for a donation table?</p><div class="mcq-options"><button data-why="Neither field alone is guaranteed unique, so a single key is not enough.">Each field alone is unique</button><button data-why="It is not about size.">It makes the table smaller</button><button data-why="Composite keys are not related to formatting.">It formats the amount</button><button data-correct>Each pair appears once, although each field alone repeats</button></div><p class="mcq-why">The pair identifies one donation by one sponsor to one competition.</p></div>
+
+<!-- coverage: "need for and function of relational data structures" -> Need for and function of relational structures (h3) -->
+<!-- coverage: "relationships (many-to-one, many-to-many, one-to-one)" -> Relationships (h3) -->
+<!-- coverage: "primary, foreign and composite keys" -> Primary, foreign and composite keys (h3) -->
+<!-- coverage: "referential integrity" -> Referential integrity (h3) -->
+<!-- coverage: "evaluate appropriateness and effectiveness of a relational data structure" -> Evaluating a relational structure (h3) -->

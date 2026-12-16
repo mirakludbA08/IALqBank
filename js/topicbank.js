@@ -19,6 +19,8 @@
     maths: { label: 'Maths' },
     // Cambridge International AS & A Level Information Technology (CAIE 9626).
     it: { label: 'IT', board: 'Cambridge' },
+    // Pearson Edexcel International A Level Information Technology (WIT11 to WIT14): IT's other board.
+    'it-edexcel': { label: 'IT' },
     // Cambridge International AS & A Level Computer Science (CAIE 9618, and 9608 before it).
     cs: { label: 'Computer Science', board: 'Cambridge' }
   };
@@ -28,7 +30,20 @@
   if (!SUBJECTS[subject]) subject = 'physics';
   document.body.dataset.subject = subject;
   // The subject tabs at the top are links to each subject's bank; Q and E move between them.
-  document.querySelectorAll('#subjects [data-s]').forEach((a) => { if (a.dataset.s === subject) a.setAttribute('aria-current', 'page'); });
+  // IT's two boards (Cambridge 'it', Edexcel 'it-edexcel') share the IT tab: it opens the board in
+  // use, this page's or the one last used (ialqb_board_it, js/nav.js).
+  let itBoard = null;
+  try { itBoard = localStorage.getItem('ialqb_board_it'); } catch (e) { /* storage blocked */ }
+  document.querySelectorAll('#subjects [data-s]').forEach((a) => {
+    if (a.dataset.s === 'it' && (subject === 'it-edexcel' || (subject !== 'it' && itBoard === 'it-edexcel'))) {
+      a.dataset.s = 'it-edexcel';
+      a.href = 'questions?s=it-edexcel';
+    }
+    if (a.dataset.s === subject) a.setAttribute('aria-current', 'page');
+  });
+  // The leaner question card: notes links in its top line, the mark scheme behind a button with
+  // the card's actions. CRAZY mode (js/theme.js) keeps the old design's card.
+  const LEAN = window.IALQB_OG !== true;
   // The site's shared moving parts (js/control.js, loaded with defer, so after this file runs): looked
   // up each time they are used, with plain stand-ins until it has loaded.
   const CTL_PLAIN = { typeIn: (n, t) => { if (n) n.textContent = t; }, toast() {}, placeInk() {}, reduce: window.matchMedia('(prefers-reduced-motion: reduce)') };
@@ -180,6 +195,11 @@
       1: 'Theory, topics 1 to 7', 2: 'Practical, topics 8 to 11',
       3: 'Advanced Theory, topics 12 to 16', 4: 'Advanced Practical, topics 17 to 21'
     },
+    // Edexcel IT: Pearson gives the units no titles; these say what each covers (as in js/sitemap.js).
+    'it-edexcel': {
+      1: 'IT systems, networks and data', 2: 'Web development (HTML, CSS, JavaScript)',
+      3: 'Data, enabling and emerging technologies', 4: 'Relational database development'
+    },
     // Computer Science: the four papers stand where the other subjects have units.
     cs: {
       1: 'Theory Fundamentals', 2: 'Fundamental Problem-solving and Programming Skills',
@@ -227,12 +247,12 @@
       return { code: code, n: pn, short: 'Paper ' + (t[1] === '0' ? t[2] : t[1] + t[2]), name: IT_PAPERS[pn] || '',
         level: pn <= 2 ? 'International AS Level' : 'International A Level', spec: 'syllabus 9626' };
     }
-    const m = /^W(PH|CH|BI)(\d)(\d)$/.exec(code || '');
+    const m = /^W(PH|CH|BI|IT)(\d)(\d)$/.exec(code || '');
     if (!m) return { code: code, short: code, name: '', level: '', spec: '' };
     const spec = m[2] === '1' ? 'current 2018 specification' : 'previous 2013 specification';
     const n = parseInt(m[3], 10);
-    // The sciences have six units, three for the AS.
-    const level = n === 7 ? 'practical examination' : (n <= 3 ? 'International AS' : 'International A2');
+    // The sciences have six units, three for the AS; Edexcel IT has four, two for the AS.
+    const level = n === 7 ? 'practical examination' : (n <= (m[1] === 'IT' ? 2 : 3) ? 'International AS' : 'International A2');
     const name = (UNIT_NAMES[subject] || {})[n] || '';
     return { code: code, n: n, short: 'Unit ' + n, name: name, level: level, spec: spec };
   }
@@ -316,7 +336,12 @@
       e.classList.toggle('is-started', n.done > 0 && n.done < n.total);
       if (e.dataset.label) e.setAttribute('aria-label', e.dataset.label + ', ' + n.done + ' of ' + n.total + ' done');
       const c = e.querySelector('.tree-count');
-      if (c) c.textContent = n.done ? n.done.toLocaleString() + '/' + n.total.toLocaleString() : n.total.toLocaleString();
+      // A Unit's row (the leaner card's design) gives its part done; its title, the counts.
+      if (c && e.classList.contains('is-pc')) {
+        const pc = Math.round(100 * p);
+        c.textContent = n.done && !pc ? '<1%' : pc + '%';
+        e.title = e.dataset.label + ': ' + n.done.toLocaleString() + ' of ' + n.total.toLocaleString() + ' questions done';
+      } else if (c) c.textContent = n.done ? n.done.toLocaleString() + '/' + n.total.toLocaleString() : n.total.toLocaleString();
     });
   }
 
@@ -560,6 +585,9 @@
     requestAnimationFrame(() => { CTL.placeInk(host, flash); paintTabFade(); });
     const line = $('#unit-name');
     line.textContent = '';
+    // The line under the tabs names the Unit chosen, its level and paper codes. With All chosen it
+    // would only repeat the tab, so it is hidden; Make a mock paper sits at the end of the tab row.
+    line.hidden = gridUnit < 0;
     if (gridUnit < 0) {
       line.appendChild(el('b', null, PAPERS ? 'All papers' : 'All units'));
       line.appendChild(el('span', null, SUBJECTS[subject].label + (PAPERS ? ', every paper and topic' : ', every unit and topic')));
@@ -584,12 +612,11 @@
         line.appendChild(el('span', null, 'with the theory questions Paper ' + (m[1] === '2' ? '1' : '3') + ' asks on these topics'));
       }
     }
-    // (The Cambridge subjects have no mock paper maker.)
-    if (!PAPERS) {
-      const mk = el('a', 'tb-unit-mock', 'Make a mock paper');
-      mk.href = 'papers?s=' + subject + '#mock';
-      line.appendChild(mk);
-    }
+    // (The Cambridge subjects and Edexcel IT have no mock paper maker.)
+    const noMock = PAPERS || subject === 'it-edexcel';
+    let mk = $('.tb-units-row .tb-unit-mock');
+    if (!noMock && !mk) { mk = el('a', 'tb-unit-mock', 'Make a mock paper'); $('.tb-units-row').appendChild(mk); }
+    if (mk) { mk.hidden = noMock; mk.href = 'papers?s=' + subject + '#mock'; }
     followSheet();
   }
 
@@ -608,7 +635,15 @@
   function rowParts(row, key, name, code, withBar) {
     const label = el('span', 'tree-name');
     if (code) label.append(el('span', 'tree-code', code), ' ');
-    label.appendChild(el('span', 'tree-text', name));
+    // A Unit's row: "Unit 1" over its name in small type (two lines at most; the full name in the
+    // row's title), and its part done as a percentage.
+    const unit = LEAN && withBar && key && /^([^:]+):\s*(.+)$/.exec(name);
+    if (unit) {
+      const t = el('span', 'tree-text tree-unit-t');
+      t.append(el('b', null, unit[1]), el('span', null, unit[2]));
+      label.appendChild(t);
+      row.classList.add('is-pc');
+    } else label.appendChild(el('span', 'tree-text', name));
     const count = el('span', 'tree-count');
     count.setAttribute('aria-hidden', 'true');
     row.append(label, count);
@@ -990,7 +1025,14 @@
      Any number of Units, topics and spec points can be ticked, and the questions shown are the
      ones in any of them. The choice is kept as the spec points it covers (state.sel), so a Unit
      ticked as a whole and the same Unit's topics ticked one by one are the same choice. */
-  const nameOf = (key) => { const s = subInfo(key); return s ? s.text : key.split(' > ').pop(); };
+  // A row's readable name. A spec point's key ends in the start of its specification text, cut
+  // short ("S25 - a be able to use the equation for viscous dra"): it is named as in the tree.
+  const nameOf = (key) => {
+    const s = subInfo(key);
+    if (s) return s.text;
+    if (key.split(' > ').length === 3) { const p = pointInfo(key); return rowCode(p.code) + ' ' + p.text; }
+    return key.split(' > ').pop();
+  };
   const countIn = (key) => (leaves.get(key) || []).reduce((n, k) => n + (state.sel.has(k) ? 1 : 0), 0);
   const wholeIn = (key) => { const l = leaves.get(key) || []; return l.length > 0 && countIn(key) === l.length; };
   const sameSet = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
@@ -1275,10 +1317,13 @@
     // Otherwise the answer space (js/ink.js), unless Settings has turned it off.
     else addInk(body, it);
 
-    // What to read for this question's spec point, and the spec point's own list.
+    // What to read for this question's spec point, and the spec point's own list: small links at
+    // the end of the line under the question's name (in CRAZY mode, the old row of buttons under
+    // the question).
     if (!mock || mockFinished) {
       const learn = learnRow(it);
-      if (learn) body.appendChild(learn);
+      if (learn && LEAN) meta.append(...learn.children);
+      else if (learn) body.appendChild(learn);
     }
 
     if (it.deps && it.deps.length) {
@@ -1319,6 +1364,8 @@
     // The mark scheme (and its picture) is made when the reader opens the panel.
     notes.addEventListener('toggle', () => {
       if (notes.open && !notes.dataset.ms) { notes.dataset.ms = '1'; notes.appendChild(markScheme(it)); }
+      const msBtn = art.querySelector('.act-ms');
+      if (msBtn) msBtn.setAttribute('aria-expanded', String(notes.open));
       // Opening a mark scheme yourself makes its question the current one and closes any other open
       // one (not in whiteboard mode or a finished mock). A card drawn again with its mark scheme
       // open (data-quiet) leaves the others alone.
@@ -1355,6 +1402,21 @@
     };
     actions.append(act('done', done.has(it.id), 'Mark done', 'D'), act('later', later.has(it.id), 'Review later', 'R'),
       act('sel', selected.has(it.id), 'Select for download', 'S'));
+    // The mark scheme opens from a button here, with the card's other actions. Its panel's own
+    // heading only shows once it is open (and in whiteboard mode, where it is the cover).
+    if (LEAN && !notes.hidden) {
+      const b = el('button', 'act act-ms');
+      b.type = 'button';
+      b.setAttribute('aria-expanded', String(notes.open));
+      b.setAttribute('aria-controls', art.id + '-ms');
+      notes.id = art.id + '-ms';
+      const k = el('kbd', 'ctl-key is-hint', 'M');
+      k.setAttribute('aria-hidden', 'true');
+      b.append(el('span', null, 'Mark scheme'), k);
+      b.insertAdjacentHTML('beforeend', ICON_CHEV);
+      b.addEventListener('click', () => { notes.open = !notes.open; });
+      actions.appendChild(b);
+    }
     // Mark with AI (js/aimark.js): a picture of the question, the answer and the mark scheme, and a
     // prompt, to paste into any AI chat. Not in a mock until Finish, since it shows the mark scheme.
     if (window.IALQB_AIMARK && (!mock || mockFinished)) {
@@ -1389,6 +1451,7 @@
     window.IALQB_AIMARK.open({
       id: it.id,
       subject: SUBJECTS[subject].label,
+      board: SUBJECTS[subject].board || 'Pearson',
       title: (it.ai ? paperLabel(it) + (msLabel(it) ? ', Q' + msLabel(it) : '') : paperLabel(it) + ', ' + partLabel(it)).split(' · ').join(', '),
       name: it.name || '',
       marks: it.marks,
@@ -1458,8 +1521,11 @@
       a.href = info.notes.replace(/\.html(?=#|$)/, '');
       a.innerHTML = ICON_BOOK;
       const t = el('span', 'qcard-learn-t');
-      t.append('Learn about ', el('b', null, code), ': ');
-      t.appendChild(el('span', 'qcard-learn-name', info.text));
+      if (LEAN) t.textContent = 'Notes';
+      else {
+        t.append('Learn about ', el('b', null, code), ': ');
+        t.appendChild(el('span', 'qcard-learn-name', info.text));
+      }
       a.appendChild(t);
       a.title = 'Notes on ' + code + ': ' + info.text;
       row.appendChild(a);
@@ -1470,7 +1536,8 @@
       a.href = specHref(key);
       a.dataset.spec = key;
       a.innerHTML = ICON_LIST;
-      a.appendChild(el('span', 'qcard-learn-t', 'All ' + code + ' questions' + (n ? ' (' + n.total.toLocaleString() + ')' : '')));
+      a.appendChild(el('span', 'qcard-learn-t', LEAN ? (n ? n.total.toLocaleString() + ' like this' : 'More like this') : 'All ' + code + ' questions' + (n ? ' (' + n.total.toLocaleString() + ')' : '')));
+      a.title = 'All ' + code + ' questions' + (n ? ' (' + n.total.toLocaleString() + ')' : '') + ': ' + info.text;
       row.appendChild(a);
     }
     // Maths: the sub concepts the question is filed under, each a list of its own questions.
@@ -1716,6 +1783,7 @@
     biology: ['Question number', 'Answer', 'Additional guidance', 'Mark'],
     maths: ['Question', 'Scheme', null, 'Marks'],
     it: ['Question', 'Answer', null, 'Marks'],
+    'it-edexcel': ['Question number', 'Answer', 'Additional guidance', 'Mark'],
     cs: ['Question', 'Answer', null, 'Marks']
   };
   let msIndex = {};   // item id -> [top, height, width, header top, header height, whole question, picture number]
@@ -2119,6 +2187,9 @@
     bit(list.length.toLocaleString(), list.length === 1 ? ' question' : ' questions');
     bit(marks.toLocaleString(), ' marks');
     bit(doneHere.toLocaleString(), ' of ' + list.length.toLocaleString() + ' done');
+    // How many cards are drawn so far (Show more draws the next page); the count line under the
+    // search that said so is now only read out to screen readers.
+    if (list.length > state.shown) facts.appendChild(el('span', 'tb-point-showing', 'showing ' + state.shown.toLocaleString()));
     if (notes) {
       const a = el('a', null, 'Notes on ' + (keys.length === 1 && subInfo(keys[0]) ? pointInfo(subInfo(keys[0]).point).code : c));
       a.href = notes.replace(/\.html(?=#|$)/, '');
@@ -2642,7 +2713,8 @@
     const top = at || (firstOnScreen() ? byId.get(firstOnScreen().id.slice(2)) : null);
     // path: the one topic chosen, as before; paths: every row chosen, when there are several.
     const keys = chosen();
-    const last = { kind: 'bank', s: subject, path: keys.length === 1 ? keys[0].split(' > ') : [], paths: keys, item: top ? top.id : null, name: top ? (top.name || top.id) : null, at: Date.now() };
+    // names: the rows' readable names, for Continue and the landing page (js/nav.js).
+    const last = { kind: 'bank', s: subject, path: keys.length === 1 ? keys[0].split(' > ') : [], paths: keys, names: keys.map(nameOf), item: top ? top.id : null, name: top ? (top.name || top.id) : null, at: Date.now() };
     writeJson(KEY_LAST, last);
     writeJson(KEY_LAST_ANY, last);
     writeJson('ialqb_place_' + subject, last);   // the latest place in this subject, of any kind (js/nav.js)
@@ -2759,7 +2831,9 @@
     const item = saved.item && byId.has(saved.item) ? byId.get(saved.item) : null;
     if (!keys.length && !item) return;
     const where = keys.length ? chosenLabel(keys) : 'All topics';
-    $('#resume-text').textContent = 'Pick up where you left off: ' + where + (item ? ', at “' + (item.name || item.id) + '”' : '') + '.';
+    const said = $('#resume-text');
+    said.textContent = '';
+    said.append(el('span', 'tb-long', 'Pick up where you left off: '), el('b', null, where), item ? ', at “' + (item.name || item.id) + '”' : '');
     $('#resume').hidden = false;
     $('#resume-go').addEventListener('click', () => {
       $('#resume').hidden = true;
@@ -3460,7 +3534,7 @@
     if (!m || it.pred) return 0;
     if (it.ai ? aiParts(it).options.length > 0 : m === 1 && MCQ_HOW.test(it.how || '')) return 0;
     // Computer Science and IT answers are often code, a table or a diagram: never fewer than four lines.
-    if (subject === 'cs' || subject === 'it') return Math.min(16, Math.max(4, 2 * m));
+    if (subject === 'cs' || subject === 'it' || subject === 'it-edexcel') return Math.min(16, Math.max(4, 2 * m));
     return subject === 'maths' ? Math.min(18, Math.max(3, 3 * m)) : Math.min(14, Math.max(2, 2 * m));
   }
   // A dotted line from x0 to x1 at y; mm is pixels per millimetre where it is drawn.

@@ -1,0 +1,175 @@
+<h2 class="section-title" id="sp-19-1"><span class="spec-badge"><small>Spec</small>19.1</span>Using database software</h2>
+
+<div class="callout spec"><ul>
+<li>Update, insert, modify and delete data.</li>
+<li>Create relational data structures for a given data set.</li>
+<li>Retrieve data with queries, filters and reports.</li>
+<li>Build calculated fields in queries and reports.</li>
+<li>Output data in a format that suits the purpose and the user.</li>
+<li>Import data from xls, xlsx, csv and txt files; export to xls, xlsx, csv, txt, html and pdf.</li>
+<li>Evaluate how well the chosen database tools and techniques suit a problem.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A relational database stores data in tables linked by a primary key and a foreign key, so each fact is stored once.</li>
+<li>A query asks the database a question: which fields, which records, in which order.</li>
+<li>A report presents query results for reading or printing: title, groups, totals.</li>
+<li>A calculated field works out a new value (such as income) from other fields instead of storing it.</li>
+<li>Import brings external data into new tables; export sends data out in a format the next user can open.</li>
+<li>After an import, check the record count in every table.</li>
+</ul>
+
+<h3 class="sub-title">Update, insert, modify and delete data</h3>
+<p>A <strong>record</strong> is one row of a table. A <strong>field</strong> is one column. These four actions change the records.</p>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>Meaning</th><th>SQL</th></tr></thead><tbody>
+<tr><td><strong>Insert</strong></td><td>Add a new record.</td><td><code>INSERT INTO</code></td></tr>
+<tr><td><strong>Update / modify</strong></td><td>Change values in existing records.</td><td><code>UPDATE ... SET ... WHERE</code></td></tr>
+<tr><td><strong>Delete</strong></td><td>Remove records.</td><td><code>DELETE FROM ... WHERE</code></td></tr>
+</tbody></table></div>
+<p>In database software you can do this by typing in the datasheet, in a form, or with an <strong>action query</strong> (an update, append or delete query that changes many records at once).</p>
+<div class="callout warn"><p>Always put a <code>WHERE</code> condition on <code>UPDATE</code> and <code>DELETE</code>. Without it, every record is changed or removed.</p></div>
+<div class="runner" data-lang="sql" data-title="Insert, update, delete"><pre class="runner-setup">CREATE TABLE student (id INTEGER PRIMARY KEY, name TEXT, year INTEGER);
+INSERT INTO student VALUES (1,'Aisha',12),(2,'Ben',12),(3,'Chen',13);</pre><pre>INSERT INTO student VALUES (4,'Dina',12);
+UPDATE student SET year = 13 WHERE name = 'Ben';
+DELETE FROM student WHERE id = 3;
+SELECT * FROM student;</pre></div>
+
+<h3 class="sub-title">Create relational data structures</h3>
+<p>A <strong>relational database</strong> splits data into several tables and links them. Each table is about one thing (an <strong>entity</strong>). This avoids <strong>redundancy</strong>, which means the same fact stored many times.</p>
+<ul>
+<li>The <strong>primary key</strong> uniquely identifies each record in a table (for example <code>customer_id</code>).</li>
+<li>A <strong>foreign key</strong> is a field that holds the primary key of another table. It makes the link.</li>
+<li>A <strong>relationship</strong> is the link. Most are <strong>one-to-many</strong>: one customer has many sales. A <strong>many-to-many</strong> link needs a third, linking table (for example <code>sale_details</code> between sale and item).</li>
+<li>Choose a <strong>data type</strong> for each field (text, number, date/time, currency, yes/no) and set the field size.</li>
+<li><strong>Referential integrity</strong> is a rule that stops a foreign key pointing at a record that does not exist.</li>
+</ul>
+<figure class="diagram"><svg viewBox="0 0 720 200" role="img" aria-label="Entity relationship diagram: one customer has many sales; one sale has many sale detail lines; one item appears in many sale detail lines">
+<defs><marker id="arr-19-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="20" y="50" width="150" height="90"/><text class="dg-bold" x="95" y="75" text-anchor="middle">customer</text><text class="dg-small" x="95" y="100" text-anchor="middle">customer_id (PK)</text><text class="dg-small" x="95" y="120" text-anchor="middle">name</text>
+<rect class="dg-fill" x="210" y="50" width="150" height="90"/><text class="dg-bold" x="285" y="75" text-anchor="middle">sale</text><text class="dg-small" x="285" y="100" text-anchor="middle">sale_id (PK)</text><text class="dg-small" x="285" y="120" text-anchor="middle">customer_id (FK)</text>
+<rect class="dg-fill" x="400" y="50" width="150" height="90"/><text class="dg-bold" x="475" y="75" text-anchor="middle">sale_detail</text><text class="dg-small" x="475" y="100" text-anchor="middle">sale_id, item_id (FK)</text><text class="dg-small" x="475" y="120" text-anchor="middle">quantity</text>
+<rect class="dg-fill" x="560" y="150" width="150" height="40"/><text class="dg-bold" x="635" y="175" text-anchor="middle">item (PK item_id)</text>
+<line class="dg-line" x1="170" y1="95" x2="210" y2="95"/><path class="dg-line" d="M196,95 L210,85 M196,95 L210,105"/>
+<line class="dg-line" x1="360" y1="95" x2="400" y2="95"/><path class="dg-line" d="M386,95 L400,85 M386,95 L400,105"/>
+<line class="dg-line" x1="635" y1="150" x2="520" y2="140"/><path class="dg-line" d="M535,141 L520,131 M535,141 L520,150"/>
+</svg><figcaption>The crow's foot is the "many" end of each line. The foreign key is on the "many" side.</figcaption></figure>
+<div class="runner" data-lang="sql" data-title="Create linked tables"><pre class="runner-setup">PRAGMA foreign_keys = ON;</pre><pre>CREATE TABLE customer (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE sale (sale_id INTEGER PRIMARY KEY, sale_date TEXT,
+  customer_id INTEGER REFERENCES customer(customer_id));
+INSERT INTO customer VALUES (1,'Mia');
+INSERT INTO sale VALUES (10,'2024-03-05',1);
+-- this fails: customer 99 does not exist (referential integrity)
+INSERT INTO sale VALUES (11,'2024-03-06',99);</pre></div>
+<div class="callout tip"><p>Given unstructured sample data (one big table with repeated customer names), find the things that repeat. Move each into its own table with its own key, then link them with foreign keys.</p></div>
+
+<h3 class="sub-title">Retrieve data: queries, filters and reports</h3>
+<p>A <strong>query</strong> selects fields from one or more related tables, keeps only records that meet <strong>criteria</strong>, and can sort them. In SQL the parts are:</p>
+<ol>
+<li><code>SELECT</code>: the fields to show.</li>
+<li><code>FROM</code> (and <code>JOIN</code>): the tables, joined on the key fields.</li>
+<li><code>WHERE</code>: the criteria. Use <code>AND</code>, <code>OR</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>.</li>
+<li><code>GROUP BY</code> with <code>COUNT</code>, <code>SUM</code>, <code>MIN</code>, <code>MAX</code>, <code>AVG</code>: one summary row per group (a <strong>totals query</strong>).</li>
+<li><code>ORDER BY</code> ... <code>DESC</code> or <code>ASC</code>: the sort.</li>
+</ol>
+<div class="callout example"><p>In Access the query Design view shows this as a grid: a Field row, Table row, Sort row, Show tick box and Criteria row. Criteria on the same row mean AND. Criteria on separate rows mean OR.</p></div>
+<div class="runner" data-lang="sql" data-title="Query with criteria and sort"><pre class="runner-setup">CREATE TABLE competition (comp_id INTEGER PRIMARY KEY, start_date TEXT, prize REAL);
+INSERT INTO competition VALUES (1,'2022-09-01',300),(2,'2023-03-10',750),(3,'2023-11-20',500),(4,'2024-05-02',900),(5,'2024-08-15',450),(6,'2024-10-01',600);</pre><pre>SELECT comp_id, start_date, prize
+FROM competition
+WHERE start_date BETWEEN '2023-01-01' AND '2024-12-31'
+  AND prize &gt; 500
+ORDER BY prize DESC;</pre></div>
+<div class="runner" data-lang="sql" data-title="Totals query with GROUP BY"><pre class="runner-setup">CREATE TABLE activity (id INTEGER PRIMARY KEY, day TEXT, level TEXT, start_time TEXT);
+INSERT INTO activity VALUES (1,'Monday','Advanced','09:00'),(2,'Monday','Advanced','13:30'),(3,'Monday','Beginner','10:00'),(4,'Tuesday','Advanced','11:00'),(5,'Tuesday','Advanced','15:00'),(6,'Tuesday','Advanced','08:30');</pre><pre>SELECT day, COUNT(*) AS NumActivities,
+       MIN(start_time) AS Earliest, MAX(start_time) AS Latest
+FROM activity
+WHERE level = 'Advanced'
+GROUP BY day;</pre></div>
+<p>A <strong>filter</strong> is a quick, temporary way to show only some records of a table or form (for example "year = 12"). It is not saved as an object and it does not change the data. A query can be saved and reused.</p>
+<p>A <strong>report</strong> is a formatted printout of table or query data. Report features that are marked:</p>
+<ul>
+<li>a title in the <strong>report header</strong>;</li>
+<li>data <strong>grouped</strong> by a field, with the group name in the <strong>group header</strong>;</li>
+<li>detail lines in the body, then a total in the <strong>group footer</strong> (for example <code>Sum</code>, <code>Count</code>, <code>Max</code>);</li>
+<li>an overall total in the <strong>report footer</strong>;</li>
+<li>labels with spaces, right-aligned numbers, currency format, white space, and no truncated data;</li>
+<li><strong>conditional formatting</strong>: a rule that changes colour when a value meets a condition (for example red when actual length is over target).</li>
+</ul>
+<div class="callout ms"><p>For the grouped report questions the marks are for: title in the header as given, grouped by the stated field, the totals (Sum, Count, Max or Min) in the right group or report footer, currency or alignment as shown in the figure, and a layout that matches the figure. For the query part: the right related tables only, the criteria, and the calculated or totals fields.</p></div>
+
+<h3 class="sub-title">Calculated fields</h3>
+<p>A <strong>calculated field</strong> is a value worked out from other fields each time the query or report runs. It is better than storing the result, because it is always up to date and takes no space. You give it a name and an expression.</p>
+<div class="runner" data-lang="sql" data-title="Calculated fields (fee and income)"><pre class="runner-setup">CREATE TABLE quiz (quiz_id INTEGER PRIMARY KEY, venue TEXT, players INTEGER, start TEXT, finish TEXT);
+INSERT INTO quiz VALUES (1,'Red Lion',24,'2024-02-01','2024-02-15'),(2,'Red Lion',36,'2024-02-08','2024-02-20'),(3,'Crown',31,'2024-02-03','2024-03-01');</pre><pre>SELECT venue, players,
+       CASE WHEN players &gt; 30 THEN 1.50 ELSE 2.00 END AS EntryFee,
+       players * CASE WHEN players &gt; 30 THEN 1.50 ELSE 2.00 END AS Income,
+       julianday(finish) - julianday(start) AS Days
+FROM quiz;</pre></div>
+<p>In Access the same ideas are written <code>Income: [Players]*[EntryFee]</code> in a query, <code>IIf([Players]&gt;30,1.5,2)</code> for a condition, <code>DateDiff("d",[Start],[Finish])</code> for a date difference, and <code>=Sum([Income])</code> in a report text box.</p>
+<div class="callout warn"><p>Do not type the calculated value into a table. Calculate it in the query. Name it clearly, for example <code>Income</code>, not <code>Expr1</code>.</p></div>
+
+<h3 class="sub-title">Output data in a suitable format</h3>
+<p>Choose the output to fit the purpose and the user.</p>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Suitable output</th></tr></thead><tbody>
+<tr><td>Read or print with totals and a title</td><td>Report (or PDF of it)</td></tr>
+<tr><td>Look at a few records on screen</td><td>Datasheet or form</td></tr>
+<tr><td>Show a trend or comparison</td><td>Chart</td></tr>
+<tr><td>Further calculation by someone else</td><td>Spreadsheet (xlsx, csv)</td></tr>
+<tr><td>Put on a website</td><td>HTML</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Import data from external sources</h3>
+<p><strong>Importing</strong> copies data from a file into the database. The accepted formats are:</p>
+<ul>
+<li><strong>xls, xlsx</strong>: Excel spreadsheet. Choose the worksheet or range.</li>
+<li><strong>csv</strong>: comma-separated values. One record per line, fields split by commas.</li>
+<li><strong>txt</strong>: plain text. Fields are split by a <strong>delimiter</strong> (comma, tab) or are fixed width.</li>
+</ul>
+<ol>
+<li>Choose the file and the option to import into a new table (or append to an existing one).</li>
+<li>Say whether the first row holds field names.</li>
+<li>Check the delimiter and the data type of every field (a postcode or phone number is text, not a number).</li>
+<li>Choose the primary key.</li>
+<li>Open each table and <strong>check the record count</strong> against the source file.</li>
+</ol>
+<pre class="code" data-lang="text"><code>customer_id,name,city
+1,Mia Hall,Leeds
+2,Omar Reid,York</code></pre>
+<div class="callout ms"><p>For "import the file and screenprint the tables with the record count" one mark is given per table with the correct count (for example 58, 10 and 318 records). Marks are not given for a copy of the raw data file in place of the new tables.</p></div>
+<div class="callout warn"><p>Common faults: dates read as text, leading zeros lost, a comma inside a value splitting a field, or the header row imported as a record.</p></div>
+
+<h3 class="sub-title">Export data to external sources</h3>
+<p><strong>Exporting</strong> sends a table, query or report out of the database as a file.</p>
+<div class="table-wrap"><table><thead><tr><th>Format</th><th>Use</th></tr></thead><tbody>
+<tr><td>xls, xlsx</td><td>Open in a spreadsheet to sort, chart or calculate further.</td></tr>
+<tr><td>csv</td><td>Simple, small, opens in almost any program. No formatting.</td></tr>
+<tr><td>txt</td><td>Plain text, with a chosen delimiter. Any system can read it.</td></tr>
+<tr><td>html</td><td>A web page version of the data for a browser or website.</td></tr>
+<tr><td>pdf</td><td>A fixed, printable copy that looks the same everywhere and cannot easily be edited. Good for reports.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Evaluate the database tools and techniques</h3>
+<p>To evaluate, judge how well each tool did its job for the problem, give a reason, and say what was weak.</p>
+<ul>
+<li><strong>Relational tables</strong>: reduce repeated data and errors, but need planning and key fields.</li>
+<li><strong>Queries</strong>: give exactly the records needed and update with the data. Complex joins can be slow or confusing.</li>
+<li><strong>Reports</strong>: give a professional, grouped printout. They need design time and show only the data at that moment.</li>
+<li><strong>Import/export</strong>: save retyping and avoid typing errors, but a wrong delimiter or data type can corrupt the data.</li>
+<li><strong>Calculated fields</strong>: stay accurate, but a wrong formula spreads errors everywhere.</li>
+</ul>
+<div class="callout tip"><p>A good evaluation sentence has three parts: the feature, what it achieved for this user, and a weakness or improvement. Do not just describe what you did.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">What is a foreign key?</p><div class="mcq-options"><button data-why="That is the primary key.">A field that uniquely identifies each record in its own table</button><button data-correct>A field that holds the primary key of another table to link the two</button><button data-why="That describes a validation rule.">A field that stops wrong data being typed</button><button data-why="That describes a calculated field.">A field worked out from other fields</button></div><p class="mcq-why">The foreign key sits on the "many" side and matches a primary key in the "one" side table.</p></div>
+<div class="mcq"><p class="mcq-q">A report must show the total sales for each customer. Where is the total placed?</p><div class="mcq-options"><button data-why="That shows it once only, at the top.">Report header</button><button data-why="The detail section repeats for each record.">Detail section</button><button data-correct>Customer group footer</button><button data-why="That is for page numbers and dates.">Page footer</button></div><p class="mcq-why">A group footer holds a total for that group. An overall total goes in the report footer.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the best reason to use a calculated field for income rather than store it?</p><div class="mcq-options"><button data-why="It still uses a formula, so it is not faster to type.">It lets the user type income by hand</button><button data-why="Calculated fields do not change the file size of an export.">It makes the exported file smaller</button><button data-why="Stored values would also be saved on screen.">It means income cannot be displayed</button><button data-correct>It is always up to date with the fields it uses</button></div><p class="mcq-why">If players or fee change, the calculated income changes with it. A stored value would be out of date.</p></div>
+<div class="mcq"><p class="mcq-q">After importing a text file into three tables, what should you do?</p><div class="mcq-options"><button data-why="A raw file does not show the import worked.">Delete the text file</button><button data-why="Sorting does not check the import.">Sort every table</button><button data-correct>Check each table's record count against the source</button><button data-why="Export is a different task.">Export the tables to pdf</button></div><p class="mcq-why">The record counts show that every row arrived. Mark schemes award one mark per correct count.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement removes only one customer?</p><div class="mcq-options"><button data-why="No WHERE: this removes every record.">DELETE FROM customer;</button><button data-why="UPDATE changes values, it does not remove records.">UPDATE customer SET name = '' WHERE id = 5;</button><button data-correct>DELETE FROM customer WHERE id = 5;</button><button data-why="SELECT only reads data.">SELECT * FROM customer WHERE id = 5;</button></div><p class="mcq-why">The WHERE condition limits the delete to the matching record.</p></div>
+
+<!-- coverage: "update, insert, modify and delete data" -> Update, insert, modify and delete data (h3) -->
+<!-- coverage: "create relational data structures" -> Create relational data structures (h3) -->
+<!-- coverage: "retrieve data: queries, filters, reports" -> Retrieve data (h3) -->
+<!-- coverage: "calculated fields in queries and reports" -> Calculated fields (h3) -->
+<!-- coverage: "output data in appropriate formats" -> Output data in a suitable format (h3) -->
+<!-- coverage: "import xls, xlsx, csv, txt" -> Import data (h3) -->
+<!-- coverage: "export xls, xlsx, csv, txt, html, pdf" -> Export data (h3) -->
+<!-- coverage: "evaluate database tools and techniques" -> Evaluate the database tools and techniques (h3) -->

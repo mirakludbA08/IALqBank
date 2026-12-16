@@ -44,9 +44,10 @@
     biology: /\b(B\d\.\d{1,2}|P[36]\.[a-z]+)\b/g,
     maths: /\b((?:FP[1-3]|P[1-4]|M[1-3]|S[1-3]|D1)\.\d+\.\d+)\b/g,
     it: /\b(IT\d{1,2}\.\d)\b/g,
+    'it-edexcel': /\b(IT\d{1,2}\.\d)\b/g,
     cs: /\b(CS\d{1,2}\.\d)\b/g
   };
-  const EXAMPLE = { physics: 'S25', chemistry: 'C6.5', biology: 'B2.15', maths: 'P1.2.3', it: 'IT5.3', cs: 'CS8.1' };
+  const EXAMPLE = { physics: 'S25', chemistry: 'C6.5', biology: 'B2.15', maths: 'P1.2.3', it: 'IT5.3', 'it-edexcel': 'IT2.1', cs: 'CS8.1' };
 
   /* ---------- Markdown to page ---------- */
   const BLOCK = /^(#{1,6}\s|\s*\||\s*([-*+]|\d+[.)])\s+|\s*(---|\*\*\*|___)\s*$)/;

@@ -697,11 +697,16 @@ def subject_page(s, v):
 # IT and Computer Science have no unit pages: on the home page each of their units opens its
 # questions in the bank, and the subject's name its notes.
 HOME_EXTRA = [
-    ('it', 'IT', 'notes/it/', [
+    ('it', 'Cambridge IT', 'notes/it/', [
         ('9626/1', '1', 'Paper 1: Theory, topics 1 to 7'),
         ('9626/2', '2', 'Paper 2: Practical, topics 8 to 11'),
         ('9626/3', '3', 'Paper 3: Advanced Theory, topics 12 to 16'),
         ('9626/4', '4', 'Paper 4: Advanced Practical, topics 17 to 21')]),
+    ('it-edexcel', 'Edexcel IT', 'notes/it-edexcel/', [
+        ('WIT11', '1', 'Unit 1: IT systems, networks and data'),
+        ('WIT12', '2', 'Unit 2: Web development (HTML, CSS, JavaScript)'),
+        ('WIT13', '3', 'Unit 3: Data, enabling and emerging technologies'),
+        ('WIT14', '4', 'Unit 4: Relational database development')]),
     ('cs', 'Computer Science', 'notes/cs/', [
         ('9618/1', '1', 'Paper 1: Theory Fundamentals'),
         ('9618/2', '2', 'Paper 2: Fundamental Problem-solving and Programming Skills'),

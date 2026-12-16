@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data and databases · Edexcel IAL IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it-edexcel/05-data-and-databases">
+<meta name="description" content="IT Unit 1 Topic 5: data versus information, structured data, relational databases, keys, ER diagrams and SQL commands for Pearson Edexcel IAL IT.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Data and databases · Edexcel IAL IT notes">
+<meta property="og:description" content="IT Unit 1 Topic 5: data versus information, structured data, relational databases, keys, ER diagrams and SQL commands for Pearson Edexcel IAL IT.">
+<meta property="og:url" content="https://ialprep.com/notes/it-edexcel/05-data-and-databases">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-ui1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-ui1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-ite1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-ite1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-ite1">
+<script src="../../js/sitemap.js?v=20261216-ite1"></script>
+<script src="../../js/notes-it-edexcel.js?v=20261216-ite1"></script>
+<script src="../../js/script.js?v=20261216-ui1" defer></script>
+<script src="../../js/coderun.js?v=20261216-ite1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-ite1" defer></script>
+    <script src="../../js/theme.js?v=20261216-ui1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-ui1" defer></script>
+<script src="../../js/control.js?v=20261216-ite1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Data and databases</h1>
+<p class="IntroductionText">This topic is about how organisations turn raw data into useful information. You will learn how structured data is held in relational databases, how tables are linked by keys and drawn as entity relationship diagrams, and how SQL is used to create, fill and query them. It is examined in Unit 1 (Paper WIT11), mostly as short answers, diagram completion and SQL writing.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-5-1"><span class="spec-badge"><small>Spec</small>5.1</span>Data and information</h2>
+
+<div class="callout spec"><ul>
+<li>Say how data differs from information.</li>
+<li>Know where data comes from, and how structured data differs from unstructured data.</li>
+<li>Explain why it is valuable for an organisation to get meaningful information out of its data.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Data</strong> is raw facts with no context. <strong>Information</strong> is data that has been processed or given context, so it has meaning.</li>
+<li>Structured data fits fixed fields and is easy to search. Unstructured data does not fit fields and needs more work to analyse.</li>
+<li>Data comes from sources such as forms, surveys, sensors, transactions, social media, emails and photos.</li>
+<li>Information helps an organisation make decisions, spot trends, save money and serve customers better.</li>
+</ul>
+
+<h3 class="sub-title">Data and information</h3>
+<p class="explanation"><strong>Data</strong> is a raw or unprocessed fact. On its own it has no context and no meaning. For example, <code>42</code> or <code>Ali</code> are data. You cannot tell what they stand for.</p>
+<p class="explanation"><strong>Information</strong> is data that has been processed or given context, so it is useful. For example, "Ali scored 42 out of 50 in the test" is information.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Data</th><th>Information</th></tr></thead>
+<tbody>
+<tr><td>Raw facts, figures or symbols</td><td>Data that has been processed and given context</td></tr>
+<tr><td>No meaning on its own</td><td>Has meaning and can be used</td></tr>
+<tr><td><code>17, 23, 31, 28</code></td><td>"Average daily sales this week were 24.75 items"</td></tr>
+</tbody></table></div>
+
+<div class="callout ms"><p>For "state what is meant by data and by information" the marks are: data is a raw or unprocessed fact with no context or meaning in itself (1); information is data that has been processed or given context so it is useful (1). A multiple-choice question gave "data that has a context" as the correct description of information.</p></div>
+
+<div class="callout warn"><p>Do not say that information is "more data" or "data that is correct". Data can be correct and still be only data. The key idea is context or processing.</p></div>
+
+<h3 class="sub-title">Sources of data</h3>
+<p class="explanation">Organisations collect data from many places.</p>
+<ul>
+<li><strong>Direct sources</strong>: data collected for a purpose, such as forms, surveys, questionnaires, interviews, till sales and online orders.</li>
+<li><strong>Automatic sources</strong>: sensors, GPS, card readers, website logs and loyalty cards.</li>
+<li><strong>Other sources</strong>: social media posts, emails, customer reviews, photos, video and audio, or data bought from a third party.</li>
+</ul>
+
+<h3 class="sub-title">Structured and unstructured data</h3>
+<p class="explanation"><strong>Structured data</strong> is organised into a fixed format, usually fields in a table. Every record has the same fields and each field has a set data type. It is easy to store, search and sort, for example with SQL.</p>
+<p class="explanation"><strong>Unstructured data</strong> has no fixed format and does not fit neatly into fields. Examples are free text, emails, photos, video, audio and social media posts. It is harder to search, often needs text mining or other special tools, and usually takes up more storage.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Structured</th><th>Unstructured</th></tr></thead>
+<tbody>
+<tr><td>Format</td><td>Fixed fields and data types</td><td>No fixed format</td></tr>
+<tr><td>Searching</td><td>Easy, for example SQL</td><td>Hard, needs text mining or similar</td></tr>
+<tr><td>Size</td><td>Usually smaller</td><td>Usually larger</td></tr>
+<tr><td>Garden centre example</td><td>Plant name, pot size, customer address, phone number</td><td>Photos of plants, notes, customer emails</td></tr>
+<tr><td>Survey example</td><td>Tick-box or number answer</td><td>Free-text comment</td></tr>
+</tbody></table></div>
+
+<div class="callout ms"><p>For "explain the difference between structured and unstructured data" (6 marks, levels-marked) credit goes to: structured data has fixed fields and is easy to search with SQL; unstructured data does not fit fields, needs text mining and is larger. The top level needs an accurate, developed explanation with examples from the scenario. In a survey, closed questions (tick boxes, numbers) give structured data and free-text answers give unstructured data.</p></div>
+
+<h3 class="sub-title">Value of information to organisations</h3>
+<p class="explanation">Raw data on its own is of little use. Extracting meaningful information gives an organisation value.</p>
+<ul>
+<li><strong>Better decisions</strong>: for example, sales figures show which products to stock.</li>
+<li><strong>Trends</strong>: for example, which routes are busiest at which times, so more buses can be put on.</li>
+<li><strong>Better customer service</strong>: knowing what customers buy lets the organisation target offers.</li>
+<li><strong>Saving time and money</strong>: spotting waste, faults or low stock early.</li>
+<li><strong>Competitive advantage</strong>: knowing the market better than rivals.</li>
+<li><strong>Income</strong>: information can be sold, for example to advertisers (monetisation).</li>
+</ul>
+<p class="explanation">Information is only valuable if it is reliable. Poor or out-of-date data gives poor information and poor decisions.</p>
+
+<div class="callout ms"><p>In a 12-mark question about a bus company storing its data in a database, the indicative content was: data on stations, staff, buses and customers; benefits (update in one place, queries, backup); drawbacks (need for administrators, training, cost, difficulty of turning qualitative data into codes); and the value of information (trends, reliability, monetisation). The top level needs balanced, developed evaluation and a supported conclusion.</p></div>
+
+<div class="callout tip"><p>In a "survey extract" question, look at each question. If the answer is a choice or number, it is structured. If the answer is typed in the person's own words, it is unstructured.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which statement describes information?</p><div class="mcq-options"><button data-why="A raw fact with no context is data, not information.">A raw fact with no context</button><button data-correct>Data that has been processed or given a context</button><button data-why="Validation checks data is sensible. It does not turn it into information.">Data that has passed validation</button><button data-why="The data type describes how a value is stored, not what it means.">The data type of a field</button></div><p class="mcq-why">Information is data with context or processing, so it has meaning and is useful.</p></div>
+<div class="mcq"><p class="mcq-q">A shop records 52, 48, 61 in a spreadsheet with no headings. What is this?</p><div class="mcq-options"><button data-why="Without context these numbers do not tell you anything, so they are not yet information.">Information</button><button data-why="Structured and unstructured describe format, and the question is about meaning. The values are still raw.">Unstructured data</button><button data-correct>Data</button><button data-why="A database is a system for storing data. It is not the data itself.">A database</button></div><p class="mcq-why">With no headings or context the numbers are raw data. Adding "units sold on Monday, Tuesday, Wednesday" would make it information.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the best example of unstructured data?</p><div class="mcq-options"><button data-why="A customer phone number fits a fixed field, so it is structured.">A customer phone number</button><button data-why="A product price fits a numeric field, so it is structured.">A product price</button><button data-why="A tick-box answer fits a fixed set of options, so it is structured.">A yes or no tick box</button><button data-correct>A customer's emailed complaint</button></div><p class="mcq-why">Free text does not fit fixed fields and needs text mining to analyse.</p></div>
+<div class="mcq"><p class="mcq-q">Why is information extracted from data valuable to a business?</p><div class="mcq-options"><button data-why="Data volume does not matter if it is not turned into something useful.">It uses up more storage</button><button data-why="Information does not remove the need for data. It is made from data.">It removes the need to collect data</button><button data-correct>It supports decisions and shows trends</button><button data-why="Information does not stop competitors. It may give an advantage, but only if it is used.">It stops competitors trading</button></div><p class="mcq-why">Information helps an organisation decide what to do, spot trends and serve customers better.</p></div>
+
+<h2 class="section-title" id="sp-5-2"><span class="spec-badge"><small>Spec</small>5.2</span>Structured data</h2>
+
+<div class="callout spec"><ul>
+<li>Explain why databases are used to structure data.</li>
+<li>Know the parts of a relational database: tables, primary keys, foreign keys, composite keys, records and fields.</li>
+<li>Understand entities and the relationships between them: one-to-one, one-to-many and many-to-many.</li>
+<li>Read and draw entity relationship diagrams (ERDs) for a given scenario.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>database</strong> stores structured data in one place so it can be searched, updated and shared without repeating data.</li>
+<li>A <strong>table</strong> holds one entity. A <strong>record</strong> is one row. A <strong>field</strong> is one column.</li>
+<li>A <strong>primary key</strong> identifies each record. A <strong>foreign key</strong> is the primary key of another table. A <strong>composite key</strong> uses two or more fields together.</li>
+<li>Relationships are one-to-one, one-to-many or many-to-many. A many-to-many relationship is split with a linking table.</li>
+<li>In an ERD the foreign key goes in the table on the "many" side.</li>
+</ul>
+
+<h3 class="sub-title">Why databases are used</h3>
+<p class="explanation">A <strong>database</strong> is an organised collection of structured data. Compared with separate files or spreadsheets, a database:</p>
+<ul>
+<li>keeps each fact in one place, so there is less repeated data (less <strong>redundancy</strong>);</li>
+<li>means a change is made once and is correct everywhere, which keeps data consistent;</li>
+<li>lets users search and sort quickly with queries;</li>
+<li>lets many users share the same data at the same time;</li>
+<li>makes backup, security and access rights easier to manage;</li>
+<li>lets data be linked, for example a customer to their orders.</li>
+</ul>
+<p class="explanation">There are drawbacks too: it costs money, administrators and training are needed, and the data must be organised into fields before it can be stored.</p>
+
+<h3 class="sub-title">Structure of a relational database</h3>
+<p class="explanation">A <strong>relational database</strong> holds data in several tables that are linked to each other.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>A set of data about one type of thing (an entity), for example customers. Made of rows and columns.</td></tr>
+<tr><td><strong>Record</strong></td><td>One row of a table: all the data about one item, for example one customer.</td></tr>
+<tr><td><strong>Field</strong></td><td>One column of a table: one piece of data about each item, for example <code>phone</code>. It has a name and a data type.</td></tr>
+<tr><td><strong>Primary key</strong></td><td>A field whose value is unique for every record, so it identifies exactly one record. It cannot be empty.</td></tr>
+<tr><td><strong>Foreign key</strong></td><td>A field in one table that holds the primary key value of a record in another table. It makes the link between the tables.</td></tr>
+<tr><td><strong>Composite key</strong></td><td>A primary key made of two or more fields together. No single field is unique, but the combination is.</td></tr>
+</tbody></table></div>
+
+<div class="derive" data-title="Finding the keys in two tables">
+<div class="step"><p>Table <code>tbl_store</code> has fields <code>storeNum</code>, <code>town</code>. Table <code>tbl_employee</code> has fields <code>empNum</code>, <code>name</code>, <code>storeNum</code>. Name the primary keys and the foreign key.</p></div>
+<div class="step"><p>Each store has its own <code>storeNum</code> and each employee has their own <code>empNum</code>. So the primary keys are <code>storeNum</code> (in <code>tbl_store</code>) and <code>empNum</code> (in <code>tbl_employee</code>).</p></div>
+<div class="step"><p><code>storeNum</code> also appears in <code>tbl_employee</code>, where it is not the primary key. It points to a record in <code>tbl_store</code>, so it is the foreign key.</p><p class="why">A foreign key is always the primary key of another table. The same field name appears in both tables.</p></div>
+</div>
+
+<div class="derive" data-title="Finding a composite key">
+<div class="step"><p>A shift table has fields <code>employee</code>, <code>date</code>, <code>start</code>, <code>end</code>. An employee can work on many dates and start at different times. Which fields make the key?</p></div>
+<div class="step"><p>One employee appears many times, so <code>employee</code> alone is not unique. The same goes for <code>date</code> and <code>start</code>.</p></div>
+<div class="step"><p>One employee cannot start two shifts at the same time on the same day. So <code>employee</code>, <code>date</code> and <code>start</code> together are unique. They form the composite key.</p><p class="why">The <code>end</code> field is not needed, because the first three already give a unique combination. Each part of a composite key may also be a foreign key.</p></div>
+</div>
+
+<div class="callout ms"><p>Typical mark-scheme answers: name the primary key field (1), name the foreign key (1), and for a composite key give all the fields in it and no others (1). In a past question, both fields of a composite primary key in one table were also the composite foreign key in another table, and both fields were needed for the mark.</p></div>
+
+<div class="callout warn"><p>A leading zero is lost if a value such as <code>004512</code> is stored as an integer. Identifier numbers that are not used in calculations, such as employee numbers and phone numbers, should be stored as text. The mark scheme credits: leading 0 would be dropped (1), because integers cannot hold leading zeros so the value must be stored as text (1).</p></div>
+
+<div class="callout ms"><p>A past question asked which field in an online store database could be calculated rather than entered: <code>Stock_remaining</code>. A calculated field can be worked out from other data, so it does not need to be typed in. For a price or height, a decimal type (float, real, decimal) is correct, not integer. For names, a text type (string, varchar) is correct.</p></div>
+
+<h3 class="sub-title">Entities and relationships</h3>
+<p class="explanation">An <strong>entity</strong> is a thing the organisation holds data about, such as a customer, a book or a booking. Each entity becomes one table. A <strong>relationship</strong> says how records in one entity are linked to records in another.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Relationship</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>One-to-one (1:1)</strong></td><td>One record in A is linked to at most one record in B, and the other way round.</td><td>One employee has one staff car park pass.</td></tr>
+<tr><td><strong>One-to-many (1:M)</strong></td><td>One record in A is linked to many records in B, but each record in B links to one record in A.</td><td>One customer places many orders. Each order belongs to one customer.</td></tr>
+<tr><td><strong>Many-to-many (M:M)</strong></td><td>Many records in A link to many records in B.</td><td>A student takes many courses. A course has many students.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Resolving a many-to-many relationship</h3>
+<p class="explanation">A relational database cannot hold a many-to-many relationship directly. It is split into two one-to-many relationships by adding a <strong>linking table</strong> (also called a link or junction entity) between them. The linking table holds the primary key of each side as foreign keys. Together they usually form its composite primary key.</p>
+
+<h3 class="sub-title">Entity relationship diagrams</h3>
+<p class="explanation">An <strong>entity relationship diagram (ERD)</strong> shows the entities (boxes), their fields and the relationships (lines) between them. The exam gives the symbols in an appendix. In crow's foot style, which is used here:</p>
+<ul>
+<li>a box is an entity, with its name at the top and its fields underneath;</li>
+<li>a plain end (a bar) on a line means "one";</li>
+<li>a three-pronged "crow's foot" means "many";</li>
+<li>underline the primary key field;</li>
+<li>mark each foreign key with an asterisk (*).</li>
+</ul>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="ERD: Student one-to-many Enrolment, Course one-to-many Enrolment">
+<title>Many-to-many resolved with a linking table</title>
+<rect class="dg-box" x="20" y="30" width="160" height="110"/>
+<line class="dg-line" x1="20" y1="62" x2="180" y2="62"/>
+<text class="dg-text dg-bold" x="100" y="52" text-anchor="middle">Student</text>
+<text class="dg-small" x="100" y="92" text-anchor="middle">StudentID (PK)</text>
+<text class="dg-small" x="100" y="118" text-anchor="middle">StudentName</text>
+<rect class="dg-fill" x="280" y="30" width="160" height="110"/>
+<line class="dg-line" x1="280" y1="62" x2="440" y2="62"/>
+<text class="dg-text dg-bold" x="360" y="52" text-anchor="middle">Enrolment</text>
+<text class="dg-small" x="360" y="92" text-anchor="middle">StudentID (PK)*</text>
+<text class="dg-small" x="360" y="118" text-anchor="middle">CourseID (PK)*</text>
+<rect class="dg-box" x="540" y="30" width="160" height="110"/>
+<line class="dg-line" x1="540" y1="62" x2="700" y2="62"/>
+<text class="dg-text dg-bold" x="620" y="52" text-anchor="middle">Course</text>
+<text class="dg-small" x="620" y="92" text-anchor="middle">CourseID (PK)</text>
+<text class="dg-small" x="620" y="118" text-anchor="middle">CourseTitle</text>
+<line class="dg-line" x1="180" y1="100" x2="280" y2="100"/>
+<line class="dg-line" x1="198" y1="90" x2="198" y2="110"/>
+<line class="dg-line" x1="256" y1="100" x2="280" y2="86"/>
+<line class="dg-line" x1="256" y1="100" x2="280" y2="114"/>
+<line class="dg-line" x1="440" y1="100" x2="540" y2="100"/>
+<line class="dg-line" x1="522" y1="90" x2="522" y2="110"/>
+<line class="dg-line" x1="464" y1="100" x2="440" y2="86"/>
+<line class="dg-line" x1="464" y1="100" x2="440" y2="114"/>
+<text class="dg-small" x="360" y="176" text-anchor="middle">PK = primary key, * = foreign key. Bar = one, crow's foot = many.</text>
+</svg>
+<figcaption>Student and Course are many-to-many, so the linking table Enrolment sits between them. Each side is one-to-many, and the foreign keys are in Enrolment, on the "many" side.</figcaption>
+</figure>
+
+<h3 class="sub-title">Creating an ERD from a scenario</h3>
+<div class="derive" data-title="Drawing an ERD for a library">
+<div class="step"><p>A library has members and books. A member can borrow many books over time, and each book can be borrowed by many members over time. Each loan has a loan date. Draw the ERD.</p></div>
+<div class="step"><p>List the entities: Member, Book. Member and Book are many-to-many, because members borrow many books and books are borrowed by many members.</p></div>
+<div class="step"><p>Add a linking entity, Loan. Give each entity a primary key: <code>MemberID</code>, <code>BookID</code>. For Loan use a composite key such as <code>MemberID</code>, <code>BookID</code> and <code>LoanDate</code>.</p></div>
+<div class="step"><p>Mark <code>MemberID</code> and <code>BookID</code> in Loan as foreign keys with an asterisk. Draw Member 1:M Loan and Book 1:M Loan, with the crow's foot at the Loan end.</p><p class="why">The foreign key always sits on the "many" side. Use the field names given in the question and do not add extra links or fields.</p></div>
+</div>
+
+<h3 class="sub-title">Interpreting an ERD</h3>
+<p class="explanation">To read an ERD, look at each line. Find the end with a crow's foot: that table is the "many" side and holds the foreign key. Read the relationship in both directions, for example "one Customer places many Orders" and "each Order belongs to one Customer". A one-to-one relationship has a bar at both ends. The foreign key can then go in either table, and the tables could in theory be joined into one.</p>
+
+<div class="callout ms"><p>ERD completion questions (4 to 12 marks) credit, one mark each: primary keys underlined (with a composite key in a link table), foreign keys marked with an asterisk, every relationship line present, and the correct relationship type for each line. A linking entity is named appropriately (not a random entity). Extra attributes, extra relationships or wrong keys can lose the mark for a complete correct diagram.</p></div>
+
+<div class="callout tip"><p>Method for an ERD question: (1) underline a primary key in every table; (2) for each one-to-many line, put the primary key of the "one" table into the "many" table as a foreign key and star it; (3) check that every many-to-many has a linking table; (4) check there are no extra links.</p></div>
+
+<div class="mcq"><p class="mcq-q">In a relational database, which term is one row of a table?</p><div class="mcq-options"><button data-why="A field is one column. It holds one type of data.">Field</button><button data-why="A key is a field (or fields) used to identify or link records.">Key</button><button data-correct>Record</button><button data-why="An entity is the thing the table is about. It is not a row.">Entity</button></div><p class="mcq-why">A record is a row and holds all the data about one item. A field is a column.</p></div>
+<div class="mcq"><p class="mcq-q">The table Order has fields OrderID, OrderDate and CustomerID. CustomerID is also the primary key of table Customer. What is CustomerID in Order?</p><div class="mcq-options"><button data-why="The primary key of Order is OrderID, because it identifies each order.">Primary key</button><button data-why="A composite key has two or more fields forming the key together. That does not apply here.">Composite key</button><button data-why="A record is a row, not a field.">Record</button><button data-correct>Foreign key</button></div><p class="mcq-why">A field that is the primary key of another table and is used to link the two is a foreign key.</p></div>
+<div class="mcq"><p class="mcq-q">One teacher teaches many classes, and each class has one teacher. Where does the foreign key go?</p><div class="mcq-options"><button data-why="Teacher is the one side. The foreign key does not go there.">In the Teacher table</button><button data-correct>In the Class table</button><button data-why="Both tables do not need one. Only the many side holds the foreign key.">In both tables</button><button data-why="A one-to-many relationship does not need a linking table.">In a new linking table</button></div><p class="mcq-why">The foreign key goes in the "many" table. Class holds TeacherID.</p></div>
+<div class="mcq"><p class="mcq-q">Actors appear in many films and each film has many actors. How is this stored in a relational database?</p><div class="mcq-options"><button data-why="Repeating fields makes the data hard to search and wastes space.">Add Film1, Film2, Film3 fields to the Actor table</button><button data-why="Merging the tables repeats data and breaks the structure.">Merge Actor and Film into one table</button><button data-correct>Add a linking table holding ActorID and FilmID</button><button data-why="A one-to-one relationship would be wrong, because the data is many-to-many.">Link them with a one-to-one relationship</button></div><p class="mcq-why">A many-to-many relationship is split into two one-to-many relationships using a linking table.</p></div>
+<div class="mcq"><p class="mcq-q">Why must an employee number such as 004512 be stored as text and not as an integer?</p><div class="mcq-options"><button data-why="Text is not smaller. The reason is about the value.">Text takes less storage</button><button data-why="Integers can be negative, but that is not the issue.">Integers cannot be negative</button><button data-why="Integers can be sorted. The issue is the leading zeros.">Integers cannot be sorted</button><button data-correct>Integers drop leading zeros</button></div><p class="mcq-why">An integer would store 4512 and lose the leading 00, so identifiers like this are stored as text.</p></div>
+
+<h2 class="section-title" id="sp-5-3"><span class="spec-badge"><small>Spec</small>5.3</span>Structured query language (SQL)</h2>
+
+<div class="callout spec"><ul>
+<li>Know how and why SQL is used to manipulate data and data structures.</li>
+<li>Choose and use SQL commands to: run queries and subqueries; create tables with suitable data types; insert, amend and delete records; link tables with UNION and JOIN; use the wildcards % and _; and group, order and count.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>SQL</strong> (structured query language) is the standard language for creating, filling, changing and searching relational databases.</li>
+<li>A query follows the order <code>SELECT ... FROM ... WHERE ... GROUP BY ... ORDER BY</code>.</li>
+<li><code>%</code> stands for any number of characters, <code>_</code> for exactly one character. Use them with <code>LIKE</code>.</li>
+<li><code>JOIN</code> links two tables side by side on a key. <code>UNION</code> stacks the results of two queries.</li>
+<li>Text and dates go in quotes. Numbers do not. A semicolon ends a statement.</li>
+</ul>
+
+<h3 class="sub-title">How and why SQL is used</h3>
+<p class="explanation"><strong>SQL</strong> is a language used to work with relational databases. Its commands do two jobs:</p>
+<ul>
+<li>manipulate <strong>data</strong>: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>;</li>
+<li>manipulate the <strong>data structure</strong> (tables): <code>CREATE TABLE</code>.</li>
+</ul>
+<p class="explanation">You write what you want and the database system works out how to do it.</p>
+
+<div class="callout ms"><p>For "give three reasons why SQL is used to manipulate data" the credited points were: it is designed for manipulating data; it is proven and reliable; it has a large community and many examples; it is simple to start with; it has a powerful instruction set; one stated example command such as <code>SELECT ... FROM ... WHERE</code>.</p></div>
+
+<h3 class="sub-title">Creating tables and data types</h3>
+<p class="explanation">The <code>CREATE TABLE</code> command makes a table. Give each field a name and a <strong>data type</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Holds</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>INT</code></td><td>Whole numbers</td><td>Number in stock</td></tr>
+<tr><td><code>FLOAT</code>, <code>DECIMAL</code></td><td>Numbers with a fractional part</td><td>Price, height</td></tr>
+<tr><td><code>VARCHAR(n)</code></td><td>Text up to n characters</td><td>Name, licence plate</td></tr>
+<tr><td><code>CHAR(n)</code></td><td>Text of exactly n characters</td><td>A fixed code</td></tr>
+<tr><td><code>DATE</code></td><td>A date</td><td>2024-05-31</td></tr>
+<tr><td><code>BOOLEAN</code></td><td>True or false</td><td>Paid or not</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="sql"><code>CREATE TABLE tbl_vehicle (
+    vehicleID INT PRIMARY KEY,
+    licencePlate VARCHAR(8),
+    ownerID INT
+);</code></pre>
+<p class="explanation"><code>PRIMARY KEY</code> marks the primary key. A foreign key can be declared with <code>FOREIGN KEY (ownerID) REFERENCES tbl_owner(ownerID)</code>. A composite key is written <code>PRIMARY KEY (empNum, shiftDate)</code>.</p>
+
+<div class="callout warn"><p>Choose the type to suit the data. Use text for identifiers with leading zeros and phone numbers. Use a decimal type, not <code>INT</code>, for heights and prices. Use at least 7 characters for a licence plate.</p></div>
+
+<h3 class="sub-title">Insert, amend and delete</h3>
+<ul>
+<li><strong>INSERT</strong> adds a record. <strong>UPDATE</strong> changes existing records. <strong>DELETE</strong> removes records.</li>
+</ul>
+<pre class="code" data-lang="sql"><code>INSERT INTO tbl_vehicle (vehicleID, licencePlate, ownerID)
+VALUES (12, 'AB12CDE', 305);
+
+UPDATE tbl_vehicle
+SET ownerID = 410
+WHERE vehicleID = 12;
+
+DELETE FROM tbl_vehicle
+WHERE vehicleID = 12;</code></pre>
+<p class="explanation">Quote text and dates (<code>'AB12CDE'</code>). Do not quote numbers.</p>
+
+<div class="callout warn"><p>Always include <code>WHERE</code> with <code>UPDATE</code> and <code>DELETE</code>. Without it, every record in the table is changed or deleted.</p></div>
+
+<div class="callout ms"><p>A 6-mark question asked for three statements: <code>CREATE TABLE tbl_vehicle</code> with suitable fields and data types (integer, varchar of 7 or more characters, integer); <code>INSERT INTO</code> with a field list and <code>VALUES</code> with the plate in quotes and the numbers not; and <code>SELECT * FROM tbl_vehicle</code>. The clause order must be correct.</p></div>
+
+<h3 class="sub-title">Queries with SELECT</h3>
+<p class="explanation">A <strong>query</strong> asks the database for data. <code>SELECT</code> lists the fields, <code>FROM</code> names the table and <code>WHERE</code> sets conditions. <code>SELECT *</code> means all fields.</p>
+<ul>
+<li>Comparisons: <code>=</code>, <code>&lt;&gt;</code> (not equal), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.</li>
+<li>Combine conditions with <code>AND</code>, <code>OR</code>, <code>NOT</code>.</li>
+<li><code>DISTINCT</code> removes duplicate rows from the result.</li>
+</ul>
+<pre class="code" data-lang="sql"><code>SELECT stockName, stockPrice
+FROM tbl_cups
+WHERE numInStock &lt; 10 AND stockPrice &gt; 12.00;</code></pre>
+<div class="callout ms"><p>For a query that lists low-stock items over a price, the marks were for <code>WHERE numInStock &lt; 10</code> and <code>AND stockPrice &gt; 12.00</code>. For "count books published on or after 1965" they were <code>SELECT COUNT(*) FROM tbl_book</code> and <code>WHERE published &gt;= '1965-01-01'</code>: field name unquoted, the full date.</p></div>
+
+<h3 class="sub-title">Wildcards</h3>
+<p class="explanation">A <strong>wildcard</strong> stands in for unknown characters in a text search. Use it with <code>LIKE</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Wildcard</th><th>Matches</th><th>Example</th><th>Finds</th></tr></thead>
+<tbody>
+<tr><td><code>%</code></td><td>Any number of characters, including none</td><td><code>LIKE 'OHS%'</code></td><td>OHS, OHS12, OHSabc</td></tr>
+<tr><td><code>_</code></td><td>Exactly one character</td><td><code>LIKE 'B_T'</code></td><td>BAT, BET, BIT, BOT</td></tr>
+<tr><td>Both</td><td></td><td><code>LIKE '%7_'</code></td><td>Any text with 7 in the second-last place</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="sql"><code>DELETE FROM tbl_arrival
+WHERE sourceStation LIKE 'OHS%';</code></pre>
+<div class="callout ms"><p>For "delete rows whose station begins with OHS" one mark each: <code>DELETE</code>, <code>FROM tbl_arrival</code>, <code>WHERE sourceStation</code>, and a suitable wildcard such as <code>LIKE 'OHS%'</code>. Minor syntax slips, order and capitals are ignored. For a part number that is partly unreadable, use <code>_</code> for each missing character.</p></div>
+
+<h3 class="sub-title">Ordering, grouping and counting</h3>
+<ul>
+<li><code>ORDER BY field</code> sorts the result. It is ascending by default. Add <code>DESC</code> for descending. It comes last in the query.</li>
+<li><code>COUNT(*)</code> counts rows. <code>COUNT(field)</code> counts the rows where that field is not NULL.</li>
+<li><code>GROUP BY field</code> puts rows with the same value into groups, so a function such as <code>COUNT</code> works on each group.</li>
+</ul>
+<p class="explanation">A group query lists the grouped field and the function in <code>SELECT</code>:</p>
+<pre class="code" data-lang="sql"><code>SELECT mfgName, COUNT(mfgName)
+FROM tbl_cups
+GROUP BY mfgName;</code></pre>
+<p class="explanation">This gives the number of designs for each manufacturer. The clause order is always <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>ORDER BY</code>.</p>
+
+<div class="runner" data-lang="sql" data-title="Group, count and order"><pre class="runner-setup">CREATE TABLE tbl_cups (cupID INT PRIMARY KEY, mfgName VARCHAR(20), numInStock INT, stockPrice DECIMAL(5,2));
+INSERT INTO tbl_cups VALUES (1, 'Brixton', 4, 14.50);
+INSERT INTO tbl_cups VALUES (2, 'Brixton', 20, 9.00);
+INSERT INTO tbl_cups VALUES (3, 'Alder', 7, 12.75);
+INSERT INTO tbl_cups VALUES (4, 'Cawley', 30, 6.50);
+INSERT INTO tbl_cups VALUES (5, 'Alder', 9, 18.00);</pre><pre>SELECT mfgName, COUNT(*)
+FROM tbl_cups
+GROUP BY mfgName
+ORDER BY mfgName;</pre></div>
+
+<h3 class="sub-title">Linking tables: JOIN</h3>
+<p class="explanation">A <strong>JOIN</strong> combines fields from two tables into one result. The tables are matched where the foreign key equals the primary key.</p>
+<pre class="code" data-lang="sql"><code>SELECT plant.officialName, supplier.supplierName, supplier.phone
+FROM plant
+INNER JOIN supplier ON plant.supplierID = supplier.supplierID
+WHERE plant.officialName LIKE 'Mimosa%'
+ORDER BY supplier.supplierName;</code></pre>
+<p class="explanation">Put the table name before a field name (<code>supplier.phone</code>) to make clear which table it is from. Another way to join is <code>FROM plant, supplier WHERE plant.supplierID = supplier.supplierID</code>.</p>
+
+<div class="runner" data-lang="sql" data-title="Join two tables"><pre class="runner-setup">CREATE TABLE supplier (supplierID INT PRIMARY KEY, supplierName VARCHAR(20), phone VARCHAR(12));
+CREATE TABLE plant (plantID INT PRIMARY KEY, officialName VARCHAR(30), heightM DECIMAL(3,1), supplierID INT);
+INSERT INTO supplier VALUES (1, 'Greenleaf', '01234 567890');
+INSERT INTO supplier VALUES (2, 'Abbott Plants', '01987 654321');
+INSERT INTO plant VALUES (10, 'Mimosa pudica', 0.4, 1);
+INSERT INTO plant VALUES (11, 'Mimosa tenuiflora', 2.5, 2);
+INSERT INTO plant VALUES (12, 'Rose', 1.0, 1);</pre><pre>SELECT plant.officialName, supplier.supplierName, supplier.phone
+FROM plant
+INNER JOIN supplier ON plant.supplierID = supplier.supplierID
+WHERE plant.officialName LIKE 'Mimosa%'
+ORDER BY supplier.supplierName;</pre></div>
+
+<div class="callout ms"><p>For a join question the marks were: correct fields only from the correct tables; the condition on the name using a wildcard; <code>AND</code> to combine conditions; a correct join on <code>supplierID</code>; and <code>ORDER BY</code> the supplier name. Syntax errors were tolerated if the intent was clear. Only select the fields asked for.</p></div>
+
+<h3 class="sub-title">Linking tables: UNION</h3>
+<p class="explanation"><strong>UNION</strong> joins the results of two <code>SELECT</code> queries one below the other. Both queries must have the same number of fields, with matching types. <code>UNION</code> removes duplicates. <code>UNION ALL</code> keeps them.</p>
+<pre class="code" data-lang="sql"><code>SELECT title FROM tbl_book
+UNION
+SELECT title FROM tbl_dvd;</code></pre>
+<p class="explanation">This lists each title once, whether it is held as a book, a DVD or both.</p>
+<div class="callout tip"><p>JOIN adds columns (fields from two tables side by side). UNION adds rows (results of two queries stacked). In the exam, "unique titles in one or both" means <code>UNION</code> (<code>UNION ALL</code> was also accepted).</p></div>
+
+<h3 class="sub-title">Subqueries</h3>
+<p class="explanation">A <strong>subquery</strong> is a query inside another query, written in brackets. The inner query runs first and its result is used by the outer query.</p>
+<pre class="code" data-lang="sql"><code>SELECT cupID, stockPrice
+FROM tbl_cups
+WHERE stockPrice &gt; (SELECT AVG(stockPrice) FROM tbl_cups);</code></pre>
+<p class="explanation">The inner query finds the average price. The outer query lists the cups that cost more than that average. A subquery can also return a list, used with <code>IN</code>:</p>
+<pre class="code" data-lang="sql"><code>SELECT plantID, officialName
+FROM plant
+WHERE supplierID IN (SELECT supplierID FROM supplier
+                     WHERE supplierName = 'Greenleaf');</code></pre>
+
+<div class="runner" data-lang="sql" data-title="A subquery"><pre class="runner-setup">CREATE TABLE tbl_cups (cupID INT PRIMARY KEY, mfgName VARCHAR(20), numInStock INT, stockPrice DECIMAL(5,2));
+INSERT INTO tbl_cups VALUES (1, 'Brixton', 4, 14.50);
+INSERT INTO tbl_cups VALUES (2, 'Brixton', 20, 9.00);
+INSERT INTO tbl_cups VALUES (3, 'Alder', 7, 12.75);
+INSERT INTO tbl_cups VALUES (4, 'Cawley', 30, 6.50);
+INSERT INTO tbl_cups VALUES (5, 'Alder', 9, 18.00);</pre><pre>SELECT cupID, stockPrice
+FROM tbl_cups
+WHERE stockPrice &gt; (SELECT AVG(stockPrice) FROM tbl_cups);</pre></div>
+
+<div class="callout tip"><p>Build a query in steps. Write the <code>SELECT</code> and <code>FROM</code> first, then the join, then <code>WHERE</code>, then <code>GROUP BY</code> and <code>ORDER BY</code>. Check that every table and field name is exactly as in the question.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which statement removes the record for vehicle 12 only?</p><div class="mcq-options"><button data-why="Without WHERE this deletes every record in the table.">DELETE FROM tbl_vehicle;</button><button data-why="SELECT only reads records. It does not delete them.">SELECT * FROM tbl_vehicle WHERE vehicleID = 12;</button><button data-correct>DELETE FROM tbl_vehicle WHERE vehicleID = 12;</button><button data-why="UPDATE changes values. It does not remove a record.">UPDATE tbl_vehicle SET vehicleID = 12;</button></div><p class="mcq-why">DELETE with a WHERE condition removes only the matching record.</p></div>
+<div class="mcq"><p class="mcq-q">Which pattern matches CAT, COT and CUT but not COAT?</p><div class="mcq-options"><button data-why="% matches any number of characters, so it would also match COAT.">LIKE 'C%T'</button><button data-correct>LIKE 'C_T'</button><button data-why="This only matches text that is exactly CAT.">= 'CAT'</button><button data-why="% at the end would match COAT and anything after it.">LIKE 'C%'</button></div><p class="mcq-why">The underscore matches exactly one character, so only three-letter words fit.</p></div>
+<div class="mcq"><p class="mcq-q">What does this give? SELECT town, COUNT(*) FROM tbl_shop GROUP BY town;</p><div class="mcq-options"><button data-why="That would be COUNT(*) with no GROUP BY.">The total number of shops</button><button data-why="Nothing in the query sorts the result.">The towns in alphabetical order only</button><button data-correct>The number of shops in each town</button><button data-why="GROUP BY does not delete rows.">Only the first shop in each town</button></div><p class="mcq-why">GROUP BY makes a group for each town and COUNT(*) counts the rows in each group.</p></div>
+<div class="mcq"><p class="mcq-q">You want one list of all titles held in tbl_book and tbl_dvd. Which keyword do you use?</p><div class="mcq-options"><button data-why="JOIN puts fields from two tables side by side. It does not stack two lists.">JOIN</button><button data-why="GROUP BY gathers rows from one result. It does not combine two queries.">GROUP BY</button><button data-correct>UNION</button><button data-why="ORDER BY sorts a result. It does not combine tables.">ORDER BY</button></div><p class="mcq-why">UNION stacks the results of two SELECT queries into one list.</p></div>
+<div class="mcq"><p class="mcq-q">Which is correct for adding a record with a text plate?</p><div class="mcq-options"><button data-why="Text must be in quotes.">INSERT INTO tbl_vehicle VALUES (12, AB12CDE, 305);</button><button data-why="INSERT needs INTO and VALUES, not SET.">INSERT tbl_vehicle SET plate = 'AB12CDE';</button><button data-why="This is not valid SQL for adding a record.">ADD (12, 'AB12CDE', 305) TO tbl_vehicle;</button><button data-correct>INSERT INTO tbl_vehicle VALUES (12, 'AB12CDE', 305);</button></div><p class="mcq-why">Text goes in quotes, numbers do not.</p></div>
+</div>
+</main>
+</body>
+</html>

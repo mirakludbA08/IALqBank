@@ -54,7 +54,7 @@
    few that build a part differently in the old look (js/nav.js, js/control.js) ask IALQB_OG. */
 (function () {
   'use strict';
-  const V = '20261205-og2';
+  const V = '20261216-ui1';
   let og = false;
   try { og = localStorage.getItem('ialqb_style') === 'og'; } catch (e) { /* storage blocked: the new look */ }
   window.IALQB_OG = og;
@@ -100,7 +100,7 @@
 (function () {
   'use strict';
   const KEY = 'ialqb_zizi';
-  const V = '20261118-z2';
+  const V = '20261216-ui1';
   const root = document.documentElement;
   const src = document.currentScript && document.currentScript.src;
   const url = (path) => (src ? new URL('../' + path, src).href : '/' + path);

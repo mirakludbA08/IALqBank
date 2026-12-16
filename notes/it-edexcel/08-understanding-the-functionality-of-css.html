@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding the functionality of CSS · Edexcel IAL IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it-edexcel/08-understanding-the-functionality-of-css">
+<meta name="description" content="Revise Edexcel IAL IT Unit 2 CSS: selectors, the box model, colour, positioning, responsive design, transitions and transforms, with live examples.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Understanding the functionality of CSS · Edexcel IAL IT notes">
+<meta property="og:description" content="Revise Edexcel IAL IT Unit 2 CSS: selectors, the box model, colour, positioning, responsive design, transitions and transforms, with live examples.">
+<meta property="og:url" content="https://ialprep.com/notes/it-edexcel/08-understanding-the-functionality-of-css">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-ui1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-ui1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-ite1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-ite1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-ite1">
+<script src="../../js/sitemap.js?v=20261216-ite1"></script>
+<script src="../../js/notes-it-edexcel.js?v=20261216-ite1"></script>
+<script src="../../js/script.js?v=20261216-ui1" defer></script>
+<script src="../../js/coderun.js?v=20261216-ite1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-ite1" defer></script>
+    <script src="../../js/theme.js?v=20261216-ui1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-ui1" defer></script>
+<script src="../../js/control.js?v=20261216-ite1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Understanding the functionality of CSS</h1>
+<p class="IntroductionText">CSS (Cascading Style Sheets) controls how a web page looks and where its parts sit. This topic starts with how to write and link CSS, then covers colour, text and backgrounds, then layout and responsive design, and ends with transitions and transforms. It is examined in Unit 2 (WIT12), both in written questions that ask you to describe the effect of given CSS, and in the practical papers where you write CSS yourself.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-8-1"><span class="spec-badge"><small>Spec</small>8.1</span>Writing CSS</h2>
+
+<div class="callout spec"><ul>
+<li>Know why CSS is used: page layout and a consistent design.</li>
+<li>Link CSS to HTML in three ways: inline, internal and external (with folder structure, naming and relative paths).</li>
+<li>Write a rule: selector, property, value.</li>
+<li>Use the selectors: type, class, ID, universal, attribute, child, descendant, adjacent sibling, general sibling and multiple selectors.</li>
+<li>Understand the cascade and inheritance, and the box model.</li>
+<li>Write attribute selectors for existence, equality, space, prefix, substring and suffix.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>CSS separates content (HTML) from presentation (CSS).</li>
+<li>An external style sheet is best: one file changes every page.</li>
+<li>A rule is <code>selector { property: value; }</code>.</li>
+<li>A class uses <code>.</code> and can be reused; an ID uses <code>#</code> and must be unique.</li>
+<li>Child <code>&gt;</code>, descendant (space), adjacent sibling <code>+</code>, general sibling <code>~</code>.</li>
+<li>Every element is a box: content, padding, border, margin.</li>
+</ul>
+
+<h3 class="sub-title">Purpose of CSS</h3>
+<p class="explanation"><strong>CSS</strong> is the language that styles an HTML page. It has two main purposes.</p>
+<ul>
+<li><strong>Control page layout:</strong> where elements sit, their size, spacing and columns.</li>
+<li><strong>Consistent page design:</strong> one rule (for example for all <code>h1</code> headings) styles every matching element on every page, so the site looks the same throughout.</li>
+</ul>
+
+<h3 class="sub-title">Referencing CSS in HTML</h3>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Where it goes</th><th>Use and drawback</th></tr></thead><tbody>
+<tr><td><strong>Inline style</strong></td><td><code>style</code> attribute on one element</td><td>Affects only that element. Hard to maintain, mixes CSS with HTML.</td></tr>
+<tr><td><strong>Internal style sheet</strong></td><td><code>&lt;style&gt;</code> element in the <code>&lt;head&gt;</code></td><td>Affects one page. A design change must be repeated on every page.</td></tr>
+<tr><td><strong>External style sheet</strong></td><td>A separate <code>.css</code> file, linked with <code>&lt;link&gt;</code> in the <code>&lt;head&gt;</code></td><td>Affects every page that links it. Change once, whole site updates. Best for consistency.</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="html"><code>&lt;!-- inline --&gt;
+&lt;p style="color: red;"&gt;Hello&lt;/p&gt;
+
+&lt;!-- internal, in the head --&gt;
+&lt;style&gt;
+  p { color: red; }
+&lt;/style&gt;
+
+&lt;!-- external, in the head --&gt;
+&lt;link rel="stylesheet" href="css/styles.css"&gt;</code></pre>
+<div class="callout ms"><p>For "explain one disadvantage of internal compared with external style sheets" the marks are for a linked point: changes must be made on every page's internal sheet instead of once (1+1), or it causes inconsistency or errors, or CSS mixed with HTML is harder to find.</p></div>
+
+<h3 class="sub-title">External style sheets: folder structure, names and relative paths</h3>
+<p class="explanation">A site is a folder of files. A clear <strong>folder structure</strong> keeps them tidy, for example:</p>
+<pre class="code" data-lang="text"><code>mysite/
+    index.html
+    about.html
+    css/
+        styles.css
+    images/
+        logo.png
+    pages/
+        contact.html</code></pre>
+<ul>
+<li><strong>Naming conventions:</strong> use lower case, no spaces (use <code>-</code> or <code>_</code>), and meaningful names, such as <code>main-styles.css</code>. Servers can treat <code>Logo.PNG</code> and <code>logo.png</code> as different files.</li>
+<li>A <strong>relative path</strong> says where a file is from the current file, not from the drive or full web address. <code>css/styles.css</code> means "into the css folder". <code>../css/styles.css</code> means "go up one folder, then into css". Relative paths keep working when the whole site is moved. An absolute path (a full address) does not.</li>
+</ul>
+<p class="explanation">From <code>pages/contact.html</code> the link is <code>&lt;link rel="stylesheet" href="../css/styles.css"&gt;</code>.</p>
+
+<h3 class="sub-title">Writing CSS rules</h3>
+<p class="explanation">A <strong>rule</strong> has a <strong>selector</strong> (which elements), then braces holding <strong>declarations</strong>. Each declaration is a <strong>property</strong> (what to change), a colon, a <strong>value</strong> (what to change it to) and a semicolon.</p>
+<pre class="code" data-lang="css"><code>h1 {            /* selector */
+    color: blue;        /* property: value; */
+    font-size: 30px;
+}</code></pre>
+
+<h3 class="sub-title">CSS selectors</h3>
+<div class="table-wrap"><table><thead><tr><th>Selector</th><th>Example</th><th>Selects</th></tr></thead><tbody>
+<tr><td><strong>Type</strong></td><td><code>p</code></td><td>All elements of that type (all paragraphs).</td></tr>
+<tr><td><strong>Class</strong></td><td><code>.note</code></td><td>Elements with <code>class="note"</code>. Reusable, and an element may have several classes.</td></tr>
+<tr><td><strong>ID</strong></td><td><code>#top</code></td><td>The one element with <code>id="top"</code>. An ID must be unique on the page.</td></tr>
+<tr><td><strong>Universal</strong></td><td><code>*</code></td><td>Every element.</td></tr>
+<tr><td><strong>Attribute</strong></td><td><code>a[target]</code></td><td>Elements with a given attribute (see below).</td></tr>
+<tr><td><strong>Child</strong></td><td><code>header &gt; p</code></td><td>A <code>p</code> directly inside <code>header</code> only (not deeper).</td></tr>
+<tr><td><strong>Descendant</strong></td><td><code>header p</code></td><td>Any <code>p</code> inside <code>header</code>, at any depth.</td></tr>
+<tr><td><strong>Adjacent sibling</strong></td><td><code>div + p</code></td><td>The first <code>p</code> immediately after a <code>div</code>, with the same parent.</td></tr>
+<tr><td><strong>General sibling</strong></td><td><code>div ~ p</code></td><td>Every <code>p</code> after a <code>div</code>, with the same parent.</td></tr>
+<tr><td><strong>Multiple</strong></td><td><code>h1, h2, p</code></td><td>A comma list: the same rule applies to each selector.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Class and ID: an ID identifies one unique element, a class can be used on many; an element has one ID but can have several classes; the syntax is <code>#</code> versus <code>.</code>. For <code>header &gt; p</code> say the rule applies only to the <code>p</code> directly inside the header. For <code>div + p</code> say it applies to the first paragraph after the div, and state the value set (for example 40px).</p></div>
+<div class="callout warn"><p>The adjacent sibling <code>+</code> selects one element. The general sibling <code>~</code> selects all later siblings. Both ignore elements inside the div: the paragraph must come after it, at the same level.</p></div>
+
+<div class="runner" data-lang="web" data-title="Try the selectors"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+* { font-family: Arial; }
+p { color: gray; }
+.note { background: #fff3b0; }
+#top { font-size: 24px; }
+header &gt; p { color: green; }
+div + p { color: red; }
+div ~ p { font-weight: bold; }
+h2, h3 { color: purple; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header&gt;&lt;p id="top"&gt;Child of header&lt;/p&gt;&lt;div&gt;&lt;p&gt;Descendant of header&lt;/p&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;h2&gt;Heading 2&lt;/h2&gt;&lt;h3&gt;Heading 3&lt;/h3&gt;
+&lt;div&gt;A div&lt;/div&gt;
+&lt;p class="note"&gt;Adjacent sibling (first p after the div)&lt;/p&gt;
+&lt;p&gt;Later sibling&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Cascade and inheritance</h3>
+<p class="explanation">Efficient style sheets use <strong>general rules</strong> for most elements and <strong>specific rules</strong> for a few. Two ideas make this work.</p>
+<ul>
+<li><strong>Inheritance:</strong> a child element takes some property values (such as <code>color</code> and <code>font-family</code>) from its parent unless it sets its own. Set the font once on <code>body</code> and every element inside uses it. A child is inside a parent. Some properties, such as <code>border</code> and <code>margin</code>, are not inherited.</li>
+<li><strong>Cascade:</strong> when several rules apply to the same element, the browser picks one. It prefers the more specific selector (ID beats class beats type), and if equally specific, the rule written later. Inline styles beat internal and external rules.</li>
+</ul>
+<pre class="code" data-lang="css"><code>body { font-family: Arial; color: #333; }  /* general: inherited by all */
+p.warning { color: red; }                  /* specific: overrides colour for these */</code></pre>
+<div class="callout ms"><p>Parent and child: the child is inside (a sub-element of) the parent and inherits its property values (1) unless the child overrides them (1).</p></div>
+
+<h3 class="sub-title">The CSS box model</h3>
+<p class="explanation">Every element is drawn as a rectangular box with four layers, from inside out.</p>
+<figure class="diagram"><svg viewBox="0 0 720 300" role="img" aria-label="Box model: content inside padding inside border inside margin">
+<rect class="dg-dash" x="140" y="10" width="440" height="280"/>
+<text class="dg-small" x="360" y="30" text-anchor="middle">margin (space outside the border)</text>
+<rect class="dg-accent" x="180" y="45" width="360" height="215"/>
+<text class="dg-small" x="360" y="65" text-anchor="middle">border</text>
+<rect class="dg-fill" x="220" y="80" width="280" height="150"/>
+<text class="dg-small" x="360" y="100" text-anchor="middle">padding (space inside the border)</text>
+<rect class="dg-box" x="270" y="115" width="180" height="85"/>
+<text class="dg-bold" x="360" y="163" text-anchor="middle">content</text>
+</svg><figcaption>Content, then padding, then border, then margin. Padding takes the element's background; margin is transparent.</figcaption></figure>
+<ul>
+<li><strong>Content:</strong> the text or image, sized by <code>width</code> and <code>height</code>.</li>
+<li><strong>Padding:</strong> clear space between content and border.</li>
+<li><strong>Border:</strong> a line around the padding.</li>
+<li><strong>Margin:</strong> clear space outside the border, separating the box from others.</li>
+</ul>
+<p class="explanation">By default <code>width</code> sets the content only, so the full width is content + padding + border (+ margin). <code>box-sizing: border-box</code> makes <code>width</code> include padding and border.</p>
+<div class="runner" data-lang="web" data-title="Box model"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+div { width: 200px; padding: 20px; border: 5px solid navy; margin: 30px; background: #cfe8ff; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div&gt;Change the padding, border and margin values.&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Attribute selectors</h3>
+<p class="explanation">An <strong>attribute selector</strong> chooses elements by an attribute or its value, written in square brackets.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Syntax</th><th>Matches</th></tr></thead><tbody>
+<tr><td>Existence</td><td><code>[title]</code></td><td>Has the attribute, whatever its value.</td></tr>
+<tr><td>Equality</td><td><code>[type="text"]</code></td><td>Value is exactly "text".</td></tr>
+<tr><td>Space</td><td><code>[class~="big"]</code></td><td>Value is a list of words separated by spaces, and one word is "big".</td></tr>
+<tr><td>Prefix</td><td><code>[alt^="bees"]</code></td><td>Value begins with "bees".</td></tr>
+<tr><td>Substring</td><td><code>[title*="pea"]</code></td><td>Value contains "pea" anywhere.</td></tr>
+<tr><td>Suffix</td><td><code>[alt$="bees"]</code></td><td>Value ends with "bees".</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For <code>img[alt^="bees"]</code> versus <code>img[alt$="bees"]</code>: the first selects images whose alt value begins with "bees" (1), the second those whose alt value ends with "bees" (1). If no value begins with the given text, the answer is that no image is affected (1) because none begin with it (1).</p></div>
+<div class="runner" data-lang="web" data-title="Attribute selectors"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+[title] { border: 2px solid gray; }
+[lang="en"] { background: #e0ffe0; }
+[class~="big"] { font-size: 24px; }
+[title^="sun"] { color: orange; }
+[title*="moon"] { color: blue; }
+[title$="star"] { color: red; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p title="sunrise"&gt;prefix sun&lt;/p&gt;
+&lt;p title="full moon night"&gt;substring moon&lt;/p&gt;
+&lt;p title="pole star"&gt;suffix star&lt;/p&gt;
+&lt;p lang="en" class="note big"&gt;equality and space&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<div class="mcq"><p class="mcq-q">Which method of adding CSS is best for keeping a whole website consistent?</p><div class="mcq-options"><button data-why="An inline style affects one element only.">Inline styles</button><button data-correct>An external style sheet</button><button data-why="Internal sheets must be copied to each page.">Internal style sheets on each page</button><button data-why="HTML attributes do not give one central place for styles.">HTML attributes only</button></div><p class="mcq-why">One linked .css file is changed once and every page updates.</p></div>
+<div class="mcq"><p class="mcq-q">Which selector chooses only a paragraph directly inside a header?</p><div class="mcq-options"><button data-why="A space is the descendant selector: it also matches deeper paragraphs.">header p</button><button data-why="+ selects the next sibling, not a child.">header + p</button><button data-correct>header &gt; p</button><button data-why="~ selects later siblings, not children.">header ~ p</button></div><p class="mcq-why">&gt; is the child selector.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>img[alt$="bees"]</code> select?</p><div class="mcq-options"><button data-why="That would be ^= (prefix).">Images whose alt begins with "bees"</button><button data-why="That would be *= (substring).">Images whose alt contains "bees"</button><button data-why="That would be equality, [alt=&quot;bees&quot;].">Images whose alt is exactly "bees"</button><button data-correct>Images whose alt ends with "bees"</button></div><p class="mcq-why">$= is the suffix match.</p></div>
+<div class="mcq"><p class="mcq-q">In the box model, which layer is between the content and the border?</p><div class="mcq-options"><button data-correct>Padding</button><button data-why="Margin is outside the border.">Margin</button><button data-why="The border is outside the padding.">Outline</button><button data-why="Selector is not a layer.">Selector</button></div><p class="mcq-why">Order from inside: content, padding, border, margin.</p></div>
+<div class="mcq"><p class="mcq-q">A child element takes its parent's font because of:</p><div class="mcq-options"><button data-why="Specificity decides between competing rules.">Specificity</button><button data-why="That is a width and height setting.">The box model</button><button data-correct>Inheritance</button><button data-why="That is a type of selector.">The universal selector</button></div><p class="mcq-why">Inherited properties pass from parent to child unless overridden.</p></div>
+
+<h2 class="section-title" id="sp-8-2"><span class="spec-badge"><small>Spec</small>8.2</span>Styling web pages</h2>
+
+<div class="callout spec"><ul>
+<li>Specify colours with names, hexadecimal and RGB values.</li>
+<li>Change colour with opacity, gradients and HSL values.</li>
+<li>Give lengths in absolute and relative units.</li>
+<li>Style text layout, fonts, links, lists, tables, forms and images.</li>
+<li>Use the box model to add backgrounds (images, gradients, CSS sprites) and borders.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Colour: name, <code>#rrggbb</code>, <code>rgb(r,g,b)</code>, <code>hsl(h,s%,l%)</code>.</li>
+<li><code>opacity</code> runs from 0 (invisible) to 1 (solid).</li>
+<li>Absolute units (<code>px</code>) are fixed; relative units (<code>%</code>, <code>em</code>, <code>rem</code>, <code>vw</code>) scale.</li>
+<li>Link states are styled with <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>.</li>
+<li>A CSS sprite is one image used many times by moving <code>background-position</code>.</li>
+</ul>
+
+<h3 class="sub-title">Specifying colours</h3>
+<div class="table-wrap"><table><thead><tr><th>Format</th><th>Example</th><th>Notes</th></tr></thead><tbody>
+<tr><td><strong>Colour name</strong></td><td><code>green</code>, <code>tomato</code></td><td>About 140 names. Easy to read, limited choice.</td></tr>
+<tr><td><strong>Hexadecimal</strong></td><td><code>#FEFE33</code></td><td># then red, green, blue as two hex digits each (00 to FF). <code>#FF0000</code> is red. Short form <code>#F00</code>.</td></tr>
+<tr><td><strong>RGB</strong></td><td><code>rgb(255, 0, 0)</code></td><td>Red, green, blue as denary 0 to 255. <code>rgba(255,0,0,0.5)</code> adds transparency.</td></tr>
+</tbody></table></div>
+<p class="explanation">Use <code>color</code> for text colour and <code>background-color</code> for the background. Any colour format is accepted in answers.</p>
+
+<h3 class="sub-title">Manipulating colour</h3>
+<ul>
+<li><strong>Opacity:</strong> <code>opacity: 0.5</code> makes the whole element, including its content, half transparent. 1 is solid, 0 is invisible.</li>
+<li><strong>HSL values:</strong> <code>hsl(120, 30%, 75%)</code>. <strong>Hue</strong> is the colour on a wheel, 0 to 360 degrees (0 red, 120 green, 240 blue). <strong>Saturation</strong> is the colour strength (0% grey, 100% full). <strong>Lightness</strong> is 0% black, 50% normal, 100% white.</li>
+<li><strong>Gradients:</strong> a smooth change between colours, used as a background image: <code>linear-gradient(to right, red, blue)</code> or <code>radial-gradient(circle, yellow, green)</code>.</li>
+</ul>
+<div class="runner" data-lang="web" data-title="Colour, opacity and gradients"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+div { width: 150px; height: 60px; margin: 6px; padding: 6px; display: inline-block; }
+.a { background: #FF8800; }
+.b { background: rgb(0, 120, 200); color: white; }
+.c { background: hsl(120, 30%, 75%); }
+.d { background: #FF8800; opacity: 0.5; }
+.e { background: linear-gradient(to right, purple, blue, orange); color: white; }
+.f { background: radial-gradient(circle, yellow, green); }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="a"&gt;hex&lt;/div&gt;&lt;div class="b"&gt;rgb&lt;/div&gt;&lt;div class="c"&gt;hsl&lt;/div&gt;
+&lt;div class="d"&gt;opacity 0.5&lt;/div&gt;&lt;div class="e"&gt;linear&lt;/div&gt;&lt;div class="f"&gt;radial&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+<div class="callout ms"><p>Past practicals credit: the <code>background</code> property used, the whole <code>hsl(120, 30%, 75%)</code> statement written correctly, and for a hover effect <code>opacity: 0.5</code> (the image becomes half as opaque, or more transparent, when the user hovers).</p></div>
+
+<h3 class="sub-title">Length values</h3>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Units</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><strong>Absolute</strong></td><td><code>px</code>, <code>pt</code>, <code>cm</code>, <code>mm</code>, <code>in</code></td><td>Fixed size, not affected by the parent or the screen. <code>px</code> is the usual one on screen.</td></tr>
+<tr><td><strong>Relative</strong></td><td><code>%</code>, <code>em</code>, <code>rem</code>, <code>vw</code>, <code>vh</code></td><td>Size depends on something else. <code>%</code> of the parent, <code>em</code> times a font size (the parent's when it sets <code>font-size</code>, the element's own for anything else, such as padding or width), <code>rem</code> times the root font size, <code>vw</code>/<code>vh</code> 1% of the viewport width/height.</td></tr>
+</tbody></table></div>
+<p class="explanation">Relative lengths adapt to the user's font settings and screen size, so they suit responsive pages.</p>
+
+<h3 class="sub-title">Styling text layout and fonts</h3>
+<ul>
+<li>Text layout: <code>text-align</code> (<code>left</code>, <code>right</code>, <code>center</code>, <code>justify</code>), <code>text-decoration</code> (<code>underline</code>, <code>none</code>), <code>text-transform</code>, <code>line-height</code>, <code>letter-spacing</code>, <code>text-indent</code>.</li>
+<li>Fonts: <code>font-family</code> (give a list ending with a generic family, such as <code>Verdana, sans-serif</code>), <code>font-size</code>, <code>font-weight: bold</code>, <code>font-style: italic</code>.</li>
+</ul>
+
+<h3 class="sub-title">Styling links, lists, tables, forms and images</h3>
+<p class="explanation"><strong>Links.</strong> Style link states with pseudo-classes. Write them in this order: <code>a:link</code> (unvisited), <code>a:visited</code>, <code>a:hover</code> (mouse over), <code>a:active</code> (being clicked). <code>text-decoration: none</code> removes the underline.</p>
+<p class="explanation"><strong>Lists.</strong> <code>list-style-type</code> (<code>disc</code>, <code>square</code>, <code>decimal</code>, <code>none</code>), <code>list-style-image</code>, <code>list-style-position</code>. Use <code>list-style: none</code> with other properties to build menus.</p>
+<p class="explanation"><strong>Tables.</strong> <code>border</code> on <code>table</code>, <code>th</code>, <code>td</code>; <code>border-collapse: collapse</code> joins the borders; <code>padding</code> in cells; <code>tr:nth-child(even)</code> for striped rows.</p>
+<p class="explanation"><strong>Forms.</strong> Style inputs with <code>width</code>, <code>padding</code>, <code>border</code>, <code>border-radius</code>; use <code>:focus</code> to highlight the field being typed in; attribute selectors such as <code>input[type="text"]</code> pick one kind of input.</p>
+<p class="explanation"><strong>Images.</strong> <code>width</code> and <code>height</code>, <code>border</code>, <code>border-radius: 50%</code> (a circle if the image is square), <code>max-width: 100%</code> (so it never overflows), <code>opacity</code>.</p>
+<div class="runner" data-lang="web" data-title="Style links, lists, tables, forms"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+body { font-family: Verdana, sans-serif; }
+h1 { text-align: center; font-size: 30px; text-decoration: underline; }
+a:link { color: navy; text-decoration: none; }
+a:visited { color: purple; }
+a:hover { background: #333; color: white; }
+ul { list-style-type: square; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid gray; padding: 6px; }
+tr:nth-child(even) { background: #eee; }
+input[type="text"] { padding: 6px; border: 2px solid gray; border-radius: 6px; }
+input:focus { border-color: green; outline: none; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Styled page&lt;/h1&gt;
+&lt;a href="#"&gt;A link (hover me)&lt;/a&gt;
+&lt;ul&gt;&lt;li&gt;One&lt;/li&gt;&lt;li&gt;Two&lt;/li&gt;&lt;/ul&gt;
+&lt;table&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Score&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Ann&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Bo&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;p&gt;&lt;input type="text" placeholder="Click here"&gt;&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Backgrounds and borders with the box model</h3>
+<p class="explanation">The background fills the content and padding (and goes under the border). The border sits around the padding.</p>
+<ul>
+<li><strong>Background image:</strong> <code>background-image: url(tree.jpg)</code>, with <code>background-repeat</code>, <code>background-size</code>, <code>background-position</code>.</li>
+<li><strong>Gradient background:</strong> <code>background: linear-gradient(...)</code>.</li>
+<li><strong>Border:</strong> <code>border: 3px solid green</code> sets width, style (<code>solid</code>, <code>dashed</code>, <code>dotted</code>) and colour. <code>border-radius</code> rounds corners.</li>
+<li>A <strong>CSS sprite</strong> is one image holding many small pictures. The element is given the sprite as its background, sized to show one picture; <code>background-position</code> then moves the sprite to show another. Fewer image files means faster loading.</li>
+</ul>
+<div class="runner" data-lang="web" data-title="CSS sprite on hover"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+/* The "sprite" is a gradient strip 400px wide: left half red, right half blue */
+.icon {
+  width: 100px; height: 100px; border: 3px solid black; border-radius: 12px;
+  background-image: linear-gradient(to right, red 50%, blue 50%);
+  background-size: 400px 100px;
+  background-position: 0 0;
+}
+.icon:hover { background-position: -200px 0; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class="icon"&gt;&lt;/div&gt;&lt;p&gt;Hover: the window moves along the strip.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</pre></div>
+<div class="callout ms"><p>For a sprite on hover the marks are: the background image set with <code>url(house.png)</code>, the <code>background-position</code> property, and a working offset such as <code>-170px 0</code>. For a bordered, circular image: a solid black border (1) and <code>border-radius</code> of at least 50% (1).</p></div>
+<div class="callout warn"><p>Write "3px solid green" in full: a width alone, or a colour alone, may not draw a border.</p></div>
+
+<div class="mcq"><p class="mcq-q">What colour is <code>#0000FF</code>?</p><div class="mcq-options"><button data-why="Red would be #FF0000.">Red</button><button data-why="Green would be #00FF00.">Green</button><button data-correct>Blue</button><button data-why="Black would be #000000.">Black</button></div><p class="mcq-why">The three pairs are red, green, blue: 00, 00, FF.</p></div>
+<div class="mcq"><p class="mcq-q">In <code>hsl(240, 100%, 50%)</code> what does 240 control?</p><div class="mcq-options"><button data-why="Saturation is the percentage after the hue.">Saturation</button><button data-correct>Hue</button><button data-why="Lightness is the last value.">Lightness</button><button data-why="Opacity is a separate property.">Opacity</button></div><p class="mcq-why">Hue is the angle on the colour wheel, 0 to 360.</p></div>
+<div class="mcq"><p class="mcq-q">Which unit is a relative length?</p><div class="mcq-options"><button data-why="px is absolute.">px</button><button data-why="cm is absolute.">cm</button><button data-correct>em</button><button data-why="pt is absolute.">pt</button></div><p class="mcq-why">em depends on the font size of the parent.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>img:hover { opacity: .5 }</code> do?</p><div class="mcq-options"><button data-why="Opacity does not change size.">Halves the image size</button><button data-why="This happens on hover, not after a delay.">Fades the image after 5 seconds</button><button data-correct>Makes the image half transparent when the mouse is over it</button><button data-why="Opacity does not hide the element permanently.">Hides the image</button></div><p class="mcq-why">:hover applies only while the pointer is over the element.</p></div>
+<div class="mcq"><p class="mcq-q">How does a CSS sprite show a different picture?</p><div class="mcq-options"><button data-why="No new file is loaded.">By loading a new file</button><button data-why="Opacity has no effect on which part is shown.">By changing opacity</button><button data-why="Margin moves the element, not the image inside it.">By changing the margin</button><button data-correct>By changing background-position</button></div><p class="mcq-why">The sprite is one image; the position selects the part shown.</p></div>
+
+<h2 class="section-title" id="sp-8-3"><span class="spec-badge"><small>Spec</small>8.3</span>Positioning content</h2>
+
+<div class="callout spec"><ul>
+<li>Control where elements go: normal flow, relative, absolute and fixed positioning, floats and overlapping.</li>
+<li>Control box appearance: display, width, height, borders, margins and padding.</li>
+<li>Design for different screen sizes: fixed width, liquid, layout grids and CSS frameworks.</li>
+<li>Use responsive design techniques.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Normal flow: block elements stack down, inline elements sit side by side.</li>
+<li><code>relative</code> offsets from the normal place; <code>absolute</code> is placed inside the nearest positioned ancestor; <code>fixed</code> stays in the window.</li>
+<li><code>float</code> moves an element left or right so text wraps round it; <code>clear</code> stops the wrap.</li>
+<li><code>z-index</code> sets which overlapping element is on top.</li>
+<li>Responsive design uses percentages, flexible images and media queries (for example a 600px breakpoint).</li>
+</ul>
+
+<h3 class="sub-title">Normal flow</h3>
+<p class="explanation"><strong>Normal flow</strong> is how the browser places elements when you give no position rules: in the order written in the HTML, top to bottom. <strong>Block</strong> elements (<code>div</code>, <code>p</code>, <code>h1</code>) start a new line and fill the width. <strong>Inline</strong> elements (<code>span</code>, <code>a</code>, <code>img</code>) sit along the line. This is <code>position: static</code>, the default.</p>
+
+<h3 class="sub-title">Relative, absolute and fixed positioning</h3>
+<p class="explanation">Set <code>position</code>, then move the element with <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Placed from</th><th>Space left behind?</th></tr></thead><tbody>
+<tr><td><strong>relative</strong></td><td>Its own normal position.</td><td>Yes. Other elements act as if it had not moved.</td></tr>
+<tr><td><strong>absolute</strong></td><td>The nearest ancestor that is positioned (not <code>static</code>), or the page if none.</td><td>No. It is taken out of the flow.</td></tr>
+<tr><td><strong>fixed</strong></td><td>The browser window (viewport). It stays there when the page scrolls.</td><td>No.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>To place text on an image so it stays put when the window resizes, make the container <code>position: relative</code> and the text <code>position: absolute; left: 10px; bottom: 30px;</code>. The mark scheme credits left 10px, bottom 30px, and relative on the parent with absolute on the text.</p></div>
+<div class="runner" data-lang="web" data-title="Relative, absolute and fixed"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.photo { position: relative; width: 300px; height: 150px; background: linear-gradient(to right, teal, navy); }
+.caption { position: absolute; left: 10px; bottom: 30px; color: purple; background: white; }
+.shifted { position: relative; left: 40px; top: 10px; background: #ffe9a8; }
+.badge { position: fixed; right: 10px; top: 10px; background: black; color: white; padding: 4px; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="photo"&gt;&lt;span class="caption"&gt;Absolute in relative&lt;/span&gt;&lt;/div&gt;
+&lt;p&gt;Normal flow paragraph&lt;/p&gt;
+&lt;p class="shifted"&gt;Relative: moved 40px right&lt;/p&gt;
+&lt;p&gt;Normal flow again&lt;/p&gt;
+&lt;div class="badge"&gt;Fixed&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Floating elements</h3>
+<p class="explanation"><code>float: left</code> or <code>float: right</code> moves an element to that side and lets following text wrap around it. Give a floated image a width. <code>clear: both</code> on a later element stops it sitting beside the float. A common use is a picture beside a paragraph, and in the exam pages, floated images at widths of 600px and above.</p>
+
+<h3 class="sub-title">Overlapping elements</h3>
+<p class="explanation">Positioned elements can overlap. <code>z-index</code> is a whole number: the higher number is in front. It only works on positioned elements. A later element in the HTML is in front if the z-index values are equal.</p>
+<div class="runner" data-lang="web" data-title="Float and overlap"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.pic { float: left; width: 80px; height: 80px; background: orange; margin: 0 10px 5px 0; }
+.stack { position: relative; width: 300px; height: 150px; background: black; margin-top: 20px; clear: both; }
+.square { position: absolute; left: 50px; top: 25px; width: 100px; height: 100px; background: blue; z-index: 1; }
+.circle { position: absolute; left: 75px; top: 50px; width: 50px; height: 50px; background: yellow; border-radius: 50%; z-index: 2; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="pic"&gt;&lt;/div&gt;
+&lt;p&gt;This text wraps around the floated box. Add more words here to see it wrap under the box when the text is long enough to pass its bottom edge.&lt;/p&gt;
+&lt;div class="stack"&gt;&lt;div class="square"&gt;&lt;/div&gt;&lt;div class="circle"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Box properties: display, size, borders, margins and padding</h3>
+<ul>
+<li><strong><code>display</code>:</strong> <code>block</code> (new line, can be sized), <code>inline</code> (in a line, width and height ignored), <code>inline-block</code> (in a line but can be sized), <code>none</code> (removed from the page), and <code>flex</code> or <code>grid</code> for layouts.</li>
+<li><strong><code>width</code> and <code>height</code>:</strong> size of the content box (unless <code>box-sizing: border-box</code>). Also <code>max-width</code> and <code>min-width</code>.</li>
+<li><strong>Borders:</strong> <code>border: 2px solid black</code>, or one side, such as <code>border-bottom</code>.</li>
+<li><strong>Margins</strong> (outside) and <strong>padding</strong> (inside): one value for all sides, two values (top and bottom, then left and right), or four values (top, right, bottom, left, clockwise). <code>margin: 0 auto</code> centres a block that has a width.</li>
+</ul>
+<div class="callout ms"><p>"Explain one reason for using padding": one mark for a reason (easier to read, neater, less crowded, easier to click) and one for expansion (it creates space around or between content, so content does not touch the border or overlap).</p></div>
+
+<h3 class="sub-title">Designing for different screen sizes</h3>
+<div class="table-wrap"><table><thead><tr><th>Approach</th><th>How it works</th><th>Good / bad</th></tr></thead><tbody>
+<tr><td><strong>Fixed width layout</strong></td><td>Widths in pixels, for example a 960px page.</td><td>Full control of the design. On small screens the user scrolls sideways; on large screens there is wasted space.</td></tr>
+<tr><td><strong>Liquid layout</strong></td><td>Widths in percentages, so columns stretch and shrink.</td><td>Fills any screen. Can look stretched or squashed at extremes.</td></tr>
+<tr><td><strong>Layout grid</strong></td><td>The page is split into columns (often 12). Elements span whole columns. CSS Grid or Flexbox can do this.</td><td>Tidy alignment and a consistent structure.</td></tr>
+<tr><td><strong>CSS framework</strong></td><td>A ready-made library of CSS (a grid and styled components), such as Bootstrap.</td><td>Faster development, consistent house style, tested on many browsers, responsive ready. Extra file size and less control.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain one reason for using a CSS framework" needs a linked explanation, for example faster development because the code is already written, consistency, cross-browser behaviour, or responsive ready. "Easier to make changes" and "good for beginners" are not credited. For a 9-mark "assess" question on fixed, liquid and responsive layouts: fixed gives control but causes scrolling and white space, liquid uses percentages but loses control, responsive uses breakpoints and suits an audience that mostly uses phones. Give a balanced, evidenced judgement.</p></div>
+
+<h3 class="sub-title">Responsive design techniques</h3>
+<p class="explanation"><strong>Responsive design</strong> makes one page adapt its layout to the screen. The techniques are:</p>
+<ol>
+<li>The viewport meta tag in the head: <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>. Without it phones show a zoomed-out desktop page.</li>
+<li>Flexible widths in percentages and relative units.</li>
+<li>Flexible images: <code>img { max-width: 100%; height: auto; }</code> or <code>width: 100%</code>.</li>
+<li><strong>Media queries</strong> that apply rules only above or below a <strong>breakpoint</strong>, such as 600px: <code>@media (min-width: 600px) { ... }</code>.</li>
+</ol>
+<p class="explanation">The usual method is "mobile first": write the small-screen CSS first, then add a media query for wider screens, where for example images float.</p>
+<div class="runner" data-lang="web" data-title="Responsive layout (resize the pane)"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;style&gt;
+body { font-family: Arial; font-size: 16px; margin: 0; }
+header, footer { background: #234; color: white; text-align: center; padding: 10px; }
+.pic { width: 100%; height: 80px; background: orange; }
+p { padding: 10px; }
+@media (min-width: 600px) {
+  body { font-size: 20px; }
+  .pic { float: left; width: 40%; margin: 10px; }
+  footer { clear: both; }
+}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header&gt;&lt;h1&gt;Responsive page&lt;/h1&gt;&lt;/header&gt;
+&lt;div class="pic"&gt;&lt;/div&gt;
+&lt;p&gt;Under 600px the picture is full width above this text. At 600px and above the picture floats left and the font is larger.&lt;/p&gt;
+&lt;footer&gt;Footer&lt;/footer&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+<div class="callout warn"><p>A media query changes the layout only when the screen width matches. Do not write separate pages for phones: one HTML file with one set of media queries is the aim.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which position value keeps an element in the same place in the window when the page scrolls?</p><div class="mcq-options"><button data-why="Relative moves from its normal place and scrolls with the page.">relative</button><button data-why="Absolute is placed inside a positioned ancestor and scrolls with it.">absolute</button><button data-why="Static is normal flow.">static</button><button data-correct>fixed</button></div><p class="mcq-why">Fixed is positioned against the viewport.</p></div>
+<div class="mcq"><p class="mcq-q">An absolutely positioned element is placed from:</p><div class="mcq-options"><button data-correct>The nearest positioned ancestor</button><button data-why="That describes relative positioning.">Its own normal position</button><button data-why="That describes fixed.">The window always</button><button data-why="Floats do not set the origin.">The nearest float</button></div><p class="mcq-why">If no ancestor is positioned, the page itself is used.</p></div>
+<div class="mcq"><p class="mcq-q">Which layout uses percentage widths so it stretches to fit the screen?</p><div class="mcq-options"><button data-why="Fixed layouts use pixels.">Fixed width</button><button data-correct>Liquid</button><button data-why="That is not a layout type.">Absolute grid</button><button data-why="Framework is a library, not a width method.">Framework</button></div><p class="mcq-why">Liquid layouts flex with the window.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>@media (min-width: 600px)</code> do?</p><div class="mcq-options"><button data-why="That would be max-width.">Applies rules only when the screen is under 600px</button><button data-why="Media queries do not set the width.">Makes every element 600px wide</button><button data-correct>Applies its rules when the screen is 600px wide or more</button><button data-why="Printing needs @media print.">Applies rules only when printing</button></div><p class="mcq-why">min-width means "at least this wide".</p></div>
+<div class="mcq"><p class="mcq-q">Two overlapping positioned boxes: which is in front?</p><div class="mcq-options"><button data-why="The lower z-index is behind.">The one with the lower z-index</button><button data-correct>The one with the higher z-index</button><button data-why="Margin does not set stacking order.">The one with the bigger margin</button><button data-why="Overlapping boxes still have an order.">Neither, it is random</button></div><p class="mcq-why">A higher z-index is nearer the viewer.</p></div>
+
+<h2 class="section-title" id="sp-8-4"><span class="spec-badge"><small>Spec</small>8.4</span>CSS animations</h2>
+
+<div class="callout spec"><ul>
+<li>Use CSS transitions and transforms to animate elements.</li>
+<li>Know the transition properties, the transform properties, 3D transforms and cubic-bezier timing.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>transition</strong> changes a property smoothly over a time instead of instantly.</li>
+<li>A <strong>transform</strong> moves, turns, resizes or skews an element without changing the layout around it.</li>
+<li>Transitions are triggered by a change, usually <code>:hover</code>. Put <code>transition</code> on the normal state.</li>
+<li>"Over 3 seconds" means the change takes 3 seconds, not that it starts after 3 seconds.</li>
+<li>3D transforms need <code>perspective</code> to look 3D.</li>
+</ul>
+
+<h3 class="sub-title">Transition properties</h3>
+<p class="explanation">A <strong>transition</strong> animates the change between two states of a property (for example when the mouse hovers).</p>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>transition-property</code></td><td>Which property changes (or <code>all</code>).</td><td><code>opacity</code></td></tr>
+<tr><td><code>transition-duration</code></td><td>How long the change takes.</td><td><code>3s</code>, <code>500ms</code></td></tr>
+<tr><td><code>transition-timing-function</code></td><td>The speed curve.</td><td><code>ease</code>, <code>linear</code>, <code>ease-in</code>, <code>ease-out</code>, <code>ease-in-out</code></td></tr>
+<tr><td><code>transition-delay</code></td><td>Wait before starting.</td><td><code>1s</code></td></tr>
+<tr><td><code>transition</code></td><td>Shorthand for all four.</td><td><code>all 3s ease 0s</code></td></tr>
+</tbody></table></div>
+<p class="explanation">Put the <code>transition</code> in the normal rule, so it also runs back when the mouse leaves. Put the new value in the <code>:hover</code> rule.</p>
+
+<h3 class="sub-title">Transform properties</h3>
+<p class="explanation"><code>transform</code> changes the shape or position of an element. You can list several functions in one value.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>rotate(90deg)</code></td><td>Turns clockwise (use <code>-90deg</code> for anti-clockwise).</td></tr>
+<tr><td><code>scale(1.5)</code>, <code>scaleX()</code>, <code>scaleY()</code></td><td>Makes the element bigger or smaller (1 is normal size).</td></tr>
+<tr><td><code>translate(20px, 10px)</code></td><td>Moves right and down (negative values move left and up).</td></tr>
+<tr><td><code>skew(20deg)</code></td><td>Slants the element.</td></tr>
+</tbody></table></div>
+<p class="explanation"><code>transform-origin</code> sets the point it turns around (the centre by default).</p>
+<div class="runner" data-lang="web" data-title="Transition and transform"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.box { width: 100px; height: 100px; margin: 40px; background: purple; color: white;
+       transition: all 3s ease; }
+.box:hover { transform: rotate(180deg); border-radius: 50%; background: orange; }
+img, .fade { width: 100px; height: 60px; background: teal; transition: opacity 1s; }
+.fade:hover { opacity: 0.5; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="box"&gt;Hover me&lt;/div&gt;
+&lt;div class="fade"&gt;Fades to 50%&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+<div class="callout ms"><p>For <code>img:hover { transition: 3s; transform: rotate(180deg) }</code>: on hover (1) the image rotates 180 degrees (1) over 3 seconds (1). Do not write "after 3 seconds". For "a heading rotated 90 degrees anti-clockwise" write <code>transform: rotate(-90deg)</code> and a purple colour. For "square becomes a circle over one second" use <code>border-radius</code> of at least 50% on hover and <code>transition</code> of 1s. For "images fade to 50%" use <code>img:hover { opacity: 0.5 }</code>.</p></div>
+
+<h3 class="sub-title">3D transforms</h3>
+<p class="explanation">3D transforms turn an element around the X axis (left to right), Y axis (up and down) or Z axis (towards the viewer). <code>rotateX()</code>, <code>rotateY()</code>, <code>rotateZ()</code> and <code>rotate3d()</code> do this, and <code>translateZ()</code>, <code>scale3d()</code> work in 3D too. <code>rotateZ(90deg)</code> looks like a flat 2D turn. For depth, add <code>perspective</code> to the parent (for example <code>perspective: 400px</code>); a smaller number gives a stronger effect. <code>transform-style: preserve-3d</code> keeps children in 3D, and <code>backface-visibility: hidden</code> hides the back of a turned element.</p>
+<div class="runner" data-lang="web" data-title="3D rotate"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.scene { perspective: 400px; width: 150px; margin: 40px; }
+.card { height: 100px; background: crimson; color: white; transition: transform 2s; }
+.card:hover { transform: rotateY(60deg) rotateX(20deg); }
+.flat { width: 100px; height: 60px; background: navy; transform: rotateZ(90deg); margin: 60px; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="scene"&gt;&lt;div class="card"&gt;Hover: 3D turn&lt;/div&gt;&lt;/div&gt;
+&lt;div class="flat"&gt;rotateZ(90deg)&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">Cubic-bezier timing</h3>
+<p class="explanation"><code>cubic-bezier(x1, y1, x2, y2)</code> defines your own speed curve for a transition. The curve starts at (0,0) and ends at (1,1). The four numbers are the two control points that bend it. x values must be between 0 and 1. y values can go outside, giving an overshoot or bounce.</p>
+<ul>
+<li><code>linear</code> is <code>cubic-bezier(0, 0, 1, 1)</code>: constant speed.</li>
+<li><code>ease</code> (the default) is <code>cubic-bezier(0.25, 0.1, 0.25, 1)</code>: fast then slow.</li>
+<li><code>ease-in</code> is <code>cubic-bezier(0.42, 0, 1, 1)</code>: slow start.</li>
+<li><code>ease-out</code> is <code>cubic-bezier(0, 0, 0.58, 1)</code>: slow end.</li>
+<li><code>cubic-bezier(0.5, 1.8, 0.5, 0.8)</code> overshoots then settles.</li>
+</ul>
+<div class="runner" data-lang="web" data-title="Timing functions"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;style&gt;
+.track { width: 300px; margin: 6px 0; background: #ddd; }
+.dot { width: 30px; height: 20px; background: green; transition: transform 2s; }
+.track:hover .dot { transform: translateX(270px); }
+.l { transition-timing-function: linear; }
+.e { transition-timing-function: ease-in; }
+.c { transition-timing-function: cubic-bezier(0.5, 1.8, 0.5, 0.8); }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p&gt;Hover each track.&lt;/p&gt;
+&lt;div class="track"&gt;&lt;div class="dot l"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="track"&gt;&lt;div class="dot e"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="track"&gt;&lt;div class="dot c"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></div>
+<div class="callout tip"><p>Past papers also show a Z-axis question: a class sets the rectangle's properties, and a second class applies <code>transform: rotateZ(90deg)</code>. When answering with line numbers, say which lines set the shape and which line applies the transform.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which property sets how long a transition takes?</p><div class="mcq-options"><button data-why="Delay is a wait before it starts.">transition-delay</button><button data-correct>transition-duration</button><button data-why="That sets the speed curve.">transition-timing-function</button><button data-why="That chooses what changes.">transition-property</button></div><p class="mcq-why">Duration is the time the change takes, such as 3s.</p></div>
+<div class="mcq"><p class="mcq-q">Which value turns an element 90 degrees anti-clockwise?</p><div class="mcq-options"><button data-why="Positive turns clockwise.">rotate(90deg)</button><button data-correct>rotate(-90deg)</button><button data-why="Scale changes size.">scale(90)</button><button data-why="Translate moves, not turns.">translate(-90px)</button></div><p class="mcq-why">A negative angle turns anti-clockwise.</p></div>
+<div class="mcq"><p class="mcq-q"><code>img { transition: 3s } img:hover { transform: rotate(180deg) }</code>. When the mouse is over the image, it:</p><div class="mcq-options"><button data-why="The transition does not delay the start.">Waits 3 seconds, then rotates</button><button data-why="The rotation is 180 degrees.">Rotates 90 degrees</button><button data-correct>Rotates 180 degrees over 3 seconds</button><button data-why="Without hover nothing changes.">Rotates forever</button></div><p class="mcq-why">The 3s is the duration of the change.</p></div>
+<div class="mcq"><p class="mcq-q">What makes a 3D transform look three-dimensional?</p><div class="mcq-options"><button data-why="Opacity has no depth effect.">opacity</button><button data-why="Margins do not add depth.">margin</button><button data-why="Border only draws a line.">border</button><button data-correct>perspective</button></div><p class="mcq-why">Perspective sets the distance to the viewer, giving depth.</p></div>
+</div>
+</main>
+</body>
+</html>

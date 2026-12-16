@@ -1,0 +1,84 @@
+<h2 class="section-title" id="sp-19-3"><span class="spec-badge"><small>Spec</small>19.3</span>Testing the solution</h2>
+
+<div class="callout spec"><ul>
+<li>Know why a solution must be tested: it must work as intended and be fit for purpose.</li>
+<li>Know why testing happens during development, with the intended users.</li>
+<li>Design and carry out tests for menus, validation and outputs.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Testing checks that the solution works as intended and is fit for purpose.</li>
+<li>Test as you build, not only at the end, so faults are found early and are cheaper to fix.</li>
+<li>Involve the intended users: they find problems the developer misses.</li>
+<li>A test plan lists the test, the data, the expected result, the actual result and any action.</li>
+<li>Test with normal, boundary and invalid (erroneous) data.</li>
+</ul>
+
+<h3 class="sub-title">The need to test</h3>
+<p>A database solution may look finished but still give wrong results. <strong>Testing</strong> compares what the solution actually does with what it should do.</p>
+<ul>
+<li><strong>Works as intended</strong>: buttons, queries, calculations and reports give the right result.</li>
+<li><strong>Fit for purpose</strong>: it meets the user's requirements and solves the real problem, and is usable.</li>
+<li>It finds faults before the data is trusted, so wrong decisions and lost or corrupt records are avoided.</li>
+</ul>
+
+<h3 class="sub-title">Test during development, with users</h3>
+<ul>
+<li>Test each part as it is built (a table, a query, a form, a macro). A fault is easy to locate because only one thing has changed.</li>
+<li>Early faults are cheaper to correct than faults found after everything is linked.</li>
+<li><strong>Intended users</strong> try the forms and menus on real tasks. They show if the layout is confusing, the wording is unclear or a needed feature is missing.</li>
+<li>Their feedback is used to improve the solution before it is finished.</li>
+</ul>
+<div class="callout tip"><p>If a question asks why users should be involved, say that they know the real task, so they find usability faults and missing requirements that the developer cannot see.</p></div>
+
+<h3 class="sub-title">Design and carry out tests</h3>
+<p>Write a <strong>test plan</strong> before you test. Each row is one test.</p>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Test data</th><th>Expected result</th><th>Actual result</th><th>Action</th></tr></thead><tbody>
+<tr><td>Menu: Reports button</td><td>Click the button</td><td>Sales report opens</td><td>Opened</td><td>None</td></tr>
+<tr><td>Presence check on Name</td><td>Leave Name empty, click Save</td><td>Error message; record not saved</td><td>Saved with no name</td><td>Fix macro</td></tr>
+<tr><td>Range check on Rating (1 to 5)</td><td>6</td><td>Rejected with message</td><td>Rejected</td><td>None</td></tr>
+<tr><td>Output: total income</td><td>Known test records</td><td>Total = 240.00</td><td>240.00</td><td>None</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Menus work correctly</h3>
+<ul>
+<li>Press every button and check that it opens the right form or report.</li>
+<li>Check that Close, Back and Exit return to the right place.</li>
+<li>Check that no button is dead or opens the wrong object.</li>
+</ul>
+
+<h3 class="sub-title">Validation prevents unacceptable data</h3>
+<p><strong>Validation</strong> checks that data is reasonable. It does not prove the data is correct. Test each check with three kinds of data:</p>
+<div class="table-wrap"><table><thead><tr><th>Data type</th><th>Meaning</th><th>Example for a rating from 1 to 5</th></tr></thead><tbody>
+<tr><td><strong>Normal</strong></td><td>Valid, expected data. Accepted.</td><td>3</td></tr>
+<tr><td><strong>Boundary</strong> (extreme)</td><td>The limits, just inside and just outside. Check the edge is handled correctly.</td><td>1 and 5 accepted; 0 and 6 rejected</td></tr>
+<tr><td><strong>Invalid</strong> (erroneous)</td><td>The wrong type or kind. Rejected with a message.</td><td>"abc", blank, -2</td></tr>
+</tbody></table></div>
+<p>Common checks to test: presence, range, length, type, format (input mask), lookup (dropdown list) and a unique key.</p>
+<div class="runner" data-lang="sql" data-title="A validation rule rejecting bad data"><pre class="runner-setup">CREATE TABLE review (id INTEGER PRIMARY KEY, last_name TEXT NOT NULL,
+  rating INTEGER CHECK (rating BETWEEN 1 AND 5));
+INSERT INTO review VALUES (1,'Hall',5);</pre><pre>-- Try each line on its own. Rows 2 and 3 should work; row 4 should fail.
+INSERT INTO review VALUES (2,'Reid',1);
+INSERT INTO review VALUES (3,'Ong',3);
+INSERT INTO review VALUES (4,'Bell',6);</pre></div>
+
+<h3 class="sub-title">Outputs are complete, accurate and in the required format</h3>
+<ul>
+<li><strong>Complete</strong>: every record that should appear does, and no needed field is missing or cut off. Compare the record count with the table.</li>
+<li><strong>Accurate</strong>: totals, counts and calculated fields match a hand calculation from a small set of test records.</li>
+<li><strong>Required format</strong>: titles, currency, dates, sorting, grouping, alignment and file type (for example pdf) are as the user asked.</li>
+</ul>
+<div class="callout warn"><p>"It works" is not a test result. Always state the test data and the exact expected result in advance, then record what actually happened. If the actual result differs, record the action taken and retest.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Why test a database as it is developed, not only at the end?</p><div class="mcq-options"><button data-why="Testing never removes the need to finish the work.">So the project is finished sooner without checking</button><button data-correct>Faults are found early, when they are easier and cheaper to fix</button><button data-why="Users are involved to help, not to replace the developer.">So the users can build it</button><button data-why="Testing does not change the data type.">So fields can change type</button></div><p class="mcq-why">A fault in one new part is easy to find. After everything is linked it is harder.</p></div>
+<div class="mcq"><p class="mcq-q">A field accepts ratings 1 to 5. Which value is boundary data?</p><div class="mcq-options"><button data-why="3 is normal data.">3</button><button data-why="Text is invalid data.">"five"</button><button data-correct>5 (and 6)</button><button data-why="That is invalid but not on the boundary.">-20</button></div><p class="mcq-why">Boundary tests use values at and just beyond the limits: 1, 5, 0 and 6.</p></div>
+<div class="mcq"><p class="mcq-q">What does a test plan record besides the test and the test data?</p><div class="mcq-options"><button data-why="The cost is not part of a test plan.">The cost of the software</button><button data-correct>The expected result and the actual result</button><button data-why="Colour choices are design, not testing.">The colours used</button><button data-why="The user's password must not be recorded.">The user's password</button></div><p class="mcq-why">Comparing expected with actual shows if the test passed.</p></div>
+<div class="mcq"><p class="mcq-q">A report total should be checked by:</p><div class="mcq-options"><button data-why="Looking only at appearance does not check accuracy.">Checking it looks neat</button><button data-why="Printing proves nothing about accuracy.">Printing it twice</button><button data-correct>Comparing it with a total calculated by hand from known test data</button><button data-why="Hiding the total does not test it.">Removing the total</button></div><p class="mcq-why">An accurate output matches a hand calculation from the same data.</p></div>
+
+<!-- coverage: "need to test: works as intended and fit for purpose" -> The need to test (h3) -->
+<!-- coverage: "importance of testing during development, with intended users" -> Test during development, with users (h3) -->
+<!-- coverage: "design and carry out tests" -> Design and carry out tests (h3) -->
+<!-- coverage: "menus work correctly" -> Menus work correctly (h3) -->
+<!-- coverage: "validation checks prevent unacceptable data" -> Validation prevents unacceptable data (h3) -->
+<!-- coverage: "outputs complete, accurate, required format" -> Outputs are complete, accurate and in the required format (h3) -->

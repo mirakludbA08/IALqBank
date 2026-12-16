@@ -14,7 +14,7 @@ import subprocess
 SITE = 'https://ialprep.com/'
 SUBJECTS = ['physics', 'chemistry', 'biology', 'maths']
 # Subjects with a question bank and past papers only: no study report, unit pages or notes.
-BANK_ONLY = ['it', 'cs']
+BANK_ONLY = ['it', 'it-edexcel', 'cs']
 
 
 def changed(path):
@@ -49,7 +49,8 @@ for page, priority in (('questions.html', '0.9'), ('papers.html', '0.7'), ('repo
         entries.append((url(page, '?s=' + s), max(dates) if dates else None, priority))
 # The code lab (lab.html), one address for each subject that has one.
 for s in BANK_ONLY:
-    entries.append((url('lab.html', '?s=' + s), changed('lab.html'), '0.7'))
+    if s != 'it-edexcel':   # both IT boards share the IT lab (lab.html?s=it)
+        entries.append((url('lab.html', '?s=' + s), changed('lab.html'), '0.7'))
 # The subject and unit pages (tools/build-unit-pages.py), written from the question bank and papers data.
 for s in SUBJECTS:
     for page in sorted(glob.glob(s + '/*.html')):

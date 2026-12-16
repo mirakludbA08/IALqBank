@@ -390,6 +390,11 @@ window.IALQB_SITE = {
     label: 'IT',
     code: '9626',
     board: 'Cambridge',
+    // IT is taught to two boards' specifications, kept as two subjects: this one and 'it-edexcel'
+    // below. They share one place on the menu and one card on the home page, with a switch between
+    // them (js/nav.js, js/landing.js); boardName is what the switch calls each.
+    family: 'it',
+    boardName: 'Cambridge 9626',
     report: 'reports/IT%20-%20Exam%20Study%20Report.md',
     unitPages: false,
     // notes:it:start (written by tools/notes/build-cs-it-notes.py)
@@ -448,6 +453,75 @@ window.IALQB_SITE = {
         ['2', 'Practical, topics 8 to 11', 'AS'],
         ['3', 'Advanced Theory, topics 12 to 16', 'A2'],
         ['4', 'Advanced Practical, topics 17 to 21', 'A2']
+      ] }
+    ]
+  },
+
+  // Edexcel IT: Pearson Edexcel International A Level Information Technology (Units 1 to 4, WIT11 to
+  // WIT14), the site's IT before Cambridge 9626 joined it. It has a question bank, past papers, notes
+  // (notes/it-edexcel/), a study report and planner data, but no unit pages. Its questions, papers and
+  // notes PDFs are in the extra bank. On the menu it is the second board of IT, not a subject of its own.
+  'it-edexcel': {
+    label: 'Edexcel IT',
+    short: 'IT',
+    code: 'WIT11',
+    family: 'it',
+    boardName: 'Edexcel IAL',
+    report: 'reports/Edexcel%20IT%20-%20Exam%20Study%20Report.md',
+    unitPages: false,
+    // notes:it-edexcel:start (written by tools/notes/build-cs-it-notes.py)
+    notesHome: 'notes/it-edexcel/index.html',
+    notesDir: 'notes/it-edexcel/',
+    lab: true,
+    notes: [
+      {
+        level: "AS", unit: "Unit 1", code: "WIT11", name: "IT systems, networks and data",
+        pages: [
+          ["01-hardware-and-software.html", "Hardware and software", "devices, technologies, file sizes, operating systems, licences, updates"],
+          ["02-networks.html", "Networks", "network models, protocols, media, components, addressing, security"],
+          ["03-the-online-environment.html", "The online environment", "internet, web, scripting, digital footprint, communities, cloud"],
+          ["04-it-systems.html", "IT systems", "system design, dataflow diagrams, flowcharts, devices, storage"],
+          ["05-data-and-databases.html", "Data and databases", "data, information, relational databases, keys, ER diagrams, SQL"],
+          ["06-wider-issues.html", "Wider issues", "environment, law, ethics, smart cities, location awareness"]
+        ]
+      },
+      {
+        level: "AS", unit: "Unit 2", code: "WIT12", name: "Web development (HTML, CSS, JavaScript)",
+        pages: [
+          ["07-understanding-the-functionality-of-html.html", "Understanding the functionality of HTML", "HTML structure, text, lists, links, images, tables, forms, media"],
+          ["08-understanding-the-functionality-of-css.html", "Understanding the functionality of CSS", "CSS selectors, box model, colours, positioning, responsive design, animations"],
+          ["09-understanding-the-functions-of-javascript.html", "Understanding the functions of JavaScript", "DOM, regular expressions, events, programming, modal boxes, debugging"],
+          ["10-designing-web-pages.html", "Designing web pages", "wireframes, fonts, layout, accessibility, menus, testing"],
+          ["11-the-semantic-web.html", "The semantic web", "semantic HTML, SEO, text meaning, figure, WAI-ARIA"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit 3", code: "WIT13", name: "Data, enabling and emerging technologies",
+        pages: [
+          ["12-manipulating-data.html", "Manipulating data", "data integrity, validation, normalisation, relational databases, Big Data"],
+          ["13-enabling-technologies.html", "Enabling technologies", "virtualisation, distributed systems, HCI, cloud, encryption"],
+          ["14-using-it-systems-in-organisations.html", "Using IT systems in organisations", "TP, CRM, MIS, ITS, expert systems, changeover, maintenance, disaster recovery"],
+          ["15-systems-development.html", "Systems development", "project management, SMART, critical path, waterfall, agile, flow diagrams"],
+          ["16-emerging-technologies.html", "Emerging technologies", "machine learning, VR, AR, Internet of Things"]
+        ]
+      },
+      {
+        level: "A2", unit: "Unit 4", code: "WIT14", name: "Relational database development",
+        pages: [
+          ["17-use-of-features-of-database-solutions.html", "Use of features of database solutions", "database applications, user needs, user experience, evaluating designs"],
+          ["18-relational-database-concepts.html", "Relational database concepts", "tables, data types, keys, relationships, validation, data entry"],
+          ["19-database-solutions.html", "Database solutions", "Tables, queries, reports, forms, macros, testing, evaluation"]
+        ]
+      }
+    ],
+    // notes:it-edexcel:end
+    paperYears: '2019 to 2026',   // the sessions on the past papers page
+    bank: [
+      { name: 'Question bank', units: [
+        ['1', 'IT systems, networks and data', 'AS'],
+        ['2', 'Web development (HTML, CSS, JavaScript)', 'AS'],
+        ['3', 'Data, enabling and emerging technologies', 'A2'],
+        ['4', 'Relational database development', 'A2']
       ] }
     ]
   },

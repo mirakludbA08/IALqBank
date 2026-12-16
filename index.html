@@ -18,19 +18,21 @@
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "IAL Prep", "alternateName": ["ialprep.com", "IAL Prep Edexcel"], "url": "https://ialprep.com/"}</script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/control.css?v=20261216-cs2">
+    <link rel="stylesheet" href="css/control.css?v=20261216-ui1">
     <link rel="stylesheet" href="css/styles.css?v=20261205-w1">
-    <link rel="stylesheet" href="css/bank.css?v=20261216-cs2">
-    <link rel="stylesheet" href="css/nav.css?v=20261216-it1">
-    <link rel="stylesheet" href="css/units.css?v=20261116-r1">
+    <link rel="stylesheet" href="css/bank.css?v=20261216-ui1">
+    <link rel="stylesheet" href="css/nav.css?v=20261216-ui1">
+    <link rel="stylesheet" href="css/units.css?v=20261216-ui1">
     <link rel="stylesheet" href="css/planner.css?v=20261120-c1">
-    <script src="js/theme.js?v=20261205-og1"></script>
+    <script src="js/theme.js?v=20261216-ui1"></script>
+    <!-- The IT board last chosen, set before the page is drawn so the IT card opens at it (css/bank.css). -->
+    <script>try { if (localStorage.getItem('ialqb_board_it') === 'it-edexcel') document.documentElement.dataset.itBoard = 'it-edexcel'; } catch (e) { /* storage blocked */ }</script>
     <script src="js/motion.js?v=20261114-d5"></script>
-    <script src="js/sitemap.js?v=20261216-it1" defer></script>
-    <script src="js/nav.js?v=20261216-cs2" defer></script>
-    <script src="js/control.js?v=20261216-it1" defer></script>
-    <script src="js/landing.js?v=20261216-cs2" defer></script>
-    <script src="js/plan.js?v=20261216-pl1" defer></script>
+    <script src="js/sitemap.js?v=20261216-ite1" defer></script>
+    <script src="js/nav.js?v=20261216-ui1" defer></script>
+    <script src="js/control.js?v=20261216-ite1" defer></script>
+    <script src="js/landing.js?v=20261216-ui1" defer></script>
+    <script src="js/plan.js?v=20261216-ite1" defer></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6344085376029811" crossorigin="anonymous"></script>
 </head>
 <body class="bank landing">
@@ -95,13 +97,24 @@
                     <p class="sc-more"><a href="papers?s=maths" aria-label="Maths past papers">Papers</a><a href="report?s=maths" aria-label="Maths study report">Report</a><a href="maths/" aria-label="Maths units">Units</a></p>
                 </div>
             </article>
-            <article class="subject-card ctl-panel ctl-in" data-subject="it">
+            <!-- IT, taught to two boards: Cambridge 9626 (it) and Edexcel (it-edexcel). A switch picks
+                 which one the card shows (js/landing.js); the choice is kept in ialqb_board_it. -->
+            <article class="subject-card ctl-panel ctl-in has-boards" data-subject="it">
                 <span class="ctl-frame" aria-hidden="true"></span>
-                <header><h2><a href="notes/it/">IT</a></h2><p class="sc-facts"><span>Cambridge 9626</span><span>Papers 1 to 4</span></p></header>
-                <div class="subject-progress" data-progress="it" hidden></div>
-                <div class="subject-links">
+                <header>
+                    <div class="sc-head"><h2><a href="notes/it/" data-board-href="notes/it/|notes/it-edexcel/">IT</a></h2><div class="sc-boards" role="group" aria-label="IT: exam board"><button type="button" class="sc-board-pick" data-pick="it" aria-pressed="true">Cambridge</button><button type="button" class="sc-board-pick" data-pick="it-edexcel" aria-pressed="false">Edexcel</button></div></div>
+                    <p class="sc-facts" data-board="it"><span>Cambridge 9626</span><span>Papers 1 to 4</span></p>
+                    <p class="sc-facts" data-board="it-edexcel"><span>Edexcel IAL, Units 1 to 4</span><span>WIT11 to WIT14</span></p>
+                </header>
+                <div class="subject-progress" data-progress="it" data-board="it" hidden></div>
+                <div class="subject-progress" data-progress="it-edexcel" data-board="it-edexcel" hidden></div>
+                <div class="subject-links" data-board="it">
                     <a class="ctl-btn ctl-btn-solid primary" href="questions?s=it"><span>Question bank</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5m0 0-5-5m5 5-5 5"/></svg></a>
-                    <p class="sc-more"><a href="notes/it/" aria-label="IT notes">Notes</a><a href="papers?s=it" aria-label="IT past papers">Papers</a><a href="report?s=it" aria-label="IT study report">Report</a><a href="lab?s=it" aria-label="IT code lab">Code lab</a></p>
+                    <p class="sc-more"><a href="notes/it/" aria-label="Cambridge IT notes">Notes</a><a href="papers?s=it" aria-label="Cambridge IT past papers">Papers</a><a href="report?s=it" aria-label="Cambridge IT study report">Report</a><a href="lab?s=it" aria-label="IT code lab">Code lab</a></p>
+                </div>
+                <div class="subject-links" data-board="it-edexcel">
+                    <a class="ctl-btn ctl-btn-solid primary" href="questions?s=it-edexcel"><span>Question bank</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5m0 0-5-5m5 5-5 5"/></svg></a>
+                    <p class="sc-more"><a href="notes/it-edexcel/" aria-label="Edexcel IT notes">Notes</a><a href="papers?s=it-edexcel" aria-label="Edexcel IT past papers">Papers</a><a href="report?s=it-edexcel" aria-label="Edexcel IT study report">Report</a><a href="lab?s=it-edexcel" aria-label="IT code lab">Code lab</a></p>
                 </div>
             </article>
             <article class="subject-card ctl-panel ctl-in" data-subject="cs">
@@ -172,12 +185,21 @@
                     </ul>
                 </div>
                 <div class="lu-col" data-subject="it">
-                    <h3><a href="notes/it/">IT</a></h3>
+                    <h3><a href="notes/it/">Cambridge IT</a></h3>
                     <ul>
                         <li><a href="questions?s=it&amp;unit=1"><span class="up-code">9626/1</span> <span class="lu-name">Paper 1: Theory, topics 1 to 7</span></a></li>
                         <li><a href="questions?s=it&amp;unit=2"><span class="up-code">9626/2</span> <span class="lu-name">Paper 2: Practical, topics 8 to 11</span></a></li>
                         <li><a href="questions?s=it&amp;unit=3"><span class="up-code">9626/3</span> <span class="lu-name">Paper 3: Advanced Theory, topics 12 to 16</span></a></li>
                         <li><a href="questions?s=it&amp;unit=4"><span class="up-code">9626/4</span> <span class="lu-name">Paper 4: Advanced Practical, topics 17 to 21</span></a></li>
+                    </ul>
+                </div>
+                <div class="lu-col" data-subject="it-edexcel">
+                    <h3><a href="notes/it-edexcel/">Edexcel IT</a></h3>
+                    <ul>
+                        <li><a href="questions?s=it-edexcel&amp;unit=1"><span class="up-code">WIT11</span> <span class="lu-name">Unit 1: IT systems, networks and data</span></a></li>
+                        <li><a href="questions?s=it-edexcel&amp;unit=2"><span class="up-code">WIT12</span> <span class="lu-name">Unit 2: Web development (HTML, CSS, JavaScript)</span></a></li>
+                        <li><a href="questions?s=it-edexcel&amp;unit=3"><span class="up-code">WIT13</span> <span class="lu-name">Unit 3: Data, enabling and emerging technologies</span></a></li>
+                        <li><a href="questions?s=it-edexcel&amp;unit=4"><span class="up-code">WIT14</span> <span class="lu-name">Unit 4: Relational database development</span></a></li>
                     </ul>
                 </div>
                 <div class="lu-col" data-subject="cs">

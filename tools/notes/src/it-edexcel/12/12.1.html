@@ -1,0 +1,128 @@
+<h2 class="section-title" id="sp-12-1"><span class="spec-badge"><small>Spec</small>12.1</span>Data integrity</h2>
+
+<div class="callout spec"><ul>
+<li>Why data integrity matters and how it is kept (data governance).</li>
+<li>What a data dictionary is, what it contains and what it is used for; how to read and write one.</li>
+<li>What validation is and why it is needed.</li>
+<li>How to read and design validation rules: presence, range, lookup, list, length, format and check digit.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Data integrity</strong> means data is accurate, complete, consistent and reliable.</li>
+<li>Data governance keeps integrity using policies, access rights, backups, audit trails and normalisation.</li>
+<li>A data dictionary describes every field: name, data type, size, key, validation and more.</li>
+<li>Validation checks data is reasonable. It does not prove data is true.</li>
+<li>Seven validation types: presence, range, lookup, list, length, format, check digit.</li>
+</ul>
+
+<h3 class="sub-title">Data integrity and why it matters</h3>
+<p class="explanation"><strong>Data integrity</strong> is the accuracy, completeness, consistency and reliability of data over its whole life. Decisions, reports and services all rely on it. Poor integrity can mean wrong bills, wrong medical records, lost customers, fines and bad business decisions.</p>
+<p class="explanation">Causes of weak integrity (besides users typing false or inaccurate data):</p>
+<ul>
+<li>Human transcription errors, such as typing 1956 instead of 1965.</li>
+<li>Malware, hacking, or a lack of access rights letting people change data.</li>
+<li>Processing or program errors, or a lack of validation.</li>
+<li>Undetected errors during transmission.</li>
+<li>Hardware failure, such as a disk fault.</li>
+</ul>
+<div class="callout ms"><p>"Give two causes of weak data integrity other than false or inaccurate data" gets 1 mark each for: transcription errors, malware or hacking or poor access rights, program errors or no validation, transmission errors, hardware failure.</p></div>
+
+<h3 class="sub-title">Maintaining integrity: data governance</h3>
+<p class="explanation"><strong>Data governance</strong> is the set of rules, roles and processes an organisation uses to keep its data accurate, secure and properly used. Methods include:</p>
+<ul>
+<li><strong>Validation</strong> on input (see below).</li>
+<li><strong>Removing redundancy</strong> by normalising the database, so each fact is stored once.</li>
+<li><strong>Access controls</strong> and <strong>least privilege</strong>: each user gets only the rights they need.</li>
+<li><strong>Audit trails</strong>: a record of who changed what and when.</li>
+<li><strong>Backups</strong> and an <strong>archive</strong>. An archive holds old data for the long term, often offline or in the cloud, in a different location, compressed, on slow media that is slow to restore.</li>
+<li><strong>User policies</strong>: staff rights and responsibilities, acceptable use, no password sharing, penalties for breaking the rules.</li>
+<li><strong>Password rules</strong>: a mix of digits, upper case and lower case, and a minimum length such as 8.</li>
+</ul>
+<div class="callout ms"><p>Past marks went for: normalise or remove redundancy, access controls, audit trails, backups, least privilege; archive stored offline or in the cloud at a different location; password rules with a mix of characters and minimum length 8.</p></div>
+
+<h3 class="sub-title">The data dictionary</h3>
+<p class="explanation">A <strong>data dictionary</strong> is a document that describes the structure of a database: every table and every field in it. It holds data about data (metadata).</p>
+<p class="explanation"><strong>Features</strong> (what it holds about each field): field name, data type, size or length, whether the field is required, validation rule or format, key status (primary or foreign), an example value, a description and sometimes an alias.</p>
+<p class="explanation"><strong>Functions</strong> (what it is for):</p>
+<ul>
+<li>It gives developers and users one agreed description of the data.</li>
+<li>It helps keep data consistent, because every field has a defined type and rule.</li>
+<li>It supports design and maintenance, so new staff can understand the database.</li>
+<li>It documents the validation rules that protect integrity.</li>
+</ul>
+<div class="callout ms"><p>"Give two items a data dictionary holds about each field": name, data type, size, required, validation rule, key status, example, description, alias (1 mark each).</p></div>
+
+<h3 class="sub-title">Interpreting and constructing a data dictionary</h3>
+<p class="explanation">To construct one, look at sample data or a form and decide for each field:</p>
+<ol>
+<li>A clear field name. Name the table too.</li>
+<li>The data type: text (string), integer, decimal or currency, date, Boolean.</li>
+<li>The size. Text needs a sensible maximum length. A date is usually 10 characters (dd/mm/yyyy).</li>
+<li>Whether it is the primary key, a foreign key or neither.</li>
+<li>Whether it is required, and any validation or format.</li>
+</ol>
+<div class="callout warn"><p>Numbers you never calculate with, such as phone numbers, must be text. An integer would drop a leading zero. Money should be decimal or currency, not integer. IDs that are counted up automatically are integers.</p></div>
+
+<div class="derive" data-title="Data dictionary for an Employee table">
+<div class="step"><p>Build a data dictionary for Employee with these fields: ID (allocated automatically, 1, 2, 3...), last name, phone (11 digits, starting 07), date of birth, drives (yes or no).</p></div>
+<div class="step"><p>ID: integer, size not needed, primary key, required.</p></div>
+<div class="step"><p>Last name: text, size 15 or more, required.</p></div>
+<div class="step"><p>Phone: text (so the leading 0 is kept), size 11, format check.</p></div>
+<div class="step"><p>Date of birth: date, size 10, format dd/mm/yyyy. Drives: Boolean.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Size</th><th>Key</th><th>Required</th><th>Validation</th></tr></thead><tbody>
+<tr><td>empID</td><td>Integer</td><td>-</td><td>Primary</td><td>Yes</td><td>Unique</td></tr>
+<tr><td>lastName</td><td>Text</td><td>15</td><td>-</td><td>Yes</td><td>Presence, length</td></tr>
+<tr><td>phone</td><td>Text</td><td>11</td><td>-</td><td>Yes</td><td>Format</td></tr>
+<tr><td>dob</td><td>Date</td><td>10</td><td>-</td><td>Yes</td><td>Format, range</td></tr>
+<tr><td>drives</td><td>Boolean</td><td>-</td><td>-</td><td>Yes</td><td>-</td></tr>
+</tbody></table></div>
+<p class="why">Marks go for suitable types, a primary key, sensible sizes and format validation.</p></div>
+</div>
+
+<div class="callout ms"><p>In data dictionary questions each mark is for one sensible choice: an appropriate type, a primary key shown, sensible text sizes, date format, email or other format validation, and a sensible table name.</p></div>
+
+<h3 class="sub-title">Data validation: concept and need</h3>
+<p class="explanation"><strong>Validation</strong> is an automatic check that data entered is reasonable and allowed. It is done by the software as data is input. Its need: it stops many errors before they enter the system, protects integrity, saves time fixing mistakes and stops programs failing on bad data.</p>
+<div class="callout warn"><p>Validation does not check that data is correct. A date of birth of 05/03/2008 passes validation even if the real date was 03/05/2008. Data can be <strong>valid but inaccurate</strong>: valid means it fits the rules and is plausible; accurate means it is true. Checking accuracy needs verification, such as double entry or proofreading.</p></div>
+
+<h3 class="sub-title">Validation rules</h3>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Presence</strong></td><td>Data must be entered; the field cannot be blank.</td><td>Equipment name, password</td></tr>
+<tr><td><strong>Range</strong></td><td>Number or date must lie between a minimum and a maximum.</td><td>Rental hours 1 to 12; age 0 to 120</td></tr>
+<tr><td><strong>Lookup</strong></td><td>Value must match one found in another table or stored list, often chosen from a drop-down.</td><td>Programme code checked against a Programme table</td></tr>
+<tr><td><strong>List</strong></td><td>Value must be one of a short fixed set of allowed values.</td><td>Size is S, M or L</td></tr>
+<tr><td><strong>Length</strong></td><td>Number of characters must be exact, or within a minimum and maximum.</td><td>Name 1 to 25 characters; phone 11 digits</td></tr>
+<tr><td><strong>Format</strong></td><td>Data must follow a set pattern of letters, digits and symbols.</td><td>Postcode; email with @; date dd/mm/yyyy; LLNNNNNNN</td></tr>
+<tr><td><strong>Check digit</strong></td><td>An extra digit, worked out from the other digits by a formula, is recalculated on entry and must match.</td><td>Credit card number; ISBN; barcode</td></tr>
+</tbody></table></div>
+<p class="explanation">Lookup and list are close. Use <em>list</em> for a small fixed set written into the rule; use <em>lookup</em> when the allowed values are held in a table that can change.</p>
+
+<div class="derive" data-title="Check digit worked example (modulus 11)">
+<div class="step"><p>An ID has digits 4 3 7 and a check digit. Weights are 4, 3, 2. Find the check digit.</p></div>
+<div class="step"><p>Multiply each digit by its weight: 4 x 4 = 16, 3 x 3 = 9, 7 x 2 = 14.</p></div>
+<div class="step"><p>Add: 16 + 9 + 14 = 39. Divide by 11: 39 = 3 x 11 + 6, so the remainder is 6.</p></div>
+<div class="step"><p>Check digit = 11 - 6 = 5. The full code is 4375.</p><p class="why">On entry the computer repeats the sum. If the answer differs from the last digit, the code has been mistyped.</p></div>
+</div>
+<p class="explanation">A check digit catches common mistakes such as a wrong digit or two swapped digits. It does not prove the number belongs to a real person or item.</p>
+
+<div class="derive" data-title="Choosing the validation for a form">
+<div class="step"><p>Name the validation for each field: Surname (up to 25 characters), Password (must be entered), Subject (from a set of options), Credit card number, Postcode.</p></div>
+<div class="step"><p>Surname: length check (0 &lt; length &lt;= 25). Password: presence check.</p></div>
+<div class="step"><p>Subject: list or lookup check. Credit card: check digit. Postcode: format check.</p></div>
+</div>
+<div class="callout tip"><p>Always say what the rule is, not only its name: "range check, hours between 1 and 12". Choose the check that fits the data. Do not say "validation" on its own.</p></div>
+
+<div class="callout example"><p>A shop form asks for quantity. A range check stops 0 or 5000. A presence check stops a blank. Neither stops the user typing 7 when they meant 17. That is accuracy, not validity.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A date of birth of 31/02/2000 is rejected. Which check is the most likely cause?</p><div class="mcq-options"><button data-why="Presence only checks that something was typed.">Presence check</button><button data-correct>Format or range check on the date</button><button data-why="A check digit applies to codes such as card numbers.">Check digit</button><button data-why="Lookup compares with values stored in another table.">Lookup check</button></div><p class="mcq-why">31/02 is not a possible date, so the date rules reject it.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about validation is correct?</p><div class="mcq-options"><button data-why="Validation cannot know the true value.">It proves data is correct.</button><button data-why="Verification is the check that data matches the source.">It compares data with the original source.</button><button data-correct>It checks data is reasonable and allowed, but not that it is true.</button><button data-why="Validation is done by software, not only by people.">It is only done by people reading the data.</button></div><p class="mcq-why">Data can be valid but inaccurate.</p></div>
+<div class="mcq"><p class="mcq-q">Which field should be stored as text, not as an integer?</p><div class="mcq-options"><button data-why="Quantity is counted and used in sums.">Quantity in stock</button><button data-why="Age is a number used in calculation.">Age</button><button data-why="Total spend should be decimal or currency.">Total spend</button><button data-correct>Mobile phone number</button></div><p class="mcq-why">Phone numbers are not calculated with and often start with 0, which an integer would drop.</p></div>
+<div class="mcq"><p class="mcq-q">Which is NOT normally held in a data dictionary?</p><div class="mcq-options"><button data-why="Data type is a standard entry.">Data type of a field</button><button data-why="Key status is a standard entry.">Whether a field is a primary key</button><button data-correct>The full list of customer records</button><button data-why="Validation rules are recorded for each field.">Validation rule of a field</button></div><p class="mcq-why">The dictionary describes the structure of the data, not the records.</p></div>
+<div class="mcq"><p class="mcq-q">The last digit of a barcode is recalculated from the other digits when scanned. This is a:</p><div class="mcq-options"><button data-why="Range checks that a value lies between limits.">Range check</button><button data-why="Length checks the number of characters.">Length check</button><button data-correct>Check digit</button><button data-why="Presence checks that data exists.">Presence check</button></div><p class="mcq-why">The extra digit is worked out by a formula and checked on input.</p></div>
+
+<!-- coverage: "importance of data integrity and methods of maintaining it (data governance)" -> Data integrity and why it matters; Maintaining integrity: data governance (h3) -->
+<!-- coverage: "concept, features and functions of a data dictionary" -> The data dictionary (h3) -->
+<!-- coverage: "interpret and construct a data dictionary" -> Interpreting and constructing a data dictionary (h3) -->
+<!-- coverage: "concept of and need for data validation" -> Data validation: concept and need (h3) -->
+<!-- coverage: "validation rules: presence, range, lookup, list, length, format, check digit" -> Validation rules (h3) -->

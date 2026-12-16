@@ -86,6 +86,42 @@
 .due-row svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; transition: transform 0.2s var(--ease); }
 .due-row:hover .due-n { color: var(--ink); text-decoration: underline; }
 .due-row:hover svg { transform: translateX(3px); }
+.resume-at { display: block; margin-top: 4px; color: var(--ink-2); font: 400 14px/1.4 var(--f-text); }
+
+/* Someone who has been before (js/landing.js sets body.has-resume): the name and what the site is
+   shrink to one line, and under it, in one row, where they left off, what is due for review and
+   the study planner (moved in beside them by js/landing.js), so the subjects come up the screen. */
+.has-resume .lp-top { display: block; padding: 26px 0 16px; }
+.has-resume .landing-hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; }
+.has-resume .landing-hero h1 { font-size: clamp(40px, 4.2vw, 56px); }
+.has-resume .landing-hero p { flex: 1 1 420px; max-width: 78ch; margin: 0; color: var(--ink-3); font-size: 15px; line-height: 1.5; }
+.has-resume .lp-side { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; margin-top: 20px; }
+.has-resume .lp-side > * { margin: 0; }
+.has-resume .resume {
+  flex: 1.6 1 380px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  align-content: start;
+  gap: 4px 20px;
+  padding: 16px 20px 18px;
+}
+.has-resume .resume .ctl-label { grid-column: 1 / -1; margin-bottom: 0; }
+.has-resume .resume-where { grid-column: 1; margin: 2px 0 0; font-size: 18px; }
+.has-resume .resume-when { grid-column: 1; }
+.has-resume .resume-go { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
+.has-resume .due { flex: 1 1 260px; }
+.has-resume .lp-side .plan-home { flex: 1 0 100%; }
+.has-resume .lp-side .plan-home.is-empty {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 18px;
+}
+.has-resume .lp-side .plan-home.is-empty .pl-home-head { flex-direction: column; gap: 6px; }
+.has-resume .lp-side .plan-home.is-empty .pl-home-lede { font-size: 13.5px; line-height: 1.45; }
 
 /* ---------- The six subjects: one panel each, in its own accent ---------- */
 .subject-grid {
@@ -124,20 +160,54 @@
 }
 .sc-facts span + span { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* Questions done in the subject (js/landing.js). */
-.subject-progress { margin: -2px 0 20px; }
+/* Questions done in the subject (js/landing.js): a tile per Unit that fills from the foot as its
+   questions are done; a dashed tile is a Unit not started. Maths has fourteen, in two rows. */
+.subject-progress { margin: -6px 0 18px; }
 .subject-progress[hidden] { display: none; }
-.subject-progress-line {
+.unit-tiles { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 4px; margin: 0 0 8px; }
+.unit-tile {
+  position: relative;
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 10px;
+  min-width: 0;
+  min-height: 50px;
+  padding: 6px 6px 5px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: var(--field);
   color: var(--ink-2);
-  font-size: 13.5px;
+  text-decoration: none;
   font-variant-numeric: tabular-nums;
 }
-.subject-progress-pc { color: var(--ink); font: 700 17px/1 var(--f-display); }
+.unit-tile::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--p, 0) * 100%);
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
+  transition: height 0.7s var(--ease);
+}
+.unit-tile b, .unit-tile span { position: relative; }
+.unit-tile b { color: var(--ink); font: 700 13px/1 var(--f-display); }
+.unit-tile span { font-size: 12px; line-height: 1; }
+.unit-tile.is-new { border-style: dashed; background: transparent; }
+.unit-tile.is-new span { color: var(--ink-3); }
+.unit-tile:hover { border-color: var(--accent); }
+.unit-tile:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.unit-tiles.is-many .unit-tile { min-height: 40px; }
+.subject-progress-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.subject-progress-line span:first-child { color: var(--ink-2); }
 
 /* The way in: one solid Question bank button, then the subject's other pages as a row of plain
    links. Pinned to the foot of the card, so the four cards' buttons line up. */
@@ -149,6 +219,11 @@
   padding: 10px 12px 9px 14px;
   font-size: 15px;
 }
+/* Outlined in the subject's colour, not a white block: on this site a white block means "selected". */
+.subject-links .ctl-btn.primary { background: transparent; border-color: var(--accent); color: var(--ink); }
+.subject-links .ctl-btn.primary svg { color: var(--accent); }
+.subject-links .ctl-btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.subject-links .ctl-btn.primary:hover svg { color: inherit; }
 .sc-more {
   display: flex;
   flex-wrap: wrap;
@@ -223,6 +298,12 @@
   .subject-card h2 { font-size: 28px; }
   .subject-card .ctl-frame { display: none; }
   .resume-go { width: 100%; justify-content: space-between; }
+  .has-resume .lp-top { padding-top: 22px; }
+  .has-resume .landing-hero h1 { font-size: 40px; }
+  .has-resume .landing-hero p { display: none; }
+  .has-resume .lp-side { gap: 12px; margin-top: 16px; }
+  .has-resume .resume { grid-template-columns: minmax(0, 1fr); }
+  .has-resume .resume-go { grid-column: 1; grid-row: auto; margin-top: 10px; }
 }
 @media (pointer: coarse) {
   .subject-links .ctl-btn { min-height: 46px; }
@@ -250,3 +331,26 @@ html[data-textsize="large"] .privacy-page .landing-hero p { font-size: 17px; }
   .subject-links .ctl-btn svg { transition: none; }
   .subject-card .ctl-frame { transition: opacity 0.12s ease; }
 }
+
+/* IT's card: one subject taught to two boards (index.html, js/landing.js). Its name has a small
+   switch beside it, and the card shows the chosen board's facts, progress and links. The board is
+   on <html> (data-it-board, set in the page's head before it is drawn), so the card opens at the
+   one last used without a jump. */
+.sc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; }
+.sc-boards { display: flex; border: 1px solid var(--line-2); }
+.sc-board-pick {
+  min-height: 30px;
+  padding: 7px 11px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: 700 13.5px/1 var(--f-display);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.sc-board-pick + .sc-board-pick { border-left: 1px solid var(--line-2); }
+.sc-board-pick:hover { background: var(--field); color: var(--ink); }
+.sc-board-pick[aria-pressed="true"] { background: var(--tab-on); color: var(--tab-on-ink); }
+.sc-board-pick:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+:root:not([data-it-board="it-edexcel"]) .has-boards [data-board="it-edexcel"],
+:root[data-it-board="it-edexcel"] .has-boards [data-board="it"] { display: none !important; }

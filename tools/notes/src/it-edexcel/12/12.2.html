@@ -1,0 +1,120 @@
+<h2 class="section-title" id="sp-12-2"><span class="spec-badge"><small>Spec</small>12.2</span>Relational databases</h2>
+
+<div class="callout spec"><ul>
+<li>What data redundancy is and the problems it causes.</li>
+<li>What normalisation is and why it is needed.</li>
+<li>How to normalise data into first, second and third normal forms.</li>
+<li>How to design a logical data model: normalised data, relations and relationships.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Redundancy</strong> is the same data stored more than once.</li>
+<li>Redundancy wastes storage and causes insert, update and delete anomalies and inconsistency.</li>
+<li><strong>Normalisation</strong> splits data into linked tables so each fact is stored once.</li>
+<li>1NF: no repeating groups. 2NF: no partial dependencies. 3NF: no non-key dependencies.</li>
+<li>Write tables as Table (<u>primary key</u>, field, foreign key*). Relationships are one-to-many, one-to-one or many-to-many.</li>
+</ul>
+
+<h3 class="sub-title">Data redundancy and its problems</h3>
+<p class="explanation"><strong>Data redundancy</strong> means the same data is stored more than once. A flat file where a customer's address is repeated on every order row is an example.</p>
+<p class="explanation">Problems:</p>
+<ul>
+<li><strong>Wasted storage</strong>, which costs money and slows searching and backups.</li>
+<li><strong>Inconsistency</strong>: one copy is changed and the others are not, so the database holds conflicting values and integrity is lost.</li>
+<li><strong>Update anomaly</strong>: changing one fact means changing many rows. Missing one causes errors.</li>
+<li><strong>Insert anomaly</strong>: you cannot add a fact without another. For example, you cannot add a new product until someone orders it.</li>
+<li><strong>Delete anomaly</strong>: deleting one record removes other facts too. Deleting the only order for a customer also deletes the customer.</li>
+</ul>
+<div class="callout ms"><p>"Explain one benefit of removing redundancy" is a linked 2 marks: less storage used; values cannot get out of step, so data is more consistent; faster queries. Say the benefit and then the reason.</p></div>
+
+<h3 class="sub-title">Normalisation: concept and need</h3>
+<p class="explanation"><strong>Normalisation</strong> is a step-by-step process that organises data into separate related tables so that redundancy is removed and each fact is held once. Tables are linked by keys.</p>
+<p class="explanation">Need: it reduces redundancy, avoids the anomalies above, improves consistency and integrity (related data is changed in one place) and makes the database easier to maintain.</p>
+<div class="callout ms"><p>A benefit "other than reduced redundancy" is credited as: improved consistency or fewer insert, update and delete anomalies, because related data changes together; or better integrity, because related data is held in one place. "More accurate" or "up to date" alone is not credited.</p></div>
+
+<h3 class="sub-title">Keys</h3>
+<ul>
+<li>A <strong>primary key</strong> uniquely identifies each record in a table. It is underlined.</li>
+<li>A <strong>composite key</strong> is a primary key made of two or more fields together.</li>
+<li>A <strong>foreign key</strong> is a field that holds the primary key of another table, creating a link. It is marked with a star (*).</li>
+</ul>
+<p class="explanation">The notation used in exams is one line per table: <code>Employee (<u>empID</u>, empName, postcode)</code>. A foreign key is shown as <code>empID*</code>. A composite key underlines every field in it.</p>
+
+<h3 class="sub-title">First, second and third normal form</h3>
+<div class="table-wrap"><table><thead><tr><th>Form</th><th>Rule</th><th>Fix</th></tr></thead><tbody>
+<tr><td><strong>1NF</strong></td><td>Every field holds one value (atomic). No repeating groups of fields or rows. There is a primary key.</td><td>Split repeats into separate rows; choose a key.</td></tr>
+<tr><td><strong>2NF</strong></td><td>In 1NF, and every non-key field depends on the <em>whole</em> key. No <strong>partial dependency</strong> (only matters with a composite key).</td><td>Move fields that depend on part of the key to their own table.</td></tr>
+<tr><td><strong>3NF</strong></td><td>In 2NF, and no non-key field depends on another non-key field (<strong>transitive dependency</strong>).</td><td>Move those fields to their own table; keep the link as a foreign key.</td></tr>
+</tbody></table></div>
+<p class="explanation">A way to remember 3NF: every non-key field depends on the key, the whole key and nothing but the key.</p>
+
+<div class="derive" data-title="Normalise an orders table to 3NF">
+<div class="step"><p>Unnormalised data: Order (OrderID, OrderDate, CustID, CustName, then for each item bought: ProdID, ProdName, Qty). One order can contain many items.</p></div>
+<div class="step"><p><strong>1NF.</strong> Remove the repeating group so each row holds one item. The key becomes OrderID and ProdID together.</p><p>Order (<u>OrderID</u>, <u>ProdID</u>, OrderDate, CustID, CustName, ProdName, Qty)</p></div>
+<div class="step"><p><strong>2NF.</strong> OrderDate, CustID and CustName depend only on OrderID. ProdName depends only on ProdID. Only Qty needs both. Split:</p><p>Order (<u>OrderID</u>, OrderDate, CustID, CustName)<br>OrderLine (<u>OrderID</u>*, <u>ProdID</u>*, Qty)<br>Product (<u>ProdID</u>, ProdName)</p></div>
+<div class="step"><p><strong>3NF.</strong> In Order, CustName depends on CustID, which is not the key. Move it out:</p><p>Order (<u>OrderID</u>, OrderDate, CustID*)<br>Customer (<u>CustID</u>, CustName)<br>OrderLine (<u>OrderID</u>*, <u>ProdID</u>*, Qty)<br>Product (<u>ProdID</u>, ProdName)</p><p class="why">Check: each fact (customer name, product name) is stored once, and every non-key field depends on its table's key only.</p></div>
+</div>
+
+<div class="derive" data-title="Normalise employees with several phone numbers and projects">
+<div class="step"><p>Flat data: empID, empName, postcode, telephone (several per employee), projID, projName (an employee works on several projects).</p></div>
+<div class="step"><p>Employee facts depend on empID alone: Employee (<u>empID</u>, empName, postcode).</p></div>
+<div class="step"><p>Telephone numbers repeat for an employee: Contact (<u>empID</u>*, <u>telephone</u>) with a composite key.</p></div>
+<div class="step"><p>Project facts depend on projID alone: Project (<u>projID</u>, projName). Which employee works on which project is a many-to-many link, so use Work (<u>empID</u>*, <u>projID</u>*).</p><p class="why">A many-to-many relationship is always broken into two one-to-many relationships with a linking table.</p></div>
+</div>
+<div class="callout ms"><p>For "write a third normal form model" the marks are for: the right number of tables, a primary key in each (composite where needed), only the correct foreign keys, every field in the right table with nothing missing or extra, and correct notation (one line per table, keys underlined, foreign keys starred). Without the parenthetical notation the maximum is reduced by one mark.</p></div>
+<div class="callout warn"><p>Common mistakes: forgetting the linking table for a many-to-many; leaving a repeating item inside a table; putting a foreign key in the wrong table (it goes on the "many" side); mixing two different valid solutions.</p></div>
+
+<h3 class="sub-title">Logical data model: relations and relationships</h3>
+<p class="explanation">A <strong>logical data model</strong> shows the entities (tables or relations), their attributes (fields), the keys and the relationships between entities. It does not say which DBMS will be used. It is drawn as an entity-relationship (E-R) diagram or written in the one-line notation.</p>
+<p class="explanation">An <strong>entity</strong> is something we store data about (Customer). A <strong>relation</strong> is the table that holds it. Relationship types:</p>
+<ul>
+<li><strong>One-to-one (1:1)</strong>: one record matches one record, such as one person and one passport.</li>
+<li><strong>One-to-many (1:M)</strong>: one customer places many orders. The foreign key sits in the "many" table.</li>
+<li><strong>Many-to-many (M:M)</strong>: a student takes many courses and a course has many students. It is replaced by a linking table.</li>
+</ul>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="E-R diagram: Customer one-to-many Order, Order one-to-many OrderLine, Product one-to-many OrderLine">
+<defs><marker id="arr-12-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="10" y="60" width="140" height="70" rx="6"/>
+<text class="dg-bold" x="80" y="85" text-anchor="middle">Customer</text>
+<text class="dg-small" x="80" y="108" text-anchor="middle">CustID, CustName</text>
+<rect class="dg-fill" x="200" y="60" width="140" height="70" rx="6"/>
+<text class="dg-bold" x="270" y="85" text-anchor="middle">Order</text>
+<text class="dg-small" x="270" y="108" text-anchor="middle">OrderID, CustID*</text>
+<rect class="dg-fill" x="390" y="60" width="140" height="70" rx="6"/>
+<text class="dg-bold" x="460" y="85" text-anchor="middle">OrderLine</text>
+<text class="dg-small" x="460" y="108" text-anchor="middle">OrderID*, ProdID*</text>
+<rect class="dg-fill" x="570" y="60" width="140" height="70" rx="6"/>
+<text class="dg-bold" x="640" y="85" text-anchor="middle">Product</text>
+<text class="dg-small" x="640" y="108" text-anchor="middle">ProdID, ProdName</text>
+<line class="dg-line" x1="150" y1="95" x2="200" y2="95"/>
+<line class="dg-line" x1="340" y1="95" x2="390" y2="95"/>
+<line class="dg-line" x1="530" y1="95" x2="570" y2="95"/>
+<path class="dg-line" d="M186,95 L200,85 M186,95 L200,105"/>
+<path class="dg-line" d="M376,95 L390,85 M376,95 L390,105"/>
+<path class="dg-line" d="M544,95 L530,85 M544,95 L530,105"/>
+<text class="dg-small" x="360" y="170" text-anchor="middle">A crow's foot is the "many" end. * marks a foreign key.</text>
+</svg>
+<figcaption>A logical data model for the orders example. Each line is a one-to-many relationship; 1 is at the "one" end and M at the "many" end.</figcaption></figure>
+
+<div class="derive" data-title="Designing a logical data model from a scenario">
+<div class="step"><p>A canoe shop has Equipment, Customers and Technicians. Customers rent equipment. Technicians inspect equipment. Draw the model.</p></div>
+<div class="step"><p>Customers and equipment are many-to-many (a customer rents many items; an item is rented many times). Add a Rental entity.</p></div>
+<div class="step"><p>Equipment and technicians are many-to-many through inspections. Add an Inspection entity.</p></div>
+<div class="step"><p>Relationships, all one-to-many: Equipment-Rental, Customer-Rental, Equipment-Inspection, Technician-Inspection. Foreign keys go in Rental and Inspection.</p><p class="why">Linking entities hold the foreign keys of both sides.</p></div>
+</div>
+<div class="callout ms"><p>E-R diagram questions credit: each entity with a primary key, all attributes present with none extra, foreign keys in the "many" entity, new entities where needed (such as Comment or Photographer), and the correct relationship type on each link.</p></div>
+
+<div class="callout ms"><p>The 6-mark "discuss problems of redundancy and how normalisation helps" is levelled. Cover wasted storage and cost, anomalies, inconsistency harming integrity; then normalisation splits data into tables linked by keys, stores each field once and reaches 3NF. A balanced, developed discussion reaches the top level.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which problem is an update anomaly?</p><div class="mcq-options"><button data-why="That describes wasted storage.">The database uses extra disk space.</button><button data-correct>A customer's address is changed on one row but not on others.</button><button data-why="That describes a delete anomaly.">Deleting an order removes the only copy of the customer.</button><button data-why="That describes an insert anomaly.">A new product cannot be added until it is ordered.</button></div><p class="mcq-why">An update anomaly appears when repeated data must be changed in many places.</p></div>
+<div class="mcq"><p class="mcq-q">A table has a composite key. A field depends on only part of the key. The table breaks:</p><div class="mcq-options"><button data-why="1NF is about repeating groups and atomic values.">1NF</button><button data-why="3NF is about dependence on non-key fields.">3NF</button><button data-correct>2NF</button><button data-why="Normal forms are not about validation.">Validation rules</button></div><p class="mcq-why">A partial dependency breaks second normal form.</p></div>
+<div class="mcq"><p class="mcq-q">In Order (OrderID, Date, CustID, CustName), CustName depends on CustID. What is this?</p><div class="mcq-options"><button data-why="A partial dependency needs a composite key.">A partial dependency</button><button data-why="A repeating group is several values in one row.">A repeating group</button><button data-why="A foreign key links tables; this is a dependency.">A foreign key</button><button data-correct>A transitive dependency, removed in 3NF</button></div><p class="mcq-why">A non-key field depends on another non-key field, so CustName moves to a Customer table.</p></div>
+<div class="mcq"><p class="mcq-q">How is a many-to-many relationship handled in a logical model?</p><div class="mcq-options"><button data-why="Two tables cannot hold a many-to-many link directly.">Put a foreign key in either table</button><button data-correct>Add a linking table with a foreign key to each side</button><button data-why="Duplicating records is redundancy.">Repeat the records in both tables</button><button data-why="Removing data loses information.">Delete one of the entities</button></div><p class="mcq-why">The linking table turns it into two one-to-many relationships.</p></div>
+
+<!-- coverage: "concept of data redundancy and problems" -> Data redundancy and its problems (h3) -->
+<!-- coverage: "concept of and need for normalisation" -> Normalisation: concept and need (h3) -->
+<!-- coverage: "normalise into first, second and third normal forms" -> Keys; First, second and third normal form (h3) with worked examples -->
+<!-- coverage: "design a logical data model (normalised data, relations, relationships)" -> Logical data model: relations and relationships (h3) -->

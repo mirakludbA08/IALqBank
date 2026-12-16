@@ -278,6 +278,109 @@
 .pp-done:hover .ctl-check { border-color: var(--ink); }
 .pp-row.is-done .pp-done { color: var(--ink); }
 
+/* ---------- The grid (js/papers.js) ----------
+   A row for each Unit, a column for each session: filled in the subject's colour when done,
+   hatched where there is no paper, a dot in the corner where a square holds more than one. The
+   filters belong to the list, so the grid takes the whole width. */
+.pp-app.is-grid { grid-template-columns: minmax(0, 1fr); }
+.pp-app.is-grid .pp-side { display: none; }
+.pg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin: 0 0 16px; }
+.pg-views { border-bottom: 1px solid var(--line); }
+.pg-views .ctl-tab { font-size: 15px; }
+.pg-views .ctl-ink { height: calc(100% + 1px); }
+.pg-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; color: var(--ink-3); font-size: 12.5px; }
+.pg-key[hidden] { display: none; }
+.pg-key i { position: relative; display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; border: 1px solid var(--line-2); background: var(--panel); }
+.pg-key i.is-done { border-color: var(--accent); background: var(--accent); }
+.pg-key i.is-none { border-style: dashed; background: repeating-linear-gradient(135deg, transparent 0 3px, var(--line-2) 3px 4px); }
+.pg-key i.is-more::after { content: ''; position: absolute; top: 2px; right: 2px; width: 3px; height: 3px; background: var(--ink-2); }
+.pg { position: relative; margin: 0 0 40px; }
+.pg[hidden] { display: none; }
+.pg-wrap { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.pg-table { border-collapse: separate; border-spacing: 3px; font-variant-numeric: tabular-nums; }
+.pg-table thead th {
+  padding: 0 0 4px;
+  color: var(--ink-3);
+  font: 600 11.5px/1.15 var(--f-text);
+  text-align: center;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.pg-table thead th span,
+.pg-table thead th b { display: block; }
+.pg-table thead th b { color: var(--ink-2); font-weight: 700; }
+.pg-table .is-year { border-left: 1px solid var(--line-2); padding-left: 3px; }
+.pg-table tbody th {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  min-width: 180px;
+  max-width: 230px;
+  padding: 0 12px 0 0;
+  background: var(--ground);
+  text-align: left;
+  vertical-align: middle;
+}
+.pg-table tbody th b { display: block; color: var(--ink); font: 700 14px/1.2 var(--f-display); white-space: nowrap; }
+.pg-table tbody th em { margin-left: 4px; color: var(--ink-2); font: 600 12px/1 var(--f-text); font-style: normal; }
+.pg-table tbody th span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+.pg-table td { width: 36px; height: 38px; padding: 0; }
+.pg-table td.is-none { border: 1px dashed var(--line); background: repeating-linear-gradient(135deg, transparent 0 4px, var(--line) 4px 5px); }
+.pg-table td.is-year.is-none { border-left: 1px solid var(--line-2); }
+.pg-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  color: var(--accent-ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.pg-cell svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; opacity: 0; }
+.pg-cell:hover { border-color: var(--ink); }
+.pg-cell:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pg-cell.is-done { border-color: var(--accent); background: var(--accent); }
+.pg-cell.is-done svg { opacity: 1; }
+.pg-cell.is-part { border-color: var(--accent); background: linear-gradient(0deg, var(--accent) 0 50%, var(--panel) 50%); }
+.pg-cell.is-more::after { content: ''; position: absolute; top: 3px; right: 3px; width: 4px; height: 4px; background: var(--ink-3); }
+.pg-cell.is-done.is-more::after { background: var(--accent-ink); }
+.pg-cell.is-open { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pg-sum { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13.5px; }
+.pg-sum b { margin-right: 6px; color: var(--ink); font: 700 20px/1 var(--f-display); }
+.pg-pop {
+  position: absolute;
+  z-index: 30;
+  width: min(320px, 100%);
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+  animation: ctl-fade 0.15s ease both;
+}
+.pg-pop h3 { margin: 0 28px 2px 0; color: var(--ink); font: 700 15px/1.25 var(--f-display); }
+.pg-pop-s { margin: 0 0 10px; color: var(--ink-3); font-size: 12.5px; }
+.pg-pop-x { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; background: none; color: var(--ink-2); cursor: pointer; }
+.pg-pop-x:hover { color: var(--ink); }
+.pg-pop-x svg { width: 16px; height: 16px; }
+.pg-pop-row + .pg-pop-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pg-pop-v { margin: 0 0 6px; color: var(--ink-2); font-size: 12.5px; font-weight: 600; }
+.pg-pop-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pg-pop-acts .ctl-btn { flex: 1 1 auto; justify-content: center; min-height: 36px; padding: 6px 10px 5px; font-size: 13.5px; }
+.pg-pop-acts .pp-done { margin-left: 0; }
+
 /* ---------- Narrower screens ---------- */
 /* One column: the filters become a bar that stays under the site's bar while the list scrolls. */
 @media (max-width: 1100px) {
@@ -327,7 +430,22 @@
   .mk-actions { width: 100%; }
   .mk-actions .ctl-btn { flex: 1 1 auto; }
 }
+@media print {
+  .pg-bar,
+  .pg-pop { display: none; }
+  .pg-wrap { overflow: visible; }
+}
+@media (max-width: 640px) {
+  .pg-bar { margin-bottom: 12px; }
+  .pg-table tbody th { min-width: 0; max-width: none; padding-right: 8px; }
+  .pg-table tbody th span { display: none; }
+  .pg-sum { gap: 4px 18px; font-size: 13px; }
+  .pg-sum b { font-size: 17px; }
+}
 @media (pointer: coarse) {
+  .pg-cell { width: 40px; height: 44px; }
+  .pg-table td { width: 40px; height: 44px; }
+  .pg-pop-acts .ctl-btn { min-height: 44px; }
   .pp-actions .ctl-btn,
   .mk-actions .ctl-btn,
   .pp-links .ctl-btn { min-height: 44px; }

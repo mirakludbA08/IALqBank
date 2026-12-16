@@ -16,7 +16,7 @@
   const D = P.date;
   const W = P.words;
   const SUBJECTS = P.SUBJECTS;
-  const ORDER = ['physics', 'chemistry', 'biology', 'maths', 'it', 'cs'];
+  const ORDER = ['physics', 'chemistry', 'biology', 'maths', 'it', 'it-edexcel', 'cs'];
   const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const SCHOOL = [[0, 'None'], [30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1½ hours'], [120, '2 hours'], [180, '3 hours']];
@@ -24,7 +24,7 @@
   const WEEKEND = [4, 5];   // Friday and Saturday (Monday is 0): the weekend picked to start with
   const PER_DAY = [0, 15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240];
   const MATHS = { P1: 'WMA11', P2: 'WMA12', P3: 'WMA13', P4: 'WMA14', FP1: 'WFM01', FP2: 'WFM02', FP3: 'WFM03', M1: 'WME01', M2: 'WME02', M3: 'WME03', S1: 'WST01', S2: 'WST02', S3: 'WST03', D1: 'WDM11' };
-  const PREFIX = { physics: 'WPH1', chemistry: 'WCH1', biology: 'WBI1', it: '9626/', cs: '9618/' };   // as tools/build-plan-data.py
+  const PREFIX = { physics: 'WPH1', chemistry: 'WCH1', biology: 'WBI1', it: '9626/', 'it-edexcel': 'WIT1', cs: '9618/' };   // as tools/build-plan-data.py
   const CTL = P.ui;   // js/control.js (in CRAZY mode its notes are the old design's)
   const ARROW = P.ARROW;
 
@@ -609,6 +609,8 @@
     if (note) {
       note.textContent = setup.subject === 'cs' || setup.subject === 'it'
         ? 'Tick each paper you are sitting and give its date. Cambridge sets its dates by region, so take them from your own exam timetable.'
+        : setup.subject === 'it-edexcel'
+        ? 'Tick each unit you are sitting and give its date, from your own exam timetable.'
         : 'Tick each unit you are sitting and pick its exam series. The dates are from Pearson\'s final timetables.';
     }
     unitsOf(setup.subject).forEach((u) => {

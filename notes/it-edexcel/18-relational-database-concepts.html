@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relational database concepts · Edexcel IAL IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it-edexcel/18-relational-database-concepts">
+<meta name="description" content="Tables, records, fields, data types, keys, relationships, referential integrity, validation and data entry techniques for Edexcel IAL IT Unit 4.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Relational database concepts · Edexcel IAL IT notes">
+<meta property="og:description" content="Tables, records, fields, data types, keys, relationships, referential integrity, validation and data entry techniques for Edexcel IAL IT Unit 4.">
+<meta property="og:url" content="https://ialprep.com/notes/it-edexcel/18-relational-database-concepts">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-ui1">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-ui1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-ite1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-ite1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-ite1">
+<script src="../../js/sitemap.js?v=20261216-ite1"></script>
+<script src="../../js/notes-it-edexcel.js?v=20261216-ite1"></script>
+<script src="../../js/script.js?v=20261216-ui1" defer></script>
+<script src="../../js/coderun.js?v=20261216-ite1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-ite1" defer></script>
+    <script src="../../js/theme.js?v=20261216-ui1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-ui1" defer></script>
+<script src="../../js/control.js?v=20261216-ite1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Relational database concepts</h1>
+<p class="IntroductionText">This topic explains how a database stores data in a structured way so that it stays accurate. You will learn how to build tables with the right data types, how to link tables with keys and relationships, and how to check data as it is entered. It is examined in Unit 4 (WIT14), mainly in the practical database tasks, where you build and amend structures in database software, and in the written questions that ask you to analyse or evaluate a structure.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-18-1"><span class="spec-badge"><small>Spec</small>18.1</span>Structuring data</h2>
+
+<div class="callout spec"><ul>
+<li>Build and change a relational database using tables, records, fields and relationships.</li>
+<li>Choose the right data type for each field: text, number, date/time, currency, Boolean.</li>
+<li>Format data types, using common formats and your own customised formats.</li>
+<li>Judge whether a data structure suits the needs of a given scenario.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>A <strong>table</strong> holds one kind of thing. A <strong>record</strong> is one row. A <strong>field</strong> is one column.</li>
+<li>Each field has one data type. Choose the type from what you will do with the data, not from how it looks.</li>
+<li>Telephone numbers are Text (they start with 0 and you never add them up). Money is Currency. Dates are Date/Time.</li>
+<li>A field should be <strong>atomic</strong>: one value only. Do not store a list in one field.</li>
+<li>Do not store a value that can be calculated (such as years of service). Calculate it instead.</li>
+</ul>
+
+<h3 class="sub-title">Tables, records, fields and relationships</h3>
+<p>A <strong>database</strong> is an organised collection of data. In a <strong>relational database</strong> the data is split into several tables that are linked together.</p>
+<ul>
+<li>A <strong>table</strong> stores data about one type of thing, such as staff or orders.</li>
+<li>A <strong>field</strong> is one column. It holds one item of data about each thing, such as <code>Surname</code>.</li>
+<li>A <strong>record</strong> is one row. It holds all the data about one thing, such as one member of staff.</li>
+<li>A <strong>relationship</strong> is a link between two tables, made by matching a field in one table to a field in the other (see 18.2).</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>StaffID</th><th>Surname</th><th>Telephone</th><th>StartDate</th></tr></thead><tbody>
+<tr><td>S01</td><td>Khan</td><td>07700900123</td><td>03/09/2019</td></tr>
+<tr><td>S02</td><td>Moore</td><td>07700900456</td><td>14/01/2021</td></tr>
+</tbody></table></div>
+<p>Here the table has four fields and two records.</p>
+
+<p><strong>Constructing</strong> a database means creating the tables, adding the fields with their types, and setting the relationships. <strong>Amending</strong> it means changing it later: adding or deleting a field, changing a data type, adding a new table, or changing a relationship. In the exam practical you do this in Design view and then take a screenprint.</p>
+
+<div class="runner" data-lang="sql" data-title="Build a table and add records"><pre class="runner-setup">CREATE TABLE Staff (
+    StaffID TEXT PRIMARY KEY,
+    Surname TEXT NOT NULL,
+    Telephone TEXT,
+    StartDate TEXT
+);
+INSERT INTO Staff VALUES ('S01', 'Khan', '07700900123', '2019-09-03');
+INSERT INTO Staff VALUES ('S02', 'Moore', '07700900456', '2021-01-14');</pre><pre>ALTER TABLE Staff ADD COLUMN Email TEXT;
+SELECT * FROM Staff;</pre></div>
+<div class="callout tip"><p>The runner above uses SQL. Your exam uses database software with Design view, but the ideas are the same: create a table, then amend it by adding a field.</p></div>
+
+<h3 class="sub-title">Data types</h3>
+<p>A <strong>data type</strong> tells the database what kind of data a field can hold. The software then stores it correctly, checks it and lets you sort and calculate with it.</p>
+
+<h3 class="sub-title">Text</h3>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Meaning</th><th>Use for</th></tr></thead><tbody>
+<tr><td>Text (limited length)</td><td>A set maximum number of characters, for example 25 or 255.</td><td>Names, postcodes, telephone numbers, codes</td></tr>
+<tr><td>Text (unlimited length)</td><td>Long text with no fixed limit.</td><td>Long descriptions</td></tr>
+<tr><td>Memo</td><td>Very long text of many lines (called Long Text in newer software).</td><td>Notes and comments</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Telephone numbers must be Text. A Number field drops the leading 0 and you would never do sums with a phone number. This is credited in the mark scheme many times.</p></div>
+<p>Product codes and ID codes that include letters (such as <code>ABC</code>) are Text too. Setting a sensible length (not always 255) stops over-long entries and saves space.</p>
+
+<h3 class="sub-title">Number</h3>
+<p>Use a number type for values you may compare or calculate with. The type is chosen by the size and kind of number.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>What it holds</th></tr></thead><tbody>
+<tr><td>Byte</td><td>Whole numbers 0 to 255. Good for small values such as a rating of 1 to 5.</td></tr>
+<tr><td>Integer</td><td>Whole numbers, about -32,768 to 32,767.</td></tr>
+<tr><td>Long integer</td><td>Larger whole numbers, about plus or minus 2 billion.</td></tr>
+<tr><td>Double</td><td>Numbers with a decimal part and a very large range. Stored approximately.</td></tr>
+<tr><td>Decimal</td><td>Numbers with a decimal part stored exactly to a set number of digits and decimal places.</td></tr>
+</tbody></table></div>
+<p>Choose the smallest type that is big enough. Use a whole-number type when no decimals are needed (a count of people) and a decimal type when they are (a length of 1.5 hours).</p>
+
+<h3 class="sub-title">Date/time, currency and Boolean</h3>
+<ul>
+<li><strong>Date/Time</strong> holds dates, times or both. It lets you sort in date order and work out the gap between two dates. Use it for start dates, sale dates and start times.</li>
+<li><strong>Currency</strong> holds money, with a fixed number of decimal places and no rounding errors. Use it for prices, costs and amounts donated.</li>
+<li><strong>Boolean</strong> holds one of two values: Yes/No, On/Off or True/False. Use it for facts such as wheelchair access or availability.</li>
+</ul>
+<div class="callout ms"><p>Past practical questions ask you to find and correct one wrong data type. Typical corrections credited: a duration changed to Number; a minimum selling price changed to Currency; a start date changed to Date/Time; wheelchair access changed to Yes/No; an email field changed to Hyperlink.</p></div>
+
+<h3 class="sub-title">Formatting data types</h3>
+<p>A <strong>format</strong> controls how a value is displayed. It does not change the value stored. Software offers common formats and lets you write your own customised ones.</p>
+<div class="table-wrap"><table><thead><tr><th>Data type</th><th>Common formats</th><th>Customised format example</th></tr></thead><tbody>
+<tr><td>Date/Time</td><td>Short date (14/01/2021), long date, time</td><td><code>dd-mmm-yy</code> shows 14-Jan-21</td></tr>
+<tr><td>Currency</td><td>Currency with symbol and 2 decimal places</td><td><code>"£"0.00</code> shows £5.50</td></tr>
+<tr><td>Number</td><td>Fixed, standard, percent, scientific</td><td><code>0.0</code> shows one decimal place</td></tr>
+<tr><td>Boolean</td><td>Yes/No, True/False, On/Off</td><td>Show as "Open" and "Closed"</td></tr>
+<tr><td>Text</td><td>Left as typed</td><td><code>&gt;</code> shows all capitals, <code>&lt;</code> all lower case</td></tr>
+</tbody></table></div>
+<div class="runner" data-lang="sql" data-title="Format a value when displaying it"><pre class="runner-setup">CREATE TABLE Sale (SaleID INTEGER PRIMARY KEY, Price REAL, SaleDate TEXT);
+INSERT INTO Sale VALUES (1, 5.5, '2021-01-14');
+INSERT INTO Sale VALUES (2, 120, '2021-02-03');</pre><pre>SELECT SaleID,
+       printf('%.2f', Price) AS PriceShown,
+       strftime('%d/%m/%Y', SaleDate) AS DateShown
+FROM Sale;</pre></div>
+
+<h3 class="sub-title">Evaluating a data structure</h3>
+<p>To <strong>evaluate</strong> a structure, judge how well it meets the needs of the scenario. Give good points, weaknesses and a reasoned conclusion. Check these in turn.</p>
+<ol>
+<li><strong>Atomic fields.</strong> Does any field hold several values, such as two telephone numbers in one field, or a full name that you cannot sort by surname?</li>
+<li><strong>Consistent data.</strong> Does the same thing appear in different forms (Full and Full Time)? This is an anomaly and breaks searching and counting.</li>
+<li><strong>No calculated data.</strong> Is a value stored that goes out of date, such as years of service? Store the start date and calculate instead.</li>
+<li><strong>Right data types.</strong> Is each type suited to its use?</li>
+<li><strong>Repeated data.</strong> Is the same detail typed again and again? Move it to its own table (see 18.2).</li>
+</ol>
+<div class="derive" data-title="Improve a staff table"><div class="step"><p>A staff table has: Name (&quot;Ann Khan&quot;), Telephone (&quot;0770 123, 0161 456&quot;), StaffType (&quot;Full&quot; and &quot;Full Time&quot;), YearsOfService (5). How should it be restructured?</p></div><div class="step"><p>Split Name into Forename and Surname so each field is atomic and you can sort by surname.</p></div><div class="step"><p>Move telephone numbers to a separate Contact table (StaffID, number, type) with a composite key, so a person can have any number of numbers.</p></div><div class="step"><p>Put staff types in a StaffType table and use a foreign key in the staff table. This removes Full against Full Time.</p></div><div class="step"><p>Delete YearsOfService and calculate it from the start date.</p><p class="why">This matches the mark scheme for the 9-mark analysis question: non-atomic telephone and name, inconsistent staff type, and a value that goes out of date.</p></div></div>
+<div class="callout ms"><p>For a levels-marked structure question, identify specific problems in the given data, say why each is a problem, and recommend a fix for each (new table, composite key, split field, foreign key, delete and calculate). Refer to the actual fields in the scenario.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which data type should be used for a telephone number such as 07700900123?</p><div class="mcq-options"><button data-why="A Number field removes the leading 0 and you never calculate with a phone number.">Number (long integer)</button><button data-correct>Text</button><button data-why="Currency is for money only.">Currency</button><button data-why="Boolean holds only two values.">Boolean</button></div><p class="mcq-why">Text keeps the leading 0 and any spaces or brackets.</p></div>
+<div class="mcq"><p class="mcq-q">In a table, what is one record?</p><div class="mcq-options"><button data-why="That is a field.">One column</button><button data-why="That is the whole table.">All the data about every item</button><button data-correct>One row holding all the data about one item</button><button data-why="That is a data type.">The kind of data a field can hold</button></div><p class="mcq-why">Rows are records. Columns are fields.</p></div>
+<div class="mcq"><p class="mcq-q">A staff table stores YearsOfService as a number. Why is this poor design?</p><div class="mcq-options"><button data-why="Number is allowed for years.">Years cannot be a number</button><button data-why="Atomic means one value, and this is one value.">The field is not atomic</button><button data-correct>The value goes out of date; store the start date and calculate it</button><button data-why="The size of the type is not the main problem.">The field is too large</button></div><p class="mcq-why">Calculated values should be worked out when needed, so they are always correct.</p></div>
+<div class="mcq"><p class="mcq-q">A field holds the length of a class in hours, such as 1.5. Which type suits it best?</p><div class="mcq-options"><button data-why="Integer cannot hold the decimal part.">Integer</button><button data-why="Byte holds whole numbers only.">Byte</button><button data-correct>Double or decimal</button><button data-why="Date/Time is for dates and times of day.">Date/Time</button></div><p class="mcq-why">A decimal or double number type holds fractions of an hour.</p></div>
+
+<h2 class="section-title" id="sp-18-2"><span class="spec-badge"><small>Spec</small>18.2</span>Relational data structures</h2>
+
+<div class="callout spec"><ul>
+<li>Know why data is split into linked tables and what a relational structure does.</li>
+<li>Set up relationships (many-to-one, many-to-many, one-to-one), keys (primary, foreign, composite) and referential integrity.</li>
+<li>Judge whether a relational structure suits a given scenario.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Splitting data into linked tables stops the same data being typed again and again.</li>
+<li>A <strong>primary key</strong> uniquely identifies each record. A <strong>foreign key</strong> is a primary key from another table, used to link.</li>
+<li>A <strong>composite key</strong> is two or more fields that together make the primary key.</li>
+<li>Many-to-many cannot be stored directly. Add a link table with a composite key.</li>
+<li><strong>Referential integrity</strong> stops a foreign key holding a value that does not exist in the table it points to.</li>
+</ul>
+
+<h3 class="sub-title">Need for and function of relational structures</h3>
+<p>A <strong>flat file</strong> keeps everything in one table. Then details repeat. If a sponsor gives money five times, the sponsor's name and telephone are typed five times.</p>
+<p>A <strong>relational structure</strong> splits the data into several tables, each about one thing, and links them. The function is to store each fact once.</p>
+<div class="table-wrap"><table><thead><tr><th>Problem with one big table</th><th>How linked tables help</th></tr></thead><tbody>
+<tr><td>Duplicated data wastes storage.</td><td>Each detail is stored once.</td></tr>
+<tr><td>Typing errors and mismatches (Nicole / Nicola) give inconsistent data.</td><td>Change it in one place only, so data stays consistent.</td></tr>
+<tr><td>Changing a detail means editing many records.</td><td>Edit one record.</td></tr>
+<tr><td>Deleting a record may remove other facts you wanted to keep.</td><td>Facts are held separately.</td></tr>
+<tr><td>Hard to record many values for one item.</td><td>Link tables hold any number of related records.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Primary, foreign and composite keys</h3>
+<ul>
+<li>A <strong>primary key</strong> is a field whose value is different in every record, so it identifies one record only. It cannot be empty. Examples: <code>StaffID</code>, <code>SponsorID</code>. Often an AutoNumber is used.</li>
+<li>A <strong>foreign key</strong> is a field in one table that holds the primary key value of a record in another table. It makes the link. Example: <code>CategoryID</code> in the Sponsor table points to the Category table.</li>
+<li>A <strong>composite key</strong> uses two or more fields together as the primary key, because no single field is unique. Example: in a Donation table, <code>CompetitionID</code> plus <code>SponsorID</code> is unique for each donation, though each alone repeats.</li>
+</ul>
+<div class="callout warn"><p>The foreign key must have a data type that matches the primary key (a Text key must match a Text key; an AutoNumber key is matched by a Number foreign key, not another AutoNumber). The mark scheme credits matching key types.</p></div>
+
+<h3 class="sub-title">Relationships</h3>
+<p>A <strong>relationship</strong> says how records in one table match records in another.</p>
+<div class="table-wrap"><table><thead><tr><th>Relationship</th><th>Meaning</th><th>Example</th><th>How it is built</th></tr></thead><tbody>
+<tr><td>One-to-many (seen from the other side, many-to-one)</td><td>One record in table A matches many in table B. Many in B match one in A.</td><td>One category has many sponsors. Many sponsors belong to one category.</td><td>Put the primary key of the "one" table as a foreign key in the "many" table.</td></tr>
+<tr><td>Many-to-many</td><td>Many records in A match many in B.</td><td>A member attends many classes. A class has many members.</td><td>Not allowed directly. Create a link table holding both keys; they form a composite key. This gives two one-to-many relationships.</td></tr>
+<tr><td>One-to-one</td><td>One record in A matches one in B.</td><td>One staff member has one parking permit.</td><td>Use the same primary key in both tables. Used to separate rarely used or private fields.</td></tr>
+</tbody></table></div>
+
+<figure class="diagram"><svg viewBox="0 0 720 230" role="img" aria-label="Entity relationship diagram: Member to Attendance is one-to-many, Class to Attendance is one-to-many">
+<defs><marker id="arr-18-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="50" width="190" height="110"/>
+<text class="dg-bold" x="115" y="75" text-anchor="middle">Member</text>
+<line class="dg-line" x1="20" y1="85" x2="210" y2="85"/>
+<text class="dg-text" x="35" y="110" text-anchor="start">MemberID (PK)</text>
+<text class="dg-text" x="35" y="135" text-anchor="start">Surname</text>
+<rect class="dg-accent" x="265" y="50" width="190" height="110"/>
+<text class="dg-bold" x="360" y="75" text-anchor="middle">Attendance</text>
+<line class="dg-line" x1="265" y1="85" x2="455" y2="85"/>
+<text class="dg-text" x="280" y="110" text-anchor="start">MemberID (PK, FK)</text>
+<text class="dg-text" x="280" y="135" text-anchor="start">ClassID (PK, FK)</text>
+<rect class="dg-box" x="510" y="50" width="190" height="110"/>
+<text class="dg-bold" x="605" y="75" text-anchor="middle">Class</text>
+<line class="dg-line" x1="510" y1="85" x2="700" y2="85"/>
+<text class="dg-text" x="525" y="110" text-anchor="start">ClassID (PK)</text>
+<text class="dg-text" x="525" y="135" text-anchor="start">ClassDate</text>
+<line class="dg-line" x1="210" y1="105" x2="265" y2="105"/>
+<line class="dg-line" x1="510" y1="105" x2="455" y2="105"/>
+<path class="dg-line" d="M249,105 L265,94 M249,105 L265,116"/>
+<path class="dg-line" d="M471,105 L455,94 M471,105 L455,116"/>
+<text class="dg-small" x="360" y="200" text-anchor="middle">Many members to many classes, built with a link table</text>
+</svg><figcaption>A many-to-many relationship is split into two one-to-many relationships by a link table. PK = primary key, FK = foreign key.</figcaption></figure>
+
+<div class="runner" data-lang="sql" data-title="Tables linked by keys"><pre class="runner-setup">CREATE TABLE Category (CategoryID INTEGER PRIMARY KEY, CategoryName TEXT);
+CREATE TABLE Sponsor (
+    SponsorID INTEGER PRIMARY KEY,
+    SponsorName TEXT,
+    Telephone TEXT,
+    CategoryID INTEGER REFERENCES Category(CategoryID)
+);
+CREATE TABLE Donation (
+    CompetitionID INTEGER,
+    SponsorID INTEGER REFERENCES Sponsor(SponsorID),
+    Amount REAL,
+    PRIMARY KEY (CompetitionID, SponsorID)
+);
+INSERT INTO Category VALUES (1, 'Local business'), (2, 'Charity');
+INSERT INTO Sponsor VALUES (10, 'Bright Ltd', '01611234567', 1), (11, 'Helping Hands', '01617654321', 2);
+INSERT INTO Donation VALUES (1, 10, 500), (2, 10, 750), (1, 11, 300);</pre><pre>SELECT s.SponsorName, c.CategoryName, d.CompetitionID, d.Amount
+FROM Donation d
+JOIN Sponsor s ON d.SponsorID = s.SponsorID
+JOIN Category c ON s.CategoryID = c.CategoryID;</pre></div>
+<p>Sponsor details are stored once. Bright Ltd gave twice but its name and telephone appear only once in the Sponsor table.</p>
+
+<div class="derive" data-title="Build a structure from a flat list"><div class="step"><p>A sponsor list has the fields: SponsorName, Telephone, Category, CompetitionID, AmountDonated. Sponsors repeat. Make an efficient structure.</p></div><div class="step"><p>Category repeats text: make a Category table (CategoryID as primary key, CategoryName).</p></div><div class="step"><p>Make a Sponsor table (SponsorID primary key, name, telephone as Text, CategoryID as foreign key).</p></div><div class="step"><p>Make a Donation table (CompetitionID, SponsorID, Amount as Currency). Use CompetitionID plus SponsorID as the composite key.</p></div><div class="step"><p>Set one-to-many relationships Category to Sponsor and Sponsor to Donation, and enforce referential integrity.</p><p class="why">This matches the mark scheme: category table, sponsor table with foreign key, donation table with composite key, 1:M relationships, Text for telephone and Currency for amount.</p></div></div>
+
+<h3 class="sub-title">Referential integrity</h3>
+<p><strong>Referential integrity</strong> is a rule that every foreign key value must match an existing primary key value in the related table. In the software you tick "Enforce Referential Integrity" when creating the relationship.</p>
+<ul>
+<li>You cannot add a donation for a SponsorID that does not exist.</li>
+<li>You cannot delete a sponsor that still has donations (unless cascade delete is chosen).</li>
+<li>It stops <strong>orphan records</strong>: records that point to something that is gone.</li>
+</ul>
+<div class="callout tip"><p>Cascade update changes the foreign keys if a primary key changes. Cascade delete removes the linked records when the parent is deleted. Use cascade delete carefully, as it can remove data you meant to keep.</p></div>
+<div class="callout ms"><p>Mark schemes for the build tasks credit: sensible table and field names used consistently, correct fields in each table, 1:M relationships, a primary key on each table, a composite key on the link table, correct data types, and referential integrity enforced.</p></div>
+
+<h3 class="sub-title">Evaluating a relational structure</h3>
+<p>For a written evaluation, link your points to the scenario. Check these.</p>
+<ul>
+<li><strong>Duplication.</strong> Is any detail stored more than once?</li>
+<li><strong>Keys.</strong> Does each table have a suitable primary key? Are foreign keys and composite keys used where needed, with matching types?</li>
+<li><strong>Referential integrity.</strong> Is it applied on every link, so there are no orphan records?</li>
+<li><strong>Data types.</strong> Currency for amounts, Text for telephone, Date/Time for dates.</li>
+<li><strong>Can it record what the user needs?</strong> A common question asks why a structure cannot record members attending classes. The answer is often that a many-to-many link is missing, or a key cannot repeat. Recommend a link table with a composite key.</li>
+</ul>
+<div class="callout ms"><p>Level 3 answers (top marks) give a balanced judgement with evidence from the scenario: strengths and weaknesses, and a justified recommendation. Name the tables and keys you would add.</p></div>
+
+<div class="mcq"><p class="mcq-q">What is a foreign key?</p><div class="mcq-options"><button data-why="That describes a primary key.">A field that makes every record in its own table unique</button><button data-correct>A field that holds the primary key value of a record in another table</button><button data-why="That describes a composite key.">Two fields used together as a key</button><button data-why="That is validation, not a key.">A field that can only hold certain values</button></div><p class="mcq-why">The foreign key is how the two tables are linked.</p></div>
+<div class="mcq"><p class="mcq-q">Students take many courses and each course has many students. How should this be stored?</p><div class="mcq-options"><button data-why="This repeats data and cannot store a list neatly.">List all course names in one student field</button><button data-why="Many-to-many cannot be built directly with a single foreign key.">Put a CourseID foreign key in the student table only</button><button data-why="A one-to-one relationship would allow only one course per student.">A one-to-one link between the tables</button><button data-correct>A link table holding StudentID and CourseID as a composite key</button></div><p class="mcq-why">The link table turns a many-to-many relationship into two one-to-many relationships.</p></div>
+<div class="mcq"><p class="mcq-q">What does enforcing referential integrity prevent?</p><div class="mcq-options"><button data-why="That is a range check.">Numbers entered outside a range</button><button data-why="That is a presence check.">Leaving a field empty</button><button data-correct>A foreign key value with no matching primary key in the related table</button><button data-why="Referential integrity does not control data types.">Using the wrong data type</button></div><p class="mcq-why">It stops orphan records.</p></div>
+<div class="mcq"><p class="mcq-q">Why is CompetitionID plus SponsorID a good composite key for a donation table?</p><div class="mcq-options"><button data-why="Neither field alone is guaranteed unique, so a single key is not enough.">Each field alone is unique</button><button data-why="It is not about size.">It makes the table smaller</button><button data-why="Composite keys are not related to formatting.">It formats the amount</button><button data-correct>Each pair appears once, although each field alone repeats</button></div><p class="mcq-why">The pair identifies one donation by one sponsor to one competition.</p></div>
+
+<h2 class="section-title" id="sp-18-3"><span class="spec-badge"><small>Spec</small>18.3</span>Data entry and validation techniques</h2>
+
+<div class="callout spec"><ul>
+<li>Know why stored data must be suitable for processing, and how to achieve it.</li>
+<li>Use validation checks: presence, range, lookup, list, format (picture) and length.</li>
+<li>Write clear, helpful error messages.</li>
+<li>Improve data entry with user help, input masks, dropdown lists, radio buttons, check boxes and automated processes.</li>
+<li>Evaluate these techniques for a given problem.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Data must be accurate, complete and in the right form, or processing gives wrong results.</li>
+<li><strong>Validation</strong> checks that data is sensible and allowed. It does not prove that data is correct.</li>
+<li>Six checks: presence, range, lookup, list, format (picture), length.</li>
+<li>A good error message says what is wrong and how to fix it.</li>
+<li>Controls such as dropdown lists and input masks prevent errors before they happen.</li>
+</ul>
+
+<h3 class="sub-title">Why stored data must be suitable for processing</h3>
+<p>A computer processes exactly what it is given. If data is missing, in the wrong format or impossible, the results are wrong. This is called "garbage in, garbage out".</p>
+<ul>
+<li>Searches and sorts fail if the same thing is entered in different ways.</li>
+<li>Calculations fail if a number field holds text.</li>
+<li>Reports and decisions based on bad data are unreliable.</li>
+</ul>
+<p>The methods used to achieve suitable data are: choosing correct data types and structures (18.1, 18.2), validation checks, helpful error messages, and good data entry design. <strong>Verification</strong> (checking that data matches the source, for example by typing it twice) is a different idea from validation.</p>
+<div class="callout warn"><p>Valid data is not always correct. A date of birth of 01/01/1990 passes a validation check even if the real date was 02/01/1990.</p></div>
+
+<h3 class="sub-title">Validation checks</h3>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Presence check</strong></td><td>Makes sure a required field is not left empty. In Access: Required = Yes, or Is Not Null.</td><td>Email must be entered.</td></tr>
+<tr><td><strong>Range check</strong></td><td>Makes sure a number or date is between a lowest and highest value.</td><td><code>&gt;=100 And &lt;=1500</code> for a price.</td></tr>
+<tr><td><strong>Lookup check</strong></td><td>Checks the value against records in another table, so only existing values are allowed.</td><td>A CategoryID must exist in the Category table.</td></tr>
+<tr><td><strong>List check</strong></td><td>Allows only values from a fixed list typed into the field.</td><td>Quiz day must be Monday to Sunday.</td></tr>
+<tr><td><strong>Format (picture) check</strong></td><td>Checks the pattern of characters, such as letters and digits in a set order.</td><td>Postcode <code>LL0 0LL</code>.</td></tr>
+<tr><td><strong>Length of data check</strong></td><td>Checks the number of characters is within a limit or exact.</td><td>A last name of at most 25 characters.</td></tr>
+</tbody></table></div>
+<p>A lookup check and a list check are close. The list check uses a short fixed list; the lookup uses values stored in another table, which can change.</p>
+
+<h3 class="sub-title">Writing validation rules</h3>
+<p>In database software you enter a <strong>validation rule</strong> and a <strong>validation text</strong> (the message shown on failure).</p>
+<ul>
+<li>Range: <code>&gt;=250 And &lt;=1500</code></li>
+<li>Presence: set Required to Yes, or rule <code>Is Not Null</code></li>
+<li>Length: <code>Len([LastName])&lt;=25</code> (or set the field size to 25)</li>
+<li>List: <code>In ("Mon","Tue","Wed")</code>, or a combo box with Limit to List set to Yes</li>
+<li>Format: an input mask. In Access <code>L</code> means a required letter, <code>0</code> a required digit, <code>&gt;</code> forces upper case, <code>&lt;</code> forces lower case. So <code>&gt;LL0 0LL</code> is a postcode pattern in capitals, and <code>&gt;L&lt;?????</code> forces a capital first letter then lower case.</li>
+</ul>
+<div class="runner" data-lang="sql" data-title="Validation rules in a table"><pre class="runner-setup">CREATE TABLE Art (
+    ArtID INTEGER PRIMARY KEY,
+    Title TEXT NOT NULL,
+    MinPrice REAL CHECK (MinPrice >= 100 AND MinPrice <= 1500),
+    Day TEXT CHECK (Day IN ('Mon','Tue','Wed','Thu','Fri','Sat','Sun'))
+);
+INSERT INTO Art VALUES (1, 'Sunset', 250, 'Mon');</pre><pre>INSERT INTO Art VALUES (2, 'Harbour', 90, 'Tue');</pre></div>
+<p>Run it. The second insert fails because 90 is outside the range 100 to 1500. The database rejects it.</p>
+
+<h3 class="sub-title">Test data</h3>
+<p>To show a check works, test it with three kinds of data.</p>
+<ul>
+<li><strong>Normal (valid):</strong> accepted.</li>
+<li><strong>Boundary:</strong> values at the edges. For a range 45 to 60 test 44, 45, 60 and 61.</li>
+<li><strong>Invalid:</strong> must be rejected, such as text where a number is needed, or an empty field.</li>
+</ul>
+<div class="derive" data-title="Validate an activity ID and duration"><div class="step"><p>ActivityID must be exactly three capital letters. Duration must be 45 to 60 minutes. What checks and tests?</p></div><div class="step"><p>ActivityID: input mask <code>&gt;LLL</code> (format and length check, forces capitals). Test: abc (lower case), ABCD (too long), A12 (numbers), ABC (valid).</p></div><div class="step"><p>Duration: range check <code>&gt;=45 And &lt;=60</code>. Test boundaries 44 and 61 (rejected), 45 and 60 (accepted).</p></div><div class="step"><p>Title: presence check. Test blank (rejected) and a real title (accepted).</p><p class="why">This is the pattern the 9-mark recommendation question rewards: each field, the check, the reason, and test data including boundaries.</p></div></div>
+
+<h3 class="sub-title">Error messages</h3>
+<p>An <strong>error message</strong> tells the user their entry was rejected. A good one is:</p>
+<ul>
+<li><strong>Specific:</strong> says which field and what is wrong.</li>
+<li><strong>Helpful:</strong> says what to do, including the allowed range or format.</li>
+<li><strong>Polite and plain:</strong> no codes or jargon.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Poor</th><th>Good</th></tr></thead><tbody>
+<tr><td>Invalid entry</td><td>The amount must be between 250 and 1500. Please enter a whole number of pounds in that range.</td></tr>
+<tr><td>Error 3314</td><td>Email is required. Please type the customer's email address.</td></tr>
+<tr><td>Wrong</td><td>Enter the telephone number as (05944) 11111111, using 13 digits.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For a validation rule the mark is for the correct rule, and a second mark for suitable validation text that fits the check (for example it mentions 100 to 1500 for a price range).</p></div>
+
+<h3 class="sub-title">Techniques to improve data entry</h3>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>What it is</th><th>How it improves quality</th></tr></thead><tbody>
+<tr><td><strong>User help</strong></td><td>Prompts, tooltips, labels and instructions, such as a hint "dd/mm/yyyy".</td><td>Users know what to enter, so fewer mistakes.</td></tr>
+<tr><td><strong>Input mask</strong></td><td>A template that fixes the pattern of characters as you type, such as <code>(00000) 00000000</code>.</td><td>Forces the right format and length. Can force capitals.</td></tr>
+<tr><td><strong>Dropdown list</strong> (combo box)</td><td>The user picks from a list. With Limit to List they cannot type anything else.</td><td>Only valid values; consistent spelling; quick.</td></tr>
+<tr><td><strong>Radio buttons</strong></td><td>A set of options where only one can be chosen.</td><td>One answer only. Good for few options, such as Male / Female / Other.</td></tr>
+<tr><td><strong>Check boxes</strong></td><td>Tick boxes where any number may be selected. A single one gives Yes/No.</td><td>Easy yes/no or multiple choices with no typing.</td></tr>
+<tr><td><strong>Automated processes</strong></td><td>The system fills or calculates data itself: AutoNumber keys, default values, today's date, lookups, calculated fields.</td><td>Removes typing errors and saves time.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Pick the control to fit the data: radio buttons for one choice from a few; check boxes for several choices; a dropdown for one choice from many; an input mask for a set pattern.</p></div>
+
+<h3 class="sub-title">Evaluating data accuracy techniques</h3>
+<p>To evaluate, say when each technique suits the problem, and when it does not, then reach a judgement.</p>
+<ul>
+<li><strong>Presence:</strong> good for names, emails and key fields. Weak: it does not check the content.</li>
+<li><strong>Email or postcode format:</strong> suited to a set pattern. Not suited to names, where patterns vary.</li>
+<li><strong>Lookup:</strong> suited to foreign keys, so only existing records are chosen.</li>
+<li><strong>Length:</strong> suited to text fields with limits.</li>
+<li><strong>Range and list:</strong> only suit data with fixed limits or fixed values. They are unsuitable for free text or values that change often.</li>
+<li><strong>Controls such as dropdowns and radio buttons</strong> prevent errors but limit what a user can enter, and long lists are awkward.</li>
+<li>No check proves data is correct. Verification and careful design also help.</li>
+</ul>
+<div class="callout ms"><p>In the 9-mark evaluation, top marks need a balanced judgement with evidence: explain when each of the six checks is used, apply it to named fields in the tables (presence on name and email, format on email, lookup on foreign keys, length on text, and why range and list are unsuitable for some fields).</p></div>
+
+<div class="mcq"><p class="mcq-q">A field accepts only whole numbers from 1 to 5. Which check is this?</p><div class="mcq-options"><button data-why="A presence check only tests that something was entered.">Presence check</button><button data-why="A format check tests the pattern of characters.">Format check</button><button data-correct>Range check</button><button data-why="A length check counts characters.">Length check</button></div><p class="mcq-why">A range check tests that a value is between a lowest and highest value.</p></div>
+<div class="mcq"><p class="mcq-q">Which test values are the boundary values for a range of 45 to 60?</p><div class="mcq-options"><button data-why="These are not at the edges of the range.">50 and 55</button><button data-why="That tests the extremes of what a person could type, not the edges.">0 and 1000</button><button data-why="These are only the valid edges; invalid edges also need testing.">45 and 60 only</button><button data-correct>44, 45, 60 and 61</button></div><p class="mcq-why">Test each edge value and the value just outside it.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the best error message for a failed range check on Amount?</p><div class="mcq-options"><button data-why="This tells the user nothing about the problem.">Invalid</button><button data-why="A code means nothing to a user.">Error 12</button><button data-correct>Amount must be between 250 and 1500. Please enter a value in that range.</button><button data-why="This does not say what to do.">You made a mistake</button></div><p class="mcq-why">A good message names the field, the limits and what to do.</p></div>
+<div class="mcq"><p class="mcq-q">Which control allows the user to pick only one option from a short set?</p><div class="mcq-options"><button data-why="Check boxes allow several choices.">Check boxes</button><button data-correct>Radio buttons</button><button data-why="A text box lets the user type anything.">Text box</button><button data-why="An input mask controls a typed pattern.">Input mask</button></div><p class="mcq-why">Radio buttons allow only one choice at a time.</p></div>
+<div class="mcq"><p class="mcq-q">Why does a validation check not guarantee that data is correct?</p><div class="mcq-options"><button data-why="Validation can check formats and ranges.">It cannot test anything</button><button data-correct>Data can be sensible and allowed but still wrong</button><button data-why="Presence checks do not make data correct.">It only checks that data is present</button><button data-why="Validation applies to all fields set up.">It works only on text</button></div><p class="mcq-why">A date of birth in range can still be the wrong date.</p></div>
+</div>
+</main>
+</body>
+</html>
