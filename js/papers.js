@@ -101,9 +101,12 @@
     // A list with "base" (IT: tools/papers/stage-it-papers.py) keeps its files at that address, in
     // the extra bank, not behind /paper-pdf/.
     // (A local preview, tools/serve.py, has the extra bank's folder at /_xbank/.)
-    if (data.base) {
+    // A single paper can be there too: its files carry their own "base" (Chemistry and Biology
+    // Unit 4, June 2026).
+    const base = file.base || data.base;
+    if (base) {
       const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
-      return (local ? data.base.replace('https://ialprep-bank.pages.dev/', '/_xbank/') : data.base) + encodeURIComponent(file.file);
+      return (local ? base.replace('https://ialprep-bank.pages.dev/', '/_xbank/') : base) + encodeURIComponent(file.file);
     }
     const id = drive[data.tag + '/' + file.file];
     return id ? 'https://drive.google.com/file/d/' + id + '/view' : VIEW + data.tag + '/' + encodeURIComponent(file.file);

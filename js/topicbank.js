@@ -4153,7 +4153,7 @@
           // "May", the papers list "Jun".
           const hit = paperIndex && (paperIndex.get(it.paper) || paperIndex.get(it.paper.replace(/_May(\d{4})$/, '_Jun$1')));
           const full = hit && hit.paper.ms
-            ? { t: 'Full mark scheme: ' + paperLabel(it) + ' (' + it.unit + ')', o: { pt: 9.5, color: '#0044cc', url: hit.base ? hit.base + hit.paper.ms.file : driveHref(hit.tag + '/' + hit.paper.ms.file) || PAPER_VIEW + hit.tag + '/' + hit.paper.ms.file } }
+            ? { t: 'Full mark scheme: ' + paperLabel(it) + ' (' + it.unit + ')', o: { pt: 9.5, color: '#0044cc', url: (hit.paper.ms.base || hit.base) ? (hit.paper.ms.base || hit.base) + hit.paper.ms.file : driveHref(hit.tag + '/' + hit.paper.ms.file) || PAPER_VIEW + hit.tag + '/' + hit.paper.ms.file } }
             : it.msf ? { t: 'Full mark scheme: ' + it.msf.split('/').pop(), o: { pt: 9.5, color: '#5b6573' } } : null;
           if (pic) {
             // The heading, the mark scheme and the lines under it (whose it is, the link to the whole

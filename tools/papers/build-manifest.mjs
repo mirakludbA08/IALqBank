@@ -399,6 +399,14 @@ function buildSubject(subject) {
     (p.extra = p.extra || []).push({ file: name, label: x.label, bytes });
   }
 
+  // Papers kept in the extra bank (their files carry "base" and were added by hand, from a folder
+  // this script does not read) are kept from the current list, so a rebuild does not drop them.
+  try {
+    const old = JSON.parse(fs.readFileSync(`${ROOT}/data/papers-${subject}.json`, 'utf8'));
+    const have = new Set(papers.map((p) => p.id));
+    for (const p of old.papers || []) if (p.qp && p.qp.base && !have.has(p.id)) papers.push(p);
+  } catch (e) { /* no list yet */ }
+
   papers.sort((a, b) => b.year - a.year || MONTH_ORDER[b.month] - MONTH_ORDER[a.month]
     || a.code.localeCompare(b.code) || (a.variant || '').localeCompare(b.variant || ''));
 
