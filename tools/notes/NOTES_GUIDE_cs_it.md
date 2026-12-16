@@ -1,7 +1,7 @@
 # Writing the Computer Science and IT notes
 
 The notes for Computer Science (`cs`, Cambridge International AS & A Level 9618) and IT (`it`,
-Pearson Edexcel International A Level, WIT11 to WIT14) are written as small HTML fragments, one
+Cambridge International AS & A Level Information Technology 9626) are written as small HTML fragments, one
 per spec point, and `tools/notes/build-cs-it-notes.py` joins them into the pages under
 `notes/cs/` and `notes/it/`. This file is the brief for whoever writes a fragment.
 
@@ -36,8 +36,10 @@ and check themselves. So:
 
 - CS: `C:\ABKclaudeThingies\IALprep\bank\spec\cs-syllabus.txt` (the syllabus statements and
   guidance; find your section) and `...\bank\spec\cs-taxonomy.txt` (the codes).
-- IT: `C:\ABKclaudeThingies\IALprep\bank\spec\it-spec-unit<1-4>.txt` (the specification text of the
-  unit; find your topic) and `...\bank\spec\it-taxonomy.txt`.
+- IT: `C:\ABKclaudeThingies\IALprep\bank\spec\it-syllabus.txt` (the syllabus content, every
+  sub-topic with its bullet points; find your topic) and `...\bank\spec\it-taxonomy.txt` (the codes).
+  Each first-level bullet of a sub-topic is a learning statement; its indented bullets are the
+  items that must each be taught.
 - Past questions for a spec point: `C:\ABKclaudeThingies\IALprep\bank\<subject>\_notes_in\<n.m>.txt`.
 
 ## intro.html
@@ -100,9 +102,21 @@ page can be checked: `<!-- coverage: "show understanding of binary prefixes" -> 
   values in `<code>`.
 - CS pseudocode follows the Cambridge pseudocode guide: keywords in capitals, `←` for assignment,
   `//` comments, `DECLARE Name : TYPE`, arrays `ARRAY[1:10] OF INTEGER`, 3 or 4 spaces of indent.
-- IT pages: this is Pearson Edexcel IT, so HTML5, CSS and JavaScript as the specification lists
-  them, and SQL and relational databases for Unit 4.
+- IT pages: this is Cambridge 9626. Topics 1 to 7 and 12 to 16 are theory (Papers 1 and 3): the
+  exam asks to describe, explain, compare, discuss and evaluate, so give the points a mark scheme
+  credits, with advantages and disadvantages where the syllabus asks for them. Topics 8 to 11 and
+  17 to 21 are also examined by practical tasks done on a computer (Papers 2 and 4): teach the
+  method as numbered steps, name no brand of software, and show what is typed. Spreadsheet
+  formulas in the usual syntax (`=VLOOKUP(B2,Rates!$A$2:$C$9,3,FALSE)`) as a
+  `<pre class="code" data-lang="text">` listing with a small table of the cells they act on;
+  database queries as a table of fields and criteria, the way a query design grid shows them;
+  mail merge fields and rules written out (`{ IF { MERGEFIELD Balance } > 0 "..." "..." }`).
+  Topic 21 (programming for the web) is HTML, CSS and JavaScript: use `web` and `js` runners.
+  Topic 4 (algorithms and flowcharts) uses pseudocode and flowchart diagrams: draw flowcharts as
+  SVG diagrams with the standard symbols, and use the `pseudocode` runner only for code that
+  stays inside what the runner supports.
 - British spelling. "Mark scheme", not "markscheme". Say "the exam" or "Paper 1", not "CAIE says".
+- IT front matter: the `description` starts "Revise Cambridge IT (9626) Topic N:".
 
 ### Diagrams (inline SVG)
 
@@ -172,7 +186,9 @@ A ready-made tool, placed with `<div class="cs-widget" data-widget="NAME"></div>
 | `ip` | types an IPv4 address and subnet mask; sees the network and host parts in binary | IP addressing, subnetting |
 | `hash` | inserts keys into a hash table; sees collisions and where records go | hashing, random files |
 
-Use a widget only on the spec point it belongs to. Do not invent other widget names.
+Use a widget only on the spec point it belongs to. Do not invent other widget names. On IT pages
+the widgets that can apply are `parity` (1.4, parity checks), `filesize` (19.3, bitmap file size)
+and `ip` (14, IP addresses), and only if the sub-topic's syllabus text names that idea.
 
 ## When you finish
 

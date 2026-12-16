@@ -19,19 +19,19 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
 <link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
-<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
-<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
-<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
-<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
-<script src="../../js/sitemap.js?v=20261216-n2"></script>
-<script src="../../js/notes-cs.js?v=20261216-n2"></script>
-<script src="../../js/script.js?v=20261216-n2" defer></script>
-<script src="../../js/coderun.js?v=20261216-n2" defer></script>
-<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-cs.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
     <script src="../../js/theme.js?v=20261205-og1"></script>
     <script src="../../js/motion.js?v=20261114-d5"></script>
-    <script src="../../js/nav.js?v=20261216-n2" defer></script>
-<script src="../../js/control.js?v=20261216-cs2" defer></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
 </head>
 <body>
 <nav class="sidebar"></nav>
@@ -390,7 +390,7 @@ ENDFUNCTION</code></pre>
 <div class="step"><p>0.1875 = 0.0011 binary. With the sign bit: <code>0.0011</code>.</p></div>
 <div class="step"><p>To make the first two bits differ, move the point 2 places right: <code>0.11</code>. Moving right means the exponent is -2, which is 111110.</p><p class="why">Answer: mantissa 0110000000, exponent 111110. Check: 0.75 x 2<sup>-2</sup> = 0.1875.</p></div>
 </div>
-<div class="callout tip"><p>A quicker way for a negative number: normalise the positive number first, then take the two's complement of the mantissa only. The exponent stays the same. (-96.75 and +96.75 share the same exponent.)</p></div>
+<div class="callout tip"><p>A quicker way for a negative number: normalise the positive number first, then take the two's complement of the mantissa only. The exponent stays the same. (-96.75 and +96.75 share the same exponent.) One exception: if the result starts 11 it is not normalised, so shift the mantissa left one place and take 1 off the exponent. This happens for powers of two: +4 is 0100000000 with exponent 3, but -4 is 1000000000 with exponent 2.</p></div>
 <div class="cs-widget" data-widget="float"></div>
 
 <h3 class="sub-title">Normalisation</h3>
@@ -415,7 +415,6 @@ ENDFUNCTION</code></pre>
 <li>It gives the maximum number of significant bits, so the best precision for the bits available.</li>
 <li>It removes wasted leading zeros (or ones).</li>
 <li>It avoids several different representations of the same number.</li>
-<li>It gives the widest range for the bits used.</li>
 </ul>
 <div class="callout ms"><p>For "describe a problem of unnormalised numbers": loss of precision, redundant leading zeros or ones, bits lost at the right, multiple representations of one number.</p></div>
 

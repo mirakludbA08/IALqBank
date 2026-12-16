@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animation · Cambridge International AS & A Level IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/20-animation">
+<meta name="description" content="Revise Cambridge IT (9626) Topic 20: frames, key frames, tweening, morphing, masks, paths, layers, frame rates, animation types and avars.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Animation · Cambridge International AS & A Level IT notes">
+<meta property="og:description" content="Revise Cambridge IT (9626) Topic 20: frames, key frames, tweening, morphing, masks, paths, layers, frame rates, animation types and avars.">
+<meta property="og:url" content="https://ialprep.com/notes/it/20-animation">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-it.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Animation</h1>
+<p class="IntroductionText">This topic is about making computer animations and the ideas behind them. Topic 20 has one sub-topic, 20.1, which covers how to set up a stage, build and animate vector objects with layers, paths and masks, the principles of frames, key frames and tweening, the different types of animation and their advantages and disadvantages, and the components and variables of an animation. It is an A Level topic: the theory is examined in Paper 3, and Paper 4 often has a large practical task where you build an animation to a precise brief and export it as an animated GIF.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-20-1"><span class="spec-badge"><small>Spec</small>20.1</span>Animation</h2>
+
+<div class="callout spec"><p>You must be able to: use animation software to create stop motion and key frame animations for a given audience and purpose; set up the stage (colour, size, aspect ratio with rulers, guides and grid, snapping); import and create vector objects (tracing bitmaps, adding text); control object properties (stroke and fill, size, position, orientation, transparency); set paths, use layers and apply masks; control frame rates, looping and stopping. You must also explain frames, key frames, property key frames, timings, coordinates, tweening (motion, shape, size, colour) and morphing; describe cel animation, stop motion, time lapse, flip book, CGI, 2D and 3D animation with their advantages and disadvantages; describe the primary, secondary and other components of an animation; and explain how animation variables control the position of an object or its parts.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>frame</strong> is one still image in the sequence. Shown quickly one after another, frames give the illusion of movement. The <strong>frame rate</strong> (frames per second, fps) sets how fast they are shown.</li>
+<li>A <strong>key frame</strong> sets the start or end state of a change. <strong>Tweening</strong> makes the software generate the frames in between automatically.</li>
+<li><strong>Morphing</strong> changes one image into a different image by mapping control points from one to the other and generating gradual in-between images.</li>
+<li><strong>Layers</strong> keep objects separate so each can be animated on its own; a <strong>mask</strong> shows the layers below it only through its shape.</li>
+<li>Drawing "on twos" at 24 fps means 12 drawings per second, each shown for 2 frames: smooth enough, and half the work of drawing on ones.</li>
+<li>In practical tasks, marks go to exact stage size, correct timings, smooth constant speed, undistorted objects and a seamless loop (or no loop, if asked).</li>
+</ul>
+
+<h3 class="sub-title">The basic principles of animation</h3>
+
+<h4>Frames</h4>
+<p class="explanation">A <strong>frame</strong> is one part of the sequence of an animation. It holds the images, shapes and text that are seen at that moment, and the settings (parameters) of each one, such as position, size and colour. A frame can be an ordinary frame, a key frame or a property key frame. The <strong>timeline</strong> shows all the frames in order, one row per layer.</p>
+
+<h4>Key frames</h4>
+<p class="explanation">A <strong>key frame</strong> is a frame where the animator sets the state of an object: where it is and what it looks like. Key frames are used because they:</p>
+<ul>
+<li>define the start and the end of a movement or change;</li>
+<li>define the movement that is seen (the important poses);</li>
+<li>define the timing, by their position in the frame sequence: two key frames 24 frames apart at 24 fps give a change that lasts 1 second.</li>
+</ul>
+
+<h4>Property key frames</h4>
+<p class="explanation">A <strong>property key frame</strong> records the value of one property of an object (for example its x position, rotation, scale, colour or transparency) at a particular frame, without making a full new key frame. Each property has its own track on the timeline.</p>
+<ul>
+<li>The animator sets or edits the property's value at that frame.</li>
+<li>The software creates the tween frames between property key frames.</li>
+<li>Different properties can change at different times: an object can keep moving while its colour changes only in the last second.</li>
+<li><strong>Roving</strong> key frames are not fixed to a time; the software moves them so the speed along a path stays constant.</li>
+<li>Easing (ease in, ease out) can be added so the change starts slowly or ends slowly.</li>
+<li>Property settings can be copied from one object's timeline to another.</li>
+</ul>
+
+<h4>Timings</h4>
+<p class="explanation"><strong>Timing</strong> is the number of frames an action takes, and so how long it lasts on screen. It controls how fast an object appears to move. The animator controls the apparent speed of an object through:</p>
+<ul>
+<li>the <strong>timeline</strong>: placing key frames further apart makes the change slower;</li>
+<li>the <strong>spacing</strong> of the object between frames: small steps look slow, big steps look fast;</li>
+<li>the <strong>number of frames</strong> used for the action;</li>
+<li>animating on <strong>ones, twos or threes</strong> (a new drawing every 1, 2 or 3 frames);</li>
+<li><strong>slow in and slow out</strong> (easing): more frames, closer together, at the start and end of a movement so it speeds up and slows down naturally.</li>
+</ul>
+<p class="explanation">Timing also tells the viewer about the object. Changing it changes the apparent <strong>weight</strong> and scale of an object (a heavy object starts and stops slowly), the <strong>emotional state</strong> of a character (a slow walk looks sad, a quick one excited), the perception of speed, and the meaning of the movement.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Drawn on</th><th>Drawings per second at 24 fps</th><th>Effect and use</th></tr></thead>
+<tbody>
+<tr><td>Ones</td><td>24 (a new drawing every frame)</td><td>The smoothest movement. Used for very fast action, a flurry of activity, or very smooth movement of many objects. The most work.</td></tr>
+<tr><td>Twos</td><td>12 (each drawing held for 2 frames)</td><td>Most animation is drawn on twos: the movement still looks smooth, but only half the drawings are needed, so it is quicker and uses less computer time and less precision. Slow movement looks smoother and livelier.</td></tr>
+<tr><td>Threes</td><td>8</td><td>Less drawing time and the object appears slower, but movement looks choppier. Suits some action and anime styles.</td></tr>
+<tr><td>Fours</td><td>6</td><td>Movement looks jerky or flashing; objects seem to jump.</td></tr>
+</tbody></table></div>
+
+<div class="callout ms"><p>For "explain how changes in frame rate affect how objects appear to move" (4 marks): frame rate is the number of frames shown per second; a low frame rate gives jerky or flickering movement; a high frame rate gives smooth movement; raising the playback rate without adding frames makes the animation shorter (and objects faster).</p></div>
+
+<h4>Coordinates</h4>
+<p class="explanation">Every object on the stage has <strong>coordinates</strong> (x, y) that give its position. In most animation software the origin (0, 0) is the <strong>top-left corner</strong> of the stage: x increases to the right and y increases <strong>downwards</strong>. The coordinates are measured to the object's registration (transformation) point, usually its top-left corner or its centre. 3D animation adds a z coordinate for depth.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="An 800 by 400 stage with the origin at the top left, x increasing to the right and y increasing downwards, and an object at x 500, y 200">
+<defs><marker id="arr-20-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="160" y="40" width="400" height="200"/>
+<text class="dg-small" x="150" y="34" text-anchor="end">(0, 0)</text>
+<text class="dg-small" x="570" y="252" text-anchor="start">(800, 400)</text>
+<line class="dg-line" x1="160" y1="20" x2="300" y2="20" marker-end="url(#arr-20-1-a)"/>
+<text class="dg-small" x="310" y="24" text-anchor="start">x increases to the right</text>
+<line class="dg-line" x1="140" y1="60" x2="140" y2="180" marker-end="url(#arr-20-1-a)"/>
+<text class="dg-small" x="130" y="130" text-anchor="end">y increases</text>
+<text class="dg-small" x="130" y="146" text-anchor="end">downwards</text>
+<line class="dg-dash" x1="160" y1="140" x2="410" y2="140"/>
+<line class="dg-dash" x1="410" y1="40" x2="410" y2="140"/>
+<circle class="dg-fill" cx="410" cy="140" r="12"/>
+<text class="dg-small" x="430" y="170" text-anchor="start">object at (500, 200)</text>
+<text class="dg-small" x="360" y="225" text-anchor="middle">Stage 800 by 400 pixels</text>
+</svg>
+<figcaption>Stage coordinates. Moving an object right adds to x; moving it down adds to y.</figcaption></figure>
+
+<h4>Inbetweening (tweening)</h4>
+<p class="explanation"><strong>Inbetweening</strong>, or <strong>tweening</strong>, is when the animator sets the key frames and the software generates the frames in between automatically. Each in-between frame changes the object a little, so the change looks smooth. Tweening tools can change:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tween of</th><th>What changes between the key frames</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Motion</td><td>The position (x, y coordinates), in a straight line or along a path; rotation can be tweened too.</td><td>A car drives across the stage; a wheel spins.</td></tr>
+<tr><td>Shape</td><td>The outline of a vector shape changes into another shape.</td><td>A circle becomes a square; a Wi-Fi arc grows from a point.</td></tr>
+<tr><td>Size</td><td>The scale (width and height) of the object.</td><td>Text grows from 12 pt to the width of the stage; a planet zooms to fill the frame.</td></tr>
+<tr><td>Colour</td><td>The fill or stroke colour, or tint, or transparency (alpha).</td><td>A leaf turns from green to brown; text fades in.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe how tweening creates the illusion of smooth movement" (2 marks): key frames set the start and end positions; the software generates the in-between frames automatically.</p></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="A timeline of 24 frames with a key frame at frame 1 and frame 24 and tweened frames between them">
+<defs><marker id="arr-20-1-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-text dg-bold" x="340" y="22" text-anchor="middle">Timeline: 24 frames at 24 fps (1 second)</text>
+<text class="dg-small" x="52" y="52" text-anchor="middle">1</text>
+<text class="dg-small" x="327" y="52" text-anchor="middle">12</text>
+<text class="dg-small" x="627" y="52" text-anchor="middle">24</text>
+<rect class="dg-box" x="40" y="60" width="600" height="40"/>
+<path class="dg-line" d="M65,60 V100 M90,60 V100 M115,60 V100 M140,60 V100 M165,60 V100 M190,60 V100 M215,60 V100 M240,60 V100 M265,60 V100 M290,60 V100 M315,60 V100 M340,60 V100 M365,60 V100 M390,60 V100 M415,60 V100 M440,60 V100 M465,60 V100 M490,60 V100 M515,60 V100 M540,60 V100 M565,60 V100 M590,60 V100 M615,60 V100"/>
+<circle class="dg-accent" cx="52" cy="80" r="7"/>
+<circle class="dg-accent" cx="627" cy="80" r="7"/>
+<line class="dg-dash" x1="62" y1="125" x2="615" y2="125" marker-end="url(#arr-20-1-b)"/>
+<text class="dg-small" x="340" y="145" text-anchor="middle">frames 2 to 23 generated by tweening</text>
+<text class="dg-small" x="40" y="180" text-anchor="start">Key frame 1: car at x = 0</text>
+<text class="dg-small" x="640" y="180" text-anchor="end">Key frame 24: car at x = 760</text>
+</svg>
+<figcaption>The animator draws only the two key frames. The software works out the 22 frames between them.</figcaption></figure>
+
+<p class="explanation">The software works out each in-between value by <strong>interpolation</strong>. For a linear motion tween, the position at frame f is: start + (end &minus; start) &times; (f &minus; 1) &divide; (frames &minus; 1). Run the code below to see the x value of each frame. Change <code>easing</code> to <code>true</code> to see slow in and slow out: the steps are small at the start and end and large in the middle.</p>
+<div class="runner" data-lang="js" data-title="How a motion tween fills in the frames"><pre>// Key frame 1: x = 0.  Key frame 24: x = 760.
+const startX = 0;
+const endX = 760;
+const frames = 24;        // 1 second at 24 fps
+const easing = false;     // try true
+
+for (let f = 1; f &lt;= frames; f++) {
+  let t = (f - 1) / (frames - 1);          // 0 at the first key frame, 1 at the last
+  if (easing) {
+    t = (1 - Math.cos(Math.PI * t)) / 2;   // slow in, slow out
+  }
+  const x = startX + (endX - startX) * t;
+  console.log("Frame " + f + ": x = " + x.toFixed(1));
+}</pre></div>
+
+<h4>Morphing</h4>
+<p class="explanation"><strong>Morphing</strong> changes one image smoothly into a different image, for example a sad face into a smiling face, or a person into an animal. The effect is a seamless transformation: the viewer sees one thing become another, with no cut.</p>
+<ol>
+<li>The animator places <strong>control points</strong> (key points) on matching features of both images, such as the corners of the mouth and the eyes. A grid or mesh may be used.</li>
+<li>The software maps each control point in the first image to its partner in the second (<strong>pixel mapping</strong>). In <strong>forward mapping</strong> each pixel of the source is sent to a position in the destination; in <strong>reverse mapping</strong> each pixel of the destination is fetched from the source.</li>
+<li>Pixels are relocated a little in each intermediate image, so the shape distorts gradually. A weighting (for example a Gaussian function) makes pixels near a control point move more than pixels far from it.</li>
+<li>At the same time the old image fades out and the new image fades in (a cross-dissolve), so the colours blend as the shapes change.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Tweening</th><th>Morphing</th></tr></thead>
+<tbody>
+<tr><td>Similarity</td><td colspan="2">Both create intermediate frames automatically between a start state and an end state, to give a smooth change over time.</td></tr>
+<tr><td>What changes</td><td>Properties of the same object: position, shape, size, colour.</td><td>One image or object becomes a different one.</td></tr>
+<tr><td>How</td><td>Interpolates property values between key frames.</td><td>Maps control points and grids between two images, distorts pixels and cross-fades.</td></tr>
+<tr><td>Typical use</td><td>Moving and resizing objects in most animations.</td><td>Special effects: a face changes into another face.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Compare and contrast tweening and morphing" (5 marks) needs at least one similarity and one difference. Credited points: morphing turns one object into another using grids and control points; tweening creates intermediate frames between key frames.</p></div>
+
+<h3 class="sub-title">Creating an animation with software tools</h3>
+<p class="explanation">An animation must meet the needs of its <strong>intended application</strong> (an advert, a website banner, a teaching aid, a film) and its <strong>audience</strong> (age, interests, what device they use). This decides the style (bright cartoon or realistic), the length, the speed of the action, the text size, and the output format: an animated GIF for a web page, or a video file for broadcast.</p>
+
+<h4>Stop motion and key frame animation</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Stop motion animation</th><th>Key frame animation</th></tr></thead>
+<tbody>
+<tr><td>Every frame is made separately: a photo or drawing of the scene, with the objects moved slightly between frames.</td><td>The animator defines the start state of an object in a key frame, then the new states in later key frames.</td></tr>
+<tr><td>Played back at, for example, 12 or 24 fps, the small changes look like movement.</td><td>The software tweens the intermediate frames.</td></tr>
+<tr><td>Speed is controlled by how far objects move per frame and how many times a frame is repeated.</td><td>Speed is controlled by the number of frames between key frames (the timing).</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain how stop motion (2) and key frame (3) animation create the illusion of movement": stop motion, each frame drawn or photographed separately with objects slightly moved, shown at 12 or 24 frames per second; key frame, define the start state, later key frames set new states, the software tweens the frames between, and the timing sets the speed.</p></div>
+
+<h4>Configuring the stage, frame or canvas</h4>
+<ul>
+<li><strong>Colour</strong>: the background colour of the stage, chosen by name, hex or RGB (for example RGB 200, 255, 200).</li>
+<li><strong>Size</strong>: width and height in pixels (for example 640 by 480). This is the size of the exported animation.</li>
+<li><strong>Aspect ratio</strong>: the ratio of width to height. 640 by 480 is 4:3; 1280 by 720 is 16:9. Keep it when resizing objects so they are not distorted (lock the width and height together).</li>
+<li><strong>Rulers</strong> along the top and left edge show measurements in pixels, so objects can be placed exactly.</li>
+<li><strong>Guides</strong> are lines dragged out from the rulers to mark positions (such as the centre line of the stage). They are not shown in the exported animation.</li>
+<li><strong>Grid</strong>: a pattern of lines at a set spacing (for example every 50 px) to line objects up. The spacing can be changed in the grid settings.</li>
+<li><strong>Snapping</strong> makes an object jump to the nearest grid line, guide, pixel or other object when it is moved close, so objects line up exactly. It can be turned on or off for each.</li>
+</ul>
+
+<h4>Importing and creating vector objects</h4>
+<p class="explanation">Animation software works best with <strong>vector</strong> objects (shapes stored as paths and properties), because they can be scaled and reshaped without losing quality. Vector files such as SVG can be imported directly, and shapes can be drawn with the pen, line, rectangle and ellipse tools.</p>
+<ul>
+<li><strong>Tracing bitmaps</strong>: an imported bitmap (a photo or scan) is converted into vector shapes. The software finds areas of similar colour and draws a filled path round each. Settings such as the colour threshold, minimum area and how closely curves and corners are followed decide how detailed the result is. The traced object can then be edited and tweened like any other shape.</li>
+<li><strong>Adding text</strong>: the text tool places text, with a chosen font (serif or sans-serif), size, colour and alignment. Text can be animated as a whole, or broken apart into separate letters (for example letters that "explode" in different directions) or into shapes.</li>
+</ul>
+
+<h4>Controlling object properties</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Property</th><th>What it controls</th></tr></thead>
+<tbody>
+<tr><td>Stroke</td><td>The outline of a shape or of each letter of text: its colour, thickness, style (solid, dotted, dashed) and corner style. A stroke can be animated, for example drawn on or faded.</td></tr>
+<tr><td>Fill</td><td>The inside of a shape or of the letters: a solid colour, or a gradient. A <strong>linear</strong> gradient blends along a line; a <strong>radial</strong> gradient blends out from a focal point. The direction and focal point can be changed and animated (for example a colour filling text from left to right).</td></tr>
+<tr><td>Size</td><td>Width and height, or scale as a percentage. Lock the aspect ratio to avoid distortion.</td></tr>
+<tr><td>Position</td><td>The x and y coordinates of the object on the stage.</td></tr>
+<tr><td>Orientation</td><td>The rotation of the object about a fixed point (its transformation point), in degrees. In 3D it is rotation about the x, y and z axes, called <strong>pitch</strong>, <strong>heading</strong> (yaw) and <strong>roll</strong>. Orientation can also be a camera property set in a key frame. An object can be set to orient itself to a path.</td></tr>
+<tr><td>Transparency</td><td>How see-through the object is, set as a percentage (alpha). At 0% opacity it is invisible and layers beneath show through. Changing it between key frames gives a fade in or fade out. Making one colour transparent removes a background, as with a green screen.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe how stroke and fill settings change the appearance of text" (6 marks): stroke is the outline of the letters, which can be animated or faded, dotted, dashed or a different thickness, with a corner style; fill is the colour inside the letters, which can be a gradient, linear or radial, with a direction or focal point.</p></div>
+
+<h4>Setting paths</h4>
+<p class="explanation">A <strong>motion path</strong> (guide path) is a line or curve drawn on its own layer that an object follows during a motion tween. The object is attached to the start of the path in the first key frame and to the end in the last key frame. Ticking "orient to path" turns the object so it always faces along the path (a plane turning round a loop). The path itself is not visible in the exported animation. Paths give curved, looped or elliptical movement that would be hard to set with key frames alone.</p>
+
+<h4>Using layers</h4>
+<p class="explanation"><strong>Layers</strong> are like transparent sheets stacked on top of each other. Each object that moves on its own should be on its own layer, so it can be animated, edited, locked or hidden without changing the others. The order of layers decides what is in front: put the background on the bottom layer, and an object that must pass behind a cloud on a layer below the cloud.</p>
+
+<h4>Applying masks</h4>
+<p class="explanation">A <strong>mask</strong> is a layer whose shape decides which part of the layers beneath it can be seen. Where the mask has a shape, the layer below shows through; everywhere else it is hidden. The mask or the masked layer can be animated.</p>
+<ul>
+<li>A circle mask over a scrolling world map makes a globe that appears to rotate.</li>
+<li>A moving circle mask over a photo gives a telescope or spotlight view.</li>
+<li>A rectangle mask that grows from left to right reveals text a letter at a time.</li>
+</ul>
+
+<h4>Controlling animations</h4>
+<ul>
+<li><strong>Adjusting frame rates</strong>: the frame rate is set in the document settings (for example 12, 24 or 30 fps). More frames per second is smoother, but needs more frames and gives a larger file. If you change the frame rate without changing the number of frames, the animation becomes shorter or longer.</li>
+<li><strong>Looping</strong>: the animation restarts from the first frame when it reaches the end. For an animated GIF, set the loop option to "forever". A pause before restarting is made by holding the last frame for the stated time.</li>
+<li><strong>Stopping</strong>: the animation plays once and stays on the last frame. Set the GIF loop option to "once" (no repeat), or add a stop command at the last frame.</li>
+</ul>
+<div class="callout warn"><p>For a seamless loop, the last frame must not be the same as the first frame, or the animation will pause for one frame (a visible "twitch") each time it restarts. Make the last frame one step before the start position.</p></div>
+
+<h4>Worked examples of practical tasks</h4>
+<div class="derive" data-title="A car crossing the stage in 6 seconds">
+<div class="step"><p>Task: on an 800 by 200 stage at 24 fps, a car 120 px wide must enter from the left, cross at constant speed and leave fully on the right in 6 seconds, then loop.</p></div>
+<div class="step"><p>Set the stage: 800 by 200 px, background colours as given, 24 fps. Put the background on layer 1 and the car on layer 2.</p></div>
+<div class="step"><p>Number of frames: 6 s &times; 24 fps = 144 frames. Put key frame 1 at frame 1 and key frame 2 at frame 145, and play frames 1 to 144.</p></div>
+<div class="step"><p>Start and end: to enter fully, the car must start just off the stage: x = &minus;120 (its left edge 120 px to the left of the stage). To leave fully it must end at x = 800.</p></div>
+<div class="step"><p>Create a motion tween between the key frames with no easing, so the speed is constant: (800 + 120) &divide; 144 &asymp; 6.4 px per frame. Lock the y value so the movement is horizontal only.</p></div>
+<div class="step"><p>Export as an animated GIF with looping set to forever.</p><p class="why">Mark schemes credit: frame size and colours; enters from the left; horizontal only; takes 6 seconds; constant speed; leaves fully; seamless loop.</p></div>
+</div>
+
+<div class="derive" data-title="A rotating globe with a mask">
+<div class="step"><p>Task: on a black 500 by 500 stage, a world map scrolls behind a circular mask so the globe turns once every 3 seconds.</p></div>
+<div class="step"><p>Layer 1: black background. Layer 2: two copies of the map placed edge to edge, scaled to the height of the circle without distortion.</p></div>
+<div class="step"><p>Layer 3: a circle that fills the stage. Make layer 3 a mask layer, with layer 2 masked by it.</p></div>
+<div class="step"><p>Tween the pair of maps horizontally by exactly one map width in 3 seconds (72 frames at 24 fps), with no easing.</p></div>
+<div class="step"><p>The loop restarts with no jump, because at the end the second copy is exactly where the first copy started.</p><p class="why">The map must be invisible outside the circle, move horizontally only, and complete one pass in 3 s.</p></div>
+</div>
+
+<div class="derive" data-title="A leaf that changes colour, falls and stops">
+<div class="step"><p>Task: a leaf turns from green to brown in 1 s, then falls to the bottom of a 400 by 400 frame in 1 s, then stops.</p></div>
+<div class="step"><p>Frames 1 to 24 (1 s at 24 fps): a colour (tint) tween on the leaf from green to brown. Its size and shape stay the same.</p></div>
+<div class="step"><p>Frames 25 to 48: a motion tween straight down to the bottom of the frame.</p></div>
+<div class="step"><p>Export as an animated GIF with the loop count set to play once, so it stops on the last frame.</p></div>
+</div>
+
+<h3 class="sub-title">Different animation types and methods</h3>
+
+<h4>Cel animation</h4>
+<p class="explanation"><strong>Cel animation</strong> (cell animation) is the traditional hand-drawn method. Each frame is painted on a transparent sheet of celluloid (a <strong>cel</strong>).</p>
+<ol>
+<li>The background is painted once and placed at the bottom.</li>
+<li>The character is drawn on a transparent cel laid on top of it, so the background shows through.</li>
+<li>The stack is photographed (or digitised) as one frame.</li>
+<li>The character is redrawn on a new cel, moved slightly, and the stack is photographed again.</li>
+<li>This is repeated for every frame; the photos are shown in sequence.</li>
+</ol>
+<p class="explanation">Computer software has replaced it because it is cheaper and faster, key frames and tweening give accurate and realistic movement without drawing every frame, and the result is already digital, so it is easy to edit and distribute.</p>
+
+<h4>Stop motion</h4>
+<p class="explanation">In <strong>stop motion</strong>, real objects (models, clay figures, toys or cut-outs) are photographed one frame at a time.</p>
+<ol>
+<li>Arrange and light the scene, and fix the camera (on a tripod) so it does not move.</li>
+<li>Photograph the frame.</li>
+<li>Check the frame, and delete it if it is wrong.</li>
+<li>Move the character very slightly and photograph again. <strong>Onion skinning</strong> shows the previous frame faintly over the live view, so the move is the right size.</li>
+<li>Repeat. Duplicate frames to slow the motion down.</li>
+</ol>
+
+<h4>Time lapse</h4>
+<p class="explanation">In <strong>time lapse</strong>, a fixed camera takes a photo at long, regular intervals (for example one every minute) of something that changes slowly, such as a flower opening, clouds, or a building going up. Played back at a normal frame rate, hours or days are shown in seconds.</p>
+
+<h4>Flip book</h4>
+<p class="explanation">A <strong>flip book</strong> is a pad of pages with one drawing on each, each slightly different from the last. Flicking through the pages quickly shows them in sequence, so the drawing appears to move. Animation software can show a flip-book view of the frames.</p>
+
+<h4>CGI</h4>
+<p class="explanation"><strong>CGI (computer-generated imagery)</strong> is the use of computer graphics to create animated 2D or 3D objects, characters, environments and special effects. It is used in films, television, adverts and games, often combined with live action.</p>
+
+<h4>2D and 3D animation</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>2D animation</th><th>3D animation</th></tr></thead>
+<tbody>
+<tr><td>Objects have two axes, x and y (width and height).</td><td>Objects have three axes, x, y and z (depth).</td></tr>
+<tr><td>Flat images with no volume.</td><td>Models have volume and depth.</td></tr>
+<tr><td>Animated frame by frame or by tweening drawings.</td><td>Animated by moving models, rigs and their parts in a 3D space.</td></tr>
+<tr><td>Rotation is only within the flat plane; showing a different side means a new drawing.</td><td>Objects can be rotated to show any side; the camera angle can be changed.</td></tr>
+<tr><td>Shading and lighting are drawn in.</td><td>Virtual lights, shadows and surface textures are calculated (rendered).</td></tr>
+<tr><td>Less realistic, cartoon style. Example: a website banner, a cartoon series.</td><td>Can be very realistic. Example: a feature film, a video game.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Advantages and disadvantages of different animation types</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Cel</td><td>Distinctive hand-made look; background drawn only once; artist has full control.</td><td>Very slow and labour-intensive; expensive; every frame drawn by hand; hard to correct mistakes.</td></tr>
+<tr><td>Stop motion</td><td>Uses real objects, so it has a tactile, realistic look; needs only a camera and simple software.</td><td>Very time-consuming; small bumps to the set or lighting changes spoil frames; movement can look jerky.</td></tr>
+<tr><td>Time lapse</td><td>Shows slow changes that people cannot normally see; easy to set up once the camera is fixed.</td><td>Takes a long time to capture; lighting and weather change; needs a lot of storage; only shows real events, it cannot tell a story.</td></tr>
+<tr><td>Flip book</td><td>Cheap; needs no technology; easy way to learn how animation works.</td><td>Very short; low quality; cannot add sound; cannot be shown to a large audience.</td></tr>
+<tr><td>CGI</td><td>Can show things that are impossible or too dangerous to film; realistic effects; easy to edit and reuse models.</td><td>Expensive software, powerful hardware and skilled staff; rendering takes a long time; can look artificial if done badly.</td></tr>
+<tr><td>2D</td><td>Quicker and cheaper to produce; smaller files; good for simple messages and the web.</td><td>Less realistic; no depth; new views need new drawings.</td></tr>
+<tr><td>3D</td><td>Realistic depth, lighting and texture; models can be viewed from any angle and reused.</td><td>Complex to learn; slow to model and render; needs powerful computers; large files.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Components of an animation</h3>
+<ul>
+<li>The <strong>primary</strong> component is the main focus of the animation: the main characters or objects, and their main action, which tells the story or gives the message.</li>
+<li><strong>Secondary</strong> components support the primary ones and add realism or meaning:
+<ul>
+<li><strong>Sound</strong>: music, sound effects and voices. It sets the mood and must be timed with the action (an alarm sound in the final 5 seconds).</li>
+<li><strong>Background</strong>: the scenery behind the action, which sets the place and time. It is usually on its own bottom layer and often static.</li>
+</ul></li>
+<li><strong>Other components</strong>: for example text and titles, props, lighting, camera movement, special effects, and secondary actions of the characters (hair moving as a character walks).</li>
+</ul>
+
+<h3 class="sub-title">Animation variables</h3>
+<p class="explanation">An <strong>animation variable</strong> (<strong>avar</strong>) is a named value that controls one property of an animated object, most often its position. A whole object can have avars for its x, y and z position and its rotation. Parts of an object have their own avars too: a character's arm might have an avar for the angle at the shoulder and another for the elbow, and a face can have avars for how far the mouth is open.</p>
+<ul>
+<li>The animator sets the values of the avars at key frames.</li>
+<li>The software interpolates each avar between the key frames, so the object or its part moves smoothly.</li>
+<li>A complex 3D character can be controlled by hundreds of avars, so each part can be posed separately.</li>
+</ul>
+<p class="explanation">In the runner above, <code>x</code> is an animation variable: its value is set at the two key frames and calculated for every frame between them.</p>
+
+<div class="mcq"><p class="mcq-q">An animation runs at 24 fps and is drawn on twos. How many different drawings are needed for 3 seconds?</p><div class="mcq-options"><button data-why="That is the number of frames shown, which would need a drawing for each frame (on ones).">72</button><button data-correct>36</button><button data-why="That is on threes: 8 drawings per second for 3 seconds.">24</button><button data-why="That would be 12 drawings for one second only.">12</button></div><p class="mcq-why">On twos, each drawing is held for 2 frames: 24 &divide; 2 = 12 drawings per second, so 36 in 3 seconds.</p></div>
+<div class="mcq"><p class="mcq-q">What does a mask layer do?</p><div class="mcq-options"><button data-why="That describes a motion path.">Gives an object a curved route to follow</button><button data-why="That is reducing the opacity (transparency).">Makes an object partly see-through</button><button data-why="That is tweening.">Generates the frames between two key frames</button><button data-correct>Shows the layers beneath only through its shape</button></div><p class="mcq-why">Outside the mask's shape, the masked layers are hidden. A circle mask over a moving map makes a turning globe.</p></div>
+<div class="mcq"><p class="mcq-q">Which method photographs a scene at long intervals to show a slow change quickly?</p><div class="mcq-options"><button data-why="Stop motion photographs objects moved by hand between frames.">Stop motion</button><button data-correct>Time lapse</button><button data-why="Cel animation photographs painted cels.">Cel animation</button><button data-why="Morphing changes one image into another.">Morphing</button></div><p class="mcq-why">Time lapse takes a photo at regular intervals and plays them at normal speed.</p></div>
+<div class="mcq"><p class="mcq-q">A looping animation "twitches" each time it restarts. What is the most likely cause?</p><div class="mcq-options"><button data-why="A low frame rate makes all the movement jerky, not just the restart.">The frame rate is too low</button><button data-why="The layer order decides what is in front, not how the loop restarts.">The object is on the wrong layer</button><button data-correct>The last frame is the same as the first frame</button><button data-why="Stroke settings change the outline only.">The stroke is too thin</button></div><p class="mcq-why">The repeated frame is shown twice in a row. Make the last frame one step before the first position.</p></div>
+<div class="mcq"><p class="mcq-q">Which is an advantage of 3D animation over 2D?</p><div class="mcq-options"><button data-why="3D is usually slower and more expensive to produce.">It is quicker and cheaper to make</button><button data-why="3D files are usually larger.">It gives smaller files</button><button data-correct>Models can be viewed from any angle and show depth and lighting</button><button data-why="Both can be made with software; 3D needs more powerful hardware.">It needs less powerful computers</button></div><p class="mcq-why">3D models have a z axis, so the camera can move round them, with calculated light and texture.</p></div>
+</div>
+</main>
+</body>
+</html>

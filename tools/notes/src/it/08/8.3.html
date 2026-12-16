@@ -1,121 +1,264 @@
-<h2 class="section-title" id="sp-8-3"><span class="spec-badge"><small>Spec</small>8.3</span>Positioning content</h2>
+<h2 class="section-title" id="sp-8-3"><span class="spec-badge"><small>Spec</small>8.3</span>Using a spreadsheet</h2>
 
-<div class="callout spec"><ul>
-<li>Control where elements go: normal flow, relative, absolute and fixed positioning, floats and overlapping.</li>
-<li>Control box appearance: display, width, height, borders, margins and padding.</li>
-<li>Design for different screen sizes: fixed width, liquid, layout grids and CSS frameworks.</li>
-<li>Use responsive design techniques.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: extract data from a spreadsheet by searching with text, numbers, dates and times, the Boolean operators AND, OR and NOT, the comparison operators <code>&gt;</code>, <code>&lt;</code>, <code>=</code>, <code>&gt;=</code>, <code>&lt;=</code>, and "contains", "starts with" and "ends with"; sort data in ascending or descending order on one column or several; summarise and display data with pivot tables, pivot charts, subtotals and groups; and import and export data as csv, txt and pdf files and as graphs and charts. Paper 2 tests these as practical tasks; Paper 1 asks you to explain the steps.</p></div>
 
 <ul class="key-concepts">
-<li>Normal flow: block elements stack down, inline elements sit side by side.</li>
-<li><code>relative</code> offsets from the normal place; <code>absolute</code> is placed inside the nearest positioned ancestor; <code>fixed</code> stays in the window.</li>
-<li><code>float</code> moves an element left or right so text wraps round it; <code>clear</code> stops the wrap.</li>
-<li><code>z-index</code> sets which overlapping element is on top.</li>
-<li>Responsive design uses percentages, flexible images and media queries (for example a 600px breakpoint).</li>
+<li>A <strong>filter</strong> shows only the rows that meet the search criteria. The other rows are hidden, not deleted.</li>
+<li>Criteria on the same row (or in one custom filter joined by AND) must all be true; criteria joined by OR need only one to be true. NOT is written <code>&lt;&gt;</code> ("not equal to").</li>
+<li>Always select every column of the data before sorting, or the rows break apart and the data loses its integrity. For a sort on several columns, add a level for each extra column, in order of priority.</li>
+<li>A <strong>pivot table</strong> summarises a long list by grouping it into rows and columns and calculating a sum, count or average for each group. A <strong>pivot chart</strong> is a chart linked to it.</li>
+<li><strong>Subtotals</strong> insert a total row after each group of a sorted list; <strong>groups</strong> let rows or columns be collapsed and expanded.</li>
+<li>CSV and TXT files hold only data as plain text, so formulas and formatting are lost. PDF is for a fixed, read-only copy to print or share.</li>
 </ul>
 
-<h3 class="sub-title">Normal flow</h3>
-<p class="explanation"><strong>Normal flow</strong> is how the browser places elements when you give no position rules: in the order written in the HTML, top to bottom. <strong>Block</strong> elements (<code>div</code>, <code>p</code>, <code>h1</code>) start a new line and fill the width. <strong>Inline</strong> elements (<code>span</code>, <code>a</code>, <code>img</code>) sit along the line. This is <code>position: static</code>, the default.</p>
-
-<h3 class="sub-title">Relative, absolute and fixed positioning</h3>
-<p class="explanation">Set <code>position</code>, then move the element with <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>.</p>
-<div class="table-wrap"><table><thead><tr><th>Value</th><th>Placed from</th><th>Space left behind?</th></tr></thead><tbody>
-<tr><td><strong>relative</strong></td><td>Its own normal position.</td><td>Yes. Other elements act as if it had not moved.</td></tr>
-<tr><td><strong>absolute</strong></td><td>The nearest ancestor that is positioned (not <code>static</code>), or the page if none.</td><td>No. It is taken out of the flow.</td></tr>
-<tr><td><strong>fixed</strong></td><td>The browser window (viewport). It stays there when the page scrolls.</td><td>No.</td></tr>
+<h3 class="sub-title">Extracting data</h3>
+<p class="explanation"><strong>Extracting data</strong> means finding and showing only the records (rows) that meet one or more <strong>criteria</strong>. The usual tool is a <strong>filter</strong>. When a filter is applied, each heading gets a drop-down button. Choosing a criterion hides every row that does not match. The hidden rows are still there: clearing the filter brings them back.</p>
+<p class="explanation">The examples in this section use this table of staff, in <code>A5:E11</code> (headings in row 5).</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+<tbody>
+<tr><td>5</td><td><strong>Name</strong></td><td><strong>Job</strong></td><td><strong>Branch</strong></td><td><strong>Start date</strong></td><td><strong>Wage ($)</strong></td></tr>
+<tr><td>6</td><td>Ahmed Khan</td><td>Secretary</td><td>Leeds</td><td>12/03/2019</td><td>820</td></tr>
+<tr><td>7</td><td>Bea Lowe</td><td>Driver</td><td>York</td><td>05/09/2021</td><td>690</td></tr>
+<tr><td>8</td><td>Carl Ng</td><td>Secretary</td><td>York</td><td>22/01/2023</td><td>710</td></tr>
+<tr><td>9</td><td>Dina Roy</td><td>Manager</td><td>Leeds</td><td>30/06/2015</td><td>1250</td></tr>
+<tr><td>10</td><td>Eve Patel</td><td>Secretary</td><td>Hull</td><td>14/11/2020</td><td>905</td></tr>
+<tr><td>11</td><td>Femi Ade</td><td>Driver</td><td>Leeds</td><td>08/02/2024</td><td>640</td></tr>
 </tbody></table></div>
-<div class="callout tip"><p>To place text on an image so it stays put when the window resizes, make the container <code>position: relative</code> and the text <code>position: absolute; left: 10px; bottom: 30px;</code>. The mark scheme credits left 10px, bottom 30px, and relative on the parent with absolute on the text.</p></div>
-<div class="runner" data-lang="web" data-title="Relative, absolute and fixed"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;&lt;style&gt;
-.photo { position: relative; width: 300px; height: 150px; background: linear-gradient(to right, teal, navy); }
-.caption { position: absolute; left: 10px; bottom: 30px; color: purple; background: white; }
-.shifted { position: relative; left: 40px; top: 10px; background: #ffe9a8; }
-.badge { position: fixed; right: 10px; top: 10px; background: black; color: white; padding: 4px; }
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;div class="photo"&gt;&lt;span class="caption"&gt;Absolute in relative&lt;/span&gt;&lt;/div&gt;
-&lt;p&gt;Normal flow paragraph&lt;/p&gt;
-&lt;p class="shifted"&gt;Relative: moved 40px right&lt;/p&gt;
-&lt;p&gt;Normal flow again&lt;/p&gt;
-&lt;div class="badge"&gt;Fixed&lt;/div&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></div>
 
-<h3 class="sub-title">Floating elements</h3>
-<p class="explanation"><code>float: left</code> or <code>float: right</code> moves an element to that side and lets following text wrap around it. Give a floated image a width. <code>clear: both</code> on a later element stops it sitting beside the float. A common use is a picture beside a paragraph, and in the exam pages, floated images at widths of 600px and above.</p>
+<h4>Searching using text</h4>
+<p class="explanation">A <strong>text filter</strong> matches words. An exact search, <code>Job = Secretary</code>, shows rows 6, 8 and 10. Text searches can also match part of an entry:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Search</th><th>Meaning</th><th>Written as a criterion</th><th>Rows shown</th></tr></thead>
+<tbody>
+<tr><td><strong>Contains</strong></td><td>The text appears anywhere in the entry.</td><td><code>*Pat*</code></td><td>Eve Patel (10)</td></tr>
+<tr><td><strong>Starts with</strong> (begins with)</td><td>The entry begins with the text.</td><td><code>D*</code> on Job</td><td>Drivers (7, 11)</td></tr>
+<tr><td><strong>Ends with</strong></td><td>The entry finishes with the text.</td><td><code>*s</code> on Branch</td><td>Leeds (6, 9, 11)</td></tr>
+<tr><td>Does not contain</td><td>The text is not anywhere in the entry.</td><td><code>&lt;&gt;*e*</code> on Branch</td><td>York and Hull (7, 8, 10)</td></tr>
+</tbody></table></div>
+<p class="explanation">The <code>*</code> is a <strong>wildcard</strong> that stands for any number of characters (including none). A <code>?</code> stands for exactly one character, so <code>B?a*</code> matches "Bea Lowe". In a filter drop-down you can choose "Contains", "Begins with" or "Ends with" from a text-filter menu and type only the text; the wildcards are added for you.</p>
+<div class="callout warn"><p>Text searches usually ignore upper and lower case, but they do not ignore spaces or spelling. "Secretary " with a trailing space, or "Secetary", will not match. Errors like this in the data are a common reason a filter seems to miss records.</p></div>
 
-<h3 class="sub-title">Overlapping elements</h3>
-<p class="explanation">Positioned elements can overlap. <code>z-index</code> is a whole number: the higher number is in front. It only works on positioned elements. A later element in the HTML is in front if the z-index values are equal.</p>
-<div class="runner" data-lang="web" data-title="Float and overlap"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;&lt;style&gt;
-.pic { float: left; width: 80px; height: 80px; background: orange; margin: 0 10px 5px 0; }
-.stack { position: relative; width: 300px; height: 150px; background: black; margin-top: 20px; clear: both; }
-.square { position: absolute; left: 50px; top: 25px; width: 100px; height: 100px; background: blue; z-index: 1; }
-.circle { position: absolute; left: 75px; top: 50px; width: 50px; height: 50px; background: yellow; border-radius: 50%; z-index: 2; }
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;div class="pic"&gt;&lt;/div&gt;
-&lt;p&gt;This text wraps around the floated box. Add more words here to see it wrap under the box when the text is long enough to pass its bottom edge.&lt;/p&gt;
-&lt;div class="stack"&gt;&lt;div class="square"&gt;&lt;/div&gt;&lt;div class="circle"&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></div>
+<h4>Searching using numbers, dates and times</h4>
+<p class="explanation">Numbers, dates and times are searched with the comparison operators:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Meaning</th><th>Example on the staff table</th><th>Rows shown</th></tr></thead>
+<tbody>
+<tr><td><code>=</code></td><td>equal to</td><td>Wage <code>=905</code></td><td>10</td></tr>
+<tr><td><code>&gt;</code></td><td>greater than</td><td>Wage <code>&gt;750</code></td><td>6, 9, 10</td></tr>
+<tr><td><code>&lt;</code></td><td>less than</td><td>Wage <code>&lt;700</code></td><td>7, 11</td></tr>
+<tr><td><code>&gt;=</code></td><td>greater than or equal to</td><td>Start date <code>&gt;=01/01/2021</code></td><td>7, 8, 11</td></tr>
+<tr><td><code>&lt;=</code></td><td>less than or equal to</td><td>Start date <code>&lt;=31/12/2019</code></td><td>6, 9</td></tr>
+</tbody></table></div>
+<p class="explanation">A date is stored as a number (a count of days), so "after" means <code>&gt;</code> and "before" means <code>&lt;</code>. A time is stored as a fraction of a day, so times work the same way: a column of start times filtered with <code>&gt;=09:00</code> AND <code>&lt;12:00</code> shows the morning only. In a filter drop-down, the number and date menus offer these as "greater than", "between", "before", "after" and so on.</p>
+<div class="callout warn"><p>A date filter only works if the column holds real dates, not text that looks like a date. Imported data (see below) often arrives as text, or with day and month swapped. Check the format of the column before filtering on it.</p></div>
 
-<h3 class="sub-title">Box properties: display, size, borders, margins and padding</h3>
+<h4>Boolean operators: AND, OR, NOT</h4>
 <ul>
-<li><strong><code>display</code>:</strong> <code>block</code> (new line, can be sized), <code>inline</code> (in a line, width and height ignored), <code>inline-block</code> (in a line but can be sized), <code>none</code> (removed from the page), and <code>flex</code> or <code>grid</code> for layouts.</li>
-<li><strong><code>width</code> and <code>height</code>:</strong> size of the content box (unless <code>box-sizing: border-box</code>). Also <code>max-width</code> and <code>min-width</code>.</li>
-<li><strong>Borders:</strong> <code>border: 2px solid black</code>, or one side, such as <code>border-bottom</code>.</li>
-<li><strong>Margins</strong> (outside) and <strong>padding</strong> (inside): one value for all sides, two values (top and bottom, then left and right), or four values (top, right, bottom, left, clockwise). <code>margin: 0 auto</code> centres a block that has a width.</li>
+<li><strong>AND</strong>: every criterion must be true. Secretaries AND wage over 750 gives rows 6 and 10.</li>
+<li><strong>OR</strong>: at least one criterion must be true. Branch = Hull OR Branch = York gives rows 7, 8 and 10.</li>
+<li><strong>NOT</strong>: the criterion must be false. Job NOT Driver (<code>&lt;&gt;Driver</code>) gives rows 6, 8, 9 and 10.</li>
 </ul>
-<div class="callout ms"><p>"Explain one reason for using padding": one mark for a reason (easier to read, neater, less crowded, easier to click) and one for expansion (it creates space around or between content, so content does not touch the border or overlap).</p></div>
-
-<h3 class="sub-title">Designing for different screen sizes</h3>
-<div class="table-wrap"><table><thead><tr><th>Approach</th><th>How it works</th><th>Good / bad</th></tr></thead><tbody>
-<tr><td><strong>Fixed width layout</strong></td><td>Widths in pixels, for example a 960px page.</td><td>Full control of the design. On small screens the user scrolls sideways; on large screens there is wasted space.</td></tr>
-<tr><td><strong>Liquid layout</strong></td><td>Widths in percentages, so columns stretch and shrink.</td><td>Fills any screen. Can look stretched or squashed at extremes.</td></tr>
-<tr><td><strong>Layout grid</strong></td><td>The page is split into columns (often 12). Elements span whole columns. CSS Grid or Flexbox can do this.</td><td>Tidy alignment and a consistent structure.</td></tr>
-<tr><td><strong>CSS framework</strong></td><td>A ready-made library of CSS (a grid and styled components), such as Bootstrap.</td><td>Faster development, consistent house style, tested on many browsers, responsive ready. Extra file size and less control.</td></tr>
+<p class="explanation">With a simple filter, criteria on <em>different</em> columns are joined by AND: filtering Job for Secretary and then Wage for greater than 750 leaves only rows that pass both. A custom filter on one column can join two conditions with AND or OR (for example Wage <code>&gt;=700</code> AND <code>&lt;=900</code>).</p>
+<p class="explanation">For harder searches, an <strong>advanced filter</strong> uses a <strong>criteria range</strong>: a copy of the headings with the criteria typed underneath. Criteria on the <strong>same row</strong> are joined by AND. Criteria on <strong>different rows</strong> are joined by OR.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Job</th><th>Branch</th><th>Wage ($)</th></tr></thead>
+<tbody>
+<tr><td>Secretary</td><td></td><td>&gt;750</td></tr>
+<tr><td>Manager</td><td></td><td></td></tr>
 </tbody></table></div>
-<div class="callout ms"><p>"Explain one reason for using a CSS framework" needs a linked explanation, for example faster development because the code is already written, consistency, cross-browser behaviour, or responsive ready. "Easier to make changes" and "good for beginners" are not credited. For a 9-mark "assess" question on fixed, liquid and responsive layouts: fixed gives control but causes scrolling and white space, liquid uses percentages but loses control, responsive uses breakpoints and suits an audience that mostly uses phones. Give a balanced, evidenced judgement.</p></div>
+<p class="explanation">This criteria range means (Job = Secretary AND Wage &gt; 750) OR (Job = Manager). It shows rows 6, 9 and 10. To use a column twice with AND (for example a date between two limits), repeat the heading: two "Start date" headings with <code>&gt;=01/01/2020</code> and <code>&lt;=31/12/2021</code> on the same row show rows 7 and 10.</p>
 
-<h3 class="sub-title">Responsive design techniques</h3>
-<p class="explanation"><strong>Responsive design</strong> makes one page adapt its layout to the screen. The techniques are:</p>
+<div class="derive" data-title="Filter for secretaries earning more than $750">
+<div class="step"><p>Explain the steps to show only the secretaries who earn more than $750 (6 marks).</p></div>
+<div class="step"><p>1. Select the data with its headings, <code>A5:E11</code>.</p><p>2. Apply a filter (autofilter), so each heading has a drop-down button.</p></div>
+<div class="step"><p>3. Open the drop-down on Job (column B). 4. Untick all, then tick Secretary only.</p></div>
+<div class="step"><p>5. Open the drop-down on Wage (column E), choose a number filter "greater than" and type 750. 6. Click OK.</p><p class="why">Result: Ahmed Khan (820) and Eve Patel (905). Carl Ng is a secretary but earns 710, so he is hidden. The two filters are on different columns, so they are joined by AND.</p></div>
+</div>
+<div class="callout ms"><p>For "explain how to filter..." the marks are one per step: select the range with headings, apply the filter, filter the text column for the value, use a number filter with the correct operator and value, confirm. To print only some columns of the filtered rows, add: highlight the column(s) needed and print the selection.</p></div>
+<div class="callout tip"><p>In a practical task, a criterion that needs several columns (for example "donated to all three charities") is often easier if you first add a helper column with a formula (such as a <code>COUNT</code> of the three columns, see 8.1) and then filter on that column. Keep the headings when you extract the records.</p></div>
+<p class="explanation">The same criteria can be used in formulas instead of a filter: <code>=COUNTIFS(B6:B11,"Secretary",E6:E11,"&gt;750")</code> gives 2, and <code>=COUNTIF(A6:A11,"*Pat*")</code> counts names containing "Pat". The functions themselves are covered in 8.1.</p>
+
+<h3 class="sub-title">Sorting data</h3>
+<p class="explanation"><strong>Sorting</strong> puts the rows in order of the values in one or more columns.</p>
+<ul>
+<li><strong>Ascending</strong>: smallest to largest (A to Z for text, earliest to latest for dates, 0 to 9 for numbers).</li>
+<li><strong>Descending</strong>: largest to smallest (Z to A, latest to earliest, 9 to 0).</li>
+</ul>
+<p class="explanation">A <strong>single-column sort</strong> uses one column as the key. A <strong>multi-column sort</strong> (multi-level sort) uses a second column to put in order the rows that have the same value in the first column, a third column for rows that still tie, and so on. The first column chosen is the most important.</p>
+<div class="callout warn"><p><strong>Data integrity.</strong> Select all the columns of the data, not just the column you are sorting by. If only one column is sorted, its values move but the rest of each row does not, so names end up next to the wrong ages. Also make sure the heading row is not sorted in with the data (tick "my data has headers" or select from the first data row).</p></div>
+
+<div class="derive" data-title="A two-level sort: what ends up where?">
+<div class="step"><p>Rows 2 to 7 hold Name, Age and Exams: Ali 17 3; Ben 16 4; Cara 17 5; Dev 16 2; Ema 18 4; Finn 16 5. The data is sorted by Age ascending, then by Exams descending. What is in row 5?</p></div>
+<div class="step"><p>First key, Age ascending: the 16s, then the 17s, then the 18.</p><p>Second key, Exams descending, inside each age: 16: Finn 5, Ben 4, Dev 2. 17: Cara 5, Ali 3. 18: Ema 4.</p></div>
+<div class="step"><p>Order in rows 2 to 7: Finn, Ben, Dev, Cara, Ali, Ema. Row 5 holds <strong>Cara, 17, 5</strong>.</p><p class="why">If instead it is sorted by Age descending then Exams ascending, the order is Ema; Ali, Cara; Dev, Ben, Finn, so row 5 holds Dev, 16, 2. Work one key at a time and the answer follows.</p></div>
+</div>
+
+<h4>Steps for a multi-column sort</h4>
 <ol>
-<li>The viewport meta tag in the head: <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>. Without it phones show a zoomed-out desktop page.</li>
-<li>Flexible widths in percentages and relative units.</li>
-<li>Flexible images: <code>img { max-width: 100%; height: auto; }</code> or <code>width: 100%</code>.</li>
-<li><strong>Media queries</strong> that apply rules only above or below a <strong>breakpoint</strong>, such as 600px: <code>@media (min-width: 600px) { ... }</code>.</li>
+<li>Select the whole data range (for example <code>A2:D15</code>), or one cell in it and let the spreadsheet find the range.</li>
+<li>Open the Sort dialogue (Data, Sort).</li>
+<li>Tick "my data has headers" if the headings are selected.</li>
+<li>Sort by the first column (for example Make), in ascending order.</li>
+<li>Add a level. Then by the second column (for example Model), in descending order.</li>
+<li>Add another level if needed (for example Value, ascending). Click OK.</li>
 </ol>
-<p class="explanation">The usual method is "mobile first": write the small-screen CSS first, then add a media query for wider screens, where for example images float.</p>
-<div class="runner" data-lang="web" data-title="Responsive layout (resize the pane)"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-&lt;style&gt;
-body { font-family: Arial; font-size: 16px; margin: 0; }
-header, footer { background: #234; color: white; text-align: center; padding: 10px; }
-.pic { width: 100%; height: 80px; background: orange; }
-p { padding: 10px; }
-@media (min-width: 600px) {
-  body { font-size: 20px; }
-  .pic { float: left; width: 40%; margin: 10px; }
-  footer { clear: both; }
-}
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;header&gt;&lt;h1&gt;Responsive page&lt;/h1&gt;&lt;/header&gt;
-&lt;div class="pic"&gt;&lt;/div&gt;
-&lt;p&gt;Under 600px the picture is full width above this text. At 600px and above the picture floats left and the font is larger.&lt;/p&gt;
-&lt;footer&gt;Footer&lt;/footer&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></div>
-<div class="callout warn"><p>A media query changes the layout only when the screen width matches. Do not write separate pages for phones: one HTML file with one set of media queries is the aim.</p></div>
+<div class="callout ms"><p>For "using only the sort feature, explain how to produce this order" (3 to 6 marks): one mark each for selecting the correct range (all columns), sorting on the correct first column in the correct direction, adding a level, and sorting on the correct second column in the correct direction. For "describe how this table has been sorted", look for the column whose values are grouped together (the first key), then see how the rows inside each group are ordered (the second key).</p></div>
+
+<div class="derive" data-title="Sort by a value that is not yet in the spreadsheet">
+<div class="step"><p>A sheet holds each player's goals in column J and games played in column I, rows 3 to 20. List the players with the highest goals-per-game average first.</p></div>
+<div class="step"><p>1. In <code>K3</code> enter <code>=J3/I3</code>. 2. Replicate it down to <code>K20</code>.</p></div>
+<div class="step"><p>3. Highlight the data including the new column (for example <code>F3:K20</code>). 4. Open the Sort dialogue. 5. Sort by column K. 6. Choose descending.</p><p class="why">The sort can only use values that exist in a column, so the average must be calculated first.</p></div>
+</div>
+
+<h3 class="sub-title">Summarising and displaying data</h3>
+<h4>Pivot tables</h4>
+<p class="explanation">A <strong>pivot table</strong> is an interactive table that summarises a large list. You choose which field goes down the side (rows), which goes across the top (columns), which field is calculated (values) and how (sum, count, average, maximum). It groups matching entries together and calculates each group automatically, with row and column totals if wanted. The source data is not changed.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 250" role="img" aria-label="Source data list feeding a pivot table with four areas: filters, columns, rows and values">
+<defs><marker id="arr-8-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="55" width="210" height="150"/>
+<text class="dg-text dg-bold" x="125" y="88" text-anchor="middle">Source data</text>
+<text class="dg-small" x="125" y="118" text-anchor="middle">Date | Destination | Late</text>
+<text class="dg-small" x="125" y="143" text-anchor="middle">one row per record</text>
+<text class="dg-small" x="125" y="168" text-anchor="middle">headings in the first row</text>
+<line class="dg-line" x1="230" y1="130" x2="276" y2="130" marker-end="url(#arr-8-3-a)"/>
+<rect class="dg-box" x="280" y="20" width="200" height="95"/>
+<text class="dg-text dg-bold" x="380" y="55" text-anchor="middle">Filters</text>
+<text class="dg-small" x="380" y="82" text-anchor="middle">show only some records</text>
+<rect class="dg-box" x="500" y="20" width="200" height="95"/>
+<text class="dg-text dg-bold" x="600" y="55" text-anchor="middle">Columns</text>
+<text class="dg-small" x="600" y="82" text-anchor="middle">Date across the top</text>
+<rect class="dg-box" x="280" y="135" width="200" height="95"/>
+<text class="dg-text dg-bold" x="380" y="170" text-anchor="middle">Rows</text>
+<text class="dg-small" x="380" y="197" text-anchor="middle">Destination down the side</text>
+<rect class="dg-fill" x="500" y="135" width="200" height="95"/>
+<text class="dg-text dg-bold" x="600" y="170" text-anchor="middle">Values</text>
+<text class="dg-small" x="600" y="197" text-anchor="middle">Sum of Late</text>
+</svg>
+<figcaption>Each field of the source data is dragged into one of the four areas of the pivot table layout.</figcaption></figure>
+
+<div class="derive" data-title="Pivot table of minutes late per destination per day">
+<div class="step"><p>The source list has the fields Date, Destination and Late (minutes): 01/03 Airport 4; 01/03 Docks 0; 01/03 Airport 6; 02/03 Docks 3; 02/03 Airport 2; 02/03 Docks 5. Show the total minutes late for each destination on each day.</p></div>
+<div class="step"><p>1. Click in the data (or select it with its headings). 2. Insert a pivot table, on a new worksheet. 3. Drag Destination to Rows. 4. Drag Date to Columns. 5. Drag Late to Values and make sure it shows Sum (not Count).</p></div>
+<div class="step"><p>Result:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sum of Late</th><th>01/03</th><th>02/03</th><th>Grand total</th></tr></thead>
+<tbody>
+<tr><td>Airport</td><td>10</td><td>2</td><td>12</td></tr>
+<tr><td>Docks</td><td>0</td><td>8</td><td>8</td></tr>
+<tr><td>Grand total</td><td>10</td><td>10</td><td>20</td></tr>
+</tbody></table></div>
+<p class="why">If the task says "daily totals but no destination totals", switch off the grand totals for rows and keep them for columns in the pivot table options. Check one cell by hand: Airport on 01/03 is 4 + 6 = 10.</p></div>
+</div>
+<ul>
+<li>A pivot table does not update by itself when the source data changes: <strong>refresh</strong> it.</li>
+<li>Value fields can be formatted (for example currency with 2 decimal places), and field names replaced with full, meaningful headings.</li>
+<li>Within a pivot table, items can be <strong>grouped</strong>: dates by month or year, numbers into bands (0 to 9, 10 to 19, ...).</li>
+</ul>
+<div class="callout ms"><p>Practical pivot table tasks are marked on: the correct field as rows, the correct field as columns, the correct field as values with the correct calculation (sum), correct values, totals shown or removed as asked, full names as labels, and the formatting (for example $ with 2 decimal places, fitted to one page).</p></div>
+
+<h4>Pivot charts</h4>
+<p class="explanation">A <strong>pivot chart</strong> is a chart drawn from a pivot table, and linked to it. When the pivot table is changed, filtered or refreshed, the chart changes too. It has <strong>field buttons</strong> on the chart itself, so the user can filter or change what is shown (for example show one destination only) without leaving the chart. Chart types and formatting are as in 8.4.</p>
+
+<h4>Subtotals</h4>
+<p class="explanation">The <strong>subtotal</strong> tool adds a total (or average, count, maximum) after each group of rows in a list, and a grand total at the end. The list must first be <strong>sorted</strong> on the column that defines the groups, or each group will be split up.</p>
+<ol>
+<li>Sort the data by the group column, for example Branch.</li>
+<li>Select the data and open the Subtotal dialogue (Data, Subtotal).</li>
+<li>"At each change in": Branch. "Use function": Sum. "Add subtotal to": Pay.</li>
+<li>Click OK. To add averages as well, run it again with Average and untick "replace current subtotals".</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>Branch</th><th>Name</th><th>Pay ($)</th></tr></thead>
+<tbody>
+<tr><td>Hull</td><td>A. Shah</td><td>1500</td></tr>
+<tr><td>Hull</td><td>B. Okoro</td><td>1700</td></tr>
+<tr><td><strong>Hull Total</strong></td><td></td><td><strong>3200</strong></td></tr>
+<tr><td>Leeds</td><td>C. Liu</td><td>2000</td></tr>
+<tr><td>Leeds</td><td>D. Ford</td><td>1800</td></tr>
+<tr><td>Leeds</td><td>E. Mensah</td><td>2100</td></tr>
+<tr><td><strong>Leeds Total</strong></td><td></td><td><strong>5900</strong></td></tr>
+<tr><td><strong>Grand Total</strong></td><td></td><td><strong>9100</strong></td></tr>
+</tbody></table></div>
+<p class="explanation">Each total row holds a <code>SUBTOTAL</code> formula, such as <code>=SUBTOTAL(9,C2:C3)</code> (9 means sum, 1 means average). The grand total ignores the subtotal rows above it, so nothing is counted twice. The tool also adds an outline at the side (see groups below) so you can show only the totals.</p>
+<p class="explanation"><code>SUBTOTAL</code> (see 8.1) ignores rows hidden by a filter, but <code>SUM</code> does not. So to total only some staff without deleting the others, filter the others out and use <code>SUBTOTAL</code>:</p>
+<pre class="code" data-lang="text"><code>=SUBTOTAL(9,D2:D40)     total of the visible pay values only
+=SUBTOTAL(1,D2:D40)     average of the visible pay values only</code></pre>
+<div class="callout warn"><p>Do not delete records to leave them out of a total: they are lost, and the mark scheme credits filtering them out. Use the filter plus <code>SUBTOTAL</code>.</p></div>
+
+<h4>Groups</h4>
+<p class="explanation"><strong>Grouping</strong> joins a set of rows or columns so they can be collapsed (hidden) or expanded (shown) with one click. Select the rows or columns and choose Group. An outline bar appears at the side or top with a <strong>minus</strong> button to collapse the group and a <strong>plus</strong> button to expand it, and numbered level buttons (1, 2, 3) to show more or less detail. For example, the detail rows for each branch can be grouped so a manager sees only the branch totals, then expands one branch to see its staff. Grouping does not change or delete any data. Ungroup removes it.</p>
+
+<h3 class="sub-title">Importing and exporting data</h3>
+<p class="explanation"><strong>Importing</strong> brings data from another file into the spreadsheet. <strong>Exporting</strong> saves the spreadsheet's data, or part of it, in a format another program can use.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>What it is</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td><strong>csv</strong> (comma separated values)</td><td>Plain text. One record per line; fields separated by commas.</td><td>Opens in almost any spreadsheet, database or program; small file; good for moving data between systems (for example into a database).</td><td>Values only: no formulas, formatting, charts or extra worksheets. Commas inside data can split fields wrongly. Leading zeros and dates can be changed when opened.</td></tr>
+<tr><td><strong>txt</strong> (text file)</td><td>Plain text. Fields separated by a tab, space or other character, or in fixed-width columns.</td><td>Readable by any program; tab separation avoids the problem of commas in the data.</td><td>As csv: no formulas or formatting. The delimiter must be chosen correctly on import or all the data lands in one column.</td></tr>
+<tr><td><strong>pdf</strong> (portable document format)</td><td>A fixed page layout, looks the same on every device.</td><td>Good for printing, sharing and reports; layout cannot be changed by the reader; no software needed but a viewer.</td><td>Not for further calculation: data cannot easily be edited. Importing a table from a pdf often loses the columns and needs tidying.</td></tr>
+<tr><td><strong>Graphs and charts</strong></td><td>A chart copied into another document or saved as an image file.</td><td>Puts the chart in a report or presentation; a linked chart updates when the data changes.</td><td>An image or embedded copy does not update; a linked copy breaks if the spreadsheet is moved.</td></tr>
+</tbody></table></div>
+
+<h4>Importing a csv or txt file</h4>
+<ol>
+<li>Add a new worksheet and give it a short, meaningful name (for example <code>Climate</code>).</li>
+<li>Import the file (open it, or use the import from text/csv command).</li>
+<li>Choose the <strong>delimiter</strong>: comma for csv; tab, space or another character for txt; or fixed width.</li>
+<li>Check that the first row is used as headings.</li>
+<li>Set the data type of any column that might be changed: <strong>text</strong> for codes with leading zeros (such as phone numbers or <code>007</code>), and the correct date order (day, month, year) for dates.</li>
+<li>Check the result: every field in its own column, no rows lost, then format it (for example percentages, see 8.1).</li>
+</ol>
+<p class="explanation">Practical tasks often ask you to <strong>combine</strong> several csv files into one table. Copy the data from each file below the last, without repeating the heading rows, check the columns are in the same order in every file (move any that are swapped), remove duplicated columns or records, then sort as asked. If one file has its data the other way round (records across instead of down), rotate it with Paste Special, Transpose (or the <code>TRANSPOSE</code> function, see 8.1) before combining.</p>
+<div class="callout warn"><p>After importing and editing, save the work in the spreadsheet's own format if it has formulas, several worksheets or formatting. Saving as csv keeps only the values of one worksheet. Save as csv only when the task asks for it, for example to import into a database.</p></div>
+
+<h4>Exporting</h4>
+<ul>
+<li><strong>csv or txt</strong>: save as (or export) and choose the format. Only the current worksheet is saved.</li>
+<li><strong>pdf</strong>: set the print area to the part needed (for example only the summary table), set the page layout (orientation, fit to one page, header and footer, see 8.1), then export or print to pdf. Check the result is on one page if asked.</li>
+<li><strong>Graphs and charts</strong>: copy the chart and paste it into a word-processed document or presentation, either <strong>embedded</strong> (a copy that stays the same) or <strong>linked</strong> (it updates when the spreadsheet changes); or save it as an image (for example PNG).</li>
+</ul>
+<p class="explanation">Data can also be linked between workbooks: a formula that refers to a cell in another workbook (an external reference) shows that cell's value and updates when the other workbook changes, so totals copied to a summary workbook stay correct.</p>
+
+<h3 class="sub-title">Benefits and drawbacks of storing data in a spreadsheet</h3>
+<p class="explanation">These features together explain why a spreadsheet is used to store and analyse records such as sales or test scores.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Data can be sorted and filtered quickly to find records.</td><td>Becomes hard to manage as it grows large and complex; databases handle related tables better.</td></tr>
+<tr><td>Formulas recalculate automatically when data changes.</td><td>Ranges in formulas, charts and pivot tables may need updating when records are added.</td></tr>
+<tr><td>Pivot tables, subtotals and charts summarise the data and show trends (for example a student's scores over time).</td><td>Producing well-formatted reports is harder than in a database report tool.</td></tr>
+<tr><td>Can be used for modelling ("what if" questions).</td><td>Complex searches need advanced filters, which need more skill.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>In "discuss the benefits and drawbacks" (6 marks), you need at least one benefit and one drawback, each expanded in the scenario. A list without expansion is capped at 5.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which position value keeps an element in the same place in the window when the page scrolls?</p><div class="mcq-options"><button data-why="Relative moves from its normal place and scrolls with the page.">relative</button><button data-why="Absolute is placed inside a positioned ancestor and scrolls with it.">absolute</button><button data-why="Static is normal flow.">static</button><button data-correct>fixed</button></div><p class="mcq-why">Fixed is positioned against the viewport.</p></div>
-<div class="mcq"><p class="mcq-q">An absolutely positioned element is placed from:</p><div class="mcq-options"><button data-correct>The nearest positioned ancestor</button><button data-why="That describes relative positioning.">Its own normal position</button><button data-why="That describes fixed.">The window always</button><button data-why="Floats do not set the origin.">The nearest float</button></div><p class="mcq-why">If no ancestor is positioned, the page itself is used.</p></div>
-<div class="mcq"><p class="mcq-q">Which layout uses percentage widths so it stretches to fit the screen?</p><div class="mcq-options"><button data-why="Fixed layouts use pixels.">Fixed width</button><button data-correct>Liquid</button><button data-why="That is not a layout type.">Absolute grid</button><button data-why="Framework is a library, not a width method.">Framework</button></div><p class="mcq-why">Liquid layouts flex with the window.</p></div>
-<div class="mcq"><p class="mcq-q">What does <code>@media (min-width: 600px)</code> do?</p><div class="mcq-options"><button data-why="That would be max-width.">Applies rules only when the screen is under 600px</button><button data-why="Media queries do not set the width.">Makes every element 600px wide</button><button data-correct>Applies its rules when the screen is 600px wide or more</button><button data-why="Printing needs @media print.">Applies rules only when printing</button></div><p class="mcq-why">min-width means "at least this wide".</p></div>
-<div class="mcq"><p class="mcq-q">Two overlapping positioned boxes: which is in front?</p><div class="mcq-options"><button data-why="The lower z-index is behind.">The one with the lower z-index</button><button data-correct>The one with the higher z-index</button><button data-why="Margin does not set stacking order.">The one with the bigger margin</button><button data-why="Overlapping boxes still have an order.">Neither, it is random</button></div><p class="mcq-why">A higher z-index is nearer the viewer.</p></div>
+<div class="mcq"><p class="mcq-q">In an advanced filter criteria range, two criteria are typed on the same row. How are they combined?</p><div class="mcq-options"><button data-why="Criteria on different rows are joined by OR.">OR</button><button data-correct>AND</button><button data-why="NOT is written with &lt;&gt; inside one criterion.">NOT</button><button data-why="The second criterion is not ignored.">Only the first is used</button></div><p class="mcq-why">Same row means both must be true; different rows means either can be true.</p></div>
+<div class="mcq"><p class="mcq-q">A user selects only column C and sorts it into ascending order. What is the problem?</p><div class="mcq-options"><button data-why="A single column can be sorted; the issue is what happens to the other columns.">The sort will not run</button><button data-why="The values are sorted correctly; it is the rows that break.">The values in C are in the wrong order</button><button data-correct>The rows lose their integrity: column C no longer matches the rest of each record</button><button data-why="Sorting does not delete data.">The other columns are deleted</button></div><p class="mcq-why">Select every column of the data so each record moves as a whole.</p></div>
+<div class="mcq"><p class="mcq-q">Which criterion finds every surname that ends with "son"?</p><div class="mcq-options"><button data-why="This finds entries that start with son.">son*</button><button data-why="This finds son anywhere, such as Sonia or Hudsons.">*son*</button><button data-why="? stands for exactly one character, so this matches four-letter names only.">?son</button><button data-correct>*son</button></div><p class="mcq-why">The wildcard * at the start stands for any characters before "son".</p></div>
+<div class="mcq"><p class="mcq-q">Before using the subtotal tool to total pay for each branch, what must be done?</p><div class="mcq-options"><button data-why="A pivot table is a different way to summarise; it is not needed first.">Create a pivot table</button><button data-why="Filtering hides rows but does not put each branch's rows together.">Filter the branch column</button><button data-correct>Sort the data by branch</button><button data-why="Exporting would lose the formulas the tool adds.">Save it as a csv file</button></div><p class="mcq-why">The tool inserts a total at each change in the branch column, so each branch must be in one block.</p></div>
+<div class="mcq"><p class="mcq-q">A workbook with formulas on three worksheets is saved as a csv file. What is kept?</p><div class="mcq-options"><button data-why="csv cannot hold more than one sheet.">All three worksheets with their formulas</button><button data-why="csv does not store formatting.">The formatting but not the formulas</button><button data-correct>The values of one worksheet only</button><button data-why="Charts are not stored in csv.">The charts only</button></div><p class="mcq-why">csv is plain text: one sheet, values only, no formulas, formatting or charts.</p></div>
 
-<!-- coverage: "normal flow" -> Normal flow (h3) -->
-<!-- coverage: "relative, absolute, fixed positioning" -> Relative, absolute and fixed positioning (h3) -->
-<!-- coverage: "floating elements" -> Floating elements (h3) -->
-<!-- coverage: "overlapping elements" -> Overlapping elements (h3) -->
-<!-- coverage: "box model: display, width, height, borders, margins and padding" -> Box properties (h3) -->
-<!-- coverage: "fixed width layouts, liquid layouts, layout grids, CSS frameworks" -> Designing for different screen sizes (h3) -->
-<!-- coverage: "responsive design techniques" -> Responsive design techniques (h3) -->
+<!-- coverage: "Extracting data, including searching using:" -> Extracting data (h3), filter definition, staff table -->
+<!-- coverage: "text" -> Searching using text (h4) -->
+<!-- coverage: "numeric" -> Searching using numbers, dates and times (h4) operator table -->
+<!-- coverage: "date and time" -> Searching using numbers, dates and times (h4) date and time paragraph, warn callout -->
+<!-- coverage: "Boolean operators (AND, OR, NOT)" -> Boolean operators: AND, OR, NOT (h4), advanced filter criteria range -->
+<!-- coverage: ">, <, =, >=, <=" -> Searching using numbers, dates and times (h4) operator table -->
+<!-- coverage: "contains" -> Searching using text (h4) table row Contains -->
+<!-- coverage: "starts with, ends with" -> Searching using text (h4) table rows Starts with, Ends with; MCQ 3 -->
+<!-- coverage: "Sorting data" -> Sorting data (h3) -->
+<!-- coverage: "ascending and descending" -> Sorting data (h3) list, worked examples -->
+<!-- coverage: "applied to single or multiple columns" -> Sorting data (h3), two-level sort worked example, Steps for a multi-column sort (h4) -->
+<!-- coverage: "Summarising and displaying data using:" -> Summarising and displaying data (h3) -->
+<!-- coverage: "pivot tables" -> Pivot tables (h4), diagram, worked example -->
+<!-- coverage: "pivot charts" -> Pivot charts (h4) -->
+<!-- coverage: "subtotals" -> Subtotals (h4), SUBTOTAL with filters -->
+<!-- coverage: "groups" -> Groups (h4); grouping inside pivot tables -->
+<!-- coverage: "Importing and exporting data, including:" -> Importing and exporting data (h3) -->
+<!-- coverage: "csv" -> format table; Importing a csv or txt file (h4); Exporting (h4) -->
+<!-- coverage: "txt" -> format table; Importing a csv or txt file (h4); Exporting (h4) -->
+<!-- coverage: "pdf" -> format table; Exporting (h4) -->
+<!-- coverage: "graphs and charts" -> format table; Exporting (h4) embedded and linked -->
+<!-- coverage: (digest) benefits and drawbacks of a spreadsheet for records -> Benefits and drawbacks of storing data in a spreadsheet (h3) -->

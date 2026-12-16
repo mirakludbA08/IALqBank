@@ -449,7 +449,9 @@
     owner.live = S;
     let ro = null;
     let lastW = 0, lastH = 0;
-    const pal = () => (cfg.paper ? PAPER : COLOURS[theme()]);
+    // A question picture is shown in the page's colours now (dark writing or light), so the pen on
+    // it is the theme's pen too.
+    const pal = () => COLOURS[theme()];
 
     function size2canvas() {
       const r = cfg.sizeEl.getBoundingClientRect();

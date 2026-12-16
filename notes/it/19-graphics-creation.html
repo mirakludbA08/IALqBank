@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphics creation · Cambridge International AS & A Level IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/19-graphics-creation">
+<meta name="description" content="Revise Cambridge IT (9626) Topic 19: layers, transforms, colour systems, file formats, vector and bitmap editing, compression and text in graphics.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Graphics creation · Cambridge International AS & A Level IT notes">
+<meta property="og:description" content="Revise Cambridge IT (9626) Topic 19: layers, transforms, colour systems, file formats, vector and bitmap editing, compression and text in graphics.">
+<meta property="og:url" content="https://ialprep.com/notes/it/19-graphics-creation">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-it.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Graphics creation</h1>
+<p class="IntroductionText">This topic is about making and editing digital images. In 19.1 you learn the tools shared by all graphics software: layers, transforms, grouping, alignment, layout aids, colour systems, resolution, file formats and fills. 19.2 covers vector graphics (shapes, nodes, Bezier curves and tracing bitmaps), 19.3 covers bitmap editing (selections, colour adjustments, brushes and filters), 19.4 explains how lossless and lossy compression affect images, and 19.5 shows how text is styled, put on a path and converted to curves. It is an A Level topic: the theory is examined in Paper 3 and the practical drawing and editing tasks in Paper 4.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-19-1"><span class="spec-badge"><small>Spec</small>19.1</span>Common graphics skills</h2>
+
+<div class="callout spec"><p>You must be able to use the tools that both vector and bitmap graphics software share, and explain why you use them: layers (add, remove, select the active layer, order, toggle visibility, lock and unlock, opacity and transparency, blend, flatten and merge); transform tools (resize, skew, reflect, rotate, move, scale, shear, envelope and perspective); grouping and merging tools (group, ungroup, combine or join, add, subtract, intersect); alignment and distribution (left, right, top, bottom, centre, vertical and horizontal distribution, order, raise, lower, bring to front, send to back); layout tools (rulers, grids, guidelines, snapping); the colour picker; crop and clip tools; the colour systems RGB, HSL, CMYK and colour management systems; why images need different resolutions; choosing and exporting file formats (SVG, BMP, JPG/JPEG, PNG, GIF, TIF, PDF); and changing solid and gradient fills.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>layer</strong> is a separate level of an image that holds its own objects or pixels. Layers let you edit one part without changing the others.</li>
+<li><strong>Flattening</strong> joins all layers into one, discards hidden layers and fills transparent areas with the background colour. It is done before printing or saving in a format without layers.</li>
+<li><strong>RGB</strong> is additive (light, for screens; all colours full gives white). <strong>CMYK</strong> is subtractive (ink, for print; black ink, the K, is added). A <strong>colour management system</strong> uses colour profiles so colours look the same on every device.</li>
+<li>Too low a resolution looks pixelated, especially in print; too high a resolution makes the file large and slow to load. Print needs about 300 ppi; a screen needs far less.</li>
+<li>Choose the format for the job: JPEG for photographs, PNG for sharp graphics with transparency, GIF for simple animation (256 colours), SVG for scalable vector graphics, TIF for high-quality print, PDF for documents to print or share.</li>
+</ul>
+
+<h3 class="sub-title">Layers</h3>
+<p class="explanation">A <strong>layer</strong> is the level at which an object is placed in an image. You can think of layers as clear sheets stacked on top of each other. Each sheet holds part of the image (some pixels, a shape or some text). Where a sheet is transparent, you see through it to the layers below. The finished picture is what you see looking down through the whole stack.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Three layers stacked: a text layer on top, a shape layer in the middle and a background layer at the bottom. The viewer looks down through them.">
+<defs><marker id="arr-19-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polygon class="dg-box" points="220,30 520,30 460,80 160,80"/>
+<text class="dg-text" x="340" y="61" text-anchor="middle">Layer 3: text</text>
+<polygon class="dg-accent" points="220,100 520,100 460,150 160,150"/>
+<text class="dg-text" x="340" y="131" text-anchor="middle">Layer 2: shape</text>
+<polygon class="dg-fill" points="220,170 520,170 460,220 160,220"/>
+<text class="dg-text" x="340" y="201" text-anchor="middle">Layer 1: background</text>
+<line class="dg-line" x1="80" y1="20" x2="80" y2="210" marker-end="url(#arr-19-1-a)"/>
+<text class="dg-small" x="80" y="240" text-anchor="middle">viewer looks down</text>
+<text class="dg-small" x="610" y="60" text-anchor="middle">top of the order</text>
+<text class="dg-small" x="610" y="200" text-anchor="middle">bottom of the order</text>
+</svg>
+<figcaption>A layer stack. A layer higher in the order covers the layers below it wherever it is not transparent.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Layer tool</th><th>What it does</th><th>Why you use it</th></tr></thead>
+<tbody>
+<tr><td>Add layer</td><td>Creates a new empty (transparent) layer above the active one.</td><td>To put a new element (text, a pasted object, a colour wash) where it can be edited on its own.</td></tr>
+<tr><td>Remove (delete) layer</td><td>Deletes the layer and everything on it.</td><td>To get rid of an element you no longer need without erasing pixels by hand.</td></tr>
+<tr><td>Select active layer</td><td>Chooses which layer your next tool action changes. Only the active layer is edited.</td><td>To paint, erase or move on one layer only.</td></tr>
+<tr><td>Order</td><td>Moves a layer up or down the stack.</td><td>To put leaves behind branches, or text in front of a shape.</td></tr>
+<tr><td>Toggle visibility</td><td>Shows or hides a layer (usually an eye icon). Hidden layers are not deleted.</td><td>To compare versions, or to work on a layer that another one covers.</td></tr>
+<tr><td>Lock / unlock</td><td>A locked layer cannot be edited or moved (some software can lock only the transparent pixels).</td><td>To stop accidental changes to a finished background.</td></tr>
+<tr><td>Opacity / transparency</td><td>Sets how solid the layer is, from 0% (invisible) to 100% (fully solid).</td><td>To let the layer below show through, for example a blue layer at 40% opacity to tint the sea.</td></tr>
+<tr><td>Blend (blend mode)</td><td>Sets how the colours of the layer combine with the layers below, for example multiply (darkens), screen (lightens), overlay (adds contrast).</td><td>Shadows, light effects, textures and tints without changing the original pixels.</td></tr>
+<tr><td>Merge</td><td>Joins two or more chosen layers into one layer. Other layers stay separate.</td><td>To fix together parts that are finished, so they move and edit as one.</td></tr>
+<tr><td>Flatten</td><td>Joins all layers into a single layer. Hidden layers are discarded and transparent areas are filled with the background colour.</td><td>Before printing or exporting to a format that has no layers (JPEG, BMP); to reduce file size.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain why a designer might use the layer tool" (3 marks): elements are kept separate so each can be worked on independently; they can be overlaid and positioned; one can be edited (or an edit undone) without affecting the others; the opacity of each can be controlled; text can be placed on its own layer. "Explain why a designer might use the flatten tool" (2 marks): it merges all layers into one, discards hidden layers, fills transparent areas with the background colour, prepares the image for PDF or printing, and reduces the file size.</p></div>
+<div class="callout ms"><p>"Describe how layers could be used to enhance a digital image" (4 marks): changing transparency; overlapping images to make a composite; replicating objects; masking parts of a layer; using adjustment layers to change brightness or saturation without changing the pixels below.</p></div>
+
+<h3 class="sub-title">Transform tools</h3>
+<p class="explanation">A <strong>transform</strong> changes the size, shape, position or angle of a selected object, selection or layer. In vector software the shape is recalculated, so it stays sharp. In bitmap software the pixels are recalculated (resampled), so repeated transforms make the image softer.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Move</td><td>Changes the position (x and y) of the object without changing its size or shape.</td><td>Placing a leaf on a branch.</td></tr>
+<tr><td>Resize</td><td>Changes the width and height to set values (in px, mm or cm). If the aspect ratio is not locked, the object can be stretched or squashed.</td><td>Making a logo exactly 200 &times; 200 px.</td></tr>
+<tr><td>Scale</td><td>Changes the size by a factor or percentage, normally keeping the proportions (aspect ratio locked).</td><td>Scaling a leaf to 50% to make a smaller one.</td></tr>
+<tr><td>Rotate</td><td>Turns the object through an angle around its centre of rotation (which can be moved).</td><td>Angling antennae; turning text.</td></tr>
+<tr><td>Reflect (flip)</td><td>Makes a mirror image across a horizontal or vertical axis.</td><td>Flipping a snail's shell to face the other way; making the second half of a symmetrical shape.</td></tr>
+<tr><td>Skew</td><td>Slants the object along the horizontal or vertical axis by an angle. A rectangle becomes a parallelogram; opposite sides stay parallel.</td><td>Making italic-looking text; the side face of a box.</td></tr>
+<tr><td>Shear</td><td>Slides one edge of the object along its own direction while the opposite edge stays fixed. The effect is a slant like skew, and many programs use the two words for the same transform.</td><td>Making a shape look as if it is leaning, such as an old apple core.</td></tr>
+<tr><td>Envelope</td><td>Puts the object inside an editable outline (the envelope). Dragging the envelope's nodes bends the object to fit, for example into an arch, bulge or wave.</td><td>Bending a banner or text into an arch.</td></tr>
+<tr><td>Perspective</td><td>Moves the corners independently so one side becomes smaller than the other, making the object seem to go back into the distance.</td><td>Putting a picture on the wall of a building at an angle; roundels on a plane's wings.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>To keep proportions while resizing, lock the aspect ratio (often a chain icon) or hold the constrain key while dragging a corner handle. Dragging a side handle changes only one dimension and distorts the object.</p></div>
+
+<h3 class="sub-title">Grouping and merging tools</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Group</td><td>Treats several selected objects as one unit: they move, scale and rotate together. Each object keeps its own shape and colours, and you can still edit one inside the group.</td></tr>
+<tr><td>Ungroup</td><td>Breaks a group back into its separate objects.</td></tr>
+<tr><td>Combine / join</td><td>Makes selected paths into one single object (one path), so it has one fill and one outline. Joining can also connect two end nodes to close a path.</td></tr>
+<tr><td>Add (union, weld)</td><td>Makes one new shape from the outline of all the selected shapes. The inner lines where they overlapped disappear.</td></tr>
+<tr><td>Subtract (difference, trim)</td><td>Cuts the top shape out of the shape below it, leaving a hole or a bite.</td></tr>
+<tr><td>Intersect</td><td>Keeps only the area where the selected shapes overlap.</td></tr>
+</tbody></table></div>
+<figure class="diagram">
+<svg viewBox="0 0 720 190" role="img" aria-label="Two overlapping circles, then the results of add, subtract and intersect">
+<circle class="dg-box" cx="70" cy="85" r="40"/>
+<circle class="dg-box" cx="110" cy="85" r="40"/>
+<path class="dg-fill" d="M270,50.36 A40,40 0 1 1 270,119.64 A40,40 0 1 1 270,50.36 Z"/>
+<path class="dg-fill" d="M450,50.36 A40,40 0 1 0 450,119.64 A40,40 0 0 1 450,50.36 Z"/>
+<path class="dg-fill" d="M630,50.36 A40,40 0 0 1 630,119.64 A40,40 0 0 1 630,50.36 Z"/>
+<text class="dg-text" x="90" y="160" text-anchor="middle">Two shapes</text>
+<text class="dg-text" x="270" y="160" text-anchor="middle">Add (union)</text>
+<text class="dg-text" x="450" y="160" text-anchor="middle">Subtract</text>
+<text class="dg-text" x="630" y="160" text-anchor="middle">Intersect</text>
+<text class="dg-small" x="450" y="180" text-anchor="middle">right circle cut from left</text>
+<text class="dg-small" x="630" y="180" text-anchor="middle">only the overlap stays</text>
+</svg>
+<figcaption>The same two circles combined three ways. Add gives one outline; subtract leaves a crescent; intersect leaves the lens shape where they overlapped.</figcaption></figure>
+<div class="callout example"><p>A balloon is drawn as an ellipse for the body and a small trapezium for the neck. They are combined (added) into one shape so the finished balloon has a single 1 pt black outline with no line across the join. A bite out of an apple is made by subtracting three overlapping circles from the apple shape.</p></div>
+<div class="callout warn"><p>Group and combine are not the same. A group can be ungrouped back into the original objects with their own fills. Combining or adding makes a new single shape with one outline and one fill.</p></div>
+
+<h3 class="sub-title">Alignment and distribution tools</h3>
+<p class="explanation"><strong>Alignment</strong> lines up selected objects along an edge or a centre line. You choose what to align to: the first or last object selected, the largest object, the selection area, or the page.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>Align left / right</td><td>The left (or right) edges of all the objects are put in one vertical line.</td></tr>
+<tr><td>Align top / bottom</td><td>The top (or bottom) edges are put in one horizontal line.</td></tr>
+<tr><td>Centre alignment</td><td>Centres line up, either on a vertical line (centre horizontally) or on a horizontal line (centre vertically). Aligning both centres a logo exactly on the page.</td></tr>
+<tr><td>Distribute horizontally / vertically</td><td>Spaces three or more objects so the gaps between them (or between their centres) are equal. Used for evenly spaced buttons, rivets or stripes.</td></tr>
+<tr><td>Order</td><td>Sets which object is in front where they overlap (the stacking order of objects, like the order of layers).</td></tr>
+<tr><td>Raise / lower</td><td>Moves the object one step forward or one step back in the order.</td></tr>
+<tr><td>Bring to front / send to back</td><td>Moves the object right to the top or right to the bottom of the order.</td></tr>
+</tbody></table></div>
+<div class="callout example"><p>Four buttons on a monitor casing: select them, align their tops, then distribute them horizontally so the gaps are equal. Three trees: align their bottoms so they stand on the same line. A tree trunk drawn after the foliage: send it to back so it appears behind the leaves.</p></div>
+
+<h3 class="sub-title">Layout tools</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it is</th><th>How it helps precise positioning</th></tr></thead>
+<tbody>
+<tr><td>Rulers</td><td>Scales along the top and left edge of the canvas, in a unit you choose (px, mm, cm, inches).</td><td>Measure sizes and positions; the pointer position is marked on them. Guidelines are dragged out of the rulers.</td></tr>
+<tr><td>Grids</td><td>A network of evenly spaced lines over the canvas. They are not printed or exported.</td><td>Set the grid spacing to suit the job (for example 10 px); turn on snap-to-grid so nodes and edges jump to grid lines; place objects next to each other and scale them by counting grid squares.</td></tr>
+<tr><td>Guidelines (guides)</td><td>Single horizontal or vertical lines you drag from a ruler, or place at an exact position. They are not printed.</td><td>Mark a centre line or margin; snap objects to the guide; line several objects up on the same guide so their positions are consistent.</td></tr>
+<tr><td>Snapping</td><td>When an object comes within a set distance of a grid line, guide, page edge or another object's node or edge, it jumps exactly onto it.</td><td>Objects touch or line up exactly with no gap. The snap distance can be changed.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe how grids are used to precisely position an object" (3 marks): customise the grid size; turn on snap-to-grid; customise the snap distance; use the grid to help scaling; place one object next to another using the grid. "Describe how guidelines are used" (3 marks): create guides by dragging from the rulers; use snap-to-guide; position the object on a guide; align several objects to it; get consistent positioning.</p></div>
+
+<h3 class="sub-title">Colour picker tools</h3>
+<p class="explanation">The <strong>colour picker</strong> (often an eyedropper icon) sets the current fill or stroke colour by sampling a colour that already exists.</p>
+<ul>
+<li><strong>Select a colour within an image:</strong> click a pixel and its colour becomes the current colour. You can usually set the sample size (one pixel, or the average of a 3 &times; 3 or 5 &times; 5 area) so one odd pixel does not give the wrong colour.</li>
+<li><strong>Select a colour range:</strong> a "select by colour" or "colour range" command selects every pixel whose colour is close to the picked colour. A <strong>tolerance</strong> (threshold) sets how close is close enough. This is used to select all the sky, or all the white background, at once.</li>
+<li><strong>From other sources:</strong> the picker can sample another open image or anywhere on the screen, and colours can be typed in exactly as RGB values (180, 0, 0), a hex code (<code>#505050</code>), HSL or CMYK values, or chosen from a saved palette or swatch, for example a company's brand colours.</li>
+</ul>
+<div class="callout tip"><p>Practical tasks often give an exact colour, such as "RGB 180,0,0" or "#FF0000". Type the value into the fill dialog rather than matching it by eye. Use the eyedropper when told to match a colour in a supplied image.</p></div>
+
+<h3 class="sub-title">Crop tools, and crop or clip to objects</h3>
+<ul>
+<li><strong>Crop</strong> removes the outer parts of an image. You drag a rectangle (or type its size or an aspect ratio) and everything outside it is cut away. It removes unwanted background, improves the composition, and changes the canvas size and aspect ratio. In bitmap software the cut pixels are lost once saved.</li>
+<li><strong>Crop to selection</strong> crops the canvas to the bounding box of the current selection, for example to crop tightly round a pearl.</li>
+<li><strong>Clip to object (clipping mask, clipping path)</strong>: a shape on top is used as a frame. Only the parts of the objects below that fall inside the shape are shown; the rest is hidden, not deleted. Releasing the clip brings it all back. For example, a world map clipped to a circle makes a globe for a logo.</li>
+</ul>
+
+<h3 class="sub-title">Colour systems</h3>
+<p class="explanation">A <strong>colour system</strong> (colour model) is a way of describing a colour with numbers. Different devices make colour in different ways, so different systems are used.</p>
+<h4>RGB (red, green, blue)</h4>
+<p class="explanation">RGB is an <strong>additive</strong> system. A screen makes colour by giving out red, green and blue light from each pixel. The more light added, the brighter the colour. All three at full (255, 255, 255) gives white; none (0, 0, 0) gives black. With 8 bits per channel each channel has 256 levels, so 24-bit RGB can show about 16.7 million colours. Colours are often written as hex: <code>#FF0000</code> is pure red. Used for anything shown on a screen: web pages, apps, digital photographs, video.</p>
+<h4>CMYK (cyan, magenta, yellow, key/black)</h4>
+<p class="explanation">CMYK is a <strong>subtractive</strong> system. Ink printed on white paper absorbs (subtracts) some of the light falling on it and reflects the rest. Cyan, magenta and yellow are mixed in percentages (0% to 100% each). No ink gives white (the paper); in theory all three give black, but in practice they give a muddy dark brown, so a separate black ink, the <strong>key</strong> (K), is added. Black ink also gives sharper text and saves coloured ink. Used for printing: magazines, posters, packaging.</p>
+<h4>HSL (hue, saturation, lightness)</h4>
+<p class="explanation">HSL describes a colour the way people think about it. <strong>Hue</strong> is the colour itself, given as an angle round a colour wheel (0&deg; red, 120&deg; green, 240&deg; blue). <strong>Saturation</strong> is how strong or pure the colour is, from 0% (grey) to 100% (full colour). <strong>Lightness</strong> is from 0% (black) through 50% (the pure colour) to 100% (white). HSL is worked out from RGB, so it shows the same colours as RGB; it is just easier to adjust. Used in colour pickers, for making lighter or darker shades of one colour (change only the lightness), for colour schemes, and in CSS (<code>hsl(0, 100%, 50%)</code> is red).</p>
+<h4>CMS (colour management system)</h4>
+<p class="explanation">The same RGB or CMYK numbers look different on different devices, because colour is <strong>device-dependent</strong>: a scanner, a camera, two monitors and a printer each produce or read colour slightly differently. A <strong>colour management system</strong> is software that uses a <strong>colour profile</strong> for each device. The profile describes the colours that device can reproduce (its gamut). The CMS converts colour values from one device's profile to another's (through a device-independent reference colour space), so the colours stay as close as possible to the original on every device. It is used when the same image goes from camera or scanner to screen to printer, and when an image is used both online and in print.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>RGB</th><th>CMYK</th><th>HSL</th></tr></thead>
+<tbody>
+<tr><td>How colour is produced</td><td>Adding red, green and blue light</td><td>Inks subtracting light reflected from paper</td><td>Not a way of producing colour: a way of describing an RGB colour</td></tr>
+<tr><td>Values</td><td>0 to 255 per channel (or hex)</td><td>0% to 100% of each ink</td><td>Hue 0&deg; to 360&deg;; saturation and lightness 0% to 100%</td></tr>
+<tr><td>White / black</td><td>White = all full; black = none</td><td>White = no ink; black = key ink</td><td>Lightness 100% / 0%</td></tr>
+<tr><td>Range of colours</td><td>Larger gamut, including very bright colours</td><td>Smaller gamut; some bright screen colours cannot be printed</td><td>Same as RGB</td></tr>
+<tr><td>Used for</td><td>Screens, web, digital images</td><td>Printing</td><td>Choosing and adjusting colours; CSS</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Compare RGB and CMYK" (6 marks, at least one similarity and one difference). Similarities: both make colours from a set of component colours; both are colour codes supported by graphics software; the colour seen depends on the device. Differences: RGB is additive, CMYK is subtractive; in RGB all colours make white, in CMYK they make (near) black; CMYK needs a key black because the inks do not mix to true black; RGB is for screens, CMYK for print.</p></div>
+<div class="callout ms"><p>"Explain why a colour management system is needed" (6 marks): to keep colours consistent across devices and applications; because colour is device-dependent; a scanner and a monitor give different values for the same colour; the CMS transforms colours using colour profiles; the same image can be reused online and in print; it avoids adjusting colours by hand for each device.</p></div>
+<div class="callout warn"><p>An image made in RGB and printed without conversion may look duller, because CMYK cannot show the brightest RGB colours. Convert to CMYK (through the CMS) and check before sending work to a printer.</p></div>
+
+<h3 class="sub-title">The need for different image resolutions</h3>
+<p class="explanation"><strong>Resolution</strong> is the amount of detail in a bitmap image. It is given either as the number of pixels (width &times; height, such as 1920 &times; 1080) or as a density: <strong>pixels per inch (ppi)</strong> on screen, or <strong>dots per inch (dpi)</strong> for a printer. The printed size of an image is its pixel count divided by its ppi.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>Typical resolution</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>Magazine or brochure (printed, read close up)</td><td>300 ppi (up to 600 for fine detail)</td><td>Read at arm's length; any lower and pixels or jagged edges can be seen.</td></tr>
+<tr><td>Poster or billboard</td><td>About 150 ppi or less</td><td>Viewed from a distance, so fewer pixels per inch are needed; a big print at 300 ppi would make a huge file.</td></tr>
+<tr><td>TV, screen or projector</td><td>Set by the pixel dimensions of the display (for example 1920 &times; 1080)</td><td>The image only needs as many pixels as the screen shows. Older guidance is 72 ppi; modern high-density screens need more pixels.</td></tr>
+<tr><td>Web page, thumbnail</td><td>Low: just the pixel size it is shown at</td><td>Small files load quickly and use less bandwidth, especially on mobile.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Resolution too low</th><th>Resolution too high</th></tr></thead>
+<tbody>
+<tr><td>Not enough pixels for the size shown, so they are stretched: the image looks pixelated (blocky), blurred or jagged at edges.</td><td>Very large file: uses more storage and takes longer to upload, download and open.</td></tr>
+<tr><td>Worst in print, where the image is enlarged to physical size; fine detail and small text cannot be read.</td><td>Web pages load slowly; mobile data is wasted.</td></tr>
+<tr><td>Cannot be fixed by enlarging later: detail that was never captured cannot be added back.</td><td>No visible benefit once the resolution is above what the screen or printer can show; slower to edit and process.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Is this photograph good enough to print?"><div class="step"><p>A photograph is 3000 &times; 2000 pixels. Can it be printed at 10 &times; 8 inches for a magazine, and as an A3 poster (16.5 &times; 11.7 inches)?</p></div><div class="step"><p>Magazine at 300 ppi needs 10 &times; 300 = 3000 px wide and 8 &times; 300 = 2400 px high. The photograph has 3000 &times; 2000, so it is 400 px short in height. Crop to a 10 &times; 6.67 inch shape (2000 &divide; 300 = 6.67), or accept a lower ppi.</p></div><div class="step"><p>Poster at 150 ppi needs 16.5 &times; 150 = 2475 px by 11.7 &times; 150 = 1755 px. The photograph has 3000 &times; 2000, so it is good enough.</p><p class="why">Printed size (inches) = pixels &divide; ppi. Required pixels = inches &times; ppi. Check width and height separately.</p></div></div>
+<div class="callout ms"><p>"Analyse the need for different resolutions of a photograph used in magazines, posters, TV and web pages" (8 marks): up to 2 for defining resolution (pixels per inch); the rest for print at 300 to 600 ppi, posters at about 150 ppi because they are seen from further away, screens and projectors set by their pixel dimensions, low resolution on the web so pages load quickly, the old 72 ppi screen figure compared with modern high-density screens, and the effect of too few or too many pixels.</p></div>
+
+<h3 class="sub-title">Bitmap and vector file formats</h3>
+<p class="explanation">A <strong>bitmap</strong> (raster) file stores a grid of pixels, each with a colour. A <strong>vector</strong> file stores instructions for drawing shapes (coordinates, sizes, colours). Each file format stores the image in its own way, so each suits different jobs. Choose by asking: is it a photograph or a drawing? Does it need transparency, animation, or to scale? Is it for the web or for print? Does it need to be small?</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>Type and compression</th><th>Main features</th><th>Best for</th><th>Not suitable for</th></tr></thead>
+<tbody>
+<tr><td>SVG (Scalable Vector Graphics)</td><td>Vector; text (XML)</td><td>Scales to any size with no loss; small for simple drawings; supports transparency; can be edited in a text editor, styled with CSS and animated; displayed by web browsers.</td><td>Logos, icons, diagrams, web graphics that must look sharp at any size.</td><td>Photographs.</td></tr>
+<tr><td>BMP (bitmap)</td><td>Bitmap; usually uncompressed</td><td>Stores every pixel exactly; simple; very large files; mainly used on Windows; little support for transparency.</td><td>Simple storage or editing where size does not matter.</td><td>The web; email.</td></tr>
+<tr><td>JPG / JPEG</td><td>Bitmap; lossy</td><td>24-bit colour (16.7 million colours); compression level can be chosen; very small files; no transparency; artefacts at sharp edges and with high compression; quality lost each time it is re-saved.</td><td>Photographs on the web, email, digital cameras.</td><td>Logos, text, line drawings, images needing transparency, images still being edited.</td></tr>
+<tr><td>PNG</td><td>Bitmap; lossless</td><td>Up to 24-bit colour plus an alpha channel for full and partial transparency; no quality loss; widely supported on the web; larger than JPEG for photographs.</td><td>Logos, graphics with text or sharp edges, images that need a transparent background, screenshots.</td><td>Large photographs where file size matters; print in CMYK.</td></tr>
+<tr><td>GIF</td><td>Bitmap; lossless (but limited colours)</td><td>At most 256 colours (8-bit palette); one colour can be fully transparent (no partial transparency); supports simple animation; small for simple images.</td><td>Simple animations, small icons and graphics with few flat colours.</td><td>Photographs (colours reduced, banding).</td></tr>
+<tr><td>TIF / TIFF</td><td>Bitmap; uncompressed or lossless</td><td>High quality, high colour depth, supports CMYK and layers; very large files; not shown by web browsers.</td><td>Professional printing, scanning and archiving master copies.</td><td>The web.</td></tr>
+<tr><td>PDF</td><td>Document format that can hold vector, bitmap and text</td><td>Keeps the exact layout, fonts and images on any device; vector parts stay sharp when printed; can be read on almost any computer.</td><td>Sending print-ready artwork, posters, documents to share.</td><td>Images to be edited further or placed on a web page as a picture.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Choose the most appropriate of GIF, JPEG and PNG for high-quality web adverts" (4 marks): PNG, because it is lossless and high quality; JPEG is lossy and shows artefacts; GIF is limited to 256 colours; GIF animation is not needed.</p></div>
+
+<h3 class="sub-title">Exporting an image in different file formats</h3>
+<p class="explanation">The software's own (native) format keeps everything that can be edited: layers, editable text, paths and effects. <strong>Exporting</strong> makes a copy in another format for a particular use. Keep the native or SVG file for further editing, and export as many copies as needed.</p>
+<ol>
+<li>Finish the image and check its size (for example 400 &times; 400 px, or 10 cm square).</li>
+<li>Choose Export (or Save As / Export As) and give the file name required.</li>
+<li>Select the format: SVG, BMP, JPG/JPEG, PNG, GIF, TIF or PDF.</li>
+<li>Set the export options: the width and height in pixels (an SVG drawing can be exported at any pixel size, such as "a 50 px wide bitmap"), the resolution (ppi), the area (whole page, drawing, or selection), the background (transparent, or a colour), and for JPEG the quality or compression level.</li>
+<li>Export, then open the new file to check its size, transparency and appearance.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>What happens when you export to...</th><th></th></tr></thead>
+<tbody>
+<tr><td>SVG</td><td>Vector shapes are kept; any bitmaps in the drawing are embedded as pictures.</td></tr>
+<tr><td>BMP</td><td>Vectors are rasterised to pixels; layers are flattened; transparency usually lost.</td></tr>
+<tr><td>JPG/JPEG</td><td>Rasterised and flattened; transparent areas become a solid colour (usually white); lossy compression applied.</td></tr>
+<tr><td>PNG</td><td>Rasterised and flattened, but transparency is kept.</td></tr>
+<tr><td>GIF</td><td>Rasterised; colours reduced to a palette of up to 256; one transparent colour possible.</td></tr>
+<tr><td>TIF</td><td>Rasterised at full quality; layers and CMYK can be kept.</td></tr>
+<tr><td>PDF</td><td>Vectors and text stay vector; bitmaps are embedded.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>When a task says "save with a transparent background", choose PNG (or GIF, or SVG for a vector) and switch on transparency in the export options. Saving as JPEG or BMP fills the background with white, and the mark is lost.</p></div>
+
+<h3 class="sub-title">Changing solid and gradient fills</h3>
+<p class="explanation">A <strong>fill</strong> is the colour inside a closed shape or selection. A <strong>solid fill</strong> is one flat colour all over. A <strong>gradient fill</strong> changes gradually from one colour to another. A gradient is set by <strong>colour stops</strong>: each stop has a colour, a position and an opacity, and the software blends the colours between them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Gradient type</th><th>How it fills the shape</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>Linear</td><td>Colours change along a straight line, in bands at right angles to it. The angle can be set (vertical, horizontal, diagonal).</td><td>Sky, a metal panel, a red-to-yellow lightning bolt.</td></tr>
+<tr><td>Radial</td><td>Colours spread out in circles from a centre point.</td><td>A light bloom, a domed stud, a light on a router, a sphere.</td></tr>
+<tr><td>Elliptical</td><td>Like radial but in ellipses, so it can be stretched in one direction.</td><td>Highlight on an oval shape, such as a balloon.</td></tr>
+<tr><td>Conical</td><td>Colours sweep round the centre like the hands of a clock.</td><td>A cone seen from above, a metallic button.</td></tr>
+<tr><td>Square</td><td>Colours spread out in squares from the centre.</td><td>Square buttons and frames.</td></tr>
+<tr><td>Three-colour / four-colour (multi-stop)</td><td>Three or more stops, for example dark-light-dark, or one colour in each corner.</td><td>A shiny curved surface: dark-light-dark across a panel looks rounded.</td></tr>
+</tbody></table></div>
+<p class="explanation">Steps to change a fill:</p>
+<ol>
+<li>Select the shape (or make a selection in a bitmap).</li>
+<li>Open the fill settings. For a solid fill, choose the colour by typing values (RGB, hex, HSL, CMYK), picking from a palette, or using the colour picker.</li>
+<li>For a gradient, choose the type (linear, radial, ...), then set the colour and opacity of each stop. Add stops for three or more colours.</li>
+<li>Drag the gradient's handles on the canvas to set its direction, centre and length.</li>
+<li>To remove a fill, set it to none (the shape is then only an outline, or transparent).</li>
+</ol>
+<div class="callout ms"><p>"Describe two properties of a filled shape that colour gradients can change" (2 marks): the opacity (from opaque to transparent), and the colour (fading from one colour to another, or to white). "Describe the types of gradient" (4 marks): linear, radial, elliptical, conical, square, and three- and four-colour gradients, each with how it fills.</p></div>
+
+<h3 class="sub-title">Worked example: building an image from parts</h3>
+<p class="explanation">A typical task gives you some pre-drawn parts and a picture of the result, and asks you to build it (or to describe how you would). Use the tools above in a logical order.</p>
+<div class="derive" data-title="Build a shrub from a branches image and one leaf"><div class="step"><p>Task: use a single leaf image and a branches image to build a shrub like the one shown, with leaves of different sizes, some behind the branches, saved as a 400 &times; 400 transparent bitmap.</p></div><div class="step"><p>1. Create a new canvas 400 &times; 400 px with a transparent background. 2. Place the branches on their own layer.</p></div><div class="step"><p>3. Place the leaf on a new layer. Duplicate it many times. 4. Use scale to make at least three sizes, and rotate and reflect them so they point in different directions.</p></div><div class="step"><p>5. Move each leaf onto a branch tip, using zoom and snapping off so you can position freely. 6. Put some leaf layers below the branch layer (order: lower or send to back) so they appear behind the branches.</p></div><div class="step"><p>7. Check nothing covers a part that must stay clear. 8. Export as PNG with transparency, 400 &times; 400 px, with the file name given.</p><p class="why">Marks are for each requirement in the task: the parts used, the sizes and orientations, the layer order, the position, and the size and transparency of the saved file. Tick them off one by one.</p></div></div>
+<div class="callout ms"><p>"Explain in detail how to use image-editing tools to build the final snail image from four shapes" (8 marks): a new canvas; paste in the components; make their backgrounds transparent; copy and erase to make the eyes; flip and resize the shell; rotate and stretch the antennae; fill the body; align and group the parts; use a brush to tidy the joins; add and rotate the text; group and resize the whole image.</p></div>
+
+<div class="mcq"><p class="mcq-q">Why is a black (K) ink used in CMYK printing?</p><div class="mcq-options"><button data-why="RGB, not CMYK, is used for screens.">To make the colours brighter on screen</button><button data-correct>Cyan, magenta and yellow inks together give a muddy brown, not a true black</button><button data-why="Black does not add light; CMYK is subtractive.">Black adds light to make white</button><button data-why="K does not stand for a colour profile.">It stores the colour profile of the printer</button></div><p class="mcq-why">Key black gives a true black and sharp text, and saves coloured ink.</p></div>
+<div class="mcq"><p class="mcq-q">A designer flattens a five-layer image. What happens to a hidden layer?</p><div class="mcq-options"><button data-why="Flatten does not keep layers separate.">It stays as a separate hidden layer</button><button data-why="Hidden layers are not made visible by flattening.">It becomes visible and is merged in</button><button data-correct>It is discarded</button><button data-why="Flatten does not create a new file.">It is saved as a separate file</button></div><p class="mcq-why">Flattening merges the visible layers into one, discards hidden layers and fills transparency with the background colour.</p></div>
+<div class="mcq"><p class="mcq-q">Which tool keeps only the area where two selected shapes overlap?</p><div class="mcq-options"><button data-why="Add joins the shapes into one outline.">Add (union)</button><button data-why="Subtract cuts one shape out of the other.">Subtract</button><button data-why="Group keeps both shapes whole.">Group</button><button data-correct>Intersect</button></div><p class="mcq-why">Intersect leaves just the overlapping part.</p></div>
+<div class="mcq"><p class="mcq-q">A logo must have a transparent background and sharp edges on a web page. Which bitmap format is best?</p><div class="mcq-options"><button data-correct>PNG</button><button data-why="JPEG has no transparency and blurs sharp edges with artefacts.">JPEG</button><button data-why="BMP is large and does not usually keep transparency.">BMP</button><button data-why="TIF is not displayed by web browsers.">TIF</button></div><p class="mcq-why">PNG is lossless and has an alpha channel for transparency.</p></div>
+<div class="mcq"><p class="mcq-q">A photograph is 1500 px wide. How wide will it print at 300 ppi?</p><div class="mcq-options"><button data-why="That is 1500 &times; 300 divided by 100, which is not the rule.">45 inches</button><button data-why="That would be at 150 ppi.">10 inches</button><button data-correct>5 inches</button><button data-why="That would be at 600 ppi.">2.5 inches</button></div><p class="mcq-why">Printed size = pixels &divide; ppi = 1500 &divide; 300 = 5 inches.</p></div>
+
+<h2 class="section-title" id="sp-19-2"><span class="spec-badge"><small>Spec</small>19.2</span>Vector graphics</h2>
+
+<div class="callout spec"><p>You must be able to create and edit vector graphics that meet the needs of their application and audience, using: drawing tools (freehand, Bezier curves, straight lines, shape tools for rectangles, ellipses, circles, arcs, stars, polygons and spirals, and envelopes and perspective); selection tools (including convert to curves, replication and transformations); solid and gradient fills; and node and path editing (adding, moving and deleting nodes, Bezier handles, symmetrical, asymmetrical, cusp and smooth nodes, aligning and distributing nodes). You must also be able to convert a bitmap into editable vector shapes by tracing it, and give the advantages and disadvantages of doing so.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>vector graphic</strong> is stored as a set of mathematical instructions: shapes, coordinates of their nodes, sizes, line styles and colours. It is not stored as pixels.</li>
+<li>When a vector is resized, the software recalculates the shapes from the instructions, so the edges stay sharp at any size. A bitmap's pixels are stretched or thrown away, so it loses quality.</li>
+<li>A <strong>node</strong> is a control point on a path, at an x-y position. A path runs from node to node; <strong>Bezier handles</strong> on each node set the direction and depth of the curve.</li>
+<li>Node types: <strong>cusp</strong> (sharp corner, handles independent), <strong>smooth</strong> (handles in line, no corner), <strong>symmetrical</strong> (in line and equal length), <strong>asymmetrical</strong> (in line, different lengths).</li>
+<li><strong>Tracing</strong> turns a bitmap into vector shapes automatically. It gives a scalable, editable image but loses detail, reduces colours and often needs correcting by hand.</li>
+</ul>
+
+<h3 class="sub-title">What a vector graphic is</h3>
+<p class="explanation">A <strong>vector graphic</strong> is made of <strong>objects</strong>: lines, curves and shapes. Each object is described by data such as "a circle with its centre at (400, 300), radius 200, a 1 pt black outline and a red fill". To show the image, the software (and then the graphics card) works out which pixels to colour. This is called <strong>rendering</strong> or <strong>rasterising</strong>. Because a monitor is made of pixels, every vector must be converted to a bitmap before it can be displayed, but the file itself keeps the instructions.</p>
+<p class="explanation">The information a vector file stores for each object:</p>
+<ul>
+<li>the type of shape or the drawing instructions (circle, rectangle, path made of lines and curves);</li>
+<li>its position (the coordinates of its nodes, or its centre) and its dimensions (width, height, radius);</li>
+<li>line (stroke) parameters: width, colour and style (solid, dashed);</li>
+<li>fill: colour, gradient or pattern, and opacity;</li>
+<li>transformations such as rotation angle or skew;</li>
+<li>for text: the characters, font, size and style;</li>
+<li>the stacking order of the objects.</li>
+</ul>
+<div class="derive" data-title="What does the vector file store for two circles?"><div class="step"><p>A drawing on an 800 &times; 600 grid has a large circle centred at (400, 300) with radius 200, and a smaller circle inside it centred at (500, 300) with radius 100. Describe what a vector file stores.</p></div><div class="step"><p>An instruction to draw a circle, with centre (400, 300) and radius 200. An instruction to draw a second circle, with centre (500, 300) and radius 100.</p></div><div class="step"><p>For each circle: the outline width, style and colour; the fill colour; the opacity; and which circle is in front.</p><p class="why">This is about 100 bytes of text, whatever size the image is shown at. A bitmap of the same image at 800 &times; 600 in 24-bit colour would be 800 &times; 600 &times; 3 = 1 440 000 bytes before compression.</p></div></div>
+<p class="explanation">In an SVG file the same drawing is plain text (XML), so it can be read and edited in a text editor:</p>
+<pre class="code" data-lang="html"><code>&lt;svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"&gt;
+  &lt;circle cx="400" cy="300" r="200" fill="#ffcc00" stroke="#000000" stroke-width="1"/&gt;
+  &lt;circle cx="500" cy="300" r="100" fill="#ff0000" stroke="#000000" stroke-width="1"/&gt;
+&lt;/svg&gt;</code></pre>
+<div class="callout example"><p>One past practical task asked students to open an SVG template in a text editor and change the radius of the inner circle from 40 to 70, then save it. The change is just editing <code>r="40"</code> to <code>r="70"</code>, and the shape redraws perfectly at its new size.</p></div>
+
+<h4>Vector compared with bitmap</h4>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Vector</th><th>Bitmap</th></tr></thead>
+<tbody>
+<tr><td>Stored as</td><td>Mathematical descriptions of objects (coordinates, shapes, attributes)</td><td>A grid of pixels, each with its own colour value</td></tr>
+<tr><td>Resizing</td><td>Shapes are recalculated: no loss of quality, no pixelation</td><td>Pixels are added (interpolated) or removed: enlarging makes it blocky or blurred</td></tr>
+<tr><td>File size</td><td>Small for simple drawings; does not depend on display size</td><td>Depends on resolution and colour depth; large for big images</td></tr>
+<tr><td>Editing</td><td>Each object can be selected, moved, recoloured or reshaped separately</td><td>Edited pixel by pixel or by selected areas</td></tr>
+<tr><td>Realism</td><td>Poor for photographs; best for flat colours, gradients, lines and text</td><td>Photo-realistic, with subtle changes of colour and texture</td></tr>
+<tr><td>Uses</td><td>Logos, icons, diagrams, maps, CAD, outline fonts, SVG in HTML5 web pages, pen plotters and cutters</td><td>Photographs, scanned images, detailed artwork</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain why vector graphics resize without quality loss but bitmaps usually do not" (6 marks): vectors use mathematical descriptions of shapes; their points are defined on x-y axes; when resized the shapes are recalculated and redrawn; a bitmap is a fixed grid of pixels; when enlarged, pixels have to be added (and when reduced, removed), so the image becomes blocky, blurred or loses detail.</p></div>
+<div class="callout ms"><p>"Evaluate the suitability of vector compared with bitmap graphics for web images and icons" (8 marks). Advantages: they scale to any screen with crisp edges; support transparency; small files load quickly; one version does for all screen sizes; easy to edit. Disadvantages: unsuitable for complex images and photographs; complex gradients are hard; can look different in different browsers; must still be rasterised to display, which needs processing power. At least two of each and a reasoned conclusion are needed for top marks; a bare list is capped at 6.</p></div>
+<div class="callout ms"><p>"Explain why the designer uses the SVG format" (4 marks): it is an open, royalty-free standard; it is text-based XML; it can be imported by many applications; it can be scripted and styled with CSS and animated; it is supported on the web, in print and on mobile devices; it has no compression loss; it scales without loss of quality.</p></div>
+
+<h3 class="sub-title">Creating a vector graphic for its application and audience</h3>
+<p class="explanation">Before drawing, read the requirements and plan. A graphic must suit where it will be used (the <strong>application</strong>: a website icon, a printed logo, a sign) and who will see it (the <strong>audience</strong>: children, customers, a company). In a practical task this means:</p>
+<ul>
+<li><strong>Size:</strong> set the page or object size in the units given (px for screen, mm or cm for print), for example a wheel 250 px across, or a jigsaw piece 80 mm square.</li>
+<li><strong>Colours:</strong> use the exact values given (RGB 180,0,0; <code>#505050</code>). Choose colours that suit the audience and that contrast well.</li>
+<li><strong>Proportions and symmetry:</strong> match the picture. Use grids, guides and snapping; draw half a symmetrical shape and reflect a copy.</li>
+<li><strong>Outlines:</strong> set the stroke width and colour (a "thin black outline", "1 pt", "no outline").</li>
+<li><strong>Transparency:</strong> leave the background empty if a transparent background is required.</li>
+<li><strong>Output:</strong> save as SVG, and export bitmaps (PNG for transparency) at the pixel size asked for.</li>
+</ul>
+
+<h3 class="sub-title">Vector drawing tools</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>How it is used</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Freehand (pencil)</td><td>Drag the pointer; the path follows the movement.</td><td>Natural lines, but it creates many nodes and wobbly curves. Use a smoothing setting, or simplify the path afterwards.</td></tr>
+<tr><td>Bezier (pen) tool</td><td>Click to place a node and get a straight segment; click and drag to place a node with handles and get a curve. Click the first node to close the shape.</td><td>The most precise way to draw any curved outline (a leaf, a guitar body, a flame). Fewer, well-placed nodes give smooth curves.</td></tr>
+<tr><td>Straight lines</td><td>Click at the start and end (the pen or a line tool). Hold the constrain key to keep the line horizontal, vertical or at 15&deg; or 45&deg; steps.</td><td>Spokes, strings, edges of a jigsaw piece.</td></tr>
+<tr><td>Rectangle</td><td>Drag out a box, or type the width and height. Corners can be rounded by setting a corner radius.</td><td>Hold the constrain key to draw a square.</td></tr>
+<tr><td>Ellipse and circle</td><td>Drag out an ellipse; hold the constrain key, or set equal width and height, for a circle.</td><td>Circle size can be typed exactly (for example a 30 px hub).</td></tr>
+<tr><td>Arc</td><td>An ellipse tool option: set a start and an end angle to draw part of the ellipse, either as an open arc, a closed segment (a "pie slice") or a chord.</td><td>Meter scales, a crescent bloom, a slice cut out of a cake.</td></tr>
+<tr><td>Star</td><td>Set the number of points and the ratio between the inner and outer radius (how spiky it is).</td><td>Stars, badges, a burst shape.</td></tr>
+<tr><td>Polygon</td><td>Set the number of sides (corners); the result is a regular polygon.</td><td>A hexagonal wheel hub; triangles.</td></tr>
+<tr><td>Spiral</td><td>Set the number of turns and how quickly the spiral opens out (divergence).</td><td>A swirl of icing, a snail shell.</td></tr>
+<tr><td>Envelope</td><td>Puts an object inside an editable outline; dragging the outline's nodes bends the object to fit it (arch, bulge, wave).</td><td>Curving a banner or a word.</td></tr>
+<tr><td>Perspective</td><td>Moves corner points independently so the object narrows away from the viewer.</td><td>Roundels on the wings of a plane; the side of a router box.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Shapes drawn with shape tools (rectangle, star, polygon) are "live": you change them with their own settings (corner radius, number of points). To bend them into another shape, first <strong>convert to curves</strong> (see below) so you can edit their nodes.</p></div>
+
+<h3 class="sub-title">Selection tools</h3>
+<p class="explanation">The <strong>selection (pick) tool</strong> selects whole objects to move, resize, rotate, skew or recolour them. Click one object; hold Shift (or the add key) to add more; or drag a box round several. Clicking twice on an object often switches the handles from resize to rotate and skew. The <strong>node (shape) tool</strong> selects the nodes of a path instead, for detailed reshaping.</p>
+<ul>
+<li><strong>Convert to curves (object to path):</strong> turns a shape (rectangle, ellipse, star, text) into an ordinary path made of nodes and segments. You lose the shape's special settings (you can no longer type a new corner radius or number of points), but every node can now be moved, added, deleted and given handles. Used to turn an ellipse into an egg or a leaf, or to reshape letters.</li>
+<li><strong>Replication:</strong> making copies. <strong>Duplicate</strong> (or copy and paste) makes an independent copy, often slightly offset. <strong>Clone</strong> makes a linked copy: if you change the original, every clone changes too. <strong>Step and repeat / array / tile</strong> makes many copies at a set spacing or angle, for example 10 studs evenly spaced round a shield, 7 rivets along a seam, or 10 divisions round a meter scale.</li>
+<li><strong>Transformation tools:</strong> once selected, an object can be moved, resized, scaled, rotated (about a centre you can move), reflected, skewed or sheared, or fitted to an envelope or perspective (see 19.1). Values can be typed for accuracy (rotate 36&deg;, scale 50%).</li>
+</ul>
+
+<h3 class="sub-title">Fill tools</h3>
+<ul>
+<li><strong>Solid fill:</strong> one flat colour inside a closed shape, chosen from a palette, by typing RGB, hex, HSL or CMYK values, or with the colour picker. The fill can have an opacity below 100% so shapes behind show through.</li>
+<li><strong>Gradient fill:</strong> a smooth change between two or more colour stops. Choose linear or radial (some software has conical and square). Drag the gradient handles on the shape to set the direction or centre; click on the gradient line to add stops; give each stop a colour and opacity.</li>
+</ul>
+<div class="callout example"><p>Gradients make flat vector shapes look three-dimensional. A vertical light-dark gradient makes a gold rim look curved. A horizontal dark-light-dark gradient makes a panel look rounded. A small radial gradient from white to transparent, placed off-centre at the top right of a red balloon, makes a light bloom (a shine).</p></div>
+<div class="callout warn"><p>A fill only shows inside a closed path. If a shape will not fill, check that its first and last nodes are joined.</p></div>
+
+<h3 class="sub-title">Node and path editing</h3>
+<p class="explanation">A <strong>path</strong> is a line made of <strong>segments</strong> joined at <strong>nodes</strong> (also called anchor points). A node is a control point at a defined x-y position. The start and end of a path are nodes; a closed path has its end joined to its start. A curved segment is controlled by <strong>Bezier handles</strong> (control arms) that stick out from the nodes at each end. The direction of a handle sets the direction the curve leaves the node; the length of a handle sets how far the curve bulges that way.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Left: a smooth symmetrical node with handles in a straight line. Right: a cusp node with handles at an angle making a sharp point.">
+<path class="dg-line" d="M40,200 C60,110 110,80 180,80 C250,80 300,110 320,200" fill="none"/>
+<line class="dg-dash" x1="110" y1="80" x2="250" y2="80"/>
+<circle class="dg-accent" cx="110" cy="80" r="5"/>
+<circle class="dg-accent" cx="250" cy="80" r="5"/>
+<rect class="dg-fill" x="174" y="74" width="12" height="12"/>
+<rect class="dg-box" x="35" y="195" width="10" height="10"/>
+<rect class="dg-box" x="315" y="195" width="10" height="10"/>
+<text class="dg-small" x="180" y="60" text-anchor="middle">smooth (symmetrical) node</text>
+<text class="dg-small" x="110" y="105" text-anchor="middle">handle</text>
+<text class="dg-small" x="250" y="105" text-anchor="middle">handle</text>
+<path class="dg-line" d="M400,200 C420,140 470,100 540,60 C560,120 630,160 680,200" fill="none"/>
+<line class="dg-dash" x1="470" y1="100" x2="540" y2="60"/>
+<line class="dg-dash" x1="540" y1="60" x2="560" y2="120"/>
+<circle class="dg-accent" cx="470" cy="100" r="5"/>
+<circle class="dg-accent" cx="560" cy="120" r="5"/>
+<rect class="dg-fill" x="534" y="54" width="12" height="12"/>
+<rect class="dg-box" x="395" y="195" width="10" height="10"/>
+<rect class="dg-box" x="675" y="195" width="10" height="10"/>
+<text class="dg-small" x="540" y="40" text-anchor="middle">cusp node</text>
+<text class="dg-small" x="620" y="130" text-anchor="middle">handles at an angle</text>
+<text class="dg-text" x="180" y="245" text-anchor="middle">Handles in a straight line: no corner</text>
+<text class="dg-text" x="540" y="245" text-anchor="middle">Handles independent: sharp point</text>
+</svg>
+<figcaption>Squares are nodes; dashed lines are Bezier handles ending in round control points. Dragging a control point reshapes the curve on that side of the node.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Node type</th><th>Handles</th><th>Effect on the path</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Cusp</td><td>Move independently: each can point any way and be any length.</td><td>A sharp corner or point.</td><td>The tip of a leaf, the points of a bite, a flame tip.</td></tr>
+<tr><td>Smooth</td><td>Always in a straight line through the node; moving one turns the other. Lengths can differ.</td><td>The path flows through with no corner.</td><td>Any rounded outline.</td></tr>
+<tr><td>Symmetrical</td><td>In a straight line and always the same length.</td><td>A smooth curve that bends equally on both sides of the node.</td><td>Even curves, such as the top of a dome.</td></tr>
+<tr><td>Asymmetrical</td><td>In a straight line but different lengths.</td><td>Smooth, but the curve is flatter on one side and deeper on the other.</td><td>Where a gentle curve meets a tighter one, such as a balloon body narrowing to its neck.</td></tr>
+</tbody></table></div>
+<h4>Editing operations</h4>
+<ul>
+<li><strong>Adding nodes:</strong> double-click the path, or select a segment and add a node in the middle. More nodes give more control over a complex shape.</li>
+<li><strong>Moving nodes:</strong> drag a node (or several) with the node tool, or nudge with the arrow keys. The segments on each side reshape.</li>
+<li><strong>Deleting nodes:</strong> select and delete. The path joins the neighbouring nodes, usually keeping a smooth curve. Deleting unneeded nodes (for example after freehand drawing or tracing) <strong>simplifies the path</strong>: it becomes smoother, easier to edit and the file is smaller. Many programs have a "simplify" or "reduce nodes" command.</li>
+<li><strong>Using Bezier handles:</strong> drag a handle's end to change the direction and depth of the curve. Convert a straight segment to a curve to give it handles; convert a curve to a line to remove them.</li>
+<li><strong>Changing node type:</strong> select a node and make it cusp, smooth, symmetrical or asymmetrical.</li>
+<li><strong>Joining and breaking:</strong> join two end nodes to close a path (needed before it can be filled); break a node to split a path in two.</li>
+<li><strong>Align and distribute nodes:</strong> select several nodes and align them horizontally or vertically (for example to make the bottom edge perfectly straight), or distribute them so they are evenly spaced (for example the points of a zigzag).</li>
+</ul>
+<div class="callout ms"><p>"Describe what a node is" (2 marks): a control point for lines or paths; it has a defined x-y position; it determines the direction of the path; nodes are the start and end points of paths. "Describe how node editing can change a vector image" (4 marks): nodes can be joined, moved, added and deleted; nodes can be made symmetrical, asymmetrical, cusp or smooth; the length and direction of the control arms can be adjusted.</p></div>
+<div class="callout ms"><p>"Describe techniques applied to shapes in a vector image to change its appearance" (6 marks): using Bezier handles; moving nodes; adding or deleting nodes; grouping and ungrouping; changing colour, transparency, size or rotation; editing the SVG XML code. "List five properties of a vector rectangle that can be changed" (5 marks): size (length, width); position (x, y, centre of rotation); outline (width, colour, style); fill (colour, gradient, opacity); angle of rotation or shear.</p></div>
+
+<h3 class="sub-title">Worked example: drawing a vector balloon</h3>
+<div class="derive" data-title="Draw a resizable vector balloon"><div class="step"><p>Task: draw a red balloon with a tapered body and short neck, combined into one shape with a single 1 pt black outline, a light bloom near the top right, and a string tied at the neck.</p></div><div class="step"><p>1. Draw an ellipse taller than it is wide for the body. Convert it to curves. 2. Select the bottom node and drag it down; make it a cusp so the body tapers to a point. Pull the side handles so the lower half narrows (asymmetrical nodes).</p></div><div class="step"><p>3. Draw a small trapezium (or a rectangle, converted to curves, with its top nodes moved together) for the neck, overlapping the tapered point. 4. Select both shapes and <strong>add (union)</strong> them into one shape.</p></div><div class="step"><p>5. Set the fill to red and the outline to black, 1 pt. Because it is one shape, there is a single outline and no line across the join.</p></div><div class="step"><p>6. Draw a small ellipse near the top right for the bloom. Give it a radial gradient from white (100% opacity) to white (0% opacity) and no outline. 7. Draw the string with the Bezier tool as a gently curving open path, starting at the neck, with no fill and a suitable stroke width.</p></div><div class="step"><p>8. Group everything and save as SVG. Duplicate the group and change the fill to make balloons of other colours.</p><p class="why">Each requirement in the task carries its own mark: the shape, the combining, the single outline, the colour, the bloom and its position, and the string.</p></div></div>
+
+<h3 class="sub-title">Converting bitmap images into editable vector shapes</h3>
+<p class="explanation"><strong>Tracing</strong> (trace bitmap, vectorising, auto-trace) is when the software looks at the pixels of a bitmap and draws vector paths around areas of similar colour or brightness. The result is a set of vector shapes, made of nodes and curves, that can be edited like any other.</p>
+<ol>
+<li>Import or open the bitmap in the vector software and select it.</li>
+<li>Choose the trace bitmap command.</li>
+<li>Choose the mode: a single scan by brightness (black and white outline), edge detection, or a multiple scan by colour where you set the number of colours (the colour depth is reduced to that many).</li>
+<li>Set options such as the threshold, smoothing (smooth corners), removing small specks, and how closely to fit the pixels. Preview the result.</li>
+<li>Apply. The software detects the edges of each area and creates closed paths with nodes along them, each filled with the area's colour, often as a group, on top of the original bitmap.</li>
+<li>Move the vector away (or delete the original bitmap) and check it.</li>
+<li>Correct the shapes by hand: delete unwanted nodes and specks, fix edges with node editing, recolour fills.</li>
+</ol>
+<div class="callout ms"><p>"Describe how a bitmap image is converted into editable vector shapes" (2 marks): areas of the image are automatically traced into objects; nodes (anchors) are added along their edges; the shapes may need correcting manually; the colour depth is reduced.</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages of converting a bitmap to vector shapes</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>The result can be scaled to any size, for example from a business card to a billboard, without pixelation.</td><td>Fine detail, texture and photo-realism are lost; a photograph looks like a cartoon or poster.</td></tr>
+<tr><td>Each area becomes an editable shape: colours, nodes and outlines can be changed, and parts can be removed or reused.</td><td>The number of colours is reduced, so smooth shading becomes bands of flat colour.</td></tr>
+<tr><td>For simple images (logos, line art, signatures) the file is usually much smaller.</td><td>For complex images it makes thousands of nodes and shapes: the file can be larger than the bitmap, and slow to display and edit.</td></tr>
+<tr><td>Much quicker than redrawing an old logo or a sketch by hand.</td><td>The automatic result is often inaccurate (wobbly edges, missing or extra shapes) and needs time-consuming manual correction.</td></tr>
+<tr><td>The output can be used by devices that need paths, such as vinyl cutters, laser cutters, embroidery machines and plotters.</td><td>Low-resolution or noisy bitmaps trace badly; small text may become unreadable shapes.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Some practical tasks say "drawn, not traced". Marks are only given if you build the shape yourself with drawing tools. A traced shape has many irregular nodes, which examiners can see.</p></div>
+
+<div class="mcq"><p class="mcq-q">Why does a vector logo stay sharp when it is enlarged?</p><div class="mcq-options"><button data-why="A vector file does not store pixels.">It stores more pixels than a bitmap</button><button data-why="Compression has nothing to do with scaling quality here.">It uses lossless compression</button><button data-correct>The shapes are recalculated from their mathematical descriptions at the new size</button><button data-why="Monitors still show pixels; the vector is rasterised at the new size.">Monitors display vectors directly without pixels</button></div><p class="mcq-why">The instructions are redrawn at the new size, so no pixels are stretched.</p></div>
+<div class="mcq"><p class="mcq-q">Which node type gives a sharp corner?</p><div class="mcq-options"><button data-why="Smooth nodes keep the handles in line, so there is no corner.">Smooth</button><button data-correct>Cusp</button><button data-why="Symmetrical nodes are smooth with equal handles.">Symmetrical</button><button data-why="Asymmetrical nodes are smooth with unequal handles.">Asymmetrical</button></div><p class="mcq-why">A cusp node's handles move independently, so the path can change direction suddenly.</p></div>
+<div class="mcq"><p class="mcq-q">A designer wants to bend the corners of a star drawn with the star tool into curves. What must she do first?</p><div class="mcq-options"><button data-why="Grouping does not give access to the nodes.">Group it</button><button data-why="Tracing is for bitmaps, not vector shapes.">Trace it</button><button data-why="Flattening is for layers in bitmaps; it does not give editable nodes.">Flatten it</button><button data-correct>Convert it to curves</button></div><p class="mcq-why">Converting to curves turns the live shape into a path whose nodes and handles can be edited.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of tracing a detailed photograph into vector shapes?</p><div class="mcq-options"><button data-why="Scaling without pixelation is an advantage.">It can be scaled without pixelation</button><button data-correct>It loses detail and can create so many nodes that the file is larger</button><button data-why="Being able to edit shapes is an advantage.">Each area becomes an editable shape</button><button data-why="Tracing is quicker than redrawing; that is an advantage.">It is quicker than redrawing by hand</button></div><p class="mcq-why">Photographs have many small areas of colour, so tracing gives huge numbers of shapes and still looks less realistic.</p></div>
+
+<h2 class="section-title" id="sp-19-3"><span class="spec-badge"><small>Spec</small>19.3</span>Bitmap images</h2>
+
+<div class="callout spec"><p>You must be able to create and edit bitmap images that meet the needs of their application and audience, using: selection tools to select, remove or hide parts of an image (lasso, magic wand, colour select, cut-out, crop, masking); colour tools (solid and gradient fills, converting to black and white or greyscale, adjusting brightness, contrast, colour balance, shadows and highlights); brush, pencil and pen tools with preset and customised options; tools and filters that alter parts of an image (distort, clone, erase, blur, smudge, sharpen, red-eye removal); and resizing the image or the canvas, including changing the colour depth and the resolution.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>bitmap</strong> (raster image) is a grid of pixels. Each pixel stores a colour as a binary number; the number of bits per pixel is the <strong>colour depth</strong>.</li>
+<li>File size (bits) = width in pixels &times; height in pixels &times; colour depth. Divide by 8 for bytes.</li>
+<li>Selections limit an edit to one area. <strong>Lasso</strong> draws round it; <strong>magic wand</strong> selects touching pixels of similar colour; <strong>colour select</strong> selects similar colours anywhere; a <strong>mask</strong> hides parts without deleting them.</li>
+<li><strong>Clone</strong> copies pixels from one area to another to hide unwanted objects; <strong>sharpen</strong> increases contrast at edges; <strong>blur</strong> averages neighbouring pixels.</li>
+<li>Resizing the <strong>image</strong> resamples the pixels (enlarging loses quality); resizing the <strong>canvas</strong> adds or removes space around the image without scaling it.</li>
+</ul>
+
+<h3 class="sub-title">How a bitmap image is made and stored</h3>
+<p class="explanation">A <strong>pixel</strong> (picture element) is the smallest dot of colour in a bitmap. The image is stored as the colour value of every pixel, row by row, together with a header giving the width, height and colour depth (and, in many formats, the compression used).</p>
+<ul>
+<li><strong>Colour depth</strong> (bits per pixel) sets how many colours each pixel can be: 1 bit gives 2 colours (black and white); 8 bits give 256 colours or shades of grey; 24 bits (8 each for red, green and blue) give about 16.7 million colours. Higher depths (32 bits with transparency, up to 48 or 64 bits) exist for high-quality work.</li>
+<li><strong>Resolution</strong> is the number of pixels (width &times; height), or the number of pixels per inch.</li>
+<li>More pixels or more bits per pixel give a better image but a bigger file.</li>
+</ul>
+<div class="derive" data-title="File size of an uncompressed bitmap"><div class="step"><p>An image is 1920 &times; 1080 pixels with a colour depth of 24 bits. How big is the uncompressed file?</p></div><div class="step"><p>Number of pixels = 1920 &times; 1080 = 2 073 600.</p></div><div class="step"><p>Bits = 2 073 600 &times; 24 = 49 766 400. Bytes = 49 766 400 &divide; 8 = 6 220 800 bytes, about 6.2 MB (5.9 MiB).</p><p class="why">If the same image is changed to 8-bit colour (256 colours) it needs a third of the space: 2 073 600 bytes. This is why reducing colour depth makes files smaller.</p></div></div>
+<div class="cs-widget" data-widget="filesize"></div>
+<div class="callout ms"><p>"Describe how a bitmap graphic is stored in a file" (4 marks): as pixels; each pixel stored with a number of bits (from 1 up to 64 bits per pixel); the colour depth sets the size; the pixels are stored in rows (in a BMP file each row is padded to a multiple of 32 bits, and the rows are stored from the bottom left upwards).</p></div>
+
+<h3 class="sub-title">Creating and editing for the application and audience</h3>
+<p class="explanation">A bitmap is edited to suit where it will be used and who will see it. A magazine advert needs high resolution, accurate colour and an attractive layout; a web thumbnail needs a small file; a logo needs a transparent background. Typical edits for an advertisement are cropping, correcting colour balance, brightness and contrast, adding or replacing objects, new backgrounds, special effects (cartoon, depth), transparency, resizing, and removing noise and distortion.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Bitmaps on web pages: strengths</th><th>Limitations</th></tr></thead>
+<tbody>
+<tr><td>Photo-realistic, with a wide range of colours and subtle gradations: ideal to show items for sale.</td><td>Large files if not compressed, so pages load slowly.</td></tr>
+<tr><td>Every pixel can be edited; many effects and filters are available.</td><td>Enlarging causes pixelation; a different size is needed for a thumbnail and a full view.</td></tr>
+<tr><td>Can be compressed (JPEG) for fast loading; PNG supports transparency; GIF supports simple animation.</td><td>Lossy compression causes artefacts; GIF is limited to 256 colours.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Analyse the use of bitmap graphics for thumbnail and large images on an artist's website" (6 marks): pixel-level editing; photographic quality; compression and its artefacts; file size and download time (small thumbnails load quickly and link to the large image); pixelation when scaled; transparency. Points must be expanded; a list gets at most 4.</p></div>
+
+<h3 class="sub-title">Selection tools</h3>
+<p class="explanation">A <strong>selection</strong> marks part of the image (shown by a moving dotted outline). Edits then change only the selected pixels. Selections can be added to (often Shift), subtracted from (often Alt), inverted (select everything else), <strong>feathered</strong> (edge softened over a few pixels so a pasted object blends in) and refined (edge detection for hair or leaves).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>How it works</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Lasso</td><td>You draw round the area. Freehand lasso follows the mouse; polygonal lasso clicks straight edges; magnetic lasso snaps the line to nearby edges of contrast.</td><td>Irregular objects with no single colour, such as a person or a balloon.</td></tr>
+<tr><td>Magic wand</td><td>Click a pixel; it selects the touching (contiguous) pixels of similar colour. The <strong>tolerance</strong> sets how similar: a low tolerance selects fewer pixels.</td><td>A plain area such as a white background or a blue sky.</td></tr>
+<tr><td>Colour select (select by colour)</td><td>Click a colour; it selects all pixels of a similar colour anywhere in the image, whether they touch or not, within a tolerance.</td><td>Recolouring all the land on a map; selecting sky showing between leaves.</td></tr>
+<tr><td>Cut-out (extract, foreground select)</td><td>You roughly mark the object and the background; the software works out the edge and cuts the object out, leaving a transparent background or placing it on a new layer.</td><td>Removing a castle or a heron from its background.</td></tr>
+<tr><td>Crop</td><td>A rectangle; everything outside it is removed and the canvas shrinks to it.</td><td>Removing unwanted edges; cropping tightly to an object.</td></tr>
+<tr><td>Masking (layer mask, quick mask)</td><td>A greyscale mask attached to a layer: white shows the layer, black hides it, grey makes it partly transparent. You paint on the mask to hide or reveal. Nothing is deleted, so mistakes can be undone by painting again.</td><td>Hiding the sky so a new one shows through; blending two photographs; applying a tint only to the sea.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Analyse the use of three selection tools other than colour select" (6 marks): name up to three tools (lasso, magic wand, cut-out, crop, masking), with up to three marks each for how it works and when it is useful. If only two tools are given, the maximum is 5.</p></div>
+<div class="callout tip"><p>To <strong>remove</strong> part of an image, select it and delete (on a layer with transparency this leaves transparent pixels). To <strong>hide</strong> it, use a mask or toggle the layer's visibility. Hiding is safer because it can be undone at any time.</p></div>
+
+<h3 class="sub-title">Precise positioning: grids and guidelines</h3>
+<p class="explanation">Bitmap editors have the same layout aids as vector software (see 19.1). A <strong>grid</strong> can be set to any spacing, with snap-to-grid so an object's edge jumps to a grid line; this helps scaling and placing objects next to each other. <strong>Guidelines</strong> are dragged from the rulers; with snap-to-guide on, several objects can be lined up on the same guide for consistent positioning. Neither is saved in the exported image.</p>
+
+<h3 class="sub-title">Working with colour</h3>
+<h4>Solid and gradient fills</h4>
+<p class="explanation">The <strong>fill (paint bucket)</strong> tool fills the clicked area (all touching pixels of similar colour, within a tolerance) or the current selection with a solid colour. The <strong>gradient</strong> tool fills the selection by dragging a line: the colours blend from one end to the other (linear) or outwards from the start point (radial). For example, select the sky and drag a vertical black-to-blue gradient for a night sky.</p>
+<h4>Converting to black and white, and to greyscale</h4>
+<ul>
+<li><strong>Greyscale</strong> removes the colour (hue and saturation) and keeps only the brightness of each pixel as a shade of grey, normally 256 shades (8 bits per pixel). The picture still shows all its detail.</li>
+<li><strong>Black and white</strong> (threshold, 1-bit) makes every pixel either black or white. Pixels brighter than a <strong>threshold</strong> value become white; darker ones become black. It gives a stark, high-contrast image and the smallest file.</li>
+</ul>
+<div class="callout warn"><p>Do not confuse the two. A "black and white photograph" in everyday speech is usually greyscale. In graphics software, black and white means only two colours.</p></div>
+<h4>Adjustments</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Adjustment</th><th>What the term means</th><th>What changing it does</th></tr></thead>
+<tbody>
+<tr><td>Brightness</td><td>How light the pixels are: the degree of pixel intensity, the average intensity of the red, green and blue values (luminosity).</td><td>Raising it makes every pixel lighter; lowering it darker. Used to correct a dark or overexposed photograph.</td></tr>
+<tr><td>Contrast</td><td>The difference between the brightest and darkest pixels.</td><td>Low contrast looks faded and flat; high contrast looks sharp and punchy (but too much loses detail in light and dark areas).</td></tr>
+<tr><td>Colour balance</td><td>Adjusting the intensities of the colours (usually the red, green and blue primaries) so that colours are shown correctly. Includes white balance: making white and grey objects look neutral.</td><td>Removes a <strong>colour cast</strong>, such as the orange tint of indoor lighting or the blue of shade; or adds a warm or cool mood.</td></tr>
+<tr><td>Shadows</td><td>The darkest areas of the image, away from the light source.</td><td>The shadows control lightens them to show detail hidden in the dark, without changing the mid-tones much.</td></tr>
+<tr><td>Highlights</td><td>The brightest areas: spots of light on an illuminated object. They relate to the position of the light source and give clues to the object's shape and location.</td><td>The highlights control darkens them to recover detail in bright areas (such as a sky), and so adjusts the overall light levels.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Term definitions credited: brightness (1 mark) is the degree of pixel intensity, the average RGB intensity or luminosity; contrast (1 mark) is the difference between the brightest and darkest pixels; colour balance (2 marks) is adjusting the colour intensities so colours are rendered correctly, adjusting the primaries, or white or grey balance to correct colour casts; highlights (2 marks) are spots of light on an illuminated object, related to the light source, giving clues to its shape and location.</p></div>
+
+<h3 class="sub-title">Brush, pencil and pen tools</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it does</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Brush (paintbrush, airbrush)</td><td>Paints with soft, anti-aliased edges. Settings: size, hardness (soft or sharp edge), opacity, flow, shape of tip, spacing.</td><td>Painting, retouching, blending joins, painting on a mask.</td></tr>
+<tr><td>Pencil</td><td>Paints hard-edged lines with no anti-aliasing: each pixel is fully coloured or not.</td><td>Pixel art, icons, precise one-pixel lines.</td></tr>
+<tr><td>Pen (paths)</td><td>Draws a Bezier path with nodes and handles (as in vector software). The path can then be filled, stroked with a brush, or turned into a selection.</td><td>Smooth, precise outlines; selecting an object with curved edges accurately.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Pre-set options:</strong> brush tips supplied with the software, such as round, square, textured, grass, leaves, stars and splatter, and saved tool settings.</li>
+<li><strong>Customised options:</strong> changing the size, hardness, opacity, angle, roundness and spacing; using pressure from a graphics tablet; adding scatter or colour variation; or making a new brush tip from part of an image (for example a star shape, then painting stars of varied size across a night sky). Custom brushes can be saved and reused.</li>
+</ul>
+
+<h3 class="sub-title">Tools and filters that alter parts of an image</h3>
+<p class="explanation">A <strong>filter</strong> applies an effect to the whole layer or to the current selection. Most have settings and a preview.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool or filter</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Distort</td><td>Moves pixels to bend the image: warp, ripple, twirl, pinch, spherize (bulge), perspective, liquify.</td><td>A magnifying-lens bulge; correcting the perspective of a building; ripples on water.</td></tr>
+<tr><td>Clone</td><td>You set a source point; painting then copies pixels from the source to where you paint, keeping the same offset.</td><td>Removing a person, rubbish or a bin by covering it with nearby sea or path; repairing a damaged photograph.</td></tr>
+<tr><td>Erase</td><td>Removes pixels where you paint. On a layer with transparency they become transparent; on a background layer they become the background colour.</td><td>Removing background round a cut-out; tidying edges.</td></tr>
+<tr><td>Blur</td><td>Averages each pixel with its neighbours, so detail and edges soften (Gaussian blur, motion blur).</td><td>Hiding faces or number plates; making a background look out of focus; a fuzzy halo round a moon.</td></tr>
+<tr><td>Smudge</td><td>Drags colour along the direction you paint, like a finger in wet paint.</td><td>Blending colours; softening a join; painterly effects.</td></tr>
+<tr><td>Sharpen</td><td>Increases the contrast between neighbouring pixels at edges, so edges look clearer.</td><td>Making a slightly soft photograph look crisp.</td></tr>
+<tr><td>Red eye removal</td><td>Replaces the red of the pupils (caused by camera flash reflecting from the back of the eye) with a dark natural colour.</td><td>Correcting flash portraits.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Make the edges in a photograph clearer"><div class="step"><p>Describe how to make the edges of objects in a photograph clearer (3 marks).</p></div><div class="step"><p>Open the image. Select the area to improve (or the whole image). Choose the sharpen or unsharp mask filter.</p></div><div class="step"><p>Set the <strong>amount</strong> (how much the edge contrast is increased), the <strong>radius</strong> (how many pixels either side of an edge are changed) and the <strong>threshold</strong> (how different neighbouring pixels must be before they count as an edge, so smooth areas such as skin are left alone).</p></div><div class="step"><p>Preview, confirm, and save.</p><p class="why">Too much sharpening makes light and dark halos along the edges and shows up noise.</p></div></div>
+<div class="callout ms"><p>"Describe how to remove eye reflection in a flash photograph" (3 marks): open the image; select the eyes with a selection tool; apply the red-eye removal filter (or tool); adjust its parameters (pupil size, darken amount); confirm.</p></div>
+<div class="derive" data-title="Remove an object with the clone tool"><div class="step"><p>A bin stands in front of the sea and a stone path. Remove it so the repair cannot be seen.</p></div><div class="step"><p>1. Zoom in. 2. Choose the clone tool, a soft brush slightly smaller than the detail, and 100% opacity.</p></div><div class="step"><p>3. Set the source on sea next to the bin, at the same height. Paint over the part of the bin in front of the sea. Reset the source often so the pattern does not repeat.</p></div><div class="step"><p>4. For the path, set the source on the path so the edge stones line up, and paint over the rest of the bin. Continue straight lines exactly.</p></div><div class="step"><p>5. Check at 100% zoom that waves, stones and shadows are continuous, then save.</p><p class="why">Marks are for each area being continuous: sea, far harbour, path, edge stones in line, and any shadows.</p></div></div>
+<div class="callout ms"><p>"Explain how a person was extracted from one photograph and placed in another" (6 marks): select or mask the person and refine the edges; cut out with a transparent background; copy; create a new layer in the second photograph; paste; position and resize; set the layer order; flatten; crop.</p></div>
+
+<h3 class="sub-title">Resizing the image and the canvas</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 230" role="img" aria-label="Resizing the image scales the picture; resizing the canvas adds space round the unchanged picture">
+<defs><marker id="arr-19-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="290" y="60" width="120" height="90"/>
+<text class="dg-text" x="350" y="110" text-anchor="middle">original</text>
+<line class="dg-line" x1="288" y1="105" x2="212" y2="105" marker-end="url(#arr-19-3-a)"/>
+<line class="dg-line" x1="412" y1="105" x2="478" y2="105" marker-end="url(#arr-19-3-a)"/>
+<rect class="dg-fill" x="20" y="35" width="180" height="135"/>
+<text class="dg-text" x="110" y="108" text-anchor="middle">picture scaled up</text>
+<rect class="dg-box" x="490" y="35" width="210" height="140"/>
+<rect class="dg-fill" x="535" y="60" width="120" height="90"/>
+<text class="dg-text" x="595" y="110" text-anchor="middle">original</text>
+<text class="dg-small" x="595" y="50" text-anchor="middle">new empty space</text>
+<text class="dg-text" x="110" y="205" text-anchor="middle">Image size: pixels resampled</text>
+<text class="dg-text" x="595" y="205" text-anchor="middle">Canvas size: picture unchanged</text>
+</svg>
+<figcaption>Image resize changes the picture itself. Canvas resize changes the area it sits on: making the canvas bigger adds a border of space; making it smaller cuts off the edges, like cropping.</figcaption></figure>
+<ul>
+<li><strong>Resizing the image (image size)</strong> changes the number of pixels. Making it smaller throws pixels away (detail is lost). Making it bigger makes up new pixels by <strong>interpolation</strong> (estimating colours from neighbours), so it becomes blurred or blocky. Lock the aspect ratio so it is not distorted.</li>
+<li><strong>Resizing the canvas (canvas size)</strong> changes the working area without scaling the picture. You choose where the image sits (the anchor) and the colour or transparency of any new space. Used to add a border or to make room for text.</li>
+<li><strong>Changing the colour depth</strong> (for example from 24-bit to 8-bit indexed colour, to greyscale, or to 1-bit black and white) reduces the number of possible colours. The file becomes smaller, but smooth gradients may show <strong>banding</strong> (steps of colour). <strong>Dithering</strong> mixes dots of the available colours to hide this.</li>
+<li><strong>Changing the resolution</strong> can mean two things. Changing the pixels per inch <em>without</em> resampling only changes the printed size (same pixels, same file). Changing it <em>with</em> resampling changes the number of pixels (as with image size). For the web, reduce the pixel dimensions; for print, check there are enough pixels at 300 ppi.</li>
+</ul>
+<div class="callout warn"><p>Enlarging a small bitmap never adds real detail. Always start from the largest original you have, and keep it; save edited versions under new names.</p></div>
+
+<h3 class="sub-title">Worked example: describing a set of edits</h3>
+<div class="derive" data-title="Change a street photograph into a poster"><div class="step"><p>A photograph has a barrier across the front. In the edited version the barrier has gone, a lamp post from another photograph has been added and a title follows a curve. Describe the edits.</p></div><div class="step"><p>Select the barrier with the lasso or a freehand selection and remove it. Cover the gap with the clone tool, or paint using colours chosen with the colour picker, so the background continues.</p></div><div class="step"><p>Select the lamp post in the other photograph, copy it, paste it on a new layer, move and resize it, and clean its edges with the eraser or a mask.</p></div><div class="step"><p>Add the title with the text tool and fit it to a curved path. Flatten the layers and save in the required format.</p><p class="why">Marks are for naming each tool and saying what it does to which part of the image, in a sensible order.</p></div></div>
+
+<div class="mcq"><p class="mcq-q">Which tool selects every pixel of a similar blue anywhere in the image, even if they do not touch?</p><div class="mcq-options"><button data-why="The magic wand only selects touching (contiguous) pixels unless set otherwise.">Magic wand</button><button data-why="The lasso selects an area you draw round.">Lasso</button><button data-correct>Colour select</button><button data-why="Crop removes the outer parts of the image.">Crop</button></div><p class="mcq-why">Colour select picks all pixels within the tolerance of the chosen colour, wherever they are.</p></div>
+<div class="mcq"><p class="mcq-q">An image is 800 &times; 600 pixels with 8-bit colour depth. What is its uncompressed size?</p><div class="mcq-options"><button data-why="That is the number of bits, not bytes.">3 840 000 bytes</button><button data-correct>480 000 bytes</button><button data-why="That is for 24-bit colour.">1 440 000 bytes</button><button data-why="That divides by 8 twice.">60 000 bytes</button></div><p class="mcq-why">800 &times; 600 = 480 000 pixels; 8 bits = 1 byte each, so 480 000 bytes.</p></div>
+<div class="mcq"><p class="mcq-q">Which tool would best remove a small boat from a photograph of the sea?</p><div class="mcq-options"><button data-why="Blur would leave a smudged shape where the boat was.">Blur</button><button data-why="Sharpen would make the boat clearer.">Sharpen</button><button data-why="Erasing leaves a hole or the background colour, not sea.">Erase</button><button data-correct>Clone</button></div><p class="mcq-why">Clone copies nearby sea over the boat so the waves continue.</p></div>
+<div class="mcq"><p class="mcq-q">What is the effect of increasing the canvas size of an image?</p><div class="mcq-options"><button data-why="That is image resizing, which resamples the pixels.">The picture is enlarged and becomes blurred</button><button data-correct>Empty space is added around the unchanged picture</button><button data-why="Colour depth is not changed by canvas size.">The number of colours increases</button><button data-why="Canvas size does not change ppi.">The picture prints at a higher ppi</button></div><p class="mcq-why">Canvas size changes the area the picture sits on, not the picture.</p></div>
+<div class="mcq"><p class="mcq-q">A photograph taken indoors looks orange. Which adjustment corrects it?</p><div class="mcq-options"><button data-correct>Colour balance</button><button data-why="Brightness changes lightness, not the colour cast.">Brightness</button><button data-why="Contrast changes the difference between light and dark.">Contrast</button><button data-why="Sharpen changes edge contrast.">Sharpen</button></div><p class="mcq-why">Colour balance adjusts the red, green and blue intensities to remove a colour cast.</p></div>
+
+<h2 class="section-title" id="sp-19-4"><span class="spec-badge"><small>Spec</small>19.4</span>Compression</h2>
+
+<div class="callout spec"><p>You must be able to explain what compression is and why images are compressed; describe the two methods, lossless and lossy compression; and explain the effects each method has on images, including which file formats use which method and when each is suitable.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Compression</strong> reduces the number of bits needed to store an image, so the file is smaller: it takes less storage and transfers faster.</li>
+<li><strong>Lossless</strong> compression: the original can be reconstructed exactly; nothing is permanently removed. Used by PNG, GIF and (optionally) TIFF.</li>
+<li><strong>Lossy</strong> compression: some data is permanently removed, so the original cannot be reconstructed. The file is much smaller. Used by JPEG.</li>
+<li>Lossy compression causes <strong>artefacts</strong>: blocks, ringing round edges, banding and blur. Compressing again makes them worse.</li>
+<li>Lossless suits images with large areas of one colour (logos, text, diagrams); lossy suits photographs.</li>
+</ul>
+
+<h3 class="sub-title">What compression is, and why it is needed</h3>
+<p class="explanation"><strong>Compression</strong> is processing a file so that it uses fewer bits. An uncompressed bitmap stores every pixel separately: a 12-megapixel photograph in 24-bit colour is 36 MB. Compression finds a shorter way to store the same picture, or a close copy of it.</p>
+<p class="explanation">Images are compressed to:</p>
+<ul>
+<li>reduce the file size, so more images fit in a fixed amount of storage (a phone, a memory card, a server);</li>
+<li>transfer them faster: quicker uploads and downloads, and web pages that load faster;</li>
+<li>keep within size limits, such as email attachment limits and the limits of social media sites;</li>
+<li>use less bandwidth and mobile data, and suit small screens that do not need full resolution.</li>
+</ul>
+<p class="explanation">To use a compressed image, the software must <strong>decompress</strong> it (rebuild the pixels) before it can be displayed or edited.</p>
+<div class="callout ms"><p>"Explain why it is sometimes necessary to compress digital images" (2 marks): to reduce the file size; to fit the available storage; to send by email; for faster downloads and page loads; lower resolution for small screens.</p></div>
+
+<h3 class="sub-title">Lossless compression</h3>
+<p class="explanation"><strong>Lossless compression</strong> reduces the file size without losing any data. When the file is decompressed, every pixel is exactly as it was. It works by finding patterns and repetition and storing them more efficiently.</p>
+<ul>
+<li><strong>Run-length encoding (RLE)</strong> stores a run of identical pixels as one colour value and a count, instead of storing each pixel.</li>
+<li><strong>Dictionary methods (such as LZW, used in GIF and TIFF, and the method used in PNG)</strong> find repeated sequences of data, store each sequence once in a table, and replace later copies with a short reference to it.</li>
+</ul>
+<div class="derive" data-title="Run-length encoding a row of pixels"><div class="step"><p>One row of an image has these 16 pixels (W = white, B = blue): W W W W W W B B B B B W W W W W. Each colour value takes 1 byte. Compress the row with RLE.</p></div><div class="step"><p>Count the runs: 6 white, 5 blue, 5 white.</p></div><div class="step"><p>Store each run as a count and a colour: 6 W, 5 B, 5 W. That is 3 pairs = 6 bytes, instead of 16 bytes.</p></div><div class="step"><p>To decompress, write out 6 W, then 5 B, then 5 W. The row is rebuilt exactly.</p><p class="why">RLE works well on large areas of one colour. A photograph, where neighbouring pixels are nearly always slightly different, has runs of length 1, and RLE can even make it bigger.</p></div></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages of lossless</th><th>Disadvantages of lossless</th></tr></thead>
+<tbody>
+<tr><td>No loss of quality: the image is recreated exactly.</td><td>Smaller saving in file size than lossy (often only about half the original size for a photograph).</td></tr>
+<tr><td>Can be edited and re-saved many times with no extra loss.</td><td>Files may still be too large for fast web pages or email.</td></tr>
+<tr><td>Sharp edges, text and fine lines stay crisp; no artefacts.</td><td>Works poorly on photographs and noisy images.</td></tr>
+<tr><td>Very effective on images with blocks of the same colour (logos, diagrams, screenshots, cartoons).</td><td>Takes processing time to compress and decompress (as lossy does).</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Lossy compression</h3>
+<p class="explanation"><strong>Lossy compression</strong> reduces the file size by permanently removing data. The decompressed image is only an approximation of the original; the removed data cannot be got back. It removes the detail the human eye is least likely to notice. In JPEG, for example:</p>
+<ol>
+<li>Colour detail is reduced more than brightness detail, because the eye is less sensitive to small changes of colour than of brightness.</li>
+<li>The image is split into blocks of 8 &times; 8 pixels.</li>
+<li>Within each block, fine detail (small, rapid changes between pixels) is simplified or thrown away; smooth changes are kept.</li>
+<li>The remaining data is then compressed losslessly.</li>
+</ol>
+<p class="explanation">The user chooses a <strong>quality</strong> (or compression) level. High quality removes little data and gives a larger file; low quality removes more data and gives a much smaller file with visible faults. A photograph can often be made 10 to 20 times smaller with little visible change.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="Lossless: original, compress, decompress, identical image. Lossy: original, compress with data removed, decompress, approximate image.">
+<defs><marker id="arr-19-4-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-text dg-bold" x="60" y="30" text-anchor="middle">Lossless</text>
+<rect class="dg-fill" x="20" y="45" width="120" height="46"/>
+<text class="dg-text" x="80" y="73" text-anchor="middle">Original</text>
+<rect class="dg-box" x="200" y="45" width="140" height="46"/>
+<text class="dg-text" x="270" y="73" text-anchor="middle">Smaller file</text>
+<rect class="dg-fill" x="400" y="45" width="300" height="46"/>
+<text class="dg-text" x="550" y="73" text-anchor="middle">Exactly the same as the original</text>
+<line class="dg-line" x1="140" y1="68" x2="198" y2="68" marker-end="url(#arr-19-4-a)"/>
+<line class="dg-line" x1="340" y1="68" x2="398" y2="68" marker-end="url(#arr-19-4-a)"/>
+<text class="dg-text dg-bold" x="60" y="130" text-anchor="middle">Lossy</text>
+<rect class="dg-fill" x="20" y="145" width="120" height="46"/>
+<text class="dg-text" x="80" y="173" text-anchor="middle">Original</text>
+<rect class="dg-box" x="200" y="145" width="140" height="46"/>
+<text class="dg-text" x="270" y="173" text-anchor="middle">Much smaller file</text>
+<rect class="dg-accent" x="400" y="145" width="300" height="46"/>
+<text class="dg-text" x="550" y="173" text-anchor="middle">Approximation: detail lost</text>
+<line class="dg-line" x1="140" y1="168" x2="198" y2="168" marker-end="url(#arr-19-4-a)"/>
+<line class="dg-line" x1="340" y1="168" x2="398" y2="168" marker-end="url(#arr-19-4-a)"/>
+<text class="dg-small" x="170" y="208" text-anchor="middle">data removed for ever</text>
+<text class="dg-small" x="370" y="208" text-anchor="middle">decompress</text>
+</svg>
+<figcaption>Both methods make the file smaller. Only lossless gives back exactly what went in.</figcaption></figure>
+<div class="callout ms"><p>One-mark definitions: <strong>lossy</strong> compression means the compressed data cannot be reconstructed into the original, because data is permanently removed; <strong>lossless</strong> compression means the compressed data can be reconstructed into the original, because nothing is permanently removed.</p></div>
+
+<h3 class="sub-title">Effects of different methods of compression on images</h3>
+<h4>Effects of lossless compression</h4>
+<p class="explanation">The image looks exactly the same as the original: no change to colours, edges or detail. The only effects are a smaller file (how much smaller depends on the image: large areas of flat colour compress well, photographs less so) and the time needed to compress and decompress.</p>
+<h4>Effects of lossy compression</h4>
+<p class="explanation">A little lossy compression is not noticeable. As compression increases, faults called <strong>compression artefacts</strong> appear:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Effect</th><th>What it looks like</th></tr></thead>
+<tbody>
+<tr><td>Loss of detail and blurring</td><td>Fine texture (hair, grass, skin) becomes smooth and smeared; small features become hard to see.</td></tr>
+<tr><td>Blocking</td><td>The 8 &times; 8 blocks become visible as a pattern of squares, especially in smooth areas.</td></tr>
+<tr><td>Ringing (mosquito noise)</td><td>Faint ghost lines or speckles appear next to sharp edges, such as around text or a dark object against the sky.</td></tr>
+<tr><td>Posterisation, banding and false contouring</td><td>Smooth gradients such as a sky turn into visible bands or steps of colour, with false outlines between them.</td></tr>
+<tr><td>Stepped curves</td><td>Smooth curves and diagonal lines look jagged.</td></tr>
+<tr><td>Colour changes</td><td>Colours shift or lose saturation; colour may bleed across edges.</td></tr>
+<tr><td>Text altered</td><td>Small text and thin lines become fuzzy or unreadable.</td></tr>
+<tr><td>Generation loss</td><td>Each time a lossy file is edited and saved again, more data is removed, so the quality gets worse every time.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain how lossy compression can affect computer images" (6 marks): visible loss of quality; compression artefacts; ringing near edges; blocking or posterisation; false contouring; stepped curves; changes to colour depth or saturation; reduced resolution; text altered. "Explain why the features of a face are no longer easy to see" (6 marks): the bitmap is made of pixels; too much lossy compression was used; pixel data was lost so detail was lost; artefacts are visible; enlarged pixels look blocky.</p></div>
+<div class="callout ms"><p>"Analyse the effects of the two main image compression methods on a bitmap" (6 marks): name both. Lossless: the image is recreated exactly; no loss of quality; it suits images with blocks of the same colour (up to 4 marks). Lossy: quality is degraded; information is lost; artefacts appear; repeated compression makes it worse (up to 4 marks). Only one method described: at most 4.</p></div>
+<div class="callout warn"><p>Keep the original or a lossless master copy (PNG, TIFF or the software's own format) while editing. Export a JPEG only at the end. Re-saving a JPEG again and again adds damage each time.</p></div>
+
+<h3 class="sub-title">Choosing the method: formats and uses</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>Compression</th><th>Effect on the image</th><th>Good choice for</th></tr></thead>
+<tbody>
+<tr><td>BMP</td><td>Usually none</td><td>Perfect quality, very large file.</td><td>Simple local storage where size does not matter.</td></tr>
+<tr><td>PNG</td><td>Lossless</td><td>Perfect quality, full colour and transparency; larger than JPEG for photographs.</td><td>Logos, graphics, screenshots, images needing transparency, high-quality web adverts.</td></tr>
+<tr><td>GIF</td><td>Lossless, but colours reduced to at most 256</td><td>Photographs lose colours and show banding or dither; flat graphics are perfect and small.</td><td>Simple animations and small graphics with few colours.</td></tr>
+<tr><td>TIFF</td><td>None or lossless</td><td>Perfect quality, very large files.</td><td>Print and archive masters.</td></tr>
+<tr><td>JPEG</td><td>Lossy, adjustable</td><td>Very small files; artefacts and loss of detail as compression increases.</td><td>Photographs on the web, email, social media, cameras.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Justify the use of lossy compression when storing and using bitmap images" (6 marks): smaller file size; more images fit in fixed storage; faster transfer; meets email size limits; suits social media and mobile use; degraded copies discourage misuse of the image; web pages load better; artefacts can even be used as an artistic effect.</p></div>
+<div class="callout ms"><p>"Evaluate" compression (8 marks): all compression means fewer bits, faster transfer, less storage and a smaller file; lossless gives no loss of quality but a smaller saving; lossy gives permanent loss, reduced quality and artefacts. One mark is for a reasoned conclusion, for example "lossy for photographs on a website, lossless for logos and for master copies that will be edited again".</p></div>
+<div class="callout ms"><p>"Explain why image editing software lets users save bitmaps in different file formats" (6 marks): compatibility and sharing (JPEG and GIF are almost universally readable); compression to save space at the cost of quality; GIF transparency; differences in colour depth; TIFF keeps full quality; BMP is mainly for Windows.</p></div>
+
+<div class="mcq"><p class="mcq-q">What is true of lossless compression?</p><div class="mcq-options"><button data-why="That describes lossy compression.">Some data is permanently removed</button><button data-correct>The original image can be reconstructed exactly</button><button data-why="Lossless usually gives a smaller saving than lossy.">It always gives a smaller file than lossy</button><button data-why="Artefacts are caused by lossy compression.">It causes blocking artefacts</button></div><p class="mcq-why">Lossless stores the same data more efficiently, so decompression gives back every pixel.</p></div>
+<div class="mcq"><p class="mcq-q">A sky in a heavily compressed JPEG shows bands of colour. What is this called?</p><div class="mcq-options"><button data-why="Ringing appears next to sharp edges.">Ringing</button><button data-why="Interpolation is used when enlarging, not compressing.">Interpolation</button><button data-correct>Posterisation (false contouring)</button><button data-why="Dithering mixes dots to hide banding; it is not the banding itself.">Dithering</button></div><p class="mcq-why">The smooth gradient has been reduced to steps, giving false outlines.</p></div>
+<div class="mcq"><p class="mcq-q">Which image would compress best with run-length encoding?</p><div class="mcq-options"><button data-why="Neighbouring pixels in a photograph are rarely identical, so runs are short.">A photograph of a forest</button><button data-correct>A logo with large areas of flat colour</button><button data-why="Noise means almost no two neighbouring pixels match.">A noisy night-time photograph</button><button data-why="Fine texture gives short runs.">A close-up of sand</button></div><p class="mcq-why">RLE replaces long runs of the same colour with a count and a colour.</p></div>
+<div class="mcq"><p class="mcq-q">Why does editing and re-saving a JPEG many times reduce its quality?</p><div class="mcq-options"><button data-correct>Each save applies lossy compression again, removing more data</button><button data-why="Colour depth is not reduced to 256; that is GIF.">Each save reduces it to 256 colours</button><button data-why="The pixel dimensions do not change on saving.">Each save halves the resolution</button><button data-why="JPEG does not use RLE alone.">RLE adds errors each time</button></div><p class="mcq-why">This is generation loss. Edit a lossless copy and export the JPEG once.</p></div>
+
+<h2 class="section-title" id="sp-19-5"><span class="spec-badge"><small>Spec</small>19.5</span>Text</h2>
+
+<div class="callout spec"><p>You must be able to choose and set the style of text in graphics software (font face, size, kerning, letter spacing and line spacing); fit text to a path or shape, so it runs along a line or around a shape; set text inside a shape; convert text to curves, turning the letters into editable vector shapes; and use and manipulate text within graphics software.</p></div>
+
+<ul class="key-concepts">
+<li>The <strong>font face</strong> (typeface) is the design of the letters, such as a serif, sans-serif or script font. <strong>Size</strong> is measured in points (1 pt = 1/72 inch).</li>
+<li><strong>Kerning</strong> changes the space between one particular pair of letters. <strong>Letter spacing</strong> (tracking) changes the space between all the letters in a selection evenly. <strong>Line spacing</strong> (leading) is the distance between the baselines of lines of text.</li>
+<li><strong>Text on a path</strong> makes the baseline of the text follow a line, curve or shape outline. The path can then be hidden.</li>
+<li><strong>Text in a shape</strong> flows inside the shape's outline, wrapping at its edges.</li>
+<li><strong>Converting text to curves</strong> turns each letter into a vector path with nodes. It can then be reshaped and needs no font, but can no longer be edited as text.</li>
+</ul>
+
+<h3 class="sub-title">Selecting font style</h3>
+<h4>Font face</h4>
+<p class="explanation">The <strong>font face</strong> (typeface) is the overall design of the characters. A font family usually comes in several styles: regular, <strong>bold</strong>, <em>italic</em> and bold italic.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kind of font</th><th>Features</th><th>Suits</th></tr></thead>
+<tbody>
+<tr><td>Serif</td><td>Small strokes (serifs) at the ends of the letter strokes.</td><td>Formal, traditional designs; long printed text.</td></tr>
+<tr><td>Sans-serif</td><td>No serifs; plain, even strokes.</td><td>Screens, signs, logos and headings; clear at small sizes and from a distance.</td></tr>
+<tr><td>Script</td><td>Looks like joined handwriting.</td><td>Invitations, celebrations, elegant titles; hard to read in long passages.</td></tr>
+<tr><td>Monospace</td><td>Every character is the same width.</td><td>Code, tables of figures.</td></tr>
+<tr><td>Decorative (display)</td><td>Unusual, eye-catching designs.</td><td>Short headings and posters only.</td></tr>
+</tbody></table></div>
+<p class="explanation">Choose a font that suits the audience and purpose and is easy to read at the size it will be seen. Use only one or two font faces in a design so it looks consistent.</p>
+<h4>Size</h4>
+<p class="explanation">Font <strong>size</strong> is measured in <strong>points</strong> (pt), where 72 points make one inch. On screen it may be set in pixels. Headings are larger than body text. A practical task may ask for text to fill a space "reaching the boundaries", so adjust the size until it fits exactly.</p>
+<h4>Kerning, letter spacing and line spacing</h4>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="Kerning moves one pair of letters closer; letter spacing spreads all letters evenly; line spacing is the distance between baselines">
+<defs><marker id="arr-19-5-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-text dg-bold" x="120" y="30" text-anchor="middle">Kerning</text>
+<text class="dg-text" x="60" y="90" text-anchor="middle">T</text>
+<text class="dg-text" x="80" y="90" text-anchor="middle">o</text>
+<text class="dg-text" x="160" y="90" text-anchor="middle">T</text>
+<text class="dg-text" x="170" y="90" text-anchor="middle">o</text>
+<text class="dg-small" x="70" y="125" text-anchor="middle">normal pair</text>
+<text class="dg-small" x="165" y="125" text-anchor="middle">kerned pair</text>
+<text class="dg-small" x="120" y="160" text-anchor="middle">one pair moved</text>
+<text class="dg-text dg-bold" x="360" y="30" text-anchor="middle">Letter spacing</text>
+<text class="dg-text" x="360" y="75" text-anchor="middle">SPACE</text>
+<text class="dg-text" x="300" y="115" text-anchor="middle">S</text>
+<text class="dg-text" x="330" y="115" text-anchor="middle">P</text>
+<text class="dg-text" x="360" y="115" text-anchor="middle">A</text>
+<text class="dg-text" x="390" y="115" text-anchor="middle">C</text>
+<text class="dg-text" x="420" y="115" text-anchor="middle">E</text>
+<text class="dg-small" x="360" y="160" text-anchor="middle">all gaps changed equally</text>
+<text class="dg-text dg-bold" x="610" y="30" text-anchor="middle">Line spacing</text>
+<line class="dg-dash" x1="560" y1="80" x2="690" y2="80"/>
+<line class="dg-dash" x1="560" y1="125" x2="690" y2="125"/>
+<text class="dg-text" x="625" y="76" text-anchor="middle">Line one</text>
+<text class="dg-text" x="625" y="121" text-anchor="middle">Line two</text>
+<line class="dg-line" x1="540" y1="82" x2="540" y2="122" marker-end="url(#arr-19-5-a)"/>
+<text class="dg-small" x="610" y="160" text-anchor="middle">baseline to baseline</text>
+</svg>
+<figcaption>Kerning adjusts one pair; letter spacing adjusts every gap in the selection; line spacing is measured between the baselines (dashed).</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>What it changes</th><th>Why use it</th></tr></thead>
+<tbody>
+<tr><td>Kerning</td><td>The space between a <strong>specific pair</strong> of characters. Some pairs (AV, To, Wa, LT) look too far apart with normal spacing because of their shapes, so one letter is moved closer to (or away from) the other.</td><td>Makes headings and logos look evenly spaced and professional; makes text on a curve look even.</td></tr>
+<tr><td>Letter spacing (tracking)</td><td>The space between <strong>all</strong> the characters in the selected text, by the same amount.</td><td>Spread a word to fill a width, tighten a long heading to fit, or make capitals easier to read.</td></tr>
+<tr><td>Line spacing (leading)</td><td>The vertical distance from the baseline of one line to the baseline of the next.</td><td>More spacing makes blocks of text easier to read; less fits more lines in a space. Two-line titles often need it adjusted.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Kerning and letter spacing are not the same. Kerning is for one pair of letters; letter spacing changes every gap in the selection.</p></div>
+
+<h3 class="sub-title">Fitting text to a path or shape</h3>
+<p class="explanation"><strong>Text on a path</strong> makes the text's baseline follow a path, so the letters run along a line or around a shape. Each letter is turned to follow the direction of the path at that point. The text stays editable: you can still change the words, font and size.</p>
+<ol>
+<li>Draw the path: a straight or curved line (with the Bezier tool), an arc, or a shape such as a circle or ellipse.</li>
+<li>Type the text with the text tool.</li>
+<li>Select both the text and the path, and choose "put on path" (or "fit text to path"). In some software you click on the path with the text tool and type straight onto it.</li>
+<li>Adjust the settings: the start position or alignment along the path (start, centre, end), the offset (distance above or below the path), which side of the path the text sits on, and its direction.</li>
+<li>Edit the path's nodes to change the curve; the text follows.</li>
+<li>Hide the path by setting its outline to none (no stroke), so only the text shows. This is what a task means by an "invisible" or "hidden" path.</li>
+</ol>
+<h4>Aligning text along a line or around a shape</h4>
+<ul>
+<li><strong>Along a line:</strong> centre the text on the path so it is balanced (for example the name on a curved banner, or a title arching over a picture). Use letter spacing so it fills the length evenly.</li>
+<li><strong>Around a shape:</strong> on a circle, text on the outside of the top half reads normally from left to right. Text along the bottom half would be upside down, so it is put on a separate arc (or on the inside of the circle) so it also reads left to right. This is used for round badges, stamps and logos.</li>
+</ul>
+<div class="callout tip"><p>If a task says "without using wrapping tools", you may still put text on a path: drawing a path and fitting the text to it is a different tool from wrapping text around an object.</p></div>
+
+<h3 class="sub-title">Setting text in a shape</h3>
+<p class="explanation"><strong>Setting text in a shape</strong> (flow text into a frame or shape) places a block of text <em>inside</em> a closed shape. The shape's outline becomes the text's boundary: each line wraps when it reaches the edge, so the paragraph takes on the shape (for example text filling a circle, a heart or a speech bubble).</p>
+<ol>
+<li>Draw the closed shape.</li>
+<li>Type or paste the text.</li>
+<li>Select both and choose "flow into frame" or "text in shape" (or click inside the shape with the text tool).</li>
+<li>Set the alignment (centred text often suits a round shape), font size and line spacing so the text fills the shape without overflowing.</li>
+<li>Hide the shape's outline if only the text should show.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Text on a path</th><th>Text in a shape</th></tr></thead>
+<tbody>
+<tr><td>Where the text goes</td><td>Along the line or outline, as a single line of text</td><td>Inside the shape, as a block of lines</td></tr>
+<tr><td>Typical use</td><td>Curved titles, badges, banners</td><td>Paragraphs shaped like an object, speech bubbles, labels</td></tr>
+<tr><td>What controls it</td><td>The path's curve, the start position and offset</td><td>The shape's boundary, alignment and line spacing</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Converting text to curves</h3>
+<p class="explanation"><strong>Converting text to curves</strong> (text to outlines, object to path) changes each letter from a character drawn with a font into a vector shape: a closed path with nodes and Bezier handles. The letters then behave like any other vector shape.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Each letter can be reshaped with node editing: stretch a letter, join letters, make a custom logo.</td><td>The text can no longer be edited as text: you cannot retype a word, correct spelling, or change the font.</td></tr>
+<tr><td>The font no longer has to be installed: the design looks the same on any computer, printer or cutting machine.</td><td>The file can become larger, because every letter is stored as many nodes.</td></tr>
+<tr><td>Effects such as gradient fills, envelopes and perspective can be applied to each letter separately.</td><td>Search engines, screen readers and spell checkers cannot read it, so it is less accessible.</td></tr>
+<tr><td>Prevents accidental changes to finished artwork.</td><td>Keep an editable copy in case the words have to change.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Convert to curves as the last step, and save the editable version first. In SVG files sent to other people, converting avoids the text appearing in a different font when theirs is missing.</p></div>
+
+<h3 class="sub-title">Using and manipulating text in graphics software</h3>
+<p class="explanation">The <strong>text tool</strong> creates a text object: click and type for a single line (artistic text), or drag a box for a paragraph. A text object can be changed in the same ways as any other object:</p>
+<ul>
+<li><strong>Fill and outline:</strong> give the letters a solid or gradient fill (for example white to red) and an outline of any colour and width (for example red text with a thin black outline).</li>
+<li><strong>Transform:</strong> move, scale, rotate, reflect, skew, or fit to an envelope or perspective (see 19.1).</li>
+<li><strong>Alignment:</strong> left, centre, right or justified within its box; align the text object with other objects or the page.</li>
+<li><strong>Effects:</strong> drop shadow, glow, emboss, or a darker copy offset behind to make letters look raised; transparency.</li>
+<li><strong>Layers and order:</strong> put text on its own layer, in front of or behind other objects.</li>
+<li><strong>In bitmap software</strong> text stays on an editable text layer until the image is flattened or the layer is rasterised; after that it is pixels and cannot be retyped.</li>
+</ul>
+<div class="derive" data-title="A curved title above a picture, plus a two-line caption"><div class="step"><p>Task: add a title in a black script font on an invisible curved path above three balloons, add a two-line caption below in red with a thin black outline, then export a transparent bitmap copy.</p></div><div class="step"><p>1. Draw a smooth arc with the Bezier tool above the balloons, symmetrical about the centre. 2. Type the title, set a script font face and black fill.</p></div><div class="step"><p>3. Put the text on the path, centre it, and adjust its size and letter spacing so it reaches the ends of the arc. 4. Set the path's outline to none so it is invisible.</p></div><div class="step"><p>5. Type the caption on two lines in the same font. Set line spacing so the lines are close but do not touch. Set the fill to red and the outline to black, thin (for example 0.5 pt). 6. Centre it below the balloons.</p></div><div class="step"><p>7. Save the vector file. Export a PNG with a transparent background.</p><p class="why">Each mark is for one requirement: the font, the consistent curve, the invisible path, the size and position, the exact words, the red fill with thin black outline, and the transparent export.</p></div></div>
+
+<div class="mcq"><p class="mcq-q">A designer moves the letter "o" closer to the "T" in "Today". Which setting is this?</p><div class="mcq-options"><button data-why="Letter spacing changes all the gaps in the selection.">Letter spacing</button><button data-correct>Kerning</button><button data-why="Line spacing changes the distance between lines.">Line spacing</button><button data-why="Font size changes the height of the letters.">Font size</button></div><p class="mcq-why">Kerning adjusts the space between one specific pair of characters.</p></div>
+<div class="mcq"><p class="mcq-q">What is the main disadvantage of converting a logo's text to curves?</p><div class="mcq-options"><button data-why="Curves need no font, so they look the same everywhere; that is an advantage.">It looks different on other computers</button><button data-why="Curves can be scaled without loss; it is still vector.">It becomes pixelated when enlarged</button><button data-correct>The words can no longer be edited as text</button><button data-why="Gradients can be applied to curves.">Gradient fills cannot be applied</button></div><p class="mcq-why">Each letter is now a shape; changing a word means retyping and converting again.</p></div>
+<div class="mcq"><p class="mcq-q">Text must follow a curve but the curve itself must not be seen. What should be done to the path?</p><div class="mcq-options"><button data-why="Deleting the path removes the text's guide; in many programs the text goes back to a straight line.">Delete it</button><button data-correct>Set its outline (stroke) to none</button><button data-why="Converting to curves does not hide the path.">Convert it to curves</button><button data-why="Flattening is for bitmap layers and does not hide a path.">Flatten it</button></div><p class="mcq-why">With no stroke and no fill the path is invisible, but the text still follows it.</p></div>
+<div class="mcq"><p class="mcq-q">Which describes setting text in a shape?</p><div class="mcq-options"><button data-why="That is text on a path.">One line of text follows the shape's outline</button><button data-why="That is converting text to curves.">Letters are turned into nodes and paths</button><button data-correct>A block of text wraps inside the shape's boundary</button><button data-why="That is an envelope effect.">The text is bent by dragging an outline</button></div><p class="mcq-why">The shape acts as the frame; lines wrap at its edges.</p></div>
+</div>
+</main>
+</body>
+</html>

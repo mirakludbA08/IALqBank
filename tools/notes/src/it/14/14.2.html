@@ -1,102 +1,236 @@
-<h2 class="section-title" id="sp-14-2"><span class="spec-badge"><small>Spec</small>14.2</span>Operational issues</h2>
+<h2 class="section-title" id="sp-14-2"><span class="spec-badge"><small>Spec</small>14.2</span>Components in a network</h2>
 
-<div class="callout spec"><ul>
-<li>IT governance and policy: business continuity, disaster recovery, risk management and user policy.</li>
-<li>Changeover to a new system: phased, direct, parallel and pilot.</li>
-<li>System maintenance: perfective, adaptive and corrective.</li>
-<li>Why data is archived and what that means for the organisation.</li>
-<li>Disaster recovery plans: key data, risk analysis, team actions and management.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to describe the role of each network component (network interface cards, wireless network interface cards, repeaters, hubs, switches, wireless access points, gateways, bridges and routers), explain how each one carries out its role, and explain how the components work with each other in a network.</p></div>
 
 <ul class="key-concepts">
-<li>IT governance is the rules and responsibilities that make sure IT is used safely and to support the organisation.</li>
-<li>Changeover methods: direct (switch at once), parallel (run both), phased (part by part), pilot (one site first).</li>
-<li>Maintenance types: corrective fixes faults, adaptive responds to change, perfective improves.</li>
-<li>Archiving moves old data to long-term storage. It frees space but the data must still be kept secure and retrievable.</li>
-<li>A disaster recovery plan needs backups kept off-site and clear roles for the team.</li>
+<li>A <strong>NIC</strong> connects a device to the network medium, has a unique <strong>MAC address</strong>, and turns data into signals and back. A <strong>WNIC</strong> does the same with radio.</li>
+<li>A <strong>hub</strong> sends every frame out of every port. A <strong>switch</strong> learns which MAC address is on which port and sends each frame only to its destination port.</li>
+<li>A <strong>repeater</strong> regenerates a weak signal so it can travel further. A <strong>bridge</strong> joins two LAN segments and filters frames by MAC address.</li>
+<li>A <strong>router</strong> joins different networks and forwards packets by their destination <strong>IP address</strong>, using a routing table. A <strong>gateway</strong> joins networks that use different protocols and converts between them.</li>
+<li>A <strong>wireless access point</strong> lets wireless devices join a wired LAN.</li>
 </ul>
 
-<h3 class="sub-title">IT governance and policy (14.2.1)</h3>
-<p class="explanation"><strong>IT governance</strong> is the set of policies, rules and responsibilities that make sure an organisation's IT is used properly, safely and in line with its aims and the law. The organisation needs it so that systems keep working, risks are controlled and staff know what is allowed.</p>
-<div class="table-wrap"><table><thead><tr><th>Policy</th><th>Purpose and features</th></tr></thead><tbody>
-<tr><td><strong>Business continuity</strong></td><td>Keeps the key activities of the organisation going during and after a problem. Identifies critical systems, backup arrangements and alternative ways of working.</td></tr>
-<tr><td><strong>Disaster recovery</strong></td><td>Restores IT systems and data after a disaster such as fire, flood, hardware failure or attack. Covers backups, off-site storage, restoration, new facilities and equipment, and key personnel roles.</td></tr>
-<tr><td><strong>Risk management</strong></td><td>Identifies and categorises risks, assesses how likely and how serious each is, assigns responses, monitors them and reviews them regularly.</td></tr>
-<tr><td><strong>User policy</strong></td><td>Rules for staff on using IT: acceptable use, passwords, email and internet use, installing software, personal devices, and what happens if rules are broken.</td></tr>
-</tbody></table></div>
-<div class="callout ms"><p>For "discuss the need for and features of risk management and disaster recovery policies" the credited points were: the risk policy identifies, categorises, monitors, assigns responses to, and reviews risks; the disaster recovery policy covers backups, off-site storage, restoration, new facilities or equipment, and key personnel roles; and business continuity. Level 3 answers are balanced and developed.</p></div>
+<h3 class="sub-title">How the components fit together</h3>
+<p class="explanation">The diagram shows a typical small office network. Follow a web page request from PC 1: its NIC sends a frame along the cable to the switch; the switch forwards it to the router's port; the router reads the IP address, sees that the destination is outside the LAN and sends the packet out to the internet. The reply comes back through the router to the switch, which sends it only to PC 1. A laptop's WNIC reaches the same switch by radio through the wireless access point.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 330" role="img" aria-label="Office network: three PCs with NICs and a server connect by cable to a switch. A wireless access point is cabled to the switch and serves a laptop with a WNIC. The switch connects to a router, which connects to the internet. A repeater extends a long cable to a fourth PC">
+<rect class="dg-dash" x="560" y="20" width="140" height="50" rx="20"/>
+<text class="dg-text" x="630" y="50" text-anchor="middle">Internet</text>
+<rect class="dg-fill" x="320" y="20" width="120" height="50"/>
+<text class="dg-text dg-bold" x="380" y="42" text-anchor="middle">Router</text>
+<text class="dg-small" x="380" y="60" text-anchor="middle">(and gateway)</text>
+<line class="dg-line" x1="440" y1="45" x2="560" y2="45"/>
+<rect class="dg-fill" x="320" y="130" width="120" height="44"/>
+<text class="dg-text dg-bold" x="380" y="157" text-anchor="middle">Switch</text>
+<line class="dg-line" x1="380" y1="70" x2="380" y2="130"/>
+<rect class="dg-box" x="20" y="240" width="100" height="40"/>
+<text class="dg-text" x="70" y="265" text-anchor="middle">PC 1 (NIC)</text>
+<rect class="dg-box" x="140" y="240" width="100" height="40"/>
+<text class="dg-text" x="190" y="265" text-anchor="middle">PC 2 (NIC)</text>
+<rect class="dg-box" x="260" y="240" width="100" height="40"/>
+<text class="dg-text" x="310" y="265" text-anchor="middle">Server</text>
+<line class="dg-line" x1="70" y1="240" x2="330" y2="174"/>
+<line class="dg-line" x1="190" y1="240" x2="350" y2="174"/>
+<line class="dg-line" x1="310" y1="240" x2="370" y2="174"/>
+<rect class="dg-box" x="390" y="240" width="100" height="40"/>
+<text class="dg-text" x="440" y="265" text-anchor="middle">Repeater</text>
+<line class="dg-line" x1="400" y1="174" x2="440" y2="240"/>
+<line class="dg-line" x1="490" y1="260" x2="520" y2="260"/>
+<rect class="dg-box" x="520" y="240" width="80" height="40"/>
+<text class="dg-text" x="560" y="265" text-anchor="middle">PC 3</text>
+<rect class="dg-box" x="540" y="130" width="70" height="44"/>
+<text class="dg-text" x="575" y="157" text-anchor="middle">WAP</text>
+<line class="dg-line" x1="440" y1="152" x2="540" y2="152"/>
+<path class="dg-dash" d="M615,140 Q635,152 615,164" fill="none"/>
+<path class="dg-dash" d="M625,132 Q650,152 625,172" fill="none"/>
+<rect class="dg-box" x="640" y="200" width="70" height="44"/>
+<text class="dg-small" x="675" y="218" text-anchor="middle">Laptop</text>
+<text class="dg-small" x="675" y="234" text-anchor="middle">(WNIC)</text>
+<text class="dg-small" x="230" y="315" text-anchor="middle">cables in a star around the switch</text>
+<text class="dg-small" x="560" y="315" text-anchor="middle">long cable run, signal regenerated</text>
+</svg>
+<figcaption>Each component works at its own level: NICs and repeaters with signals, switches and bridges with MAC addresses in frames, routers with IP addresses in packets. A home "router" box usually combines a router, switch, WAP and modem in one case.</figcaption></figure>
 
-<h3 class="sub-title">Changeover (14.2.2)</h3>
-<p class="explanation"><strong>Changeover</strong> is moving from the old system to a new one. It needs managing because the organisation must keep working, data must move correctly, and staff need to learn the new system. A bad changeover can lose data or stop the business.</p>
-<div class="table-wrap"><table><thead><tr><th>Method</th><th>What happens</th><th>Advantage</th><th>Disadvantage</th></tr></thead><tbody>
-<tr><td><strong>Direct</strong></td><td>The old system is stopped and the new one starts at once.</td><td>Quick and cheap; no double work.</td><td>Risky: if the new system fails there is no fallback.</td></tr>
-<tr><td><strong>Parallel</strong></td><td>Old and new systems both run for a period, and results are compared.</td><td>Safe: the old system is a backup; results can be checked.</td><td>Double workload, higher cost.</td></tr>
-<tr><td><strong>Phased</strong></td><td>The new system is introduced one part at a time (for example EPOS first, purchasing still old).</td><td>Problems are limited to one part; staff learn gradually.</td><td>Takes longer; old and new parts must work together.</td></tr>
-<tr><td><strong>Pilot</strong></td><td>The new system is tried in one place or group (for example one branch) first, then rolled out.</td><td>Problems found on a small scale; other sites are unaffected.</td><td>Slow roll-out; the pilot site may not be typical.</td></tr>
-</tbody></table></div>
-<figure class="diagram"><svg viewBox="0 0 720 230" role="img" aria-label="Timelines for direct, parallel and phased changeover">
-<defs><marker id="arr-14-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<text x="10" y="30" class="dg-text dg-bold" text-anchor="start">Direct</text>
-<rect x="110" y="14" width="250" height="24" class="dg-box"/><text x="235" y="31" class="dg-small" text-anchor="middle">Old system</text>
-<rect x="360" y="14" width="300" height="24" class="dg-fill"/><text x="510" y="31" class="dg-small" text-anchor="middle">New system</text>
-<text x="10" y="90" class="dg-text dg-bold" text-anchor="start">Parallel</text>
-<rect x="110" y="64" width="400" height="24" class="dg-box"/><text x="310" y="81" class="dg-small" text-anchor="middle">Old system</text>
-<rect x="260" y="92" width="400" height="24" class="dg-fill"/><text x="460" y="109" class="dg-small" text-anchor="middle">New system</text>
-<text x="10" y="170" class="dg-text dg-bold" text-anchor="start">Phased</text>
-<rect x="110" y="144" width="400" height="22" class="dg-box"/><text x="310" y="160" class="dg-small" text-anchor="middle">Part A: old</text>
-<rect x="510" y="144" width="150" height="22" class="dg-fill"/><text x="585" y="160" class="dg-small" text-anchor="middle">Part A: new</text>
-<rect x="110" y="170" width="250" height="22" class="dg-box"/><text x="235" y="186" class="dg-small" text-anchor="middle">Part B: old</text>
-<rect x="360" y="170" width="300" height="22" class="dg-fill"/><text x="510" y="186" class="dg-small" text-anchor="middle">Part B: new</text>
-<line x1="110" y1="214" x2="680" y2="214" class="dg-line" marker-end="url(#arr-14-2-a)"/><text x="690" y="218" class="dg-small" text-anchor="start">time</text>
-</svg><figcaption>Direct switches at one point. Parallel overlaps old and new. Phased moves part by part. A pilot (not drawn) runs the new system at one site only.</figcaption></figure>
-<div class="callout ms"><p>The Jun 2023 matching question: both systems for a month is parallel; Liverpool first is pilot; EPOS new but purchasing still old is phased; department closed and system switched at once is direct.</p></div>
-<div class="callout tip"><p>Remember: Direct = Dangerous, Parallel = Safe but double work, Phased = Part by part, Pilot = one Place first.</p></div>
-
-<h3 class="sub-title">System maintenance (14.2.3)</h3>
-<p class="explanation"><strong>System maintenance</strong> is the work done on a system after it goes live. It is needed because faults appear, laws and business needs change, technology changes, and users want improvements. Without it the system becomes slow, insecure or out of date.</p>
-<div class="table-wrap"><table><thead><tr><th>Type</th><th>Purpose</th><th>Example</th></tr></thead><tbody>
-<tr><td><strong>Corrective</strong></td><td>Fix faults and errors that have been found.</td><td>A missing confirmation email; a bug with special characters in a name; replacing a worn part.</td></tr>
-<tr><td><strong>Adaptive</strong></td><td>Change the system to cope with a change in its environment.</td><td>New reporting legislation; a new WiFi channel; a new security threat.</td></tr>
-<tr><td><strong>Perfective</strong></td><td>Improve how the system works even though nothing is wrong: speed, usability, new features.</td><td>New security features; better sensors; new app features.</td></tr>
-</tbody></table></div>
-<p class="explanation">Maintenance is carried out by testing and applying updates, patches and new versions, usually planned and tested first, with backups taken before changes.</p>
-<div class="callout warn"><p>New security features are perfective, but a response to a new legal requirement is adaptive. Ask: is something broken (corrective), has the world changed (adaptive), or is it simply being made better (perfective)?</p></div>
-<div class="callout ms"><p>The Jun 2026 table: missing confirmation email, corrective; new security features, perfective; special character registration bug, corrective; new reporting legislation, adaptive. For the smart lighting question, answers applied each type to lighting: better sensors and app features (perfective), new regulations, WiFi channel changes and security threats (adaptive), fixing bugs and replacing worn parts (corrective).</p></div>
-
-<h3 class="sub-title">Archiving data (14.2.4)</h3>
-<p class="explanation"><strong>Archiving</strong> means moving data that is no longer in everyday use to separate long-term storage, so it can be kept and retrieved later. It is not the same as a backup, which is a copy for restoring after loss.</p>
-<p class="explanation"><strong>Why it is needed:</strong></p>
+<h3 class="sub-title">Network interface card (NIC)</h3>
+<p class="explanation">A <strong>network interface card</strong> (NIC, network adapter) is the hardware that connects a computer or other device to a network. Today it is usually built into the motherboard. Its <strong>role</strong> is to give the device access to the network medium and to send and receive data on it.</p>
 <ul>
-<li>Laws and regulations require some records (financial, employee, health) to be kept for a set time.</li>
-<li>It frees space and speeds up the live system.</li>
-<li>Old data may be needed for audits, disputes or analysis of trends.</li>
+<li>It provides the physical connection to the medium (an RJ45 socket for a twisted pair Ethernet cable, or a fibre connector).</li>
+<li>It has a unique <strong>MAC address</strong> (Media Access Control address) burned in by the manufacturer: 48 bits, written as six pairs of hexadecimal digits, such as <code>00:1A:2B:3C:4D:5E</code>. The first half identifies the manufacturer.</li>
+<li>It works at layers 1 (physical) and 2 (data link) of the OSI model.</li>
+<li>It translates between data and signals: the computer's data is converted into electrical (or light) signals on the medium, and signals arriving are converted back into data.</li>
+<li>Inside the computer, data moves in parallel on the buses; on the cable it moves in series, so the NIC does the <strong>parallel-to-serial</strong> (and serial-to-parallel) conversion.</li>
 </ul>
-<p class="explanation"><strong>Implications:</strong></p>
+<h4>How a NIC sends and receives data</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Sending</th><th>Receiving</th></tr></thead>
+<tbody>
+<tr><td>1. The operating system passes the data, from memory along the buses, into the NIC's buffer (often by <strong>DMA</strong>, direct memory access, without using the CPU).</td><td>1. The NIC monitors the medium all the time for incoming signals.</td></tr>
+<tr><td>2. The NIC puts the data in a <strong>frame</strong>, adding a header with the destination and source MAC addresses and a trailer with a checksum (CRC) for error checking.</td><td>2. It converts the signals back into bits and rebuilds the frame (serial to parallel).</td></tr>
+<tr><td>3. It converts the frame from parallel to serial and into signals.</td><td>3. It reads the destination MAC address. If it is not its own (or a broadcast), it ignores the frame.</td></tr>
+<tr><td>4. It waits until the medium is free and transmits the signals.</td><td>4. It checks the checksum. A damaged frame is discarded.</td></tr>
+<tr><td>5. It tells the operating system (by an interrupt) that the frame has been sent.</td><td>5. It stores the data in its buffer, moves it to memory by DMA, and sends an interrupt so the CPU knows data has arrived.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe how a NIC is involved in sending and receiving data" (7 marks) credits: data from the CPU via the buses; parallel/serial conversion; framing with addresses; buffering and DMA; transmitting; notifying the OS; monitoring the medium; checking the checksum; the interrupt. Only describing one direction is capped at 6. "Describe the purpose of the MAC address" (4 marks): it uniquely identifies the NIC; it is used in Ethernet frames as the address for sending and receiving; switches store it in their tables; DHCP uses it; it identifies the manufacturer.</p></div>
+
+<h3 class="sub-title">Wireless network interface card (WNIC)</h3>
+<p class="explanation">A <strong>wireless network interface card</strong> does the job of a NIC but uses radio waves instead of a cable. It has an antenna (often hidden inside a laptop or phone) and its own MAC address. It:</p>
 <ul>
-<li>Storage and media cost, and the media must be checked and renewed as it ages.</li>
-<li>Data must be kept secure and private, and deleted when no longer allowed to be kept (data protection law).</li>
-<li>Formats must stay readable as software changes, and the data must be indexed so it can be found.</li>
-<li>Archived data is slower to access than live data.</li>
+<li>scans the radio channels for the <strong>beacon</strong> signals that wireless access points broadcast, and shows the network names (<strong>SSIDs</strong>) found;</li>
+<li>connects (associates) with the chosen access point and takes part in authentication (for example a WPA2 or WPA3 passphrase);</li>
+<li>encrypts outgoing data and decrypts incoming data using the keys agreed with the access point;</li>
+<li>converts data into radio signals (modulation) to transmit, and radio signals back into data when receiving.</li>
 </ul>
 
-<h3 class="sub-title">Disaster recovery plans (14.2.5)</h3>
-<p class="explanation">A <strong>disaster recovery plan</strong> is a written plan for restoring IT systems and data after a disaster. It is needed to limit downtime, loss of data, loss of income and damage to reputation. Its features:</p>
+<h3 class="sub-title">Repeaters</h3>
+<p class="explanation">As a signal travels along a cable (or through the air), it gets weaker (<strong>attenuation</strong>) and picks up noise. A twisted pair Ethernet cable, for example, is limited to about 100 m. A <strong>repeater</strong> receives the weak signal, <strong>regenerates</strong> (or amplifies) it to its original strength and shape, and sends it on. This extends the distance a network can cover. A repeater works at layer 1 only: it does not read addresses and does not filter anything, so it passes on all traffic, including errors. Wireless repeaters (range extenders) do the same for Wi-Fi, and repeaters are used along long fibre optic and undersea cables.</p>
+
+<h3 class="sub-title">Hubs</h3>
+<p class="explanation">A <strong>hub</strong> is a central connection point with several ports, used to build a star-shaped LAN. It works at layer 1. When a frame arrives on one port, the hub repeats it out of <strong>every other port</strong>. It has no idea which device the frame is for. Each NIC then checks the destination MAC address and ignores frames that are not for it.</p>
 <ul>
-<li><strong>Key data:</strong> what data and systems are critical, how they are backed up, how often, and where copies are stored. Copies are held both locally and off-site.</li>
-<li><strong>Risk analysis:</strong> what could go wrong (fire, flood, power cut, hardware failure, malware, theft), how likely it is and how serious.</li>
-<li><strong>Team actions:</strong> who does what, in what order: contact lists, restoring from backups, moving to alternative premises and replacement equipment.</li>
-<li><strong>Management:</strong> who is in charge, who authorises decisions, how staff and customers are informed, and how the plan is tested and kept up to date.</li>
+<li>All devices share the hub's bandwidth, so the more devices there are, the slower each one gets.</li>
+<li>Two devices sending at once cause a <strong>collision</strong>; both must wait and resend. Hubs are half duplex (send or receive, not both at once).</li>
+<li>Every device receives every frame, which is a security risk and wastes bandwidth.</li>
+<li>Hubs are cheap and simple, but switches have replaced them.</li>
 </ul>
-<div class="callout ms"><p>Why back up both locally and at an external data centre (2 marks, linked): the local copy restores faster; the external copy survives if the building or local storage is damaged (or, the reverse, if the data centre or its links are damaged). Generic reasons for backup were ignored.</p></div>
+
+<h3 class="sub-title">Switches</h3>
+<p class="explanation">A <strong>switch</strong> also connects devices in a star-shaped LAN, but it is intelligent. Its role is to forward each frame only to the device it is meant for. It works at layer 2 (data link) using MAC addresses.</p>
+<ol>
+<li>The switch keeps a <strong>MAC address table</strong> (CAM table) that links each MAC address to the port it is connected to.</li>
+<li>When a frame arrives, the switch reads the <strong>source</strong> MAC address and records it against the port it came in on. This is how it learns.</li>
+<li>It reads the <strong>destination</strong> MAC address and looks it up in the table.</li>
+<li>If the address is in the table, the frame is sent out of that one port only.</li>
+<li>If the address is not yet known (or it is a broadcast), the frame is sent to all ports except the one it came from. The reply then teaches the switch where that device is.</li>
+</ol>
+<div class="derive" data-title="A switch learning MAC addresses">
+<div class="step"><p>A new switch has an empty table. PC A (MAC <code>AA</code>, port 1) sends a frame to PC C (MAC <code>CC</code>, port 3). PC B is on port 2. What happens?</p></div>
+<div class="step"><p>The switch records <code>AA</code> &rarr; port 1. It does not know <code>CC</code>, so it floods the frame out of ports 2 and 3. B ignores it; C accepts it.</p></div>
+<div class="step"><p>C replies to A. The switch records <code>CC</code> &rarr; port 3. It already knows <code>AA</code> is on port 1, so the reply goes out of port 1 only.</p></div>
+<div class="step"><p>From now on, frames between A and C go only between ports 1 and 3. B never sees them.</p><p class="why">This is why a switch is more secure and more efficient than a hub: each port has its own bandwidth, devices can send and receive at once (full duplex), and collisions do not happen.</p></div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Hub</th><th>Switch</th></tr></thead>
+<tbody>
+<tr><td>Similarities</td><td colspan="2">Both are central connection points with many ports; both connect devices on a LAN in a physical star; both receive a frame and send it on.</td></tr>
+<tr><td>Where frames go</td><td>Out of every port (broadcast)</td><td>Only to the port of the destination (filtered by MAC address)</td></tr>
+<tr><td>OSI layer</td><td>1 (physical)</td><td>2 (data link)</td></tr>
+<tr><td>Addresses</td><td>Reads none</td><td>Learns and uses MAC addresses in a table</td></tr>
+<tr><td>Bandwidth and collisions</td><td>Shared by all; collisions; half duplex</td><td>Full bandwidth per port; no collisions; full duplex</td></tr>
+<tr><td>Efficiency and security</td><td>More traffic, higher latency; every device sees all data</td><td>Less traffic, lower latency; data goes only where it should</td></tr>
+<tr><td>Cost</td><td>Cheaper, simple</td><td>Dearer (now cheap enough that hubs are rarely sold)</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the role and operation of a network switch" (8 marks) credits the role (connects devices on a LAN; forwards frames to their destination) and the operation (layer 2; MAC address table or CAM; examines the destination MAC address in the frame; compares it with the table; sends to the known port; sends unknown frames to all ports).</p></div>
+
+<h3 class="sub-title">Wireless access points (WAP)</h3>
+<p class="explanation">A <strong>wireless access point</strong> lets wireless devices connect to a wired network. It is connected to a switch by an Ethernet cable and sends and receives radio signals to and from devices with WNICs. Its role is to give users mobility: they can move around a building and stay connected. Several WAPs give coverage of a large building.</p>
+<h4>How a device makes a secure connection through a WAP</h4>
+<ol>
+<li>The WAP broadcasts <strong>beacon</strong> frames several times a second, containing its <strong>SSID</strong> (network name) and the security method it uses.</li>
+<li>The device's WNIC picks up the beacons and lists the networks. The user chooses one.</li>
+<li>The device and the WAP must use the same security method (for example WPA2 or WPA3). The user enters the passphrase (or, in a company, a user name and password checked by an authentication server: "enterprise" mode).</li>
+<li>The WAP checks the passphrase without it being sent in plain form: both sides prove they know it and use it to generate shared <strong>encryption keys</strong> (a handshake).</li>
+<li>From then on all data between the device and the WAP is encrypted.</li>
+<li>The WAP passes the data on to the wired LAN (its "backhaul" connection) and sends replies back over radio. All devices on one WAP share its bandwidth.</li>
+</ol>
+<div class="callout ms"><p>The 6-mark question "describe how a WAP enables wireless devices to make a secure connection to a wired network" credits: WNIC and radio; beacon packets; SSID; the WPA passphrase check; key generation; encryption; both using the same security method; enterprise control by a server; the backhaul bandwidth to the wired LAN.</p></div>
+
+<h3 class="sub-title">Bridges</h3>
+<p class="explanation">A <strong>bridge</strong> connects two LAN segments (or two LANs of the same kind) so that they act as one network. It works at layer 2 and, like a switch, it learns which MAC addresses are on which side.</p>
+<ul>
+<li>A frame whose destination is on the <strong>same</strong> side as the sender is not passed across (it is filtered).</li>
+<li>A frame whose destination is on the <strong>other</strong> side is forwarded across.</li>
+<li>This splits a busy network into two smaller segments, so there is less traffic and fewer collisions on each.</li>
+<li>A wireless bridge links two buildings' LANs by radio instead of a cable.</li>
+</ul>
+<p class="explanation">A switch is really a bridge with many ports. A bridge does not read IP addresses and cannot join a LAN to the internet: that needs a router.</p>
+
+<h3 class="sub-title">Routers</h3>
+<p class="explanation">A <strong>router</strong> connects two or more <strong>different networks</strong>, for example a LAN to the internet, or the LANs of a company's branches into a WAN. It works at layer 3 (network) and forwards <strong>packets</strong> using their destination <strong>IP address</strong>.</p>
+<ol>
+<li>A packet arrives on one of the router's ports.</li>
+<li>The router reads the destination IP address in the packet header.</li>
+<li>It looks up the address in its <strong>routing table</strong>, which lists networks and the next router (<strong>next hop</strong>) and port to use for each.</li>
+<li>If the destination network is connected directly, the packet is delivered to it. Otherwise it is forwarded to the next router on the best route. If no entry matches, it goes to the <strong>default route</strong>.</li>
+<li>Each packet has a hop limit (time to live). The router reduces it by 1; if it reaches 0 the packet is discarded so it cannot loop for ever.</li>
+<li>Each router along the way repeats this until the packet reaches the destination network.</li>
+</ol>
+<p class="explanation">Routing tables can be set by an administrator (<strong>static routing</strong>) or built and updated automatically as routers share information about the state of the network (<strong>dynamic routing</strong>), which lets them route around a failed or busy router. Static and dynamic routing and routing protocols are covered in 14.6.</p>
+<p class="explanation">A home or small-office router also: shares one public IP address among all devices on the LAN (<strong>NAT</strong>, network address translation); gives devices their IP addresses (DHCP); often includes a firewall, a switch and a WAP; and can be set to give some traffic priority (<strong>QoS</strong>, quality of service), for example so video streaming is not spoiled by other downloads.</p>
+<p class="explanation">The <strong>default gateway</strong> is the address of the router that a device sends packets to when the destination is not on its own local network. It passes traffic from the local network to other networks.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 240" role="img" aria-label="Six routers A to F. A links to B and C. B links to D. C links to D and E. D links to F. E links to F">
+<circle class="dg-box" cx="70" cy="120" r="26"/>
+<text class="dg-text dg-bold" x="70" y="125" text-anchor="middle">A</text>
+<circle class="dg-box" cx="250" cy="50" r="26"/>
+<text class="dg-text dg-bold" x="250" y="55" text-anchor="middle">B</text>
+<circle class="dg-box" cx="250" cy="190" r="26"/>
+<text class="dg-text dg-bold" x="250" y="195" text-anchor="middle">C</text>
+<circle class="dg-box" cx="440" cy="50" r="26"/>
+<text class="dg-text dg-bold" x="440" y="55" text-anchor="middle">D</text>
+<circle class="dg-box" cx="440" cy="190" r="26"/>
+<text class="dg-text dg-bold" x="440" y="195" text-anchor="middle">E</text>
+<circle class="dg-fill" cx="630" cy="120" r="26"/>
+<text class="dg-text dg-bold" x="630" y="125" text-anchor="middle">F</text>
+<line class="dg-line" x1="92" y1="106" x2="228" y2="62"/>
+<line class="dg-line" x1="92" y1="134" x2="228" y2="178"/>
+<line class="dg-line" x1="276" y1="50" x2="414" y2="50"/>
+<line class="dg-line" x1="268" y1="170" x2="422" y2="70"/>
+<line class="dg-line" x1="276" y1="190" x2="414" y2="190"/>
+<line class="dg-line" x1="462" y1="62" x2="608" y2="106"/>
+<line class="dg-line" x1="462" y1="178" x2="608" y2="134"/>
+</svg>
+<figcaption>A small network of routers. Each line is one hop. Network A's computers send packets to network F's.</figcaption></figure>
+<div class="derive" data-title="Hops and acknowledgement time">
+<div class="step"><p>Each hop takes 5 time units. A packet goes from router A to router F, and F sends an acknowledgement back by the same route. (i) What is the shortest time for A to receive the acknowledgement? (ii) What is the longest time if the packet visits every router once?</p></div>
+<div class="step"><p>(i) Shortest routes have 3 hops, for example A, B, D, F (or A, C, D, F or A, C, E, F). One way: 3 &times; 5 = 15 units. The acknowledgement comes back the same distance, so 15 &times; 2 = <strong>30 time units</strong>.</p></div>
+<div class="step"><p>(ii) A route through all six routers once: A, B, D, C, E, F. That is 5 hops: 5 &times; 5 = 25 one way, doubled = <strong>50 time units</strong>.</p><p class="why">Count lines, not routers: a route through 6 routers has 5 hops. Always double for a round trip (packet out, acknowledgement back). If router D fails, dynamic routing can still use A, C, E, F.</p></div>
+</div>
+
+<h3 class="sub-title">Gateways</h3>
+<p class="explanation">A <strong>gateway</strong> connects two networks that use <strong>different protocols</strong> and translates (converts) data from one protocol to the other, so they can communicate. It is the entry and exit point of a network. Examples: a VoIP gateway that connects an IP phone network to the ordinary telephone network; an email gateway that converts between different mail systems; a gateway linking an IoT sensor network to an IP network. It can work at any OSI layer, up to the application layer. In a home, the router does the gateway job between the LAN and the ISP's network, which is why its address is called the default gateway.</p>
+
+<h3 class="sub-title">How the components compare and work together</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Component</th><th>OSI layer</th><th>Unit it handles</th><th>Address used</th><th>Role in one line</th></tr></thead>
+<tbody>
+<tr><td>NIC / WNIC</td><td>1 and 2</td><td>Frames and signals</td><td>Its own MAC</td><td>Connects one device to the medium (cable / radio)</td></tr>
+<tr><td>Repeater</td><td>1</td><td>Signals</td><td>None</td><td>Regenerates the signal to extend distance</td></tr>
+<tr><td>Hub</td><td>1</td><td>Signals / frames</td><td>None</td><td>Repeats every frame to every port</td></tr>
+<tr><td>Bridge</td><td>2</td><td>Frames</td><td>MAC</td><td>Joins two LAN segments, filters by MAC</td></tr>
+<tr><td>Switch</td><td>2</td><td>Frames</td><td>MAC</td><td>Sends each frame only to its destination port</td></tr>
+<tr><td>WAP</td><td>1 and 2</td><td>Frames over radio</td><td>MAC</td><td>Joins wireless devices to the wired LAN</td></tr>
+<tr><td>Router</td><td>3</td><td>Packets</td><td>IP</td><td>Forwards packets between different networks</td></tr>
+<tr><td>Gateway</td><td>Up to 7</td><td>Any</td><td>Various</td><td>Joins networks with different protocols, converting between them</td></tr>
+</tbody></table></div>
+<h4>Switches compared with routers</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Similarities</th><th>Differences</th></tr></thead>
+<tbody>
+<tr><td>Both receive data and forward it towards its destination.</td><td>A switch connects devices within one LAN; a router connects different networks (LAN to WAN or the internet).</td></tr>
+<tr><td>Both have several ports.</td><td>A switch works at layer 2; a router at layer 3.</td></tr>
+<tr><td>Both can work in full duplex.</td><td>A switch uses MAC addresses and a MAC address (CAM) table; a router uses IP addresses and a routing table.</td></tr>
+<tr><td>Both are fast, dedicated devices that reduce unnecessary traffic.</td><td>A switch forwards frames; a router forwards packets. A router can do NAT, DHCP and firewall jobs; a switch does not.</td></tr>
+<tr><td>Both keep a table to decide where to send data.</td><td>A switch passes on broadcasts to all its ports; a router does not pass broadcasts between networks (it separates broadcast domains).</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Compare the operations of switches and routers" (8 marks) needs at least two similarities and two differences. "Compare and contrast hubs and switches" (6 marks) needs at least one similarity and one difference.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">A company runs its old and new payroll systems together for a month and compares the results. This is:</p><div class="mcq-options"><button data-why="Direct would stop the old system straight away.">Direct changeover</button><button data-why="Phased moves one part at a time.">Phased changeover</button><button data-why="A pilot tries the new system at one site only.">Pilot changeover</button><button data-correct>Parallel changeover</button></div><p class="mcq-why">Both systems run side by side, so the old system is a fallback.</p></div>
-<div class="mcq"><p class="mcq-q">A website is changed to follow a new law on reporting. This is which type of maintenance?</p><div class="mcq-options"><button data-why="Corrective fixes errors; nothing was broken here.">Corrective</button><button data-correct>Adaptive</button><button data-why="Perfective improves a working system without an outside change.">Perfective</button><button data-why="Direct is a changeover method, not maintenance.">Direct</button></div><p class="mcq-why">The environment changed (the law), so the system adapts.</p></div>
-<div class="mcq"><p class="mcq-q">Why should a company keep a backup off-site as well as locally?</p><div class="mcq-options"><button data-why="Off-site copies are usually slower to restore.">It restores faster</button><button data-why="Archiving is a different purpose.">To free space on the live system</button><button data-correct>A fire or flood at the building would not destroy it</button><button data-why="Backups do not replace a user policy.">It replaces the need for a user policy</button></div><p class="mcq-why">The off-site copy survives damage to the main site.</p></div>
-<div class="mcq"><p class="mcq-q">Which part of a disaster recovery plan says who does what after a disaster?</p><div class="mcq-options"><button data-why="Key data lists what must be protected.">Key data</button><button data-why="Risk analysis assesses what could go wrong.">Risk analysis</button><button data-correct>Team actions</button><button data-why="Archiving is long-term storage of old data.">Archiving</button></div><p class="mcq-why">Team actions set out the roles and the order of steps.</p></div>
+<div class="mcq"><p class="mcq-q">A switch receives a frame for a MAC address that is not in its table. What does it do?</p><div class="mcq-options"><button data-why="Switches do not discard frames just because the address is new.">Discards the frame</button><button data-why="A switch does not use IP addresses; a router does.">Looks up the IP address in a routing table</button><button data-correct>Sends it out of every port except the one it came in on</button><button data-why="The source MAC is learned, but the frame still has to be delivered.">Sends it back to the sender</button></div><p class="mcq-why">It floods the frame, then learns the destination's port from the reply.</p></div>
+<div class="mcq"><p class="mcq-q">Which device should be used to connect a school LAN to the internet?</p><div class="mcq-options"><button data-correct>Router</button><button data-why="A hub only repeats signals within one LAN.">Hub</button><button data-why="A repeater only regenerates signals.">Repeater</button><button data-why="A bridge joins segments of the same LAN using MAC addresses; it cannot route between networks.">Bridge</button></div><p class="mcq-why">The internet is a different network: joining networks and forwarding by IP address is a router's job.</p></div>
+<div class="mcq"><p class="mcq-q">Why is a repeater needed on a 180 m run of twisted pair cable?</p><div class="mcq-options"><button data-why="A repeater does not read or filter addresses.">To filter frames by MAC address</button><button data-why="That is a gateway's role.">To convert between two protocols</button><button data-why="A repeater does not encrypt.">To encrypt the data</button><button data-correct>The signal weakens with distance, so it must be regenerated</button></div><p class="mcq-why">Twisted pair Ethernet is limited to about 100 m before attenuation and noise make the signal unreliable.</p></div>
+<div class="mcq"><p class="mcq-q">What does a NIC do with a received frame whose destination MAC address is not its own (and not a broadcast)?</p><div class="mcq-options"><button data-why="Only frames for this device are passed to the CPU.">Passes it to the CPU by interrupt</button><button data-correct>Ignores it</button><button data-why="NICs do not forward frames; switches do.">Forwards it to the next device</button><button data-why="NICs do not reply to frames meant for others.">Sends an error message to the sender</button></div><p class="mcq-why">This is why a hub works at all: every NIC gets every frame and keeps only its own.</p></div>
+<div class="mcq"><p class="mcq-q">In a WAP connection, what is the SSID?</p><div class="mcq-options"><button data-why="That is the WPA passphrase.">The password for the network</button><button data-why="That is a MAC address.">The hardware address of the WNIC</button><button data-correct>The network name broadcast in the WAP's beacon frames</button><button data-why="Keys are generated during the handshake and never broadcast.">The encryption key</button></div><p class="mcq-why">The WNIC lists SSIDs found in beacons; the user picks one and then authenticates.</p></div>
 
-<!-- coverage: "14.2.1 IT governance and policy: business continuity, disaster recovery, risk management, user policy" -> IT governance and policy (h3, table) -->
-<!-- coverage: "14.2.2 changeover: phased, direct, parallel, pilot" -> Changeover (h3, table, diagram) -->
-<!-- coverage: "14.2.3 maintenance: perfective, adaptive, corrective; need and ways of implementing" -> System maintenance (h3, table) -->
-<!-- coverage: "14.2.4 need for and implications of archiving data" -> Archiving data (h3) -->
-<!-- coverage: "14.2.5 disaster recovery plans: key data, risk analysis, team actions, management" -> Disaster recovery plans (h3) -->
+<!-- coverage: "role of components: network interface cards" -> Network interface card (h3), sending/receiving table, ms callout -->
+<!-- coverage: "wireless network interface cards" -> Wireless network interface card (h3) -->
+<!-- coverage: "repeaters" -> Repeaters (h3), office diagram -->
+<!-- coverage: "hubs" -> Hubs (h3), hub/switch table -->
+<!-- coverage: "switches" -> Switches (h3), learning worked example, hub/switch table, switch/router table -->
+<!-- coverage: "wireless access points" -> Wireless access points (h3), secure connection steps, ms callout -->
+<!-- coverage: "gateways" -> Gateways (h3); default gateway in Routers (h3) -->
+<!-- coverage: "bridges" -> Bridges (h3) -->
+<!-- coverage: "routers" -> Routers (h3), router network diagram, hops worked example, switch/router table -->
+<!-- coverage: "operations: how each component carries out its role" -> the "how it works" steps in each component's h3 -->
+<!-- coverage: "operations: how each component works with the others in a network" -> How the components fit together (h3) diagram and walkthrough; How the components compare and work together (h3) table -->
+<!-- coverage: (digest) static and dynamic routing, QoS -> brief mention in Routers (h3), detail left to 14.6 -->

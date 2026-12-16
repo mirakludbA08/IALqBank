@@ -1,55 +1,121 @@
-<h2 class="section-title" id="sp-19-4"><span class="spec-badge"><small>Spec</small>19.4</span>Evaluation and enhancement</h2>
+<h2 class="section-title" id="sp-19-4"><span class="spec-badge"><small>Spec</small>19.4</span>Compression</h2>
 
-<div class="callout spec"><ul>
-<li>Evaluate how effective and appropriate a finished database solution is, and decide if it is fit for purpose.</li>
-<li>Suggest sensible improvements for the given problem.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to explain what compression is and why images are compressed; describe the two methods, lossless and lossy compression; and explain the effects each method has on images, including which file formats use which method and when each is suitable.</p></div>
 
 <ul class="key-concepts">
-<li>To evaluate is to judge: say what worked, what did not, and give reasons.</li>
-<li>Compare the finished solution with the original requirements and the user's needs.</li>
-<li>Effective means it does the job correctly; appropriate means it suits this user and this problem.</li>
-<li>An enhancement is a specific improvement, linked to a weakness or a new need.</li>
-<li>Always tie the point to the scenario, not to databases in general.</li>
+<li><strong>Compression</strong> reduces the number of bits needed to store an image, so the file is smaller: it takes less storage and transfers faster.</li>
+<li><strong>Lossless</strong> compression: the original can be reconstructed exactly; nothing is permanently removed. Used by PNG, GIF and (optionally) TIFF.</li>
+<li><strong>Lossy</strong> compression: some data is permanently removed, so the original cannot be reconstructed. The file is much smaller. Used by JPEG.</li>
+<li>Lossy compression causes <strong>artefacts</strong>: blocks, ringing round edges, banding and blur. Compressing again makes them worse.</li>
+<li>Lossless suits images with large areas of one colour (logos, text, diagrams); lossy suits photographs.</li>
 </ul>
 
-<h3 class="sub-title">Evaluate the solution</h3>
-<p><strong>Effective</strong> means it works correctly and gives the right results. <strong>Appropriate</strong> means it suits the user, the data, the skills of the users and the situation. <strong>Fit for purpose</strong> means it meets the requirements it was built for.</p>
-<ol>
-<li>List the original requirements.</li>
-<li>For each, say if it was met, with evidence (test results, user feedback).</li>
-<li>Judge the data structure, the queries and reports, the forms and the macros.</li>
-<li>Consider ease of use and accuracy of the output.</li>
-<li>Reach a conclusion: is it fit for purpose overall, and why?</li>
-</ol>
-<div class="table-wrap"><table><thead><tr><th>Area</th><th>Questions to ask</th></tr></thead><tbody>
-<tr><td>Data structure</td><td>Are tables related with keys? Is data repeated? Are data types right?</td></tr>
-<tr><td>Queries and reports</td><td>Do they give complete, accurate, correctly formatted results the user needs?</td></tr>
-<tr><td>Forms and menus</td><td>Are they easy to use? Do dropdowns, input masks and validation prevent errors?</td></tr>
-<tr><td>Macros</td><td>Do they save time? Do they give clear messages?</td></tr>
-<tr><td>Testing and feedback</td><td>Did all tests pass? What did the users say?</td></tr>
-<tr><td>Performance and security</td><td>Is it fast enough? Can only the right people edit data?</td></tr>
-</tbody></table></div>
-<div class="callout example"><p>A swimming club database lets the coach find members by squad quickly with a query, and the report shows each squad with a count. This meets the requirement to print squad lists. But the form lets the coach type any squad name, so mistakes such as "Squad A " appear in the data. The solution is mostly fit for purpose, but input control is weak.</p></div>
-<div class="callout warn"><p>A list of what you did is a description, not an evaluation. Give a judgement and a reason for each point, and include at least one weakness.</p></div>
+<h3 class="sub-title">What compression is, and why it is needed</h3>
+<p class="explanation"><strong>Compression</strong> is processing a file so that it uses fewer bits. An uncompressed bitmap stores every pixel separately: a 12-megapixel photograph in 24-bit colour is 36 MB. Compression finds a shorter way to store the same picture, or a close copy of it.</p>
+<p class="explanation">Images are compressed to:</p>
+<ul>
+<li>reduce the file size, so more images fit in a fixed amount of storage (a phone, a memory card, a server);</li>
+<li>transfer them faster: quicker uploads and downloads, and web pages that load faster;</li>
+<li>keep within size limits, such as email attachment limits and the limits of social media sites;</li>
+<li>use less bandwidth and mobile data, and suit small screens that do not need full resolution.</li>
+</ul>
+<p class="explanation">To use a compressed image, the software must <strong>decompress</strong> it (rebuild the pixels) before it can be displayed or edited.</p>
+<div class="callout ms"><p>"Explain why it is sometimes necessary to compress digital images" (2 marks): to reduce the file size; to fit the available storage; to send by email; for faster downloads and page loads; lower resolution for small screens.</p></div>
 
-<h3 class="sub-title">Suggest enhancements</h3>
-<p>An <strong>enhancement</strong> is an improvement made after the solution is complete. A good suggestion is specific, fits the problem and says the benefit.</p>
-<div class="table-wrap"><table><thead><tr><th>Weakness</th><th>Enhancement</th><th>Benefit</th></tr></thead><tbody>
-<tr><td>Typing errors in a category field</td><td>Replace the text box with a dropdown fed by a lookup table.</td><td>Consistent, valid data.</td></tr>
-<tr><td>Hard to find a record</td><td>Add a search box or filter button.</td><td>Faster for the user.</td></tr>
-<tr><td>Staff re-run the same steps weekly</td><td>Add a macro that runs the query and exports a pdf.</td><td>Saves time, fewer mistakes.</td></tr>
-<tr><td>Anyone can edit prices</td><td>Add user levels or lock fields.</td><td>Protects data.</td></tr>
-<tr><td>Results are hard to read</td><td>Add a chart or a dashboard.</td><td>Trends are clear at a glance.</td></tr>
-<tr><td>Data needed elsewhere</td><td>Add an export button to xlsx or csv.</td><td>Shared with other software.</td></tr>
-<tr><td>New requirement (for example email reminders)</td><td>Add a new table and a form for it.</td><td>The system keeps meeting needs.</td></tr>
+<h3 class="sub-title">Lossless compression</h3>
+<p class="explanation"><strong>Lossless compression</strong> reduces the file size without losing any data. When the file is decompressed, every pixel is exactly as it was. It works by finding patterns and repetition and storing them more efficiently.</p>
+<ul>
+<li><strong>Run-length encoding (RLE)</strong> stores a run of identical pixels as one colour value and a count, instead of storing each pixel.</li>
+<li><strong>Dictionary methods (such as LZW, used in GIF and TIFF, and the method used in PNG)</strong> find repeated sequences of data, store each sequence once in a table, and replace later copies with a short reference to it.</li>
+</ul>
+<div class="derive" data-title="Run-length encoding a row of pixels"><div class="step"><p>One row of an image has these 16 pixels (W = white, B = blue): W W W W W W B B B B B W W W W W. Each colour value takes 1 byte. Compress the row with RLE.</p></div><div class="step"><p>Count the runs: 6 white, 5 blue, 5 white.</p></div><div class="step"><p>Store each run as a count and a colour: 6 W, 5 B, 5 W. That is 3 pairs = 6 bytes, instead of 16 bytes.</p></div><div class="step"><p>To decompress, write out 6 W, then 5 B, then 5 W. The row is rebuilt exactly.</p><p class="why">RLE works well on large areas of one colour. A photograph, where neighbouring pixels are nearly always slightly different, has runs of length 1, and RLE can even make it bigger.</p></div></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages of lossless</th><th>Disadvantages of lossless</th></tr></thead>
+<tbody>
+<tr><td>No loss of quality: the image is recreated exactly.</td><td>Smaller saving in file size than lossy (often only about half the original size for a photograph).</td></tr>
+<tr><td>Can be edited and re-saved many times with no extra loss.</td><td>Files may still be too large for fast web pages or email.</td></tr>
+<tr><td>Sharp edges, text and fine lines stay crisp; no artefacts.</td><td>Works poorly on photographs and noisy images.</td></tr>
+<tr><td>Very effective on images with blocks of the same colour (logos, diagrams, screenshots, cartoons).</td><td>Takes processing time to compress and decompress (as lossy does).</td></tr>
 </tbody></table></div>
-<div class="callout tip"><p>Use the pattern: "The weakness is ... so I would add ... which would ...". Do not just write "make it better" or "add more features".</p></div>
+
+<h3 class="sub-title">Lossy compression</h3>
+<p class="explanation"><strong>Lossy compression</strong> reduces the file size by permanently removing data. The decompressed image is only an approximation of the original; the removed data cannot be got back. It removes the detail the human eye is least likely to notice. In JPEG, for example:</p>
+<ol>
+<li>Colour detail is reduced more than brightness detail, because the eye is less sensitive to small changes of colour than of brightness.</li>
+<li>The image is split into blocks of 8 &times; 8 pixels.</li>
+<li>Within each block, fine detail (small, rapid changes between pixels) is simplified or thrown away; smooth changes are kept.</li>
+<li>The remaining data is then compressed losslessly.</li>
+</ol>
+<p class="explanation">The user chooses a <strong>quality</strong> (or compression) level. High quality removes little data and gives a larger file; low quality removes more data and gives a much smaller file with visible faults. A photograph can often be made 10 to 20 times smaller with little visible change.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="Lossless: original, compress, decompress, identical image. Lossy: original, compress with data removed, decompress, approximate image.">
+<defs><marker id="arr-19-4-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-text dg-bold" x="60" y="30" text-anchor="middle">Lossless</text>
+<rect class="dg-fill" x="20" y="45" width="120" height="46"/>
+<text class="dg-text" x="80" y="73" text-anchor="middle">Original</text>
+<rect class="dg-box" x="200" y="45" width="140" height="46"/>
+<text class="dg-text" x="270" y="73" text-anchor="middle">Smaller file</text>
+<rect class="dg-fill" x="400" y="45" width="300" height="46"/>
+<text class="dg-text" x="550" y="73" text-anchor="middle">Exactly the same as the original</text>
+<line class="dg-line" x1="140" y1="68" x2="198" y2="68" marker-end="url(#arr-19-4-a)"/>
+<line class="dg-line" x1="340" y1="68" x2="398" y2="68" marker-end="url(#arr-19-4-a)"/>
+<text class="dg-text dg-bold" x="60" y="130" text-anchor="middle">Lossy</text>
+<rect class="dg-fill" x="20" y="145" width="120" height="46"/>
+<text class="dg-text" x="80" y="173" text-anchor="middle">Original</text>
+<rect class="dg-box" x="200" y="145" width="140" height="46"/>
+<text class="dg-text" x="270" y="173" text-anchor="middle">Much smaller file</text>
+<rect class="dg-accent" x="400" y="145" width="300" height="46"/>
+<text class="dg-text" x="550" y="173" text-anchor="middle">Approximation: detail lost</text>
+<line class="dg-line" x1="140" y1="168" x2="198" y2="168" marker-end="url(#arr-19-4-a)"/>
+<line class="dg-line" x1="340" y1="168" x2="398" y2="168" marker-end="url(#arr-19-4-a)"/>
+<text class="dg-small" x="170" y="208" text-anchor="middle">data removed for ever</text>
+<text class="dg-small" x="370" y="208" text-anchor="middle">decompress</text>
+</svg>
+<figcaption>Both methods make the file smaller. Only lossless gives back exactly what went in.</figcaption></figure>
+<div class="callout ms"><p>One-mark definitions: <strong>lossy</strong> compression means the compressed data cannot be reconstructed into the original, because data is permanently removed; <strong>lossless</strong> compression means the compressed data can be reconstructed into the original, because nothing is permanently removed.</p></div>
+
+<h3 class="sub-title">Effects of different methods of compression on images</h3>
+<h4>Effects of lossless compression</h4>
+<p class="explanation">The image looks exactly the same as the original: no change to colours, edges or detail. The only effects are a smaller file (how much smaller depends on the image: large areas of flat colour compress well, photographs less so) and the time needed to compress and decompress.</p>
+<h4>Effects of lossy compression</h4>
+<p class="explanation">A little lossy compression is not noticeable. As compression increases, faults called <strong>compression artefacts</strong> appear:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Effect</th><th>What it looks like</th></tr></thead>
+<tbody>
+<tr><td>Loss of detail and blurring</td><td>Fine texture (hair, grass, skin) becomes smooth and smeared; small features become hard to see.</td></tr>
+<tr><td>Blocking</td><td>The 8 &times; 8 blocks become visible as a pattern of squares, especially in smooth areas.</td></tr>
+<tr><td>Ringing (mosquito noise)</td><td>Faint ghost lines or speckles appear next to sharp edges, such as around text or a dark object against the sky.</td></tr>
+<tr><td>Posterisation, banding and false contouring</td><td>Smooth gradients such as a sky turn into visible bands or steps of colour, with false outlines between them.</td></tr>
+<tr><td>Stepped curves</td><td>Smooth curves and diagonal lines look jagged.</td></tr>
+<tr><td>Colour changes</td><td>Colours shift or lose saturation; colour may bleed across edges.</td></tr>
+<tr><td>Text altered</td><td>Small text and thin lines become fuzzy or unreadable.</td></tr>
+<tr><td>Generation loss</td><td>Each time a lossy file is edited and saved again, more data is removed, so the quality gets worse every time.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain how lossy compression can affect computer images" (6 marks): visible loss of quality; compression artefacts; ringing near edges; blocking or posterisation; false contouring; stepped curves; changes to colour depth or saturation; reduced resolution; text altered. "Explain why the features of a face are no longer easy to see" (6 marks): the bitmap is made of pixels; too much lossy compression was used; pixel data was lost so detail was lost; artefacts are visible; enlarged pixels look blocky.</p></div>
+<div class="callout ms"><p>"Analyse the effects of the two main image compression methods on a bitmap" (6 marks): name both. Lossless: the image is recreated exactly; no loss of quality; it suits images with blocks of the same colour (up to 4 marks). Lossy: quality is degraded; information is lost; artefacts appear; repeated compression makes it worse (up to 4 marks). Only one method described: at most 4.</p></div>
+<div class="callout warn"><p>Keep the original or a lossless master copy (PNG, TIFF or the software's own format) while editing. Export a JPEG only at the end. Re-saving a JPEG again and again adds damage each time.</p></div>
+
+<h3 class="sub-title">Choosing the method: formats and uses</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>Compression</th><th>Effect on the image</th><th>Good choice for</th></tr></thead>
+<tbody>
+<tr><td>BMP</td><td>Usually none</td><td>Perfect quality, very large file.</td><td>Simple local storage where size does not matter.</td></tr>
+<tr><td>PNG</td><td>Lossless</td><td>Perfect quality, full colour and transparency; larger than JPEG for photographs.</td><td>Logos, graphics, screenshots, images needing transparency, high-quality web adverts.</td></tr>
+<tr><td>GIF</td><td>Lossless, but colours reduced to at most 256</td><td>Photographs lose colours and show banding or dither; flat graphics are perfect and small.</td><td>Simple animations and small graphics with few colours.</td></tr>
+<tr><td>TIFF</td><td>None or lossless</td><td>Perfect quality, very large files.</td><td>Print and archive masters.</td></tr>
+<tr><td>JPEG</td><td>Lossy, adjustable</td><td>Very small files; artefacts and loss of detail as compression increases.</td><td>Photographs on the web, email, social media, cameras.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Justify the use of lossy compression when storing and using bitmap images" (6 marks): smaller file size; more images fit in fixed storage; faster transfer; meets email size limits; suits social media and mobile use; degraded copies discourage misuse of the image; web pages load better; artefacts can even be used as an artistic effect.</p></div>
+<div class="callout ms"><p>"Evaluate" compression (8 marks): all compression means fewer bits, faster transfer, less storage and a smaller file; lossless gives no loss of quality but a smaller saving; lossy gives permanent loss, reduced quality and artefacts. One mark is for a reasoned conclusion, for example "lossy for photographs on a website, lossless for logos and for master copies that will be edited again".</p></div>
+<div class="callout ms"><p>"Explain why image editing software lets users save bitmaps in different file formats" (6 marks): compatibility and sharing (JPEG and GIF are almost universally readable); compression to save space at the cost of quality; GIF transparency; differences in colour depth; TIFF keeps full quality; BMP is mainly for Windows.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which sentence is an evaluation rather than a description?</p><div class="mcq-options"><button data-why="This only describes.">I made a form with six fields.</button><button data-why="This only describes.">I imported the csv file.</button><button data-correct>The combo box stopped spelling mistakes, but staff cannot add new categories without help.</button><button data-why="This only describes.">The report has a title.</button></div><p class="mcq-why">An evaluation gives a judgement with a reason, and may show a weakness.</p></div>
-<div class="mcq"><p class="mcq-q">What does "fit for purpose" mean?</p><div class="mcq-options"><button data-why="Cost alone does not decide it.">It was cheap to make</button><button data-why="Looks alone do not decide it.">It looks attractive</button><button data-correct>It meets the requirements it was built for</button><button data-why="Size does not decide it.">It uses many tables</button></div><p class="mcq-why">Check each original requirement against the finished solution.</p></div>
-<div class="mcq"><p class="mcq-q">Users keep entering dates in different formats. A suitable enhancement is:</p><div class="mcq-options"><button data-why="This does not fix the cause.">Tell users to be careful</button><button data-why="This makes errors more likely.">Allow any text</button><button data-correct>Add an input mask so dates follow one pattern</button><button data-why="This does not solve the date problem.">Make the form larger</button></div><p class="mcq-why">An input mask forces the format, so the data is consistent.</p></div>
+<div class="mcq"><p class="mcq-q">What is true of lossless compression?</p><div class="mcq-options"><button data-why="That describes lossy compression.">Some data is permanently removed</button><button data-correct>The original image can be reconstructed exactly</button><button data-why="Lossless usually gives a smaller saving than lossy.">It always gives a smaller file than lossy</button><button data-why="Artefacts are caused by lossy compression.">It causes blocking artefacts</button></div><p class="mcq-why">Lossless stores the same data more efficiently, so decompression gives back every pixel.</p></div>
+<div class="mcq"><p class="mcq-q">A sky in a heavily compressed JPEG shows bands of colour. What is this called?</p><div class="mcq-options"><button data-why="Ringing appears next to sharp edges.">Ringing</button><button data-why="Interpolation is used when enlarging, not compressing.">Interpolation</button><button data-correct>Posterisation (false contouring)</button><button data-why="Dithering mixes dots to hide banding; it is not the banding itself.">Dithering</button></div><p class="mcq-why">The smooth gradient has been reduced to steps, giving false outlines.</p></div>
+<div class="mcq"><p class="mcq-q">Which image would compress best with run-length encoding?</p><div class="mcq-options"><button data-why="Neighbouring pixels in a photograph are rarely identical, so runs are short.">A photograph of a forest</button><button data-correct>A logo with large areas of flat colour</button><button data-why="Noise means almost no two neighbouring pixels match.">A noisy night-time photograph</button><button data-why="Fine texture gives short runs.">A close-up of sand</button></div><p class="mcq-why">RLE replaces long runs of the same colour with a count and a colour.</p></div>
+<div class="mcq"><p class="mcq-q">Why does editing and re-saving a JPEG many times reduce its quality?</p><div class="mcq-options"><button data-correct>Each save applies lossy compression again, removing more data</button><button data-why="Colour depth is not reduced to 256; that is GIF.">Each save reduces it to 256 colours</button><button data-why="The pixel dimensions do not change on saving.">Each save halves the resolution</button><button data-why="JPEG does not use RLE alone.">RLE adds errors each time</button></div><p class="mcq-why">This is generation loss. Edit a lossless copy and export the JPEG once.</p></div>
 
-<!-- coverage: "evaluate the effectiveness and appropriateness of a completed solution and identify whether it is fit for purpose" -> Evaluate the solution (h3) -->
-<!-- coverage: "suggest suitable enhancements in the context of a problem" -> Suggest enhancements (h3) -->
+<!-- coverage: "what compression is" -> What compression is, and why it is needed (h3) -->
+<!-- coverage: "methods of compression: lossless compression" -> Lossless compression (h3): RLE and dictionary methods, RLE worked example, advantages/disadvantages table -->
+<!-- coverage: "methods of compression: lossy compression" -> Lossy compression (h3): JPEG steps, quality level, SVG diagram, ms definitions -->
+<!-- coverage: "effects of different methods of compression on images" -> Effects of different methods of compression on images (h3): lossless and lossy effects, artefacts table, ms callouts; Choosing the method: formats and uses (h3) -->

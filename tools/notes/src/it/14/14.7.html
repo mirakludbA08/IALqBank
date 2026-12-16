@@ -1,0 +1,261 @@
+<h2 class="section-title" id="sp-14-7"><span class="spec-badge"><small>Spec</small>14.7</span>Wireless technology</h2>
+
+<div class="callout spec"><p>You must be able to: describe the methods of wireless data transmission (Wi-Fi, Bluetooth, infrared, microwave, radio and NFC); explain how they operate, including how data is transferred, the wireless protocols they follow and wireless power transfer; describe their uses for data exchange, mobile communications and the Internet of Things; describe the security issues of wireless transmission, how to prevent them, and the wireless security protocols WEP, WPA and their variants; and give the advantages and disadvantages of each wireless method.</p></div>
+
+<ul class="key-concepts">
+<li>Wireless methods send data through the air as <strong>electromagnetic waves</strong>: radio waves (radio, microwave, Wi-Fi, Bluetooth, NFC) or infrared light.</li>
+<li><strong>Wi-Fi</strong> (IEEE 802.11) connects devices to a LAN through a wireless access point, using radio in the 2.4 GHz and 5 GHz bands, with ranges of tens of metres.</li>
+<li><strong>Bluetooth</strong> pairs a few nearby devices (about 10 m) in a personal area network, using low power and frequency hopping in the 2.4 GHz band.</li>
+<li><strong>NFC</strong> works over a few centimetres; <strong>infrared</strong> needs line of sight; <strong>microwave</strong> links need line of sight between dishes but carry a lot of data over long distances.</li>
+<li>Wireless signals spread beyond the building, so they can be intercepted. Use <strong>WPA2 or WPA3</strong>, never WEP, with a long network key.</li>
+</ul>
+
+<h3 class="sub-title">Methods of wireless transmission</h3>
+<p class="explanation">All the methods carry data by changing (<strong>modulating</strong>) an electromagnetic wave, the <strong>carrier</strong>, so that it represents 1s and 0s. They differ in the frequency they use. In general, the higher the frequency, the more data can be carried (more bandwidth) but the shorter the range and the more easily walls and rain block the signal.</p>
+
+<h4>Wi-Fi</h4>
+<p class="explanation"><strong>Wi-Fi</strong> is the trade name for wireless LANs that follow the <strong>IEEE 802.11</strong> standards. Devices with a <strong>wireless NIC</strong> communicate by radio with a <strong>wireless access point (WAP)</strong>, which is connected by cable to the wired LAN or router. Wi-Fi uses the 2.4 GHz and 5 GHz bands (and 6 GHz in the newest versions). Range is typically up to about 50 m indoors and more outdoors, falling with walls and floors. Speeds range from tens of Mbit/s to several Gbit/s in the latest standards, shared between all the devices on the access point.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>2.4 GHz band</th><th>5 GHz band</th></tr></thead>
+<tbody>
+<tr><td>Range and walls</td><td>Longer range; passes through walls better</td><td>Shorter range; blocked more by walls</td></tr>
+<tr><td>Speed</td><td>Lower</td><td>Higher</td></tr>
+<tr><td>Interference</td><td>More: shared with Bluetooth, microwave ovens, cordless phones and neighbours' networks; only 3 channels that do not overlap</td><td>Less: many more non-overlapping channels</td></tr>
+</tbody></table></div>
+
+<h4>Bluetooth</h4>
+<p class="explanation"><strong>Bluetooth</strong> is a short-range, low-power radio standard (originally IEEE 802.15.1) for connecting devices to each other directly, without an access point. It forms a <strong>personal area network (PAN)</strong> called a <strong>piconet</strong>: one device controls up to 7 active others. It uses the 2.4 GHz band and avoids interference by <strong>frequency hopping spread spectrum</strong>: the signal hops between 79 narrow channels about 1,600 times a second, in a pattern both devices know. Range is usually about 10 m (up to about 100 m for high-power devices); data rates are up to about 3 Mbit/s. <strong>Bluetooth Low Energy (BLE)</strong> uses very little power, so small sensors and wearables can run for months on a coin battery.</p>
+<div class="derive" data-title="How a Bluetooth connection is set up (pairing)">
+<div class="step"><p>Describe how a Bluetooth connection is established between a smartphone and a speaker.</p></div>
+<div class="step"><p>1. Bluetooth is turned on in both devices, and they are within range of each other.</p></div>
+<div class="step"><p>2. The speaker is made <strong>discoverable</strong>; the phone <strong>searches</strong> for nearby devices and the speaker is found and listed.</p></div>
+<div class="step"><p>3. The user selects the speaker. A <strong>passcode</strong> (PIN) is entered or a code is confirmed on both screens (or simple devices use a fixed code).</p></div>
+<div class="step"><p>4. The passcode is checked; if it matches, the devices are <strong>paired</strong> and store a shared key, so they reconnect automatically next time.</p></div>
+<div class="step"><p>5. The devices agree the frequency-hopping pattern (the channels to use), and data is sent, encrypted with the shared key.</p><p class="why">Each step is one mark in a 5-mark question; the order matters.</p></div>
+</div>
+
+<h4>Infrared</h4>
+<p class="explanation"><strong>Infrared (IR)</strong> transmission uses pulses of invisible infrared light, sent by a light-emitting diode and received by a photodiode. It needs a clear <strong>line of sight</strong>: it cannot pass through walls or obstacles. The range is short (about 1 m for data exchange under the IrDA standard, up to about 10 m for a remote control) and data rates are low (typically up to 4 Mbit/s). Uses: TV and air-conditioner remote controls, some older phones, laptops and printers, and some sensors.</p>
+
+<h4>Microwave</h4>
+<p class="explanation"><strong>Microwaves</strong> are high-frequency radio waves (roughly 1 GHz to 300 GHz). For long links they are sent as a narrow beam from one dish aerial to another, usually on towers or tall buildings. They travel in straight lines, so there must be <strong>line of sight</strong>; because of the curve of the Earth, relay stations are needed every few tens of kilometres. <strong>Satellite</strong> links also use microwaves. Microwave links have high bandwidth, but are affected by heavy rain (rain fade), fog and obstacles, and need licences and careful aiming. Uses: linking mobile phone masts to the network (backhaul), linking buildings across a city, TV links, satellite communication. (Wi-Fi and Bluetooth also use microwave frequencies, but at low power over short ranges.)</p>
+
+<h4>Radio</h4>
+<p class="explanation"><strong>Radio waves</strong> at lower frequencies spread out in all directions (omnidirectional), pass through walls and can travel long distances, some by bouncing off the atmosphere. Lower frequencies carry less data. Uses: broadcast radio and television, two-way radios for emergency services, RFID tags, wireless keyboards and mice, and the radio links between mobile phones and masts. Because the signal goes everywhere, many users must share the available frequencies, which are allocated by licence.</p>
+
+<h4>Near Field Communication (NFC)</h4>
+<p class="explanation"><strong>NFC</strong> is very short-range radio at 13.56 MHz. Two NFC devices must be brought within a few centimetres of each other (at most about 10 to 20 cm). It works by <strong>inductive coupling</strong>: a coil (loop antenna) in the reader produces a magnetic field that induces a current in the coil of the other device. Data rates are low (up to 424 kbit/s) but a connection is made in under a tenth of a second with no pairing.</p>
+<ul>
+<li><strong>Active</strong> device: has its own power, such as a phone or a payment terminal.</li>
+<li><strong>Passive</strong> device (tag): has no battery; it is powered by the reader's field and sends back its stored data. Bank cards, travel cards and stickers are passive tags.</li>
+<li>Modes: <strong>card emulation</strong> (the phone acts as a contactless card), <strong>reader/writer</strong> (the phone reads or programs a tag) and <strong>peer-to-peer</strong> (two phones exchange data).</li>
+</ul>
+<p class="explanation">Uses of NFC on mobile devices: contactless payments; transport tickets and passes; access cards, hotel room keys and digital car keys; reading identity documents such as e-passports; sharing contacts, links or files by tapping phones; reading programmable tags (for example a tag that turns on a phone setting or opens a web page); game figures that unlock characters; and "bootstrapping" a Wi-Fi or Bluetooth connection: tapping two devices swaps the connection details, and the faster link takes over.</p>
+
+<h4>Comparing the methods</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Waves / frequency</th><th>Typical range</th><th>Typical data rate</th><th>Line of sight?</th><th>Typical uses</th></tr></thead>
+<tbody>
+<tr><td>Wi-Fi</td><td>Radio, 2.4 / 5 / 6 GHz</td><td>Up to about 50 m indoors</td><td>Tens of Mbit/s to several Gbit/s</td><td>No</td><td>WLANs, internet access, smart home</td></tr>
+<tr><td>Bluetooth</td><td>Radio, 2.4 GHz, frequency hopping</td><td>About 10 m (up to 100 m)</td><td>Up to about 3 Mbit/s</td><td>No</td><td>Headphones, speakers, keyboards, wearables</td></tr>
+<tr><td>Infrared</td><td>Infrared light</td><td>Up to a few metres</td><td>Up to about 4 Mbit/s</td><td>Yes</td><td>Remote controls, short data exchange</td></tr>
+<tr><td>Microwave</td><td>Radio, about 1 to 300 GHz</td><td>Tens of km per link; worldwide via satellite</td><td>High (hundreds of Mbit/s and more)</td><td>Yes</td><td>Backhaul, building-to-building and satellite links</td></tr>
+<tr><td>Radio</td><td>Lower-frequency radio</td><td>Metres to hundreds of km</td><td>Low to moderate</td><td>No</td><td>Broadcasting, two-way radio, RFID, mobile phones</td></tr>
+<tr><td>NFC</td><td>Radio, 13.56 MHz, inductive coupling</td><td>A few cm</td><td>Up to 424 kbit/s</td><td>No (but must touch or nearly touch)</td><td>Payments, tickets, access cards, tags</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">How wireless transmission operates</h3>
+
+<h4>Methods of data transfer: how a Wi-Fi connection works</h4>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="Laptop and smartphone connect by radio to a wireless access point, which is cabled to a switch and router on the LAN">
+<defs><marker id="arr-14-7-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="30" width="140" height="44"/>
+<text class="dg-text" x="90" y="57" text-anchor="middle">Laptop</text>
+<rect class="dg-box" x="20" y="140" width="140" height="44"/>
+<text class="dg-text" x="90" y="167" text-anchor="middle">Smartphone</text>
+<rect class="dg-fill" x="270" y="85" width="170" height="50"/>
+<text class="dg-text dg-bold" x="355" y="115" text-anchor="middle">Access point</text>
+<rect class="dg-box" x="540" y="85" width="160" height="50"/>
+<text class="dg-text" x="620" y="115" text-anchor="middle">Switch / router</text>
+<line class="dg-dash" x1="160" y1="52" x2="268" y2="100" marker-end="url(#arr-14-7-a)"/>
+<line class="dg-dash" x1="160" y1="162" x2="268" y2="122" marker-end="url(#arr-14-7-a)"/>
+<line class="dg-line" x1="440" y1="110" x2="538" y2="110" marker-end="url(#arr-14-7-a)"/>
+<text class="dg-small" x="215" y="25" text-anchor="middle">radio, 2.4 / 5 GHz</text>
+<text class="dg-small" x="490" y="100" text-anchor="middle">cable</text>
+<text class="dg-small" x="355" y="160" text-anchor="middle">broadcasts SSID in</text>
+<text class="dg-small" x="355" y="178" text-anchor="middle">beacon frames</text>
+<text class="dg-small" x="620" y="160" text-anchor="middle">to the wired LAN</text>
+<text class="dg-small" x="620" y="178" text-anchor="middle">and internet</text>
+</svg>
+<figcaption>Wireless devices talk to the access point by radio (dashed); the access point is joined to the wired LAN by cable.</figcaption></figure>
+<p class="explanation">Data travels between a device and the access point as radio waves. The data is <strong>modulated</strong> onto a carrier wave in the 2.4 or 5 GHz band, on a <strong>channel</strong> (a slice of the band). Spread-spectrum methods (and OFDM, which splits the channel into many sub-carriers) make the signal more resistant to interference. Only one device can transmit on a channel at a time, so devices listen first and wait if the channel is busy (<strong>CSMA/CA</strong>, collision avoidance). The data is sent in <strong>frames</strong> at the data link layer:</p>
+<ul>
+<li><strong>Management frames</strong>: <strong>beacon</strong> frames, which the access point broadcasts several times a second to announce its <strong>SSID</strong> (network name) and settings; probe, authentication and association frames used when a device joins.</li>
+<li><strong>Control frames</strong>: acknowledgements (each data frame received correctly is acknowledged) and requests to send / clear to send.</li>
+<li><strong>Data frames</strong>: the user's data. Each has a header with the <strong>MAC addresses</strong> of the sender, receiver and access point, the encrypted <strong>payload</strong>, and an error-check value.</li>
+</ul>
+<div class="derive" data-title="How a secure Wi-Fi connection is made between a smartphone and a LAN">
+<div class="step"><p>Explain how a secure Wi-Fi connection between a smartphone and a LAN is established and maintained.</p></div>
+<div class="step"><p>1. The access point is wired to the LAN and broadcasts <strong>beacon frames</strong> with its SSID on its channel (2.4 or 5 GHz radio).</p></div>
+<div class="step"><p>2. The user selects the network (WAP) from the list on the phone. The phone sends authentication and association frames.</p></div>
+<div class="step"><p>3. The user enters the <strong>network key</strong> (password) or other credentials. With WPA2/WPA3 the phone and access point prove they both know the key and create fresh encryption keys for this session (a 4-way handshake).</p></div>
+<div class="step"><p>4. Data is then sent in <strong>data frames</strong>, encrypted (AES), each one acknowledged by a <strong>control frame</strong>. Beacons continue so the phone stays connected, and keys are renewed from time to time.</p><p class="why">Mark schemes credit the frame types (beacon, authentication, control/acknowledgement, data), the radio bands, the credentials and WPA/WPA2 encryption.</p></div>
+</div>
+<div class="callout ms"><p>"Describe how data is transmitted between a device and a WAP" (4 marks): radio waves at 2.4 or 5 GHz; data modulated onto a carrier; spread spectrum; the device needs the SSID and to be on the same network; encryption; IEEE 802.11 variants; channels spaced to reduce interference.</p></div>
+
+<h4>Range, interference and how to improve them</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Why a WAP's range is limited</th><th>How to increase range and reduce signal degradation</th></tr></thead>
+<tbody>
+<tr><td>Transmitters are low power (by law, and to save energy).</td><td>Place the WAP high, central and unobstructed; adjust or position its antennas.</td></tr>
+<tr><td>The signal weakens with distance (attenuation).</td><td>Add more WAPs, repeaters or range extenders (a mesh system).</td></tr>
+<tr><td>Walls, floors, metal and water absorb or reflect the signal.</td><td>Avoid metal, concrete and mirrors near the WAP; raise the transmit power if allowed.</td></tr>
+<tr><td>A short range avoids interference between nearby networks.</td><td>Use non-overlapping channels (1, 6 and 11 at 2.4 GHz) on neighbouring WAPs; fix the channels.</td></tr>
+<tr><td>A short range makes the network less accessible to eavesdroppers outside.</td><td>Use 2.4 GHz for range (5 GHz for speed); limit older slow standards that slow the whole network.</td></tr>
+<tr><td>Health concerns about high-power transmitters.</td><td>Remove or move interfering devices (microwave ovens, cordless phones); limit Bluetooth near the WAP; prioritise important devices.</td></tr>
+</tbody></table></div>
+
+<h4>Wireless protocols</h4>
+<p class="explanation">A <strong>wireless protocol</strong> is the set of rules for a wireless connection: the frequencies and channels, how data is modulated, the frame format, how devices take turns, how they join and how data is secured.</p>
+<ul>
+<li><strong>IEEE 802.11</strong> is the family of standards for wireless LANs (Wi-Fi), maintained by the Institute of Electrical and Electronics Engineers (IEEE). It specifies the <strong>physical layer</strong> (frequency bands, channels, modulation) and the <strong>MAC (data link) layer</strong> (frames, addressing, CSMA/CA): the "over-the-air" interface between a wireless client and the access point (base station). Versions include 802.11b and g (2.4 GHz), 802.11n (Wi-Fi 4, 2.4 and 5 GHz), 802.11ac (Wi-Fi 5, 5 GHz) and 802.11ax (Wi-Fi 6 and 6E), each faster than the last.</li>
+<li><strong>Bluetooth</strong> (originally IEEE 802.15.1, now managed by the Bluetooth Special Interest Group): pairing, piconets, frequency hopping; Bluetooth Low Energy for small devices.</li>
+<li><strong>Zigbee</strong> (based on IEEE 802.15.4): low-power, low-data-rate mesh networking for sensors and smart-home devices (extra: an example of an IoT protocol).</li>
+<li><strong>NFC</strong> standards (ISO/IEC 14443 and 18092): 13.56 MHz, the modes and the data format.</li>
+<li><strong>IrDA</strong>: the Infrared Data Association standards for infrared data exchange.</li>
+<li>Security protocols <strong>WEP, WPA, WPA2, WPA3</strong> (see below).</li>
+</ul>
+<div class="callout ms"><p>"Explain what is meant by IEEE 802.11" (3 marks): the MAC and physical layer specifications; for wireless LANs; the over-the-air interface between a client and a base station (access point); the frequency bands used; created and maintained by the IEEE.</p></div>
+
+<h4>Wireless power transfer</h4>
+<p class="explanation"><strong>Wireless power transfer</strong> sends electrical energy to a device without wires.</p>
+<ul>
+<li><strong>Inductive coupling</strong>: an alternating current in a coil in the charging pad creates a changing magnetic field, which induces a current in a coil inside the device. This charges phones on charging pads (the Qi standard), electric toothbrushes and smartwatches. The device must be very close and lined up with the coil.</li>
+<li><strong>Resonant inductive coupling</strong>: both coils are tuned to the same frequency, so power can cross a larger gap (several centimetres or more), for example in some electric vehicle chargers.</li>
+<li><strong>Powering passive tags</strong>: the field from an NFC or RFID reader powers the tag's chip long enough for it to send back its data, so bank cards and tags need no battery.</li>
+<li><strong>Radio or microwave power</strong>: low power sent over longer distances to run small sensors.</li>
+</ul>
+<p class="explanation">Advantages: no cables or worn connectors; devices can be fully sealed (waterproof); convenient. Disadvantages: slower charging and less efficient than a cable (energy is lost as heat); the device must be positioned on or very near the charger; chargers cost more.</p>
+
+<h3 class="sub-title">Uses of wireless transmission</h3>
+<h4>Data exchange</h4>
+<ul>
+<li>Connecting laptops, phones, printers and smart TVs to a LAN and the internet with Wi-Fi, so they can share files, printers and an internet connection.</li>
+<li>Sending photos, files and contacts between phones and computers by Bluetooth, Wi-Fi Direct or NFC tap.</li>
+<li>Wireless keyboards, mice, headphones, speakers and game controllers (Bluetooth or radio).</li>
+<li>Contactless payments and tickets (NFC); remote controls (infrared).</li>
+<li>Links between buildings or sites where cables are hard to lay (microwave).</li>
+</ul>
+<h4>Mobile communications</h4>
+<p class="explanation">Mobile phones use <strong>radio</strong> to talk to the nearest mast (base station) in a cellular network, and masts are often linked to the core network by <strong>microwave</strong>. Phones also use Wi-Fi (including Wi-Fi calling) to save mobile data, Bluetooth for headsets and car systems, and NFC for payments. Public Wi-Fi hotspots let people work on the move.</p>
+<h4>The Internet of Things (IoT)</h4>
+<p class="explanation">The <strong>Internet of Things</strong> is the network of everyday objects that contain sensors, processors and wireless links so they can send and receive data over the internet: smart thermostats, lights, locks, doorbells and speakers; fitness trackers and medical monitors; sensors in farms, factories and cities. Wireless makes the IoT practical, because devices can be placed anywhere without cabling. Low-power methods (Bluetooth Low Energy, Zigbee) let small devices run on batteries; Wi-Fi and mobile networks link them to the internet; NFC is used to set them up.</p>
+
+<h3 class="sub-title">Security issues of wireless transmission</h3>
+<p class="explanation">A wireless signal spreads in all directions and goes outside the building, so anyone in range with the right equipment can receive it. With a cable, an attacker needs physical access.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Issue</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Eavesdropping (interception)</td><td>Signals are captured and read; on an unencrypted network everything can be read. It is harder to detect than tapping a cable.</td></tr>
+<tr><td>Unauthorised access</td><td>Someone uses the network without permission (piggybacking, "war driving" to find open networks), using the bandwidth or attacking devices on the LAN.</td></tr>
+<tr><td>Rogue or spoofed access points ("evil twin")</td><td>An attacker sets up a fake WAP with the same SSID as a real one; users connect to it and their data passes through the attacker (man-in-the-middle).</td></tr>
+<tr><td>SSID broadcast and default settings</td><td>The broadcast SSID advertises the network; default admin passwords and old encryption make it easy to break in.</td></tr>
+<tr><td>Weak or no encryption</td><td>Networks with no password, or with WEP, can be cracked in minutes.</td></tr>
+<tr><td>Public Wi-Fi risks</td><td>Open hotspots are often unencrypted; sign-up pages collect personal details; data theft and malware are possible.</td></tr>
+<tr><td>Bluetooth attacks</td><td>Bluejacking (sending unwanted messages), bluesnarfing (stealing data such as contacts), bluebugging (taking control) on discoverable devices.</td></tr>
+<tr><td>NFC attacks</td><td>Skimming or relaying a contactless card's signal with a hidden reader held close to it.</td></tr>
+<tr><td>Jamming</td><td>A strong radio signal blocks the network (denial of service).</td></tr>
+</tbody></table></div>
+
+<h4>Methods of prevention</h4>
+<ul>
+<li>Use strong encryption: <strong>WPA2 or WPA3 with AES</strong>, not WEP or WPA/TKIP.</li>
+<li>Use a long, complex <strong>network key</strong> (at least 14 characters) and change it from time to time.</li>
+<li>Change the WAP's default administrator username and password; keep its firmware updated; turn off WPS.</li>
+<li><strong>Hide the SSID</strong> (stop broadcasting it), so the network is not advertised.</li>
+<li><strong>MAC address filtering</strong>: allow only listed devices to connect.</li>
+<li>Do not give IP addresses to unknown devices (DHCP reservations only for known devices).</li>
+<li>Use <strong>WPA2/WPA3-Enterprise</strong> in organisations, so each user logs in with their own credentials checked by an authentication server.</li>
+<li>Put visitors on a separate guest network; reduce transmit power so the signal does not reach far outside.</li>
+<li>On public Wi-Fi, use a <strong>VPN</strong> and HTTPS websites, and avoid entering sensitive data.</li>
+<li>Keep Bluetooth non-discoverable and turned off when not in use; only pair with known devices.</li>
+<li>Keep contactless cards in a shielded wallet; set payment limits.</li>
+</ul>
+<div class="callout warn"><p>Hiding the SSID and MAC filtering only slow an attacker down: the SSID can still be seen in other frames, and MAC addresses can be spoofed. Strong encryption with a long key is the main protection.</p></div>
+<div class="callout ms"><p>"Describe how WAPs can be configured to improve network security" (6 marks): hide the SSID; MAC address filtering; do not give IP addresses to unknown devices; use WPA (WPA2) encryption rather than WEP or TKIP; use a network key of at least 14 characters. "Why is a wireless LAN less secure than a wired one?" (2 marks): it may be unencrypted or have no password; interception is harder to detect; access points can be spoofed; the SSID is broadcast.</p></div>
+
+<h4>Wireless security protocols: WEP, WPA and their variants</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Protocol</th><th>How it works</th><th>Strength</th></tr></thead>
+<tbody>
+<tr><td><strong>WEP</strong> (Wired Equivalent Privacy, 1997)</td><td>RC4 encryption with one static key shared by all devices (40 or 104 bits) plus a short 24-bit initialisation vector that repeats.</td><td>Broken: the key can be cracked in minutes from captured traffic. Must not be used.</td></tr>
+<tr><td><strong>WPA</strong> (Wi-Fi Protected Access, 2003)</td><td>A stop-gap that ran on old hardware. Uses <strong>TKIP</strong> (Temporal Key Integrity Protocol), which mixes a new key for every packet, and a message integrity check to detect tampering.</td><td>Better than WEP, but TKIP is now considered insecure.</td></tr>
+<tr><td><strong>WPA2</strong> (2004)</td><td>Uses <strong>AES</strong> encryption (CCMP). A 4-way handshake creates fresh keys for each session. Two variants: <strong>WPA2-Personal</strong> (PSK: one shared passphrase) and <strong>WPA2-Enterprise</strong> (802.1X: each user authenticated by a server, such as a RADIUS server).</td><td>Strong with a long passphrase. Weak passphrases can be guessed offline from a captured handshake.</td></tr>
+<tr><td><strong>WPA3</strong> (2018)</td><td>Replaces the shared-key handshake with <strong>SAE</strong> (Simultaneous Authentication of Equals), which stops offline password guessing; forward secrecy (old captured traffic cannot be decrypted later even if the password is found); stronger 192-bit Enterprise mode; encryption even on open networks (Enhanced Open).</td><td>The most secure; needs newer devices.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Advantages and disadvantages of wireless transmission</h3>
+<h4>Wireless compared with cable</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>No cables to buy, lay or drill through walls, so cheaper and quicker to install.</td><td>Less secure: signals can be intercepted outside the building, so encryption and keys are needed (which add overhead).</td></tr>
+<tr><td>Users can move around with their devices (mobility) and work anywhere in range.</td><td>Limited range; walls, floors and the position of the WAP block or weaken the signal, so more WAPs are needed.</td></tr>
+<tr><td>Devices are easily added, moved or removed.</td><td>Interference from other networks and devices (microwave ovens, Bluetooth, cordless phones) and limited channels.</td></tr>
+<tr><td>No trailing cables, so no trip hazards and no cables to be damaged.</td><td>Lower bandwidth than a wired connection, and shared between all devices on a WAP, so it slows when busy; each WAP supports a limited number of devices.</td></tr>
+<tr><td>Connects places cables cannot reach (across roads, remote sites).</td><td>Less reliable: connections can drop; the weather affects outdoor links.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Discuss Wi-Fi instead of copper cables for supermarket sales terminals" (8 marks): up to 6 marks for advantages (no hazards from cables, no wiring cost, terminals easily moved or added, no cables to damage) and up to 6 for disadvantages (security, limited range and obstacles, more access points needed, eavesdropping, interference). "Evaluate" questions also give a mark for a reasoned conclusion, and a plain list is capped.</p></div>
+
+<h4>Advantages and disadvantages of each method</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Wi-Fi</td><td>Good range for a building; high bandwidth; many devices on one WAP; connects to the LAN and internet; no line of sight needed</td><td>Security risks; interference and congestion; uses more power than Bluetooth; needs an access point; slower than cable</td></tr>
+<tr><td>Bluetooth</td><td>Free to use; low power (BLE very low); easy pairing; no access point or line of sight needed; standardised so devices work together; short range makes interception harder</td><td>Short range; walls weaken it; slow, low bandwidth (poor for large files); few devices at once; interference in the 2.4 GHz band; can be hacked if left discoverable; drains batteries; audio latency (lip-sync delay)</td></tr>
+<tr><td>Infrared</td><td>Cheap; low power; no radio interference; cannot pass through walls, so secure; no pairing</td><td>Needs line of sight; very short range; low data rates; blocked by objects and affected by bright sunlight; usually one-to-one only</td></tr>
+<tr><td>Microwave</td><td>High bandwidth; long distances without cables; quick to set up across difficult ground</td><td>Needs line of sight and precise aiming; affected by rain and obstacles; relay towers needed; needs a licence; expensive equipment</td></tr>
+<tr><td>Radio</td><td>Long range; passes through walls; broadcasts to many receivers at once</td><td>Lower bandwidth at low frequencies; easily intercepted; frequencies limited and licensed; interference</td></tr>
+<tr><td>NFC</td><td>Very fast set-up with no pairing; very low power; passive tags need no battery; short range makes accidental connection unlikely; built into most phones</td><td>Very short range; very low data rate (small amounts of data only); one-to-one; skimming and relay attacks are possible; not on every device</td></tr>
+</tbody></table></div>
+
+<h4>Comparisons that are often examined</h4>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Bluetooth</th><th>Wi-Fi</th><th>NFC</th><th>Infrared</th></tr></thead>
+<tbody>
+<tr><td>Range</td><td>About 10 m (to 100 m)</td><td>About 50 m indoors and more</td><td>A few cm</td><td>A few metres</td></tr>
+<tr><td>Bandwidth</td><td>Low (about 3 Mbit/s)</td><td>High (up to Gbit/s)</td><td>Very low (424 kbit/s)</td><td>Low</td></tr>
+<tr><td>Set-up</td><td>Pairing with a PIN or confirmation</td><td>Join a WAP with SSID and key</td><td>Automatic on tapping, under 0.1 s</td><td>Point the devices at each other</td></tr>
+<tr><td>Access point needed?</td><td>No (device to device)</td><td>Usually yes</td><td>No</td><td>No</td></tr>
+<tr><td>Devices</td><td>Up to 7 active in a piconet</td><td>Many on one WAP</td><td>One to one</td><td>Usually one to one</td></tr>
+<tr><td>Obstacles</td><td>Weakened by walls</td><td>Passes walls, but weakened</td><td>Must almost touch</td><td>Blocked: line of sight</td></tr>
+<tr><td>Power use</td><td>Low</td><td>Higher</td><td>Very low; tags passive</td><td>Low</td></tr>
+<tr><td>Interference</td><td>Frequency hopping reduces it</td><td>Crowded 2.4 GHz channels</td><td>Very little (short range)</td><td>No radio interference; affected by sunlight</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Compare and contrast Bluetooth with Wi-Fi" (6 marks): similarities: both are wireless (radio); both have a shorter range and lower bandwidth than cable. Differences: Bluetooth has a shorter range, is more affected by barriers, has lower bandwidth, needs pairing, and is mainly one-to-one. For NFC against Bluetooth: range (under 20 cm against about 100 m), set-up time, bit rate, power, passive tags, automatic against PIN pairing, peer-to-peer against several devices. For Bluetooth against infrared: radio against infrared light, line of sight, interference, range, number of devices, bandwidth.</p></div>
+<div class="callout tip"><p>In "contrast" questions write each point as a matching pair: "Bluetooth does not need line of sight, whereas infrared does". A point about only one technology usually scores nothing.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which frames does a wireless access point broadcast to announce its SSID?</p><div class="mcq-options"><button data-why="Data frames carry the user's data.">Data frames</button><button data-correct>Beacon frames</button><button data-why="Acknowledgement (control) frames confirm that a data frame was received.">Acknowledgement frames</button><button data-why="Authentication frames are exchanged when a device joins, not broadcast to announce the network.">Authentication frames</button></div><p class="mcq-why">Beacon frames are management frames sent several times a second with the SSID and the network's settings.</p></div>
+<div class="mcq"><p class="mcq-q">How does Bluetooth reduce interference in the crowded 2.4 GHz band?</p><div class="mcq-options"><button data-why="Bluetooth uses radio, not light.">It uses infrared light</button><button data-why="Bluetooth is low power, not high power.">It transmits at very high power</button><button data-correct>Frequency hopping: it changes channel about 1,600 times a second</button><button data-why="It does not need line of sight.">It only works in line of sight</button></div><p class="mcq-why">Frequency hopping spread spectrum means interference on one channel affects only a tiny part of the data.</p></div>
+<div class="mcq"><p class="mcq-q">How is a bank card's NFC chip powered when it is tapped on a terminal?</p><div class="mcq-options"><button data-why="Contactless cards have no battery.">By a small battery in the card</button><button data-correct>By the terminal's magnetic field, through inductive coupling</button><button data-why="Infrared is not used; NFC is radio at 13.56 MHz.">By infrared light from the terminal</button><button data-why="The card does not connect to Wi-Fi.">Through the shop's Wi-Fi</button></div><p class="mcq-why">The card is a passive tag: the reader's field induces a current in the card's coil, which powers the chip long enough to reply.</p></div>
+<div class="mcq"><p class="mcq-q">Which security protocol should NOT be used on a Wi-Fi network today?</p><div class="mcq-options"><button data-why="WPA3 is the newest and strongest.">WPA3</button><button data-why="WPA2 with AES is still acceptable with a long passphrase.">WPA2-Enterprise</button><button data-why="WPA2 with AES is still acceptable with a long passphrase.">WPA2-Personal</button><button data-correct>WEP</button></div><p class="mcq-why">WEP uses a static key and a short repeating initialisation vector, so it can be cracked in minutes.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of a microwave link between two buildings?</p><div class="mcq-options"><button data-why="Microwave links have high bandwidth; this is an advantage.">It has very low bandwidth</button><button data-why="Avoiding cables is an advantage.">No cables are needed between the buildings</button><button data-correct>It needs a clear line of sight and is affected by heavy rain</button><button data-why="Microwave links work over many kilometres.">It only works over a few centimetres</button></div><p class="mcq-why">Microwaves travel in straight lines between dishes, so obstacles block them and rain weakens them.</p></div>
+
+<!-- coverage: "methods of wireless transmission: Wi-Fi" -> Wi-Fi (h4), Methods of data transfer (h4) -->
+<!-- coverage: "Bluetooth" -> Bluetooth (h4), pairing worked example -->
+<!-- coverage: "infrared" -> Infrared (h4) -->
+<!-- coverage: "microwave" -> Microwave (h4) -->
+<!-- coverage: "radio" -> Radio (h4) -->
+<!-- coverage: "NFC (Near Field Communication)" -> Near Field Communication (h4) -->
+<!-- coverage: "operation: methods of data transfer" -> Methods of data transfer: how a Wi-Fi connection works (h4), diagram, secure connection worked example; Range, interference (h4); Bluetooth and NFC operation in their h4s -->
+<!-- coverage: "operation: wireless protocols" -> Wireless protocols (h4), IEEE 802.11 ms callout -->
+<!-- coverage: "operation: wireless power transfer" -> Wireless power transfer (h4) -->
+<!-- coverage: "uses: data exchange" -> Data exchange (h4) -->
+<!-- coverage: "uses: mobile communications" -> Mobile communications (h4) -->
+<!-- coverage: "uses: the Internet of Things (IoT)" -> The Internet of Things (h4) -->
+<!-- coverage: "security issues associated with wireless transmission" -> Security issues of wireless transmission (h3) table -->
+<!-- coverage: "methods of prevention" -> Methods of prevention (h4), ms callout -->
+<!-- coverage: "wireless security protocols, e.g. WEP, WPA and their variants" -> Wireless security protocols (h4) table: WEP, WPA/TKIP, WPA2 Personal/Enterprise, WPA3 -->
+<!-- coverage: "advantages and disadvantages of wireless transmission methods" -> Advantages and disadvantages (h3): wireless vs cable table, per-method table, comparisons table -->

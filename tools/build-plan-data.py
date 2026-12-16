@@ -24,11 +24,23 @@ import collections
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
-PREFIX = {'physics': 'WPH1', 'chemistry': 'WCH1', 'biology': 'WBI1'}
+PREFIX = {'physics': 'WPH1', 'chemistry': 'WCH1', 'biology': 'WBI1', 'it': '9626/', 'cs': '9618/'}
+# IT and Computer Science: their questions are in the extra bank (IALQ_EXTRA, or ialprep-bank beside
+# the repository), they have no AI practice questions or unit pages, and the planner is told how
+# long each paper is ("dur", minutes) because a student may give the exam date themselves.
+# Both are Cambridge's: the units are Papers 1 to 4 (9618 and 9626), and a paper's questions come
+# from every variant (11, 12, 13; for Computer Science the old syllabus 9608 too), so ids are kept whole.
+# The times are the current syllabuses': IT's theory papers are 1 h 45 min, its practicals 2 h 30 min.
+EXTRA = os.environ.get('IALQ_EXTRA') or os.path.join(os.path.dirname(ROOT), 'ialprep-bank')
+EXTRA_SUBJECTS = {
+    'it': {'dur': {'1': 105, '2': 150, '3': 105, '4': 150}, 'word': 'Paper', 'pp': 'P'},
+    'cs': {'dur': {'1': 90, '2': 120, '3': 90, '4': 150}, 'word': 'Paper', 'pp': 'P'},
+}
 MATHS_CODES = {
     'P1': 'WMA11', 'P2': 'WMA12', 'P3': 'WMA13', 'P4': 'WMA14', 'FP1': 'WFM01', 'FP2': 'WFM02', 'FP3': 'WFM03',
     'M1': 'WME01', 'M2': 'WME02', 'M3': 'WME03', 'S1': 'WST01', 'S2': 'WST02', 'S3': 'WST03', 'D1': 'WDM11',
@@ -60,13 +72,18 @@ def load(path):
 
 
 def build(subject):
-    bank = load('data/%s.json' % subject)['items']
-    ai = load('data/ai-%s.json' % subject)
-    ai = ai['items'] if isinstance(ai, dict) else ai
+    extra = EXTRA_SUBJECTS.get(subject)
+    if extra is not None:
+        bank = load(os.path.join(EXTRA, 'data', '%s.json' % subject))['items']
+        ai = []
+    else:
+        bank = load('data/%s.json' % subject)['items']
+        ai = load('data/ai-%s.json' % subject)
+        ai = ai['items'] if isinstance(ai, dict) else ai
     names = load('data/specnames-%s.json' % subject)
     # The unit pages' full names (the bank cuts some at 70 characters).
     sitemap = open('js/sitemap.js', encoding='utf-8').read()
-    marks = {s: sitemap.find('\n  %s: {' % s) for s in ('physics', 'chemistry', 'biology', 'maths')}
+    marks = {s: sitemap.find('\n  %s: {' % s) for s in ('physics', 'chemistry', 'biology', 'maths', 'it', 'cs')}
     start = marks[subject]
     end = min([i for i in marks.values() if i > start] or [len(sitemap)])
     sitemap = sitemap[start:end]
@@ -78,7 +95,14 @@ def build(subject):
             continue
         key, code, name = u
         unit = units.setdefault(key, {'key': key, 'code': code, 'name': name, 'papers': set(), 'pts': collections.OrderedDict()})
-        if it.get('unit') == code and not REGIONAL.match(it.get('paper', '')):
+        if subject == 'it':
+            # A unit's own papers are the ones of its number (IT9626_11 is Paper 1, IT9626_02 Paper 2):
+            # a theory paper's questions on spreadsheets are filed under Paper 2's topics.
+            comp = it.get('unit', '').split('_')[-1]
+            own = (comp[1] if comp[:1] == '0' else comp[:1]) == key
+        else:
+            own = subject == 'cs' or (it.get('unit') == code and not REGIONAL.match(it.get('paper', '')))
+        if own:
             unit['papers'].add(it['paper'])
         c = it.get('topic') or it['path'][2].split(' - ')[0]
         pt = unit['pts'].setdefault(c, {'c': c, 'topic': it['path'][1], 'path': ' > '.join(it['path']), 'q': 0, 'mk': 0,
@@ -86,7 +110,7 @@ def build(subject):
         pt['q'] += 1
         pt['mk'] += int(it.get('marks') or 0)
         pt['ids'].append(it['id'])
-        if it.get('unit') == code and not REGIONAL.match(it.get('paper', '')):
+        if own:
             pt['papers'].add(it['paper'])
     for it in ai:
         u = unit_of(subject, it['path'][0])
@@ -118,15 +142,23 @@ def build(subject):
                 'y': len(p['papers']), 'a': p['a'], 'ids': ids, 'ai': ' '.join(p['ai']),
             })
         page = '%s/%s' % (subject, ('unit-' + key) if subject != 'maths' else key.lower())
-        out.append({
+        row = {
             'key': key, 'code': u['code'], 'name': name, 'page': page, 'papers': len(u['papers']),
-            'topics': [{'n': re.sub(r'^Topic \d+\s+', '', t), 'pts': pts} for t, pts in topics.items()],
-        })
+            'topics': [{'n': re.sub(r'^(?:Topic|Section) \d+\s+', '', t), 'pts': pts} for t, pts in topics.items()],
+        }
+        if extra is not None:
+            row['page'] = None           # no unit page: the planner links to the notes and the bank
+            row['dur'] = extra['dur'].get(key, 90)
+            if extra.get('word'):
+                row['word'] = extra['word']
+            if extra.get('pp'):
+                row['pp'] = extra['pp'] + key   # its code on the past papers page
+        out.append(row)
     return {'s': subject, 'units': out}
 
 
 def main():
-    for subject in ['physics', 'chemistry', 'biology', 'maths']:
+    for subject in (sys.argv[1:] or ['physics', 'chemistry', 'biology', 'maths', 'it', 'cs']):
         data = build(subject)
         text = json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
         path = 'data/plan-%s.json' % subject

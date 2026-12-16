@@ -1,123 +1,404 @@
-<h2 class="section-title" id="sp-16-3"><span class="spec-badge"><small>Spec</small>16.3</span>Internet of Things</h2>
+<h2 class="section-title" id="sp-16-3"><span class="spec-badge"><small>Spec</small>16.3</span>Design</h2>
 
-<div class="callout spec"><ul>
-<li>Explain the concept of the Internet of Things (IoT).</li>
-<li>Explain its impact on individuals, organisations and data.</li>
-<li>Describe the infrastructure that makes it work: sensors, networks, embedded systems and storage.</li>
-<li>Describe some IoT security issues.</li>
-<li>Produce high-level designs for IoT systems.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: show how data is processed and flows through a system using data flow diagrams (level 0 or context level, level 1 and level 2) and system flowcharts, and draw both with the correct symbols; describe how data will be stored, in databases and in input and output files; design input forms (their features and elements, when forms suit data collection, how the data they collect is validated and checked, and the layout of input screens); and design output reports for the screen and for printing.</p></div>
 
 <ul class="key-concepts">
-<li>The <strong>Internet of Things</strong> is a network of connected devices that sense, share data and act, often with no human involved.</li>
-<li>The four parts of the infrastructure are sensors, networks, embedded systems and storage.</li>
-<li>IoT brings convenience and efficiency, but also privacy and security risks.</li>
-<li>Many IoT devices have weak security: default passwords, slow updates, exposed networks.</li>
-<li>A high-level design is a labelled block diagram with arrows showing which way data flows.</li>
+<li>A <strong>data flow diagram (DFD)</strong> shows how data moves between external entities, processes and data stores. It shows data, not the order of events.</li>
+<li>A <strong>level 0 (context) DFD</strong> has one process (the whole system), the external entities and the data flows, and no data stores. A <strong>level 1</strong> DFD splits the system into its main processes and adds data stores; <strong>level 2</strong> splits one level 1 process further.</li>
+<li>A <strong>system flowchart</strong> shows the whole system: inputs, processes, files, outputs and the order they happen in, using symbols for documents, disks, tapes and displays.</li>
+<li>A good input form is clear, consistent and in a logical order, uses drop-downs, radio buttons and check boxes where possible, and validates data as it is entered.</li>
+<li>Output reports are designed for their medium: screen layouts can scroll and be interactive; printed layouts need headers, footers, page numbers and a fixed page size.</li>
 </ul>
 
-<h3 class="sub-title">The concept of the IoT</h3>
-<p class="explanation">The <strong>Internet of Things</strong> (IoT) is a network of interconnected physical devices, such as sensors and appliances, that collect and share data. They can act on that data by themselves, or be controlled remotely over the internet or a local network.</p>
-<div class="callout example"><p>A smart oven, a car, a farm moisture sensor, a theme park wristband and a front-door lock can all be IoT devices.</p></div>
-<div class="callout ms"><p>For "describe the Internet of Things" (2 marks): a network of interconnected sensors or devices, plus acting autonomously and sharing data, or being remotely controlled.</p></div>
+<h3 class="sub-title">Data flow diagrams</h3>
+<p class="explanation">A <strong>data flow diagram</strong> is a graphical picture of how data flows from its inputs, through the processes that change it, to where it is stored or output. The designer uses it to understand the system and to plan the new one, and it becomes part of the documentation. It is easier for clients and developers to understand than a written description.</p>
+<div class="callout ms"><p>"Explain the purpose of a DFD" (2 marks): it graphically shows how data flows from input through processes to storage or output; it is a visual representation that helps designers understand the system; it is easier to follow than text; it supports documentation and building the system.</p></div>
 
-<h3 class="sub-title">Impact on individuals</h3>
-<ul>
-<li><strong>Positive</strong>: convenience (home heating, lighting, locks controlled from a phone); health tracking; safer homes; a large media library and live streaming in a car; over-the-air updates.</li>
-<li><strong>Negative</strong>: loss of privacy; hacking and unauthorised control; account and media security risks; a bad update could stop a device working ("bricking" it); dependence on the network.</li>
-</ul>
-
-<h3 class="sub-title">Impact on organisations</h3>
-<ul>
-<li><strong>Positive</strong>: automation of tracking and monitoring (stock, vehicles, machines); fewer staff needed for routine checks; better decisions from live data; less waste. Example: a farmer uses moisture, temperature and wind data to choose planting days, adjust for soil conditions and harvest at peak readiness.</li>
-<li><strong>Negative</strong>: cost of devices and network; skilled staff needed; devices are new targets for attackers; loss of the system halts work; legal duties to protect data.</li>
-</ul>
-
-<h3 class="sub-title">Impact on data</h3>
-<ul>
-<li>IoT creates a very large amount of data, often continuously (a form of big data).</li>
-<li>This data must be stored, processed and analysed, which needs storage and processing power.</li>
-<li>It can include personal data (location, habits, health), so it must be protected and used lawfully.</li>
-<li>Analysing it, for example with machine learning, can find useful patterns.</li>
-<li>Poor quality or hacked data leads to wrong decisions.</li>
-</ul>
-
-<h3 class="sub-title">The underlying infrastructure</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Part</th><th>Role</th><th>Examples</th></tr></thead>
-<tbody>
-<tr><td><strong>Sensors</strong></td><td>Measure or detect something in the real world and turn it into data</td><td>Temperature, moisture, motion, light, sound, GPS, RFID reader, barcode reader</td></tr>
-<tr><td><strong>Networks</strong></td><td>Carry the data between devices, controllers and servers</td><td>Wi-Fi, Bluetooth, cellular, wired LAN, the internet; a hub or router links them</td></tr>
-<tr><td><strong>Embedded systems</strong></td><td>Small computers built inside a device to do one dedicated job, such as reading a sensor, processing data and controlling a device</td><td>Smart lock controller, car engine management chip, oven controller</td></tr>
-<tr><td><strong>Storage</strong></td><td>Keeps the data collected, locally or in the cloud, so it can be analysed</td><td>Database server, cloud server</td></tr>
-</tbody></table></div>
-<p class="explanation">An <strong>actuator</strong> is the part that acts, for example a door lock or a robot arm. The embedded system sends it commands.</p>
-
-<h3 class="sub-title">Security issues</h3>
-<ul>
-<li><strong>Default, weak or fixed passwords</strong> that users never change.</li>
-<li><strong>Slow or missing updates</strong> (patches), so known flaws stay open.</li>
-<li><strong>Network access</strong>: a hacked device (for example a smart oven) can give access to the home network and the data of other devices.</li>
-<li><strong>Exposed wireless links</strong>, such as a mesh Wi-Fi network.</li>
-<li><strong>Poorly documented interfaces</strong>, so staff do not know what is open.</li>
-<li><strong>Unsecured devices</strong> swapped in by users or suppliers.</li>
-<li><strong>Privacy</strong>: cameras, microphones and location data can be stolen.</li>
-</ul>
-<p class="explanation">Fixes: change defaults and use complex passwords, install updates, use cabling where possible, put devices on a separate network, protect devices physically, and keep a record of every device.</p>
-<div class="callout ms"><p>For "describe one way a smart oven poses a security risk" (2 marks, linked): a network connection, insecure software or a default password allows hackers access to the home network and other devices' data. For the 6-mark discussion, give device-specific risks (camera, lock, light, server) with a fix for each.</p></div>
-
-<h3 class="sub-title">High-level designs</h3>
-<p class="explanation">A <strong>high-level design</strong> is a simple block diagram. It shows the devices and servers, and arrows for the direction of data. It does not show wiring or code.</p>
-<ol>
-<li>List the inputs (sensors, readers, apps) and the outputs (locks, lights, robots).</li>
-<li>Connect each sensor to a controller or hub. A sensor only sends data, so its arrow is one-way, towards the hub.</li>
-<li>Connect the hub to the local (LAN) or cloud server. Outputs are controlled by the hub, so their arrows go both ways (commands out, status back).</li>
-<li>Connect the server to a database, with a two-way arrow.</li>
-<li>Connect user devices (PC or mobile app) to the server, with two-way arrows.</li>
-<li>Label every box clearly.</li>
-</ol>
-
+<h4>DFD symbols</h4>
 <figure class="diagram">
-<svg viewBox="0 0 720 280" role="img" aria-label="High-level IoT design: a sensor and a lock connect to a hub, the hub connects to a server, the server connects to a database and a mobile app.">
+<svg viewBox="0 0 720 200" role="img" aria-label="The four DFD symbols: a process as a box with a numbered strip across the top, a data store as an open-ended rectangle, a source or destination as an oval, and a data flow as a labelled arrow">
 <defs><marker id="arr-16-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="dg-box" x="20" y="40" width="130" height="50" rx="6"/>
-<text class="dg-text" x="85" y="70" text-anchor="middle">Motion sensor</text>
-<rect class="dg-box" x="20" y="180" width="130" height="50" rx="6"/>
-<text class="dg-text" x="85" y="210" text-anchor="middle">Door lock</text>
-<rect class="dg-fill" x="230" y="110" width="130" height="60" rx="6"/>
-<text class="dg-bold" x="295" y="145" text-anchor="middle">Hub</text>
-<rect class="dg-accent" x="440" y="110" width="110" height="60" rx="6"/>
-<text class="dg-bold" x="495" y="145" text-anchor="middle">Server</text>
-<rect class="dg-box" x="590" y="40" width="110" height="50" rx="6"/>
-<text class="dg-text" x="645" y="70" text-anchor="middle">Database</text>
-<rect class="dg-box" x="590" y="180" width="110" height="50" rx="6"/>
-<text class="dg-text" x="645" y="210" text-anchor="middle">Mobile app</text>
-<line class="dg-line" x1="150" y1="65" x2="228" y2="120" marker-end="url(#arr-16-3-a)"/>
-<line class="dg-line" x1="152" y1="198" x2="228" y2="160" marker-end="url(#arr-16-3-a)"/>
-<line class="dg-line" x1="228" y1="168" x2="152" y2="208" marker-end="url(#arr-16-3-a)"/>
-<line class="dg-line" x1="360" y1="140" x2="438" y2="140" marker-end="url(#arr-16-3-a)"/>
-<line class="dg-line" x1="438" y1="150" x2="362" y2="150" marker-end="url(#arr-16-3-a)"/>
-<line class="dg-line" x1="530" y1="108" x2="598" y2="92" marker-end="url(#arr-16-3-a)"/>
-<line class="dg-line" x1="596" y1="98" x2="526" y2="114" marker-end="url(#arr-16-3-a)"/>
-<line class="dg-line" x1="530" y1="172" x2="598" y2="188" marker-end="url(#arr-16-3-a)"/>
-<line class="dg-line" x1="596" y1="182" x2="526" y2="166" marker-end="url(#arr-16-3-a)"/>
-<text class="dg-small" x="360" y="262" text-anchor="middle">Sensor arrows are one-way; a lock gets commands, so two-way</text>
+<rect class="dg-box" x="20" y="40" width="150" height="90"/>
+<line class="dg-line" x1="20" y1="65" x2="170" y2="65"/>
+<line class="dg-line" x1="54" y1="40" x2="54" y2="65"/>
+<text class="dg-small" x="37" y="58" text-anchor="middle">1</text>
+<text class="dg-text" x="95" y="102" text-anchor="middle">Process name</text>
+<path class="dg-line" d="M370,65 L200,65 L200,105 L370,105" fill="none"/>
+<line class="dg-line" x1="240" y1="65" x2="240" y2="105"/>
+<text class="dg-small" x="220" y="90" text-anchor="middle">D1</text>
+<text class="dg-text" x="305" y="90" text-anchor="middle">Store name</text>
+<ellipse class="dg-box" cx="465" cy="85" rx="65" ry="30"/>
+<text class="dg-text" x="465" y="90" text-anchor="middle">Customer</text>
+<line class="dg-line" x1="570" y1="85" x2="700" y2="85" marker-end="url(#arr-16-3-a)"/>
+<text class="dg-small" x="635" y="75" text-anchor="middle">Order details</text>
+<text class="dg-text dg-bold" x="95" y="160" text-anchor="middle">Process</text>
+<text class="dg-small" x="95" y="180" text-anchor="middle">changes data</text>
+<text class="dg-text dg-bold" x="285" y="160" text-anchor="middle">Data store</text>
+<text class="dg-small" x="285" y="180" text-anchor="middle">where data is held</text>
+<text class="dg-text dg-bold" x="465" y="160" text-anchor="middle">Source or destination</text>
+<text class="dg-small" x="465" y="180" text-anchor="middle">outside the system</text>
+<text class="dg-text dg-bold" x="635" y="160" text-anchor="middle">Data flow</text>
+<text class="dg-small" x="635" y="180" text-anchor="middle">labelled arrow</text>
 </svg>
-<figcaption>A simple IoT design. The sensor sends data in one direction. The lock, server, database and app link in both directions.</figcaption>
-</figure>
+<figcaption>The DFD symbols as the syllabus draws them. The process has its number in a small box at the top; the data store has an identifier such as D1.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Symbol</th><th>Name</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Rectangle with a strip across the top; the process number goes in a small box at the left of the strip</td><td><strong>Process</strong></td><td>Something that is done to the data: it takes data in and changes it or produces new data (for example "Calculate grade", "Check stock"). Named with a verb.</td></tr>
+<tr><td>Open-ended rectangle</td><td><strong>Data store</strong></td><td>Where data is held: a file, a database table or a paper file (for example "D1 Student files").</td></tr>
+<tr><td>Oval</td><td><strong>Data source or destination</strong> (external entity)</td><td>A person, organisation or other system outside the system that sends data in (source) or receives data out (destination), for example a customer or a bank. If the same entity is drawn twice to keep lines short, it is marked as a duplicate (for example with a small line across it).</td></tr>
+<tr><td>Arrow with a label</td><td><strong>Data flow</strong></td><td>The data moving between the other symbols. The arrow points the way the data moves, and the label names the data (a noun, for example "Payment details").</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>These are the shapes on the syllabus's own symbol sheet, so use them in the exam. Some textbooks draw a process as a circle or a rounded box and a source or destination as a rectangle: you may meet those in other books, but keep to the syllabus shapes and make the three clearly different. Mark schemes give one mark for drawing the shape and one for stating its purpose.</p></div>
 
-<div class="callout ms"><p>Design questions are marked on labels and arrows. Marks are for: each device correctly labelled (RFID reader, barcode reader, GPS tracker, motion sensor, controller or hub, computer, server); sensors and readers with one-way arrows towards the hub; the hub and robots or locks, the server and the computer or app, and the server and the database with two-way arrows; and the sensors on a unit connecting only to their own unit. Extra, wrong connections lose marks.</p></div>
-<div class="callout tip"><p>Read the scenario and tick off every device it names. Give each a box, then check every arrow: does the data go one way (sensor to hub) or both (hub and lock)?</p></div>
+<h4>Rules for drawing a DFD</h4>
+<ul>
+<li>Every data flow starts or ends at a process. Data cannot flow directly from one external entity to another, from an entity straight to a data store, or between two data stores.</li>
+<li>Every arrow is labelled with the data it carries, and points the right way. Use two arrows for data going in both directions.</li>
+<li>A process must have at least one input and at least one output.</li>
+<li>Name processes with a verb ("Check availability"); name data flows, stores and entities with nouns.</li>
+<li>A DFD does not show decisions, loops or the order of events. That is what flowcharts are for.</li>
+</ul>
+
+<h4>Levels of DFD</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Level</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td><strong>Level 0 (context-level)</strong></td><td>An overview of the whole system. The system is one single process (numbered 0) in the middle, with the external entities around it and the data flows between them. There are <strong>no data stores</strong>. It shows the boundary of the system: what is inside and what is outside.</td></tr>
+<tr><td><strong>Level 1</strong></td><td>The single process is broken down into the main processes (numbered 1, 2, 3...). Data stores are added, and the data flows between processes, stores and entities are shown. Every flow to and from an entity in level 0 must still appear.</td></tr>
+<tr><td><strong>Level 2</strong></td><td>One process from level 1 is broken down further into sub-processes (process 2 becomes 2.1, 2.2, 2.3...), with more detail of the data and stores it uses. There can be a level 2 diagram for each level 1 process.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Differences between level 0 and level 1 (2 marks): level 0 is an overview only; level 0 has one process while level 1 has several; level 0 has no data stores while level 1 does; level 0 is simpler to draw.</p></div>
+
+<h4>Worked example: a level 0 DFD</h4>
+<div class="derive" data-title="Draw a context-level DFD for a cinema booking system">
+<div class="step"><p>A cinema's online booking system works like this: customers send booking details and receive a booking confirmation. The system sends a payment request to the bank and the bank sends back a payment authorisation. The manager enters film times and prices and receives a sales report. Draw the level 0 DFD.</p></div>
+<div class="step"><p>Find the external entities: the people or organisations outside the system that send or receive data. Here they are the <strong>Customer</strong>, the <strong>Bank</strong> and the <strong>Manager</strong>.</p></div>
+<div class="step"><p>Draw the system as one process in the middle, labelled 0. Put each entity around it.</p></div>
+<div class="step"><p>For each sentence, draw one arrow for each piece of data, pointing the way the data moves, and label it. Customer to system: Booking details. System to customer: Confirmation. System to bank: Payment request. Bank to system: Payment authorised. Manager to system: Film times, prices. System to manager: Sales report.</p></div>
+<div class="step"><p>Check: no data stores (it is level 0), every arrow labelled and pointing one way, every flow touches the process.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 440" role="img" aria-label="Level 0 DFD: a cinema booking system process in the centre, linked by labelled data flows to Customer on the left, Bank above and Manager below">
+<defs><marker id="arr-16-3-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="280" y="170" width="160" height="90"/>
+<line class="dg-line" x1="280" y1="195" x2="440" y2="195"/>
+<line class="dg-line" x1="314" y1="170" x2="314" y2="195"/>
+<text class="dg-small" x="297" y="188" text-anchor="middle">0</text>
+<text class="dg-text" x="360" y="225" text-anchor="middle">Cinema booking</text>
+<text class="dg-text" x="360" y="245" text-anchor="middle">system</text>
+<ellipse class="dg-box" cx="360" cy="45" rx="60" ry="25"/>
+<text class="dg-text dg-bold" x="360" y="50" text-anchor="middle">Bank</text>
+<ellipse class="dg-box" cx="360" cy="395" rx="60" ry="25"/>
+<text class="dg-text dg-bold" x="360" y="400" text-anchor="middle">Manager</text>
+<ellipse class="dg-box" cx="85" cy="215" rx="65" ry="25"/>
+<text class="dg-text dg-bold" x="85" y="220" text-anchor="middle">Customer</text>
+<line class="dg-line" x1="340" y1="72" x2="340" y2="168" marker-end="url(#arr-16-3-b)"/>
+<text class="dg-small" x="332" y="125" text-anchor="end">Payment authorised</text>
+<line class="dg-line" x1="380" y1="168" x2="380" y2="72" marker-end="url(#arr-16-3-b)"/>
+<text class="dg-small" x="388" y="125" text-anchor="start">Payment request</text>
+<line class="dg-line" x1="340" y1="368" x2="340" y2="262" marker-end="url(#arr-16-3-b)"/>
+<text class="dg-small" x="332" y="320" text-anchor="end">Film times, prices</text>
+<line class="dg-line" x1="380" y1="262" x2="380" y2="368" marker-end="url(#arr-16-3-b)"/>
+<text class="dg-small" x="388" y="320" text-anchor="start">Sales report</text>
+<line class="dg-line" x1="140" y1="200" x2="278" y2="200" marker-end="url(#arr-16-3-b)"/>
+<text class="dg-small" x="214" y="192" text-anchor="middle">Booking details</text>
+<line class="dg-line" x1="278" y1="230" x2="142" y2="230" marker-end="url(#arr-16-3-b)"/>
+<text class="dg-small" x="214" y="248" text-anchor="middle">Confirmation</text>
+</svg>
+<figcaption>The finished level 0 DFD: one process, three external entities, six labelled flows, no data stores.</figcaption></figure>
+<p class="why">In an exam the system box is often drawn for you. Marks are for each correct entity and for each correctly labelled arrow pointing the right way.</p></div>
+</div>
+
+<h4>Worked example: a level 1 DFD</h4>
+<p class="explanation">The same system broken into three main processes, with two data stores. Process 1 checks free seats in the Showings store; process 2 takes the payment through the bank; process 3 saves the booking, marks the seats as taken and sends the e-ticket.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 430" role="img" aria-label="Level 1 DFD of the cinema booking system with processes Check seats, Take payment and Record booking, data stores Showings and Bookings, and entities Customer and Bank">
+<defs><marker id="arr-16-3-c" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<ellipse class="dg-box" cx="80" cy="85" rx="60" ry="25"/>
+<text class="dg-text dg-bold" x="80" y="90" text-anchor="middle">Customer</text>
+<rect class="dg-fill" x="220" y="50" width="160" height="70"/>
+<line class="dg-line" x1="220" y1="72" x2="380" y2="72"/>
+<line class="dg-line" x1="252" y1="50" x2="252" y2="72"/>
+<text class="dg-small" x="236" y="66" text-anchor="middle">1</text>
+<text class="dg-text" x="300" y="100" text-anchor="middle">Check seats</text>
+<path class="dg-line" d="M660,60 L460,60 L460,100 L660,100" fill="none"/>
+<line class="dg-line" x1="500" y1="60" x2="500" y2="100"/>
+<text class="dg-small" x="480" y="85" text-anchor="middle">D1</text>
+<text class="dg-text" x="580" y="85" text-anchor="middle">Showings</text>
+<rect class="dg-fill" x="220" y="190" width="160" height="70"/>
+<line class="dg-line" x1="220" y1="212" x2="380" y2="212"/>
+<line class="dg-line" x1="252" y1="190" x2="252" y2="212"/>
+<text class="dg-small" x="236" y="206" text-anchor="middle">2</text>
+<text class="dg-text" x="300" y="240" text-anchor="middle">Take payment</text>
+<ellipse class="dg-box" cx="600" cy="225" rx="60" ry="25"/>
+<text class="dg-text dg-bold" x="600" y="230" text-anchor="middle">Bank</text>
+<rect class="dg-fill" x="220" y="330" width="160" height="70"/>
+<line class="dg-line" x1="220" y1="352" x2="380" y2="352"/>
+<line class="dg-line" x1="252" y1="330" x2="252" y2="352"/>
+<text class="dg-small" x="236" y="346" text-anchor="middle">3</text>
+<text class="dg-text" x="300" y="380" text-anchor="middle">Record booking</text>
+<path class="dg-line" d="M660,345 L460,345 L460,385 L660,385" fill="none"/>
+<line class="dg-line" x1="500" y1="345" x2="500" y2="385"/>
+<text class="dg-small" x="480" y="370" text-anchor="middle">D2</text>
+<text class="dg-text" x="580" y="370" text-anchor="middle">Bookings</text>
+<line class="dg-line" x1="140" y1="85" x2="218" y2="85" marker-end="url(#arr-16-3-c)"/>
+<text class="dg-small" x="180" y="78" text-anchor="middle">Request</text>
+<line class="dg-line" x1="460" y1="80" x2="382" y2="80" marker-end="url(#arr-16-3-c)"/>
+<text class="dg-small" x="420" y="72" text-anchor="middle">Free seats</text>
+<line class="dg-line" x1="300" y1="120" x2="300" y2="188" marker-end="url(#arr-16-3-c)"/>
+<text class="dg-small" x="310" y="158" text-anchor="start">Seats chosen</text>
+<polyline class="dg-line" points="110,110 110,225 218,225" fill="none" marker-end="url(#arr-16-3-c)"/>
+<text class="dg-small" x="165" y="217" text-anchor="middle">Card details</text>
+<line class="dg-line" x1="380" y1="222" x2="538" y2="222" marker-end="url(#arr-16-3-c)"/>
+<text class="dg-small" x="460" y="214" text-anchor="middle">Payment request</text>
+<line class="dg-line" x1="550" y1="240" x2="382" y2="240" marker-end="url(#arr-16-3-c)"/>
+<text class="dg-small" x="460" y="256" text-anchor="middle">Authorised</text>
+<line class="dg-line" x1="300" y1="260" x2="300" y2="328" marker-end="url(#arr-16-3-c)"/>
+<text class="dg-small" x="310" y="298" text-anchor="start">Paid booking</text>
+<line class="dg-line" x1="380" y1="365" x2="458" y2="365" marker-end="url(#arr-16-3-c)"/>
+<text class="dg-small" x="420" y="357" text-anchor="middle">Booking</text>
+<polyline class="dg-line" points="380,336 690,336 690,120 600,120 600,102" fill="none" marker-end="url(#arr-16-3-c)"/>
+<text class="dg-small" x="684" y="295" text-anchor="end">Seats taken</text>
+<polyline class="dg-line" points="220,390 50,390 50,109" fill="none" marker-end="url(#arr-16-3-c)"/>
+<text class="dg-small" x="135" y="382" text-anchor="middle">E-ticket</text>
+</svg>
+<figcaption>Level 1 DFD. The flows to and from the Customer and the Bank match the level 0 diagram, but now the data stores and the separate processes are visible.</figcaption></figure>
+<p class="explanation">A <strong>level 2</strong> diagram would take one of these processes, for example process 2 "Take payment", and split it into 2.1 Calculate total, 2.2 Send payment request and 2.3 Record payment result, each with its own flows.</p>
+<div class="callout warn"><p>Common mistakes: unlabelled arrows; arrows with no direction or pointing the wrong way; a data store in a level 0 diagram; an arrow going straight from an entity to a data store; using the same shape for a process and an entity.</p></div>
+
+<h3 class="sub-title">System flowcharts</h3>
+<p class="explanation">A <strong>system flowchart</strong> is a diagram of the whole system. It shows the inputs, the processes, the files used and the outputs, and the sequence in which they happen. Unlike a DFD, it shows the order of events and the type of storage and output (disk, tape, printed document, screen). Unlike a program flowchart, it does not show the detailed logic inside a program.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 310" role="img" aria-label="System flowchart symbols: input/output parallelogram, process rectangle, single document, multiple documents, magnetic disk cylinder, magnetic tape circle with tail, and display">
+<polygon class="dg-box" points="40,30 170,30 150,90 20,90"/>
+<text class="dg-small" x="95" y="120" text-anchor="middle">Input/output</text>
+<rect class="dg-box" x="210" y="30" width="130" height="60"/>
+<text class="dg-small" x="275" y="120" text-anchor="middle">Process</text>
+<path class="dg-box" d="M380,30 H510 V82 Q477,66 445,82 Q412,98 380,82 Z"/>
+<text class="dg-small" x="445" y="120" text-anchor="middle">Single document output</text>
+<polyline class="dg-line" points="566,30 566,22 686,22 686,74 678,74" fill="none"/>
+<polyline class="dg-line" points="558,38 558,30 678,30 678,82 670,82" fill="none"/>
+<path class="dg-box" d="M550,38 H670 V90 Q640,74 610,90 Q580,106 550,90 Z"/>
+<text class="dg-small" x="615" y="120" text-anchor="middle">Multiple document output</text>
+<ellipse class="dg-box" cx="95" cy="190" rx="55" ry="12"/>
+<path class="dg-line" d="M40,190 V245 A55,12 0 0 0 150,245 V190" fill="none"/>
+<text class="dg-small" x="95" y="280" text-anchor="middle">Magnetic disk file</text>
+<circle class="dg-box" cx="275" cy="215" r="35"/>
+<line class="dg-line" x1="275" y1="250" x2="330" y2="250"/>
+<text class="dg-small" x="275" y="280" text-anchor="middle">Magnetic tape file</text>
+<path class="dg-box" d="M390,215 L420,185 H520 Q545,215 520,245 H420 Z"/>
+<text class="dg-small" x="460" y="280" text-anchor="middle">Display</text>
+</svg>
+<figcaption>System flowchart symbols. Flow lines (arrows) join them to show the order and direction.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Symbol</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Input/output (parallelogram)</td><td>Data going into or out of the system, for example data typed in or read from a form.</td></tr>
+<tr><td>Process (rectangle)</td><td>An operation done by the computer, for example validate, sort, calculate, update.</td></tr>
+<tr><td>Single document output</td><td>A single printed document, for example an error report or a receipt.</td></tr>
+<tr><td>Multiple document output</td><td>Many printed documents, for example payslips for every employee or invoices.</td></tr>
+<tr><td>Magnetic disk file</td><td>A file stored on disk (direct access), for example a master file that is read and updated.</td></tr>
+<tr><td>Magnetic tape file</td><td>A file stored on tape (serial access), for example a backup or archive, or a transaction file.</td></tr>
+<tr><td>Display</td><td>Output shown on a screen, for example a summary shown to the manager.</td></tr>
+</tbody></table></div>
+
+<h4>How a system flowchart is constructed</h4>
+<ol>
+<li>Identify the inputs to the system and where they come from (external elements).</li>
+<li>Identify the processes carried out, in the order they happen.</li>
+<li>Identify the files used (master and transaction files) and the storage they are on.</li>
+<li>Identify the outputs: printed documents, screen displays, updated files.</li>
+<li>Draw each one with the correct symbol, in sequence, usually from top to bottom or left to right (some flowcharts begin and end with a terminator).</li>
+<li>Join them with flow lines whose arrows show the route of the data and the sequence of events. A file that is read and then updated has arrows both ways.</li>
+</ol>
+<div class="derive" data-title="Draw a system flowchart for a weekly payroll">
+<div class="step"><p>Employees' timesheets are input and validated. Invalid timesheets are listed on an error report. Valid data is used to calculate pay, reading each employee's details from the employee master file on disk and updating the year-to-date totals in it. Payslips are printed for every employee. Draw the system flowchart.</p></div>
+<div class="step"><p>Inputs: timesheets (input/output symbol). Processes: validate, calculate pay (rectangles). Files: employee master file (magnetic disk, read and written). Outputs: error report (single document), payslips (multiple documents).</p></div>
+<div class="step"><p>Put them in order and join with arrows.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 270" role="img" aria-label="Payroll system flowchart: timesheets input to validate, errors to an error report, valid data to calculate pay which reads and updates the employee file on disk and outputs payslips">
+<defs><marker id="arr-16-3-d" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polygon class="dg-box" points="30,40 160,40 140,95 10,95"/>
+<text class="dg-text" x="85" y="72" text-anchor="middle">Timesheets</text>
+<line class="dg-line" x1="152" y1="67" x2="188" y2="67" marker-end="url(#arr-16-3-d)"/>
+<rect class="dg-box" x="190" y="40" width="130" height="55"/>
+<text class="dg-text" x="255" y="72" text-anchor="middle">Validate</text>
+<line class="dg-line" x1="320" y1="67" x2="368" y2="67" marker-end="url(#arr-16-3-d)"/>
+<rect class="dg-box" x="370" y="40" width="140" height="55"/>
+<text class="dg-text" x="440" y="72" text-anchor="middle">Calculate pay</text>
+<line class="dg-line" x1="510" y1="67" x2="553" y2="67" marker-end="url(#arr-16-3-d)"/>
+<polyline class="dg-line" points="571,40 571,32 691,32 691,76 683,76" fill="none"/>
+<polyline class="dg-line" points="563,48 563,40 683,40 683,84 675,84" fill="none"/>
+<path class="dg-box" d="M555,48 H675 V92 Q645,78 615,92 Q585,106 555,92 Z"/>
+<text class="dg-text" x="615" y="74" text-anchor="middle">Payslips</text>
+<line class="dg-line" x1="255" y1="95" x2="255" y2="168" marker-end="url(#arr-16-3-d)"/>
+<path class="dg-box" d="M190,170 H320 V217 Q287,202 255,217 Q222,232 190,217 Z"/>
+<text class="dg-text" x="255" y="197" text-anchor="middle">Error report</text>
+<ellipse class="dg-box" cx="440" cy="185" rx="60" ry="12"/>
+<path class="dg-line" d="M380,185 V240 A60,12 0 0 0 500,240 V185" fill="none"/>
+<text class="dg-text" x="440" y="222" text-anchor="middle">Employee file</text>
+<line class="dg-line" x1="425" y1="95" x2="425" y2="172" marker-end="url(#arr-16-3-d)"/>
+<line class="dg-line" x1="455" y1="173" x2="455" y2="97" marker-end="url(#arr-16-3-d)"/>
+</svg>
+<figcaption>The payroll system flowchart. The two arrows between "Calculate pay" and the disk show the file being read and then updated.</figcaption></figure>
+<p class="why">Check each symbol matches the medium: printed output is a document symbol, a stored file is a disk or tape, screen output is a display.</p></div>
+</div>
+<div class="callout ms"><p>"Describe how a system flowchart is constructed" (5 marks) credits: it is a diagram of the whole system; it shows inputs and outputs and the processes; standard symbols are used; arrows show the routes of data and control; it shows the sequence of events and steps; it shows relationships with external elements; start and end terminators. "State the use of the symbol" questions show the picture: know each one by sight.</p></div>
+
+<h3 class="sub-title">Data storage</h3>
+<p class="explanation">The design must say how and where data will be stored. The two main ways are databases and files.</p>
+<h4>Databases</h4>
+<p class="explanation">A <strong>database</strong> stores data in related tables. The designer decides the tables, the fields in each, the data type, length and validation rule of each field, the primary key and the foreign keys that link tables. This is recorded in a <strong>data dictionary</strong>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Field name</th><th>Data type</th><th>Length or format</th><th>Validation</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><code>MemberID</code></td><td>Text</td><td>5 characters, <code>M0000</code></td><td>Format check</td><td>Primary key</td></tr>
+<tr><td><code>Surname</code></td><td>Text</td><td>30</td><td>Presence check</td><td></td></tr>
+<tr><td><code>DateOfBirth</code></td><td>Date</td><td>dd/mm/yyyy</td><td>Range check (not in the future)</td><td></td></tr>
+<tr><td><code>MemberType</code></td><td>Text</td><td>6</td><td>Lookup: Junior, Adult, Senior</td><td></td></tr>
+<tr><td><code>EmailOffers</code></td><td>Boolean</td><td>Yes/No</td><td></td><td></td></tr>
+</tbody></table></div>
+<p class="explanation">Advantages: data is stored once, so there is less duplication and fewer inconsistencies; data can be searched and sorted with queries; several users can share it; access rights and backups are managed centrally.</p>
+
+<h4>Files (input and output)</h4>
+<p class="explanation">A <strong>file</strong> is a collection of related records stored together. The design states each file's structure (fields, record length), how it is organised (serial, sequential or direct access) and the storage medium.</p>
+<ul>
+<li>An <strong>input file</strong> holds data read into a process, for example a <strong>transaction file</strong> of the day's sales, or a file imported from another system (often a CSV text file).</li>
+<li>An <strong>output file</strong> is produced by a process, for example an updated <strong>master file</strong>, a file of invoices to be printed, or an export file sent to the bank.</li>
+<li>A <strong>master file</strong> holds the main, fairly permanent data (all customers, all products). A <strong>transaction file</strong> holds the changes since the last update. In a batch system, the transaction file is sorted and used to update the master file, producing a new master file.</li>
+</ul>
+
+<h3 class="sub-title">Input forms</h3>
+<p class="explanation">An <strong>input form</strong> (data entry form) is used to collect data, either on paper or on screen. The design aims to make data entry quick, easy and accurate.</p>
+
+<h4>Features and elements of forms</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Element</th><th>What it is</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td>Title</td><td>Says what the form is for.</td><td>Every form.</td></tr>
+<tr><td>Labels and instructions</td><td>Text beside each field saying what to enter; short instructions at the top.</td><td>Every field.</td></tr>
+<tr><td>Text box</td><td>A box to type into, sized to fit the data expected.</td><td>Names, addresses, free text. Make a title box longer than an ID box.</td></tr>
+<tr><td>Drop-down list (combo box)</td><td>A list of options to choose from.</td><td>A fixed set of values, such as a department or a day; dates (or a calendar picker).</td></tr>
+<tr><td>Radio buttons (option buttons)</td><td>A small set of options where only one can be chosen.</td><td>Yes or no; a membership type; borrowed Y/N.</td></tr>
+<tr><td>Check box</td><td>A box that is ticked or not; several can be ticked.</td><td>Agree to terms; choose any extras.</td></tr>
+<tr><td>Buttons</td><td>Submit or save, clear, cancel, and navigation (next record, previous, first, last).</td><td>A form must have a submit or save button to send the data to the database.</td></tr>
+<tr><td>Help</td><td>A help button, tooltips or context help that explain a field.</td><td>Fields that may be misunderstood.</td></tr>
+<tr><td>Character boxes</td><td>One box per character on a paper form.</td><td>Paper forms for codes and dates, so letters are clearly written.</td></tr>
+</tbody></table></div>
+<figure class="diagram">
+<svg viewBox="0 0 720 370" role="img" aria-label="An on-screen input form for a new library member with title, help button, text boxes, date drop-downs, radio buttons, a check box, an error message and Save, Clear and Cancel buttons">
+<rect class="dg-box" x="110" y="10" width="500" height="350"/>
+<rect class="dg-fill" x="110" y="10" width="500" height="40"/>
+<text class="dg-text dg-bold" x="360" y="36" text-anchor="middle">New library member</text>
+<circle class="dg-box" cx="585" cy="30" r="11"/>
+<text class="dg-text dg-bold" x="585" y="35" text-anchor="middle">?</text>
+<text class="dg-text" x="130" y="81" text-anchor="start">Member ID</text>
+<rect class="dg-fill" x="300" y="62" width="110" height="28"/>
+<text class="dg-small" x="310" y="81" text-anchor="start">M0042</text>
+<text class="dg-small" x="420" y="81" text-anchor="start">(automatic)</text>
+<text class="dg-text" x="130" y="121" text-anchor="start">Surname *</text>
+<rect class="dg-box" x="300" y="102" width="280" height="28"/>
+<text class="dg-text" x="130" y="161" text-anchor="start">Date of birth</text>
+<rect class="dg-box" x="300" y="142" width="50" height="28"/>
+<text class="dg-small" x="308" y="161" text-anchor="start">12</text>
+<polygon class="dg-fill" points="334,152 344,152 339,159"/>
+<rect class="dg-box" x="360" y="142" width="90" height="28"/>
+<text class="dg-small" x="368" y="161" text-anchor="start">March</text>
+<polygon class="dg-fill" points="434,152 444,152 439,159"/>
+<rect class="dg-box" x="460" y="142" width="70" height="28"/>
+<text class="dg-small" x="468" y="161" text-anchor="start">2008</text>
+<polygon class="dg-fill" points="514,152 524,152 519,159"/>
+<text class="dg-text" x="130" y="201" text-anchor="start">Membership</text>
+<circle class="dg-box" cx="310" cy="196" r="7"/>
+<circle class="dg-fill" cx="310" cy="196" r="3"/>
+<text class="dg-small" x="322" y="201" text-anchor="start">Junior</text>
+<circle class="dg-box" cx="400" cy="196" r="7"/>
+<text class="dg-small" x="412" y="201" text-anchor="start">Adult</text>
+<circle class="dg-box" cx="490" cy="196" r="7"/>
+<text class="dg-small" x="502" y="201" text-anchor="start">Senior</text>
+<text class="dg-text" x="130" y="241" text-anchor="start">Email offers</text>
+<rect class="dg-box" x="300" y="228" width="16" height="16"/>
+<text class="dg-small" x="324" y="241" text-anchor="start">Yes, send me emails</text>
+<text class="dg-small" x="300" y="275" text-anchor="start">* Surname must be filled in</text>
+<rect class="dg-box" x="300" y="295" width="80" height="32"/>
+<text class="dg-text" x="340" y="316" text-anchor="middle">Save</text>
+<rect class="dg-box" x="395" y="295" width="80" height="32"/>
+<text class="dg-text" x="435" y="316" text-anchor="middle">Clear</text>
+<rect class="dg-box" x="490" y="295" width="80" height="32"/>
+<text class="dg-text" x="530" y="316" text-anchor="middle">Cancel</text>
+</svg>
+<figcaption>A well-designed input screen: a title, a help button, labels lined up on the left, text boxes sized to the data, drop-downs for the date, radio buttons for one choice, a check box, a clear error message and action buttons.</figcaption></figure>
+
+<h4>Appropriate use of forms for data collection</h4>
+<ul>
+<li>Use an <strong>on-screen form</strong> when data is typed straight into the system (by staff or by customers online): it can validate data at once and saves it directly, so there is no copying.</li>
+<li>Use a <strong>paper form</strong> when people have no computer to hand, when a signature is needed, or when data will be scanned (OMR or OCR) or typed in later.</li>
+<li>A form should only ask for the data that is needed, never ask for the same data twice, and follow the order of the source document or the natural order (name, then address).</li>
+<li>Use selection controls (drop-downs, radio buttons, check boxes, calendars) wherever the answers are known in advance. They need only mouse clicks, are faster, and stop typing and spelling errors.</li>
+</ul>
+
+<h4>Validation and checking of data collected by forms</h4>
+<p class="explanation"><strong>Validation</strong> is an automatic check by the computer that data is reasonable and follows the rules. It cannot prove the data is correct, only that it is sensible. <strong>Verification</strong> checks that data has been copied or entered accurately.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>What it does</th><th>Example on the form</th></tr></thead>
+<tbody>
+<tr><td>Presence check</td><td>A required field is not left blank.</td><td>Surname must be filled in.</td></tr>
+<tr><td>Range check</td><td>A number or date is between limits.</td><td>Tickets from 1 to 10; date of birth not in the future.</td></tr>
+<tr><td>Type check</td><td>Data is the right data type.</td><td>Quantity must be a whole number.</td></tr>
+<tr><td>Length check</td><td>Number of characters is within limits.</td><td>Phone number 11 digits.</td></tr>
+<tr><td>Format (picture) check</td><td>Data matches a pattern.</td><td>Member ID is a letter M then four digits.</td></tr>
+<tr><td>Lookup (list) check</td><td>Data is one of a list of allowed values.</td><td>Membership is Junior, Adult or Senior.</td></tr>
+<tr><td>Check digit</td><td>A digit calculated from the others detects errors in a code.</td><td>ISBN or barcode numbers.</td></tr>
+<tr><td>Consistency (cross-field) check</td><td>Two fields agree with each other.</td><td>A Junior member's date of birth gives an age under 16.</td></tr>
+<tr><td>Double entry (verification)</td><td>Data is typed twice and the two are compared.</td><td>Email address and password entered twice.</td></tr>
+<tr><td>Visual check (verification)</td><td>The user reads the data on screen against the source before saving.</td><td>A "confirm your details" screen.</td></tr>
+</tbody></table></div>
+<p class="explanation">On-screen forms validate as data is typed or when the user presses Submit, and give a clear error message next to the field that says what is wrong and how to correct it.</p>
+
+<h4>Input screen layouts</h4>
+<p class="explanation">Besides the controls, a well-designed data collection screen has these characteristics:</p>
+<ul>
+<li>Brief and simple: only the fields needed, with plenty of white space and no clutter.</li>
+<li>Simple wording, no jargon; clear labels placed consistently (for example always to the left of the box).</li>
+<li>A consistent format, colours, fonts and position of buttons on every screen of the system (compatible with the other screens).</li>
+<li>Fields in a logical order, the same order as the source document; the cursor moves in that order with the Tab key.</li>
+<li>A readable font and size; important or required fields highlighted (for example with *).</li>
+<li>Instructions and context-sensitive help; shortcuts and default values to reduce keystrokes.</li>
+<li>Immediate feedback: clear error messages, a progress indicator on long forms, and the ability to go back and correct mistakes.</li>
+</ul>
+<div class="callout ms"><p>"Explain how a well-designed input form helps prevent mistakes" (8 marks) credits: simple and easy to use; attention kept on one area; clear navigation; enough space for the data; instructions and interactive help; minimal keystrokes; validation; controls such as drop-downs and radio buttons; immediate feedback; important fields highlighted; white space. In "design a form for these six fields" questions, the marks are for: all fields present, text boxes sensibly sized, a drop-down or calendar for the date, radio buttons for a Y/N field, navigation buttons, help, a title and good spacing.</p></div>
+
+<h3 class="sub-title">Output reports</h3>
+<p class="explanation">An <strong>output report</strong> presents information from the system to the user. The designer plans what will be shown, in what order, and how it is laid out. The layout depends on whether the report is viewed on a screen or printed.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Output screen layouts</th><th>Printed copy layouts</th></tr></thead>
+<tbody>
+<tr><td>Title of the report and the date it was produced.</td><td>Report header on the first page: title, organisation name or logo, date.</td></tr>
+<tr><td>Fits the screen size; can scroll for long lists, or show one record at a time with navigation buttons.</td><td>Fits a fixed paper size (A4) and orientation (portrait or landscape); margins set; page breaks planned.</td></tr>
+<tr><td>Can be interactive: sort or filter, click to drill down into detail, links to other screens.</td><td>Not interactive: everything needed must be on the page.</td></tr>
+<tr><td>Colour can highlight items (for example overdue items in red); charts and graphs.</td><td>May be printed in black and white, so use bold, shading or symbols, not only colour.</td></tr>
+<tr><td>Column headings stay visible while scrolling.</td><td>Page header with column headings repeated on every page; page footer with page numbers ("Page 2 of 5").</td></tr>
+<tr><td>Totals and summaries at the bottom or in a summary panel.</td><td>Group headers and footers with subtotals, and a report footer with grand totals.</td></tr>
+</tbody></table></div>
+<p class="explanation">In both cases: show only the fields the user needs, in a sensible order (for example sorted by date or grouped by department), with clear headings, aligned columns (numbers right-aligned, with the same number of decimal places) and units or currency shown.</p>
+<div class="callout example"><p>A printed monthly sales report for a shop: header with the shop name and month; sales grouped by department, each group with a header and a subtotal; columns Date, Item, Quantity, Price, Total; grand total in the report footer; page numbers in the footer. The on-screen version shows the same data with a filter by department and a chart of daily sales.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which best describes the Internet of Things?</p><div class="mcq-options"><button data-why="That is just the World Wide Web.">A collection of web pages linked together</button><button data-why="That is cloud storage only.">A service that stores files online</button><button data-correct>A network of connected devices that sense and share data and can act on it</button><button data-why="That describes software that learns, not a network of devices.">Software that learns from labelled data</button></div><p class="mcq-why">IoT devices are interconnected, share data and can act autonomously or be remotely controlled.</p></div>
-<div class="mcq"><p class="mcq-q">What is the job of an embedded system in an IoT device?</p><div class="mcq-options"><button data-why="That is the role of storage.">Keep all data for years</button><button data-why="That is the role of the network.">Carry data between sites</button><button data-why="That is a sensor's role.">Measure the temperature</button><button data-correct>Run a dedicated small computer inside the device that processes data and controls it</button></div><p class="mcq-why">An embedded system is a small computer built into a device for one dedicated task.</p></div>
-<div class="mcq"><p class="mcq-q">Which is an IoT security issue?</p><div class="mcq-options"><button data-why="Regular updates are a protection, not an issue.">Regular software updates</button><button data-why="Complex passwords improve security.">Complex passwords</button><button data-correct>Default passwords never changed by the owner</button><button data-why="Cabling reduces exposure.">Using cabled connections</button></div><p class="mcq-why">Default passwords let attackers in and may reach the home network and other devices.</p></div>
-<div class="mcq"><p class="mcq-q">In a high-level IoT design, which arrow should a motion sensor to hub link have?</p><div class="mcq-options"><button data-why="A sensor only sends data; it does not need to receive any.">Two-way</button><button data-why="That is the wrong way; the sensor sends to the hub.">From the hub to the sensor</button><button data-correct>One-way, from the sensor to the hub</button><button data-why="Every link needs an arrow showing direction.">No arrow</button></div><p class="mcq-why">The sensor sends readings to the hub, so the arrow is one-way.</p></div>
-<div class="mcq"><p class="mcq-q">Which is an impact of IoT on data?</p><div class="mcq-options"><button data-why="IoT produces more data, not less.">There is much less data to store.</button><button data-correct>Large amounts of data, some personal, must be stored, analysed and protected.</button><button data-why="The data still needs protecting.">Data no longer needs protecting.</button><button data-why="The data is collected as devices run.">Data is only created once a year.</button></div><p class="mcq-why">IoT creates large, continuous, often personal data.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about a level 0 (context) DFD is correct?</p><div class="mcq-options"><button data-why="Data stores are added at level 1.">It shows all the data stores</button><button data-correct>It shows the whole system as one process with the external entities around it</button><button data-why="Splitting the system into many processes is level 1.">It shows each main process separately</button><button data-why="DFDs do not show decisions; flowcharts do.">It shows the decisions in the system</button></div><p class="mcq-why">Level 0 is an overview: one process, the entities and the flows, no data stores.</p></div>
+<div class="mcq"><p class="mcq-q">In a system flowchart, which symbol shows payslips printed for every employee?</p><div class="mcq-options"><button data-why="A single document is one printed document, such as an error report.">Single document</button><button data-why="A display is output on a screen.">Display</button><button data-why="A magnetic disk is a stored file.">Magnetic disk file</button><button data-correct>Multiple document output</button></div><p class="mcq-why">Many printed documents use the multiple document symbol.</p></div>
+<div class="mcq"><p class="mcq-q">Which data flow breaks the rules of a DFD?</p><div class="mcq-options"><button data-why="Entities send data to processes; this is allowed.">Customer to "Check order" process</button><button data-why="A process can write to a data store.">"Record booking" process to Bookings store</button><button data-correct>Customer directly to the Orders data store</button><button data-why="A process can send data to an entity.">"Send invoice" process to Customer</button></div><p class="mcq-why">Every data flow must start or end at a process. Data cannot go straight from an entity into a store.</p></div>
+<div class="mcq"><p class="mcq-q">On an input form, a field asks whether a book is borrowed: Yes or No. Which control is best?</p><div class="mcq-options"><button data-why="Typing allows spelling errors and different answers such as Y, yes or true.">A text box</button><button data-correct>Radio buttons</button><button data-why="A drop-down works, but radio buttons show both options at once with one click.">A drop-down list with 20 options</button><button data-why="A calendar is for dates.">A calendar picker</button></div><p class="mcq-why">Radio buttons suit a small set of options where exactly one is chosen, and need only a click.</p></div>
+<div class="mcq"><p class="mcq-q">Which feature belongs on a printed report but is not needed on a screen report?</p><div class="mcq-options"><button data-why="Both kinds of report should have a title.">A report title</button><button data-why="Both should have clear column headings.">Column headings</button><button data-correct>Page numbers in a page footer</button><button data-why="Totals are useful on both.">Totals</button></div><p class="mcq-why">A printed report is split into pages, so page numbers and repeated headings help the reader.</p></div>
 
-<!-- coverage: "16.3.1 concept of the IoT" -> The concept of the IoT (h3) -->
-<!-- coverage: "16.3.2 impact on individuals, organisations and data" -> Impact on individuals; Impact on organisations; Impact on data (h3) -->
-<!-- coverage: "a. sensors; b. networks; c. embedded systems; d. storage" -> The underlying infrastructure (table) -->
-<!-- coverage: "16.3.4 security issues related to the IoT" -> Security issues (h3) -->
-<!-- coverage: "16.3.5 produce high-level designs for IoT systems" -> High-level designs (h3, diagram) -->
+<!-- coverage: "system processing and flow of data through a system" -> Data flow diagrams (h3); System flowcharts (h3) -->
+<!-- coverage: "DFD level 0 (context-level), level 1 and level 2 diagrams" -> Levels of DFD (h4) table; level 0 worked example; level 1 diagram; level 2 paragraph; ms callout -->
+<!-- coverage: "construct a system flowchart using correct symbols" -> System flowcharts (h3): symbols SVG and table; How a system flowchart is constructed (h4); payroll worked example -->
+<!-- coverage: "construct a DFD using correct symbols" -> DFD symbols (h4) SVG and table; Rules for drawing a DFD (h4); level 0 and level 1 worked examples -->
+<!-- coverage: "data storage: databases" -> Databases (h4) with data dictionary -->
+<!-- coverage: "data storage: files (input and output)" -> Files (input and output) (h4): input, output, master, transaction files -->
+<!-- coverage: "input forms: features and elements of forms" -> Features and elements of forms (h4) table and SVG form -->
+<!-- coverage: "input forms: appropriate use of forms for data collection" -> Appropriate use of forms for data collection (h4) -->
+<!-- coverage: "input forms: validation and checking of data collected by forms" -> Validation and checking of data collected by forms (h4) table -->
+<!-- coverage: "input forms: input screen layouts" -> Input screen layouts (h4), SVG form, ms callout -->
+<!-- coverage: "output reports: output screen layouts" -> Output reports (h3) table left column -->
+<!-- coverage: "output reports: printed copy layouts" -> Output reports (h3) table right column, example -->

@@ -1,88 +1,403 @@
-<h2 class="section-title" id="sp-4-1"><span class="spec-badge"><small>Spec</small>4.1</span>Systems design</h2>
+<h2 class="section-title" id="sp-4-1"><span class="spec-badge"><small>Spec</small>4.1</span>Algorithms</h2>
 
-<div class="callout spec"><ul>
-<li>Know the four parts of an IT system: hardware, software, processes and people.</li>
-<li>Break a system down into smaller sub-systems and components.</li>
-<li>Design a system from components and sub-systems to meet given requirements, using the Appendix 7 symbols.</li>
-<li>Explain "fitness for purpose" and how it is used to evaluate a system.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: write and edit a given algorithm that makes decisions, using conditional branching (IF and CASE), loops, nested loops and procedures (subroutines); and write your own algorithm in pseudocode to solve a given problem, using INPUT/READ, WRITE/PRINT, FOR...NEXT, FOR...NEXT...STEP, IF...ELSE...ENDIF, WHILE...ENDWHILE, REPEAT...UNTIL, CASE...ENDCASE, the comparison operators &gt;, &lt; and =, and the arithmetic operators +, -, * and /.</p></div>
 
 <ul class="key-concepts">
-<li>An IT system has four parts: hardware, software, processes and people.</li>
-<li>Decomposition means splitting a large system into smaller sub-systems, then into components.</li>
-<li>A design must meet the requirements the client has agreed.</li>
-<li>Fitness for purpose means the system does what it was designed to do, measured against agreed criteria.</li>
-<li>Fitness is checked by tests agreed beforehand, not by opinion alone.</li>
+<li>An <strong>algorithm</strong> is a set of precise steps that solves a problem. <strong>Pseudocode</strong> writes it in structured English using keywords such as INPUT, IF and WHILE.</li>
+<li>Every structure is closed: IF with ENDIF, CASE with ENDCASE, WHILE with ENDWHILE, REPEAT with UNTIL, FOR with NEXT, PROCEDURE with ENDPROCEDURE. Indent the lines inside it.</li>
+<li>Use FOR when you know how many times to repeat; WHILE when the loop may run zero times; REPEAT when it must run at least once.</li>
+<li>A counting loop needs three things: set the counter to 0 before the loop, add 1 inside the loop, and test it in the loop condition.</li>
+<li>Text to print goes in quotation marks; a variable name does not. <code>PRINT "Total"</code> prints the word, <code>PRINT Total</code> prints the value.</li>
 </ul>
 
-<h3 class="sub-title">The concept of an IT system</h3>
-<p class="explanation">An <strong>IT system</strong> is a set of parts that work together to collect, store, process and output data for a purpose. Examples are stock control, booking, asset management and logistics systems. It has four parts.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Part</th><th>Meaning</th><th>Example (a cinema booking system)</th></tr></thead>
-<tbody>
-<tr><td><strong>Hardware</strong></td><td>The physical devices: input, processing, output, storage and network equipment.</td><td>Touch screen, server, ticket printer, card reader</td></tr>
-<tr><td><strong>Software</strong></td><td>The programs that tell the hardware what to do.</td><td>Booking application, database, operating system</td></tr>
-<tr><td><strong>Processes</strong></td><td>The steps and rules that turn input data into output. They may be done by software or by people.</td><td>Check seat is free, take payment, issue ticket</td></tr>
-<tr><td><strong>People</strong></td><td>The users, operators and managers who use the system and run it.</td><td>Customers, box office staff, manager</td></tr>
-</tbody></table></div>
-<div class="callout ms"><p>A past question asked for two of the four elements "other than people". Marks were for two of hardware, software and processes. The word "processors" was not accepted.</p></div>
-
-<h3 class="sub-title">Decomposing a system</h3>
-<p class="explanation"><strong>Decomposition</strong> means breaking a large system into smaller <strong>sub-systems</strong>, and each sub-system into <strong>components</strong>. Each small part is easier to design, build, test and replace. Different people can work on different parts at the same time.</p>
-<figure class="diagram">
-<svg viewBox="0 0 720 280" role="img" aria-label="A booking system split into three sub-systems, each split into components">
-<defs><marker id="arr-4-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="dg-accent" x="260" y="15" width="200" height="45" rx="6"/>
-<text class="dg-bold" x="360" y="43" text-anchor="middle">Booking system</text>
-<line class="dg-line" x1="360" y1="60" x2="360" y2="85"/>
-<line class="dg-line" x1="120" y1="85" x2="600" y2="85"/>
-<line class="dg-line" x1="120" y1="85" x2="120" y2="105" marker-end="url(#arr-4-1-a)"/>
-<line class="dg-line" x1="360" y1="85" x2="360" y2="105" marker-end="url(#arr-4-1-a)"/>
-<line class="dg-line" x1="600" y1="85" x2="600" y2="105" marker-end="url(#arr-4-1-a)"/>
-<rect class="dg-fill" x="40" y="105" width="160" height="45" rx="6"/>
-<text class="dg-text" x="120" y="133" text-anchor="middle">Customer records</text>
-<rect class="dg-fill" x="280" y="105" width="160" height="45" rx="6"/>
-<text class="dg-text" x="360" y="133" text-anchor="middle">Seat booking</text>
-<rect class="dg-fill" x="520" y="105" width="160" height="45" rx="6"/>
-<text class="dg-text" x="600" y="133" text-anchor="middle">Payment</text>
-<line class="dg-line" x1="360" y1="150" x2="360" y2="175" marker-end="url(#arr-4-1-a)"/>
-<rect class="dg-box" x="230" y="175" width="120" height="40" rx="4"/>
-<text class="dg-small" x="290" y="199" text-anchor="middle">Seat map screen</text>
-<rect class="dg-box" x="370" y="175" width="120" height="40" rx="4"/>
-<text class="dg-small" x="430" y="199" text-anchor="middle">Availability check</text>
-<text class="dg-small" x="360" y="250" text-anchor="middle">Sub-systems on the middle row, components below</text>
-</svg>
-<figcaption>Decomposition: a system, its sub-systems, and the components of one sub-system.</figcaption></figure>
-
-<h3 class="sub-title">Designing a system from components</h3>
-<p class="explanation">To <strong>design</strong> a system you start from the <strong>requirements</strong>: what the client needs it to do. Then you:</p>
-<ol>
-<li>List the requirements (inputs, processing, outputs, users, limits such as cost).</li>
-<li>Decompose the system into sub-systems and components.</li>
-<li>Choose hardware and software for each component.</li>
-<li>Define the processes and who carries them out.</li>
-<li>Show how data moves, using dataflow diagrams (4.2), and the logic of each process, using flowcharts (4.3). The symbols are given in Appendix 7.</li>
-<li>Check that every requirement is covered.</li>
-</ol>
-<div class="callout example"><p>A pool owner needs water level control. Requirements: read three sensors, switch a pump on and off, send a text message. Components: sensors (hardware), control program (software), the rule "if sensor L is dry, pump on" (process), the owner (person).</p></div>
-<div class="callout ms"><p>A past question showed a drawing of a proposed keyboard and asked for one layout improvement for 1 mark. Credited examples included function keys in numeric order, Esc top-left, arrow keys at the bottom right, and Insert, Home and Page keys on the right. Read the given design carefully and compare it with the standard layout.</p></div>
-
-<h3 class="sub-title">Fitness for purpose</h3>
-<p class="explanation"><strong>Fitness for purpose</strong> means how well a system does the job it was built for. It is judged by comparing the finished system with the requirements and criteria agreed with the client during analysis and design.</p>
+<h3 class="sub-title">Algorithms and pseudocode</h3>
+<p class="explanation">An <strong>algorithm</strong> is a sequence of steps that solves a problem in a finite number of steps. A computer follows the steps exactly, so they must be in the right order and must not be ambiguous. <strong>Pseudocode</strong> is a way of writing an algorithm that looks like a program but is not in any real programming language. It is easy for a person to read and easy to turn into code later.</p>
+<p class="explanation">Every algorithm is built from three kinds of step:</p>
 <ul>
-<li>Measures: meets the agreed criteria; passes the tests agreed beforehand (a test plan, usability, accessibility, security).</li>
-<li>Method: compare the delivered system's performance with each measurable criterion.</li>
+<li><strong>Sequence</strong>: steps carried out one after another, in order.</li>
+<li><strong>Selection</strong> (conditional branching): a decision chooses which steps to carry out (IF, CASE).</li>
+<li><strong>Iteration</strong> (looping): steps are repeated (FOR, WHILE, REPEAT).</li>
 </ul>
-<div class="callout ms"><p>For "explain how fitness for purpose is evaluated" (3 marks) the credited chain is: a set of requirements or measurable criteria is agreed with the client, then the delivered system's performance is compared against them. "Users like it" on its own is not enough.</p></div>
-<div class="callout warn"><p>Do not say a system is fit for purpose because it is fast, cheap or new. It is fit only if it meets the stated requirements.</p></div>
+
+<h4>Variables and assignment</h4>
+<p class="explanation">A <strong>variable</strong> is a named store for a value that can change while the algorithm runs, such as <code>Total</code> or <code>Count</code>. Choose meaningful names. <strong>Assignment</strong> puts a value into a variable. The arrow <code>←</code> is used: <code>Total ← 0</code> means "Total becomes 0". Some past papers and mark schemes write <code>Total = 0</code> for assignment; either is understood, but be consistent in one answer.</p>
+<p class="explanation"><strong>Initialising</strong> means giving a variable its starting value before it is used, for example <code>Count ← 0</code> and <code>Total ← 0</code> before a loop. A total that is not set to 0 first could start with any value.</p>
+<pre class="code" data-lang="pseudocode"><code>Total ← 0                // initialise
+Total ← Total + Price    // take the old value of Total, add Price, store the result in Total
+Count ← Count + 1        // increment a counter</code></pre>
+
+<h4>Layout rules the mark scheme looks for</h4>
+<ul>
+<li>Keywords in capitals: INPUT, PRINT, IF, THEN, ELSE, ENDIF, WHILE, ENDWHILE, and so on.</li>
+<li>Lines inside a structure are indented (moved in) by the same amount, so you can see where each structure begins and ends. Indentation is often worth a mark.</li>
+<li>Every structure is closed, and closed in the right place. A missing ENDIF is one of the most common errors in "find the errors" questions.</li>
+<li>Comments start with <code>//</code> and are ignored by the computer. They explain the code to a reader.</li>
+</ul>
+
+<h3 class="sub-title">Input and output: INPUT, READ, WRITE, PRINT</h3>
+<p class="explanation"><strong>INPUT</strong> (or <strong>READ</strong>) takes a value from the user, a sensor or a file and stores it in a variable. <strong>PRINT</strong> (or <strong>WRITE</strong>, or OUTPUT) displays a value or a message. READ is often used when the data comes from a file rather than a keyboard.</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT Hours, Rate              // two values into two variables
+Wage ← Hours * Rate
+PRINT "The wage is ", Wage     // text in quotes, then the value of Wage
+WRITE Wage                     // WRITE does the same job as PRINT</code></pre>
+<p class="explanation">Text that must appear exactly as written is a <strong>string</strong> and goes inside quotation marks. Separate the parts of an output with commas. If you put a variable name inside quotes, the name is printed, not its value.</p>
+<div class="callout warn"><p><code>PRINT "Y"</code> outputs the letter Y. <code>PRINT Y</code> outputs whatever number is stored in Y. In a "find the errors" question, a variable inside quotes, or a word such as <code>B</code> without quotes when it should be printed as text, is a standard error to spot.</p></div>
+<div class="callout tip"><p>Input before you process. A mark is often given for putting the INPUT line first (or first inside the loop), because the algorithm cannot test or calculate with a value it has not yet read.</p></div>
+
+<h3 class="sub-title">Operators</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>+</code></td><td>Add</td><td><code>Total ← Total + Mark</code></td></tr>
+<tr><td><code>-</code></td><td>Subtract</td><td><code>Net ← Gross - Tax</code></td></tr>
+<tr><td><code>*</code></td><td>Multiply</td><td><code>Wage ← Hours * Rate</code></td></tr>
+<tr><td><code>/</code></td><td>Divide</td><td><code>Average ← Total / Count</code></td></tr>
+<tr><td><code>&gt;</code></td><td>Greater than</td><td><code>IF Mark &gt; 50 THEN</code></td></tr>
+<tr><td><code>&lt;</code></td><td>Less than</td><td><code>IF Temperature &lt; Preset THEN</code></td></tr>
+<tr><td><code>=</code></td><td>Equal to</td><td><code>UNTIL Count = 20</code></td></tr>
+</tbody></table></div>
+<p class="explanation">The comparison operators can be combined: <code>&gt;=</code> means "greater than or equal to", <code>&lt;=</code> means "less than or equal to", and <code>&lt;&gt;</code> means "not equal to". A comparison gives TRUE or FALSE. Two comparisons can be joined with AND (both must be true) or OR (at least one must be true).</p>
+<div class="callout warn"><p>Each side of AND or OR must be a full comparison. <code>WHILE X &gt; 0 AND &lt;= Y</code> is wrong: write <code>WHILE X &gt; 0 AND X &lt;= Y</code>. Also check the boundary: "less than 100" is <code>&lt; 100</code>, but "100 or less" is <code>&lt;= 100</code>. Using <code>&gt;</code> where the question says "70 or more" means a mark of exactly 70 gets the wrong grade.</p></div>
+<p class="explanation">To use a percentage in a calculation, multiply by it as a decimal or write it with %: 35% of Wages is <code>Wages * 0.35</code> (mark schemes also accept <code>Wages * 35%</code> or <code>Wages * 35 / 100</code>).</p>
+
+<h3 class="sub-title">Conditional branching: IF...ELSE...ENDIF</h3>
+<p class="explanation"><strong>Conditional branching</strong> means the algorithm takes one path or another depending on a condition. This is how an algorithm makes a decision.</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT Mark
+IF Mark &gt;= 50 THEN
+    PRINT "Pass"
+ELSE
+    PRINT "Fail"
+ENDIF</code></pre>
+<ul>
+<li>The lines after THEN run only if the condition is true.</li>
+<li>The lines after ELSE run only if it is false. ELSE is optional: leave it out if nothing happens when the condition is false.</li>
+<li>ENDIF marks the end. Lines after ENDIF run either way.</li>
+</ul>
+
+<h4>Nested IF</h4>
+<p class="explanation">A <strong>nested IF</strong> is an IF inside another IF. Use it when there are more than two outcomes, such as grade bands. Test the highest band first, so each ELSE only handles marks below the band above it. Each IF needs its own ENDIF.</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT Mark
+IF Mark &gt;= 80 THEN
+    PRINT "Distinction"
+ELSE
+    IF Mark &gt;= 65 THEN
+        PRINT "Merit"
+    ELSE
+        IF Mark &gt;= 50 THEN
+            PRINT "Pass"
+        ELSE
+            PRINT "Fail"
+        ENDIF
+    ENDIF
+ENDIF</code></pre>
+<div class="callout warn"><p>Check that the bands have no gaps and no overlaps. If one line tests <code>Mark &gt; 60</code> for a B and the next tests <code>Mark &gt;= 50</code> and <code>Mark &lt;= 50</code> for a C, a mark of 55 gets no grade at all. A gap like this was one of the credited errors in a past "find the errors" question.</p></div>
+
+<h4>Nested IF in a control algorithm</h4>
+<p class="explanation">Control algorithms (see 3.2) use a nested IF so that a device is only switched when it needs to change. The inner IF checks the current state of the device first.</p>
+<pre class="code" data-lang="pseudocode"><code>REPEAT
+    INPUT Temperature
+    IF Temperature &lt; Preset THEN
+        IF Pump off THEN
+            switch Pump on
+        ENDIF
+    ELSE
+        IF Pump on THEN
+            switch Pump off
+        ENDIF
+    ENDIF
+UNTIL system switched off</code></pre>
+<div class="callout ms"><p>For "complete the algorithm so the pump is not switched on when it is already on, or off when it is already off", there is one mark per correct statement in the correct position: the inner IF that checks the pump is off and switches it on, the ELSE, the inner IF that checks it is on and switches it off, each ENDIF, and UNTIL system switched off.</p></div>
+
+<h3 class="sub-title">Conditional branching: CASE...ENDCASE</h3>
+<p class="explanation"><strong>CASE</strong> chooses one of several branches using the value of a single variable. It is neater than a long chain of nested IFs when every branch tests the same variable. <strong>OTHERWISE</strong> catches every value not listed (for example invalid input). ENDCASE closes the structure.</p>
+<pre class="code" data-lang="pseudocode"><code>Count ← 0
+REPEAT
+    INPUT JobCode, Hours
+    CASE JobCode OF
+        "L" : Rate ← 18
+        "O" : Rate ← 22
+        "M" : Rate ← 30
+        OTHERWISE PRINT "Invalid job code"
+    ENDCASE
+    Wage ← Hours * Rate
+    PRINT "Wage is ", Wage
+    Count ← Count + 1
+UNTIL Count = Number</code></pre>
+<p class="explanation">Notice that the wage is calculated and printed after ENDCASE, not repeated inside every branch. Only the part that differs (the rate) is inside the CASE.</p>
+<p class="explanation">A branch can also cover a range of values. Write the range as a condition using <code>&gt;=</code> and <code>&lt;=</code>:</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT Number
+CASE Number OF
+    &lt; 8              : Result ← Number / 4
+    &gt;= 8 AND &lt;= 12   : Result ← Number / 8
+    OTHERWISE          Result ← Number / 12
+ENDCASE
+PRINT Result</code></pre>
+<div class="callout ms"><p>CASE questions give marks for: INPUT before the CASE; CASE on the correct variable; each branch with the correct condition and calculation; OTHERWISE where invalid values must be handled; ENDCASE; the OUTPUT (outside the CASE when it is the same for every branch); correct indentation.</p></div>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Nested IF</th><th>CASE</th></tr></thead>
+<tbody>
+<tr><td>Best when</td><td>Conditions test different variables, or are complex</td><td>Many branches all test the same variable</td></tr>
+<tr><td>Readability</td><td>Deep indentation with many ENDIFs</td><td>Flat list, easy to read and extend</td></tr>
+<tr><td>Catch-all</td><td>The last ELSE</td><td>OTHERWISE</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Looping</h3>
+<p class="explanation"><strong>Looping</strong> (iteration) repeats a group of steps. Each pass through the loop is one <strong>iteration</strong>. There are three loops to know.</p>
+
+<h4>FOR...NEXT: a count-controlled loop</h4>
+<p class="explanation">Use FOR when you know in advance how many times to repeat. The loop variable is set, increased by 1 after each pass by NEXT, and the loop stops after the end value.</p>
+<pre class="code" data-lang="pseudocode"><code>Total ← 0
+FOR Count ← 1 TO 10
+    INPUT Number
+    Total ← Total + Number
+NEXT Count
+PRINT "Total is ", Total</code></pre>
+
+<h4>FOR...NEXT...STEP</h4>
+<p class="explanation"><strong>STEP</strong> changes how much the loop variable goes up (or down) each time. A negative step counts down.</p>
+<pre class="code" data-lang="pseudocode"><code>FOR Even ← 2 TO 20 STEP 2       // 2, 4, 6, ... 20
+    PRINT Even
+NEXT Even
+
+FOR Seconds ← 10 TO 1 STEP -1   // 10, 9, 8, ... 1
+    PRINT Seconds
+NEXT Seconds
+PRINT "Lift off"</code></pre>
+
+<h4>WHILE...ENDWHILE: a pre-condition loop</h4>
+<p class="explanation">The condition is tested <strong>before</strong> each pass. The loop repeats while the condition is true. If it is false at the start, the loop body never runs.</p>
+<pre class="code" data-lang="pseudocode"><code>Count ← 0
+Smallest ← 1000
+WHILE Count &lt; 6
+    INPUT Number
+    IF Number &lt; Smallest THEN
+        Smallest ← Number
+    ENDIF
+    Count ← Count + 1
+ENDWHILE
+PRINT Smallest</code></pre>
+
+<h4>REPEAT...UNTIL: a post-condition loop</h4>
+<p class="explanation">The condition is tested <strong>after</strong> each pass, so the body always runs at least once. The loop repeats until the condition becomes true.</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT HowMany                 // works for any size of data set
+Count ← 0
+Total ← 0
+REPEAT
+    INPUT Number
+    Total ← Total + Number
+    Count ← Count + 1
+UNTIL Count = HowMany
+Mean ← Total / Count
+PRINT "The mean is ", Mean</code></pre>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>FOR...NEXT</th><th>WHILE...ENDWHILE</th><th>REPEAT...UNTIL</th></tr></thead>
+<tbody>
+<tr><td>Type</td><td>Count-controlled</td><td>Condition-controlled, tested at the start</td><td>Condition-controlled, tested at the end</td></tr>
+<tr><td>Minimum number of passes</td><td>Set by the start and end values</td><td>0</td><td>1</td></tr>
+<tr><td>Repeats while...</td><td>the counter has not passed the end value</td><td>the condition is true</td><td>the condition is false (stops when true)</td></tr>
+<tr><td>Counter</td><td>Handled automatically</td><td>You initialise and increment it</td><td>You initialise and increment it</td></tr>
+<tr><td>Typical use</td><td>Input exactly 20 marks</td><td>Keep reading until a rogue value; a sensor loop "while system on"</td><td>Validation: ask again until the input is valid</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>In WHILE and REPEAT loops you must change the counter (or whatever the condition tests) inside the loop. If <code>Count ← Count + 1</code> is missing, the condition never changes and the loop never ends (an <strong>infinite loop</strong>). If the increment is placed after ENDWHILE or UNTIL, it only happens once.</p></div>
+<div class="callout tip"><p>For "input 20 values" both <code>WHILE Count &lt; 20</code> and <code>UNTIL Count = 20</code> work when Count starts at 0 and is increased after each input. Check by imagining the last pass: after the 20th input Count becomes 20, so the loop stops.</p></div>
+
+<h3 class="sub-title">Nested loops</h3>
+<p class="explanation">A <strong>nested loop</strong> is a loop inside another loop. For each single pass of the outer loop, the inner loop runs all the way through. If the outer loop runs 3 times and the inner loop 4 times, the inner body runs 3 &times; 4 = 12 times. Use nested loops for data in groups, such as several classes each with several students, or rows and columns.</p>
+<pre class="code" data-lang="pseudocode"><code>FOR Row ← 1 TO 3
+    FOR Col ← 1 TO 2
+        PRINT Row * Col
+    NEXT Col
+NEXT Row</code></pre>
+<div class="derive" data-title="Trace the nested loop">
+<div class="step"><p>What does the algorithm above output, and in what order?</p></div>
+<div class="step"><p>Row = 1: the inner loop runs Col = 1, then Col = 2. It prints 1 &times; 1 = 1, then 1 &times; 2 = 2.</p></div>
+<div class="step"><p>Row = 2: the inner loop starts again at Col = 1. It prints 2, then 4.</p></div>
+<div class="step"><p>Row = 3: it prints 3, then 6. The outer loop has finished.</p></div>
+<div class="step"><p>Output: 1, 2, 2, 4, 3, 6 (six values).</p><p class="why">The inner loop restarts from its first value on every pass of the outer loop. Inner NEXT comes before outer NEXT: the loops must not cross.</p></div>
+</div>
+<pre class="code" data-lang="pseudocode"><code>// 4 classes, each with 25 students: the average mark of each class
+FOR Class ← 1 TO 4
+    Total ← 0                       // reset for each class, inside the outer loop
+    FOR Student ← 1 TO 25
+        INPUT Mark
+        Total ← Total + Mark
+    NEXT Student
+    PRINT "Class ", Class, " average ", Total / 25
+NEXT Class</code></pre>
+<div class="callout warn"><p>Where you reset a total matters. Here <code>Total ← 0</code> is inside the outer loop so each class starts from zero. Put it before the outer loop and every class average after the first would be wrong.</p></div>
+
+<h3 class="sub-title">Procedures and subroutines</h3>
+<p class="explanation">A <strong>subroutine</strong> is a named block of steps that does one task and can be called from another part of the algorithm whenever it is needed. A <strong>procedure</strong> is a subroutine. It starts with PROCEDURE and its name, ends with ENDPROCEDURE, and is run with <strong>CALL</strong>. A <strong>parameter</strong> is a value passed into the procedure in brackets when it is called.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE AfterTax(WagesBeforeTax)
+    Tax ← WagesBeforeTax * 0.35
+    WagesAfterTax ← WagesBeforeTax - Tax
+ENDPROCEDURE</code></pre>
+<pre class="code" data-lang="pseudocode"><code>// Main algorithm
+INPUT NumberOfWorkers
+Count ← 0
+REPEAT
+    INPUT Hours, Rate
+    WagesBeforeTax ← Hours * Rate
+    CALL AfterTax(WagesBeforeTax)
+    PRINT "Wages after tax: ", WagesAfterTax
+    Count ← Count + 1
+UNTIL Count = NumberOfWorkers</code></pre>
+<p class="explanation">When CALL is reached, control jumps to the procedure, its steps run, and at ENDPROCEDURE control returns to the line after the CALL.</p>
+<ul>
+<li>The same code is written once but used many times, so the algorithm is shorter.</li>
+<li>Each subroutine can be written and tested separately, and by different people.</li>
+<li>A change (such as a new tax rate) is made in one place only.</li>
+<li>The main algorithm is easier to read because the detail is hidden inside named steps.</li>
+</ul>
+<div class="callout ms"><p>For "write a procedure to calculate wages after 35% tax" (4 marks): PROCEDURE with a name and the parameter; tax = wages &times; 35%; after-tax wages = wages minus tax; ENDPROCEDURE. In the main algorithm, marks go for the inputs first, the CALLs in the right order, the output, the counter increment inside the loop and <code>UNTIL Count = NumberOfWorkers</code> as the last line.</p></div>
+
+<h4>A procedure called inside a loop: largest and smallest</h4>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE Parallelogram(Base, Height)
+    Area ← Base * Height
+ENDPROCEDURE
+
+Count ← 0
+Smallest ← 1000          // larger than any expected value
+Largest ← 0              // smaller than any expected value
+WHILE Count &lt; 10
+    INPUT Base, Height
+    CALL Parallelogram(Base, Height)
+    IF Area &lt; Smallest THEN
+        Smallest ← Area
+    ENDIF
+    IF Area &gt; Largest THEN
+        Largest ← Area
+    ENDIF
+    Count ← Count + 1
+ENDWHILE
+PRINT "Smallest area ", Smallest
+PRINT "Largest area ", Largest</code></pre>
+<div class="callout tip"><p>To find a largest value, start <code>Largest</code> lower than any possible value (0); to find a smallest, start <code>Smallest</code> higher than any possible value (1000). Use two separate IFs: if you use ELSE, the first value can update Smallest and then skip the check on Largest. Print the results after the loop, not inside it.</p></div>
+
+<h3 class="sub-title">Writing an algorithm to solve a problem</h3>
+<p class="explanation">Most "write an algorithm" questions follow the same plan. Work through it in order.</p>
+<ol>
+<li>Initialise counters and totals (and largest or smallest) before the loop.</li>
+<li>Start the loop that the question names (REPEAT, WHILE or FOR).</li>
+<li>INPUT the data inside the loop.</li>
+<li>Process it: the decision (IF or CASE) and the calculation.</li>
+<li>Output inside the loop if each item needs a result; after the loop if only a final answer is needed.</li>
+<li>Increment the counter inside the loop.</li>
+<li>Close the loop with its condition, and close every IF and CASE.</li>
+</ol>
+<div class="derive" data-title="Write: 20 test marks with REPEAT...UNTIL">
+<div class="step"><p>Write an algorithm using REPEAT...UNTIL that inputs 20 test marks and outputs "Distinction" for 80 or more, "Merit" for 65 to 79, "Pass" for 50 to 64 and "Fail" below 50.</p></div>
+<div class="step"><p>Initialise and open the loop: <code>Count ← 0</code>, then <code>REPEAT</code>.</p></div>
+<div class="step"><p>Inside the loop, <code>INPUT Mark</code>, then the nested IF from highest band to lowest, each with its PRINT and ENDIF (as in the nested IF example above).</p></div>
+<div class="step"><p>Still inside the loop: <code>Count ← Count + 1</code>. Close with <code>UNTIL Count = 20</code>.</p><p class="why">Marks: initialise count; REPEAT in the right place; input the mark; correct criteria for all four bands; increment inside the loop; UNTIL count = 20; IF...ENDIF used correctly; outputs match the criteria.</p></div>
+</div>
+<p class="explanation">Run this version. A list of marks stands in for the INPUT, so you can change them and see the output.</p>
+<div class="runner" data-lang="pseudocode" data-title="Grades with REPEAT...UNTIL"><pre>DECLARE Marks : ARRAY[1:6] OF INTEGER
+DECLARE Count : INTEGER
+DECLARE Mark : INTEGER
+Marks[1] ← 91
+Marks[2] ← 64
+Marks[3] ← 65
+Marks[4] ← 49
+Marks[5] ← 80
+Marks[6] ← 50
+Count ← 0
+REPEAT
+    Count ← Count + 1
+    Mark ← Marks[Count]
+    IF Mark &gt;= 80 THEN
+        OUTPUT NUM_TO_STR(Mark) &amp; " Distinction"
+    ELSE
+        IF Mark &gt;= 65 THEN
+            OUTPUT NUM_TO_STR(Mark) &amp; " Merit"
+        ELSE
+            IF Mark &gt;= 50 THEN
+                OUTPUT NUM_TO_STR(Mark) &amp; " Pass"
+            ELSE
+                OUTPUT NUM_TO_STR(Mark) &amp; " Fail"
+            ENDIF
+        ENDIF
+    ENDIF
+UNTIL Count = 6</pre></div>
+
+<h3 class="sub-title">Editing an algorithm and finding errors</h3>
+<p class="explanation">"Edit" and "identify the errors" questions give you an algorithm that does not work. For each error, say where it is (the line), what is wrong, and the correction. Some questions also ask what the faulty code would actually do.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Common error</th><th>Effect</th><th>Correction</th></tr></thead>
+<tbody>
+<tr><td>Missing ENDIF, ENDWHILE, ENDCASE or NEXT</td><td>You cannot tell where the structure ends; the algorithm will not run</td><td>Add the closing keyword in the right place</td></tr>
+<tr><td>Wrong comparison (<code>&gt;</code> instead of <code>&gt;=</code>, or <code>=</code> instead of <code>&gt;</code>)</td><td>Boundary values get the wrong result, or a loop never runs</td><td>Use the operator that matches the wording</td></tr>
+<tr><td>Text without quotes, or a variable inside quotes</td><td>Prints a value instead of a word, or the name instead of the value</td><td>Put text in quotes and variables outside</td></tr>
+<tr><td>Counter or total not initialised</td><td>Starts with an unknown value</td><td>Set it to 0 before the loop</td></tr>
+<tr><td>Counter not incremented, or incremented outside the loop</td><td>Infinite loop</td><td>Add <code>Count ← Count + 1</code> inside the loop</td></tr>
+<tr><td>Gap or overlap in ranges</td><td>Some values get no output or two outputs</td><td>Make each band start where the last one ends</td></tr>
+<tr><td>Only one item processed when many are needed</td><td>Rest of the data is ignored</td><td>Input how many, add a counter and a loop</td></tr>
+<tr><td>Wrong calculation (* instead of /)</td><td>Wrong answer, such as total &times; 12 instead of an average</td><td>Use the right operator</td></tr>
+<tr><td>No indentation</td><td>Hard to see which lines are inside the loop or IF</td><td>Indent the body of each structure</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Find and correct four errors">
+<div class="step"><p>The algorithm should input the marks of 30 students and print A for 70 or more, B for 60 to 69, and C below 60.</p><pre class="code" data-lang="pseudocode"><code>1  INPUT Mark
+2  IF Mark &gt; 70 THEN
+3      PRINT "A"
+4  ELSE
+5      IF Mark &gt;= 60 THEN
+6          PRINT B
+7      ELSE
+8          PRINT "C"
+9  ENDIF</code></pre></div>
+<div class="step"><p>Error 1, line 2: <code>&gt; 70</code> gives a mark of exactly 70 a B. It should be <code>Mark &gt;= 70</code>.</p></div>
+<div class="step"><p>Error 2, line 6: B has no quotation marks, so it would print the value of a variable called B. It should be <code>PRINT "B"</code>.</p></div>
+<div class="step"><p>Error 3, after line 8: the inner IF has no ENDIF. Add a second ENDIF so there is one for each IF, indented to match.</p></div>
+<div class="step"><p>Error 4: only one mark is processed. Add <code>Count ← 0</code> at the start, put the lines inside a loop (for example <code>REPEAT</code> ... <code>Count ← Count + 1</code> ... <code>UNTIL Count = 30</code>).</p><p class="why">Mark schemes give a mark for the location of each error and a mark for its correction or its effect. Name the line number to make the location clear.</p></div>
+</div>
+<div class="callout ms"><p>In an 8-mark "identify four mistakes and explain what the code would do" question, there are two marks per error: one for where and what the mistake is, one for its effect. Credited errors have included <code>X = 0</code> where <code>X &gt; 0</code> was meant, a comparison missing its variable after AND, <code>&lt;=</code> where <code>&lt;</code> was needed, a variable inside quotes so the name was printed, a loop with no body or indentation, and a missing ENDIF.</p></div>
+
+<h3 class="sub-title">Try a procedure</h3>
+<p class="explanation">This uses the tax procedure inside a FOR loop. Arrays hold the hours and rates in place of INPUT. Change the tax rate in one place and every worker's result changes.</p>
+<div class="runner" data-lang="pseudocode" data-title="Procedure: wages after tax"><pre>DECLARE Hours : ARRAY[1:3] OF REAL
+DECLARE Rate : ARRAY[1:3] OF REAL
+DECLARE Wages : REAL
+DECLARE i : INTEGER
+
+PROCEDURE AfterTax(BYVAL WagesBeforeTax : REAL)
+    DECLARE Tax : REAL
+    Tax ← WagesBeforeTax * 0.35
+    OUTPUT "Before tax " &amp; NUM_TO_STR(WagesBeforeTax) &amp; ", after tax " &amp; NUM_TO_STR(WagesBeforeTax - Tax)
+ENDPROCEDURE
+
+Hours[1] ← 40
+Hours[2] ← 35
+Hours[3] ← 20
+Rate[1] ← 18
+Rate[2] ← 22
+Rate[3] ← 30
+FOR i ← 1 TO 3
+    Wages ← Hours[i] * Rate[i]
+    CALL AfterTax(Wages)
+NEXT i</pre></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which is one of the four elements of an IT system?</p><div class="mcq-options"><button data-why="Processors are one kind of hardware, not an element of the system. The exam did not accept this.">Processors</button><button data-correct>Processes</button><button data-why="A network is part of the hardware, not a separate element.">Networks</button><button data-why="Data flows through the system but is not one of the four elements.">Data</button></div><p class="mcq-why">The four elements are hardware, software, processes and people.</p></div>
-<div class="mcq"><p class="mcq-q">What is decomposition?</p><div class="mcq-options"><button data-why="That describes testing, not decomposition.">Checking that a system works</button><button data-why="That describes combining systems, the opposite of decomposition.">Joining small systems into one</button><button data-correct>Breaking a system into smaller sub-systems and components</button><button data-why="Removing parts is not decomposition.">Removing unwanted features</button></div><p class="mcq-why">Smaller parts are easier to design, build and test.</p></div>
-<div class="mcq"><p class="mcq-q">A new system is fit for purpose if it...</p><div class="mcq-options"><button data-why="Cost alone does not show it does the job.">costs less than the old system</button><button data-why="Opinion alone is not a measure; agreed tests are needed.">is liked by most staff</button><button data-correct>meets the criteria agreed with the client, shown by agreed tests</button><button data-why="Using the newest hardware says nothing about meeting requirements.">uses the newest hardware</button></div><p class="mcq-why">Compare performance with the agreed criteria.</p></div>
-<div class="mcq"><p class="mcq-q">In an ATM, "check the PIN against the stored PIN" is an example of a...</p><div class="mcq-options"><button data-why="The ATM itself is hardware; this is a step.">hardware component</button><button data-correct>process</button><button data-why="The people are the customer and bank staff.">person</button><button data-why="Software is the program; the check is the step it carries out.">sub-system</button></div><p class="mcq-why">A process is a step or rule that turns input into output.</p></div>
+<div class="mcq"><p class="mcq-q">Which loop always runs its body at least once?</p><div class="mcq-options"><button data-why="WHILE tests its condition first, so it may run zero times.">WHILE...ENDWHILE</button><button data-correct>REPEAT...UNTIL</button><button data-why="A FOR loop whose start value is already past its end value does not run.">FOR...NEXT</button><button data-why="CASE is selection, not a loop.">CASE...ENDCASE</button></div><p class="mcq-why">REPEAT tests its condition after the body, so the body always runs once before the first test.</p></div>
+<div class="mcq"><p class="mcq-q">A WHILE loop should input 10 numbers, but it never stops. What is the most likely error?</p><div class="mcq-options"><button data-why="A missing PRINT would not affect whether the loop ends.">There is no PRINT statement</button><button data-why="Initialising to 0 is correct for a counter.">The counter is set to 0 before the loop</button><button data-why="The INPUT has nothing to do with the loop condition.">The INPUT is inside the loop</button><button data-correct>The counter is never increased inside the loop</button></div><p class="mcq-why">If <code>Count ← Count + 1</code> is missing, <code>Count &lt; 10</code> stays true for ever.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>FOR N ← 10 TO 2 STEP -2</code> give N as values?</p><div class="mcq-options"><button data-why="STEP -2 goes down by 2, not by 1.">10, 9, 8, ... 2</button><button data-correct>10, 8, 6, 4, 2</button><button data-why="A negative step counts down from the start value.">2, 4, 6, 8, 10</button><button data-why="The end value 2 is included.">10, 8, 6, 4</button></div><p class="mcq-why">The loop starts at 10 and subtracts 2 each time, stopping after the end value 2.</p></div>
+<div class="mcq"><p class="mcq-q">An outer FOR loop runs 4 times and the inner FOR loop runs 5 times. How many times does the inner body run?</p><div class="mcq-options"><button data-why="That adds the counts; the inner loop runs fully for every outer pass.">9</button><button data-why="That is only one pass of the outer loop.">5</button><button data-correct>20</button><button data-why="That is the outer loop alone.">4</button></div><p class="mcq-why">The inner loop runs all 5 times for each of the 4 outer passes: 4 &times; 5 = 20.</p></div>
+<div class="mcq"><p class="mcq-q">Why is CASE often better than nested IFs for a job code that can be "L", "O" or "M"?</p><div class="mcq-options"><button data-correct>Every branch tests the same variable, so CASE is shorter and easier to read</button><button data-why="Nested IFs can also handle three values.">Nested IFs cannot test text values</button><button data-why="CASE does not need a loop; neither does IF.">CASE repeats automatically</button><button data-why="CASE has OTHERWISE; nested IFs use the last ELSE for the same job.">Only CASE can handle invalid values</button></div><p class="mcq-why">CASE lists each value once with its action, with OTHERWISE for anything else.</p></div>
 
-<!-- coverage: "Understand the concept of an IT system: hardware, software, processes, people" -> The concept of an IT system (h3) -->
-<!-- coverage: "decompose a system into smaller sub-systems and components" -> Decomposing a system (h3) -->
-<!-- coverage: "design IT systems from components and sub-systems to meet requirements (Appendix 7 symbols)" -> Designing a system from components (h3) -->
-<!-- coverage: "fitness for purpose when evaluating systems" -> Fitness for purpose (h3) -->
+<!-- coverage: "writing and editing a given algorithm that demonstrates a decision-making process" -> Conditional branching (h3) sections; Editing an algorithm and finding errors (h3) -->
+<!-- coverage: "conditional branching" -> Conditional branching: IF...ELSE...ENDIF (h3), nested IF, control nested IF; CASE (h3) -->
+<!-- coverage: "looping" -> Looping (h3): FOR, STEP, WHILE, REPEAT, comparison table -->
+<!-- coverage: "nested loops" -> Nested loops (h3), trace derive, class averages example -->
+<!-- coverage: "procedures/subroutines" -> Procedures and subroutines (h3), CALL, parameters, largest/smallest example, runner -->
+<!-- coverage: "writing an algorithm using pseudocode to solve a given problem" -> Writing an algorithm to solve a problem (h3), derive, runner -->
+<!-- coverage: "INPUT/READ" -> Input and output (h3) -->
+<!-- coverage: "WRITE/PRINT" -> Input and output (h3), warn on quotes -->
+<!-- coverage: "FOR...NEXT" -> FOR...NEXT (h4) -->
+<!-- coverage: "FOR...NEXT...STEP" -> FOR...NEXT...STEP (h4), MCQ -->
+<!-- coverage: "IF...ELSE...ENDIF" -> Conditional branching: IF...ELSE...ENDIF (h3) -->
+<!-- coverage: "WHILE...ENDWHILE" -> WHILE...ENDWHILE (h4) -->
+<!-- coverage: "REPEAT...UNTIL" -> REPEAT...UNTIL (h4), runner -->
+<!-- coverage: "CASE...ENDCASE" -> Conditional branching: CASE...ENDCASE (h3) -->
+<!-- coverage: "comparison operators >, <, =" -> Operators (h3) table and warn -->
+<!-- coverage: "arithmetic operators +, -, *, /" -> Operators (h3) table, percentages -->

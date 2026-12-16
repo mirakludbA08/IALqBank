@@ -1,96 +1,222 @@
-<h2 class="section-title" id="sp-8-4"><span class="spec-badge"><small>Spec</small>8.4</span>CSS animations</h2>
+<h2 class="section-title" id="sp-8-4"><span class="spec-badge"><small>Spec</small>8.4</span>Graphs and charts</h2>
 
-<div class="callout spec"><ul>
-<li>Use CSS transitions and transforms to animate elements.</li>
-<li>Know the transition properties, the transform properties, 3D transforms and cubic-bezier timing.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: create the graph or chart that suits a given purpose (bar chart, pie chart, line graph, comparative bar chart, comparative line graph and combination chart), choosing the right data series from contiguous or non-contiguous data or from specified ranges; and format a chart with a title, legend, segment labels, segment values and percentages, category axis labels, series labels, field selection buttons, value axis labels, scales (maximum, minimum and data intervals), a secondary axis and an extracted pie chart sector. Paper 2 asks you to create and label charts; Paper 1 asks you to choose, justify, evaluate or improve them.</p></div>
 
 <ul class="key-concepts">
-<li>A <strong>transition</strong> changes a property smoothly over a time instead of instantly.</li>
-<li>A <strong>transform</strong> moves, turns, resizes or skews an element without changing the layout around it.</li>
-<li>Transitions are triggered by a change, usually <code>:hover</code>. Put <code>transition</code> on the normal state.</li>
-<li>"Over 3 seconds" means the change takes 3 seconds, not that it starts after 3 seconds.</li>
-<li>3D transforms need <code>perspective</code> to look 3D.</li>
+<li>Bar charts compare separate categories; line graphs show a trend over time; pie charts show each part as a proportion of a whole.</li>
+<li>Comparative charts show two or more data series on the same axes. A combination chart uses two chart types, often with a secondary value axis when the series use different units or scales.</li>
+<li>A <strong>data series</strong> is one set of related values plotted together; the <strong>categories</strong> are the labels they are plotted against.</li>
+<li>Non-contiguous ranges (columns that are not next to each other) are selected by holding Ctrl while selecting the second range.</li>
+<li>Every chart needs a meaningful title and enough labelling (axis titles, axis labels, legend or data labels) for the reader to understand it without the spreadsheet.</li>
 </ul>
 
-<h3 class="sub-title">Transition properties</h3>
-<p class="explanation">A <strong>transition</strong> animates the change between two states of a property (for example when the mouse hovers).</p>
-<div class="table-wrap"><table><thead><tr><th>Property</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
-<tr><td><code>transition-property</code></td><td>Which property changes (or <code>all</code>).</td><td><code>opacity</code></td></tr>
-<tr><td><code>transition-duration</code></td><td>How long the change takes.</td><td><code>3s</code>, <code>500ms</code></td></tr>
-<tr><td><code>transition-timing-function</code></td><td>The speed curve.</td><td><code>ease</code>, <code>linear</code>, <code>ease-in</code>, <code>ease-out</code>, <code>ease-in-out</code></td></tr>
-<tr><td><code>transition-delay</code></td><td>Wait before starting.</td><td><code>1s</code></td></tr>
-<tr><td><code>transition</code></td><td>Shorthand for all four.</td><td><code>all 3s ease 0s</code></td></tr>
+<h3 class="sub-title">Choosing a chart for the purpose</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Chart</th><th>What it shows</th><th>Use it when</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Bar chart</strong> (vertical bars are often called a column chart)</td><td>One bar per category; the length of the bar shows the value.</td><td>Comparing values for separate categories.</td><td>Number of patients in each hospital department.</td></tr>
+<tr><td><strong>Comparative bar chart</strong> (clustered bar chart)</td><td>Two or more bars side by side for each category, one per data series, with a legend.</td><td>Comparing several series across the same categories.</td><td>Profit in each quarter for 2025 and 2026 side by side.</td></tr>
+<tr><td><strong>Line graph</strong></td><td>Values plotted as points against an ordered axis (usually time) and joined by a line.</td><td>Showing a trend or change over time.</td><td>Monthly sales over a year.</td></tr>
+<tr><td><strong>Comparative line graph</strong></td><td>Two or more lines on the same axes, one per series, with a legend.</td><td>Comparing trends of several series over the same period.</td><td>Profit trend for each of five years, quarter by quarter.</td></tr>
+<tr><td><strong>Pie chart</strong></td><td>A circle divided into sectors; each sector's angle is its share of the total.</td><td>Showing parts of a whole: proportions or percentages of one total. Only one data series, few categories.</td><td>Percentage of each charity's income in the total.</td></tr>
+<tr><td><strong>Combination chart</strong></td><td>Two chart types in one, usually bars for one series and a line for another, often with a secondary axis.</td><td>Showing two related series with different units or very different sizes.</td><td>Total patients per department (bars) and average waiting time (line).</td></tr>
 </tbody></table></div>
-<p class="explanation">Put the <code>transition</code> in the normal rule, so it also runs back when the mouse leaves. Put the new value in the <code>:hover</code> rule.</p>
 
-<h3 class="sub-title">Transform properties</h3>
-<p class="explanation"><code>transform</code> changes the shape or position of an element. You can list several functions in one value.</p>
-<div class="table-wrap"><table><thead><tr><th>Function</th><th>Effect</th></tr></thead><tbody>
-<tr><td><code>rotate(90deg)</code></td><td>Turns clockwise (use <code>-90deg</code> for anti-clockwise).</td></tr>
-<tr><td><code>scale(1.5)</code>, <code>scaleX()</code>, <code>scaleY()</code></td><td>Makes the element bigger or smaller (1 is normal size).</td></tr>
-<tr><td><code>translate(20px, 10px)</code></td><td>Moves right and down (negative values move left and up).</td></tr>
-<tr><td><code>skew(20deg)</code></td><td>Slants the element.</td></tr>
-</tbody></table></div>
-<p class="explanation"><code>transform-origin</code> sets the point it turns around (the centre by default).</p>
-<div class="runner" data-lang="web" data-title="Transition and transform"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;&lt;style&gt;
-.box { width: 100px; height: 100px; margin: 40px; background: purple; color: white;
-       transition: all 3s ease; }
-.box:hover { transform: rotate(180deg); border-radius: 50%; background: orange; }
-img, .fade { width: 100px; height: 60px; background: teal; transition: opacity 1s; }
-.fade:hover { opacity: 0.5; }
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;div class="box"&gt;Hover me&lt;/div&gt;
-&lt;div class="fade"&gt;Fades to 50%&lt;/div&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></div>
-<div class="callout ms"><p>For <code>img:hover { transition: 3s; transform: rotate(180deg) }</code>: on hover (1) the image rotates 180 degrees (1) over 3 seconds (1). Do not write "after 3 seconds". For "a heading rotated 90 degrees anti-clockwise" write <code>transform: rotate(-90deg)</code> and a purple colour. For "square becomes a circle over one second" use <code>border-radius</code> of at least 50% on hover and <code>transition</code> of 1s. For "images fade to 50%" use <code>img:hover { opacity: 0.5 }</code>.</p></div>
+<h4>Bar chart or line graph?</h4>
+<p class="explanation">Both have a category axis (x) and a value axis (y). A <strong>bar chart</strong> is best for comparing separate categories: the reader compares the heights of the bars. Its value axis should start at zero, otherwise the bar lengths mislead; but starting at zero can make small changes hard to see. A <strong>line graph</strong> is best for data that changes over time: the line joins the points so the reader sees the <strong>trend</strong> (rising, falling, seasonal). Its value axis does not have to start at zero, so small changes can be shown clearly.</p>
+<div class="callout ms"><p>For "describe the most appropriate chart, with reasons": comparing values in one period, a bar (column) chart, because the heights of the bars show the values and are easy to compare; showing the trend over several years, a line graph, because the points are plotted against time and joined, which emphasises the trend. In an "analyse the effectiveness" question, describe both charts (axes, what each shows), then compare them in the scenario; a bare list is capped.</p></div>
 
-<h3 class="sub-title">3D transforms</h3>
-<p class="explanation">3D transforms turn an element around the X axis (left to right), Y axis (up and down) or Z axis (towards the viewer). <code>rotateX()</code>, <code>rotateY()</code>, <code>rotateZ()</code> and <code>rotate3d()</code> do this, and <code>translateZ()</code>, <code>scale3d()</code> work in 3D too. <code>rotateZ(90deg)</code> looks like a flat 2D turn. For depth, add <code>perspective</code> to the parent (for example <code>perspective: 400px</code>); a smaller number gives a stronger effect. <code>transform-style: preserve-3d</code> keeps children in 3D, and <code>backface-visibility: hidden</code> hides the back of a turned element.</p>
-<div class="runner" data-lang="web" data-title="3D rotate"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;&lt;style&gt;
-.scene { perspective: 400px; width: 150px; margin: 40px; }
-.card { height: 100px; background: crimson; color: white; transition: transform 2s; }
-.card:hover { transform: rotateY(60deg) rotateX(20deg); }
-.flat { width: 100px; height: 60px; background: navy; transform: rotateZ(90deg); margin: 60px; }
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;div class="scene"&gt;&lt;div class="card"&gt;Hover: 3D turn&lt;/div&gt;&lt;/div&gt;
-&lt;div class="flat"&gt;rotateZ(90deg)&lt;/div&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></div>
-
-<h3 class="sub-title">Cubic-bezier timing</h3>
-<p class="explanation"><code>cubic-bezier(x1, y1, x2, y2)</code> defines your own speed curve for a transition. The curve starts at (0,0) and ends at (1,1). The four numbers are the two control points that bend it. x values must be between 0 and 1. y values can go outside, giving an overshoot or bounce.</p>
+<h4>When a pie chart works, and when it does not</h4>
+<p class="explanation">A pie chart only makes sense when the values are parts of one whole, so that the sectors add up to 100%. It suits a small number of categories.</p>
+<p class="explanation">Disadvantages of pie charts:</p>
 <ul>
-<li><code>linear</code> is <code>cubic-bezier(0, 0, 1, 1)</code>: constant speed.</li>
-<li><code>ease</code> (the default) is <code>cubic-bezier(0.25, 0.1, 0.25, 1)</code>: fast then slow.</li>
-<li><code>ease-in</code> is <code>cubic-bezier(0.42, 0, 1, 1)</code>: slow start.</li>
-<li><code>ease-out</code> is <code>cubic-bezier(0, 0, 0.58, 1)</code>: slow end.</li>
-<li><code>cubic-bezier(0.5, 1.8, 0.5, 0.8)</code> overshoots then settles.</li>
+<li>They take up more space than a bar chart for the same data.</li>
+<li>Angles and areas are harder to compare than bar lengths, especially when sectors are close in size.</li>
+<li>There is no value scale, so exact values cannot be read unless they are labelled.</li>
+<li>They become hard to read with many segments, and the labels are hard to fit.</li>
+<li>They show only one data series, so they cannot compare groups or show change over time.</li>
 </ul>
-<div class="runner" data-lang="web" data-title="Timing functions"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;&lt;style&gt;
-.track { width: 300px; margin: 6px 0; background: #ddd; }
-.dot { width: 30px; height: 20px; background: green; transition: transform 2s; }
-.track:hover .dot { transform: translateX(270px); }
-.l { transition-timing-function: linear; }
-.e { transition-timing-function: ease-in; }
-.c { transition-timing-function: cubic-bezier(0.5, 1.8, 0.5, 0.8); }
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;p&gt;Hover each track.&lt;/p&gt;
-&lt;div class="track"&gt;&lt;div class="dot l"&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class="track"&gt;&lt;div class="dot e"&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class="track"&gt;&lt;div class="dot c"&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></div>
-<div class="callout tip"><p>Past papers also show a Z-axis question: a class sets the rectangle's properties, and a second class applies <code>transform: rotateZ(90deg)</code>. When answering with line numbers, say which lines set the shape and which line applies the transform.</p></div>
+<div class="callout warn"><p>Do not use a pie chart for data that is not parts of a whole (for example the average delay to each destination), or for too many categories. A mark scheme criticised a pie chart for both reasons: the data was not a whole, and there were too many sectors to read.</p></div>
+
+<h3 class="sub-title">Selecting the data</h3>
+<p class="explanation">A <strong>data series</strong> is a set of related values plotted together, such as "Number sold" for every toy. Each series has a <strong>series name</strong> (its heading) and its values. The <strong>categories</strong> are the labels the values are plotted against, such as the toy names; they appear on the category axis or, in a pie chart, as the segment labels. Choosing an <strong>appropriate data series</strong> means plotting only the values that answer the question: not a total row (a pie of the parts plus the total is wrong), and not an unrelated column.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type of selection</th><th>What it is</th><th>How</th></tr></thead>
+<tbody>
+<tr><td><strong>Contiguous data</strong></td><td>The labels and values are in cells next to each other, in one block, for example <code>F3:G7</code>.</td><td>Drag across the whole block, including the headings.</td></tr>
+<tr><td><strong>Non-contiguous data</strong></td><td>The labels and values are in separate blocks, for example names in column A and totals in column G.</td><td>Select the first range, then hold Ctrl and select the second range (each the same number of rows).</td></tr>
+<tr><td><strong>Specified range(s)</strong></td><td>The exact cells the question names, for example "use the data in <code>B4:B9</code> and <code>E4:E9</code>".</td><td>Select exactly those cells, or type the ranges for each series in the chart's select-data dialogue.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="A pie chart from non-contiguous data">
+<div class="step"><p>A sheet lists toys in <code>A8:A13</code> and the number of each sold in <code>G8:G13</code>. Columns B to F hold other data. Identify the best chart to show each toy's sales as a proportion of the total, and describe how to produce it.</p></div>
+<div class="step"><p>The data is parts of a whole (each toy's share of all toys sold), so the best chart is a <strong>pie chart</strong>.</p></div>
+<div class="step"><p>1. Select the toy names <code>A8:A13</code>. 2. Hold Ctrl and select the numbers sold <code>G8:G13</code>. 3. Insert a chart. 4. Choose pie.</p><p class="why">Without Ctrl, dragging from A8 to G13 would plot columns B to F as well. The two ranges must cover the same rows so each label matches its value.</p></div>
+</div>
+<div class="callout tip"><p>Include the heading cells in the selection when you can: the spreadsheet then uses them as the series names in the legend. If the series come out the wrong way round (rows plotted where you wanted columns), use the "switch row/column" option rather than starting again.</p></div>
+
+<h4>Steps to create a chart</h4>
+<ol>
+<li>Select the category labels and the data series (contiguous, or non-contiguous with Ctrl).</li>
+<li>Insert a chart and choose its type (bar, line, pie, combination).</li>
+<li>Check the series and categories are correct; add or edit series in the select-data dialogue if needed.</li>
+<li>Add the chart title, axis titles, legend or data labels.</li>
+<li>Set the axis scales if needed.</li>
+<li>Place the chart on the sheet or a chart sheet, or copy it into a document (see 8.3).</li>
+</ol>
+
+<h3 class="sub-title">Formatting a chart</h3>
+<p class="explanation">A chart must make sense on its own, to the audience it is for. These are the elements you may be asked to add or change.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Element</th><th>What it is</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Title</strong></td><td>Says what the chart shows, including what, where and when.</td><td>"Patients seen per department, January to June 2026".</td></tr>
+<tr><td><strong>Legend</strong></td><td>A key that matches each colour or pattern to a series (or, in a pie, to a segment).</td><td>Blue bars = 2025, grey bars = 2026.</td></tr>
+<tr><td><strong>Segment labels</strong></td><td>The category name written on or beside each pie sector.</td><td>"Science", "Arts".</td></tr>
+<tr><td><strong>Segment values</strong></td><td>The actual value of each sector shown on it.</td><td>"240 students".</td></tr>
+<tr><td><strong>Percentages</strong></td><td>Each sector's share of the total, calculated by the chart.</td><td>"40%".</td></tr>
+<tr><td><strong>Category axis labels</strong></td><td>The labels along the category (x) axis, and its title.</td><td>Jan, Feb, Mar ...; axis title "Sales month".</td></tr>
+<tr><td><strong>Series labels</strong> (data labels)</td><td>The value (or series name) of each bar or point written on the chart.</td><td>The average pay shown on top of each "Average" bar.</td></tr>
+<tr><td><strong>Field selection buttons</strong></td><td>Buttons on a pivot chart (see 8.3) that let the reader filter or change the fields shown.</td><td>A "Destination" button to show only the Airport bars.</td></tr>
+<tr><td><strong>Value axis labels</strong></td><td>The numbers along the value (y) axis, and its title with units.</td><td>0, 2500, 5000 ...; axis title "Number of patients".</td></tr>
+<tr><td><strong>Scales</strong></td><td>The range and spacing of the value axis.</td><td>0 to 10000 in steps of 2500.</td></tr>
+<tr><td><strong>Axis scale (maximum and minimum)</strong></td><td>The highest and lowest values on an axis, set by hand instead of automatically.</td><td>Maximum set to 10000 so it matches another chart.</td></tr>
+<tr><td><strong>Data intervals</strong></td><td>The step between the labelled values on an axis (the major unit).</td><td>Intervals of 1 minute, or 0.5 for 30 seconds.</td></tr>
+<tr><td><strong>Secondary axis</strong></td><td>A second value axis, usually on the right, for a series with different units or size.</td><td>Average waiting time in minutes on the right; patients on the left.</td></tr>
+<tr><td><strong>Extract a pie chart sector</strong></td><td>Pull one sector out from the rest (explode it) to draw attention to it.</td><td>The IT sector pulled out of a pie of courses.</td></tr>
+</tbody></table></div>
+
+<h4>Axis scales and data intervals</h4>
+<p class="explanation">The spreadsheet chooses the axis scale automatically, but a task may ask you to set it. Open the format options for the value axis and set:</p>
+<ul>
+<li>the <strong>minimum</strong> (usually 0 for a bar chart);</li>
+<li>the <strong>maximum</strong> (for example 10000), so the data fills the chart or so two charts can be compared fairly;</li>
+<li>the <strong>major unit</strong> (data interval), for example 1000, or 0.5 for steps of 30 seconds when the values are in minutes.</li>
+</ul>
+<div class="callout warn"><p>A value axis that does not start at zero makes small differences between bars look large. That can mislead the reader. If you change the minimum on a bar chart, there must be a reason, and the axis labels must make it clear.</p></div>
+
+<h4>A combination chart with a secondary axis</h4>
+<p class="explanation">When two series use different units, one axis cannot suit both. Here, numbers of patients run to thousands but waiting times are under 60 minutes. On one axis, the waiting-time line would be a flat line along the bottom. Putting it on a <strong>secondary axis</strong> gives it its own scale.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 420" role="img" aria-label="Combination chart: bars for patients per department on the left axis from 0 to 10000, and a line for average waiting time on the right axis from 0 to 60 minutes">
+<text class="dg-text dg-bold" x="350" y="28" text-anchor="middle">Patients and average waiting time by department</text>
+<text class="dg-small" x="110" y="58" text-anchor="middle">Patients</text>
+<text class="dg-small" x="590" y="58" text-anchor="middle">Wait (min)</text>
+<line class="dg-line" x1="110" y1="70" x2="110" y2="330"/>
+<line class="dg-line" x1="110" y1="330" x2="590" y2="330"/>
+<line class="dg-line" x1="590" y1="70" x2="590" y2="330"/>
+<line class="dg-dash" x1="110" y1="70" x2="590" y2="70"/>
+<line class="dg-dash" x1="110" y1="135" x2="590" y2="135"/>
+<line class="dg-dash" x1="110" y1="200" x2="590" y2="200"/>
+<line class="dg-dash" x1="110" y1="265" x2="590" y2="265"/>
+<text class="dg-small" x="102" y="334" text-anchor="end">0</text>
+<text class="dg-small" x="102" y="269" text-anchor="end">2500</text>
+<text class="dg-small" x="102" y="204" text-anchor="end">5000</text>
+<text class="dg-small" x="102" y="139" text-anchor="end">7500</text>
+<text class="dg-small" x="102" y="74" text-anchor="end">10000</text>
+<text class="dg-small" x="598" y="334" text-anchor="start">0</text>
+<text class="dg-small" x="598" y="269" text-anchor="start">15</text>
+<text class="dg-small" x="598" y="204" text-anchor="start">30</text>
+<text class="dg-small" x="598" y="139" text-anchor="start">45</text>
+<text class="dg-small" x="598" y="74" text-anchor="start">60</text>
+<rect class="dg-fill" x="140" y="117" width="60" height="213"/>
+<rect class="dg-fill" x="260" y="164" width="60" height="166"/>
+<rect class="dg-fill" x="380" y="229" width="60" height="101"/>
+<rect class="dg-fill" x="500" y="262" width="60" height="68"/>
+<polyline class="dg-line" points="170,148 290,222 410,252 530,200" fill="none"/>
+<circle class="dg-accent" cx="170" cy="148" r="5"/>
+<circle class="dg-accent" cx="290" cy="222" r="5"/>
+<circle class="dg-accent" cx="410" cy="252" r="5"/>
+<circle class="dg-accent" cx="530" cy="200" r="5"/>
+<text class="dg-small" x="170" y="350" text-anchor="middle">Surgery</text>
+<text class="dg-small" x="290" y="350" text-anchor="middle">Medicine</text>
+<text class="dg-small" x="410" y="350" text-anchor="middle">Children</text>
+<text class="dg-small" x="530" y="350" text-anchor="middle">Eye clinic</text>
+<text class="dg-small" x="350" y="372" text-anchor="middle">Department</text>
+<rect class="dg-fill" x="150" y="392" width="16" height="14"/>
+<text class="dg-small" x="174" y="404" text-anchor="start">Number of patients (left axis)</text>
+<line class="dg-line" x1="400" y1="399" x2="430" y2="399"/>
+<circle class="dg-accent" cx="415" cy="399" r="4"/>
+<text class="dg-small" x="438" y="404" text-anchor="start">Average wait (right axis)</text>
+</svg>
+<figcaption>A combination chart: bars on the primary (left) axis, set to a maximum of 10000; a line on the secondary (right) axis in minutes. The title, both axis titles, the category axis title and labels, and the legend are all present.</figcaption></figure>
+<div class="derive" data-title="Making the combination chart">
+<div class="step"><p>Create a chart of the total patients per department with a value axis maximum of 10000, then add the average waiting time as a second series and label it.</p></div>
+<div class="step"><p>1. Select the department names and the patient totals (Ctrl if they are not next to each other). 2. Insert a bar (column) chart. 3. Format the value axis: maximum 10000, major unit 2500.</p></div>
+<div class="step"><p>4. Add a second series (select data, add): name "Average wait", values the waiting-time cells. 5. Change this series' chart type to line. 6. Format the series to plot on the secondary axis, and set that axis's maximum (for example 60) and interval (15).</p></div>
+<div class="step"><p>7. Add the chart title, a title for each value axis (with units), the category axis title "Department", and a legend.</p><p class="why">The marks were for: bars plus a line; the title; the primary axis title with its maximum reset to 10000; correct data; the x axis title and labels; the secondary axis with its title, scale and correct data.</p></div>
+</div>
+
+<h4>Pie chart labels and an extracted sector</h4>
+<figure class="diagram">
+<svg viewBox="0 0 720 340" role="img" aria-label="Pie chart of students by course with segment labels and percentages: Science 40 percent, Arts 25 percent, Business 20 percent, and IT 15 percent pulled out from the pie">
+<path class="dg-fill" d="M230,170 L230,60 A110,110 0 0 1 294.7,259 Z"/>
+<path class="dg-box" d="M230,170 L294.7,259 A110,110 0 0 1 141,234.7 Z"/>
+<path class="dg-fill" d="M230,170 L141,234.7 A110,110 0 0 1 141,105.3 Z"/>
+<path class="dg-accent" d="M221.8,154 L132.8,89.3 A110,110 0 0 1 221.8,44 Z"/>
+<text class="dg-small" x="358" y="128" text-anchor="start">Science 40%</text>
+<text class="dg-small" x="230" y="305" text-anchor="middle">Arts 25%</text>
+<text class="dg-small" x="98" y="174" text-anchor="end">Business 20%</text>
+<text class="dg-small" x="158" y="34" text-anchor="end">IT 15% (extracted)</text>
+<text class="dg-text dg-bold" x="590" y="70" text-anchor="middle">Students by course, 2026</text>
+<rect class="dg-fill" x="500" y="105" width="16" height="16"/>
+<text class="dg-small" x="526" y="118" text-anchor="start">Science (240)</text>
+<rect class="dg-box" x="500" y="135" width="16" height="16"/>
+<text class="dg-small" x="526" y="148" text-anchor="start">Arts (150)</text>
+<rect class="dg-fill" x="500" y="165" width="16" height="16"/>
+<text class="dg-small" x="526" y="178" text-anchor="start">Business (120)</text>
+<rect class="dg-accent" x="500" y="195" width="16" height="16"/>
+<text class="dg-small" x="526" y="208" text-anchor="start">IT (90)</text>
+<text class="dg-small" x="590" y="250" text-anchor="middle">Total: 600 students</text>
+</svg>
+<figcaption>A labelled pie chart: a title, segment labels with percentages, a legend that also gives the segment values, and one sector extracted to draw attention to it.</figcaption></figure>
+<p class="explanation">To <strong>extract a sector</strong>, click the pie once to select all the sectors, click again to select just one, then drag it outwards (or set its "point explosion" in the format options). Segment labels, values and percentages are added as data labels; choose which of category name, value and percentage to show.</p>
+<div class="callout ms"><p>For "describe how to improve this pie chart" (4 marks): add a title (for example "Number of students on each course in 2026"); label each sector with its course name; show percentages or values on the sectors; use clearly different colours; add a legend. Each point needs an example from the scenario.</p></div>
+<div class="callout tip"><p>For a chart that will be printed in black and white, colours that look different on screen may print as the same grey. Use patterns or clearly different shades for the sectors, and put labels on the sectors so a legend is not needed.</p></div>
+
+<h3 class="sub-title">Evaluating a chart</h3>
+<p class="explanation">Exam questions show a chart and ask you to evaluate or improve it for an audience. Check:</p>
+<ul>
+<li><strong>Chart type</strong>: does it suit the data and the purpose? A pie needs parts of a whole and few categories.</li>
+<li><strong>Title</strong>: does it say what the data is, and when? It should describe the data, not name the audience ("Chart for the Directors" is not a useful title).</li>
+<li><strong>Dates and units</strong>: are dates written so they cannot be misread (for example 3 July 2026 rather than 03/07/26)? Are units given?</li>
+<li><strong>Labels</strong>: are axes titled and labelled? Are segments or bars labelled with names, values or percentages?</li>
+<li><strong>Legend</strong>: is it there when needed, with full names, not codes?</li>
+<li><strong>Scale</strong>: does the value axis start at a sensible place, with sensible intervals?</li>
+<li><strong>Audience</strong>: is the detail and wording right for who will read it?</li>
+</ul>
+<div class="callout example"><p>A pie chart of crew members who flew 1 to 7 flights had a title naming the Directors, a date in an ambiguous format, no values on the sectors, and seven sectors for data that was not a single whole. A better choice is a bar chart titled "Number of crew members by flights flown, before 1 June 2026", with axis titles and the values on the bars.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which property sets how long a transition takes?</p><div class="mcq-options"><button data-why="Delay is a wait before it starts.">transition-delay</button><button data-correct>transition-duration</button><button data-why="That sets the speed curve.">transition-timing-function</button><button data-why="That chooses what changes.">transition-property</button></div><p class="mcq-why">Duration is the time the change takes, such as 3s.</p></div>
-<div class="mcq"><p class="mcq-q">Which value turns an element 90 degrees anti-clockwise?</p><div class="mcq-options"><button data-why="Positive turns clockwise.">rotate(90deg)</button><button data-correct>rotate(-90deg)</button><button data-why="Scale changes size.">scale(90)</button><button data-why="Translate moves, not turns.">translate(-90px)</button></div><p class="mcq-why">A negative angle turns anti-clockwise.</p></div>
-<div class="mcq"><p class="mcq-q"><code>img { transition: 3s } img:hover { transform: rotate(180deg) }</code>. When the mouse is over the image, it:</p><div class="mcq-options"><button data-why="The transition does not delay the start.">Waits 3 seconds, then rotates</button><button data-why="The rotation is 180 degrees.">Rotates 90 degrees</button><button data-correct>Rotates 180 degrees over 3 seconds</button><button data-why="Without hover nothing changes.">Rotates forever</button></div><p class="mcq-why">The 3s is the duration of the change.</p></div>
-<div class="mcq"><p class="mcq-q">What makes a 3D transform look three-dimensional?</p><div class="mcq-options"><button data-why="Opacity has no depth effect.">opacity</button><button data-why="Margins do not add depth.">margin</button><button data-why="Border only draws a line.">border</button><button data-correct>perspective</button></div><p class="mcq-why">Perspective sets the distance to the viewer, giving depth.</p></div>
+<div class="mcq"><p class="mcq-q">Which chart best shows how a shop's monthly sales changed over two years?</p><div class="mcq-options"><button data-why="A pie shows parts of one whole, not change over time.">Pie chart</button><button data-correct>Line graph</button><button data-why="Bars compare separate categories; with 24 months a line shows the trend more clearly.">Bar chart</button><button data-why="A secondary axis is only needed for a second series with different units.">Combination chart with a secondary axis</button></div><p class="mcq-why">The points are plotted against time and joined, which shows the trend.</p></div>
+<div class="mcq"><p class="mcq-q">Product names are in A2:A9 and sales in E2:E9. How do you select them for a chart?</p><div class="mcq-options"><button data-why="This also selects columns B to D, which would be plotted as extra series.">Drag from A2 to E9</button><button data-why="The labels are needed for the categories.">Select E2:E9 only</button><button data-correct>Select A2:A9, hold Ctrl, select E2:E9</button><button data-why="Shift selects everything in between, like dragging.">Select A2:A9, hold Shift, select E2:E9</button></div><p class="mcq-why">Ctrl adds a separate (non-contiguous) range to the selection.</p></div>
+<div class="mcq"><p class="mcq-q">A chart shows sales in thousands of dollars and the number of staff (2 to 9) for each branch. What should be added so the staff series can be read?</p><div class="mcq-options"><button data-correct>A secondary value axis for the staff series</button><button data-why="Extracting applies to a pie chart sector.">An extracted sector</button><button data-why="A larger maximum would make the staff values even harder to see.">A larger maximum on the primary axis</button><button data-why="A legend names the series but does not fix the scale.">A legend only</button></div><p class="mcq-why">The two series use very different scales, so each needs its own value axis.</p></div>
+<div class="mcq"><p class="mcq-q">What does the "major unit" (data interval) of a value axis set?</p><div class="mcq-options"><button data-why="That is the maximum.">The highest value on the axis</button><button data-why="That is the minimum.">The lowest value on the axis</button><button data-correct>The step between the labelled values</button><button data-why="That is the axis title.">The name of the axis</button></div><p class="mcq-why">For example, an interval of 0.5 labels the axis every 30 seconds when the values are in minutes.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of a pie chart?</p><div class="mcq-options"><button data-why="This is a strength of a pie chart.">It shows each part as a share of the whole</button><button data-correct>Exact values cannot be read from it unless they are labelled</button><button data-why="Percentages can be shown on a pie chart.">It cannot show percentages</button><button data-why="Pie charts can have a title.">It cannot have a title</button></div><p class="mcq-why">A pie has no value scale. Sectors of similar size are also hard to compare.</p></div>
 
-<!-- coverage: "transition properties" -> Transition properties (h3) -->
-<!-- coverage: "transform properties" -> Transform properties (h3) -->
-<!-- coverage: "3D transforms" -> 3D transforms (h3) -->
-<!-- coverage: "cubic-bezier" -> Cubic-bezier timing (h3) -->
+<!-- coverage: "Creating a graph or chart appropriate to a specific purpose" -> Choosing a chart for the purpose (h3), Steps to create a chart (h4) -->
+<!-- coverage: "appropriate data series" -> Selecting the data (h3) data series paragraph -->
+<!-- coverage: "from contiguous data" -> Selecting the data (h3) table row Contiguous -->
+<!-- coverage: "from non-contiguous data" -> Selecting the data (h3) table row Non-contiguous, pie chart worked example, MCQ 2 -->
+<!-- coverage: "specified range(s)" -> Selecting the data (h3) table row Specified ranges -->
+<!-- coverage: "bar chart" -> chart table; Bar chart or line graph? (h4) -->
+<!-- coverage: "pie chart" -> chart table; When a pie chart works, and when it does not (h4); pie diagram -->
+<!-- coverage: "line graph" -> chart table; Bar chart or line graph? (h4) -->
+<!-- coverage: "comparative bar chart" -> chart table row Comparative bar chart -->
+<!-- coverage: "comparative line graph" -> chart table row Comparative line graph -->
+<!-- coverage: "combination chart" -> chart table; A combination chart with a secondary axis (h4), diagram and worked example -->
+<!-- coverage: "Apply chart formatting" -> Formatting a chart (h3) table -->
+<!-- coverage: "title" -> formatting table; Evaluating a chart (h3) -->
+<!-- coverage: "legend" -> formatting table; both diagrams -->
+<!-- coverage: "segment labels" -> formatting table; Pie chart labels and an extracted sector (h4) -->
+<!-- coverage: "segment values" -> formatting table; pie diagram legend values -->
+<!-- coverage: "percentages" -> formatting table; pie diagram -->
+<!-- coverage: "category axis labels" -> formatting table; combination diagram -->
+<!-- coverage: "series labels" -> formatting table row Series labels -->
+<!-- coverage: "field selection buttons" -> formatting table row Field selection buttons (pivot charts, 8.3) -->
+<!-- coverage: "value axis labels" -> formatting table; combination diagram -->
+<!-- coverage: "scales" -> formatting table; Axis scales and data intervals (h4) -->
+<!-- coverage: "axis scale (maximum and minimum)" -> Axis scales and data intervals (h4); combination worked example -->
+<!-- coverage: "data intervals" -> Axis scales and data intervals (h4); MCQ 4 -->
+<!-- coverage: "add secondary axis" -> A combination chart with a secondary axis (h4); MCQ 3 -->
+<!-- coverage: "extract pie chart sector" -> Pie chart labels and an extracted sector (h4) -->
+<!-- coverage: (digest) evaluating and improving charts, black and white printing -> Evaluating a chart (h3); tip callout -->

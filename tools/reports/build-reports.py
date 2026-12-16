@@ -5,13 +5,21 @@ Each report is short and only shows what a student revising wants to know:
   2. for each unit, its topics as a share of that unit's marks, and the spec points
      worth the most marks in it, with how many years they came up.
 
-Usage, from the repository root:  python tools/reports/build-reports.py
+Usage, from the repository root:  python tools/reports/build-reports.py [subject ...]
+(no subject: all of them; "it cs" rebuilds those two and leaves the others as they are)
 Reads data/<subject>.json and tools/reports/names.json (short names for spec points, and
 the grouping of physics S codes into topics). report.html shows the result; spec codes in
-the tables link to their questions in the question bank. """
-import collections, io, json, re
+the tables link to their questions in the question bank.
 
-SUBJECTS = {'physics': 'Physics', 'chemistry': 'Chemistry', 'biology': 'Biology', 'maths': 'Maths'}
+IT and Computer Science: their questions are in the extra bank (IALQ_EXTRA, or ialprep-bank beside
+the repository) and their spec point names in data/<subject>.json's taxonomy. Computer Science's
+units are Cambridge's Papers 1 to 4, so its report says "paper" where the others say "unit". """
+import collections, io, json, os, re, sys
+
+SUBJECTS = {'physics': 'Physics', 'chemistry': 'Chemistry', 'biology': 'Biology', 'maths': 'Maths', 'it': 'IT', 'cs': 'Computer Science'}
+EXTRA_BANK = os.environ.get('IALQ_EXTRA') or os.path.join(os.path.dirname(os.getcwd()), 'ialprep-bank')
+EXTRA_SUBJECTS = ('it', 'cs')
+WORD = {'cs': 'paper', 'it': 'paper'}      # what the subject calls a unit
 TOP_POINTS = 6
 EXTRA = json.load(io.open('tools/reports/names.json', encoding='utf-8'))
 MATHS_ORDER = ['P1', 'P2', 'P3', 'P4', 'FP1', 'FP2', 'FP3', 'M1', 'M2', 'M3', 'S1', 'S2', 'S3', 'D1']
@@ -46,6 +54,9 @@ def unit_key(subject, unit):
 def build(subject):
     label = SUBJECTS[subject]
     data = json.load(io.open('data/%s.json' % subject, encoding='utf-8'))
+    word = WORD.get(subject, 'unit')
+    if subject in EXTRA_SUBJECTS:
+        data = dict(data, items=json.load(io.open(os.path.join(EXTRA_BANK, 'data', '%s.json' % subject), encoding='utf-8'))['items'])
     items = [i for i in data['items'] if i.get('path')]
     tax = {t['code']: t['text'] for t in data.get('taxonomy', [])}
     if subject == 'physics':
@@ -80,27 +91,33 @@ def build(subject):
         for a, b in FULL.items():
             if t.endswith(a):
                 t = t[:-len(a)] + b
-        unit_title[u] = t
+        unit_title[u] = re.sub(r'^Unit ', 'Paper ', t) if word == 'paper' else t
 
     out = ['# %s - Exam Study Report' % label, '']
     out.append('Where the marks are in %d %s papers from %s to %s. Use it to decide what to revise first.'
                % (papers, label, years[0], years[-1]))
-    out += ['', '## 1. Marks by unit', '', '| Unit | Share of all marks |', '|---|---|']
+    if subject == 'it':
+        # IT's topics are grouped under the paper set on them, and a theory paper asks about the
+        # practical paper's topics too: say so, or "Paper 2" reads as the practical paper alone.
+        out += ['', 'The marks are counted by topic. Paper 1 holds topics 1 to 7, Paper 2 topics 8 to 11, Paper 3 topics '
+                '12 to 16 and Paper 4 topics 17 to 21. The theory questions that Paper 1 asks on topics 8 to 11, and '
+                'Paper 3 on topics 17 to 21, are counted with those topics.']
+    out += ['', '## 1. Marks by %s' % word, '', '| %s | Share of all marks |' % word.capitalize(), '|---|---|']
     for u in units:
         out.append('| %s | %s |' % (unit_title[u], pct(marks(by_unit[u]), total)))
 
-    out += ['', '## 2. Topics in each unit', '',
-            'Each topic\'s share of its unit\'s marks, then the spec points worth the most marks in that unit. '
+    out += ['', '## 2. Topics in each %s' % word, '',
+            ('Each topic\'s share of its unit\'s marks, then the spec points worth the most marks in that unit. ').replace('unit', word) +
             '"Years" is how many of the %d years it came up in.' % len(years)]
     for u in units:
         if u == 'General skills':
             continue
         its = by_unit[u]
         um = marks(its)
-        out += ['', '### %s' % unit_title[u], '', '| Topic | Share of this unit |', '|---|---|']
+        out += ['', '### %s' % unit_title[u], '', '| Topic | Share of this %s |' % word, '|---|---|']
         topics = collections.defaultdict(list)
         for it in its:
-            t = group_of.get(it['topic']) or re.sub(r'^Topic \d+\s+', '', it['path'][1])
+            t = group_of.get(it['topic']) or re.sub(r'^(?:Topic|Section) \d+\s+', '', it['path'][1])
             topics[t].append(it)
         for t in sorted(topics, key=lambda t: -marks(topics[t])):
             out.append('| %s | %s |' % (t, pct(marks(topics[t]), um)))
@@ -108,7 +125,7 @@ def build(subject):
         for it in its:
             points[it['topic']].append(it)
         top = sorted(points, key=lambda c: (-marks(points[c]), c))[:TOP_POINTS]
-        out += ['', '| Spec point | Share of this unit | Years |', '|---|---|---|']
+        out += ['', '| Spec point | Share of this %s | Years |' % word, '|---|---|---|']
         for c in top:
             out.append('| %s %s | %s | %d |' % (c, point_name(c, points[c][0]), pct(marks(points[c]), um),
                                                len(set(str(i['year']) for i in points[c]))))
@@ -116,5 +133,5 @@ def build(subject):
     print(label, len(units), 'units', len(out), 'lines')
 
 
-for s in SUBJECTS:
+for s in (sys.argv[1:] or SUBJECTS):
     build(s)

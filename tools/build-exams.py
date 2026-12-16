@@ -27,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'exams.json')
 UNITS = (['WPH1%d' % n for n in range(1, 7)] + ['WCH1%d' % n for n in range(1, 7)] + ['WBI1%d' % n for n in range(1, 7)] +
          ['WMA11', 'WMA12', 'WMA13', 'WMA14', 'WFM01', 'WFM02', 'WFM03', 'WME01', 'WME02', 'WME03',
-          'WST01', 'WST02', 'WST03', 'WDM11'])
+          'WST01', 'WST02', 'WST03', 'WDM11'])   # IT and Computer Science are Cambridge's: no dates here
 MONTHS = {m: i + 1 for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July',
                                           'August', 'September', 'October', 'November', 'December'])}
 DAY = r'(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)'

@@ -1,0 +1,523 @@
+<h2 class="section-title" id="sp-14-6"><span class="spec-badge"><small>Spec</small>14.6</span>Network protocols</h2>
+
+<div class="callout spec"><p>You must be able to: define a protocol and explain why networks need protocols; describe the purpose and use of TCP, IP, ICMP, ARP and InARP, DHCP, UDP, HTTP and HTTPS, FTP, tunnelling protocols such as L2TP, SMTP, POP3, IMAP, Telnet, SSH, IPsec and TLS/SSL in preparing, addressing, sending and receiving data; describe packet switching (the structure of a packet, and connection mode and connectionless mode), circuit switching (communication channels) and message switching (store and forward); explain MAC addresses and IPv4 and IPv6 addresses; describe static and dynamic routing, routing tables and their advantages and disadvantages; explain interior, exterior and border gateway protocols; describe the layers of the TCP/IP suite and of the OSI model and compare them; and describe how firewalls are used and configured to control access to a network.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>protocol</strong> is a set of rules that devices agree to follow when they communicate. Without one, two devices cannot understand each other's data.</li>
+<li><strong>TCP</strong> is connection-oriented and reliable (handshake, acknowledgements, resending, ordering). <strong>UDP</strong> is connectionless and unreliable but fast, so it suits streaming, DNS and DHCP.</li>
+<li><strong>Packet switching</strong> splits data into packets that may take different routes; <strong>circuit switching</strong> sets up a dedicated path first; <strong>message switching</strong> stores and forwards the whole message at each node.</li>
+<li>A <strong>MAC address</strong> (48 bits, fixed in the NIC) identifies a device on the local network; an <strong>IP address</strong> (IPv4 32 bits, IPv6 128 bits) identifies it across networks and is used for routing.</li>
+<li><strong>Static routes</strong> are entered by hand; <strong>dynamic routes</strong> are learnt and updated by routing protocols. Inside one organisation's network an <strong>interior gateway protocol</strong> is used; between networks, an <strong>exterior gateway protocol</strong> such as BGP.</li>
+<li>The <strong>OSI model</strong> has 7 layers; the <strong>TCP/IP suite</strong> has 4 (Application, Transport, Internet, Link). Each layer has its own job and its own protocols.</li>
+</ul>
+
+<h3 class="sub-title">What a protocol is and why it is needed</h3>
+<p class="explanation">A <strong>protocol</strong> is a set of rules that governs how data is sent and received between devices on a network. It sets out the format of the data, how it is addressed, how fast it is sent, how errors are detected and what happens when they are found, and how the communication is started and ended.</p>
+<p class="explanation">Protocols are necessary because the devices on a network are made by different manufacturers, run different operating systems and use different hardware. If they all follow the same agreed rules, they can still exchange data and understand it. This is called <strong>interoperability</strong>.</p>
+<ul>
+<li>Both ends must use the same data format, or the receiver cannot interpret what it receives.</li>
+<li>Both ends must agree on addressing, so that data reaches the right device and the right program.</li>
+<li>They must agree on the speed and timing of transmission (and on flow control), so the receiver is not overwhelmed.</li>
+<li>They must agree on error checking and on what to do when an error is found (ignore it, ask for the data again).</li>
+<li>They must agree on how a connection is set up, kept and closed (handshaking).</li>
+</ul>
+<div class="callout ms"><p>"Explain the term protocol" (2 marks): a set of rules (1) for the transmission of data between devices (1). "Why are protocols needed?" marks go to: devices from different manufacturers can communicate; agree the format, addressing, speed, error checking and handshaking; data is received and understood correctly.</p></div>
+
+<h3 class="sub-title">Protocols that prepare, address, send and receive data</h3>
+<p class="explanation">The table gives a summary. Each protocol is then explained in more detail. The layer is the TCP/IP layer the protocol works at (see the section on protocol layering).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Protocol</th><th>Layer</th><th>Main purpose</th></tr></thead>
+<tbody>
+<tr><td>TCP</td><td>Transport</td><td>Reliable, ordered, connection-oriented delivery of data between programs</td></tr>
+<tr><td>UDP</td><td>Transport</td><td>Fast, connectionless delivery with no guarantee</td></tr>
+<tr><td>IP</td><td>Internet</td><td>Addressing packets and routing them across networks</td></tr>
+<tr><td>ICMP</td><td>Internet</td><td>Error and diagnostic messages (ping, traceroute)</td></tr>
+<tr><td>IPsec</td><td>Internet</td><td>Authenticating and encrypting each IP packet (VPNs)</td></tr>
+<tr><td>ARP / InARP</td><td>Link (between link and internet)</td><td>Finding a MAC address from an IP address / an IP address from a link-layer address</td></tr>
+<tr><td>L2TP</td><td>Link (tunnelling)</td><td>Carrying one network's packets inside another's (VPNs)</td></tr>
+<tr><td>DHCP</td><td>Application</td><td>Giving devices an IP address and settings automatically</td></tr>
+<tr><td>HTTP / HTTPS</td><td>Application</td><td>Requesting and sending web pages (HTTPS encrypted)</td></tr>
+<tr><td>FTP</td><td>Application</td><td>Uploading and downloading files to and from a server</td></tr>
+<tr><td>SMTP</td><td>Application</td><td>Sending email</td></tr>
+<tr><td>POP3</td><td>Application</td><td>Downloading email from a server to one device</td></tr>
+<tr><td>IMAP</td><td>Application</td><td>Reading and managing email that stays on the server</td></tr>
+<tr><td>Telnet</td><td>Application</td><td>Unencrypted remote terminal access to a host</td></tr>
+<tr><td>SSH</td><td>Application</td><td>Encrypted remote terminal access and secure tunnels</td></tr>
+<tr><td>TLS / SSL</td><td>Between application and transport</td><td>Encrypting and authenticating a connection (HTTPS, secure email)</td></tr>
+</tbody></table></div>
+
+<h4>Transmission Control Protocol (TCP)</h4>
+<p class="explanation"><strong>TCP</strong> is a transport layer protocol that delivers a stream of data reliably between two programs. It is <strong>connection-oriented</strong>: a connection is set up before any data is sent.</p>
+<ol>
+<li><strong>Handshaking</strong>: the client sends a SYN (synchronise) segment; the server replies with SYN-ACK; the client replies with ACK. This is the <strong>three-way handshake</strong>, and the connection now exists.</li>
+<li>TCP splits the data into <strong>segments</strong> and gives each one a <strong>sequence number</strong> and the source and destination <strong>port numbers</strong> (which identify the program, for example port 443 for HTTPS).</li>
+<li>Each segment carries a <strong>checksum</strong>, so the receiver can detect errors.</li>
+<li>The receiver sends an <strong>acknowledgement</strong> (ACK) for the data it has received. If the sender gets no ACK within a set time, it resends the segment, so lost packets are reported and replaced.</li>
+<li>The receiver uses the sequence numbers to put the segments back in the right order and to discard duplicates.</li>
+<li><strong>Flow control</strong>: the receiver tells the sender how much data it can accept (the window), so it is not overwhelmed. TCP also slows down when the network is congested (<strong>congestion control</strong>).</li>
+<li>When finished, the connection is closed with FIN and ACK segments.</li>
+</ol>
+<p class="explanation">TCP is used where every byte must arrive correctly: web pages (HTTP, HTTPS), email (SMTP, POP3, IMAP), file transfer (FTP) and remote login (SSH). The cost is extra overhead and delay.</p>
+
+<h4>User Datagram Protocol (UDP)</h4>
+<p class="explanation"><strong>UDP</strong> is a transport layer protocol that sends separate messages called <strong>datagrams</strong> over IP. It is <strong>connectionless</strong>: there is no handshake, no acknowledgement, no resending and no ordering. Each datagram is simply sent. This gives a very low overhead and low delay.</p>
+<p class="explanation">The UDP header is only 8 bytes long and has four fields of 2 bytes (16 bits) each:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Field (2 bytes each)</th><th>How it is used</th></tr></thead>
+<tbody>
+<tr><td>Source port</td><td>Identifies the sending program, so a reply can be sent back to it. Optional: it can be zero if no reply is needed.</td></tr>
+<tr><td>Destination port</td><td>Identifies the program on the receiving device that the datagram is for (for example 53 for DNS). Mandatory.</td></tr>
+<tr><td>Length</td><td>The length of the header plus data in bytes. The minimum is 8 (a header with no data). It is used in checking the datagram for errors.</td></tr>
+<tr><td>Checksum</td><td>Calculated by the sender from the header and data; the receiver recalculates it. If they differ, the datagram is discarded. Optional in IPv4, mandatory in IPv6.</td></tr>
+</tbody></table></div>
+<p class="explanation">Uses of UDP: live streaming of audio and video, video conferencing and VoIP, online games, DNS lookups, DHCP, and sending router and network management data (SNMP). In live media a late packet is useless, so it is better to skip it than to wait for it to be resent.</p>
+<p class="explanation">Drawbacks of UDP: there is no acknowledgement, so delivery is unreliable and the sender does not know if data was lost; datagrams may arrive out of order; there is no flow or congestion control, so it can flood a busy network; the receiving program must deal with these problems itself, which makes it more complex.</p>
+<div class="callout ms"><p>"Describe the Transmission Control Protocol" credits: connection-oriented; handshaking; lost packets reported and resent; flow control; error checking; used where delivery must be guaranteed. "Describe the User Datagram Protocol" credits: datagrams sent over IP; checksums and port numbers; connectionless; no delivery report or guarantee; no handshaking; low overhead. For "how the UDP header is used" (6 marks) name the four 2-byte fields and say what each does.</p></div>
+
+<h4>Internet Protocol (IP)</h4>
+<p class="explanation"><strong>IP</strong> is the internet layer protocol that addresses packets and routes them from network to network. Every device has an <strong>IP address</strong>. IP puts a header on each packet holding the <strong>source</strong> and <strong>destination IP addresses</strong>, the <strong>time to live</strong> (TTL, a hop count that stops packets circling forever), the protocol of the data inside (TCP, UDP, ICMP) and the length.</p>
+<p class="explanation">IP is <strong>connectionless</strong> and gives <strong>best-effort</strong> delivery: it does not check that packets arrive, or that they arrive in order. Those jobs are left to TCP. Routers read the destination IP address of each packet and forward it towards that network.</p>
+
+<h4>Internet Control Message Protocol (ICMP)</h4>
+<p class="explanation"><strong>ICMP</strong> works at the internet layer alongside IP. Routers and hosts use it to send <strong>error messages</strong> and <strong>diagnostic information</strong> about the delivery of IP packets. It does not carry user data.</p>
+<ul>
+<li>"Destination unreachable": a router could not deliver a packet to the network, host or port.</li>
+<li>"Time exceeded": a packet's TTL reached zero, so the router discarded it.</li>
+<li><strong>Ping</strong> sends an ICMP <em>echo request</em>; the target sends back an <em>echo reply</em>. This tests if a device can be reached and measures the round-trip time.</li>
+<li><strong>Traceroute</strong> sends packets with TTL 1, 2, 3 and so on. Each router that discards one sends back "time exceeded", which reveals every router on the route.</li>
+</ul>
+
+<h4>Address Resolution Protocol (ARP) and Inverse ARP (InARP)</h4>
+<p class="explanation">On a local network, data is delivered in frames addressed by <strong>MAC address</strong>, but the sender usually knows only the destination's <strong>IP address</strong>. <strong>ARP</strong> finds the MAC address that belongs to a known IP address.</p>
+<ol>
+<li>The device looks in its <strong>ARP cache</strong> (a table of recent IP-to-MAC pairs). If the address is there, it uses it.</li>
+<li>If not, it <strong>broadcasts</strong> an ARP request to every device on the LAN: "Who has 192.168.1.20? Tell 192.168.1.5."</li>
+<li>Only the device with that IP address replies, sending its MAC address directly to the asker.</li>
+<li>The asker stores the pair in its ARP cache and sends the frame.</li>
+</ol>
+<p class="explanation">If the destination is on another network, ARP finds the MAC address of the <strong>default gateway</strong> (the router) instead, because the frame goes to the router first.</p>
+<p class="explanation"><strong>Inverse ARP (InARP)</strong> does the opposite: a device that knows a link-layer address finds the IP address that goes with it. It is used on networks such as Frame Relay, where a router knows the identifier of a virtual circuit (its link-layer address) and needs the IP address of the router at the other end of that circuit.</p>
+
+<h4>Dynamic Host Configuration Protocol (DHCP)</h4>
+<p class="explanation"><strong>DHCP</strong> is a network management protocol. A <strong>DHCP server</strong> automatically gives each device that joins the network an IP address and its other settings: the <strong>subnet mask</strong>, the <strong>default gateway</strong> and the DNS server address. The address is <strong>leased</strong> for a set time and must be renewed. The server keeps a database of addresses in use, so no two devices get the same one (no conflicts). DHCP messages are sent with UDP.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-label="DHCP exchange between a client and a DHCP server: discover, offer, request, acknowledge">
+<defs><marker id="arr-14-6-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="40" y="15" width="160" height="40"/>
+<text class="dg-text dg-bold" x="120" y="40" text-anchor="middle">New device (NIC)</text>
+<rect class="dg-fill" x="520" y="15" width="160" height="40"/>
+<text class="dg-text dg-bold" x="600" y="40" text-anchor="middle">DHCP server</text>
+<line class="dg-dash" x1="120" y1="55" x2="120" y2="285"/>
+<line class="dg-dash" x1="600" y1="55" x2="600" y2="285"/>
+<line class="dg-line" x1="120" y1="100" x2="598" y2="100" marker-end="url(#arr-14-6-a)"/>
+<text class="dg-text" x="360" y="90" text-anchor="middle">1 DHCPDISCOVER (broadcast)</text>
+<line class="dg-line" x1="600" y1="150" x2="122" y2="150" marker-end="url(#arr-14-6-a)"/>
+<text class="dg-text" x="360" y="140" text-anchor="middle">2 DHCPOFFER (address offered)</text>
+<line class="dg-line" x1="120" y1="200" x2="598" y2="200" marker-end="url(#arr-14-6-a)"/>
+<text class="dg-text" x="360" y="190" text-anchor="middle">3 DHCPREQUEST (accept offer)</text>
+<line class="dg-line" x1="600" y1="250" x2="122" y2="250" marker-end="url(#arr-14-6-a)"/>
+<text class="dg-text" x="360" y="240" text-anchor="middle">4 DHCPACK (confirmed, lease starts)</text>
+</svg>
+<figcaption>The four DHCP messages: Discover, Offer, Request, Acknowledge (remember "DORA").</figcaption></figure>
+<ol>
+<li><strong>Discover</strong>: the new device has no IP address, so it broadcasts a discover message over UDP to find a DHCP server.</li>
+<li><strong>Offer</strong>: a DHCP server replies with an offer of a free IP address and the settings.</li>
+<li><strong>Request</strong>: the device replies, asking to accept that offer.</li>
+<li><strong>Acknowledge</strong>: the server confirms (ACK), records the address as in use, and the lease starts. The NIC now uses that address.</li>
+</ol>
+<div class="callout ms"><p>"Describe how a NIC is automatically assigned an IP address" (3 marks): a DHCP server; the device sends a discover request over UDP; the server sends an offer; the device requests (accepts) it; the server sends an acknowledgement.</p></div>
+
+<h4>Hypertext Transfer Protocol (HTTP) and HTTPS</h4>
+<p class="explanation"><strong>HTTP</strong> is the application layer protocol of the World Wide Web. A browser (the client) sends an HTTP <strong>request</strong> to a web server, for example <code>GET /index.html</code> to ask for a page or <code>POST</code> to send form data. The server sends a <strong>response</strong>: a status code (200 OK, 404 Not Found) and the requested HTML, images and other files. HTTP normally uses TCP port 80. It sends everything as plain text, so anyone who intercepts it can read or change it.</p>
+<p class="explanation"><strong>HTTPS</strong> is the secure extension of HTTP. It is HTTP sent through a <strong>TLS</strong> (formerly SSL) connection, normally on port 443. It gives:</p>
+<ul>
+<li><strong>Encryption</strong>: data such as card details and passwords cannot be read if intercepted, so privacy is kept.</li>
+<li><strong>Data integrity</strong>: data cannot be altered in transit (for example to insert malware) without this being detected.</li>
+<li><strong>Authentication</strong>: the server's <strong>digital certificate</strong>, issued by a certificate authority, proves the website is genuine, which protects against fake sites and man-in-the-middle attacks.</li>
+</ul>
+<div class="callout ms"><p>"Explain why HTTPS is used between the shopper's browser and the website" (6 marks): secure extension of HTTP; uses TLS/SSL encryption; keeps data private (card details); checks data integrity; authenticates the site with a certificate; protects against man-in-the-middle attacks, alteration of data and insertion of malware.</p></div>
+
+<h4>File Transfer Protocol (FTP)</h4>
+<p class="explanation"><strong>FTP</strong> transfers files between a client and an <strong>FTP server</strong> over TCP. The user logs in with a username and password (or as "anonymous" on a public server). FTP uses two connections: a <strong>control connection</strong> (port 21) for commands such as listing folders, changing folder, upload (<code>PUT</code>/<code>STOR</code>) and download (<code>GET</code>/<code>RETR</code>), and a separate <strong>data connection</strong> (port 20 or a negotiated port) that carries the file itself. Secure versions are <strong>SFTP</strong> (file transfer over SSH) and <strong>FTPS</strong> (FTP over TLS).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>For FTP (for example a web designer uploading a site)</th><th>Against FTP</th></tr></thead>
+<tbody>
+<tr><td>Can transfer very large files, and many files or whole folders at once.</td><td>Plain FTP is not encrypted: usernames, passwords and files can be intercepted.</td></tr>
+<tr><td>Interrupted transfers can be resumed rather than restarted.</td><td>Access control is weak (simple passwords, anonymous logins).</td></tr>
+<tr><td>Transfers can be scheduled or queued.</td><td>Hard to automate or script reliably.</td></tr>
+<tr><td>FTP clients exist for all operating systems.</td><td>Easy to overwrite newer files on the server by accident.</td></tr>
+<tr><td>Faster than sending files by email, with no attachment size limit.</td><td>The separate data connection causes problems with firewalls; latency over many small files.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Evaluate the use of FTP by web designers" (6 marks): a maximum of 5 marks for one side, and a maximum of 5 if the answer is only a list. Give both sides and a short conclusion (for example: FTP is convenient, but SFTP should be used because plain FTP is unencrypted).</p></div>
+
+<h4>Tunnelling protocols, for example L2TP</h4>
+<p class="explanation"><strong>Tunnelling</strong> is carrying the packets of one network or protocol inside the packets of another, across a network in between. The original packet (with its own header) becomes the payload of a new packet. This is called <strong>encapsulation</strong>. The network in between does not examine or alter the inner packet; it just delivers the outer one. At the far end of the tunnel the outer header is removed (<strong>decapsulation</strong>) and the original packet continues.</p>
+<p class="explanation"><strong>Layer 2 Tunneling Protocol (L2TP)</strong> tunnels data link layer (layer 2) frames, such as PPP frames, across an IP network by putting them inside UDP packets. L2TP itself does <strong>not</strong> encrypt, so it is almost always used with IPsec (<strong>L2TP/IPsec</strong>), which encrypts and authenticates the tunnel. Together they are used to build a <strong>VPN</strong>.</p>
+<ol>
+<li>The data is split into packets.</li>
+<li>The tunnelling protocol encapsulates each packet inside a packet of the public network (the internet), with the tunnel end points as source and destination.</li>
+<li>Optionally the inner packet is encrypted (IPsec, SSH or TLS), so its contents and even its original addresses and protocol are hidden.</li>
+<li>At the destination the packet is decapsulated (and decrypted) and passed to the private network.</li>
+</ol>
+<p class="explanation">Uses of tunnelling: setting up a <strong>VPN</strong> so data stays private across a public network; secure <strong>remote working</strong>; connecting two LANs that use different protocols (for example carrying IPv6 packets across an IPv4 network); and getting past firewall rules or restrictions by wrapping blocked traffic in allowed traffic.</p>
+<div class="callout ms"><p>"Explain how tunnelling protocols can increase data security" (4 marks): data is exchanged privately across a public network; encapsulation hides the contents and the protocol being used; works at the link layer; the payload can be encrypted; uses protocols such as SSL/TLS, IPsec or HTTPS. For L2TP: packets cross another network without being examined or altered; connects LANs with different protocols; supports VPNs.</p></div>
+
+<h4>Email protocols: SMTP, POP3 and IMAP</h4>
+<p class="explanation"><strong>Simple Mail Transfer Protocol (SMTP)</strong> is used to <strong>send</strong> email: from the user's email client to their mail server, and from that mail server to the recipient's mail server. It is a "push" protocol (normally TCP port 25, or 587 for clients). SMTP cannot be used to collect mail from a mailbox.</p>
+<p class="explanation">To <strong>receive</strong> email, the client uses POP3 or IMAP to read the mailbox on the mail server.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Post Office Protocol 3 (POP3)</th><th>Internet Message Access Protocol (IMAP)</th></tr></thead>
+<tbody>
+<tr><td>Where mail is kept</td><td>Downloaded to one device; usually deleted from the server</td><td>Stays on the server; the device works with a copy</td></tr>
+<tr><td>Several devices</td><td>Poor: each device downloads separately; read or deleted status is not shared</td><td>Several clients can connect at once, and changes are synchronised across all devices</td></tr>
+<tr><td>Folders and flags</td><td>Only on the device</td><td>Folders and message flags (read, replied, flagged) are kept on the server</td></tr>
+<tr><td>Downloading</td><td>Whole messages</td><td>Can fetch only headers, or a message without its attachments (partial fetch)</td></tr>
+<tr><td>Searching</td><td>On the device</td><td>Can search on the server</td></tr>
+<tr><td>Connection</td><td>Connect, download, disconnect</td><td>Can stay connected and be told of new mail at once</td></tr>
+<tr><td>Best for</td><td>One device, reading offline, little server storage</td><td>Smartphones plus other devices; access from anywhere</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the features of IMAP that make it suitable for email on smartphones" (8 marks): multiple clients at the same time; changes synchronised across devices; folders on the server; constant connection; partial fetch without attachments (saves mobile data); message flags on the server; server-side search.</p></div>
+
+<h4>Telnet and SSH</h4>
+<p class="explanation"><strong>Telnet</strong> gives a user a text-based connection between a <strong>virtual terminal</strong> on their computer and a <strong>remote host</strong> (a server, router or switch), normally on TCP port 23. The user types commands as if sitting at the remote machine. It is used for configuring and diagnosing network devices and for testing whether a port on a server is open. Its big drawback is that everything, including the password, is sent as <strong>plain text</strong>, and once logged in the user can have unrestricted access. So it is rarely used across the internet now.</p>
+<p class="explanation"><strong>Secure Shell (SSH)</strong> does the same job securely. It is a client-server, application layer protocol (TCP port 22) that sets up an <strong>encrypted</strong>, authenticated link between a terminal or application and a remote server.</p>
+<ol>
+<li>The client connects; the server proves its identity with its host key.</li>
+<li>Client and server agree an encryption method and generate session keys automatically (key exchange).</li>
+<li>The user is authenticated by password (sent encrypted) or by a public/private <strong>key pair</strong>.</li>
+<li>All commands and output are then encrypted, and checked for tampering.</li>
+</ol>
+<p class="explanation">SSH is also used for secure file transfer (SFTP) and to create an encrypted <strong>tunnel</strong> for other traffic.</p>
+
+<h4>Internet Protocol Security (IPsec)</h4>
+<p class="explanation"><strong>IPsec</strong> is a suite of protocols that works at the <strong>internet layer</strong> to secure IP packets. Because it works below the applications, it protects all traffic, whatever program sends it.</p>
+<ol>
+<li>At the start, the two ends authenticate each other (with certificates or a shared key) and negotiate keys (the Internet Key Exchange, IKE).</li>
+<li>Each packet is <strong>authenticated</strong>, so the receiver knows where it came from and that it was not changed (the Authentication Header, AH, or ESP).</li>
+<li>The data is <strong>encrypted</strong> at the source and decrypted at the destination (Encapsulating Security Payload, ESP). New keys are used for each session.</li>
+<li>In <strong>tunnel mode</strong> the whole original packet is encrypted and put inside a new one, which is how IPsec is used in <strong>VPNs</strong>; in transport mode only the payload is encrypted.</li>
+</ol>
+<div class="callout ms"><p>"Explain how SSH and IPsec operate" (2 + 2): SSH sets up an encrypted secure link between an application or terminal and a remote server, is client-server, works at the application layer and generates keys automatically. IPsec exchanges keys or certificates at the start, encrypts the session's data with per-session keys, works at the internet layer and supports VPNs.</p></div>
+
+<h4>TLS/SSL</h4>
+<p class="explanation"><strong>Secure Sockets Layer (SSL)</strong> and its replacement <strong>Transport Layer Security (TLS)</strong> encrypt and authenticate a connection between a client and a server. SSL is now out of date and insecure, but the name is still used. TLS sits between the application layer and TCP, and secures HTTPS, secure email and many other services. Before any data is sent, a <strong>TLS handshake</strong> takes place:</p>
+<div class="derive" data-title="The TLS handshake in a client-server network">
+<div class="step"><p>A browser connects to a shop's web server over HTTPS. What happens before any page data is sent?</p></div>
+<div class="step"><p>1. The client sends a "client hello": the TLS versions it supports and a list of encryption methods (cipher suites) it can use.</p></div>
+<div class="step"><p>2. The server replies with a "server hello", choosing the version and encryption method to use, and sends its <strong>digital certificate</strong>, which contains its <strong>public key</strong>.</p></div>
+<div class="step"><p>3. The client checks the certificate: it was issued by a trusted <strong>certificate authority</strong>, it is in date, and it belongs to the site being visited. If not, the browser warns the user.</p></div>
+<div class="step"><p>4. The client and server use the public key to agree a shared <strong>session key</strong> safely, without sending it in readable form.</p></div>
+<div class="step"><p>5. All data in the session is then encrypted with the session key (symmetric encryption, which is fast), and each message includes a check value so tampering is detected.</p><p class="why">Public-key encryption is used only to set up the session key, because it is slow; the bulk data uses the faster symmetric key.</p></div>
+</div>
+<div class="callout ms"><p>"Describe how SSL/TLS is used in client-server networks" (6 marks): secure exchange of data (browsing, file transfers); server sends a digital certificate with its public key; client checks the CA, date and owner; handshake with versions and list of encryption methods; server chooses the encryption; all of this happens before data transfer.</p></div>
+<div class="callout tip"><p>For a "describe the protocols a bank's VPN could use" question, five protocols score: IPsec (encrypts packets), L2TP with IPsec (tunnel plus encryption), SSL/TLS (handshake and encryption), PPTP (an older tunnelling protocol that encapsulates packets) and SSH (creates an encrypted tunnel).</p></div>
+
+<h3 class="sub-title">Methods of sending data over a network</h3>
+
+<h4>Packet switching</h4>
+<p class="explanation">In <strong>packet switching</strong> the data is split into small pieces called <strong>packets</strong>. Each packet is sent separately across a network shared with other users. Routers (or switches) read each packet's destination address and send it on by the best route available at that moment, so packets of one message may take <strong>different routes</strong> and arrive <strong>out of order</strong>. At the destination they are put back in order using their sequence numbers. Lost or damaged packets are requested again (when TCP is used). The internet uses packet switching.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="Structure of a packet: header, payload and trailer, with the contents of each">
+<rect class="dg-fill" x="20" y="20" width="300" height="46"/>
+<text class="dg-text dg-bold" x="170" y="49" text-anchor="middle">Header</text>
+<rect class="dg-box" x="320" y="20" width="250" height="46"/>
+<text class="dg-text dg-bold" x="445" y="49" text-anchor="middle">Payload (data)</text>
+<rect class="dg-accent" x="570" y="20" width="130" height="46"/>
+<text class="dg-text dg-bold" x="635" y="49" text-anchor="middle">Trailer</text>
+<text class="dg-small" x="170" y="92" text-anchor="middle">source IP address</text>
+<text class="dg-small" x="170" y="112" text-anchor="middle">destination IP address</text>
+<text class="dg-small" x="170" y="132" text-anchor="middle">packet (sequence) number</text>
+<text class="dg-small" x="170" y="152" text-anchor="middle">total number of packets</text>
+<text class="dg-small" x="170" y="172" text-anchor="middle">TTL (hop limit), protocol, length</text>
+<text class="dg-small" x="445" y="92" text-anchor="middle">part of the file, page</text>
+<text class="dg-small" x="445" y="112" text-anchor="middle">or message being sent</text>
+<text class="dg-small" x="635" y="92" text-anchor="middle">error check</text>
+<text class="dg-small" x="635" y="112" text-anchor="middle">(checksum or CRC)</text>
+<text class="dg-small" x="635" y="132" text-anchor="middle">end of packet</text>
+</svg>
+<figcaption>What is contained in a packet. In IP the checksum is in the header; in an Ethernet frame the error check (CRC) is in the trailer.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>Contents and why</th></tr></thead>
+<tbody>
+<tr><td>Header</td><td>Source address (so replies and error messages can be returned); destination address (so routers can forward it); sequence number and number of packets (so the data can be reassembled in order and missing packets spotted); time to live or hop limit (so lost packets are discarded and do not circle forever); the protocol and length.</td></tr>
+<tr><td>Payload</td><td>The actual data: one piece of the file, web page, video or message.</td></tr>
+<tr><td>Trailer</td><td>An error-checking value (checksum or cyclic redundancy check) so the receiver can detect corruption; a marker for the end of the packet.</td></tr>
+</tbody></table></div>
+
+<h4>Modes of connection: connection mode and connectionless mode</h4>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Connection mode (connection-oriented)</th><th>Connectionless (datagram) mode</th></tr></thead>
+<tbody>
+<tr><td>How it works</td><td>A connection or virtual circuit is set up between sender and receiver before data is sent, and closed afterwards.</td><td>Each packet (datagram) carries the full destination address and is sent on its own, with no set-up.</td></tr>
+<tr><td>Route</td><td>Packets usually follow the path set up for the connection, so they arrive in order.</td><td>Each packet is routed independently and may take a different path and arrive out of order.</td></tr>
+<tr><td>Reliability</td><td>Can acknowledge, resend and order data (TCP).</td><td>No guarantee of delivery; no acknowledgement.</td></tr>
+<tr><td>Overhead and speed</td><td>Set-up time and more control data.</td><td>Low overhead, quick to start.</td></tr>
+<tr><td>Why used</td><td>Where all data must arrive correctly: files, web pages, email, bank transactions.</td><td>Where speed matters more than perfection: live video and audio, games, DNS; and for broadcasting.</td></tr>
+<tr><td>Examples</td><td>Frame Relay, TCP</td><td>Ethernet, IP, UDP</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>TCP</strong> is connection mode because of its three-way handshake, acknowledgements and sequence numbers (see above). <strong>Ethernet</strong> is connectionless: a frame is simply put on the LAN addressed to a MAC address. <strong>IP</strong> is connectionless: each packet is routed on its own. <strong>UDP</strong> is connectionless: datagrams are sent with no handshake.</p>
+<p class="explanation"><strong>Frame Relay</strong> is a packet-switching technology used by telecommunications companies to connect an organisation's sites in a WAN. It works at the physical and data link layers. Before data is sent, a <strong>virtual circuit</strong> is set up between two sites (a permanent or switched virtual circuit), and each frame carries the identifier (address) of its virtual circuit; this is why it counts as connection mode. Many virtual circuits share one physical line (<strong>multiplexing</strong>). Frames can be of variable size.</p>
+<ul>
+<li>Why it is used: high-speed, low-cost transport of data between sites; one physical connection carries many virtual circuits; it uses little processing at each switch because it only <strong>detects</strong> errors (with a check value) and drops bad frames, without asking for them to be resent.</li>
+<li>Drawbacks: delivery is unreliable, because damaged frames and frames that arrive when the network is congested are simply discarded; there is no acknowledgement, so the sending devices (for example TCP) must notice and resend lost data; frames can arrive out of sequence; there is no flow control. It needs a reliable, low-error medium such as digital or fibre-optic lines.</li>
+</ul>
+
+<h4>Circuit switching</h4>
+<p class="explanation">In <strong>circuit switching</strong> a dedicated path (circuit) is set up between the sender and the receiver before any data is sent, and it is kept for the whole of the communication. The traditional telephone network works like this. All the data follows the same route and arrives in order.</p>
+<p class="explanation">Each link between exchanges can carry many calls at once because it is divided into <strong>communication channels</strong> by multiplexing (by time slots or by frequency). When a circuit is set up, one channel on every link along the route is reserved for that connection alone. Nobody else can use that channel until the call ends, even when no data is being sent.</p>
+<ol>
+<li>Set-up: the circuit is established through the switches and a channel is reserved on each link.</li>
+<li>Transfer: data flows along the circuit with the full bandwidth of the channel and a constant delay.</li>
+<li>Release: the circuit is cleared and the channels become free for others.</li>
+</ol>
+
+<h4>Message switching</h4>
+<p class="explanation">In <strong>message switching</strong> the <strong>whole message</strong> is sent as one unit, with the destination address attached. There is no dedicated path. It uses <strong>store and forward</strong>:</p>
+<ol>
+<li>The source sends the whole message to the first node (switch).</li>
+<li>The node <strong>stores</strong> the complete message in its storage.</li>
+<li>When a link to the next node is free, it <strong>forwards</strong> the message there, chosen using the destination address, and then deletes its copy.</li>
+<li>This is repeated from node to node until the message reaches the destination. The source and destination are never directly connected.</li>
+</ol>
+<p class="explanation">Why message switching is used: links are shared, so bandwidth is used efficiently; messages are stored, so they are not lost when a link fails or is congested and can be retried; urgent messages can be given priority; one message can be broadcast to several destinations; a message can wait at a node until the recipient collects it. Drawbacks: every node needs enough storage for whole messages; delays are long and unpredictable, so it is no good for real-time communication; messages are stored at nodes, which is less secure.</p>
+<div class="callout ms"><p>"Explain why the route is called store and forward" (8 marks): each switch has storage; the whole message is sent to the first switch; it is stored; then forwarded to the next switch; then deleted from the first; repeated until it reaches the destination; source and destination are not directly connected; links are multiplexed; this is message switching.</p></div>
+
+<h4>Comparing the three methods</h4>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Circuit switching</th><th>Message switching</th><th>Packet switching</th></tr></thead>
+<tbody>
+<tr><td>Unit sent</td><td>Continuous stream</td><td>Whole message</td><td>Small packets</td></tr>
+<tr><td>Path</td><td>Dedicated, set up first</td><td>Chosen at each node</td><td>Chosen per packet; packets may take different routes</td></tr>
+<tr><td>Bandwidth</td><td>Channel reserved even when idle (wasteful)</td><td>Shared (efficient)</td><td>Shared (efficient)</td></tr>
+<tr><td>Delay</td><td>Set-up delay, then constant and low</td><td>Long; storage at every node</td><td>Low but variable</td></tr>
+<tr><td>Order</td><td>Always in order</td><td>One unit, so in order</td><td>May arrive out of order; reassembled</td></tr>
+<tr><td>Failure</td><td>A broken link ends the call</td><td>Message waits or is re-routed</td><td>Packets re-routed round the fault</td></tr>
+<tr><td>Security</td><td>Higher: one dedicated route, harder to intercept</td><td>Lower: whole message stored at nodes</td><td>Packets spread over routes, but on shared links</td></tr>
+<tr><td>Best for</td><td>Live voice and video needing constant quality</td><td>Non-urgent messages, broadcasts</td><td>Internet data, email, web, files</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe the differences between message, circuit and packet switching for confidential international messages" (8 marks): packets are split into pieces that travel by different routes; circuit switching keeps a dedicated connection with the full bandwidth, giving higher quality and security; message switching stores messages at nodes, which is less secure; packet and message switching are more efficient because links are shared.</p></div>
+
+<h3 class="sub-title">Network addressing: MAC and IP addresses</h3>
+
+<h4>Media Access Control (MAC) addresses</h4>
+<p class="explanation">A <strong>MAC address</strong> is a unique identifier given to every network interface card (wired or wireless) by its manufacturer. It is 48 bits (6 bytes), written as 12 hexadecimal digits in pairs, for example <code>00:1A:2B:3C:4D:5E</code>. The first 3 bytes identify the manufacturer; the last 3 are the card's own serial number. It normally never changes, wherever the device goes (although software can "spoof" it).</p>
+<p class="explanation">Purpose and use: MAC addresses are used at the data link layer to deliver frames <strong>within one local network</strong>. A switch learns which MAC address is on which port and sends each frame only there. A NIC accepts frames sent to its own MAC address (or to the broadcast address) and ignores the rest. Wireless access points can use MAC filtering to allow only known devices. A MAC address does not say where a device is, so it cannot be used to route across the internet.</p>
+
+<h4>IP addresses (IPv4 and IPv6)</h4>
+<p class="explanation">An <strong>IP address</strong> is a logical address given to a device on a network. It is used at the internet layer to deliver packets <strong>across networks</strong>. It can be <strong>static</strong> (fixed, set by hand, used for servers and printers) or <strong>dynamic</strong> (given by DHCP and may change).</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>IPv4</th><th>IPv6</th></tr></thead>
+<tbody>
+<tr><td>Length</td><td>32 bits (4 bytes)</td><td>128 bits (16 bytes)</td></tr>
+<tr><td>Written as</td><td>4 denary numbers 0 to 255 separated by dots: <code>192.168.1.20</code></td><td>8 groups of 4 hex digits separated by colons: <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>; leading zeros can be dropped and one run of zero groups replaced by <code>::</code>, giving <code>2001:db8::ff00:42:8329</code></td></tr>
+<tr><td>Number of addresses</td><td>2<sup>32</sup>, about 4.3 billion: not enough for every device</td><td>2<sup>128</sup>, about 3.4 &times; 10<sup>38</sup>: effectively unlimited</td></tr>
+<tr><td>Other points</td><td>Shortage handled by private addresses and NAT (many devices share one public address); header has a checksum</td><td>Every device can have its own public address; simpler header with no checksum; IPsec support built into the standard; automatic address configuration</td></tr>
+</tbody></table></div>
+<p class="explanation">An IP address has two parts: the <strong>network part</strong> (which network the device is on) and the <strong>host part</strong> (which device on that network). The <strong>subnet mask</strong> shows where the split is. With mask <code>255.255.255.0</code>, the first three numbers are the network and the last is the host.</p>
+<p class="explanation">How an IP address is used when data is exchanged:</p>
+<ul>
+<li>It uniquely identifies the device on the network (or on the internet, if it is public).</li>
+<li>The sender puts its own address as the <strong>source</strong> and the receiver's as the <strong>destination</strong> in the header of every packet.</li>
+<li>Routers compare the destination address with their routing tables to choose where to send the packet next.</li>
+<li>The receiving device's NIC accepts packets with its address and discards others; the source address tells it where to send the reply.</li>
+</ul>
+<p class="explanation">Type an address and a subnet mask to see the network and host parts in binary.</p>
+<div class="cs-widget" data-widget="ip"></div>
+<div class="derive" data-title="Why can laptop C not talk directly to the others?">
+<div class="step"><p>Five laptops on a LAN all use subnet mask 255.255.255.0. A: 192.168.1.10, B: 192.168.1.11, C: 192.168.2.12, D: 192.168.1.13, E: 192.168.1.14. Laptop C cannot communicate directly with the others. Explain why.</p></div>
+<div class="step"><p>The mask 255.255.255.0 means the first three numbers are the network part. A, B, D and E have network part 192.168.1; C has 192.168.2.</p></div>
+<div class="step"><p>So C is on a different logical network (subnet) from the others. Devices send packets directly only to addresses on their own network; packets for another network go to the router. With no router between them, C's packets are not received by the others, and theirs not by C.</p><p class="why">Fix: give C an address in 192.168.1.x that no other device uses (or let DHCP assign it).</p></div>
+</div>
+
+<h3 class="sub-title">Static and dynamic routing</h3>
+<p class="explanation"><strong>Routing</strong> is choosing the path that network traffic takes from one network to another. Each router has a <strong>routing table</strong>, a list of known destination networks and where to send packets for each. When a packet arrives, the router reads its destination IP address, finds the best matching entry in the table, and forwards the packet to the <strong>next hop</strong> (the next router) through the right interface. If nothing matches, it uses the <strong>default route</strong>. Each router only decides the next step, not the whole route.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Destination network</th><th>Subnet mask</th><th>Next hop</th><th>Interface</th><th>Metric</th></tr></thead>
+<tbody>
+<tr><td>192.168.1.0</td><td>255.255.255.0</td><td>Directly connected</td><td>eth0</td><td>0</td></tr>
+<tr><td>10.20.0.0</td><td>255.255.0.0</td><td>172.16.0.2</td><td>eth1</td><td>2</td></tr>
+<tr><td>10.30.0.0</td><td>255.255.0.0</td><td>172.16.0.6</td><td>eth2</td><td>3</td></tr>
+<tr><td>0.0.0.0 (default)</td><td>0.0.0.0</td><td>203.0.113.1</td><td>eth3</td><td>1</td></tr>
+</tbody></table></div>
+<p class="explanation">The <strong>metric</strong> is the cost of the route (for example the number of hops); if there are two routes to one network, the lower metric is chosen.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Static routing</th><th>Dynamic routing</th></tr></thead>
+<tbody>
+<tr><td>How routes get into the table</td><td>Entered by hand by the network administrator</td><td>Learnt automatically: routers exchange information with routing protocols and update their tables</td></tr>
+<tr><td>When a link fails</td><td>Route stays the same, so packets are lost until the administrator changes it</td><td>Routers notice and re-route round the fault automatically</td></tr>
+<tr><td>Advantages</td><td>No bandwidth used for route updates; little router processing or memory; predictable paths; more secure, as routes cannot be changed by false messages; simple for small networks</td><td>Adapts to failures and congestion; little work for the administrator; scales to large networks; can choose the best current path</td></tr>
+<tr><td>Disadvantages</td><td>Does not adapt to failures or changes; time-consuming and error-prone for large networks; every change must be made by hand on each router</td><td>Uses bandwidth and router processing to send updates; more complex to set up; routing information could be faked by an attacker; paths are less predictable</td></tr>
+<tr><td>Typical use</td><td>Small networks; a default route to an ISP; stub networks with one way out</td><td>Large networks, ISPs and the internet</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="How a video stream reaches a home user across routers">
+<div class="step"><p>A video server on network 1 streams to a home user on network 3. Routers B, C, E, F and G connect the networks. Describe how the video travels.</p></div>
+<div class="step"><p>The home user's device requests the stream. The server splits the video into IP packets, each with the source and destination IP addresses in its header (packet switching).</p></div>
+<div class="step"><p>Each router reads the destination IP address, compares it with its routing table, and forwards the packet to the next router on the best route, for example B to C to E to G (a static route).</p></div>
+<div class="step"><p>If link C to E fails or is congested, dynamic routing updates the tables and packets go B to C to F to G instead. Packets may take different routes and arrive out of order.</p></div>
+<div class="step"><p>The last router passes the packets to the home network, where they are put back in order and played. Routers can use quality of service (QoS) to prioritise video packets.</p><p class="why">Each router decides only the next hop; no router knows the whole route.</p></div>
+</div>
+
+<h3 class="sub-title">Routing protocols</h3>
+<p class="explanation">A <strong>routing protocol</strong> is the set of rules routers use to share information about the networks they can reach, so that each router can build and update its routing table (dynamic routing). The internet is made of many <strong>autonomous systems</strong> (AS): networks under one organisation's control, such as an ISP or a large company, each with its own routing policy.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Function</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><strong>Interior gateway protocol</strong> (IGP)</td><td>Exchanges routing information between routers <strong>inside one</strong> autonomous system. Aims to find the fastest or shortest path, and to react quickly to changes.</td><td><strong>RIP</strong> (Routing Information Protocol): a distance-vector protocol; routers send their tables to neighbours, and the route with the fewest hops is chosen (maximum 15). <strong>OSPF</strong> (Open Shortest Path First): a link-state protocol; each router builds a map of the whole network and works out the lowest-cost path.</td></tr>
+<tr><td><strong>Exterior gateway protocol</strong> (EGP)</td><td>Exchanges routing information <strong>between</strong> different autonomous systems, so that networks run by different organisations can reach each other. Routes are chosen by policy (agreements, cost) as well as distance.</td><td>BGP is the exterior gateway protocol used on the internet today. (An early protocol actually called EGP was used before BGP replaced it.)</td></tr>
+<tr><td><strong>Border Gateway Protocol</strong> (BGP)</td><td>Runs on the <strong>border routers</strong> at the edge of each autonomous system. Each border router tells its neighbours which networks it can reach and the list of autonomous systems the route passes through (a path-vector protocol). Routers choose routes using this path and the organisation's policies, and avoid loops. BGP is what holds the internet together.</td><td>An ISP's border router announcing its customers' networks to other ISPs.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Interior = inside one organisation's network; exterior = between organisations; border = the routers on the edge that do the exterior job, using BGP.</p></div>
+
+<h3 class="sub-title">Protocol layering: TCP/IP and the OSI model</h3>
+<p class="explanation">Networking is split into <strong>layers</strong>. Each layer has a specific job, uses the services of the layer below and provides services to the layer above. Each layer has its own protocols. Layering simplifies a complex task, lets one layer be changed without affecting the others, and lets different manufacturers build products that work together because they follow the same standards.</p>
+<p class="explanation">When data is sent it passes <strong>down</strong> the layers; each layer adds its own header (<strong>encapsulation</strong>). It crosses the network at the bottom layer, and at the receiver passes <strong>up</strong> the layers, each removing its header.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 400" role="img" aria-label="The seven OSI layers beside the four TCP/IP layers, with example protocols">
+<text class="dg-text dg-bold" x="145" y="26" text-anchor="middle">OSI model</text>
+<text class="dg-text dg-bold" x="390" y="26" text-anchor="middle">TCP/IP suite</text>
+<text class="dg-text dg-bold" x="600" y="26" text-anchor="middle">Example protocols</text>
+<rect class="dg-box" x="30" y="40" width="230" height="44"/>
+<text class="dg-text" x="145" y="67" text-anchor="middle">7 Application</text>
+<rect class="dg-box" x="30" y="88" width="230" height="44"/>
+<text class="dg-text" x="145" y="115" text-anchor="middle">6 Presentation</text>
+<rect class="dg-box" x="30" y="136" width="230" height="44"/>
+<text class="dg-text" x="145" y="163" text-anchor="middle">5 Session</text>
+<rect class="dg-box" x="30" y="184" width="230" height="44"/>
+<text class="dg-text" x="145" y="211" text-anchor="middle">4 Transport</text>
+<rect class="dg-box" x="30" y="232" width="230" height="44"/>
+<text class="dg-text" x="145" y="259" text-anchor="middle">3 Network</text>
+<rect class="dg-box" x="30" y="280" width="230" height="44"/>
+<text class="dg-text" x="145" y="307" text-anchor="middle">2 Data link</text>
+<rect class="dg-box" x="30" y="328" width="230" height="44"/>
+<text class="dg-text" x="145" y="355" text-anchor="middle">1 Physical</text>
+<rect class="dg-fill" x="300" y="40" width="180" height="140"/>
+<text class="dg-text dg-bold" x="390" y="115" text-anchor="middle">Application</text>
+<rect class="dg-fill" x="300" y="184" width="180" height="44"/>
+<text class="dg-text dg-bold" x="390" y="211" text-anchor="middle">Transport</text>
+<rect class="dg-fill" x="300" y="232" width="180" height="44"/>
+<text class="dg-text dg-bold" x="390" y="259" text-anchor="middle">Internet</text>
+<rect class="dg-fill" x="300" y="280" width="180" height="92"/>
+<text class="dg-text dg-bold" x="390" y="331" text-anchor="middle">Link</text>
+<text class="dg-small" x="600" y="100" text-anchor="middle">HTTP, HTTPS, FTP, SMTP,</text>
+<text class="dg-small" x="600" y="120" text-anchor="middle">POP3, IMAP, SSH, Telnet, DHCP</text>
+<text class="dg-small" x="600" y="211" text-anchor="middle">TCP, UDP</text>
+<text class="dg-small" x="600" y="259" text-anchor="middle">IP, ICMP, IPsec</text>
+<text class="dg-small" x="600" y="320" text-anchor="middle">Ethernet, Wi-Fi, Frame Relay,</text>
+<text class="dg-small" x="600" y="340" text-anchor="middle">ARP, L2TP</text>
+</svg>
+<figcaption>How the layers line up. The TCP/IP application layer does the work of OSI layers 5, 6 and 7; its link layer does the work of OSI layers 1 and 2. Some books split the TCP/IP link layer into data link and physical, giving five layers.</figcaption></figure>
+
+<h4>The function of each layer in the TCP/IP suite</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>Function</th></tr></thead>
+<tbody>
+<tr><td>Application</td><td>Provides network services directly to user programs (web, email, file transfer, remote login). Sets the rules and format for the data the program exchanges. Protocols: HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DHCP, DNS, SSH, Telnet.</td></tr>
+<tr><td>Transport</td><td>Splits the data into segments and passes them between the right programs on the two hosts, using port numbers. TCP adds sequence numbers, acknowledgements, error checking and flow control for reliable delivery; UDP sends quickly without them.</td></tr>
+<tr><td>Internet</td><td>Sets the rules for addressing packets: adds the source and destination IP addresses to each packet and routes the packets across networks, through routers, towards the destination. Checks the address of an arriving packet and discards it if it is not for this host. It does not guarantee delivery or correct errors in the data. Protocols: IP (IPv4, IPv6), ICMP, IPsec.</td></tr>
+<tr><td>Link (network access)</td><td>Sends the packet across one physical link to the next device: puts it into a frame with MAC addresses and an error check, and turns it into signals on the medium (cable, fibre, radio). Protocols and standards: Ethernet, Wi-Fi (IEEE 802.11), ARP, Frame Relay.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the function of the internet layer" (4 marks): sets rules for addressing packets only, not for delivery or error checking; adds the source and destination addresses; changes the (link) addresses as the packet is routed across networks; checks the address of an arriving packet and discards it if wrong. "Identify a protocol at the internet layer": IP, IPv4, IPv6, IPsec or ICMP. "At the transport layer": TCP or UDP.</p></div>
+
+<h4>The function of each layer in the OSI model</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>Function</th></tr></thead>
+<tbody>
+<tr><td>7 Application</td><td>The interface between the user's programs and the network: provides services such as web browsing, email and file transfer, and identifies the communication partners.</td></tr>
+<tr><td>6 Presentation</td><td>Converts the data from the application's format into a standard format for transmission (and back again on receipt), because different applications and computers use different formats (for example character codes). Also does <strong>encryption and decryption</strong> and <strong>compression</strong>. It is the interface between the application and session layers.</td></tr>
+<tr><td>5 Session</td><td>Opens, manages and closes the <strong>session</strong> (the dialogue) between two applications: who sends when, and checkpoints so that a long transfer can be restarted from the last checkpoint if it fails.</td></tr>
+<tr><td>4 Transport</td><td>End-to-end delivery between hosts: segmenting, sequencing, error recovery and flow control; offers connection-oriented or connectionless service.</td></tr>
+<tr><td>3 Network</td><td>Logical (IP) addressing and routing of packets between networks, choosing the path. Routers work here.</td></tr>
+<tr><td>2 Data link</td><td>Delivers frames between devices on the same link, using MAC addresses; detects errors in frames; controls access to the shared medium. Switches and bridges work here.</td></tr>
+<tr><td>1 Physical</td><td>Transmits the raw bits as electrical, light or radio signals; defines cables, connectors, voltages and bit rates. Hubs, repeaters and cables work here.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>To remember the OSI layers from 7 down to 1: "All People Seem To Need Data Processing" (Application, Presentation, Session, Transport, Network, Data link, Physical).</p></div>
+
+<h4>Comparing the two schemes</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Similarities</th><th>Differences</th></tr></thead>
+<tbody>
+<tr><td>Both are logical frameworks for network standards.</td><td>OSI has 7 layers; TCP/IP has 4 (or 5 in some versions).</td></tr>
+<tr><td>Both use a layered architecture, each layer with specific functions.</td><td>OSI splits the application work into three layers (application, presentation, session); TCP/IP has one application layer.</td></tr>
+<tr><td>Both simplify a complex process by dividing it up.</td><td>OSI separates the physical and data link layers; TCP/IP joins them in one link layer.</td></tr>
+<tr><td>Both have transport and network (internet) layers that do similar jobs.</td><td>The OSI network layer supports both connection-oriented and connectionless service; the TCP/IP internet layer is connectionless only (IP).</td></tr>
+<tr><td>Both make it possible for equipment from different manufacturers to work together (interoperability), by referencing standards.</td><td>The OSI transport layer guarantees delivery; in TCP/IP that depends on whether TCP (guaranteed) or UDP (not) is used.</td></tr>
+<tr><td></td><td>TCP/IP grew from the protocols actually used on the internet; OSI is a general reference model, mainly used for teaching and describing networks.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "three similarities" and "three differences" questions, each point must be a full comparison. "OSI has seven layers but TCP/IP has four" scores; "OSI has seven layers" alone does not.</p></div>
+
+<h3 class="sub-title">Firewalls</h3>
+<p class="explanation">A <strong>firewall</strong> is hardware, software or both that sits between a network (or a single computer) and the outside, usually the internet, and <strong>controls access</strong> by checking all traffic coming in and going out against a set of <strong>rules</strong>. Traffic that matches an "allow" rule passes; traffic that matches a "deny" rule, or no rule, is blocked.</p>
+<h4>How firewalls are used</h4>
+<ul>
+<li><strong>Packet filtering</strong>: checks each packet's header: source and destination IP address, port number (which identifies the service, for example 443 for HTTPS, 23 for Telnet), protocol (TCP, UDP, ICMP) and direction.</li>
+<li><strong>Stateful inspection</strong>: remembers the connections that inside users started, and lets in only replies that belong to those connections; unrequested incoming traffic is blocked.</li>
+<li><strong>Application-level (proxy) firewall</strong>: examines the contents of the traffic for a particular application, for example blocking certain websites or file types or scanning for malware.</li>
+<li>Prevents unauthorised access and hacking from outside; stops malware sending data out; can block employees from websites or services; <strong>logs</strong> traffic and attempted attacks and alerts the administrator.</li>
+</ul>
+<h4>How a firewall is configured</h4>
+<ol>
+<li>The administrator decides the policy: which services must be reachable from outside, and what inside users may access.</li>
+<li>Rules are written that allow or deny traffic by IP address or range, port, protocol and direction.</li>
+<li>Rules are checked <strong>in order</strong>, from the top; the first rule that matches is applied. So specific rules go above general ones.</li>
+<li>The last rule is <strong>default deny</strong>: anything not explicitly allowed is blocked.</li>
+<li>Logging is switched on, and the rules are reviewed and updated as needs and threats change.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>Rule</th><th>Direction</th><th>Source</th><th>Destination</th><th>Protocol / port</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>In</td><td>198.51.100.0/24 (known attackers)</td><td>Any</td><td>Any</td><td>Deny</td></tr>
+<tr><td>2</td><td>In</td><td>Any</td><td>Web server 203.0.113.10</td><td>TCP 443 (HTTPS)</td><td>Allow</td></tr>
+<tr><td>3</td><td>In</td><td>Any</td><td>Mail server 203.0.113.11</td><td>TCP 25 (SMTP)</td><td>Allow</td></tr>
+<tr><td>4</td><td>In</td><td>Any</td><td>Any</td><td>TCP 23 (Telnet)</td><td>Deny</td></tr>
+<tr><td>5</td><td>Out</td><td>Internal LAN</td><td>Any</td><td>TCP 80, 443; UDP 53 (DNS)</td><td>Allow</td></tr>
+<tr><td>6</td><td>Any</td><td>Any</td><td>Any</td><td>Any</td><td>Deny (default)</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>A firewall does not stop everything. It cannot stop attacks from inside the network, malware brought in on a USB stick, or traffic it cannot inspect (for example inside an encrypted tunnel), and a badly ordered rule list can leave gaps.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A live video call sends its audio and video with UDP rather than TCP. Why?</p><div class="mcq-options"><button data-why="UDP has no encryption of its own; that is TLS or IPsec.">UDP encrypts the stream</button><button data-correct>A late packet is useless, so it is better to skip it than wait for TCP to resend it</button><button data-why="UDP gives no delivery guarantee at all.">UDP guarantees every packet arrives</button><button data-why="UDP does no ordering; the application must deal with it.">UDP puts packets back in order</button></div><p class="mcq-why">UDP has low overhead and no resending, so delay stays low. Lost packets cause a small glitch instead of a pause.</p></div>
+<div class="mcq"><p class="mcq-q">A computer knows the IP address of a printer on the same LAN but not its MAC address. Which protocol finds it?</p><div class="mcq-options"><button data-why="DHCP gives out IP addresses; it does not look up MAC addresses.">DHCP</button><button data-why="ICMP sends error and diagnostic messages.">ICMP</button><button data-why="InARP does the reverse: it finds an IP address from a link-layer address.">InARP</button><button data-correct>ARP</button></div><p class="mcq-why">ARP broadcasts "who has this IP address?" and the printer replies with its MAC address.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement describes message switching?</p><div class="mcq-options"><button data-correct>The whole message is stored at each node and forwarded when the next link is free</button><button data-why="That is circuit switching.">A dedicated channel is reserved on every link before sending</button><button data-why="That is packet switching.">The data is split into packets that may take different routes</button><button data-why="Message switching does not need source and destination to be connected; that is its point.">The source and destination are directly connected for the whole transfer</button></div><p class="mcq-why">Store and forward: each node keeps the complete message, passes it on, then deletes its copy.</p></div>
+<div class="mcq"><p class="mcq-q">Which OSI layer converts data into a standard format and handles encryption?</p><div class="mcq-options"><button data-why="The session layer manages the dialogue between applications.">Session</button><button data-why="The application layer provides services to programs.">Application</button><button data-correct>Presentation</button><button data-why="The transport layer handles end-to-end delivery.">Transport</button></div><p class="mcq-why">The presentation layer translates, encrypts and compresses data between the application and session layers.</p></div>
+<div class="mcq"><p class="mcq-q">An ISP's routers must exchange routes with other ISPs' routers. Which protocol is used?</p><div class="mcq-options"><button data-why="RIP is an interior gateway protocol, used inside one network.">RIP</button><button data-why="OSPF is an interior gateway protocol, used inside one network.">OSPF</button><button data-correct>BGP</button><button data-why="ICMP reports errors; it does not exchange routes.">ICMP</button></div><p class="mcq-why">BGP runs on border routers and exchanges routes between autonomous systems.</p></div>
+
+<!-- coverage: "the definition of a protocol" -> What a protocol is and why it is needed (h3) -->
+<!-- coverage: "explain the term protocol, as used in networking, and why protocols are necessary" -> What a protocol is and why it is needed (h3), ms callout -->
+<!-- coverage: "purposes and uses of protocols in preparation, addressing, sending and receiving of data" -> Protocols that prepare, address, send and receive data (h3) summary table -->
+<!-- coverage: "TCP" -> Transmission Control Protocol (h4), ms callout -->
+<!-- coverage: "IP" -> Internet Protocol (h4); Network addressing (h3) -->
+<!-- coverage: "ICMP" -> Internet Control Message Protocol (h4) -->
+<!-- coverage: "ARP and InARP" -> Address Resolution Protocol and Inverse ARP (h4) -->
+<!-- coverage: "DHCP" -> Dynamic Host Configuration Protocol (h4), DORA diagram, ms callout -->
+<!-- coverage: "UDP" -> User Datagram Protocol (h4), header table, uses and drawbacks -->
+<!-- coverage: "HTTP and HTTPS" -> HTTP and HTTPS (h4), ms callout -->
+<!-- coverage: "FTP" -> File Transfer Protocol (h4), for/against table -->
+<!-- coverage: "tunneling protocol, for example L2TP" -> Tunnelling protocols, for example L2TP (h4) -->
+<!-- coverage: "SMTP" -> Email protocols (h4) -->
+<!-- coverage: "POP3" -> Email protocols (h4) POP3/IMAP table -->
+<!-- coverage: "IMAP" -> Email protocols (h4) POP3/IMAP table, ms callout -->
+<!-- coverage: "Telnet" -> Telnet and SSH (h4) -->
+<!-- coverage: "SSH" -> Telnet and SSH (h4), ms callout with IPsec -->
+<!-- coverage: "IPsec" -> Internet Protocol Security (h4) -->
+<!-- coverage: "TLS/SSL" -> TLS/SSL (h4), handshake worked example -->
+<!-- coverage: "packet switching" -> Packet switching (h4) -->
+<!-- coverage: "the structure of packets, including what is contained in the packets" -> Packet switching (h4) diagram and table -->
+<!-- coverage: "modes of connection, how and why they are used" -> Modes of connection (h4) table -->
+<!-- coverage: "connection mode, e.g. frame relay, TCP" -> Modes of connection (h4) table, Frame Relay paragraph and lists -->
+<!-- coverage: "connectionless (datagram) mode, e.g. ethernet, IP, UDP" -> Modes of connection (h4) table and paragraph -->
+<!-- coverage: "circuit switching, use of communication channels" -> Circuit switching (h4) -->
+<!-- coverage: "message switching, store and forward" -> Message switching (h4), ms callout; comparison table -->
+<!-- coverage: "MAC addressing" -> Media Access Control addresses (h4) -->
+<!-- coverage: "IP addressing (IPv4 and IPv6)" -> IP addresses (h4) table, ip widget, laptop C worked example -->
+<!-- coverage: "static and dynamic routing" -> Static and dynamic routing (h3) -->
+<!-- coverage: "selection of paths for network traffic and use of routing tables" -> Static and dynamic routing (h3) routing table, video stream worked example -->
+<!-- coverage: "advantages and disadvantages of static and dynamic routing" -> Static and dynamic routing (h3) comparison table -->
+<!-- coverage: "function of routing protocols" -> Routing protocols (h3) -->
+<!-- coverage: "interior gateway protocols" -> Routing protocols (h3) table row IGP (RIP, OSPF) -->
+<!-- coverage: "exterior gateway protocols" -> Routing protocols (h3) table row EGP -->
+<!-- coverage: "border gateway protocols" -> Routing protocols (h3) table row BGP -->
+<!-- coverage: "use of protocol layering: TCP/IP and OSI model" -> Protocol layering (h3), layers diagram, encapsulation -->
+<!-- coverage: "the function of each layer in the TCP/IP suite" -> The function of each layer in the TCP/IP suite (h4), ms callout -->
+<!-- coverage: "the function of each layer in the OSI model" -> The function of each layer in the OSI model (h4) -->
+<!-- coverage: "comparison of the schemes" -> Comparing the two schemes (h4) -->
+<!-- coverage: "firewalls: use and configuration in controlling access to networks" -> Firewalls (h3), rule table -->

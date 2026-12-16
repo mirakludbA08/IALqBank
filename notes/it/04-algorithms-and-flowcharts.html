@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithms and flowcharts · Cambridge International AS & A Level IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/04-algorithms-and-flowcharts">
+<meta name="description" content="Revise Cambridge IT (9626) Topic 4: writing, completing and correcting pseudocode algorithms and program flowcharts with loops, decisions and subroutines.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Algorithms and flowcharts · Cambridge International AS & A Level IT notes">
+<meta property="og:description" content="Revise Cambridge IT (9626) Topic 4: writing, completing and correcting pseudocode algorithms and program flowcharts with loops, decisions and subroutines.">
+<meta property="og:url" content="https://ialprep.com/notes/it/04-algorithms-and-flowcharts">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-it.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Algorithms and flowcharts</h1>
+<p class="IntroductionText">This topic is about describing the steps of a solution precisely enough for a computer to follow. In 4.1 you write algorithms in pseudocode using input and output, IF and CASE decisions, FOR, WHILE and REPEAT loops, nested loops and procedures. In 4.2 you show the same logic as a program flowchart drawn with the standard symbols, and you complete, edit and correct flowcharts and algorithms that contain errors. It is examined in Paper 1 (Theory), usually as "write", "complete" or "identify the errors" questions worth 6 to 8 marks.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-4-1"><span class="spec-badge"><small>Spec</small>4.1</span>Algorithms</h2>
+
+<div class="callout spec"><p>You must be able to: write and edit a given algorithm that makes decisions, using conditional branching (IF and CASE), loops, nested loops and procedures (subroutines); and write your own algorithm in pseudocode to solve a given problem, using INPUT/READ, WRITE/PRINT, FOR...NEXT, FOR...NEXT...STEP, IF...ELSE...ENDIF, WHILE...ENDWHILE, REPEAT...UNTIL, CASE...ENDCASE, the comparison operators &gt;, &lt; and =, and the arithmetic operators +, -, * and /.</p></div>
+
+<ul class="key-concepts">
+<li>An <strong>algorithm</strong> is a set of precise steps that solves a problem. <strong>Pseudocode</strong> writes it in structured English using keywords such as INPUT, IF and WHILE.</li>
+<li>Every structure is closed: IF with ENDIF, CASE with ENDCASE, WHILE with ENDWHILE, REPEAT with UNTIL, FOR with NEXT, PROCEDURE with ENDPROCEDURE. Indent the lines inside it.</li>
+<li>Use FOR when you know how many times to repeat; WHILE when the loop may run zero times; REPEAT when it must run at least once.</li>
+<li>A counting loop needs three things: set the counter to 0 before the loop, add 1 inside the loop, and test it in the loop condition.</li>
+<li>Text to print goes in quotation marks; a variable name does not. <code>PRINT "Total"</code> prints the word, <code>PRINT Total</code> prints the value.</li>
+</ul>
+
+<h3 class="sub-title">Algorithms and pseudocode</h3>
+<p class="explanation">An <strong>algorithm</strong> is a sequence of steps that solves a problem in a finite number of steps. A computer follows the steps exactly, so they must be in the right order and must not be ambiguous. <strong>Pseudocode</strong> is a way of writing an algorithm that looks like a program but is not in any real programming language. It is easy for a person to read and easy to turn into code later.</p>
+<p class="explanation">Every algorithm is built from three kinds of step:</p>
+<ul>
+<li><strong>Sequence</strong>: steps carried out one after another, in order.</li>
+<li><strong>Selection</strong> (conditional branching): a decision chooses which steps to carry out (IF, CASE).</li>
+<li><strong>Iteration</strong> (looping): steps are repeated (FOR, WHILE, REPEAT).</li>
+</ul>
+
+<h4>Variables and assignment</h4>
+<p class="explanation">A <strong>variable</strong> is a named store for a value that can change while the algorithm runs, such as <code>Total</code> or <code>Count</code>. Choose meaningful names. <strong>Assignment</strong> puts a value into a variable. The arrow <code>←</code> is used: <code>Total ← 0</code> means "Total becomes 0". Some past papers and mark schemes write <code>Total = 0</code> for assignment; either is understood, but be consistent in one answer.</p>
+<p class="explanation"><strong>Initialising</strong> means giving a variable its starting value before it is used, for example <code>Count ← 0</code> and <code>Total ← 0</code> before a loop. A total that is not set to 0 first could start with any value.</p>
+<pre class="code" data-lang="pseudocode"><code>Total ← 0                // initialise
+Total ← Total + Price    // take the old value of Total, add Price, store the result in Total
+Count ← Count + 1        // increment a counter</code></pre>
+
+<h4>Layout rules the mark scheme looks for</h4>
+<ul>
+<li>Keywords in capitals: INPUT, PRINT, IF, THEN, ELSE, ENDIF, WHILE, ENDWHILE, and so on.</li>
+<li>Lines inside a structure are indented (moved in) by the same amount, so you can see where each structure begins and ends. Indentation is often worth a mark.</li>
+<li>Every structure is closed, and closed in the right place. A missing ENDIF is one of the most common errors in "find the errors" questions.</li>
+<li>Comments start with <code>//</code> and are ignored by the computer. They explain the code to a reader.</li>
+</ul>
+
+<h3 class="sub-title">Input and output: INPUT, READ, WRITE, PRINT</h3>
+<p class="explanation"><strong>INPUT</strong> (or <strong>READ</strong>) takes a value from the user, a sensor or a file and stores it in a variable. <strong>PRINT</strong> (or <strong>WRITE</strong>, or OUTPUT) displays a value or a message. READ is often used when the data comes from a file rather than a keyboard.</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT Hours, Rate              // two values into two variables
+Wage ← Hours * Rate
+PRINT "The wage is ", Wage     // text in quotes, then the value of Wage
+WRITE Wage                     // WRITE does the same job as PRINT</code></pre>
+<p class="explanation">Text that must appear exactly as written is a <strong>string</strong> and goes inside quotation marks. Separate the parts of an output with commas. If you put a variable name inside quotes, the name is printed, not its value.</p>
+<div class="callout warn"><p><code>PRINT "Y"</code> outputs the letter Y. <code>PRINT Y</code> outputs whatever number is stored in Y. In a "find the errors" question, a variable inside quotes, or a word such as <code>B</code> without quotes when it should be printed as text, is a standard error to spot.</p></div>
+<div class="callout tip"><p>Input before you process. A mark is often given for putting the INPUT line first (or first inside the loop), because the algorithm cannot test or calculate with a value it has not yet read.</p></div>
+
+<h3 class="sub-title">Operators</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>+</code></td><td>Add</td><td><code>Total ← Total + Mark</code></td></tr>
+<tr><td><code>-</code></td><td>Subtract</td><td><code>Net ← Gross - Tax</code></td></tr>
+<tr><td><code>*</code></td><td>Multiply</td><td><code>Wage ← Hours * Rate</code></td></tr>
+<tr><td><code>/</code></td><td>Divide</td><td><code>Average ← Total / Count</code></td></tr>
+<tr><td><code>&gt;</code></td><td>Greater than</td><td><code>IF Mark &gt; 50 THEN</code></td></tr>
+<tr><td><code>&lt;</code></td><td>Less than</td><td><code>IF Temperature &lt; Preset THEN</code></td></tr>
+<tr><td><code>=</code></td><td>Equal to</td><td><code>UNTIL Count = 20</code></td></tr>
+</tbody></table></div>
+<p class="explanation">The comparison operators can be combined: <code>&gt;=</code> means "greater than or equal to", <code>&lt;=</code> means "less than or equal to", and <code>&lt;&gt;</code> means "not equal to". A comparison gives TRUE or FALSE. Two comparisons can be joined with AND (both must be true) or OR (at least one must be true).</p>
+<div class="callout warn"><p>Each side of AND or OR must be a full comparison. <code>WHILE X &gt; 0 AND &lt;= Y</code> is wrong: write <code>WHILE X &gt; 0 AND X &lt;= Y</code>. Also check the boundary: "less than 100" is <code>&lt; 100</code>, but "100 or less" is <code>&lt;= 100</code>. Using <code>&gt;</code> where the question says "70 or more" means a mark of exactly 70 gets the wrong grade.</p></div>
+<p class="explanation">To use a percentage in a calculation, multiply by it as a decimal or write it with %: 35% of Wages is <code>Wages * 0.35</code> (mark schemes also accept <code>Wages * 35%</code> or <code>Wages * 35 / 100</code>).</p>
+
+<h3 class="sub-title">Conditional branching: IF...ELSE...ENDIF</h3>
+<p class="explanation"><strong>Conditional branching</strong> means the algorithm takes one path or another depending on a condition. This is how an algorithm makes a decision.</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT Mark
+IF Mark &gt;= 50 THEN
+    PRINT "Pass"
+ELSE
+    PRINT "Fail"
+ENDIF</code></pre>
+<ul>
+<li>The lines after THEN run only if the condition is true.</li>
+<li>The lines after ELSE run only if it is false. ELSE is optional: leave it out if nothing happens when the condition is false.</li>
+<li>ENDIF marks the end. Lines after ENDIF run either way.</li>
+</ul>
+
+<h4>Nested IF</h4>
+<p class="explanation">A <strong>nested IF</strong> is an IF inside another IF. Use it when there are more than two outcomes, such as grade bands. Test the highest band first, so each ELSE only handles marks below the band above it. Each IF needs its own ENDIF.</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT Mark
+IF Mark &gt;= 80 THEN
+    PRINT "Distinction"
+ELSE
+    IF Mark &gt;= 65 THEN
+        PRINT "Merit"
+    ELSE
+        IF Mark &gt;= 50 THEN
+            PRINT "Pass"
+        ELSE
+            PRINT "Fail"
+        ENDIF
+    ENDIF
+ENDIF</code></pre>
+<div class="callout warn"><p>Check that the bands have no gaps and no overlaps. If one line tests <code>Mark &gt; 60</code> for a B and the next tests <code>Mark &gt;= 50</code> and <code>Mark &lt;= 50</code> for a C, a mark of 55 gets no grade at all. A gap like this was one of the credited errors in a past "find the errors" question.</p></div>
+
+<h4>Nested IF in a control algorithm</h4>
+<p class="explanation">Control algorithms (see 3.2) use a nested IF so that a device is only switched when it needs to change. The inner IF checks the current state of the device first.</p>
+<pre class="code" data-lang="pseudocode"><code>REPEAT
+    INPUT Temperature
+    IF Temperature &lt; Preset THEN
+        IF Pump off THEN
+            switch Pump on
+        ENDIF
+    ELSE
+        IF Pump on THEN
+            switch Pump off
+        ENDIF
+    ENDIF
+UNTIL system switched off</code></pre>
+<div class="callout ms"><p>For "complete the algorithm so the pump is not switched on when it is already on, or off when it is already off", there is one mark per correct statement in the correct position: the inner IF that checks the pump is off and switches it on, the ELSE, the inner IF that checks it is on and switches it off, each ENDIF, and UNTIL system switched off.</p></div>
+
+<h3 class="sub-title">Conditional branching: CASE...ENDCASE</h3>
+<p class="explanation"><strong>CASE</strong> chooses one of several branches using the value of a single variable. It is neater than a long chain of nested IFs when every branch tests the same variable. <strong>OTHERWISE</strong> catches every value not listed (for example invalid input). ENDCASE closes the structure.</p>
+<pre class="code" data-lang="pseudocode"><code>Count ← 0
+REPEAT
+    INPUT JobCode, Hours
+    CASE JobCode OF
+        "L" : Rate ← 18
+        "O" : Rate ← 22
+        "M" : Rate ← 30
+        OTHERWISE PRINT "Invalid job code"
+    ENDCASE
+    Wage ← Hours * Rate
+    PRINT "Wage is ", Wage
+    Count ← Count + 1
+UNTIL Count = Number</code></pre>
+<p class="explanation">Notice that the wage is calculated and printed after ENDCASE, not repeated inside every branch. Only the part that differs (the rate) is inside the CASE.</p>
+<p class="explanation">A branch can also cover a range of values. Write the range as a condition using <code>&gt;=</code> and <code>&lt;=</code>:</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT Number
+CASE Number OF
+    &lt; 8              : Result ← Number / 4
+    &gt;= 8 AND &lt;= 12   : Result ← Number / 8
+    OTHERWISE          Result ← Number / 12
+ENDCASE
+PRINT Result</code></pre>
+<div class="callout ms"><p>CASE questions give marks for: INPUT before the CASE; CASE on the correct variable; each branch with the correct condition and calculation; OTHERWISE where invalid values must be handled; ENDCASE; the OUTPUT (outside the CASE when it is the same for every branch); correct indentation.</p></div>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Nested IF</th><th>CASE</th></tr></thead>
+<tbody>
+<tr><td>Best when</td><td>Conditions test different variables, or are complex</td><td>Many branches all test the same variable</td></tr>
+<tr><td>Readability</td><td>Deep indentation with many ENDIFs</td><td>Flat list, easy to read and extend</td></tr>
+<tr><td>Catch-all</td><td>The last ELSE</td><td>OTHERWISE</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Looping</h3>
+<p class="explanation"><strong>Looping</strong> (iteration) repeats a group of steps. Each pass through the loop is one <strong>iteration</strong>. There are three loops to know.</p>
+
+<h4>FOR...NEXT: a count-controlled loop</h4>
+<p class="explanation">Use FOR when you know in advance how many times to repeat. The loop variable is set, increased by 1 after each pass by NEXT, and the loop stops after the end value.</p>
+<pre class="code" data-lang="pseudocode"><code>Total ← 0
+FOR Count ← 1 TO 10
+    INPUT Number
+    Total ← Total + Number
+NEXT Count
+PRINT "Total is ", Total</code></pre>
+
+<h4>FOR...NEXT...STEP</h4>
+<p class="explanation"><strong>STEP</strong> changes how much the loop variable goes up (or down) each time. A negative step counts down.</p>
+<pre class="code" data-lang="pseudocode"><code>FOR Even ← 2 TO 20 STEP 2       // 2, 4, 6, ... 20
+    PRINT Even
+NEXT Even
+
+FOR Seconds ← 10 TO 1 STEP -1   // 10, 9, 8, ... 1
+    PRINT Seconds
+NEXT Seconds
+PRINT "Lift off"</code></pre>
+
+<h4>WHILE...ENDWHILE: a pre-condition loop</h4>
+<p class="explanation">The condition is tested <strong>before</strong> each pass. The loop repeats while the condition is true. If it is false at the start, the loop body never runs.</p>
+<pre class="code" data-lang="pseudocode"><code>Count ← 0
+Smallest ← 1000
+WHILE Count &lt; 6
+    INPUT Number
+    IF Number &lt; Smallest THEN
+        Smallest ← Number
+    ENDIF
+    Count ← Count + 1
+ENDWHILE
+PRINT Smallest</code></pre>
+
+<h4>REPEAT...UNTIL: a post-condition loop</h4>
+<p class="explanation">The condition is tested <strong>after</strong> each pass, so the body always runs at least once. The loop repeats until the condition becomes true.</p>
+<pre class="code" data-lang="pseudocode"><code>INPUT HowMany                 // works for any size of data set
+Count ← 0
+Total ← 0
+REPEAT
+    INPUT Number
+    Total ← Total + Number
+    Count ← Count + 1
+UNTIL Count = HowMany
+Mean ← Total / Count
+PRINT "The mean is ", Mean</code></pre>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>FOR...NEXT</th><th>WHILE...ENDWHILE</th><th>REPEAT...UNTIL</th></tr></thead>
+<tbody>
+<tr><td>Type</td><td>Count-controlled</td><td>Condition-controlled, tested at the start</td><td>Condition-controlled, tested at the end</td></tr>
+<tr><td>Minimum number of passes</td><td>Set by the start and end values</td><td>0</td><td>1</td></tr>
+<tr><td>Repeats while...</td><td>the counter has not passed the end value</td><td>the condition is true</td><td>the condition is false (stops when true)</td></tr>
+<tr><td>Counter</td><td>Handled automatically</td><td>You initialise and increment it</td><td>You initialise and increment it</td></tr>
+<tr><td>Typical use</td><td>Input exactly 20 marks</td><td>Keep reading until a rogue value; a sensor loop "while system on"</td><td>Validation: ask again until the input is valid</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>In WHILE and REPEAT loops you must change the counter (or whatever the condition tests) inside the loop. If <code>Count ← Count + 1</code> is missing, the condition never changes and the loop never ends (an <strong>infinite loop</strong>). If the increment is placed after ENDWHILE or UNTIL, it only happens once.</p></div>
+<div class="callout tip"><p>For "input 20 values" both <code>WHILE Count &lt; 20</code> and <code>UNTIL Count = 20</code> work when Count starts at 0 and is increased after each input. Check by imagining the last pass: after the 20th input Count becomes 20, so the loop stops.</p></div>
+
+<h3 class="sub-title">Nested loops</h3>
+<p class="explanation">A <strong>nested loop</strong> is a loop inside another loop. For each single pass of the outer loop, the inner loop runs all the way through. If the outer loop runs 3 times and the inner loop 4 times, the inner body runs 3 &times; 4 = 12 times. Use nested loops for data in groups, such as several classes each with several students, or rows and columns.</p>
+<pre class="code" data-lang="pseudocode"><code>FOR Row ← 1 TO 3
+    FOR Col ← 1 TO 2
+        PRINT Row * Col
+    NEXT Col
+NEXT Row</code></pre>
+<div class="derive" data-title="Trace the nested loop">
+<div class="step"><p>What does the algorithm above output, and in what order?</p></div>
+<div class="step"><p>Row = 1: the inner loop runs Col = 1, then Col = 2. It prints 1 &times; 1 = 1, then 1 &times; 2 = 2.</p></div>
+<div class="step"><p>Row = 2: the inner loop starts again at Col = 1. It prints 2, then 4.</p></div>
+<div class="step"><p>Row = 3: it prints 3, then 6. The outer loop has finished.</p></div>
+<div class="step"><p>Output: 1, 2, 2, 4, 3, 6 (six values).</p><p class="why">The inner loop restarts from its first value on every pass of the outer loop. Inner NEXT comes before outer NEXT: the loops must not cross.</p></div>
+</div>
+<pre class="code" data-lang="pseudocode"><code>// 4 classes, each with 25 students: the average mark of each class
+FOR Class ← 1 TO 4
+    Total ← 0                       // reset for each class, inside the outer loop
+    FOR Student ← 1 TO 25
+        INPUT Mark
+        Total ← Total + Mark
+    NEXT Student
+    PRINT "Class ", Class, " average ", Total / 25
+NEXT Class</code></pre>
+<div class="callout warn"><p>Where you reset a total matters. Here <code>Total ← 0</code> is inside the outer loop so each class starts from zero. Put it before the outer loop and every class average after the first would be wrong.</p></div>
+
+<h3 class="sub-title">Procedures and subroutines</h3>
+<p class="explanation">A <strong>subroutine</strong> is a named block of steps that does one task and can be called from another part of the algorithm whenever it is needed. A <strong>procedure</strong> is a subroutine. It starts with PROCEDURE and its name, ends with ENDPROCEDURE, and is run with <strong>CALL</strong>. A <strong>parameter</strong> is a value passed into the procedure in brackets when it is called.</p>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE AfterTax(WagesBeforeTax)
+    Tax ← WagesBeforeTax * 0.35
+    WagesAfterTax ← WagesBeforeTax - Tax
+ENDPROCEDURE</code></pre>
+<pre class="code" data-lang="pseudocode"><code>// Main algorithm
+INPUT NumberOfWorkers
+Count ← 0
+REPEAT
+    INPUT Hours, Rate
+    WagesBeforeTax ← Hours * Rate
+    CALL AfterTax(WagesBeforeTax)
+    PRINT "Wages after tax: ", WagesAfterTax
+    Count ← Count + 1
+UNTIL Count = NumberOfWorkers</code></pre>
+<p class="explanation">When CALL is reached, control jumps to the procedure, its steps run, and at ENDPROCEDURE control returns to the line after the CALL.</p>
+<ul>
+<li>The same code is written once but used many times, so the algorithm is shorter.</li>
+<li>Each subroutine can be written and tested separately, and by different people.</li>
+<li>A change (such as a new tax rate) is made in one place only.</li>
+<li>The main algorithm is easier to read because the detail is hidden inside named steps.</li>
+</ul>
+<div class="callout ms"><p>For "write a procedure to calculate wages after 35% tax" (4 marks): PROCEDURE with a name and the parameter; tax = wages &times; 35%; after-tax wages = wages minus tax; ENDPROCEDURE. In the main algorithm, marks go for the inputs first, the CALLs in the right order, the output, the counter increment inside the loop and <code>UNTIL Count = NumberOfWorkers</code> as the last line.</p></div>
+
+<h4>A procedure called inside a loop: largest and smallest</h4>
+<pre class="code" data-lang="pseudocode"><code>PROCEDURE Parallelogram(Base, Height)
+    Area ← Base * Height
+ENDPROCEDURE
+
+Count ← 0
+Smallest ← 1000          // larger than any expected value
+Largest ← 0              // smaller than any expected value
+WHILE Count &lt; 10
+    INPUT Base, Height
+    CALL Parallelogram(Base, Height)
+    IF Area &lt; Smallest THEN
+        Smallest ← Area
+    ENDIF
+    IF Area &gt; Largest THEN
+        Largest ← Area
+    ENDIF
+    Count ← Count + 1
+ENDWHILE
+PRINT "Smallest area ", Smallest
+PRINT "Largest area ", Largest</code></pre>
+<div class="callout tip"><p>To find a largest value, start <code>Largest</code> lower than any possible value (0); to find a smallest, start <code>Smallest</code> higher than any possible value (1000). Use two separate IFs: if you use ELSE, the first value can update Smallest and then skip the check on Largest. Print the results after the loop, not inside it.</p></div>
+
+<h3 class="sub-title">Writing an algorithm to solve a problem</h3>
+<p class="explanation">Most "write an algorithm" questions follow the same plan. Work through it in order.</p>
+<ol>
+<li>Initialise counters and totals (and largest or smallest) before the loop.</li>
+<li>Start the loop that the question names (REPEAT, WHILE or FOR).</li>
+<li>INPUT the data inside the loop.</li>
+<li>Process it: the decision (IF or CASE) and the calculation.</li>
+<li>Output inside the loop if each item needs a result; after the loop if only a final answer is needed.</li>
+<li>Increment the counter inside the loop.</li>
+<li>Close the loop with its condition, and close every IF and CASE.</li>
+</ol>
+<div class="derive" data-title="Write: 20 test marks with REPEAT...UNTIL">
+<div class="step"><p>Write an algorithm using REPEAT...UNTIL that inputs 20 test marks and outputs "Distinction" for 80 or more, "Merit" for 65 to 79, "Pass" for 50 to 64 and "Fail" below 50.</p></div>
+<div class="step"><p>Initialise and open the loop: <code>Count ← 0</code>, then <code>REPEAT</code>.</p></div>
+<div class="step"><p>Inside the loop, <code>INPUT Mark</code>, then the nested IF from highest band to lowest, each with its PRINT and ENDIF (as in the nested IF example above).</p></div>
+<div class="step"><p>Still inside the loop: <code>Count ← Count + 1</code>. Close with <code>UNTIL Count = 20</code>.</p><p class="why">Marks: initialise count; REPEAT in the right place; input the mark; correct criteria for all four bands; increment inside the loop; UNTIL count = 20; IF...ENDIF used correctly; outputs match the criteria.</p></div>
+</div>
+<p class="explanation">Run this version. A list of marks stands in for the INPUT, so you can change them and see the output.</p>
+<div class="runner" data-lang="pseudocode" data-title="Grades with REPEAT...UNTIL"><pre>DECLARE Marks : ARRAY[1:6] OF INTEGER
+DECLARE Count : INTEGER
+DECLARE Mark : INTEGER
+Marks[1] ← 91
+Marks[2] ← 64
+Marks[3] ← 65
+Marks[4] ← 49
+Marks[5] ← 80
+Marks[6] ← 50
+Count ← 0
+REPEAT
+    Count ← Count + 1
+    Mark ← Marks[Count]
+    IF Mark &gt;= 80 THEN
+        OUTPUT NUM_TO_STR(Mark) &amp; " Distinction"
+    ELSE
+        IF Mark &gt;= 65 THEN
+            OUTPUT NUM_TO_STR(Mark) &amp; " Merit"
+        ELSE
+            IF Mark &gt;= 50 THEN
+                OUTPUT NUM_TO_STR(Mark) &amp; " Pass"
+            ELSE
+                OUTPUT NUM_TO_STR(Mark) &amp; " Fail"
+            ENDIF
+        ENDIF
+    ENDIF
+UNTIL Count = 6</pre></div>
+
+<h3 class="sub-title">Editing an algorithm and finding errors</h3>
+<p class="explanation">"Edit" and "identify the errors" questions give you an algorithm that does not work. For each error, say where it is (the line), what is wrong, and the correction. Some questions also ask what the faulty code would actually do.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Common error</th><th>Effect</th><th>Correction</th></tr></thead>
+<tbody>
+<tr><td>Missing ENDIF, ENDWHILE, ENDCASE or NEXT</td><td>You cannot tell where the structure ends; the algorithm will not run</td><td>Add the closing keyword in the right place</td></tr>
+<tr><td>Wrong comparison (<code>&gt;</code> instead of <code>&gt;=</code>, or <code>=</code> instead of <code>&gt;</code>)</td><td>Boundary values get the wrong result, or a loop never runs</td><td>Use the operator that matches the wording</td></tr>
+<tr><td>Text without quotes, or a variable inside quotes</td><td>Prints a value instead of a word, or the name instead of the value</td><td>Put text in quotes and variables outside</td></tr>
+<tr><td>Counter or total not initialised</td><td>Starts with an unknown value</td><td>Set it to 0 before the loop</td></tr>
+<tr><td>Counter not incremented, or incremented outside the loop</td><td>Infinite loop</td><td>Add <code>Count ← Count + 1</code> inside the loop</td></tr>
+<tr><td>Gap or overlap in ranges</td><td>Some values get no output or two outputs</td><td>Make each band start where the last one ends</td></tr>
+<tr><td>Only one item processed when many are needed</td><td>Rest of the data is ignored</td><td>Input how many, add a counter and a loop</td></tr>
+<tr><td>Wrong calculation (* instead of /)</td><td>Wrong answer, such as total &times; 12 instead of an average</td><td>Use the right operator</td></tr>
+<tr><td>No indentation</td><td>Hard to see which lines are inside the loop or IF</td><td>Indent the body of each structure</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Find and correct four errors">
+<div class="step"><p>The algorithm should input the marks of 30 students and print A for 70 or more, B for 60 to 69, and C below 60.</p><pre class="code" data-lang="pseudocode"><code>1  INPUT Mark
+2  IF Mark &gt; 70 THEN
+3      PRINT "A"
+4  ELSE
+5      IF Mark &gt;= 60 THEN
+6          PRINT B
+7      ELSE
+8          PRINT "C"
+9  ENDIF</code></pre></div>
+<div class="step"><p>Error 1, line 2: <code>&gt; 70</code> gives a mark of exactly 70 a B. It should be <code>Mark &gt;= 70</code>.</p></div>
+<div class="step"><p>Error 2, line 6: B has no quotation marks, so it would print the value of a variable called B. It should be <code>PRINT "B"</code>.</p></div>
+<div class="step"><p>Error 3, after line 8: the inner IF has no ENDIF. Add a second ENDIF so there is one for each IF, indented to match.</p></div>
+<div class="step"><p>Error 4: only one mark is processed. Add <code>Count ← 0</code> at the start, put the lines inside a loop (for example <code>REPEAT</code> ... <code>Count ← Count + 1</code> ... <code>UNTIL Count = 30</code>).</p><p class="why">Mark schemes give a mark for the location of each error and a mark for its correction or its effect. Name the line number to make the location clear.</p></div>
+</div>
+<div class="callout ms"><p>In an 8-mark "identify four mistakes and explain what the code would do" question, there are two marks per error: one for where and what the mistake is, one for its effect. Credited errors have included <code>X = 0</code> where <code>X &gt; 0</code> was meant, a comparison missing its variable after AND, <code>&lt;=</code> where <code>&lt;</code> was needed, a variable inside quotes so the name was printed, a loop with no body or indentation, and a missing ENDIF.</p></div>
+
+<h3 class="sub-title">Try a procedure</h3>
+<p class="explanation">This uses the tax procedure inside a FOR loop. Arrays hold the hours and rates in place of INPUT. Change the tax rate in one place and every worker's result changes.</p>
+<div class="runner" data-lang="pseudocode" data-title="Procedure: wages after tax"><pre>DECLARE Hours : ARRAY[1:3] OF REAL
+DECLARE Rate : ARRAY[1:3] OF REAL
+DECLARE Wages : REAL
+DECLARE i : INTEGER
+
+PROCEDURE AfterTax(BYVAL WagesBeforeTax : REAL)
+    DECLARE Tax : REAL
+    Tax ← WagesBeforeTax * 0.35
+    OUTPUT "Before tax " &amp; NUM_TO_STR(WagesBeforeTax) &amp; ", after tax " &amp; NUM_TO_STR(WagesBeforeTax - Tax)
+ENDPROCEDURE
+
+Hours[1] ← 40
+Hours[2] ← 35
+Hours[3] ← 20
+Rate[1] ← 18
+Rate[2] ← 22
+Rate[3] ← 30
+FOR i ← 1 TO 3
+    Wages ← Hours[i] * Rate[i]
+    CALL AfterTax(Wages)
+NEXT i</pre></div>
+
+<div class="mcq"><p class="mcq-q">Which loop always runs its body at least once?</p><div class="mcq-options"><button data-why="WHILE tests its condition first, so it may run zero times.">WHILE...ENDWHILE</button><button data-correct>REPEAT...UNTIL</button><button data-why="A FOR loop whose start value is already past its end value does not run.">FOR...NEXT</button><button data-why="CASE is selection, not a loop.">CASE...ENDCASE</button></div><p class="mcq-why">REPEAT tests its condition after the body, so the body always runs once before the first test.</p></div>
+<div class="mcq"><p class="mcq-q">A WHILE loop should input 10 numbers, but it never stops. What is the most likely error?</p><div class="mcq-options"><button data-why="A missing PRINT would not affect whether the loop ends.">There is no PRINT statement</button><button data-why="Initialising to 0 is correct for a counter.">The counter is set to 0 before the loop</button><button data-why="The INPUT has nothing to do with the loop condition.">The INPUT is inside the loop</button><button data-correct>The counter is never increased inside the loop</button></div><p class="mcq-why">If <code>Count ← Count + 1</code> is missing, <code>Count &lt; 10</code> stays true for ever.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>FOR N ← 10 TO 2 STEP -2</code> give N as values?</p><div class="mcq-options"><button data-why="STEP -2 goes down by 2, not by 1.">10, 9, 8, ... 2</button><button data-correct>10, 8, 6, 4, 2</button><button data-why="A negative step counts down from the start value.">2, 4, 6, 8, 10</button><button data-why="The end value 2 is included.">10, 8, 6, 4</button></div><p class="mcq-why">The loop starts at 10 and subtracts 2 each time, stopping after the end value 2.</p></div>
+<div class="mcq"><p class="mcq-q">An outer FOR loop runs 4 times and the inner FOR loop runs 5 times. How many times does the inner body run?</p><div class="mcq-options"><button data-why="That adds the counts; the inner loop runs fully for every outer pass.">9</button><button data-why="That is only one pass of the outer loop.">5</button><button data-correct>20</button><button data-why="That is the outer loop alone.">4</button></div><p class="mcq-why">The inner loop runs all 5 times for each of the 4 outer passes: 4 &times; 5 = 20.</p></div>
+<div class="mcq"><p class="mcq-q">Why is CASE often better than nested IFs for a job code that can be "L", "O" or "M"?</p><div class="mcq-options"><button data-correct>Every branch tests the same variable, so CASE is shorter and easier to read</button><button data-why="Nested IFs can also handle three values.">Nested IFs cannot test text values</button><button data-why="CASE does not need a loop; neither does IF.">CASE repeats automatically</button><button data-why="CASE has OTHERWISE; nested IFs use the last ELSE for the same job.">Only CASE can handle invalid values</button></div><p class="mcq-why">CASE lists each value once with its action, with OTHERWISE for anything else.</p></div>
+
+<h2 class="section-title" id="sp-4-2"><span class="spec-badge"><small>Spec</small>4.2</span>Flowcharts</h2>
+
+<div class="callout spec"><p>You must be able to: draw a basic program flowchart to solve a given problem, including one that makes decisions, using the standard symbols for input/output, decision (with comparison operators), terminator (start, stop), process (with arithmetic operators), subroutine, connector and flowline; edit a given flowchart; and identify the errors in an algorithm or program flowchart for a given scenario.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>program flowchart</strong> shows the steps of an algorithm as symbols joined by arrows, in the order they are carried out.</li>
+<li>Terminator: rounded box (Start, Stop). Input/output: parallelogram. Process: rectangle. Decision: diamond. Subroutine: rectangle with double side lines. Connector: small circle. Flowline: arrow.</li>
+<li>A decision diamond has one way in and exactly two ways out, labelled Yes and No.</li>
+<li>A loop is drawn as a flowline that goes back up to an earlier point, above the INPUT that must be repeated.</li>
+<li>Initialise totals and counters before the loop; output results after it; finish with a Stop terminator.</li>
+</ul>
+
+<h3 class="sub-title">Program flowchart symbols</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 270" role="img" aria-label="The seven program flowchart symbols: terminator, input/output, process, decision, subroutine, connector and flow line">
+<defs><marker id="arr-4-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="25" y="40" width="140" height="44" rx="22"/>
+<text class="dg-text" x="95" y="67" text-anchor="middle">Start</text>
+<text class="dg-small" x="95" y="118" text-anchor="middle">Terminator (start, stop)</text>
+<polygon class="dg-box" points="215,40 355,40 335,84 195,84"/>
+<text class="dg-text" x="275" y="67" text-anchor="middle">INPUT Mark</text>
+<text class="dg-small" x="275" y="118" text-anchor="middle">Input/output</text>
+<rect class="dg-box" x="375" y="40" width="160" height="44"/>
+<text class="dg-text" x="455" y="67" text-anchor="middle">Count ← Count + 1</text>
+<text class="dg-small" x="455" y="118" text-anchor="middle">Process</text>
+<polygon class="dg-box" points="630,28 700,62 630,96 560,62"/>
+<text class="dg-small" x="630" y="66" text-anchor="middle">Mark &gt; 50?</text>
+<text class="dg-small" x="630" y="118" text-anchor="middle">Decision</text>
+<rect class="dg-box" x="80" y="160" width="160" height="44"/>
+<line class="dg-line" x1="94" y1="160" x2="94" y2="204"/>
+<line class="dg-line" x1="226" y1="160" x2="226" y2="204"/>
+<text class="dg-text" x="160" y="187" text-anchor="middle">CalcTax</text>
+<text class="dg-small" x="160" y="240" text-anchor="middle">Subroutine</text>
+<circle class="dg-box" cx="360" cy="182" r="22"/>
+<text class="dg-text dg-bold" x="360" y="187" text-anchor="middle">A</text>
+<text class="dg-small" x="360" y="240" text-anchor="middle">Connector</text>
+<line class="dg-line" x1="490" y1="182" x2="630" y2="182" marker-end="url(#arr-4-2-a)"/>
+<text class="dg-small" x="560" y="240" text-anchor="middle">Flowline</text>
+</svg>
+<figcaption>The program flowchart symbols from the syllabus. Draw them neatly and write the step inside each one.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Symbol</th><th>Shape</th><th>Purpose</th><th>What goes inside</th></tr></thead>
+<tbody>
+<tr><td><strong>Terminator</strong></td><td>Rounded rectangle (oval ends)</td><td>Marks the start or the end of the flowchart</td><td>Start or Stop (End). In a subroutine's own flowchart, the first terminator holds the subroutine's name</td></tr>
+<tr><td><strong>Input/output</strong></td><td>Parallelogram</td><td>Data entered into, or results given out of, the algorithm</td><td><code>INPUT Number</code>, <code>PRINT Average</code></td></tr>
+<tr><td><strong>Process</strong></td><td>Rectangle</td><td>A calculation or an assignment, using the arithmetic operators</td><td><code>Total ← Total + Number</code>, <code>Count ← 0</code></td></tr>
+<tr><td><strong>Decision</strong></td><td>Diamond</td><td>A question with a Yes/No answer, using a comparison operator; the flow splits into two paths</td><td><code>Count = 10?</code>, <code>Mark &gt;= 70?</code></td></tr>
+<tr><td><strong>Subroutine</strong></td><td>Rectangle with a double line down each side</td><td>Runs a separate, named set of steps (a procedure) that is drawn as its own flowchart</td><td>The subroutine's name, such as <code>CalcTax</code></td></tr>
+<tr><td><strong>Connector</strong></td><td>Small circle</td><td>Joins two parts of a flowchart that would otherwise need a long or crossing line, or that continue on another page</td><td>A letter or number; the matching circle elsewhere has the same label</td></tr>
+<tr><td><strong>Flowline</strong></td><td>Line with an arrowhead</td><td>Shows the direction of flow from one step to the next</td><td>Nothing (Yes/No labels sit beside lines leaving a decision)</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "draw four different program flowchart symbols and state the purpose of each" (8 marks): one mark for each correctly drawn symbol and one for each matching purpose. A diamond labelled "process", or a rectangle labelled "input", earns nothing for that pair.</p></div>
+<div class="callout warn"><p>Inputs and outputs go in parallelograms, not rectangles. Mark schemes for drawn flowcharts give a mark for "correct symbols used throughout", which is lost if even one INPUT or PRINT is in a rectangle.</p></div>
+
+<h3 class="sub-title">Rules for drawing a flowchart</h3>
+<ol>
+<li>Begin with one Start terminator and end with a Stop terminator.</li>
+<li>Draw the flow from top to bottom (and left to right). Every line has an arrowhead.</li>
+<li>Every decision has one line in and two lines out, labelled Yes and No. Check the labels are the right way round.</li>
+<li>Put the initial values (<code>Total ← 0</code>, <code>Count ← 0</code>) in a process box before the loop.</li>
+<li>Make a loop by drawing a flowline from a decision back up to the point just before the first step to be repeated (usually the INPUT).</li>
+<li>Write one step in each box. Calculations use <code>+ - * /</code>; decisions use <code>&gt; &lt; =</code> (and <code>&gt;=</code>, <code>&lt;=</code>).</li>
+<li>Put the output of a final result (a total or an average) after the loop has finished.</li>
+<li>Use a connector circle if lines would cross or the chart runs off the page.</li>
+</ol>
+
+<h3 class="sub-title">A flowchart with a loop: the average of 10 numbers</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 460" role="img" aria-label="Flowchart: start, set total and count to 0, input number, add to total, add 1 to count, decide whether count equals 10; if no loop back to input; if yes calculate average as total divided by 10, output average, stop">
+<defs><marker id="arr-4-2-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="240" y="10" width="120" height="34" rx="17"/>
+<text class="dg-text" x="300" y="32" text-anchor="middle">Start</text>
+<line class="dg-line" x1="300" y1="44" x2="300" y2="60" marker-end="url(#arr-4-2-b)"/>
+<rect class="dg-box" x="180" y="62" width="240" height="38"/>
+<text class="dg-text" x="300" y="86" text-anchor="middle">Total ← 0, Count ← 0</text>
+<line class="dg-line" x1="300" y1="100" x2="300" y2="116" marker-end="url(#arr-4-2-b)"/>
+<polygon class="dg-box" points="200,118 420,118 400,156 180,156"/>
+<text class="dg-text" x="300" y="142" text-anchor="middle">INPUT Number</text>
+<line class="dg-line" x1="300" y1="156" x2="300" y2="172" marker-end="url(#arr-4-2-b)"/>
+<rect class="dg-box" x="180" y="174" width="240" height="38"/>
+<text class="dg-text" x="300" y="198" text-anchor="middle">Total ← Total + Number</text>
+<line class="dg-line" x1="300" y1="212" x2="300" y2="228" marker-end="url(#arr-4-2-b)"/>
+<rect class="dg-box" x="180" y="230" width="240" height="38"/>
+<text class="dg-text" x="300" y="254" text-anchor="middle">Count ← Count + 1</text>
+<line class="dg-line" x1="300" y1="268" x2="300" y2="284" marker-end="url(#arr-4-2-b)"/>
+<polygon class="dg-box" points="300,286 400,318 300,350 200,318"/>
+<text class="dg-small" x="300" y="322" text-anchor="middle">Count = 10?</text>
+<polyline class="dg-line" points="200,318 110,318 110,108 298,108" fill="none" marker-end="url(#arr-4-2-b)"/>
+<text class="dg-small" x="150" y="310" text-anchor="middle">No</text>
+<line class="dg-line" x1="400" y1="318" x2="468" y2="318" marker-end="url(#arr-4-2-b)"/>
+<text class="dg-small" x="432" y="310" text-anchor="middle">Yes</text>
+<rect class="dg-box" x="470" y="298" width="230" height="40"/>
+<text class="dg-text" x="585" y="323" text-anchor="middle">Average ← Total / 10</text>
+<line class="dg-line" x1="585" y1="338" x2="585" y2="358" marker-end="url(#arr-4-2-b)"/>
+<polygon class="dg-box" points="500,360 690,360 670,398 480,398"/>
+<text class="dg-text" x="585" y="384" text-anchor="middle">OUTPUT Average</text>
+<line class="dg-line" x1="585" y1="398" x2="585" y2="414" marker-end="url(#arr-4-2-b)"/>
+<rect class="dg-box" x="525" y="416" width="120" height="34" rx="17"/>
+<text class="dg-text" x="585" y="438" text-anchor="middle">Stop</text>
+</svg>
+<figcaption>The No line returns to just above INPUT, so a new number is read on every pass. After the tenth number Count = 10 is true and the flow leaves the loop.</figcaption></figure>
+<p class="explanation">The same algorithm in pseudocode, so you can see how each box matches a line:</p>
+<pre class="code" data-lang="pseudocode"><code>Total ← 0
+Count ← 0
+REPEAT
+    INPUT Number
+    Total ← Total + Number
+    Count ← Count + 1
+UNTIL Count = 10
+Average ← Total / 10
+PRINT Average</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Pseudocode</th><th>Flowchart</th></tr></thead>
+<tbody>
+<tr><td>INPUT, READ, PRINT, WRITE</td><td>Parallelogram</td></tr>
+<tr><td>Assignment and calculation (<code>←</code>, <code>+ - * /</code>)</td><td>Rectangle</td></tr>
+<tr><td>IF condition, CASE branch, loop condition (WHILE, UNTIL)</td><td>Diamond with Yes and No exits</td></tr>
+<tr><td>REPEAT...UNTIL</td><td>Steps first, then a decision whose "No" line goes back up (test at the end)</td></tr>
+<tr><td>WHILE...ENDWHILE</td><td>Decision first; "Yes" goes into the steps, which then flow back up to the decision (test at the start)</td></tr>
+<tr><td>CALL procedure</td><td>Subroutine symbol</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "draw a flowchart that inputs 20 integers and outputs the largest and the average" (7 marks), credit comes from: start and end terminators; correct symbols; variables initialised (total, count, largest); a loop limited to 20 inputs; total and count updated; a decision that updates largest when the number is bigger; the average calculated after the loop; both results output.</p></div>
+
+<h3 class="sub-title">A flowchart with several decisions: grades</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 440" role="img" aria-label="Flowchart: input mark; if mark at least 70 output A; else if at least 60 output B; else if at least 50 output C; else output U; all paths go to stop">
+<defs><marker id="arr-4-2-c" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="140" y="8" width="120" height="32" rx="16"/>
+<text class="dg-text" x="200" y="29" text-anchor="middle">Start</text>
+<line class="dg-line" x1="200" y1="40" x2="200" y2="54" marker-end="url(#arr-4-2-c)"/>
+<polygon class="dg-box" points="150,56 270,56 250,92 130,92"/>
+<text class="dg-text" x="200" y="79" text-anchor="middle">INPUT Mark</text>
+<line class="dg-line" x1="200" y1="92" x2="200" y2="108" marker-end="url(#arr-4-2-c)"/>
+<polygon class="dg-box" points="200,110 290,140 200,170 110,140"/>
+<text class="dg-small" x="200" y="144" text-anchor="middle">Mark &gt;= 70?</text>
+<line class="dg-line" x1="290" y1="140" x2="418" y2="140" marker-end="url(#arr-4-2-c)"/>
+<text class="dg-small" x="340" y="132" text-anchor="middle">Yes</text>
+<polygon class="dg-box" points="440,122 580,122 560,158 420,158"/>
+<text class="dg-text" x="500" y="145" text-anchor="middle">OUTPUT "A"</text>
+<line class="dg-line" x1="200" y1="170" x2="200" y2="198" marker-end="url(#arr-4-2-c)"/>
+<text class="dg-small" x="212" y="188" text-anchor="start">No</text>
+<polygon class="dg-box" points="200,200 290,230 200,260 110,230"/>
+<text class="dg-small" x="200" y="234" text-anchor="middle">Mark &gt;= 60?</text>
+<line class="dg-line" x1="290" y1="230" x2="418" y2="230" marker-end="url(#arr-4-2-c)"/>
+<text class="dg-small" x="340" y="222" text-anchor="middle">Yes</text>
+<polygon class="dg-box" points="440,212 580,212 560,248 420,248"/>
+<text class="dg-text" x="500" y="235" text-anchor="middle">OUTPUT "B"</text>
+<line class="dg-line" x1="200" y1="260" x2="200" y2="288" marker-end="url(#arr-4-2-c)"/>
+<text class="dg-small" x="212" y="278" text-anchor="start">No</text>
+<polygon class="dg-box" points="200,290 290,320 200,350 110,320"/>
+<text class="dg-small" x="200" y="324" text-anchor="middle">Mark &gt;= 50?</text>
+<line class="dg-line" x1="290" y1="320" x2="418" y2="320" marker-end="url(#arr-4-2-c)"/>
+<text class="dg-small" x="340" y="312" text-anchor="middle">Yes</text>
+<polygon class="dg-box" points="440,302 580,302 560,338 420,338"/>
+<text class="dg-text" x="500" y="325" text-anchor="middle">OUTPUT "C"</text>
+<line class="dg-line" x1="200" y1="350" x2="200" y2="384" marker-end="url(#arr-4-2-c)"/>
+<text class="dg-small" x="212" y="370" text-anchor="start">No</text>
+<polygon class="dg-box" points="150,386 270,386 250,422 130,422"/>
+<text class="dg-text" x="200" y="409" text-anchor="middle">OUTPUT "U"</text>
+<line class="dg-line" x1="570" y1="140" x2="650" y2="140"/>
+<line class="dg-line" x1="570" y1="230" x2="650" y2="230"/>
+<line class="dg-line" x1="570" y1="320" x2="650" y2="320"/>
+<line class="dg-line" x1="650" y1="140" x2="650" y2="386" marker-end="url(#arr-4-2-c)"/>
+<line class="dg-line" x1="260" y1="404" x2="598" y2="404" marker-end="url(#arr-4-2-c)"/>
+<rect class="dg-box" x="600" y="388" width="100" height="32" rx="16"/>
+<text class="dg-text" x="650" y="409" text-anchor="middle">Stop</text>
+</svg>
+<figcaption>Test the highest grade first. Each No leads to the next lower test, and the final No gives U. Every output path ends at the same Stop.</figcaption></figure>
+<div class="callout ms"><p>For "draw a flowchart that inputs an exam mark and outputs grade A, B, C or U" (8 marks): start and stop; the input; the decisions in the correct order with correct Yes/No labels; an output for each grade including U; flowlines with arrowheads; correct symbols throughout.</p></div>
+
+<h3 class="sub-title">Subroutines and connectors in a flowchart</h3>
+<p class="explanation">A <strong>subroutine</strong> box in the main flowchart stands for a whole set of steps. Those steps are drawn as a separate small flowchart. Its first terminator contains the subroutine's name (or Start), and its last terminator says Return (or Stop/End), because control goes back to the main flowchart.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 270" role="img" aria-label="Main flowchart: start, input wages, call CalcTax subroutine, output net, stop. Separate subroutine flowchart CalcTax: tax equals wages times 0.35, net equals wages minus tax, return">
+<defs><marker id="arr-4-2-d" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="110" y="10" width="120" height="32" rx="16"/>
+<text class="dg-text" x="170" y="31" text-anchor="middle">Start</text>
+<line class="dg-line" x1="170" y1="42" x2="170" y2="58" marker-end="url(#arr-4-2-d)"/>
+<polygon class="dg-box" points="110,60 250,60 230,96 90,96"/>
+<text class="dg-text" x="170" y="83" text-anchor="middle">INPUT Wages</text>
+<line class="dg-line" x1="170" y1="96" x2="170" y2="112" marker-end="url(#arr-4-2-d)"/>
+<rect class="dg-box" x="80" y="114" width="180" height="40"/>
+<line class="dg-line" x1="94" y1="114" x2="94" y2="154"/>
+<line class="dg-line" x1="246" y1="114" x2="246" y2="154"/>
+<text class="dg-text" x="170" y="139" text-anchor="middle">CalcTax</text>
+<line class="dg-line" x1="170" y1="154" x2="170" y2="170" marker-end="url(#arr-4-2-d)"/>
+<polygon class="dg-box" points="110,172 250,172 230,208 90,208"/>
+<text class="dg-text" x="170" y="195" text-anchor="middle">OUTPUT Net</text>
+<line class="dg-line" x1="170" y1="208" x2="170" y2="224" marker-end="url(#arr-4-2-d)"/>
+<rect class="dg-box" x="110" y="226" width="120" height="32" rx="16"/>
+<text class="dg-text" x="170" y="247" text-anchor="middle">Stop</text>
+<path class="dg-dash" d="M260,134 L340,134 L340,26 L438,26" fill="none"/>
+<rect class="dg-fill" x="440" y="10" width="160" height="32" rx="16"/>
+<text class="dg-text dg-bold" x="520" y="31" text-anchor="middle">CalcTax</text>
+<line class="dg-line" x1="520" y1="42" x2="520" y2="58" marker-end="url(#arr-4-2-d)"/>
+<rect class="dg-box" x="400" y="60" width="240" height="38"/>
+<text class="dg-text" x="520" y="84" text-anchor="middle">Tax ← Wages * 0.35</text>
+<line class="dg-line" x1="520" y1="98" x2="520" y2="114" marker-end="url(#arr-4-2-d)"/>
+<rect class="dg-box" x="400" y="116" width="240" height="38"/>
+<text class="dg-text" x="520" y="140" text-anchor="middle">Net ← Wages - Tax</text>
+<line class="dg-line" x1="520" y1="154" x2="520" y2="170" marker-end="url(#arr-4-2-d)"/>
+<rect class="dg-fill" x="440" y="172" width="160" height="32" rx="16"/>
+<text class="dg-text" x="520" y="193" text-anchor="middle">Return</text>
+<text class="dg-small" x="520" y="240" text-anchor="middle">the subroutine drawn as its own flowchart</text>
+</svg>
+<figcaption>Left: the main flowchart uses the subroutine symbol. Right: the subroutine's own flowchart, which starts with its name and ends by returning to the main flowchart.</figcaption></figure>
+<div class="callout ms"><p>"Draw the flowchart symbol for a subroutine" needs the rectangle with a double line down each side. "State what is expected in the first box of a subroutine" is answered by "the subroutine's name" (or Start).</p></div>
+<p class="explanation">A <strong>connector</strong> is a small circle with a label. When a flowchart is too long for the page, or a line would have to cross other lines, the flow stops at a connector (say "A") and carries on from another connector with the same label. It does not do anything to the data; it only joins two parts of the drawing.</p>
+
+<h3 class="sub-title">Drawing a flowchart from a description</h3>
+<div class="derive" data-title="Forgotten password process">
+<div class="step"><p>The user enters their user ID. If it is not recognised, an error message is shown and they try again. If it is recognised, a security question is shown and the user enters the answer. If the answer is wrong, an error message is shown and they start again. If it is right, a password reminder is emailed. Draw the flowchart.</p></div>
+<div class="step"><p>Start (terminator). Then a parallelogram: <code>INPUT UserID</code>.</p></div>
+<div class="step"><p>Decision: <code>UserID recognised?</code> No: parallelogram <code>OUTPUT "ID not recognised"</code>, then a flowline back up to above <code>INPUT UserID</code>.</p></div>
+<div class="step"><p>Yes: parallelogram <code>OUTPUT security question</code>, then parallelogram <code>INPUT Answer</code>.</p></div>
+<div class="step"><p>Decision: <code>Answer correct?</code> No: <code>OUTPUT "Incorrect answer"</code>, then a flowline back to the start of the process. Yes: <code>Send reminder email</code> (process or output), then Stop.</p><p class="why">Marks went for: start and stop shapes; each decision diamond with correct Yes/No branches; the user ID and answer inputs in parallelograms; the error messages; the email being sent; the loop back to the start.</p></div>
+</div>
+
+<h3 class="sub-title">Completing a partly drawn flowchart</h3>
+<p class="explanation">Many questions give the outline of a flowchart with empty boxes. Read the scenario, decide what each box must hold, and check that the Yes and No labels lead to the right place.</p>
+<div class="derive" data-title="Net wage with tax bands">
+<div class="step"><p>No tax is paid on earnings under 10 000. Earnings from 10 000 up to 40 000 are taxed at 20% on the part above 10 000. Earnings above 40 000 pay 6000 plus 40% on the part above 40 000. Fill the boxes to output the net wage.</p></div>
+<div class="step"><p>Decision 1: <code>Earnings &gt;= 10000?</code> No: <code>Tax ← 0</code>.</p></div>
+<div class="step"><p>Yes: Decision 2: <code>Earnings &gt; 40000?</code> No: <code>Tax ← (Earnings - 10000) * 20%</code>. Yes: <code>Tax ← 6000 + (Earnings - 40000) * 40%</code>.</p></div>
+<div class="step"><p>All three paths join: <code>Net ← Earnings - Tax</code>, then <code>PRINT Net</code>, then Stop.</p><p class="why">Check the 6000: the whole band from 10 000 to 40 000 is 30 000, and 20% of 30 000 is 6000. Testing a value in each band is the quickest way to check the Yes/No labels.</p></div>
+</div>
+<div class="derive" data-title="Totals of odd and even numbers">
+<div class="step"><p>Ten numbers are input. Complete the flowchart so it outputs the total of the odd numbers (OT) and of the even numbers (ET).</p></div>
+<div class="step"><p>Before the loop: <code>OT ← 0</code>, <code>ET ← 0</code>, <code>Count ← 0</code>.</p></div>
+<div class="step"><p>In the loop: <code>Count ← Count + 1</code>, <code>INPUT N</code>, <code>X ← N / 2</code>, then decision <code>X = INT(X)?</code> Yes (it divided exactly, so N is even): <code>ET ← ET + N</code>. No: <code>OT ← OT + N</code>.</p></div>
+<div class="step"><p>Decision <code>Count = 10?</code> No: back to the top of the loop. Yes: <code>PRINT OT, ET</code>, then Stop.</p><p class="why">INT removes the decimal part of a number. If halving N gives a whole number, N is even. 7 / 2 = 3.5 and INT(3.5) = 3, so 7 is odd.</p></div>
+</div>
+<div class="callout example"><p>Control flowcharts (see 3.2) follow the same idea. For a moisture sensor controlling a sprinkler: input the moisture level; if it is not above the dry value and the sprinkler is off, switch it on; if it is above the dry value and the sprinkler is on, switch it off; then loop back to read the sensor again. Marks went for the input in the right place, each state check, and correct Yes/No labels.</p></div>
+
+<h3 class="sub-title">Editing a flowchart and identifying errors</h3>
+<p class="explanation">To find errors, <strong>dry run</strong> the flowchart: follow it by hand with a few simple values and write down what each variable holds after each box. Any place where the result differs from what the scenario asks for is an error. These are the errors that appear again and again:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Error</th><th>How to spot it</th><th>Correction</th></tr></thead>
+<tbody>
+<tr><td>Total or count not initialised</td><td>No <code>Total ← 0</code> box before the loop</td><td>Add a process box before the loop</td></tr>
+<tr><td>Count never increased</td><td>No <code>Count ← Count + 1</code> inside the loop: it never ends</td><td>Add the box inside the loop</td></tr>
+<tr><td>Wrong loop test</td><td>Count = 9 or Count &gt; 10 when 10 values are needed</td><td>Dry run the last pass and fix the value or operator</td></tr>
+<tr><td>Yes and No reversed</td><td>The loop exits after one value, or never</td><td>Swap the labels (or reverse the test)</td></tr>
+<tr><td>Loop returns to the wrong place</td><td>The line goes back above the initialising box (total reset each time) or below the INPUT (same value used again)</td><td>Return to just above INPUT</td></tr>
+<tr><td>Wrong arithmetic</td><td><code>Average ← Total * 12</code></td><td><code>Average ← Total / 12</code> (or / Count)</td></tr>
+<tr><td>No output</td><td>The result is calculated but never printed</td><td>Add an output parallelogram after the loop</td></tr>
+<tr><td>No Stop</td><td>The flow ends with no terminator</td><td>Add a Stop terminator</td></tr>
+<tr><td>Wrong symbol</td><td>INPUT in a rectangle, decision in a rectangle</td><td>Use the correct shape</td></tr>
+<tr><td>No prompt</td><td>The user is not told what to enter</td><td>Output a message before the INPUT</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Correct the mean of 12 numbers">
+<div class="step"><p>A flowchart should output the mean of 12 numbers. It has: Start; Count ← 0; INPUT Number; Sum ← Sum + Number; decision Count = 12? with Yes going back to INPUT and No going on; Average ← Sum * 12; OUTPUT Average. Find the errors.</p></div>
+<div class="step"><p>Sum is never set to 0: add <code>Sum ← 0</code> next to <code>Count ← 0</code>.</p></div>
+<div class="step"><p>Count is never increased: add <code>Count ← Count + 1</code> inside the loop, before the decision.</p></div>
+<div class="step"><p>The Yes and No labels are reversed: No (fewer than 12 so far) must go back to INPUT; Yes must leave the loop.</p></div>
+<div class="step"><p>The mean is <code>Sum / 12</code>, not <code>Sum * 12</code>. And there is no end: add a Stop terminator after the output.</p><p class="why">These five corrections are exactly the points a 5-mark "redraw it with the errors corrected" question credited.</p></div>
+</div>
+<div class="callout tip"><p>When asked to "explain" a correction, give two parts: what is wrong and what it should be. "Sum is not initialised, so add Sum ← 0 before the loop" earns both marks; "Sum is wrong" earns none.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which symbol holds <code>INPUT Temperature</code>?</p><div class="mcq-options"><button data-why="A rectangle is a process (calculation or assignment).">Rectangle</button><button data-why="A diamond is a decision.">Diamond</button><button data-correct>Parallelogram</button><button data-why="A rounded box is a terminator (start or stop).">Rounded rectangle</button></div><p class="mcq-why">All inputs and outputs use the parallelogram.</p></div>
+<div class="mcq"><p class="mcq-q">A flowchart should total 10 numbers, but the No line from <code>Count = 10?</code> goes back above <code>Total ← 0</code>. What happens?</p><div class="mcq-options"><button data-why="The loop still ends, because Count is still increased.">The loop never ends</button><button data-correct>The total is reset on every pass, so only the last number is output</button><button data-why="The count is not affected by where Total is reset, unless Count ← 0 is also in the loop.">The count goes past 10</button><button data-why="The flowchart is wrong; the total is not kept.">It works correctly</button></div><p class="mcq-why">The loop must return to just above the INPUT, after the initialising box.</p></div>
+<div class="mcq"><p class="mcq-q">What is the connector symbol used for?</p><div class="mcq-options"><button data-why="That is a subroutine.">Running a named set of steps</button><button data-why="That is the decision.">Choosing between two paths</button><button data-why="That is the terminator.">Showing where the flowchart starts</button><button data-correct>Joining two parts of a flowchart without drawing a long or crossing line</button></div><p class="mcq-why">A pair of circles with the same letter shows that the flow continues from one to the other.</p></div>
+<div class="mcq"><p class="mcq-q">How many exits does a decision symbol have?</p><div class="mcq-options"><button data-why="A decision always splits the flow.">One</button><button data-correct>Two, labelled Yes and No</button><button data-why="A program flowchart decision is a Yes/No question.">Three</button><button data-why="Use more decisions, not more exits.">As many as there are answers</button></div><p class="mcq-why">For more than two outcomes, use more than one decision, one after another.</p></div>
+</div>
+</main>
+</body>
+</html>

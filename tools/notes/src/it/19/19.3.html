@@ -1,84 +1,150 @@
-<h2 class="section-title" id="sp-19-3"><span class="spec-badge"><small>Spec</small>19.3</span>Testing the solution</h2>
+<h2 class="section-title" id="sp-19-3"><span class="spec-badge"><small>Spec</small>19.3</span>Bitmap images</h2>
 
-<div class="callout spec"><ul>
-<li>Know why a solution must be tested: it must work as intended and be fit for purpose.</li>
-<li>Know why testing happens during development, with the intended users.</li>
-<li>Design and carry out tests for menus, validation and outputs.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to create and edit bitmap images that meet the needs of their application and audience, using: selection tools to select, remove or hide parts of an image (lasso, magic wand, colour select, cut-out, crop, masking); colour tools (solid and gradient fills, converting to black and white or greyscale, adjusting brightness, contrast, colour balance, shadows and highlights); brush, pencil and pen tools with preset and customised options; tools and filters that alter parts of an image (distort, clone, erase, blur, smudge, sharpen, red-eye removal); and resizing the image or the canvas, including changing the colour depth and the resolution.</p></div>
 
 <ul class="key-concepts">
-<li>Testing checks that the solution works as intended and is fit for purpose.</li>
-<li>Test as you build, not only at the end, so faults are found early and are cheaper to fix.</li>
-<li>Involve the intended users: they find problems the developer misses.</li>
-<li>A test plan lists the test, the data, the expected result, the actual result and any action.</li>
-<li>Test with normal, boundary and invalid (erroneous) data.</li>
+<li>A <strong>bitmap</strong> (raster image) is a grid of pixels. Each pixel stores a colour as a binary number; the number of bits per pixel is the <strong>colour depth</strong>.</li>
+<li>File size (bits) = width in pixels &times; height in pixels &times; colour depth. Divide by 8 for bytes.</li>
+<li>Selections limit an edit to one area. <strong>Lasso</strong> draws round it; <strong>magic wand</strong> selects touching pixels of similar colour; <strong>colour select</strong> selects similar colours anywhere; a <strong>mask</strong> hides parts without deleting them.</li>
+<li><strong>Clone</strong> copies pixels from one area to another to hide unwanted objects; <strong>sharpen</strong> increases contrast at edges; <strong>blur</strong> averages neighbouring pixels.</li>
+<li>Resizing the <strong>image</strong> resamples the pixels (enlarging loses quality); resizing the <strong>canvas</strong> adds or removes space around the image without scaling it.</li>
 </ul>
 
-<h3 class="sub-title">The need to test</h3>
-<p>A database solution may look finished but still give wrong results. <strong>Testing</strong> compares what the solution actually does with what it should do.</p>
+<h3 class="sub-title">How a bitmap image is made and stored</h3>
+<p class="explanation">A <strong>pixel</strong> (picture element) is the smallest dot of colour in a bitmap. The image is stored as the colour value of every pixel, row by row, together with a header giving the width, height and colour depth (and, in many formats, the compression used).</p>
 <ul>
-<li><strong>Works as intended</strong>: buttons, queries, calculations and reports give the right result.</li>
-<li><strong>Fit for purpose</strong>: it meets the user's requirements and solves the real problem, and is usable.</li>
-<li>It finds faults before the data is trusted, so wrong decisions and lost or corrupt records are avoided.</li>
+<li><strong>Colour depth</strong> (bits per pixel) sets how many colours each pixel can be: 1 bit gives 2 colours (black and white); 8 bits give 256 colours or shades of grey; 24 bits (8 each for red, green and blue) give about 16.7 million colours. Higher depths (32 bits with transparency, up to 48 or 64 bits) exist for high-quality work.</li>
+<li><strong>Resolution</strong> is the number of pixels (width &times; height), or the number of pixels per inch.</li>
+<li>More pixels or more bits per pixel give a better image but a bigger file.</li>
 </ul>
+<div class="derive" data-title="File size of an uncompressed bitmap"><div class="step"><p>An image is 1920 &times; 1080 pixels with a colour depth of 24 bits. How big is the uncompressed file?</p></div><div class="step"><p>Number of pixels = 1920 &times; 1080 = 2 073 600.</p></div><div class="step"><p>Bits = 2 073 600 &times; 24 = 49 766 400. Bytes = 49 766 400 &divide; 8 = 6 220 800 bytes, about 6.2 MB (5.9 MiB).</p><p class="why">If the same image is changed to 8-bit colour (256 colours) it needs a third of the space: 2 073 600 bytes. This is why reducing colour depth makes files smaller.</p></div></div>
+<div class="cs-widget" data-widget="filesize"></div>
+<div class="callout ms"><p>"Describe how a bitmap graphic is stored in a file" (4 marks): as pixels; each pixel stored with a number of bits (from 1 up to 64 bits per pixel); the colour depth sets the size; the pixels are stored in rows (in a BMP file each row is padded to a multiple of 32 bits, and the rows are stored from the bottom left upwards).</p></div>
 
-<h3 class="sub-title">Test during development, with users</h3>
-<ul>
-<li>Test each part as it is built (a table, a query, a form, a macro). A fault is easy to locate because only one thing has changed.</li>
-<li>Early faults are cheaper to correct than faults found after everything is linked.</li>
-<li><strong>Intended users</strong> try the forms and menus on real tasks. They show if the layout is confusing, the wording is unclear or a needed feature is missing.</li>
-<li>Their feedback is used to improve the solution before it is finished.</li>
-</ul>
-<div class="callout tip"><p>If a question asks why users should be involved, say that they know the real task, so they find usability faults and missing requirements that the developer cannot see.</p></div>
-
-<h3 class="sub-title">Design and carry out tests</h3>
-<p>Write a <strong>test plan</strong> before you test. Each row is one test.</p>
-<div class="table-wrap"><table><thead><tr><th>Test</th><th>Test data</th><th>Expected result</th><th>Actual result</th><th>Action</th></tr></thead><tbody>
-<tr><td>Menu: Reports button</td><td>Click the button</td><td>Sales report opens</td><td>Opened</td><td>None</td></tr>
-<tr><td>Presence check on Name</td><td>Leave Name empty, click Save</td><td>Error message; record not saved</td><td>Saved with no name</td><td>Fix macro</td></tr>
-<tr><td>Range check on Rating (1 to 5)</td><td>6</td><td>Rejected with message</td><td>Rejected</td><td>None</td></tr>
-<tr><td>Output: total income</td><td>Known test records</td><td>Total = 240.00</td><td>240.00</td><td>None</td></tr>
+<h3 class="sub-title">Creating and editing for the application and audience</h3>
+<p class="explanation">A bitmap is edited to suit where it will be used and who will see it. A magazine advert needs high resolution, accurate colour and an attractive layout; a web thumbnail needs a small file; a logo needs a transparent background. Typical edits for an advertisement are cropping, correcting colour balance, brightness and contrast, adding or replacing objects, new backgrounds, special effects (cartoon, depth), transparency, resizing, and removing noise and distortion.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Bitmaps on web pages: strengths</th><th>Limitations</th></tr></thead>
+<tbody>
+<tr><td>Photo-realistic, with a wide range of colours and subtle gradations: ideal to show items for sale.</td><td>Large files if not compressed, so pages load slowly.</td></tr>
+<tr><td>Every pixel can be edited; many effects and filters are available.</td><td>Enlarging causes pixelation; a different size is needed for a thumbnail and a full view.</td></tr>
+<tr><td>Can be compressed (JPEG) for fast loading; PNG supports transparency; GIF supports simple animation.</td><td>Lossy compression causes artefacts; GIF is limited to 256 colours.</td></tr>
 </tbody></table></div>
+<div class="callout ms"><p>"Analyse the use of bitmap graphics for thumbnail and large images on an artist's website" (6 marks): pixel-level editing; photographic quality; compression and its artefacts; file size and download time (small thumbnails load quickly and link to the large image); pixelation when scaled; transparency. Points must be expanded; a list gets at most 4.</p></div>
 
-<h3 class="sub-title">Menus work correctly</h3>
-<ul>
-<li>Press every button and check that it opens the right form or report.</li>
-<li>Check that Close, Back and Exit return to the right place.</li>
-<li>Check that no button is dead or opens the wrong object.</li>
-</ul>
-
-<h3 class="sub-title">Validation prevents unacceptable data</h3>
-<p><strong>Validation</strong> checks that data is reasonable. It does not prove the data is correct. Test each check with three kinds of data:</p>
-<div class="table-wrap"><table><thead><tr><th>Data type</th><th>Meaning</th><th>Example for a rating from 1 to 5</th></tr></thead><tbody>
-<tr><td><strong>Normal</strong></td><td>Valid, expected data. Accepted.</td><td>3</td></tr>
-<tr><td><strong>Boundary</strong> (extreme)</td><td>The limits, just inside and just outside. Check the edge is handled correctly.</td><td>1 and 5 accepted; 0 and 6 rejected</td></tr>
-<tr><td><strong>Invalid</strong> (erroneous)</td><td>The wrong type or kind. Rejected with a message.</td><td>"abc", blank, -2</td></tr>
+<h3 class="sub-title">Selection tools</h3>
+<p class="explanation">A <strong>selection</strong> marks part of the image (shown by a moving dotted outline). Edits then change only the selected pixels. Selections can be added to (often Shift), subtracted from (often Alt), inverted (select everything else), <strong>feathered</strong> (edge softened over a few pixels so a pasted object blends in) and refined (edge detection for hair or leaves).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>How it works</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Lasso</td><td>You draw round the area. Freehand lasso follows the mouse; polygonal lasso clicks straight edges; magnetic lasso snaps the line to nearby edges of contrast.</td><td>Irregular objects with no single colour, such as a person or a balloon.</td></tr>
+<tr><td>Magic wand</td><td>Click a pixel; it selects the touching (contiguous) pixels of similar colour. The <strong>tolerance</strong> sets how similar: a low tolerance selects fewer pixels.</td><td>A plain area such as a white background or a blue sky.</td></tr>
+<tr><td>Colour select (select by colour)</td><td>Click a colour; it selects all pixels of a similar colour anywhere in the image, whether they touch or not, within a tolerance.</td><td>Recolouring all the land on a map; selecting sky showing between leaves.</td></tr>
+<tr><td>Cut-out (extract, foreground select)</td><td>You roughly mark the object and the background; the software works out the edge and cuts the object out, leaving a transparent background or placing it on a new layer.</td><td>Removing a castle or a heron from its background.</td></tr>
+<tr><td>Crop</td><td>A rectangle; everything outside it is removed and the canvas shrinks to it.</td><td>Removing unwanted edges; cropping tightly to an object.</td></tr>
+<tr><td>Masking (layer mask, quick mask)</td><td>A greyscale mask attached to a layer: white shows the layer, black hides it, grey makes it partly transparent. You paint on the mask to hide or reveal. Nothing is deleted, so mistakes can be undone by painting again.</td><td>Hiding the sky so a new one shows through; blending two photographs; applying a tint only to the sea.</td></tr>
 </tbody></table></div>
-<p>Common checks to test: presence, range, length, type, format (input mask), lookup (dropdown list) and a unique key.</p>
-<div class="runner" data-lang="sql" data-title="A validation rule rejecting bad data"><pre class="runner-setup">CREATE TABLE review (id INTEGER PRIMARY KEY, last_name TEXT NOT NULL,
-  rating INTEGER CHECK (rating BETWEEN 1 AND 5));
-INSERT INTO review VALUES (1,'Hall',5);</pre><pre>-- Try each line on its own. Rows 2 and 3 should work; row 4 should fail.
-INSERT INTO review VALUES (2,'Reid',1);
-INSERT INTO review VALUES (3,'Ong',3);
-INSERT INTO review VALUES (4,'Bell',6);</pre></div>
+<div class="callout ms"><p>"Analyse the use of three selection tools other than colour select" (6 marks): name up to three tools (lasso, magic wand, cut-out, crop, masking), with up to three marks each for how it works and when it is useful. If only two tools are given, the maximum is 5.</p></div>
+<div class="callout tip"><p>To <strong>remove</strong> part of an image, select it and delete (on a layer with transparency this leaves transparent pixels). To <strong>hide</strong> it, use a mask or toggle the layer's visibility. Hiding is safer because it can be undone at any time.</p></div>
 
-<h3 class="sub-title">Outputs are complete, accurate and in the required format</h3>
+<h3 class="sub-title">Precise positioning: grids and guidelines</h3>
+<p class="explanation">Bitmap editors have the same layout aids as vector software (see 19.1). A <strong>grid</strong> can be set to any spacing, with snap-to-grid so an object's edge jumps to a grid line; this helps scaling and placing objects next to each other. <strong>Guidelines</strong> are dragged from the rulers; with snap-to-guide on, several objects can be lined up on the same guide for consistent positioning. Neither is saved in the exported image.</p>
+
+<h3 class="sub-title">Working with colour</h3>
+<h4>Solid and gradient fills</h4>
+<p class="explanation">The <strong>fill (paint bucket)</strong> tool fills the clicked area (all touching pixels of similar colour, within a tolerance) or the current selection with a solid colour. The <strong>gradient</strong> tool fills the selection by dragging a line: the colours blend from one end to the other (linear) or outwards from the start point (radial). For example, select the sky and drag a vertical black-to-blue gradient for a night sky.</p>
+<h4>Converting to black and white, and to greyscale</h4>
 <ul>
-<li><strong>Complete</strong>: every record that should appear does, and no needed field is missing or cut off. Compare the record count with the table.</li>
-<li><strong>Accurate</strong>: totals, counts and calculated fields match a hand calculation from a small set of test records.</li>
-<li><strong>Required format</strong>: titles, currency, dates, sorting, grouping, alignment and file type (for example pdf) are as the user asked.</li>
+<li><strong>Greyscale</strong> removes the colour (hue and saturation) and keeps only the brightness of each pixel as a shade of grey, normally 256 shades (8 bits per pixel). The picture still shows all its detail.</li>
+<li><strong>Black and white</strong> (threshold, 1-bit) makes every pixel either black or white. Pixels brighter than a <strong>threshold</strong> value become white; darker ones become black. It gives a stark, high-contrast image and the smallest file.</li>
 </ul>
-<div class="callout warn"><p>"It works" is not a test result. Always state the test data and the exact expected result in advance, then record what actually happened. If the actual result differs, record the action taken and retest.</p></div>
+<div class="callout warn"><p>Do not confuse the two. A "black and white photograph" in everyday speech is usually greyscale. In graphics software, black and white means only two colours.</p></div>
+<h4>Adjustments</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Adjustment</th><th>What the term means</th><th>What changing it does</th></tr></thead>
+<tbody>
+<tr><td>Brightness</td><td>How light the pixels are: the degree of pixel intensity, the average intensity of the red, green and blue values (luminosity).</td><td>Raising it makes every pixel lighter; lowering it darker. Used to correct a dark or overexposed photograph.</td></tr>
+<tr><td>Contrast</td><td>The difference between the brightest and darkest pixels.</td><td>Low contrast looks faded and flat; high contrast looks sharp and punchy (but too much loses detail in light and dark areas).</td></tr>
+<tr><td>Colour balance</td><td>Adjusting the intensities of the colours (usually the red, green and blue primaries) so that colours are shown correctly. Includes white balance: making white and grey objects look neutral.</td><td>Removes a <strong>colour cast</strong>, such as the orange tint of indoor lighting or the blue of shade; or adds a warm or cool mood.</td></tr>
+<tr><td>Shadows</td><td>The darkest areas of the image, away from the light source.</td><td>The shadows control lightens them to show detail hidden in the dark, without changing the mid-tones much.</td></tr>
+<tr><td>Highlights</td><td>The brightest areas: spots of light on an illuminated object. They relate to the position of the light source and give clues to the object's shape and location.</td><td>The highlights control darkens them to recover detail in bright areas (such as a sky), and so adjusts the overall light levels.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Term definitions credited: brightness (1 mark) is the degree of pixel intensity, the average RGB intensity or luminosity; contrast (1 mark) is the difference between the brightest and darkest pixels; colour balance (2 marks) is adjusting the colour intensities so colours are rendered correctly, adjusting the primaries, or white or grey balance to correct colour casts; highlights (2 marks) are spots of light on an illuminated object, related to the light source, giving clues to its shape and location.</p></div>
+
+<h3 class="sub-title">Brush, pencil and pen tools</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it does</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Brush (paintbrush, airbrush)</td><td>Paints with soft, anti-aliased edges. Settings: size, hardness (soft or sharp edge), opacity, flow, shape of tip, spacing.</td><td>Painting, retouching, blending joins, painting on a mask.</td></tr>
+<tr><td>Pencil</td><td>Paints hard-edged lines with no anti-aliasing: each pixel is fully coloured or not.</td><td>Pixel art, icons, precise one-pixel lines.</td></tr>
+<tr><td>Pen (paths)</td><td>Draws a Bezier path with nodes and handles (as in vector software). The path can then be filled, stroked with a brush, or turned into a selection.</td><td>Smooth, precise outlines; selecting an object with curved edges accurately.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Pre-set options:</strong> brush tips supplied with the software, such as round, square, textured, grass, leaves, stars and splatter, and saved tool settings.</li>
+<li><strong>Customised options:</strong> changing the size, hardness, opacity, angle, roundness and spacing; using pressure from a graphics tablet; adding scatter or colour variation; or making a new brush tip from part of an image (for example a star shape, then painting stars of varied size across a night sky). Custom brushes can be saved and reused.</li>
+</ul>
+
+<h3 class="sub-title">Tools and filters that alter parts of an image</h3>
+<p class="explanation">A <strong>filter</strong> applies an effect to the whole layer or to the current selection. Most have settings and a preview.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool or filter</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Distort</td><td>Moves pixels to bend the image: warp, ripple, twirl, pinch, spherize (bulge), perspective, liquify.</td><td>A magnifying-lens bulge; correcting the perspective of a building; ripples on water.</td></tr>
+<tr><td>Clone</td><td>You set a source point; painting then copies pixels from the source to where you paint, keeping the same offset.</td><td>Removing a person, rubbish or a bin by covering it with nearby sea or path; repairing a damaged photograph.</td></tr>
+<tr><td>Erase</td><td>Removes pixels where you paint. On a layer with transparency they become transparent; on a background layer they become the background colour.</td><td>Removing background round a cut-out; tidying edges.</td></tr>
+<tr><td>Blur</td><td>Averages each pixel with its neighbours, so detail and edges soften (Gaussian blur, motion blur).</td><td>Hiding faces or number plates; making a background look out of focus; a fuzzy halo round a moon.</td></tr>
+<tr><td>Smudge</td><td>Drags colour along the direction you paint, like a finger in wet paint.</td><td>Blending colours; softening a join; painterly effects.</td></tr>
+<tr><td>Sharpen</td><td>Increases the contrast between neighbouring pixels at edges, so edges look clearer.</td><td>Making a slightly soft photograph look crisp.</td></tr>
+<tr><td>Red eye removal</td><td>Replaces the red of the pupils (caused by camera flash reflecting from the back of the eye) with a dark natural colour.</td><td>Correcting flash portraits.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Make the edges in a photograph clearer"><div class="step"><p>Describe how to make the edges of objects in a photograph clearer (3 marks).</p></div><div class="step"><p>Open the image. Select the area to improve (or the whole image). Choose the sharpen or unsharp mask filter.</p></div><div class="step"><p>Set the <strong>amount</strong> (how much the edge contrast is increased), the <strong>radius</strong> (how many pixels either side of an edge are changed) and the <strong>threshold</strong> (how different neighbouring pixels must be before they count as an edge, so smooth areas such as skin are left alone).</p></div><div class="step"><p>Preview, confirm, and save.</p><p class="why">Too much sharpening makes light and dark halos along the edges and shows up noise.</p></div></div>
+<div class="callout ms"><p>"Describe how to remove eye reflection in a flash photograph" (3 marks): open the image; select the eyes with a selection tool; apply the red-eye removal filter (or tool); adjust its parameters (pupil size, darken amount); confirm.</p></div>
+<div class="derive" data-title="Remove an object with the clone tool"><div class="step"><p>A bin stands in front of the sea and a stone path. Remove it so the repair cannot be seen.</p></div><div class="step"><p>1. Zoom in. 2. Choose the clone tool, a soft brush slightly smaller than the detail, and 100% opacity.</p></div><div class="step"><p>3. Set the source on sea next to the bin, at the same height. Paint over the part of the bin in front of the sea. Reset the source often so the pattern does not repeat.</p></div><div class="step"><p>4. For the path, set the source on the path so the edge stones line up, and paint over the rest of the bin. Continue straight lines exactly.</p></div><div class="step"><p>5. Check at 100% zoom that waves, stones and shadows are continuous, then save.</p><p class="why">Marks are for each area being continuous: sea, far harbour, path, edge stones in line, and any shadows.</p></div></div>
+<div class="callout ms"><p>"Explain how a person was extracted from one photograph and placed in another" (6 marks): select or mask the person and refine the edges; cut out with a transparent background; copy; create a new layer in the second photograph; paste; position and resize; set the layer order; flatten; crop.</p></div>
+
+<h3 class="sub-title">Resizing the image and the canvas</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 230" role="img" aria-label="Resizing the image scales the picture; resizing the canvas adds space round the unchanged picture">
+<defs><marker id="arr-19-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="290" y="60" width="120" height="90"/>
+<text class="dg-text" x="350" y="110" text-anchor="middle">original</text>
+<line class="dg-line" x1="288" y1="105" x2="212" y2="105" marker-end="url(#arr-19-3-a)"/>
+<line class="dg-line" x1="412" y1="105" x2="478" y2="105" marker-end="url(#arr-19-3-a)"/>
+<rect class="dg-fill" x="20" y="35" width="180" height="135"/>
+<text class="dg-text" x="110" y="108" text-anchor="middle">picture scaled up</text>
+<rect class="dg-box" x="490" y="35" width="210" height="140"/>
+<rect class="dg-fill" x="535" y="60" width="120" height="90"/>
+<text class="dg-text" x="595" y="110" text-anchor="middle">original</text>
+<text class="dg-small" x="595" y="50" text-anchor="middle">new empty space</text>
+<text class="dg-text" x="110" y="205" text-anchor="middle">Image size: pixels resampled</text>
+<text class="dg-text" x="595" y="205" text-anchor="middle">Canvas size: picture unchanged</text>
+</svg>
+<figcaption>Image resize changes the picture itself. Canvas resize changes the area it sits on: making the canvas bigger adds a border of space; making it smaller cuts off the edges, like cropping.</figcaption></figure>
+<ul>
+<li><strong>Resizing the image (image size)</strong> changes the number of pixels. Making it smaller throws pixels away (detail is lost). Making it bigger makes up new pixels by <strong>interpolation</strong> (estimating colours from neighbours), so it becomes blurred or blocky. Lock the aspect ratio so it is not distorted.</li>
+<li><strong>Resizing the canvas (canvas size)</strong> changes the working area without scaling the picture. You choose where the image sits (the anchor) and the colour or transparency of any new space. Used to add a border or to make room for text.</li>
+<li><strong>Changing the colour depth</strong> (for example from 24-bit to 8-bit indexed colour, to greyscale, or to 1-bit black and white) reduces the number of possible colours. The file becomes smaller, but smooth gradients may show <strong>banding</strong> (steps of colour). <strong>Dithering</strong> mixes dots of the available colours to hide this.</li>
+<li><strong>Changing the resolution</strong> can mean two things. Changing the pixels per inch <em>without</em> resampling only changes the printed size (same pixels, same file). Changing it <em>with</em> resampling changes the number of pixels (as with image size). For the web, reduce the pixel dimensions; for print, check there are enough pixels at 300 ppi.</li>
+</ul>
+<div class="callout warn"><p>Enlarging a small bitmap never adds real detail. Always start from the largest original you have, and keep it; save edited versions under new names.</p></div>
+
+<h3 class="sub-title">Worked example: describing a set of edits</h3>
+<div class="derive" data-title="Change a street photograph into a poster"><div class="step"><p>A photograph has a barrier across the front. In the edited version the barrier has gone, a lamp post from another photograph has been added and a title follows a curve. Describe the edits.</p></div><div class="step"><p>Select the barrier with the lasso or a freehand selection and remove it. Cover the gap with the clone tool, or paint using colours chosen with the colour picker, so the background continues.</p></div><div class="step"><p>Select the lamp post in the other photograph, copy it, paste it on a new layer, move and resize it, and clean its edges with the eraser or a mask.</p></div><div class="step"><p>Add the title with the text tool and fit it to a curved path. Flatten the layers and save in the required format.</p><p class="why">Marks are for naming each tool and saying what it does to which part of the image, in a sensible order.</p></div></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Why test a database as it is developed, not only at the end?</p><div class="mcq-options"><button data-why="Testing never removes the need to finish the work.">So the project is finished sooner without checking</button><button data-correct>Faults are found early, when they are easier and cheaper to fix</button><button data-why="Users are involved to help, not to replace the developer.">So the users can build it</button><button data-why="Testing does not change the data type.">So fields can change type</button></div><p class="mcq-why">A fault in one new part is easy to find. After everything is linked it is harder.</p></div>
-<div class="mcq"><p class="mcq-q">A field accepts ratings 1 to 5. Which value is boundary data?</p><div class="mcq-options"><button data-why="3 is normal data.">3</button><button data-why="Text is invalid data.">"five"</button><button data-correct>5 (and 6)</button><button data-why="That is invalid but not on the boundary.">-20</button></div><p class="mcq-why">Boundary tests use values at and just beyond the limits: 1, 5, 0 and 6.</p></div>
-<div class="mcq"><p class="mcq-q">What does a test plan record besides the test and the test data?</p><div class="mcq-options"><button data-why="The cost is not part of a test plan.">The cost of the software</button><button data-correct>The expected result and the actual result</button><button data-why="Colour choices are design, not testing.">The colours used</button><button data-why="The user's password must not be recorded.">The user's password</button></div><p class="mcq-why">Comparing expected with actual shows if the test passed.</p></div>
-<div class="mcq"><p class="mcq-q">A report total should be checked by:</p><div class="mcq-options"><button data-why="Looking only at appearance does not check accuracy.">Checking it looks neat</button><button data-why="Printing proves nothing about accuracy.">Printing it twice</button><button data-correct>Comparing it with a total calculated by hand from known test data</button><button data-why="Hiding the total does not test it.">Removing the total</button></div><p class="mcq-why">An accurate output matches a hand calculation from the same data.</p></div>
+<div class="mcq"><p class="mcq-q">Which tool selects every pixel of a similar blue anywhere in the image, even if they do not touch?</p><div class="mcq-options"><button data-why="The magic wand only selects touching (contiguous) pixels unless set otherwise.">Magic wand</button><button data-why="The lasso selects an area you draw round.">Lasso</button><button data-correct>Colour select</button><button data-why="Crop removes the outer parts of the image.">Crop</button></div><p class="mcq-why">Colour select picks all pixels within the tolerance of the chosen colour, wherever they are.</p></div>
+<div class="mcq"><p class="mcq-q">An image is 800 &times; 600 pixels with 8-bit colour depth. What is its uncompressed size?</p><div class="mcq-options"><button data-why="That is the number of bits, not bytes.">3 840 000 bytes</button><button data-correct>480 000 bytes</button><button data-why="That is for 24-bit colour.">1 440 000 bytes</button><button data-why="That divides by 8 twice.">60 000 bytes</button></div><p class="mcq-why">800 &times; 600 = 480 000 pixels; 8 bits = 1 byte each, so 480 000 bytes.</p></div>
+<div class="mcq"><p class="mcq-q">Which tool would best remove a small boat from a photograph of the sea?</p><div class="mcq-options"><button data-why="Blur would leave a smudged shape where the boat was.">Blur</button><button data-why="Sharpen would make the boat clearer.">Sharpen</button><button data-why="Erasing leaves a hole or the background colour, not sea.">Erase</button><button data-correct>Clone</button></div><p class="mcq-why">Clone copies nearby sea over the boat so the waves continue.</p></div>
+<div class="mcq"><p class="mcq-q">What is the effect of increasing the canvas size of an image?</p><div class="mcq-options"><button data-why="That is image resizing, which resamples the pixels.">The picture is enlarged and becomes blurred</button><button data-correct>Empty space is added around the unchanged picture</button><button data-why="Colour depth is not changed by canvas size.">The number of colours increases</button><button data-why="Canvas size does not change ppi.">The picture prints at a higher ppi</button></div><p class="mcq-why">Canvas size changes the area the picture sits on, not the picture.</p></div>
+<div class="mcq"><p class="mcq-q">A photograph taken indoors looks orange. Which adjustment corrects it?</p><div class="mcq-options"><button data-correct>Colour balance</button><button data-why="Brightness changes lightness, not the colour cast.">Brightness</button><button data-why="Contrast changes the difference between light and dark.">Contrast</button><button data-why="Sharpen changes edge contrast.">Sharpen</button></div><p class="mcq-why">Colour balance adjusts the red, green and blue intensities to remove a colour cast.</p></div>
 
-<!-- coverage: "need to test: works as intended and fit for purpose" -> The need to test (h3) -->
-<!-- coverage: "importance of testing during development, with intended users" -> Test during development, with users (h3) -->
-<!-- coverage: "design and carry out tests" -> Design and carry out tests (h3) -->
-<!-- coverage: "menus work correctly" -> Menus work correctly (h3) -->
-<!-- coverage: "validation checks prevent unacceptable data" -> Validation prevents unacceptable data (h3) -->
-<!-- coverage: "outputs complete, accurate, required format" -> Outputs are complete, accurate and in the required format (h3) -->
+<!-- coverage: "creating and editing bitmap images that meet the requirements of their intended application and audience" -> Creating and editing for the application and audience (h3); worked examples -->
+<!-- coverage: "selection tools: lasso, magic wand, colour select, cut-out, crop, masking tools" -> Selection tools (h3) table, one row each; ms callout -->
+<!-- coverage: "working with colour: solid and gradient fills" -> Solid and gradient fills (h4) -->
+<!-- coverage: "convert to black and white, greyscale" -> Converting to black and white, and to greyscale (h4) -->
+<!-- coverage: "adjust brightness, contrast, colour balance, shadows and highlights" -> Adjustments (h4) table; ms callout -->
+<!-- coverage: "brush, pencil and pen tools: pre-set and customised options" -> Brush, pencil and pen tools (h3) -->
+<!-- coverage: "tools/filters: distort, clone, erase, blur, smudge, sharpen, red eye removal" -> Tools and filters that alter parts of an image (h3) table; sharpen and clone worked examples; red-eye ms callout -->
+<!-- coverage: "resizing the image/canvas: changing colour depth, changing resolution" -> Resizing the image and the canvas (h3) diagram and bullets; file size worked example and filesize widget -->
+<!-- coverage: (digest) how a bitmap is stored -> How a bitmap image is made and stored (h3) -->
+<!-- coverage: (digest) grids and guidelines in bitmap editing -> Precise positioning: grids and guidelines (h3) -->

@@ -1,121 +1,205 @@
-<h2 class="section-title" id="sp-3-1"><span class="spec-badge"><small>Spec</small>3.1</span>The internet and the world wide web</h2>
+<h2 class="section-title" id="sp-3-1"><span class="spec-badge"><small>Spec</small>3.1</span>Monitoring and measurement technologies</h2>
 
-<div class="callout spec"><ul>
-<li>What the internet is and how it is structured: IP addressing and the Domain Name System (DNS).</li>
-<li>The features, functions, impact and potential of the world wide web.</li>
-<li>Static and dynamic web page content, and why both are needed.</li>
-<li>The role of client-side scripting and of server-side scripting.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: describe the sensors used to measure physical quantities (light/UV, temperature, pressure, humidity, pH, gases including oxygen, carbon dioxide, carbon monoxide and oxides of nitrogen, sound, infrared, touch, electromagnetic field and proximity); describe how monitoring systems are used for environmental monitoring (water pollution and weather stations) and for monitoring patients; explain why sensors must be calibrated; and describe one-point, two-point and multipoint calibration, when to use each, and how sensor readings are corrected.</p></div>
 
 <ul class="key-concepts">
-<li>The internet is the global network of networks. The web is the collection of pages that runs on it. They are not the same thing.</li>
-<li>Every device on the internet has an IP address. A domain name is a human-friendly name for it.</li>
-<li>A DNS server turns a domain name into an IP address.</li>
-<li>Static pages are fixed HTML. Dynamic pages are built when requested, often from a database.</li>
-<li>Client-side scripts run in the browser. Server-side scripts run on the web server.</li>
+<li>A <strong>sensor</strong> measures a physical quantity and sends a signal to the computer. Most sensors give analogue data, so an <strong>ADC</strong> converts it to digital before the computer can use it.</li>
+<li>In a <strong>monitoring system</strong> the computer only collects, stores, processes and outputs readings. Its output does not change the next input.</li>
+<li>Computers beat humans at monitoring: readings are more frequent, continuous (24/7), taken of several variables at once, more accurate, processed automatically, and can be taken in dangerous places.</li>
+<li><strong>Calibration</strong> compares a sensor's readings with known reference values and corrects them, because accuracy drifts over time.</li>
+<li>One-point calibration corrects the offset only. Two-point corrects offset and slope (linear sensors). Multipoint uses three or more points and suits non-linear sensors.</li>
 </ul>
 
-<h3 class="sub-title">The internet and how it is structured</h3>
-<p class="explanation">The <strong>internet</strong> is the global system of interconnected networks. It is the infrastructure: cables, routers, servers and the rules (protocols) that let devices send data to each other. Many services use it, such as email, file transfer and the web.</p>
-<p class="explanation">Each device that is connected has an <strong>IP address</strong> (Internet Protocol address). This is a unique number that identifies the device on the network, so that data can be sent to the right place. An example is <code>93.184.216.34</code>. Data is split into packets, and each packet carries the address it is going to.</p>
-<p class="explanation">Numbers are hard to remember. A <strong>domain name</strong> is a human-readable name for a website, such as <code>example.com</code>. It is easier to remember and type, and search engines can match it to keywords. The <strong>Domain Name System (DNS)</strong> is the system of <strong>DNS servers</strong> that keep a table linking domain names to IP addresses.</p>
+<h3 class="sub-title">How a monitoring system works</h3>
+<p class="explanation">A <strong>monitoring system</strong> uses sensors to take readings of physical variables and a computer to store and process them. A person then looks at the results. The computer does not change the conditions it measures.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 190" role="img" aria-label="Monitoring system: sensors send analogue signals to an ADC, then digital data to a computer, which outputs graphs and reports">
+<defs><marker id="arr-3-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="50" width="130" height="60"/>
+<text class="dg-text dg-bold" x="85" y="85" text-anchor="middle">Sensors</text>
+<rect class="dg-box" x="210" y="50" width="130" height="60"/>
+<text class="dg-text dg-bold" x="275" y="85" text-anchor="middle">ADC</text>
+<rect class="dg-fill" x="400" y="50" width="130" height="60"/>
+<text class="dg-text dg-bold" x="465" y="85" text-anchor="middle">Computer</text>
+<rect class="dg-box" x="590" y="50" width="115" height="60"/>
+<text class="dg-text dg-bold" x="647" y="85" text-anchor="middle">Output</text>
+<line class="dg-line" x1="150" y1="80" x2="208" y2="80" marker-end="url(#arr-3-1-a)"/>
+<line class="dg-line" x1="340" y1="80" x2="398" y2="80" marker-end="url(#arr-3-1-a)"/>
+<line class="dg-line" x1="530" y1="80" x2="588" y2="80" marker-end="url(#arr-3-1-a)"/>
+<text class="dg-small" x="180" y="40" text-anchor="middle">analogue</text>
+<text class="dg-small" x="370" y="40" text-anchor="middle">digital</text>
+<text class="dg-small" x="85" y="135" text-anchor="middle">measure variables</text>
+<text class="dg-small" x="275" y="135" text-anchor="middle">converts signal</text>
+<text class="dg-small" x="465" y="135" text-anchor="middle">stores, compares,</text>
+<text class="dg-small" x="465" y="152" text-anchor="middle">calculates</text>
+<text class="dg-small" x="647" y="135" text-anchor="middle">graphs, tables,</text>
+<text class="dg-small" x="647" y="152" text-anchor="middle">warnings</text>
+</svg>
+<figcaption>A monitoring system. There is no actuator, so the output does not affect the next reading.</figcaption></figure>
+<ol>
+<li>Sensors measure physical variables (for example temperature and pH) and send signals to the computer.</li>
+<li>The signals are analogue, so an <strong>analogue-to-digital converter (ADC)</strong> converts them to digital data.</li>
+<li>The computer stores the readings, for example in a table or file, at regular intervals.</li>
+<li>The computer processes them: it compares them with normal (preset) values, and calculates averages, maximums and minimums.</li>
+<li>Results are output as tables or graphs of trends on a screen, printer or website, and warnings are given if a value is outside the normal range.</li>
+</ol>
+<p class="explanation"><strong>Data logging</strong> is the automatic collection of data, using sensors and a computer (a <strong>data logger</strong>), at regular intervals over a period of time. The time between readings is the <strong>logging interval</strong>; the total time is the <strong>logging period</strong>. Special software then analyses the data and outputs it as graphs or tables.</p>
+<div class="callout ms"><p>For "describe how a computer system collects, processes and displays pollution data" the marks are for: sensors (say the sensors feed data, not that they "collect" it) with two named variables; the ADC converting analogue to digital; readings stored; comparison with normal values or calculation of max, min or average; graphs of trends output to screen, printer or website.</p></div>
 
-<div class="derive" data-title="What happens when you type a web address">
-<div class="step"><p>You type <code>www.example.com</code> into the browser. How does the browser reach the right server?</p></div>
-<div class="step"><p>The browser checks its own cache for a stored IP address for that name.</p></div>
-<div class="step"><p>If it is not there, the browser sends the domain name to a DNS server.</p></div>
-<div class="step"><p>The DNS server looks the name up in its table and sends back the IP address.</p></div>
-<div class="step"><p>The browser uses the IP address to connect to the web server and request the page.</p><p class="why">The user never needs to know the number. DNS does the translation.</p></div>
+<h3 class="sub-title">Sensors</h3>
+<p class="explanation">Each sensor turns a physical quantity into an electrical signal. Learn what it measures, how it works in simple terms, and a use.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sensor</th><th>What it measures and how</th><th>Example use</th></tr></thead>
+<tbody>
+<tr><td>Light / UV</td><td>Light intensity (brightness). A light-dependent resistor or photodiode changes its resistance or current with the amount of light. A UV sensor measures ultraviolet radiation only.</td><td>Hours and strength of sunlight at a weather station; UV index warnings.</td></tr>
+<tr><td>Temperature</td><td>Temperature. In a thermistor the resistance changes with temperature; in a thermocouple a voltage is generated that depends on temperature.</td><td>Ambient (air) temperature; river water temperature; a patient's body temperature.</td></tr>
+<tr><td>Pressure</td><td>Force on a surface, or the pressure of air or liquid. The force changes the resistance or voltage of the sensor.</td><td>Atmospheric pressure at a weather station; blood pressure.</td></tr>
+<tr><td>Humidity</td><td>The amount of water vapour (moisture) in the air. It measures moisture and temperature, because how much water air can hold depends on temperature.</td><td>Weather stations; greenhouses.</td></tr>
+<tr><td>pH</td><td>Acidity or alkalinity of a liquid or soil, on a scale of 0 to 14 (7 is neutral, below 7 acidic). A probe produces a voltage that depends on the concentration of hydrogen ions.</td><td>River pollution (acid from a factory); soil testing.</td></tr>
+<tr><td>Gas</td><td>The concentration of a particular gas: <strong>oxygen</strong> (O<sub>2</sub>), <strong>carbon dioxide</strong> (CO<sub>2</sub>), <strong>carbon monoxide</strong> (CO) and <strong>oxides of nitrogen</strong> (NO<sub>x</sub>). The gas reacts with the sensor and changes its electrical output.</td><td>Dissolved oxygen in a river; CO<sub>2</sub> in a greenhouse; CO alarms in homes; NO<sub>x</sub> from traffic for air pollution.</td></tr>
+<tr><td>Sound</td><td>Sound level. A microphone converts sound waves into electrical signals.</td><td>Noise pollution near an airport or road.</td></tr>
+<tr><td>Infrared</td><td>Infrared radiation, which warm bodies give out as heat. It converts the heat it detects into an electrical signal. It can also detect when an infrared beam is broken.</td><td>Detecting people or animals; thermal imaging of buildings.</td></tr>
+<tr><td>Touch</td><td>Contact. A capacitive touch sensor detects a change in capacitance when something (a finger or a fluid) touches its conductor.</td><td>Touch screens; detecting when a liquid reaches a level.</td></tr>
+<tr><td>(Electro)magnetic field</td><td>The strength of a magnetic field. It detects a change in the field, for example when a large metal object comes near.</td><td>Detecting vehicles; compasses in phones.</td></tr>
+<tr><td>Proximity</td><td>Whether an object is near, without touching it. It sends out a signal (infrared or an electromagnetic field) and detects the change or reflection caused by the object.</td><td>Phone screens turning off near the ear; detecting objects on a production line.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe a sensor and give a use" is usually 2 marks: 1 for what it measures (for example, "a humidity sensor measures the moisture in the air") and 1 for a suitable use (for example, "in a weather station"). A different use is needed for each sensor if the question says so.</p></div>
+<div class="callout warn"><p>A sensor does not make decisions and does not "collect" or "store" data. It only measures and sends a signal. The computer stores and processes. Also, "a heat sensor" is not credited: say "temperature sensor".</p></div>
+
+<h3 class="sub-title">Environmental monitoring</h3>
+<p class="explanation"><strong>Environmental monitoring</strong> uses sensors and computers to measure conditions in the air, water or land over long periods.</p>
+
+<h4>Monitoring water pollution</h4>
+<p class="explanation">A conservation group or environment agency places sensors in a river or lake. Useful sensors are pH, temperature, dissolved oxygen, turbidity (how cloudy the water is, measured with a light sensor), and nitrate sensors.</p>
+<ol>
+<li>Sensors are placed in the river, for example <strong>upstream and downstream</strong> of a factory.</li>
+<li>The ADC converts the analogue signals to digital.</li>
+<li>The computer stores the readings at regular intervals.</li>
+<li>It compares the readings with normal values, and compares upstream readings with downstream readings. If the water below the factory is much worse, the factory is likely to be responsible.</li>
+<li>Results are shown as graphs or printouts, and a warning is given if a value goes outside the safe range.</li>
+</ol>
+
+<h4>Weather stations</h4>
+<p class="explanation">A <strong>weather station</strong> uses many sensors at once to record the weather automatically.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sensor</th><th>What it measures at a weather station</th></tr></thead>
+<tbody>
+<tr><td>Temperature sensor</td><td><strong>Ambient temperature</strong>: the temperature of the surrounding air, measured in the shade.</td></tr>
+<tr><td>Pressure sensor</td><td><strong>Atmospheric pressure</strong> (air pressure). Falling pressure often means rain or storms are coming.</td></tr>
+<tr><td>Humidity sensor</td><td><strong>Absolute humidity</strong>: the actual mass of water vapour in a volume of air (for example grams per cubic metre). <strong>Relative humidity</strong>: the water vapour in the air as a percentage of the most the air could hold at that temperature.</td></tr>
+<tr><td>Light sensor</td><td>Sunlight: its intensity and the number of hours of sunshine.</td></tr>
+<tr><td>Wind sensor (anemometer)</td><td>Wind speed (and a wind vane gives direction).</td></tr>
+<tr><td>Rain gauge</td><td>Rainfall, for example with a tipping bucket that sends a signal each time it fills and tips.</td></tr>
+</tbody></table></div>
+<p class="explanation">How the data is processed: the readings go through an ADC to the computer; the computer draws graphs of trends, calculates averages, maximums and minimums over a day, month or year, compares with past data to make predictions, produces reports, and issues weather warnings.</p>
+<div class="callout tip"><p>Absolute humidity is an amount; relative humidity is a percentage. Warm air can hold more water, so the same absolute humidity gives a lower relative humidity on a warm day.</p></div>
+
+<h3 class="sub-title">Monitoring patients</h3>
+<p class="explanation">In an intensive care unit, sensors attached to a patient measure vital signs continuously. Typical sensors measure body temperature, pulse (heart) rate, blood pressure, breathing rate and blood oxygen level.</p>
+<ol>
+<li>Sensors on the patient send readings to the computer, through an ADC.</li>
+<li>The computer stores the readings and displays them on a screen as numbers and graphs.</li>
+<li>It compares each reading with preset upper and lower limits for that patient.</li>
+<li>If a reading goes outside the limits, it sounds an alarm and alerts a nurse.</li>
+<li>The readings are stored, so doctors can see trends over hours or days.</li>
+</ol>
+<p class="explanation">Benefits: readings are taken all the time, day and night, and are more accurate. Several patients can be watched at once, so nurses are free for other work. An alarm is raised as soon as something goes wrong. The computer is still only monitoring: a nurse or doctor decides what to do.</p>
+
+<h3 class="sub-title">Computers or humans for monitoring?</h3>
+<p class="explanation">Questions ask you to evaluate or discuss using computers instead of people taking manual readings. Give both sides and expand each point.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages of computer monitoring</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Readings are taken more frequently and at regular intervals, exactly as planned. A person may forget or be late.</td><td>Expensive to buy and install the sensors, computer and software.</td></tr>
+<tr><td>Readings can be taken continuously, 24 hours a day, including nights and holidays.</td><td>Sensors and equipment need maintenance, and can fail or be damaged by the environment (floods, snow, animals).</td></tr>
+<tr><td>Several variables can be measured at the same time.</td><td>A loss of power stops the readings.</td></tr>
+<tr><td>Readings are more accurate, and there are no transcription (data entry) errors.</td><td>Sensor accuracy drifts, so sensors must be recalibrated regularly.</td></tr>
+<tr><td>Processing is faster: graphs, tables and averages are produced automatically, and results are available in real time.</td><td>People are still needed to place the sensors, program the system and interpret the results.</td></tr>
+<tr><td>Sensors can work in dangerous or remote places (a polluted river, a mountain top, a chemical factory) where people would be at risk.</td><td>A monitoring system cannot react to an emergency itself; it can only warn.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>In 8-mark "evaluate" or "discuss" questions there is usually a maximum of 6 marks for one side, so you must give both sides. A list of bare points, with no expansion or comparison with a human, is capped (often at 6). An "evaluate" answer also earns a mark for a reasoned conclusion.</p></div>
+
+<h3 class="sub-title">Calibration and why it matters</h3>
+<p class="explanation"><strong>Calibration</strong> means comparing a sensor's readings with known, accurate reference values (a <strong>standard</strong>) and adjusting the sensor or its readings so that they match.</p>
+<p class="explanation">Why calibration is important:</p>
+<ul>
+<li>A sensor's accuracy declines over time, through wear and exposure to the environment (this is called <strong>drift</strong>).</li>
+<li>The conditions where it is used may differ from those where it was made, and new sensors only have factory settings.</li>
+<li>Other parts of the system (cables, the ADC) also affect readings and can deteriorate.</li>
+<li>Regular calibration keeps readings accurate and reliable, so decisions based on them are correct.</li>
+</ul>
+<p class="explanation">Two kinds of error are corrected. An <strong>offset</strong> error means every reading is wrong by the same amount (for example, always 2 &deg;C too high). A <strong>slope</strong> (sensitivity) error means the size of the error changes across the range (for example, correct at 0 &deg;C but 3 &deg;C too low at 100 &deg;C).</p>
+
+<h3 class="sub-title">Methods of calibration</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>How it works</th><th>What it corrects</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td><strong>One-point</strong></td><td>Take one reading of a known reference value. Work out the difference (the offset) and add it to all readings.</td><td>Offset only.</td><td>The sensor is accurate across its range apart from a constant error, or it measures at one constant value (for example, a fridge that is always about 4 &deg;C). Simplest and quickest.</td></tr>
+<tr><td><strong>Two-point</strong></td><td>Take two readings, one at the low end and one at the high end of the range, and compare each with its reference value.</td><td>Offset and slope.</td><td>The sensor's output is linear (a straight line) but has both errors, and readings vary across a range.</td></tr>
+<tr><td><strong>Multipoint</strong></td><td>Take readings at three or more points (low, middle and high) and compare each with a reference. Fit a curve through them with a formula (for example a quadratic).</td><td>Offset, slope and non-linear errors.</td><td>The sensor's output is non-linear (a curve). Most accurate, but most complex and slowest.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>To compare one-point with multipoint calibration the credited points are: one reading against at least three; a single value against a non-linear range; a simple calculation against a complex one. Similarities also score: both reduce error, both are done regularly, both compare readings with known values. To compare one-point with two-point: one reading against two; one-point for constant values, two-point for changing values; one-point corrects offset only, two-point corrects offset and slope.</p></div>
+
+<div class="derive" data-title="One-point calibration of a temperature sensor">
+<div class="step"><p>A freezer sensor should read -18.0 &deg;C. A reference thermometer in the freezer shows -18.0 &deg;C, but the sensor reads -16.5 &deg;C. Calibrate it.</p></div>
+<div class="step"><p>Offset = reference value - sensor reading = -18.0 - (-16.5) = -1.5 &deg;C.</p></div>
+<div class="step"><p>Add the offset to every reading. A later reading of -15.0 &deg;C becomes -15.0 + (-1.5) = -16.5 &deg;C.</p><p class="why">This works only if the error is the same at every temperature. Near one constant value, such as in a freezer, that is a fair assumption.</p></div>
 </div>
 
-<figure class="diagram">
-<svg viewBox="0 0 720 220" role="img" aria-label="Browser asks a DNS server for the IP address, then connects to the web server">
-<defs><marker id="arr-3-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="dg-fill" x="20" y="80" width="140" height="60"/>
-<text class="dg-text dg-bold" x="90" y="115" text-anchor="middle">Browser</text>
-<rect class="dg-box" x="290" y="10" width="150" height="60"/>
-<text class="dg-text dg-bold" x="365" y="45" text-anchor="middle">DNS server</text>
-<rect class="dg-accent" x="550" y="150" width="150" height="60"/>
-<text class="dg-text dg-bold" x="625" y="185" text-anchor="middle">Web server</text>
-<line class="dg-line" x1="110" y1="80" x2="288" y2="45" marker-end="url(#arr-3-1-a)"/>
-<text class="dg-small" x="150" y="50" text-anchor="middle">1 domain name</text>
-<line class="dg-dash" x1="290" y1="60" x2="150" y2="95" marker-end="url(#arr-3-1-a)"/>
-<text class="dg-small" x="270" y="100" text-anchor="middle">2 IP address</text>
-<line class="dg-line" x1="160" y1="125" x2="548" y2="175" marker-end="url(#arr-3-1-a)"/>
-<text class="dg-small" x="380" y="170" text-anchor="middle">3 request page using IP address</text>
-</svg>
-<figcaption>The browser asks DNS for the IP address, then contacts the web server.</figcaption></figure>
+<div class="derive" data-title="Two-point calibration of a temperature sensor">
+<div class="step"><p>Reference points: ice water is 0 &deg;C and boiling water (at sea level) is 100 &deg;C. In ice water the sensor reads 0.5. In boiling water it reads 98.0. Correct a reading of 50.0.</p></div>
+<div class="step"><p>Raw range = 98.0 - 0.5 = 97.5. Reference range = 100 - 0 = 100.</p></div>
+<div class="step"><p>Corrected value = (raw reading - raw low) &times; reference range &divide; raw range + reference low<br>= (50.0 - 0.5) &times; 100 &divide; 97.5 + 0 = 49.5 &times; 1.0256 = 50.8 &deg;C (to 1 decimal place).</p><p class="why">Check: the raw low (0.5) gives 0 and the raw high (98.0) gives 100. The formula draws a straight line through the two reference points, so it corrects both the offset and the slope.</p></div>
+</div>
 
-<div class="callout ms"><p>For "explain why a domain name is needed when a site already has an IP address" the marks are linked: easier to remember and human-readable, looked up through DNS to find the IP address, and findable by search engines using keywords. A mark for "state one function of a DNS server" is: converts a domain name or URL to an IP address, or holds the table of that mapping.</p></div>
+<p class="explanation">Change the readings below to see one-point and two-point corrections at work.</p>
+<div class="runner" data-lang="python" data-title="Correcting sensor readings"><pre># One-point: one known reference value
+ref, reading = 20.0, 21.2
+offset = ref - reading
+print("Offset:", round(offset, 2))
+print("Raw 25.0 becomes", round(25.0 + offset, 2))
 
-<h3 class="sub-title">The world wide web</h3>
-<p class="explanation">The <strong>world wide web</strong> (the web) is a collection of web pages and other information held on web servers and accessed with a browser over the internet. Pages are written in HTML and linked together by hyperlinks, and each has an address called a URL.</p>
-<div class="callout warn"><p>Do not say "the web is the internet". The internet is the global network of networks. The web is a service that runs on it. Do not define one using the other, because mark schemes reject circular definitions.</p></div>
+# Two-point: low and high reference values
+raw_low, raw_high = 0.5, 98.0
+ref_low, ref_high = 0.0, 100.0
 
-<h3 class="sub-title">Features, functions, impact and potential of the web</h3>
-<div class="table-wrap"><table><thead><tr><th>Area</th><th>What it means</th></tr></thead><tbody>
-<tr><td>Features</td><td>Pages linked by hyperlinks; multimedia (text, images, audio, video); search engines; forms; accessible from any device with a browser.</td></tr>
-<tr><td>Functions</td><td>Finding information, communicating, shopping and banking, entertainment, education, sharing content, publishing your own pages.</td></tr>
-<tr><td>Impact</td><td>Positive: easy access to information, global reach for businesses, remote working and learning. Negative: false or harmful content, security and privacy risks, a digital divide.</td></tr>
-<tr><td>Potential</td><td>New services and markets, personalised content, cloud-based apps, smarter and more connected devices, wider access to education and health information.</td></tr>
-</tbody></table></div>
-<p class="explanation">The <strong>digital divide</strong> is the gap between people who can use the internet and web and people who cannot. The mark scheme credits these reasons some people cannot access them: no or weak infrastructure, no money for devices or services, lack of knowledge, cultural, language or government restrictions, and disability.</p>
-<p class="explanation">Web pages should be accessible. People may need accessible pages because of visual impairment or colour-blindness, cognitive difficulties, deafness, or language and cultural differences, as well as limited hand movement.</p>
+def two_point(raw):
+    return (raw - raw_low) * (ref_high - ref_low) / (raw_high - raw_low) + ref_low
 
-<h3 class="sub-title">Static and dynamic web pages</h3>
-<p class="explanation">A <strong>static</strong> web page has fixed content. It is written in HTML (with CSS), stored as a file and sent to the browser unchanged. Everyone sees the same page until a developer edits it.</p>
-<p class="explanation">A <strong>dynamic</strong> web page is built when it is requested. Its content can change each time, because of user input, the time, or data in a database. A server-side script usually builds it.</p>
-<div class="table-wrap"><table><thead><tr><th></th><th>Static</th><th>Dynamic</th></tr></thead><tbody>
-<tr><td>Content</td><td>Fixed</td><td>Changes</td></tr>
-<tr><td>Made with</td><td>HTML, hard-coded</td><td>Server-side scripting, often with a database</td></tr>
-<tr><td>Generated</td><td>Stored ready-made, displayed by the browser</td><td>Built by the server when requested</td></tr>
-<tr><td>Cost to build and run</td><td>Cheap, simple, fast</td><td>More complex and slower</td></tr>
-<tr><td>Examples</td><td>Logo, menus, help text, size guide</td><td>Basket count, user name, search results, special offers</td></tr>
-</tbody></table></div>
-<p class="explanation"><strong>The need for both.</strong> Fixed information such as a logo, contact details or help pages is simple, quick and cheap as static content. Shops, banks, social media and news sites need dynamic content for personal and up-to-date information. Most real sites mix both on one page.</p>
-<div class="callout ms"><p>A typical question shows a page and asks you to mark static and dynamic parts. Static: logo, menus, help text, size guide. Dynamic: scrolling special offer, the user's name, basket count, search box. For "describe one difference" give a linked pair, for example: static is hard-coded HTML shown by the browser, whereas dynamic uses server-side scripting and a database or user input to vary content.</p></div>
+for raw in [0.5, 25.0, 50.0, 98.0]:
+    print("Raw", raw, "becomes", round(two_point(raw), 1))</pre></div>
 
-<h3 class="sub-title">Client-side scripting</h3>
-<p class="explanation"><strong>Client-side scripting</strong> is code, written in a language such as JavaScript, that is sent to the browser and executed or interpreted there, on the user's device (the client). It makes a page interactive without asking the server each time.</p>
-<ul>
-<li>Validating input before a form is sent.</li>
-<li>Button actions, menus and animation.</li>
-<li>Updating timers and clocks.</li>
-<li>Handling cookies.</li>
-<li>Adapting the page to the device or screen size.</li>
-</ul>
-<p class="explanation">Why an owner may prefer client-side scripts: there is less load on the server, which saves resources, and the response is faster with less lag, which gives a better visitor experience. A weakness is that users can see and change client-side code, so it cannot be trusted for security.</p>
-
-<h3 class="sub-title">Server-side scripting</h3>
-<p class="explanation"><strong>Server-side scripting</strong> is code that runs on the web server before the page is sent. The browser receives only the finished HTML, not the script.</p>
-<ul>
-<li>Building dynamic pages.</li>
-<li>Running database queries.</li>
-<li>Checking logins.</li>
-<li>Processing forms and payments.</li>
-<li>Updating feeds.</li>
-</ul>
-<p class="explanation">It is the right choice when data must be kept secret or stored, because the code and the database stay on the server. The cost is more work for the server and a slower response.</p>
-<div class="table-wrap"><table><thead><tr><th></th><th>Client-side</th><th>Server-side</th></tr></thead><tbody>
-<tr><td>Runs on</td><td>The visitor's computer (browser)</td><td>The web server</td></tr>
-<tr><td>Typical tasks</td><td>Validation, button actions, timers</td><td>Database queries, login checks, form processing</td></tr>
-<tr><td>Load</td><td>Reduces server load</td><td>Adds server load</td></tr>
-<tr><td>Visible to user</td><td>Yes, code is sent to the browser</td><td>No, only the output is sent</td></tr>
-</tbody></table></div>
-
-<div class="callout tip"><p>Always say where the code runs. "Client-side runs on the visitor's computer, server-side runs on the server" is the one-mark difference. Then give a task for each.</p></div>
+<p class="explanation">For a multipoint calibration of a temperature sensor, you would also take a reading in the middle of the range (for example in water at 50 &deg;C, measured with a reference thermometer), and use software to fit a curve through all three or more points. Each later reading is corrected with the formula of that curve.</p>
+<div class="callout tip"><p>Remember by the number of points: 1 point fixes 1 thing (offset), 2 points fix a straight line (offset and slope), 3 or more points fix a curve.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which statement correctly describes the internet?</p><div class="mcq-options"><button data-why="That describes the web, a service that runs on the internet.">A collection of web pages held on servers</button><button data-correct>A global system of interconnected networks</button><button data-why="A browser is software used to view web pages.">The software used to view web pages</button><button data-why="That is a search engine, not the internet.">A tool for finding pages by keyword</button></div><p class="mcq-why">The internet is the infrastructure. The web is one service that uses it.</p></div>
-<div class="mcq"><p class="mcq-q">What does a DNS server do?</p><div class="mcq-options"><button data-why="Storing web pages is the job of a web server.">Stores the web pages for a site</button><button data-why="Encryption is not the role of DNS.">Encrypts data sent between browser and server</button><button data-why="Scripts are run by the browser or web server.">Runs scripts for dynamic pages</button><button data-correct>Converts a domain name into an IP address</button></div><p class="mcq-why">DNS keeps the table linking domain names to IP addresses.</p></div>
-<div class="mcq"><p class="mcq-q">A web page shows the number of items in the user's basket. This content is:</p><div class="mcq-options"><button data-correct>Dynamic, because it changes for each user</button><button data-why="Static content is the same for everyone.">Static, because it is part of the HTML</button><button data-why="Client-side is where a script runs, not a type of content.">Client-side content only</button><button data-why="The basket count is not a hyperlink.">A hyperlink</button></div><p class="mcq-why">Content that varies by user or over time is dynamic.</p></div>
-<div class="mcq"><p class="mcq-q">Which task is normally done by server-side scripting?</p><div class="mcq-options"><button data-why="Validation before sending is usually client-side.">Checking a form field is not empty before sending</button><button data-why="Timers on the page are usually client-side.">Updating a countdown timer</button><button data-correct>Checking a username and password against a database</button><button data-why="Adapting to screen size is done in the browser.">Adapting the layout to the screen size</button></div><p class="mcq-why">Login checks use stored data, so they run on the server.</p></div>
-<div class="mcq"><p class="mcq-q">Which is a reason an owner might prefer client-side scripts?</p><div class="mcq-options"><button data-why="Client-side code is visible to users, so it is not more secure.">The code is hidden from users</button><button data-why="Database queries need the server.">They can query the database directly</button><button data-why="That would be a disadvantage.">They increase the load on the server</button><button data-correct>They reduce server load and give a faster response</button></div><p class="mcq-why">Work is done on the visitor's device, saving server resources.</p></div>
+<div class="mcq"><p class="mcq-q">Why must the data from most sensors pass through an ADC?</p><div class="mcq-options"><button data-why="The ADC does not make readings more accurate; calibration does that.">To calibrate the readings</button><button data-correct>Sensors produce analogue signals but the computer only processes digital data</button><button data-why="Storing is done by the computer, not the ADC.">To store the readings at regular intervals</button><button data-why="Signals to actuators are part of control systems, and may need a DAC, not an ADC.">To send signals to an actuator</button></div><p class="mcq-why">ADC means analogue-to-digital converter. A computer cannot read analogue data directly.</p></div>
+<div class="mcq"><p class="mcq-q">A sensor is correct at the low end of its range but reads 4% too low at the high end. Which is the simplest method that will correct it?</p><div class="mcq-options"><button data-why="One-point only fixes a constant offset. This error changes across the range.">One-point calibration</button><button data-why="Multipoint would work but is more complex than needed for a straight-line error.">Multipoint calibration</button><button data-correct>Two-point calibration</button><button data-why="Recording more often does not remove the error.">Reducing the logging interval</button></div><p class="mcq-why">The error grows steadily across the range, which is a slope error on a linear sensor. Two points fix both offset and slope.</p></div>
+<div class="mcq"><p class="mcq-q">What does relative humidity measure?</p><div class="mcq-options"><button data-why="That is absolute humidity.">The mass of water vapour in a cubic metre of air</button><button data-why="That is atmospheric pressure.">The force of the air on the ground</button><button data-why="That is rainfall, measured with a rain gauge.">The amount of rain that has fallen</button><button data-correct>The water vapour in the air as a percentage of the most it could hold at that temperature</button></div><p class="mcq-why">Relative humidity is a percentage; it depends on temperature as well as on the amount of water vapour.</p></div>
+<div class="mcq"><p class="mcq-q">Which is an advantage of a computer over a person for monitoring river pollution?</p><div class="mcq-options"><button data-correct>It can take readings of several variables at the same time, day and night</button><button data-why="Computers need sensors placed, maintained and recalibrated by people.">It needs no maintenance</button><button data-why="Monitoring systems only warn; they do not act on the river.">It automatically stops the factory polluting</button><button data-why="Sensors drift, so they must be recalibrated; they are not error-free forever.">Its sensors never need calibrating</button></div><p class="mcq-why">Simultaneous, continuous, regular readings are the main advantages credited.</p></div>
 
-<!-- coverage: "3.1.1 what is meant by the internet" -> The internet and how it is structured (h3) -->
-<!-- coverage: "3.1.1 IP addressing" -> The internet and how it is structured (h3), IP address -->
-<!-- coverage: "3.1.1 Domain Name System (DNS)" -> The internet and how it is structured (h3), worked example and diagram -->
-<!-- coverage: "3.1.2 features, functions, impact, potential of the world wide web" -> Features, functions, impact and potential of the web (h3), table -->
-<!-- coverage: "3.1.3 static and dynamic content and need for both" -> Static and dynamic web pages (h3) -->
-<!-- coverage: "3.1.4 client-side scripting" -> Client-side scripting (h3) -->
-<!-- coverage: "3.1.5 server-side scripting" -> Server-side scripting (h3) -->
+<!-- coverage: "sensors: light/UV" -> Sensors (h3) table row Light / UV -->
+<!-- coverage: "sensors: temperature" -> Sensors (h3) table row Temperature -->
+<!-- coverage: "sensors: pressure" -> Sensors (h3) table row Pressure -->
+<!-- coverage: "sensors: humidity" -> Sensors (h3) table row Humidity -->
+<!-- coverage: "sensors: pH" -> Sensors (h3) table row pH -->
+<!-- coverage: "sensors: gas sensors (oxygen, carbon dioxide, carbon monoxide, oxides of nitrogen)" -> Sensors (h3) table row Gas -->
+<!-- coverage: "sensors: sound" -> Sensors (h3) table row Sound -->
+<!-- coverage: "sensors: infrared" -> Sensors (h3) table row Infrared -->
+<!-- coverage: "sensors: touch sensors" -> Sensors (h3) table row Touch -->
+<!-- coverage: "sensors: (electro)magnetic field sensors" -> Sensors (h3) table row (Electro)magnetic field -->
+<!-- coverage: "sensors: proximity sensors" -> Sensors (h3) table row Proximity -->
+<!-- coverage: "uses of monitoring: environmental monitoring" -> How a monitoring system works (h3), Environmental monitoring (h3) -->
+<!-- coverage: "monitoring water pollution" -> Environmental monitoring (h3), Monitoring water pollution (h4) -->
+<!-- coverage: "weather stations, including the use of sensors by weather stations" -> Weather stations (h4) table and processing paragraph -->
+<!-- coverage: "temperature sensors to measure ambient temperature" -> Weather stations (h4) table -->
+<!-- coverage: "pressure sensors to measure atmospheric pressure" -> Weather stations (h4) table -->
+<!-- coverage: "humidity sensors to measure absolute and relative humidity" -> Weather stations (h4) table, tip callout, MCQ -->
+<!-- coverage: "light sensors to measure sunlight" -> Weather stations (h4) table -->
+<!-- coverage: "monitoring patients" -> Monitoring patients (h3) -->
+<!-- coverage: (digest) computers versus humans for monitoring -> Computers or humans for monitoring? (h3) -->
+<!-- coverage: "calibration: the importance of calibration" -> Calibration and why it matters (h3) -->
+<!-- coverage: "one-point calibration, including when to use" -> Methods of calibration (h3) table and worked example -->
+<!-- coverage: "two-point calibration, including when to use" -> Methods of calibration (h3) table and worked example -->
+<!-- coverage: "multipoint calibration, including when to use" -> Methods of calibration (h3) table and closing paragraph -->
+<!-- coverage: "methods of calibrating readings from sensors, for example temperature sensors" -> Methods of calibration (h3) two worked examples, Python runner, multipoint paragraph -->

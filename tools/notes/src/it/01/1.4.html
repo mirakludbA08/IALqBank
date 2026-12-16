@@ -1,0 +1,137 @@
+<h2 class="section-title" id="sp-1-4"><span class="spec-badge"><small>Spec</small>1.4</span>Checking the accuracy of data</h2>
+
+<div class="callout spec"><p>You must be able to: describe and use the validation checks (presence, range, type, length, format, check digit, lookup, consistency and limit); describe and use the verification methods (visual checking, double data entry, parity check, checksum, hash total and control total); explain the difference between validation and verification and why both are needed; and give the advantages and disadvantages of each.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Validation</strong> is an automatic check by the computer that data is sensible, reasonable and follows set rules. It cannot tell if the data is actually correct.</li>
+<li><strong>Verification</strong> checks that data has been copied or transferred correctly from its source. It cannot tell if the source data was sensible.</li>
+<li>Both are needed: valid data can be copied wrongly, and data copied perfectly can still be invalid.</li>
+<li>Validation is used on data entry. Verification is used on data entry (visual check, double entry) and on data transfer (parity, checksum, hash total, control total).</li>
+</ul>
+
+<h3 class="sub-title">Validation</h3>
+<p class="explanation"><strong>Validation</strong> is carried out by software as data is input. The data is compared with rules set up for each field. If it breaks a rule it is rejected and an error message asks the user to enter it again. Validation checks that data is <strong>reasonable</strong>, not that it is <strong>correct</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>What it does</th><th>Example</th><th>Error it would let through</th></tr></thead>
+<tbody>
+<tr><td>Presence check</td><td>Makes sure a field is not left empty.</td><td>Student ID must be entered.</td><td>Any wrong value, as long as something is typed.</td></tr>
+<tr><td>Range check</td><td>Makes sure data lies between a lower and an upper limit.</td><td>Exam score from 0 to 120.</td><td>75 typed instead of 57: both are in range.</td></tr>
+<tr><td>Type check</td><td>Makes sure data is of the right data type, such as numeric only.</td><td>Weight must be a number.</td><td>Any wrong number.</td></tr>
+<tr><td>Length check</td><td>Makes sure data has an exact number of characters, or a number within a set minimum and maximum.</td><td>Student ID exactly 7 characters; phone number exactly 11 digits.</td><td>Transposed characters, such as AB37689 as AB36789.</td></tr>
+<tr><td>Format check</td><td>Makes sure data matches a pattern of characters (a picture or input mask).</td><td>Student ID: two letters then five digits (<code>LLNNNNN</code>); date <code>dd/mm/yyyy</code>.</td><td>A value in the right pattern that does not exist, such as AB99999.</td></tr>
+<tr><td>Check digit</td><td>An extra digit, calculated from the other digits, is added to the end of a long number. The computer repeats the calculation on entry and compares results.</td><td>ISBN, barcode, account number.</td><td>Very rare errors; it catches most wrong and transposed digits.</td></tr>
+<tr><td>Lookup check</td><td>Compares the data with a list of acceptable values held in a table or file.</td><td>Book type must be P or H; department must be in the department list.</td><td>The wrong value from the list, such as P typed instead of H.</td></tr>
+<tr><td>Consistency check</td><td>Compares two related fields to make sure they do not contradict each other (also called a cross-field check).</td><td>If Job_type is "Manager", Hourly_rate must be over $30; date of birth must fit the year group.</td><td>Values that agree with each other but are both wrong.</td></tr>
+<tr><td>Limit check</td><td>Checks only one boundary: an upper limit or a lower limit, not both.</td><td>Price must be above 0; hours worked no more than 60.</td><td>Any value on the allowed side of the limit.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Range and limit checks are different. A <strong>range check</strong> has two limits (0 to 120). A <strong>limit check</strong> has one (greater than 0). Also, do not use a range check on an ID or code: IDs are identifiers, not quantities.</p></div>
+
+<div class="derive" data-title="Calculating a check digit (modulus 11)">
+<div class="step"><p>The ISBN-10 for a book starts <code>0 3 0 6 4 0 6 1 5</code>. Calculate the check digit.</p></div>
+<div class="step"><p>Multiply each digit by a weight, starting at 10 and going down to 2: 0&times;10 = 0, 3&times;9 = 27, 0&times;8 = 0, 6&times;7 = 42, 4&times;6 = 24, 0&times;5 = 0, 6&times;4 = 24, 1&times;3 = 3, 5&times;2 = 10.</p></div>
+<div class="step"><p>Add the results: 0 + 27 + 0 + 42 + 24 + 0 + 24 + 3 + 10 = 130.</p></div>
+<div class="step"><p>Divide by 11 and find the remainder: 130 = 11 &times; 11 + 9, so the remainder is 9.</p></div>
+<div class="step"><p>Subtract the remainder from 11: 11 &minus; 9 = 2. The check digit is 2, so the full ISBN is <code>0306406152</code>. (A result of 10 is written X; 11 is written 0.)</p><p class="why">If a clerk transposes the first two digits and types 3006406152, the sum becomes 133, the remainder 1, and the computed check digit 10 (X), which does not match 2. The number is rejected.</p></div>
+</div>
+
+<div class="callout ms"><p>For "describe a validation check for this field" the marks are in pairs: name the check (1) and describe exactly how it applies to the field, using the data given (1), for example "length check (1): StudentID must be exactly 7 characters (1)" or "format check (1): two letters followed by five digits (1)". Each check must be different and, if asked, on a different field.</p></div>
+
+<h3 class="sub-title">Verification</h3>
+<p class="explanation"><strong>Verification</strong> checks that data has been accurately copied from one place to another: from a source document into the computer, or from one computer to another. It finds <strong>transcription errors</strong> (typing the wrong character) and <strong>transposition errors</strong> (swapping two characters).</p>
+<p class="explanation"><strong>Verification of data entry</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>How it works</th><th>Limits</th></tr></thead>
+<tbody>
+<tr><td>Visual checking</td><td>A person compares the data on screen (or a printout) with the original source document, item by item, and corrects any differences.</td><td>Slow; the checker may get tired or miss an error, especially if similar characters (1 and 7, 0 and O) are confused or the person who typed it also checks it.</td></tr>
+<tr><td>Double data entry</td><td>The data is entered twice, often by two different people. The computer compares the two versions and, if they differ, alerts the user so the error can be found and corrected.</td><td>Takes twice as long and costs more; the same mistake may be typed both times and not be detected.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Similarity: both compare the data with another version and check copying, not correctness. Difference: visual checking is done by a person against the source document; in double entry the computer compares two entries and flags differences.</p></div>
+
+<p class="explanation"><strong>Verification of data transfer</strong> (data sent across a network or copied between storage devices)</p>
+<p class="explanation">A <strong>parity check</strong> checks each byte. Sender and receiver agree to use <strong>even parity</strong> (the number of 1s in each byte must be even) or <strong>odd parity</strong> (it must be odd). The sender sets the extra <strong>parity bit</strong> to 0 or 1 to make the count right. The receiver counts the 1s in each byte; if the count is wrong, an error has happened and the data is sent again.</p>
+<div class="cs-widget" data-widget="parity"></div>
+<p class="explanation">A parity check cannot detect two bits changing in the same byte (the count stays even or odd). It is used for transmitted data, so it is not suitable for checking data typed in by a person.</p>
+<p class="explanation">A <strong>checksum</strong> is a value calculated from a whole block or file of data, for example by adding together all the bytes, or by running a hash function on them. The checksum is sent with the data. The receiving computer calculates it again from the data it received and compares the two. If they differ, the data was corrupted and is sent again. It is used to confirm that a downloaded or copied file is identical to the original.</p>
+<p class="explanation">A <strong>hash total</strong> is the total of a field that has no meaning when added up, such as account numbers or product codes. A <strong>control total</strong> is the total of a numeric field that does have a meaning, such as the total of all invoice amounts or hours worked. Both are used the same way:</p>
+<ol>
+<li>The total is calculated for the batch or file before it is sent.</li>
+<li>The total is sent or stored with the file.</li>
+<li>On receipt, the total is calculated again from the received data.</li>
+<li>The two totals are compared. If they do not match, an error has occurred.</li>
+</ol>
+<div class="derive" data-title="Hash total and control total">
+<div class="step"><p>A batch of three orders is sent: account 10432 for $25.50, account 20871 for $110.00, account 33105 for $4.50.</p></div>
+<div class="step"><p>Hash total of account numbers: 10432 + 20871 + 33105 = 64408. The total is meaningless, but it is a number to check against.</p></div>
+<div class="step"><p>Control total of amounts: 25.50 + 110.00 + 4.50 = $140.00. This total is useful: it is the value of the batch.</p><p class="why">If account 20871 arrives as 20817, the hash total becomes 64354 and the mismatch shows an error. A hash total is used when the field is not normally added up, such as an ID.</p></div>
+</div>
+<div class="callout ms"><p>For "describe how a control total verifies data" the marks are: used to check transmission (1); total of a numeric field (1); calculated and added to the file before sending (1); recalculated after transmission (1); the two totals compared, mismatch means an error (1).</p></div>
+
+<h3 class="sub-title">The difference between validation and verification</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Validation</th><th>Verification</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>Checks data is sensible, reasonable and follows rules</td><td>Checks data has been copied or transferred accurately</td></tr>
+<tr><td>Who does it</td><td>Always the computer, automatically</td><td>A person (visual check) or the computer (double entry, parity, checksum, totals)</td></tr>
+<tr><td>Compares data with</td><td>Rules set for the field</td><td>The original source or a second copy</td></tr>
+<tr><td>Cannot detect</td><td>Data that is reasonable but wrong, such as a transposition that stays in range</td><td>Source data that was wrong or unreasonable to begin with</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">The need for both validation and verification</h3>
+<p class="explanation">Neither check on its own makes data accurate.</p>
+<ul>
+<li>Validation lets through data that is reasonable but wrong. A date of birth of 12/11/1992 typed as 12/12/1992 passes format and range checks. Only verification (a visual check against the form) would find it.</li>
+<li>Verification lets through data that was wrong on the source document. If the form says a student scored 135 out of 120, double entry will copy 135 twice and the two copies match. Only a range check would reject it.</li>
+</ul>
+<p class="explanation">So both are used together: validation traps unreasonable data, and verification traps copying errors.</p>
+<div class="callout ms"><p>For "explain why both are needed" the marks are: define validation (1) and verification (1); verification does not detect invalid original data (1); validation does not detect transcription or transposition errors in valid-looking data (1); an example of each from the scenario (1 each). Neither alone guarantees accurate data.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of validation and verification</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>
+<ul>
+<li>Automatic and instant, with an error message at once.</li>
+<li>Stops impossible or unreasonable data being stored.</li>
+<li>No extra staff time once rules are set up.</li>
+<li>Reduces errors in later processing.</li>
+</ul></td>
+<td>
+<ul>
+<li>Cannot check that data is correct, only that it is reasonable.</li>
+<li>Rules take time to set up and must be correct.</li>
+<li>Some fields are hard to validate (names, licence plates with many patterns).</li>
+<li>Badly set rules may reject valid data.</li>
+</ul></td></tr>
+<tr><td>Verification</td><td>
+<ul>
+<li>Catches transcription and transposition errors that validation misses.</li>
+<li>Parity, checksums and totals detect corruption in transfer automatically.</li>
+<li>Double entry is reliable because two entries rarely have the same mistake.</li>
+</ul></td>
+<td>
+<ul>
+<li>Cannot detect data that was wrong on the source.</li>
+<li>Visual checking is slow and people miss errors.</li>
+<li>Double entry doubles the time and staff cost.</li>
+<li>The same error may be made twice; parity misses two-bit errors.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">An exam score must be from 0 to 120. Which check is this?</p><div class="mcq-options"><button data-why="A limit check tests only one boundary.">Limit check</button><button data-correct>Range check</button><button data-why="A type check tests the data type, not the size of the number.">Type check</button><button data-why="A length check counts characters.">Length check</button></div><p class="mcq-why">A range check has both a lower and an upper limit.</p></div>
+<div class="mcq"><p class="mcq-q">A clerk types 57 instead of 75 for a score out of 120. Which method could detect this?</p><div class="mcq-options"><button data-why="57 is in range, so a range check accepts it.">Range check</button><button data-why="57 is numeric, so it passes a type check.">Type check</button><button data-why="Something was entered, so a presence check passes.">Presence check</button><button data-correct>Double data entry</button></div><p class="mcq-why">This is a transposition error. Only verification, which compares with the source or a second entry, can find it.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about a check digit is correct?</p><div class="mcq-options"><button data-correct>It is calculated from the other digits and added to the end of a long number</button><button data-why="That describes a parity bit.">It is a single bit added to each byte</button><button data-why="That describes a hash total.">It is the total of all the account numbers in a batch</button><button data-why="That describes a lookup check.">It compares the number with a list of valid numbers</button></div><p class="mcq-why">The computer recalculates it on entry; a mismatch means a digit was mistyped or transposed.</p></div>
+<div class="mcq"><p class="mcq-q">Why is a parity check unsuitable for checking staff data typed into a database?</p><div class="mcq-options"><button data-why="Parity works on any binary data, including text.">It only works on numbers</button><button data-correct>It checks data transmitted between devices, not data typed in by a person</button><button data-why="Parity is done by the computer automatically.">It must be done by a person</button><button data-why="It is quick; speed is not the reason.">It is too slow</button></div><p class="mcq-why">A typing error is stored with correct parity, so a parity check cannot see it.</p></div>
+<div class="mcq"><p class="mcq-q">Which total is the sum of a field that has no meaning when added, such as account numbers?</p><div class="mcq-options"><button data-why="A control total is of a meaningful numeric field, such as amounts.">Control total</button><button data-why="A checksum is calculated from all the bytes of a block.">Checksum</button><button data-correct>Hash total</button><button data-why="A check digit belongs to one number, not a batch.">Check digit</button></div><p class="mcq-why">A hash total is used only to compare before and after transfer.</p></div>
+
+<!-- coverage: "methods and uses of validation" -> Validation (h3) -->
+<!-- coverage: "presence check, range check, type check, length check, format check, check digit, lookup check, consistency check, limit check" -> Validation (h3) table; check digit worked example -->
+<!-- coverage: "methods and uses of verification" -> Verification (h3) -->
+<!-- coverage: "visual checking and double data entry" -> Verification (h3), data entry table and tip -->
+<!-- coverage: "parity check" -> Verification (h3), parity paragraph and parity widget -->
+<!-- coverage: "checksum" -> Verification (h3), checksum paragraph -->
+<!-- coverage: "hash total, control total" -> Verification (h3), steps and worked example -->
+<!-- coverage: "the difference between validation and verification" -> The difference between validation and verification (h3) -->
+<!-- coverage: "the need for both validation and verification" -> The need for both validation and verification (h3) -->
+<!-- coverage: "advantages and disadvantages of validation and verification" -> Advantages and disadvantages of validation and verification (h3) -->

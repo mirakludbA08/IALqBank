@@ -1,0 +1,205 @@
+<h2 class="section-title" id="sp-1-3"><span class="spec-badge"><small>Spec</small>1.3</span>Encryption</h2>
+
+<div class="callout spec"><p>You must be able to: explain why encryption is needed; describe symmetric encryption (one private key) and asymmetric encryption (a public and a private key); explain the purpose of the protocols TLS/SSL and IPsec and how they are used when a client communicates with a server; describe uses of encryption to protect data and to encrypt whole systems such as hard disks; and give the advantages and disadvantages of the different methods and protocols.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Encryption</strong> scrambles data (plaintext) into a form that cannot be understood (ciphertext). Only someone with the right key can decrypt it.</li>
+<li>Encryption does not stop data being intercepted. It stops intercepted data being understood, so it is useless to a hacker.</li>
+<li><strong>Symmetric</strong>: one secret key encrypts and decrypts. Fast, but the key must be shared and could be intercepted.</li>
+<li><strong>Asymmetric</strong> (public key): the public key encrypts, the private key decrypts. No secret key is sent, so it is more secure, but slower.</li>
+<li><strong>TLS/SSL</strong> secures data between a browser and a web server (HTTPS). <strong>IPsec</strong> secures every IP packet between two devices or networks (used in VPNs).</li>
+</ul>
+
+<h3 class="sub-title">The need for encryption</h3>
+<p class="explanation"><strong>Encryption</strong> is converting data into a scrambled form, using an algorithm and a <strong>key</strong>, so that it cannot be understood without the key. The original data is <strong>plaintext</strong>; the scrambled data is <strong>ciphertext</strong>. <strong>Decryption</strong> turns ciphertext back into plaintext using the key.</p>
+<p class="explanation">Data sent across a network, especially the internet, can be intercepted. Data stored on a laptop, pen drive or server can be stolen. Encryption is needed because:</p>
+<ul>
+<li>intercepted or stolen data is unreadable, so it is useless to a hacker or thief;</li>
+<li>only people who hold the key can read it, so confidential data stays private;</li>
+<li>it protects personal and financial data, such as card numbers and passwords, in online banking and shopping;</li>
+<li>it helps prevent identity theft and fraud;</li>
+<li>it makes hacking not worth the effort, as decrypting without the key is very hard;</li>
+<li>it helps an organisation comply with data protection laws.</li>
+</ul>
+<div class="callout example"><p>If unencrypted data is intercepted, it could be misused for identity theft (opening accounts in the victim's name), fraud (using card details), blackmail, selling company or national secrets, or answering a bank's security questions to get into an account.</p></div>
+
+<h3 class="sub-title">Symmetric encryption</h3>
+<p class="explanation"><strong>Symmetric encryption</strong> (secret key encryption) uses a single key, the <strong>private key</strong>, for both encryption and decryption. The sender and the receiver both hold the same key and must keep it secret.</p>
+<ol>
+<li>The sender and receiver agree a secret key. The key must be sent to the receiver securely beforehand.</li>
+<li>The sender encrypts the plaintext with the key and sends the ciphertext.</li>
+<li>The receiver decrypts the ciphertext with the same key.</li>
+</ol>
+<div class="callout warn"><p>The weakness is <strong>key distribution</strong>. The key must reach the receiver, and if it is intercepted on the way, or stolen from either person, every message can be read. The key can never be published.</p></div>
+
+<h3 class="sub-title">Asymmetric encryption</h3>
+<p class="explanation"><strong>Asymmetric encryption</strong> (public key encryption) uses a pair of mathematically related keys.</p>
+<ul>
+<li>The <strong>public key</strong> is published so anyone can have it. It is used to <strong>encrypt</strong> data for the key owner.</li>
+<li>The <strong>private key</strong> is kept secret by its owner. It is the only key that can <strong>decrypt</strong> data encrypted with the matching public key.</li>
+<li>The public key cannot decrypt the data, and the private key cannot be worked out from the public key.</li>
+</ul>
+<p class="explanation">So anyone can encrypt a message for Bob, but only Bob can read it. No secret key ever has to be sent.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 230" role="img" aria-label="Asymmetric encryption: Alice encrypts with Bob's public key, Bob decrypts with his private key">
+<defs><marker id="arr-1-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="80" width="130" height="60"/>
+<text class="dg-text dg-bold" x="85" y="106" text-anchor="middle">Plaintext</text>
+<text class="dg-small" x="85" y="126" text-anchor="middle">Alice's message</text>
+<rect class="dg-fill" x="200" y="80" width="130" height="60"/>
+<text class="dg-text" x="265" y="106" text-anchor="middle">Encrypt</text>
+<text class="dg-small" x="265" y="126" text-anchor="middle">Bob's PUBLIC key</text>
+<rect class="dg-box" x="380" y="80" width="130" height="60"/>
+<text class="dg-text dg-bold" x="445" y="106" text-anchor="middle">Ciphertext</text>
+<text class="dg-small" x="445" y="126" text-anchor="middle">sent over internet</text>
+<rect class="dg-fill" x="560" y="80" width="140" height="60"/>
+<text class="dg-text" x="630" y="106" text-anchor="middle">Decrypt</text>
+<text class="dg-small" x="630" y="126" text-anchor="middle">Bob's PRIVATE key</text>
+<line class="dg-line" x1="150" y1="110" x2="198" y2="110" marker-end="url(#arr-1-3-a)"/>
+<line class="dg-line" x1="330" y1="110" x2="378" y2="110" marker-end="url(#arr-1-3-a)"/>
+<line class="dg-line" x1="510" y1="110" x2="558" y2="110" marker-end="url(#arr-1-3-a)"/>
+<text class="dg-small" x="265" y="60" text-anchor="middle">anyone can have this key</text>
+<text class="dg-small" x="630" y="60" text-anchor="middle">only Bob has this key</text>
+<line class="dg-dash" x1="445" y1="140" x2="445" y2="185"/>
+<text class="dg-small" x="445" y="205" text-anchor="middle">a hacker who intercepts this cannot read it</text>
+</svg>
+<figcaption>Asymmetric encryption. With symmetric encryption both boxes would use the same secret key.</figcaption></figure>
+<div class="callout ms"><p>For "describe the use of public and private keys" the marks are: the public key is used to encrypt (1); the public key is published or given to anyone (1); the private key is used to decrypt (1); the private key is kept secret by the receiver (1); only the private key holder can decrypt the message (1); the private key cannot be deduced from the public key (1).</p></div>
+
+<h3 class="sub-title">Comparing the two methods</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Symmetric</th><th>Asymmetric</th></tr></thead>
+<tbody>
+<tr><td>Keys</td><td>One private key, shared by sender and receiver</td><td>A key pair: public key encrypts, private key decrypts</td></tr>
+<tr><td>Advantages</td><td>Faster to encrypt and decrypt; needs much less processing power; good for large amounts of data such as a whole disk</td><td>More secure: no secret key has to be sent, so it cannot be intercepted; public key can be given to anyone and reused; supports digital certificates to prove identity</td></tr>
+<tr><td>Disadvantages</td><td>The key must be sent to the receiver and may be intercepted; if one copy of the key is stolen all data can be read; the key cannot be published; a different key is needed for each pair of people</td><td>Slower; needs much more processing power; uses longer keys; needs digital certificates to prove that a public key really belongs to its owner</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Asymmetric is more secure because the secret key never travels. Symmetric is chosen when speed matters. That is why TLS uses both: asymmetric to share a key safely, then symmetric for the data.</p></div>
+
+<h3 class="sub-title">Encryption protocols: TLS/SSL</h3>
+<p class="explanation">A <strong>protocol</strong> is a set of rules for communication. <strong>SSL</strong> (Secure Sockets Layer) and its successor <strong>TLS</strong> (Transport Layer Security) are protocols that provide secure communication between a client application and a server over a network. TLS replaced SSL, but the names are often used together.</p>
+<p class="explanation"><strong>Purpose of TLS/SSL:</strong></p>
+<ul>
+<li><strong>Encryption</strong>: data in transit is encrypted, so eavesdroppers cannot read it.</li>
+<li><strong>Authentication</strong>: a digital certificate proves the server is who it claims to be.</li>
+<li><strong>Integrity</strong>: data cannot be changed in transit without this being detected.</li>
+</ul>
+<p class="explanation">It is used by web browsers (HTTPS, shown by a padlock), email, instant messaging and VoIP, and to make online card payments secure. <strong>HTTPS</strong> is HTTP running over TLS/SSL.</p>
+<p class="explanation"><strong>Use in client-server communication: the TLS/SSL handshake.</strong> Before any data is sent, the browser (client) and web server set up a secure session.</p>
+<ol>
+<li>The browser asks the server to identify itself.</li>
+<li>The server sends a copy of its <strong>digital certificate</strong>, which contains its public key.</li>
+<li>The browser checks the certificate with a trusted <strong>certificate authority</strong> (CA): is it valid, in date and for this website?</li>
+<li>If the certificate is trusted, the browser creates a <strong>session key</strong>, encrypts it with the server's public key (asymmetric) and sends it.</li>
+<li>The server decrypts the session key with its private key and sends back a digitally signed acknowledgement to start the encrypted session.</li>
+<li>All data in the session is now encrypted both ways with the session key (symmetric). A new session key is made for each session.</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 720 330" role="img" aria-label="TLS handshake between a browser and a web server">
+<defs><marker id="arr-1-3-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="40" y="15" width="160" height="40"/>
+<text class="dg-text dg-bold" x="120" y="40" text-anchor="middle">Browser (client)</text>
+<rect class="dg-box" x="520" y="15" width="160" height="40"/>
+<text class="dg-text dg-bold" x="600" y="40" text-anchor="middle">Web server</text>
+<line class="dg-dash" x1="120" y1="55" x2="120" y2="320"/>
+<line class="dg-dash" x1="600" y1="55" x2="600" y2="320"/>
+<line class="dg-line" x1="120" y1="85" x2="598" y2="85" marker-end="url(#arr-1-3-b)"/>
+<text class="dg-small" x="360" y="78" text-anchor="middle">1. Please identify yourself</text>
+<line class="dg-line" x1="600" y1="130" x2="122" y2="130" marker-end="url(#arr-1-3-b)"/>
+<text class="dg-small" x="360" y="123" text-anchor="middle">2. Digital certificate (with public key)</text>
+<text class="dg-small" x="130" y="160" text-anchor="start">3. Check certificate with CA</text>
+<line class="dg-line" x1="120" y1="200" x2="598" y2="200" marker-end="url(#arr-1-3-b)"/>
+<text class="dg-small" x="360" y="193" text-anchor="middle">4. Session key, encrypted with server's public key</text>
+<line class="dg-line" x1="600" y1="245" x2="122" y2="245" marker-end="url(#arr-1-3-b)"/>
+<text class="dg-small" x="360" y="238" text-anchor="middle">5. Signed acknowledgement</text>
+<line class="dg-line" x1="120" y1="290" x2="598" y2="290" marker-end="url(#arr-1-3-b)"/>
+<line class="dg-line" x1="600" y1="300" x2="122" y2="300" marker-end="url(#arr-1-3-b)"/>
+<text class="dg-small" x="360" y="283" text-anchor="middle">6. Data encrypted with the session key (both ways)</text>
+</svg>
+<figcaption>The TLS/SSL handshake: asymmetric encryption is used to share a session key, then symmetric encryption protects the data.</figcaption></figure>
+<div class="callout ms"><p>For "describe how SSL/TLS keeps data secure" the marks follow the handshake: browser requests identification; server sends its certificate; browser checks it against a certificate authority; if trusted, browser sends a message (session key) to the server; server replies with a digitally signed acknowledgement; encrypted session begins. Expanding SSL and TLS in full also earns a mark.</p></div>
+
+<h3 class="sub-title">Encryption protocols: IPsec</h3>
+<p class="explanation"><strong>IPsec</strong> (Internet Protocol Security) is a set of protocols that secures data at the level of the Internet Protocol (the network layer). It encrypts and authenticates every <strong>IP packet</strong> sent between two devices or two networks, whatever application sent it.</p>
+<p class="explanation"><strong>Purpose of IPsec:</strong> to authenticate the two ends of the connection, encrypt the packets so they cannot be read, and check that packets have not been changed in transit.</p>
+<p class="explanation"><strong>Use in client-server communication:</strong> IPsec is mainly used to build a <strong>virtual private network (VPN)</strong>. A remote worker's computer (client) connects to the company network (server) across the public internet.</p>
+<ol>
+<li>The client and the VPN server authenticate each other and agree the encryption keys to use.</li>
+<li>A secure "tunnel" is set up between them.</li>
+<li>Every packet the client sends is encrypted (in tunnel mode the whole original packet is encrypted and wrapped in a new packet).</li>
+<li>The server checks each packet is genuine and unchanged, decrypts it and passes it on to the company network. Replies are protected the same way.</li>
+</ol>
+<p class="explanation">IPsec has two modes: <strong>transport mode</strong> encrypts only the data inside each packet (used between two computers), and <strong>tunnel mode</strong> encrypts the whole packet (used between networks, as in a VPN).</p>
+
+<h3 class="sub-title">Comparing TLS/SSL and IPsec</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>TLS/SSL</th><th>IPsec</th></tr></thead>
+<tbody>
+<tr><td>What it protects</td><td>One application's connection, such as a browser to a web server</td><td>All IP traffic between two devices or networks</td></tr>
+<tr><td>Typical use</td><td>HTTPS websites, online payments, email</td><td>VPNs for remote workers and linking office networks</td></tr>
+<tr><td>Advantages</td><td>Built into browsers and servers, so the user needs no extra software; easy to use; certificates let users check the website is genuine; padlock builds customer trust</td><td>Protects every application at once, without changing them; the user does not have to do anything per application; strong authentication of both ends</td></tr>
+<tr><td>Disadvantages</td><td>Protects only the applications that use it; certificates cost money and must be renewed; the handshake adds delay; extra processing load on the server; encrypted pages are harder to cache</td><td>Complex to set up and manage; usually needs client software or configuration on each device; may be blocked by some firewalls; extra processing slows traffic</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Uses of encryption</h3>
+<p class="explanation"><strong>Protection of data.</strong> Encryption protects data while it is moving and while it is stored.</p>
+<ul>
+<li>Data in transit: HTTPS web pages, online banking and shopping (card details), encrypted email, messaging apps, VPNs, files sent over public networks.</li>
+<li>Data at rest: files in cloud storage, data on pen drives and laptops, stored passwords.</li>
+</ul>
+<p class="explanation"><strong>Systems encryption</strong> encrypts a whole storage system, not just chosen files. In <strong>hard disk encryption</strong> (full disk encryption):</p>
+<ol>
+<li>The whole disk is encrypted, including the operating system files.</li>
+<li>Files are encrypted automatically as they are written to the disk.</li>
+<li>A key or password is needed when the computer starts, to unlock the disk.</li>
+<li>Files are decrypted automatically when an authorised user reads them, so the user notices little difference.</li>
+<li>If the disk or laptop is stolen, or the disk is moved to another computer, the data stays encrypted and unreadable.</li>
+</ol>
+<p class="explanation">The same idea applies to encrypted pen drives: the data stays encrypted wherever the drive is taken, so it is protected if the drive is lost.</p>
+<div class="callout warn"><p>With disk encryption, if the password or key is lost, or the operating system fails, the data may be lost for good. Encryption also does not stop a disk being stolen or deleted; it only stops it being read.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of encryption</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Intercepted or stolen data cannot be understood by third parties.</li>
+<li>Keeps confidential and personal data private; helps prevent identity theft.</li>
+<li>Makes man-in-the-middle attacks ineffective.</li>
+<li>Safe to send data over unsecured networks such as the internet.</li>
+<li>Helps meet data protection laws.</li>
+<li>Deters hackers and gives customers confidence (padlock).</li>
+<li>Works on any device; data stays protected wherever it is moved.</li>
+</ul></td>
+<td>
+<ul>
+<li>Uses extra processing power on servers and devices.</li>
+<li>Slows communication: the handshake adds delay (latency).</li>
+<li>If the key or password is lost, the data cannot be recovered.</li>
+<li>Keys must be managed and shared securely; a shared key can be intercepted.</li>
+<li>Does not stop data being intercepted or deleted, only being read.</li>
+<li>Costs money: certificates, software, upgrades.</li>
+<li>Criminals can also use it to hide data from the authorities.</li>
+</ul></td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>8-mark "discuss" or "evaluate" questions on encryption: 1 mark for describing encryption, then benefits and drawbacks each expanded, with at least two of each. A bullet list is capped at 6 marks. An "evaluate" answer should end with a reasoned conclusion, for example "the delay is small compared with the risk of card details being stolen, so a banking website should use HTTPS".</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">In asymmetric encryption, which key does Alice use to encrypt a message that only Bob can read?</p><div class="mcq-options"><button data-why="Alice's private key would let anyone with her public key decrypt it.">Alice's private key</button><button data-correct>Bob's public key</button><button data-why="Only Bob has his private key; Alice cannot use it.">Bob's private key</button><button data-why="A shared secret key is symmetric encryption.">A secret key they both share</button></div><p class="mcq-why">Data encrypted with Bob's public key can only be decrypted with Bob's private key.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about symmetric encryption is correct?</p><div class="mcq-options"><button data-why="That describes asymmetric encryption.">It uses a public key and a private key</button><button data-why="It is faster, not slower, than asymmetric.">It is slower than asymmetric encryption</button><button data-correct>It uses a single private key for encryption and decryption</button><button data-why="The key must be kept secret; publishing it lets anyone decrypt.">The key is published so anyone can use it</button></div><p class="mcq-why">One shared secret key does both jobs, which is why it must be sent securely.</p></div>
+<div class="mcq"><p class="mcq-q">What does a browser do with a web server's digital certificate in the TLS handshake?</p><div class="mcq-options"><button data-why="The certificate holds the public key, which is not used to decrypt.">Uses it to decrypt all the data</button><button data-correct>Checks it with a trusted certificate authority</button><button data-why="Certificates are not passwords.">Uses it as the user's password</button><button data-why="The certificate is sent by the server, not created by the browser.">Sends it back to the server unchanged</button></div><p class="mcq-why">If the CA confirms the certificate, the browser trusts the server and sends a session key encrypted with the server's public key.</p></div>
+<div class="mcq"><p class="mcq-q">A company wants all traffic from remote workers' laptops to its office network encrypted, whatever program sends it. Which protocol suits best?</p><div class="mcq-options"><button data-why="HTTPS protects only web traffic between a browser and a server.">HTTPS</button><button data-correct>IPsec, as a VPN</button><button data-why="Hard disk encryption protects stored data, not data in transit.">Hard disk encryption</button><button data-why="SSL is the older form of TLS and protects one application's connection.">SSL</button></div><p class="mcq-why">IPsec encrypts every IP packet between the laptop and the office network.</p></div>
+<div class="mcq"><p class="mcq-q">A laptop with full disk encryption is stolen. What is the result?</p><div class="mcq-options"><button data-why="Encryption does not stop theft.">The laptop cannot be stolen</button><button data-why="Moving the disk does not decrypt it.">The data can be read if the disk is put in another computer</button><button data-correct>The data cannot be read without the key or password</button><button data-why="Encryption does not delete data.">The data is deleted automatically</button></div><p class="mcq-why">The disk stays encrypted wherever it goes, so the thief sees only ciphertext.</p></div>
+
+<!-- coverage: "the need for encryption" -> The need for encryption (h3) -->
+<!-- coverage: "symmetric (using private key only)" -> Symmetric encryption (h3) -->
+<!-- coverage: "asymmetric (using private and public keys)" -> Asymmetric encryption (h3), SVG diagram -->
+<!-- coverage: "purpose of TLS/SSL" -> Encryption protocols: TLS/SSL (h3) -->
+<!-- coverage: "purpose of IPsec" -> Encryption protocols: IPsec (h3) -->
+<!-- coverage: "use of TLS/SSL in client server communication" -> Encryption protocols: TLS/SSL (h3), handshake steps and SVG diagram -->
+<!-- coverage: "use of IPsec in client server communication" -> Encryption protocols: IPsec (h3), VPN steps -->
+<!-- coverage: "uses of encryption: protection of data" -> Uses of encryption (h3) -->
+<!-- coverage: "uses of encryption: systems encryption" -> Uses of encryption (h3), hard disk encryption steps -->
+<!-- coverage: "advantages and disadvantages of different methods of encryption" -> Comparing the two methods (h3); Advantages and disadvantages of encryption (h3) -->
+<!-- coverage: "advantages and disadvantages of different protocols" -> Comparing TLS/SSL and IPsec (h3) -->

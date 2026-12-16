@@ -28,13 +28,21 @@
                       questions marked done per spec point (_r reviews), mocks finished (_m) and past
                       papers ticked (_p) each day; written by js/topicbank.js and js/papers.js
    Data: data/exams.json (tools/build-exams.py, Pearson's timetables) and data/plan-<subject>.json
-   (tools/build-plan-data.py, every unit's spec points, question ids and how often each is examined). */
+   (tools/build-plan-data.py, every unit's spec points, question ids and how often each is examined).
+
+   IT and Computer Science are planned the same way with three differences, all from their data: a
+   unit has no page of its own (page: null), so its links go to the notes and the question bank; it
+   says how long its paper is (dur), because both are Cambridge's and have no dates in
+   data/exams.json, so the student gives each paper's date; and their units are Papers 1 to 4
+   (word: 'Paper', codes 9618/1 to 9618/4 and 9626/1 to 9626/4). Neither has a mock paper maker, so a
+   timed paper is one of the past papers. */
 (function () {
   'use strict';
 
   const src = document.currentScript && document.currentScript.src;
   const ROOT = src ? new URL('../', src) : new URL('./', location.href);
-  const SUBJECTS = { physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', maths: 'Maths' };
+  const SUBJECTS = { physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', maths: 'Maths', it: 'IT', cs: 'Computer Science' };
+  const NO_MOCK = { it: true, cs: true };   // no mock paper maker: a timed paper is a past paper
   const K = { plan: 'ialqb_plan', conf: 'ialqb_plan_conf', day: 'ialqb_plan_day', act: 'ialqb_activity' };
   const SLACK = 0.85;       // share of the day's time that gets planned
   const BLOCK = 25;         // minutes in a practice block
@@ -149,7 +157,7 @@
           let order = 0;
           const pts = [];
           u.topics.forEach((t, ti) => t.pts.forEach((p) => {
-            const ids = String(p.ids || '').split(' ').filter(Boolean).map((id) => (id.charAt(0) === 'W' ? id : u.code + '_' + id));
+            const ids = String(p.ids || '').split(' ').filter(Boolean).map((id) => (/^(?:W|CS9)/.test(id) ? id : u.code + '_' + id));
             const aiIds = String(p.ai || '').split(' ').filter(Boolean);
             const key = s + '|' + p.c;
             pts.push({
@@ -163,14 +171,14 @@
               days: days[key] || 0
             });
           }));
-          units.set(u.code, { s: s, code: u.code, key: u.key, name: u.name, page: u.page, papers: u.papers, topics: u.topics.map((t) => t.n), pts: pts });
+          units.set(u.code, { s: s, code: u.code, key: u.key, name: u.name, page: u.page, word: u.word || 'Unit', dur: u.dur || 0, papers: u.papers, topics: u.topics.map((t) => t.n), pts: pts });
         });
       });
       const list = plan.exams.map((x) => {
         const unit = units.get(x.u);
         const t = examDate(x, ex);
         if (!unit || !t || !/^\d{4}-\d{2}-\d{2}$/.test(String(t[0]))) return null;
-        return { kind: 'exam', key: x.u + ':' + t[0], s: x.s, u: x.u, series: x.series || '', custom: !!x.date, date: t[0], sess: t[1], mins: t[2] || 90, unit: unit };
+        return { kind: 'exam', key: x.u + ':' + t[0], s: x.s, u: x.u, series: x.series || '', custom: !!x.date, date: t[0], sess: t[1], mins: t[2] || unit.dur || 90, unit: unit };
       }).filter(Boolean);
       // The student's own tests (a school mock, a class test): worked towards like an exam, on a
       // smaller scale, as long as the unit is in the plan.
@@ -681,10 +689,11 @@
   }
 
   /* ---------- Words and links for a task ---------- */
+  // "Unit 4: Further Mechanics", "P1: Pure Mathematics 1", "Paper 2: Fundamental Problem-solving".
+  const unitName = (u) => (u.s === 'maths' ? u.key : (u.word || 'Unit') + ' ' + u.key) + ': ' + u.name;
   function unitLabel(ctx, code) {
     const u = ctx && ctx.units && ctx.units.get(code);
-    if (!u) return code;
-    return (u.s === 'maths' ? u.key : 'Unit ' + u.key) + ': ' + u.name;
+    return u ? unitName(u) : code;
   }
   function title(t, ctx) {
     const u = ctx.units.get(t.u);
@@ -708,10 +717,10 @@
     if (t.type === 'review') { out.push(SUBJECTS[t.s]); if (t.all > t.n) out.push(t.all + ' due in all'); out.push('about ' + minsWords(t.mins)); return out; }
     if (t.type === 'paper') {
       out.push(t.part ? 'about ' + minsWords(t.mins) + ' of questions' : durWords(t.dur) + ' timed, then mark it');
-      out.push('a past paper you have not done, or a mock');
+      out.push(NO_MOCK[t.s] ? 'a past paper you have not done' : 'a past paper you have not done, or a mock');
       return out;
     }
-    if (t.type === 'final') { out.push('your weakest points, formula sheet, early night'); out.push('about ' + minsWords(t.mins)); return out; }
+    if (t.type === 'final') { out.push(u && !u.page ? 'your weakest points, early night' : 'your weakest points, formula sheet, early night'); out.push('about ' + minsWords(t.mins)); return out; }
     out.push(t.n + (t.n === 1 ? ' question' : ' questions'));
     out.push('about ' + minsWords(t.mins));
     if (u && t.pts.length === 1) {
@@ -723,7 +732,7 @@
   const rel = (path) => new URL(path, ROOT).href.replace(/\.html(?=[?#]|$)/, '');
   function href(t) {
     if (t.type === 'review') return rel('questions.html?s=' + t.s + '&due=1');
-    if (t.type === 'paper') return rel('papers.html?s=' + t.s + '&unit=' + enc(t.u) + '#mock');
+    if (t.type === 'paper') return rel('papers.html?s=' + t.s + '&unit=' + enc(t.u) + (NO_MOCK[t.s] ? '' : '#mock'));
     if (t.type === 'exam') return rel('planner.html');
     return rel('questions.html?s=' + t.s + t.pts.map((c) => '&code=' + enc(c)).join(''));
   }
@@ -732,7 +741,7 @@
   function second(t, ctx) {
     const u = ctx.units.get(t.u);
     if (t.type === 'paper') return { href: rel('papers.html?s=' + t.s + '&unit=' + enc(t.u)), text: 'Past papers' };
-    if (t.type === 'final' && u && t.s !== 'biology') return { href: rel(u.page + '#formulae'), text: 'Formula sheet' };
+    if (t.type === 'final' && u && u.page && t.s !== 'biology') return { href: rel(u.page + '#formulae'), text: 'Formula sheet' };
     if ((t.type === 'learn' || t.type === 'weak') && u) {
       const p = point(u, t.pts[0]);
       if (p && p.notes) return { href: rel(p.notes), text: 'Notes' };
@@ -1024,7 +1033,7 @@
     get: getPlan, save: savePlan, clear: clearPlan, conf: getConf, setConf: setConf,
     today: today, rebuild: rebuild, addOne: addOne, week: week, forecast: forecast,
     progress: progress, tick: tick, log: log, activity: activity,
-    title: title, facts: facts, href: href, second: second, unitLabel: unitLabel,
+    title: title, facts: facts, href: href, second: second, unitLabel: unitLabel, unitName: unitName,
     taskRow: taskRow, countdown: countdown, paperWindow: paperWindow, examDate: examDate, capacity: capacity, SLACK: SLACK,
     date: { today: todayStr, add: addDays, diff: diff, weekday: weekday, parse: parse, ds: ds, dayLong: dayLong, dayShort: dayShort, dateFull: dateFull, fmt: fmt },
     words: { session: sessionWord, dur: durWords, durShort: durShort, mins: minsWords, until: untilWords },

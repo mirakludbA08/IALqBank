@@ -1,7 +1,7 @@
 /* IT notes: configuration for the shared notes script (js/script.js).
    Load this after js/sitemap.js and before script.js on every IT notes page. The page list lives
    in js/sitemap.js (written there by tools/notes/build-cs-it-notes.py), grouped by
-   the Pearson Edexcel International A Level Information Technology specification (topics 1 to 19, Units 1 to 4);
+   the Cambridge International AS & A Level Information Technology syllabus (9626: topics 1 to 21, Papers 1 to 4);
    it also builds the top navigation's menu. Here it builds the sidebar and the prev/next links. */
 window.NOTES_SUBJECT = 'it';
 window.NOTES_LOGO = 'IT Notes';

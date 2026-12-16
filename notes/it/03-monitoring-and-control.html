@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring and control · Cambridge International AS & A Level IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/03-monitoring-and-control">
+<meta name="description" content="Revise Cambridge IT (9626) Topic 3: sensors, weather, pollution and patient monitoring, calibration, actuators and microprocessor control systems.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Monitoring and control · Cambridge International AS & A Level IT notes">
+<meta property="og:description" content="Revise Cambridge IT (9626) Topic 3: sensors, weather, pollution and patient monitoring, calibration, actuators and microprocessor control systems.">
+<meta property="og:url" content="https://ialprep.com/notes/it/03-monitoring-and-control">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-it.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Monitoring and control</h1>
+<p class="IntroductionText">This topic is about computers that sense the real world and, in control systems, change it. In 3.1 you learn the sensors, how monitoring systems collect and process data about the environment and patients, and how sensors are calibrated so their readings stay accurate. In 3.2 you add actuators and see how a microprocessor uses sensor readings to control greenhouses, heating, alarms, traffic, car parks and smart homes, and how to write the algorithm for such a system. It is examined in Paper 1 (Theory), often as "describe how the system works" and "discuss the advantages and disadvantages" questions.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-3-1"><span class="spec-badge"><small>Spec</small>3.1</span>Monitoring and measurement technologies</h2>
+
+<div class="callout spec"><p>You must be able to: describe the sensors used to measure physical quantities (light/UV, temperature, pressure, humidity, pH, gases including oxygen, carbon dioxide, carbon monoxide and oxides of nitrogen, sound, infrared, touch, electromagnetic field and proximity); describe how monitoring systems are used for environmental monitoring (water pollution and weather stations) and for monitoring patients; explain why sensors must be calibrated; and describe one-point, two-point and multipoint calibration, when to use each, and how sensor readings are corrected.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>sensor</strong> measures a physical quantity and sends a signal to the computer. Most sensors give analogue data, so an <strong>ADC</strong> converts it to digital before the computer can use it.</li>
+<li>In a <strong>monitoring system</strong> the computer only collects, stores, processes and outputs readings. Its output does not change the next input.</li>
+<li>Computers beat humans at monitoring: readings are more frequent, continuous (24/7), taken of several variables at once, more accurate, processed automatically, and can be taken in dangerous places.</li>
+<li><strong>Calibration</strong> compares a sensor's readings with known reference values and corrects them, because accuracy drifts over time.</li>
+<li>One-point calibration corrects the offset only. Two-point corrects offset and slope (linear sensors). Multipoint uses three or more points and suits non-linear sensors.</li>
+</ul>
+
+<h3 class="sub-title">How a monitoring system works</h3>
+<p class="explanation">A <strong>monitoring system</strong> uses sensors to take readings of physical variables and a computer to store and process them. A person then looks at the results. The computer does not change the conditions it measures.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 190" role="img" aria-label="Monitoring system: sensors send analogue signals to an ADC, then digital data to a computer, which outputs graphs and reports">
+<defs><marker id="arr-3-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="50" width="130" height="60"/>
+<text class="dg-text dg-bold" x="85" y="85" text-anchor="middle">Sensors</text>
+<rect class="dg-box" x="210" y="50" width="130" height="60"/>
+<text class="dg-text dg-bold" x="275" y="85" text-anchor="middle">ADC</text>
+<rect class="dg-fill" x="400" y="50" width="130" height="60"/>
+<text class="dg-text dg-bold" x="465" y="85" text-anchor="middle">Computer</text>
+<rect class="dg-box" x="590" y="50" width="115" height="60"/>
+<text class="dg-text dg-bold" x="647" y="85" text-anchor="middle">Output</text>
+<line class="dg-line" x1="150" y1="80" x2="208" y2="80" marker-end="url(#arr-3-1-a)"/>
+<line class="dg-line" x1="340" y1="80" x2="398" y2="80" marker-end="url(#arr-3-1-a)"/>
+<line class="dg-line" x1="530" y1="80" x2="588" y2="80" marker-end="url(#arr-3-1-a)"/>
+<text class="dg-small" x="180" y="40" text-anchor="middle">analogue</text>
+<text class="dg-small" x="370" y="40" text-anchor="middle">digital</text>
+<text class="dg-small" x="85" y="135" text-anchor="middle">measure variables</text>
+<text class="dg-small" x="275" y="135" text-anchor="middle">converts signal</text>
+<text class="dg-small" x="465" y="135" text-anchor="middle">stores, compares,</text>
+<text class="dg-small" x="465" y="152" text-anchor="middle">calculates</text>
+<text class="dg-small" x="647" y="135" text-anchor="middle">graphs, tables,</text>
+<text class="dg-small" x="647" y="152" text-anchor="middle">warnings</text>
+</svg>
+<figcaption>A monitoring system. There is no actuator, so the output does not affect the next reading.</figcaption></figure>
+<ol>
+<li>Sensors measure physical variables (for example temperature and pH) and send signals to the computer.</li>
+<li>The signals are analogue, so an <strong>analogue-to-digital converter (ADC)</strong> converts them to digital data.</li>
+<li>The computer stores the readings, for example in a table or file, at regular intervals.</li>
+<li>The computer processes them: it compares them with normal (preset) values, and calculates averages, maximums and minimums.</li>
+<li>Results are output as tables or graphs of trends on a screen, printer or website, and warnings are given if a value is outside the normal range.</li>
+</ol>
+<p class="explanation"><strong>Data logging</strong> is the automatic collection of data, using sensors and a computer (a <strong>data logger</strong>), at regular intervals over a period of time. The time between readings is the <strong>logging interval</strong>; the total time is the <strong>logging period</strong>. Special software then analyses the data and outputs it as graphs or tables.</p>
+<div class="callout ms"><p>For "describe how a computer system collects, processes and displays pollution data" the marks are for: sensors (say the sensors feed data, not that they "collect" it) with two named variables; the ADC converting analogue to digital; readings stored; comparison with normal values or calculation of max, min or average; graphs of trends output to screen, printer or website.</p></div>
+
+<h3 class="sub-title">Sensors</h3>
+<p class="explanation">Each sensor turns a physical quantity into an electrical signal. Learn what it measures, how it works in simple terms, and a use.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sensor</th><th>What it measures and how</th><th>Example use</th></tr></thead>
+<tbody>
+<tr><td>Light / UV</td><td>Light intensity (brightness). A light-dependent resistor or photodiode changes its resistance or current with the amount of light. A UV sensor measures ultraviolet radiation only.</td><td>Hours and strength of sunlight at a weather station; UV index warnings.</td></tr>
+<tr><td>Temperature</td><td>Temperature. In a thermistor the resistance changes with temperature; in a thermocouple a voltage is generated that depends on temperature.</td><td>Ambient (air) temperature; river water temperature; a patient's body temperature.</td></tr>
+<tr><td>Pressure</td><td>Force on a surface, or the pressure of air or liquid. The force changes the resistance or voltage of the sensor.</td><td>Atmospheric pressure at a weather station; blood pressure.</td></tr>
+<tr><td>Humidity</td><td>The amount of water vapour (moisture) in the air. It measures moisture and temperature, because how much water air can hold depends on temperature.</td><td>Weather stations; greenhouses.</td></tr>
+<tr><td>pH</td><td>Acidity or alkalinity of a liquid or soil, on a scale of 0 to 14 (7 is neutral, below 7 acidic). A probe produces a voltage that depends on the concentration of hydrogen ions.</td><td>River pollution (acid from a factory); soil testing.</td></tr>
+<tr><td>Gas</td><td>The concentration of a particular gas: <strong>oxygen</strong> (O<sub>2</sub>), <strong>carbon dioxide</strong> (CO<sub>2</sub>), <strong>carbon monoxide</strong> (CO) and <strong>oxides of nitrogen</strong> (NO<sub>x</sub>). The gas reacts with the sensor and changes its electrical output.</td><td>Dissolved oxygen in a river; CO<sub>2</sub> in a greenhouse; CO alarms in homes; NO<sub>x</sub> from traffic for air pollution.</td></tr>
+<tr><td>Sound</td><td>Sound level. A microphone converts sound waves into electrical signals.</td><td>Noise pollution near an airport or road.</td></tr>
+<tr><td>Infrared</td><td>Infrared radiation, which warm bodies give out as heat. It converts the heat it detects into an electrical signal. It can also detect when an infrared beam is broken.</td><td>Detecting people or animals; thermal imaging of buildings.</td></tr>
+<tr><td>Touch</td><td>Contact. A capacitive touch sensor detects a change in capacitance when something (a finger or a fluid) touches its conductor.</td><td>Touch screens; detecting when a liquid reaches a level.</td></tr>
+<tr><td>(Electro)magnetic field</td><td>The strength of a magnetic field. It detects a change in the field, for example when a large metal object comes near.</td><td>Detecting vehicles; compasses in phones.</td></tr>
+<tr><td>Proximity</td><td>Whether an object is near, without touching it. It sends out a signal (infrared or an electromagnetic field) and detects the change or reflection caused by the object.</td><td>Phone screens turning off near the ear; detecting objects on a production line.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe a sensor and give a use" is usually 2 marks: 1 for what it measures (for example, "a humidity sensor measures the moisture in the air") and 1 for a suitable use (for example, "in a weather station"). A different use is needed for each sensor if the question says so.</p></div>
+<div class="callout warn"><p>A sensor does not make decisions and does not "collect" or "store" data. It only measures and sends a signal. The computer stores and processes. Also, "a heat sensor" is not credited: say "temperature sensor".</p></div>
+
+<h3 class="sub-title">Environmental monitoring</h3>
+<p class="explanation"><strong>Environmental monitoring</strong> uses sensors and computers to measure conditions in the air, water or land over long periods.</p>
+
+<h4>Monitoring water pollution</h4>
+<p class="explanation">A conservation group or environment agency places sensors in a river or lake. Useful sensors are pH, temperature, dissolved oxygen, turbidity (how cloudy the water is, measured with a light sensor), and nitrate sensors.</p>
+<ol>
+<li>Sensors are placed in the river, for example <strong>upstream and downstream</strong> of a factory.</li>
+<li>The ADC converts the analogue signals to digital.</li>
+<li>The computer stores the readings at regular intervals.</li>
+<li>It compares the readings with normal values, and compares upstream readings with downstream readings. If the water below the factory is much worse, the factory is likely to be responsible.</li>
+<li>Results are shown as graphs or printouts, and a warning is given if a value goes outside the safe range.</li>
+</ol>
+
+<h4>Weather stations</h4>
+<p class="explanation">A <strong>weather station</strong> uses many sensors at once to record the weather automatically.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sensor</th><th>What it measures at a weather station</th></tr></thead>
+<tbody>
+<tr><td>Temperature sensor</td><td><strong>Ambient temperature</strong>: the temperature of the surrounding air, measured in the shade.</td></tr>
+<tr><td>Pressure sensor</td><td><strong>Atmospheric pressure</strong> (air pressure). Falling pressure often means rain or storms are coming.</td></tr>
+<tr><td>Humidity sensor</td><td><strong>Absolute humidity</strong>: the actual mass of water vapour in a volume of air (for example grams per cubic metre). <strong>Relative humidity</strong>: the water vapour in the air as a percentage of the most the air could hold at that temperature.</td></tr>
+<tr><td>Light sensor</td><td>Sunlight: its intensity and the number of hours of sunshine.</td></tr>
+<tr><td>Wind sensor (anemometer)</td><td>Wind speed (and a wind vane gives direction).</td></tr>
+<tr><td>Rain gauge</td><td>Rainfall, for example with a tipping bucket that sends a signal each time it fills and tips.</td></tr>
+</tbody></table></div>
+<p class="explanation">How the data is processed: the readings go through an ADC to the computer; the computer draws graphs of trends, calculates averages, maximums and minimums over a day, month or year, compares with past data to make predictions, produces reports, and issues weather warnings.</p>
+<div class="callout tip"><p>Absolute humidity is an amount; relative humidity is a percentage. Warm air can hold more water, so the same absolute humidity gives a lower relative humidity on a warm day.</p></div>
+
+<h3 class="sub-title">Monitoring patients</h3>
+<p class="explanation">In an intensive care unit, sensors attached to a patient measure vital signs continuously. Typical sensors measure body temperature, pulse (heart) rate, blood pressure, breathing rate and blood oxygen level.</p>
+<ol>
+<li>Sensors on the patient send readings to the computer, through an ADC.</li>
+<li>The computer stores the readings and displays them on a screen as numbers and graphs.</li>
+<li>It compares each reading with preset upper and lower limits for that patient.</li>
+<li>If a reading goes outside the limits, it sounds an alarm and alerts a nurse.</li>
+<li>The readings are stored, so doctors can see trends over hours or days.</li>
+</ol>
+<p class="explanation">Benefits: readings are taken all the time, day and night, and are more accurate. Several patients can be watched at once, so nurses are free for other work. An alarm is raised as soon as something goes wrong. The computer is still only monitoring: a nurse or doctor decides what to do.</p>
+
+<h3 class="sub-title">Computers or humans for monitoring?</h3>
+<p class="explanation">Questions ask you to evaluate or discuss using computers instead of people taking manual readings. Give both sides and expand each point.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages of computer monitoring</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Readings are taken more frequently and at regular intervals, exactly as planned. A person may forget or be late.</td><td>Expensive to buy and install the sensors, computer and software.</td></tr>
+<tr><td>Readings can be taken continuously, 24 hours a day, including nights and holidays.</td><td>Sensors and equipment need maintenance, and can fail or be damaged by the environment (floods, snow, animals).</td></tr>
+<tr><td>Several variables can be measured at the same time.</td><td>A loss of power stops the readings.</td></tr>
+<tr><td>Readings are more accurate, and there are no transcription (data entry) errors.</td><td>Sensor accuracy drifts, so sensors must be recalibrated regularly.</td></tr>
+<tr><td>Processing is faster: graphs, tables and averages are produced automatically, and results are available in real time.</td><td>People are still needed to place the sensors, program the system and interpret the results.</td></tr>
+<tr><td>Sensors can work in dangerous or remote places (a polluted river, a mountain top, a chemical factory) where people would be at risk.</td><td>A monitoring system cannot react to an emergency itself; it can only warn.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>In 8-mark "evaluate" or "discuss" questions there is usually a maximum of 6 marks for one side, so you must give both sides. A list of bare points, with no expansion or comparison with a human, is capped (often at 6). An "evaluate" answer also earns a mark for a reasoned conclusion.</p></div>
+
+<h3 class="sub-title">Calibration and why it matters</h3>
+<p class="explanation"><strong>Calibration</strong> means comparing a sensor's readings with known, accurate reference values (a <strong>standard</strong>) and adjusting the sensor or its readings so that they match.</p>
+<p class="explanation">Why calibration is important:</p>
+<ul>
+<li>A sensor's accuracy declines over time, through wear and exposure to the environment (this is called <strong>drift</strong>).</li>
+<li>The conditions where it is used may differ from those where it was made, and new sensors only have factory settings.</li>
+<li>Other parts of the system (cables, the ADC) also affect readings and can deteriorate.</li>
+<li>Regular calibration keeps readings accurate and reliable, so decisions based on them are correct.</li>
+</ul>
+<p class="explanation">Two kinds of error are corrected. An <strong>offset</strong> error means every reading is wrong by the same amount (for example, always 2 &deg;C too high). A <strong>slope</strong> (sensitivity) error means the size of the error changes across the range (for example, correct at 0 &deg;C but 3 &deg;C too low at 100 &deg;C).</p>
+
+<h3 class="sub-title">Methods of calibration</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>How it works</th><th>What it corrects</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td><strong>One-point</strong></td><td>Take one reading of a known reference value. Work out the difference (the offset) and add it to all readings.</td><td>Offset only.</td><td>The sensor is accurate across its range apart from a constant error, or it measures at one constant value (for example, a fridge that is always about 4 &deg;C). Simplest and quickest.</td></tr>
+<tr><td><strong>Two-point</strong></td><td>Take two readings, one at the low end and one at the high end of the range, and compare each with its reference value.</td><td>Offset and slope.</td><td>The sensor's output is linear (a straight line) but has both errors, and readings vary across a range.</td></tr>
+<tr><td><strong>Multipoint</strong></td><td>Take readings at three or more points (low, middle and high) and compare each with a reference. Fit a curve through them with a formula (for example a quadratic).</td><td>Offset, slope and non-linear errors.</td><td>The sensor's output is non-linear (a curve). Most accurate, but most complex and slowest.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>To compare one-point with multipoint calibration the credited points are: one reading against at least three; a single value against a non-linear range; a simple calculation against a complex one. Similarities also score: both reduce error, both are done regularly, both compare readings with known values. To compare one-point with two-point: one reading against two; one-point for constant values, two-point for changing values; one-point corrects offset only, two-point corrects offset and slope.</p></div>
+
+<div class="derive" data-title="One-point calibration of a temperature sensor">
+<div class="step"><p>A freezer sensor should read -18.0 &deg;C. A reference thermometer in the freezer shows -18.0 &deg;C, but the sensor reads -16.5 &deg;C. Calibrate it.</p></div>
+<div class="step"><p>Offset = reference value - sensor reading = -18.0 - (-16.5) = -1.5 &deg;C.</p></div>
+<div class="step"><p>Add the offset to every reading. A later reading of -15.0 &deg;C becomes -15.0 + (-1.5) = -16.5 &deg;C.</p><p class="why">This works only if the error is the same at every temperature. Near one constant value, such as in a freezer, that is a fair assumption.</p></div>
+</div>
+
+<div class="derive" data-title="Two-point calibration of a temperature sensor">
+<div class="step"><p>Reference points: ice water is 0 &deg;C and boiling water (at sea level) is 100 &deg;C. In ice water the sensor reads 0.5. In boiling water it reads 98.0. Correct a reading of 50.0.</p></div>
+<div class="step"><p>Raw range = 98.0 - 0.5 = 97.5. Reference range = 100 - 0 = 100.</p></div>
+<div class="step"><p>Corrected value = (raw reading - raw low) &times; reference range &divide; raw range + reference low<br>= (50.0 - 0.5) &times; 100 &divide; 97.5 + 0 = 49.5 &times; 1.0256 = 50.8 &deg;C (to 1 decimal place).</p><p class="why">Check: the raw low (0.5) gives 0 and the raw high (98.0) gives 100. The formula draws a straight line through the two reference points, so it corrects both the offset and the slope.</p></div>
+</div>
+
+<p class="explanation">Change the readings below to see one-point and two-point corrections at work.</p>
+<div class="runner" data-lang="python" data-title="Correcting sensor readings"><pre># One-point: one known reference value
+ref, reading = 20.0, 21.2
+offset = ref - reading
+print("Offset:", round(offset, 2))
+print("Raw 25.0 becomes", round(25.0 + offset, 2))
+
+# Two-point: low and high reference values
+raw_low, raw_high = 0.5, 98.0
+ref_low, ref_high = 0.0, 100.0
+
+def two_point(raw):
+    return (raw - raw_low) * (ref_high - ref_low) / (raw_high - raw_low) + ref_low
+
+for raw in [0.5, 25.0, 50.0, 98.0]:
+    print("Raw", raw, "becomes", round(two_point(raw), 1))</pre></div>
+
+<p class="explanation">For a multipoint calibration of a temperature sensor, you would also take a reading in the middle of the range (for example in water at 50 &deg;C, measured with a reference thermometer), and use software to fit a curve through all three or more points. Each later reading is corrected with the formula of that curve.</p>
+<div class="callout tip"><p>Remember by the number of points: 1 point fixes 1 thing (offset), 2 points fix a straight line (offset and slope), 3 or more points fix a curve.</p></div>
+
+<div class="mcq"><p class="mcq-q">Why must the data from most sensors pass through an ADC?</p><div class="mcq-options"><button data-why="The ADC does not make readings more accurate; calibration does that.">To calibrate the readings</button><button data-correct>Sensors produce analogue signals but the computer only processes digital data</button><button data-why="Storing is done by the computer, not the ADC.">To store the readings at regular intervals</button><button data-why="Signals to actuators are part of control systems, and may need a DAC, not an ADC.">To send signals to an actuator</button></div><p class="mcq-why">ADC means analogue-to-digital converter. A computer cannot read analogue data directly.</p></div>
+<div class="mcq"><p class="mcq-q">A sensor is correct at the low end of its range but reads 4% too low at the high end. Which is the simplest method that will correct it?</p><div class="mcq-options"><button data-why="One-point only fixes a constant offset. This error changes across the range.">One-point calibration</button><button data-why="Multipoint would work but is more complex than needed for a straight-line error.">Multipoint calibration</button><button data-correct>Two-point calibration</button><button data-why="Recording more often does not remove the error.">Reducing the logging interval</button></div><p class="mcq-why">The error grows steadily across the range, which is a slope error on a linear sensor. Two points fix both offset and slope.</p></div>
+<div class="mcq"><p class="mcq-q">What does relative humidity measure?</p><div class="mcq-options"><button data-why="That is absolute humidity.">The mass of water vapour in a cubic metre of air</button><button data-why="That is atmospheric pressure.">The force of the air on the ground</button><button data-why="That is rainfall, measured with a rain gauge.">The amount of rain that has fallen</button><button data-correct>The water vapour in the air as a percentage of the most it could hold at that temperature</button></div><p class="mcq-why">Relative humidity is a percentage; it depends on temperature as well as on the amount of water vapour.</p></div>
+<div class="mcq"><p class="mcq-q">Which is an advantage of a computer over a person for monitoring river pollution?</p><div class="mcq-options"><button data-correct>It can take readings of several variables at the same time, day and night</button><button data-why="Computers need sensors placed, maintained and recalibrated by people.">It needs no maintenance</button><button data-why="Monitoring systems only warn; they do not act on the river.">It automatically stops the factory polluting</button><button data-why="Sensors drift, so they must be recalibrated; they are not error-free forever.">Its sensors never need calibrating</button></div><p class="mcq-why">Simultaneous, continuous, regular readings are the main advantages credited.</p></div>
+
+<h2 class="section-title" id="sp-3-2"><span class="spec-badge"><small>Spec</small>3.2</span>Control technologies</h2>
+
+<div class="callout spec"><p>You must be able to: describe the sensors used in control systems and what each is used for (touch sensors for fluid levels, temperature, light level and light source detection, soil moisture and pH, gas, infrared, electromagnetic field, ultrasonic, induction loops, sound and proximity sensors); describe what actuators do and the types (linear, rotary, soft, hydraulic, pneumatic, electric, thermal, magnetic, mechanical); describe how microprocessor-controlled systems work in greenhouses, central heating, air conditioning, burglar alarms, traffic and pedestrian flow (including smart motorways), car park barriers, traffic lights, wireless sensor and actuator networks and smart homes; give the advantages and disadvantages of control technologies; and write an algorithm or draw a flowchart for a control system.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>control system</strong> uses sensors, a microprocessor and actuators. The microprocessor compares each reading with a preset value and signals an actuator. The output changes the next input (<strong>feedback</strong>).</li>
+<li>An <strong>actuator</strong> is the output device of a control system. It turns an electrical signal into an action or movement (a motor, valve, pump or switch).</li>
+<li>Sensors send analogue data, so an ADC converts it to digital before the microprocessor can compare it.</li>
+<li>A car park barrier uses an induction loop to detect a car and a light beam to detect that it has passed.</li>
+<li>Control systems act 24/7, quickly and accurately, but cost money to install and maintain, can fail, can be hacked, and can make people over-reliant.</li>
+</ul>
+
+<h3 class="sub-title">Monitoring compared with control</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Monitoring system</th><th>Control system</th></tr></thead>
+<tbody>
+<tr><td>Sensors and ADC</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Human input needed while running</td><td>No</td><td>No</td></tr>
+<tr><td>What the computer does</td><td>Stores and processes readings, outputs results and warnings</td><td>Compares readings with preset values and decides on an action</td></tr>
+<tr><td>Actuators</td><td>No</td><td>Yes</td></tr>
+<tr><td>Does the output affect the next input?</td><td>No</td><td>Yes (feedback)</td></tr>
+<tr><td>Timing</td><td>Often reviewed later</td><td>Real time: it must act at once</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Compare and contrast monitoring and control systems" needs at least one similarity (both use sensors, both need an ADC, both work without human input) and at least one difference (control uses actuators, works in real time, and its output affects its input).</p></div>
+
+<h3 class="sub-title">How a microprocessor-controlled system works</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 270" role="img" aria-label="Feedback loop: sensor to ADC to microprocessor to actuator, which changes the environment, which the sensor measures again">
+<defs><marker id="arr-3-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="40" width="120" height="50"/>
+<text class="dg-text dg-bold" x="80" y="70" text-anchor="middle">Sensor</text>
+<rect class="dg-box" x="180" y="40" width="110" height="50"/>
+<text class="dg-text dg-bold" x="235" y="70" text-anchor="middle">ADC</text>
+<rect class="dg-fill" x="330" y="40" width="160" height="50"/>
+<text class="dg-text dg-bold" x="410" y="70" text-anchor="middle">Microprocessor</text>
+<rect class="dg-box" x="530" y="40" width="130" height="50"/>
+<text class="dg-text dg-bold" x="595" y="70" text-anchor="middle">Actuator</text>
+<rect class="dg-accent" x="200" y="170" width="320" height="50"/>
+<text class="dg-text" x="360" y="200" text-anchor="middle">Environment (greenhouse air)</text>
+<line class="dg-line" x1="140" y1="65" x2="178" y2="65" marker-end="url(#arr-3-2-a)"/>
+<line class="dg-line" x1="290" y1="65" x2="328" y2="65" marker-end="url(#arr-3-2-a)"/>
+<line class="dg-line" x1="490" y1="65" x2="528" y2="65" marker-end="url(#arr-3-2-a)"/>
+<polyline class="dg-line" points="595,90 595,195 522,195" fill="none" marker-end="url(#arr-3-2-a)"/>
+<polyline class="dg-line" points="200,195 80,195 80,92" fill="none" marker-end="url(#arr-3-2-a)"/>
+<text class="dg-small" x="410" y="112" text-anchor="middle">compares with preset value</text>
+<text class="dg-small" x="640" y="150" text-anchor="middle">heater, motor</text>
+<text class="dg-small" x="80" y="150" text-anchor="middle">measures</text>
+<text class="dg-small" x="360" y="250" text-anchor="middle">feedback: the action changes the next reading</text>
+</svg>
+<figcaption>The control loop. The microprocessor keeps repeating it for as long as the system is switched on.</figcaption></figure>
+<ol>
+<li>The user sets the required values (for example 22 &deg;C). These <strong>preset values</strong> are stored.</li>
+<li>A sensor measures the variable and sends an analogue signal.</li>
+<li>The ADC converts it to digital.</li>
+<li>The microprocessor compares the reading with the preset value.</li>
+<li>If action is needed, it sends a signal to an actuator (a DAC may be used if the device needs an analogue signal), which switches a device on or off, for example a heater.</li>
+<li>The loop repeats continuously. The action changes the conditions, which changes the next reading.</li>
+</ol>
+<div class="callout warn"><p>The sensor does not decide anything and does not switch the heater on. Say "the microprocessor compares the reading with the stored preset value and sends a signal to the actuator". Marks are often lost for saying the sensor "controls" the device.</p></div>
+
+<h3 class="sub-title">Sensors and their uses in control</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Sensor</th><th>Use in a control system and how</th></tr></thead>
+<tbody>
+<tr><td>Touch sensor (fluid level)</td><td>Built into a detection device that measures fluid levels, for example the cooling water level in a nuclear power plant. A capacitive touch sensor detects when the fluid touches a conductor at a set height. If the coolant falls below it, the microprocessor starts a pump.</td></tr>
+<tr><td>Temperature</td><td>Heating, air conditioning, greenhouses, ovens. The reading is compared with the temperature the user set.</td></tr>
+<tr><td>Light sensor (light level)</td><td>Measures how bright it is: street lights switch on at dusk; greenhouse lamps switch on when it is too dark.</td></tr>
+<tr><td>Light sensor (light source)</td><td>Detects a light beam. In a car park barrier, a light source shines across the exit to a light sensor. A car breaks the beam; when the beam returns, the car has passed and the barrier can be lowered.</td></tr>
+<tr><td>Moisture sensor</td><td>Measures the water content of soil. If the soil is too dry, a valve opens to water the plants.</td></tr>
+<tr><td>pH sensor</td><td>Measures the acidity of soil (or of water in hydroponic growing). If the soil is too acidic, a substance can be added to correct it.</td></tr>
+<tr><td>Gas sensor</td><td>CO<sub>2</sub> in a greenhouse (a valve releases CO<sub>2</sub> to help growth); CO alarms that cut off a gas boiler; oxygen sensors in car engines that adjust the fuel mixture.</td></tr>
+<tr><td>Infrared</td><td>Detects the movement of human bodies, which give out heat, for example in burglar alarm systems (a passive infrared, PIR, sensor). It can also detect when an infrared beam across a doorway is broken.</td></tr>
+<tr><td>(Electro)magnetic field</td><td>Detects the change in a magnetic field caused by a large metal object, such as a vehicle. Used to tell if a car park space is occupied or a car is waiting at a barrier.</td></tr>
+<tr><td>Ultrasonic</td><td>Sends out high-frequency sound waves and receives the reflected waves. The time between sending and receiving gives the distance to an object. Used in parking sensors that beep faster as a car gets nearer to an obstacle.</td></tr>
+<tr><td>Induction (inductive) loop</td><td>A loop of wire buried in the road with a current through it, making a magnetic field. A metal vehicle above it changes the inductance. This is detected and a signal is sent to the microprocessor. Used in car parks, car park barriers and traffic lights to detect a vehicle.</td></tr>
+<tr><td>Sound sensor</td><td>In burglar alarm systems, detects noise (such as breaking glass) above a preset level. In traffic control, a sound sensor in the kerb can detect approaching traffic.</td></tr>
+<tr><td>Proximity sensor</td><td>In a smartphone, detects when the phone is held near the ear, and switches the screen display off so the cheek does not press buttons (and battery is saved).</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe how an ultrasonic sensor works when parking a car" (2 marks): it sends sound waves, receives the reflected waves, and calculates the distance from the time between sending and receiving. For "how infrared sensors are used in burglar alarms": they detect the heat given out by a person, or they detect when an infrared beam across an entrance is broken.</p></div>
+
+<h3 class="sub-title">Actuators</h3>
+<p class="explanation">An <strong>actuator</strong> is the mechanical output part of a control system. It converts energy (usually an electrical signal from the microprocessor) into an action or movement, for example opening a valve, turning a motor or closing a switch.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Linear</td><td>Produces movement in a straight line (push or pull).</td><td>Opening a greenhouse window; moving a robot arm in and out.</td></tr>
+<tr><td>Rotary</td><td>Produces turning movement.</td><td>Raising a barrier arm; turning a fan or a valve.</td></tr>
+<tr><td>Soft</td><td>Made of flexible materials (such as polymers) that bend or stretch when given a signal, air or heat.</td><td>Soft robot grippers that pick up fruit without damage; medical devices.</td></tr>
+<tr><td>Hydraulic</td><td>Uses a liquid (oil) under pressure to move a piston. Gives very large forces.</td><td>Heavy machinery, car lifts, large gates.</td></tr>
+<tr><td>Pneumatic</td><td>Uses compressed air to move a piston. Fast and clean, but less force than hydraulic.</td><td>Bus and train doors; factory machines.</td></tr>
+<tr><td>Electric</td><td>Uses an electric motor to turn electrical energy into movement. The most common type.</td><td>Barrier motors, window motors, pumps.</td></tr>
+<tr><td>Thermal</td><td>Uses a material that expands or changes shape when heated (for example a wax or a bimetallic strip).</td><td>Thermostatic radiator valves; automatic greenhouse vents.</td></tr>
+<tr><td>Magnetic</td><td>Uses an electromagnet (a solenoid) whose magnetic field pulls or pushes a metal part.</td><td>Electric door locks; valves; relays that switch devices.</td></tr>
+<tr><td>Mechanical</td><td>Changes one movement into another using gears, screws, cams or a rack and pinion (for example rotary into linear).</td><td>A screw jack; a rack and pinion that slides a gate.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe what an actuator is, with an example" (2 marks): 1 for converting energy or an electrical signal into action or movement; 1 for a valid example, such as a rotary electric motor that raises a barrier.</p></div>
+<div class="callout tip"><p>Many types overlap: an electric motor is both electric and rotary. Linear and rotary describe the movement; hydraulic, pneumatic, electric, thermal and magnetic describe the energy that drives it.</p></div>
+
+<h3 class="sub-title">Microprocessor-controlled technologies</h3>
+<p class="explanation">For each system, learn the inputs (sensors), the processing (compare with preset values) and the outputs (actuators and displays). Questions ask "describe the inputs, processing and outputs" and want at least one from each group.</p>
+
+<h4>Greenhouses</h4>
+<ul>
+<li>Inputs: temperature, humidity, light, soil moisture, soil pH and CO<sub>2</sub> sensors; preset values for the plants.</li>
+<li>Processing: each reading is converted by the ADC and compared with its preset value.</li>
+<li>Outputs: too hot, so a motor opens the windows (and the heater is switched off); too cold, so the heater is switched on and windows closed; too dry, so a valve opens the sprinklers; too dark, so lamps switch on; too little CO<sub>2</sub>, so a valve releases CO<sub>2</sub>.</li>
+</ul>
+
+<h4>Central heating systems</h4>
+<ul>
+<li>The user sets the required temperature (and times) with a keypad or app.</li>
+<li>A temperature sensor in the room sends analogue data; the ADC converts it.</li>
+<li>The microprocessor compares the reading with the set value. If lower, it signals the actuator to switch the boiler or heater on and open the pump or valve; if higher or equal, it switches it off.</li>
+<li>This repeats continuously.</li>
+</ul>
+
+<h4>Air conditioning systems</h4>
+<p class="explanation">Temperature and humidity sensors are compared with the set values. If the room is too warm, the microprocessor switches on the compressor and fans to cool it; if too humid, it removes moisture. The cooler air changes the next reading, so this is a control system with feedback.</p>
+
+<h4>Burglar alarms</h4>
+<ul>
+<li>Inputs: a keypad to set or unset the alarm and enter a code; infrared (movement and heat) sensors; sound sensors (breaking glass); pressure sensors under mats or windows; light beams across doors; magnetic contacts on doors and windows.</li>
+<li>Processing: when the alarm is set, the microprocessor compares each reading with a preset value. If a reading is outside the acceptable range, it starts a countdown so the owner can enter the code.</li>
+<li>Outputs: if the code is not entered, it signals the actuators to sound a siren and flash lights, and may send a message to the owner or the police.</li>
+</ul>
+
+<h4>Control of traffic and pedestrian flow, and smart motorways</h4>
+<p class="explanation">Sensors (induction loops, cameras, sound and infrared sensors) count vehicles and measure their speed. Pedestrians press a button to ask to cross. The microprocessor uses this to change the light sequences, give pedestrians time to cross, and spread traffic across junctions.</p>
+<p class="explanation">A <strong>smart motorway</strong> uses this technology on a motorway. Sensors and cameras monitor traffic flow; the system then displays variable speed limits on overhead signs to smooth traffic and prevent jams, opens the hard shoulder as an extra lane at busy times, closes lanes with a red X after an accident, and uses cameras to enforce the limits.</p>
+
+<h4>Car park barriers</h4>
+<ol>
+<li>An induction loop (or a pressure or magnetic field sensor) detects a car waiting at the barrier and sends a signal.</li>
+<li>The ADC converts it and the microprocessor compares it with a preset value. It may also check a ticket, PIN or number plate, or that the car park is not full.</li>
+<li>The microprocessor sends a signal to the actuator (a motor), which raises the barrier.</li>
+<li>A light sensor receives a beam across the exit. The car breaks the beam; when the beam is restored the car has passed.</li>
+<li>The microprocessor signals the motor to lower the barrier, and adds or subtracts 1 from the count of spaces.</li>
+</ol>
+<div class="callout ms"><p>For "describe how a barrier uses an induction loop" the marks are: the vehicle changes the inductance (magnetic field) of the loop; this is detected; the signal is digitised; the microprocessor compares it with a preset value; it signals the actuator to raise or lower the barrier.</p></div>
+
+<h4>Traffic lights</h4>
+<ul>
+<li>Inputs: induction loops detect waiting or passing vehicles; cameras above the lights register approaching cars; sound sensors in the kerb detect traffic; a push button registers a waiting pedestrian; preset timing values are stored.</li>
+<li>Processing: the microprocessor counts vehicles on each road, waits a preset time, decides when to change the sequence, and gives a green light to the busiest road.</li>
+<li>Outputs: signals to actuators change the traffic lights and the pedestrian lights (red and green man), a beeping sound for blind pedestrians, and a countdown display.</li>
+</ul>
+
+<h4>Wireless Sensor and Actuator Networks (WSAN)</h4>
+<p class="explanation">A <strong>Wireless Sensor and Actuator Network</strong> is a group of sensor nodes and actuator nodes that communicate without cables, using radio (for example Wi-Fi or similar wireless links). Sensor nodes measure conditions and send the data wirelessly to a controller or straight to actuator nodes, which then act. For example, in a large farm, soil moisture sensors spread across fields send readings to a controller, which switches on irrigation valves only in the dry areas.</p>
+<ul>
+<li>Advantages: no cabling, so it is cheaper and quicker to set up; nodes can be placed in remote or hard-to-reach places; easy to add more nodes; can cover large areas.</li>
+<li>Disadvantages: nodes need batteries that must be replaced or charged; wireless signals suffer interference and limited range; data can be intercepted or hacked, so it must be secured.</li>
+</ul>
+
+<h4>Smart homes</h4>
+<p class="explanation">In a <strong>smart home</strong>, devices such as heating, lighting, locks, cameras and appliances contain microprocessors and are connected to the home network. They can be controlled remotely with a smartphone app or a voice assistant, and can follow routines (for example, heating on 30 minutes before the owner gets home).</p>
+
+<h3 class="sub-title">Advantages and disadvantages of control technologies</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Works 24 hours a day and does not forget; acts immediately when a reading changes.</td><td>Expensive to buy and install, and to repair.</td></tr>
+<tr><td>Readings and responses are more accurate than a person's.</td><td>Needs regular maintenance; sensors wear and drift and must be recalibrated.</td></tr>
+<tr><td>Faster responses: for example fewer traffic jams and shorter queues at barriers.</td><td>A failure of power, a sensor or the network can stop the system or cause chaos (for example traffic lights failing).</td></tr>
+<tr><td>Lower running costs, because fewer staff are needed.</td><td>Unemployment for people who did the job, such as barrier attendants (although some technician jobs are created).</td></tr>
+<tr><td>At home: more leisure time; remote switching from anywhere; better security; helps people with disabilities.</td><td>At home: laziness and over-reliance, and loss of manual skills (such as cooking); devices may follow unwanted routines.</td></tr>
+<tr><td>Can work in places that are dangerous to people (a nuclear plant's cooling system).</td><td>Networked devices can be hacked, and owners can be monitored; the systems are hard to program; they use electricity.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>In "discuss" or "evaluate" questions (8 marks), the maximum for one side is usually 5 or 6, and a bulleted list without expansion is capped at 6. Write each point as a sentence that explains it in the scenario, for example "the barrier opens as soon as the car is detected, so queues are shorter than with an attendant". End an "evaluate" answer with a conclusion.</p></div>
+
+<h3 class="sub-title">Algorithms and flowcharts for control systems</h3>
+<p class="explanation">Exam questions give part of an algorithm and ask you to complete it. The pattern is always: loop while the system is on, input a reading, compare it with a preset value, send a signal to an actuator. Use nested IF statements with matching ENDIF lines and correct indentation.</p>
+<pre class="code" data-lang="pseudocode"><code>// Greenhouse window control
+WHILE system switched on
+    INPUT temperature
+    IF temperature &gt; preset THEN
+        IF window closed THEN
+            send signal to actuator to open window
+        ENDIF
+    ELSE
+        IF window open THEN
+            send signal to actuator to close window
+        ENDIF
+    ENDIF
+ENDWHILE</code></pre>
+<pre class="code" data-lang="pseudocode"><code>// Car park barrier with induction loop and light sensor
+REPEAT
+    INPUT reading from induction loop
+    IF reading = preset THEN
+        send signal to actuator to raise barrier
+        REPEAT
+            INPUT reading from light sensor
+        UNTIL light sensor activated (beam restored)
+        send signal to actuator to lower barrier
+    ENDIF
+UNTIL system switched off</code></pre>
+<div class="callout ms"><p>In "complete the algorithm" questions there is 1 mark for each correct part: the signal to open, the ELSE, the inner IF to close, each ENDIF correctly placed, the ENDWHILE (or UNTIL), and correct indentation.</p></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 440" role="img" aria-label="Flowchart of a car park barrier: read induction loop, if vehicle detected raise barrier, read light sensor until beam restored, then lower barrier and repeat">
+<defs><marker id="arr-3-2-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="250" y="10" width="120" height="36" rx="18"/>
+<text class="dg-text" x="310" y="33" text-anchor="middle">Start</text>
+<line class="dg-line" x1="310" y1="46" x2="310" y2="72" marker-end="url(#arr-3-2-b)"/>
+<rect class="dg-box" x="200" y="74" width="220" height="40"/>
+<text class="dg-text" x="310" y="99" text-anchor="middle">Read induction loop</text>
+<line class="dg-line" x1="310" y1="114" x2="310" y2="132" marker-end="url(#arr-3-2-b)"/>
+<polygon class="dg-box" points="310,134 420,170 310,206 200,170"/>
+<text class="dg-small" x="310" y="174" text-anchor="middle">Vehicle detected?</text>
+<polyline class="dg-line" points="420,170 500,170 500,94 422,94" fill="none" marker-end="url(#arr-3-2-b)"/>
+<text class="dg-small" x="455" y="162" text-anchor="middle">No</text>
+<line class="dg-line" x1="310" y1="206" x2="310" y2="228" marker-end="url(#arr-3-2-b)"/>
+<text class="dg-small" x="328" y="222" text-anchor="middle">Yes</text>
+<rect class="dg-box" x="200" y="230" width="220" height="40"/>
+<text class="dg-text" x="310" y="255" text-anchor="middle">Raise barrier</text>
+<line class="dg-line" x1="310" y1="270" x2="310" y2="288" marker-end="url(#arr-3-2-b)"/>
+<rect class="dg-box" x="200" y="290" width="220" height="40"/>
+<text class="dg-text" x="310" y="315" text-anchor="middle">Read light sensor</text>
+<line class="dg-line" x1="310" y1="330" x2="310" y2="348" marker-end="url(#arr-3-2-b)"/>
+<polygon class="dg-box" points="310,350 420,386 310,422 200,386"/>
+<text class="dg-small" x="310" y="390" text-anchor="middle">Beam restored?</text>
+<polyline class="dg-line" points="200,386 120,386 120,310 198,310" fill="none" marker-end="url(#arr-3-2-b)"/>
+<text class="dg-small" x="165" y="378" text-anchor="middle">No</text>
+<line class="dg-line" x1="420" y1="386" x2="528" y2="386" marker-end="url(#arr-3-2-b)"/>
+<text class="dg-small" x="455" y="378" text-anchor="middle">Yes</text>
+<rect class="dg-box" x="530" y="366" width="170" height="40"/>
+<text class="dg-text" x="615" y="391" text-anchor="middle">Lower barrier</text>
+<polyline class="dg-line" points="615,366 615,60 314,60" fill="none" marker-end="url(#arr-3-2-b)"/>
+</svg>
+<figcaption>Flowchart for a car park barrier. Terminator (rounded) for start, rectangles for processes, diamonds for decisions. After lowering the barrier the system returns to read the induction loop again.</figcaption></figure>
+
+<p class="explanation">Run this simulation of the greenhouse algorithm. It uses a list of readings in place of a real sensor. Change the preset value or the readings and run it again.</p>
+<div class="runner" data-lang="pseudocode" data-title="Greenhouse window control"><pre>DECLARE Temps : ARRAY[1:6] OF REAL
+DECLARE Preset : REAL
+DECLARE WindowOpen : BOOLEAN
+DECLARE i : INTEGER
+Preset ← 25.0
+WindowOpen ← FALSE
+Temps[1] ← 22.5
+Temps[2] ← 24.0
+Temps[3] ← 26.5
+Temps[4] ← 27.0
+Temps[5] ← 24.5
+Temps[6] ← 23.0
+FOR i ← 1 TO 6
+    OUTPUT "Reading: " &amp; NUM_TO_STR(Temps[i])
+    IF Temps[i] &gt; Preset THEN
+        IF WindowOpen = FALSE THEN
+            OUTPUT "  Signal actuator: open window"
+            WindowOpen ← TRUE
+        ENDIF
+    ELSE
+        IF WindowOpen = TRUE THEN
+            OUTPUT "  Signal actuator: close window"
+            WindowOpen ← FALSE
+        ENDIF
+    ENDIF
+NEXT i</pre></div>
+<div class="callout tip"><p>The window is only signalled when it needs to change. That is why the inner IF checks whether the window is already open or closed. Exam algorithms use this check too.</p></div>
+
+<div class="mcq"><p class="mcq-q">What makes a car park barrier system a control system rather than a monitoring system?</p><div class="mcq-options"><button data-why="Monitoring systems also use sensors.">It uses sensors</button><button data-why="Monitoring systems also need an ADC.">It uses an ADC</button><button data-correct>It uses an actuator, and its output affects the next input</button><button data-why="Both kinds can store data; that is not the difference.">It stores readings in a file</button></div><p class="mcq-why">Raising the barrier lets the car move, which changes what the sensors detect next. That is feedback.</p></div>
+<div class="mcq"><p class="mcq-q">In a central heating system, which part decides to switch the boiler on?</p><div class="mcq-options"><button data-why="The sensor only measures and sends a signal.">The temperature sensor</button><button data-why="The ADC only converts analogue to digital.">The ADC</button><button data-why="The actuator carries out the action it is told to.">The actuator</button><button data-correct>The microprocessor, after comparing the reading with the preset value</button></div><p class="mcq-why">The microprocessor compares and decides; it then signals the actuator.</p></div>
+<div class="mcq"><p class="mcq-q">How does an induction loop detect a car?</p><div class="mcq-options"><button data-why="That is how an ultrasonic sensor works.">It times reflected sound waves</button><button data-correct>The metal car changes the loop's inductance (magnetic field)</button><button data-why="That is a passive infrared sensor.">It detects the heat from the engine</button><button data-why="That is a light sensor with a beam.">The car breaks a beam of light</button></div><p class="mcq-why">The change in inductance is detected and sent to the microprocessor.</p></div>
+<div class="mcq"><p class="mcq-q">Which actuator uses compressed air?</p><div class="mcq-options"><button data-why="Hydraulic actuators use a liquid such as oil.">Hydraulic</button><button data-why="Thermal actuators use a material that changes when heated.">Thermal</button><button data-correct>Pneumatic</button><button data-why="Magnetic actuators use an electromagnet.">Magnetic</button></div><p class="mcq-why">Pneumatic actuators, such as those on bus doors, are driven by compressed air.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of smart home control?</p><div class="mcq-options"><button data-why="Remote switching is an advantage.">Devices can be switched on from anywhere</button><button data-why="Saving time is an advantage.">It gives the owner more leisure time</button><button data-correct>Devices on the network can be hacked</button><button data-why="Better security is usually an advantage.">Cameras and locks improve security</button></div><p class="mcq-why">Hacking, over-reliance, loss of skills, cost and failure when Wi-Fi or power is lost are the credited drawbacks.</p></div>
+</div>
+</main>
+</body>
+</html>

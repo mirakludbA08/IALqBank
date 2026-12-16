@@ -1,94 +1,242 @@
-<h2 class="section-title" id="sp-17-1"><span class="spec-badge"><small>Spec</small>17.1</span>Database applications</h2>
+<h2 class="section-title" id="sp-17-1"><span class="spec-badge"><small>Spec</small>17.1</span>Data analysis and visualisation</h2>
 
-<div class="callout spec"><ul>
-<li>Explain why database software is used to hold and manipulate data.</li>
-<li>Explain how the features of a database change with the requirements of a given context.</li>
-<li>Judge how effective and appropriate database features are for a given scenario.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: transform and clean data so that meaningful information can be extracted from it; get data from different sources, including comparing and consolidating data from two sources, splitting data into discrete fields, and merging and combining data into the fields you need; and display data to communicate information using pivot table reports and pivot charts. In Paper 4 you do this on a computer with CSV files; in Paper 3 you explain why and how it is done.</p></div>
 
 <ul class="key-concepts">
-<li>A <strong>database</strong> is an organised store of data that software can search, change and report on.</li>
-<li>Database software gives fast searching, sorting, reports, validation, security and shared access that a simple file does not.</li>
-<li>The context decides what data is held and which features matter most.</li>
-<li>To evaluate a feature, say what it does, why the scenario needs it, and how well it does the job.</li>
+<li><strong>Data cleaning</strong> finds and fixes data that is wrong, duplicated, incomplete, inconsistent or irrelevant, so the analysis is accurate.</li>
+<li><strong>Data transformation</strong> changes the format, structure or data type of data so it fits what the analysis or another system needs.</li>
+<li>Data from two sources can be <strong>consolidated</strong> (appended or summarised into one set) and <strong>compared</strong> (finding matches and differences with lookups and counts).</li>
+<li><strong>Splitting</strong> puts the parts of one field into separate fields; <strong>merging</strong> joins several fields into one.</li>
+<li>A <strong>pivot table</strong> summarises a large data set by grouping it (rows and columns) and calculating values (sum, count, average); a <strong>pivot chart</strong> is a chart linked to a pivot table that changes when the table changes.</li>
 </ul>
 
-<h3 class="sub-title">Why database software is used (17.1.1)</h3>
-<p class="explanation">A <strong>database</strong> holds data in tables. <strong>Database software</strong> (a database management system) stores the data and lets users add, find, change and remove it. A spreadsheet or a pile of paper files can hold data too, but database software does the job better when there is a lot of data or many users.</p>
+<h3 class="sub-title">Transforming and cleaning data</h3>
+<p class="explanation">Raw data, for example a CSV file exported from a sensor system or a sales database, is rarely ready to analyse. It may contain mistakes, gaps and data in the wrong form. If it is analysed as it is, the results will be wrong ("garbage in, garbage out"). Cleaning and transforming come first.</p>
 
+<h4>Data cleaning</h4>
 <div class="table-wrap"><table>
-<thead><tr><th>Reason</th><th>What it means</th></tr></thead>
+<thead><tr><th>Problem</th><th>How it is cleaned</th></tr></thead>
 <tbody>
-<tr><td>Holding large amounts of data</td><td>Thousands or millions of records are stored in a small space and kept in order.</td></tr>
-<tr><td>Fast searching</td><td>A query finds matching records in seconds. Searching paper takes far longer.</td></tr>
-<tr><td>Sorting and filtering</td><td>Records can be put in any order or limited to those that meet criteria.</td></tr>
-<tr><td>Manipulating data</td><td>Data can be added, edited, deleted, calculated on and grouped (for example totals and counts).</td></tr>
-<tr><td>Reports</td><td>Results can be printed or exported in a set layout, such as a list of invitations.</td></tr>
-<tr><td>Less repeated data</td><td>Related tables store each fact once, which saves space and avoids mismatched copies.</td></tr>
-<tr><td>Data accuracy</td><td>Validation rules and data types stop wrong data being entered.</td></tr>
-<tr><td>Shared access</td><td>Many users can use the same up-to-date data at once, each with their own access rights.</td></tr>
-<tr><td>Security</td><td>Passwords and access levels control who can see or change data. Backups protect against loss.</td></tr>
+<tr><td>Duplicate records</td><td>Sort the data so duplicates are next to each other, or use the remove-duplicates tool; delete the extra copies.</td></tr>
+<tr><td>Irrelevant or outdated data (rows or columns not needed)</td><td>Filter and delete unwanted rows (for example free "Gratis" orders that are not sales). Hide columns that are not needed (hiding keeps them for later).</td></tr>
+<tr><td>Inaccurate values and outliers (a temperature of 999)</td><td>Find them by sorting, filtering or conditional formatting; correct them from the original source or remove them.</td></tr>
+<tr><td>Inconsistent data ("UK", "U.K.", "United Kingdom")</td><td>Reconcile to one form with find and replace.</td></tr>
+<tr><td>Mixed units (some kg, some g)</td><td>Convert all values to the same unit.</td></tr>
+<tr><td>Structural errors: extra spaces, wrong capitals, typing errors</td><td>Use functions such as <code>TRIM</code>, <code>PROPER</code>, <code>UPPER</code>; spell check; find and replace.</td></tr>
+<tr><td>Missing data</td><td>Find blanks with a filter. Fill them from the source, enter a suitable value, or remove the record if it cannot be used.</td></tr>
 </tbody></table></div>
+<p class="explanation">Cleaning can be done by manual checks (a person reads and checks the data) or with specialist software tools that find problems automatically.</p>
+<div class="callout ms"><p>For "describe how data may be cleaned" (4 marks) the credited points are: manual or specialist software checks; removing outliers; correcting inaccuracies; removing duplicate, irrelevant or outdated data; reconciling inconsistencies; converting to the same units; fixing structural errors; and dealing with missing data.</p></div>
 
-<p class="explanation">Here a query shows how data is manipulated. The first block makes the table. The second is the query. Change it and press Run.</p>
-
-<div class="runner" data-lang="sql" data-title="Searching, sorting and totals"><pre class="runner-setup">CREATE TABLE Sale (SaleID INTEGER PRIMARY KEY, Customer TEXT, Item TEXT, Amount REAL);
-INSERT INTO Sale VALUES (1,'Ana','Book',12.50),(2,'Ben','Pen',1.20),(3,'Ana','Bag',30.00),(4,'Cho','Book',12.50),(5,'Ben','Bag',30.00);</pre><pre>SELECT Customer, COUNT(*) AS Purchases, SUM(Amount) AS Total
-FROM Sale
-GROUP BY Customer
-ORDER BY Total DESC;</pre></div>
-
-<div class="callout tip"><p>When asked "why use a database", do not just say "it is faster". Give a reason tied to the scenario, such as "the shop can find all orders for one customer in seconds".</p></div>
-
-<h3 class="sub-title">How context affects features (17.1.2)</h3>
-<p class="explanation">The <strong>context</strong> is where and why the database is used. It decides what data must be held, who uses it, how many users there are and how serious a mistake would be. So the same feature may be vital in one context and unnecessary in another.</p>
-
-<div class="table-wrap"><table>
-<thead><tr><th>Context</th><th>Data held</th><th>Features that matter most</th></tr></thead>
-<tbody>
-<tr><td>Education (school)</td><td>Student details, attendance, grades, timetables</td><td>Strong security and access levels (private data about children), reports for parents, simple forms for teachers, validation of grades.</td></tr>
-<tr><td>Commerce (online shop)</td><td>Products, stock, customers, orders, payments</td><td>Many users at once, live stock updates, searching and filtering, secure payment data, backups.</td></tr>
-<tr><td>Healthcare</td><td>Patient records, appointments, prescriptions</td><td>Very high accuracy, strict access control, audit of who changed what, always available.</td></tr>
-<tr><td>Library</td><td>Books, members, loans</td><td>Searching by title or author, due dates and fines, simple screens for staff and members.</td></tr>
-</tbody></table></div>
-
-<p class="explanation">Features to think about in any context:</p>
+<h4>Data transformation</h4>
+<p class="explanation"><strong>Data transformation</strong> converts data from one format or structure to another. It is needed because:</p>
 <ul>
-<li><strong>Tables and relationships</strong> to organise the data and avoid repeating it.</li>
-<li><strong>Forms</strong> for entering and viewing data.</li>
-<li><strong>Queries</strong> to search, sort and calculate.</li>
-<li><strong>Reports</strong> to present results.</li>
-<li><strong>Validation</strong> to keep data accurate.</li>
-<li><strong>Access rights</strong> and passwords for security.</li>
-<li><strong>Multi-user access</strong> for shared use.</li>
-<li><strong>Backup and recovery</strong> to protect data.</li>
+<li>the data is in a different format, structure or data type from the one required (for example dates stored as text, numbers stored with a currency symbol as text);</li>
+<li>it must be compatible with other data it will be combined with;</li>
+<li>personal data must be anonymised before analysis (names replaced by codes);</li>
+<li>extra data must be added, such as timestamps, or values calculated from existing fields (a month from a date, a profit from price and cost);</li>
+<li>it is being moved into another system that needs a different format.</li>
 </ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Transformation</th><th>Example formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Text that looks like a number into a number</td><td><code>=VALUE(A2)</code></td><td>"250" becomes 250</td></tr>
+<tr><td>Remove extra spaces</td><td><code>=TRIM(A2)</code></td><td>"  Ali  Khan " becomes "Ali Khan"</td></tr>
+<tr><td>Consistent capitals</td><td><code>=PROPER(A2)</code></td><td>"aLI kHAN" becomes "Ali Khan"</td></tr>
+<tr><td>Month name from a date</td><td><code>=TEXT(B2,"mmmm")</code></td><td>15/03/2024 becomes "March"</td></tr>
+<tr><td>Quarter number from a date</td><td><code>=ROUNDUP(MONTH(B2)/3,0)</code></td><td>15/03/2024 becomes 1</td></tr>
+<tr><td>Unit conversion</td><td><code>=C2/1000</code></td><td>grams to kilograms</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>When a task says "hide" columns, hide them: do not delete them. Deleted data cannot be used later and the mark is lost. Also work on a copy, or keep the original CSV, so you can go back if a cleaning step goes wrong.</p></div>
 
-<div class="callout example"><p>A school needs a feature that stops a teacher seeing another school's records and stops a student seeing grades of others. An online shop needs few access levels but must handle thousands of orders at the same moment. The requirements differ, so the features differ.</p></div>
-
-<h3 class="sub-title">Evaluating features for a scenario (17.1.3)</h3>
-<p class="explanation">To <strong>evaluate</strong> means to weigh up strengths and weaknesses and reach a judgement. Use this pattern for each feature:</p>
+<h3 class="sub-title">Getting data from different sources</h3>
+<p class="explanation">Data for analysis often comes from more than one place: CSV files exported from different systems, a database table, files for different years or branches, or a web page. A CSV (comma separated values) file is plain text with one record per line and the fields separated by commas, so almost any software can open it.</p>
+<h4>Importing a CSV file</h4>
 <ol>
-<li><strong>Name</strong> the feature.</li>
-<li><strong>Link</strong> it to a need in the scenario.</li>
-<li><strong>Judge</strong> how effective it is (does it do the job well?) and how appropriate it is (is it the right feature for these users and this data?).</li>
-<li><strong>Suggest</strong> a change if it falls short.</li>
+<li>Open the CSV file, or use the import tool to bring it into a new sheet.</li>
+<li>Check that each field is in its own column and the delimiter (comma) has been recognised.</li>
+<li>Check the data types: dates as dates, numbers as numbers, codes with leading zeros kept as text.</li>
+<li>Save the work as a spreadsheet file (a CSV file cannot keep formulas, formatting or several sheets).</li>
 </ol>
 
-<div class="derive" data-title="Evaluating a feature">
-<div class="step"><p>Scenario: a clinic receptionist books appointments. The database has a free-text box for the appointment time.</p></div>
-<div class="step"><p>Name and link: the time box is how appointments are entered, so it affects accuracy.</p></div>
-<div class="step"><p>Judge: free text allows entries such as "tomorrow" or "25:99", so it is not effective for accurate booking. A date and time picker is more appropriate.</p><p class="why">The judgement refers to the scenario (accuracy of bookings), not to the feature alone.</p></div>
+<h4>Comparing and consolidating data from two sources</h4>
+<p class="explanation"><strong>Consolidating</strong> means bringing data from two or more sources together into one data set or one summary. <strong>Comparing</strong> means finding which records appear in both sources, which appear in only one, and where values differ.</p>
+<p class="explanation">Method 1: append (stack) the records when both sources have the same fields, for example sales files for 2022, 2023 and 2024.</p>
+<ol>
+<li>Check both files have the same fields in the same order.</li>
+<li>Copy the records of the second file (not its heading row) and paste them in the first empty row below the first file's records.</li>
+<li>Repeat for any other files.</li>
+<li>Check the total number of records equals the sum of the records in each file.</li>
+</ol>
+<div class="callout warn"><p>Do not copy the heading row of the second file. A heading row in the middle of the data becomes a false record and spoils sorts, counts and pivot tables. Mark schemes check "appended without headings" and "correct record count".</p></div>
+<p class="explanation">Method 2: consolidate into a summary. When two sources hold the same kind of figures (for example monthly sales from two branches), a summary sheet adds the matching values. This can be done with formulas, or with the software's consolidate tool, which combines values with the same row and column labels using a function such as sum.</p>
+<pre class="code" data-lang="text"><code>=Branch1!B2+Branch2!B2
+=SUMIF(Branch2!$A$2:$A$50,A2,Branch2!$B$2:$B$50)</code></pre>
+<p class="explanation">Method 3: compare the two sources with lookups and counts. Suppose sheet <code>Shop</code> has a list of customer IDs and sheet <code>Online</code> has another.</p>
+<pre class="code" data-lang="text"><code>=IF(COUNTIF(Online!$A$2:$A$500,A2)&gt;0,"In both","Shop only")
+=VLOOKUP(A2,Online!$A$2:$C$500,3,FALSE)
+=C2-D2</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Cell</th><th>Holds</th><th>Formula or value</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>A2</code></td><td>Customer ID in Shop sheet</td><td>C1047</td><td></td></tr>
+<tr><td><code>B2</code></td><td>Found in Online?</td><td><code>=IF(COUNTIF(...)&gt;0,"In both","Shop only")</code></td><td>In both</td></tr>
+<tr><td><code>C2</code></td><td>Shop spending</td><td>120.00</td><td></td></tr>
+<tr><td><code>D2</code></td><td>Online spending looked up</td><td><code>=VLOOKUP(A2,Online!$A$2:$C$500,3,FALSE)</code></td><td>85.50</td></tr>
+<tr><td><code>E2</code></td><td>Difference</td><td><code>=C2-D2</code></td><td>34.50</td></tr>
+</tbody></table></div>
+<p class="explanation"><code>COUNTIF</code> counts how many times the ID appears in the other list: 0 means it is missing there. <code>VLOOKUP</code> with <code>FALSE</code> finds an exact match and returns the value from the third column, so the two values can be compared. Conditional formatting can then highlight differences.</p>
+
+<h4>Splitting data into discrete fields</h4>
+<p class="explanation">A <strong>discrete field</strong> holds one item of data only. Sources often put several items in one field, such as "C102 Chocolate cake" (a product ID and a name) or "Khan, Ali". To sort, filter or look up by one part, split it into separate fields.</p>
+<p class="explanation">With the text to columns tool:</p>
+<ol>
+<li>Insert enough empty columns to the right of the field, so no data is overwritten.</li>
+<li>Select the column to split and open the text to columns tool.</li>
+<li>Choose "delimited" and the separator (space, comma, hyphen or another character), or "fixed width" if each part is always the same number of characters.</li>
+<li>Set the data type of each new column (for example keep an ID as text) and finish.</li>
+<li>Give each new column a heading.</li>
+</ol>
+<p class="explanation">With formulas (the original stays unchanged). For "C102 Chocolate cake" in <code>A2</code>, where the ID ends at the first space:</p>
+<pre class="code" data-lang="text"><code>=LEFT(A2,FIND(" ",A2)-1)
+=MID(A2,FIND(" ",A2)+1,LEN(A2))</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Cell</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>A2</code></td><td>(source)</td><td>C102 Chocolate cake</td></tr>
+<tr><td><code>B2</code></td><td><code>=LEFT(A2,FIND(" ",A2)-1)</code></td><td>C102</td></tr>
+<tr><td><code>C2</code></td><td><code>=MID(A2,FIND(" ",A2)+1,LEN(A2))</code></td><td>Chocolate cake</td></tr>
+</tbody></table></div>
+<p class="explanation"><code>FIND(" ",A2)</code> gives the position of the first space (5). <code>LEFT</code> takes the 4 characters before it; <code>MID</code> starts after it and takes the rest.</p>
+
+<h4>Merging and combining data into required fields</h4>
+<p class="explanation">Sometimes the analysis or a report needs one field made from several: a full name from a first name and a surname, an address on one line, or a label such as "1st Quarter". Use the <code>&amp;</code> operator (or <code>CONCAT</code>) to join text, adding spaces or other text in quotes.</p>
+<pre class="code" data-lang="text"><code>=B2&amp;" "&amp;C2
+=CHOOSE(D2,"1st","2nd","3rd","4th")&amp;" Quarter"
+=(E2-B2)&amp;" days"</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Cell</th><th>Holds</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>B2</code></td><td>First name (or order date)</td><td>Ali (or 15/03/2024)</td></tr>
+<tr><td><code>C2</code></td><td>Surname</td><td>Khan</td></tr>
+<tr><td><code>D2</code></td><td>Quarter number, from <code>=ROUNDUP(MONTH(B2)/3,0)</code></td><td>1</td></tr>
+<tr><td><code>E2</code></td><td>Ship date</td><td>19/03/2024</td></tr>
+<tr><td>Results</td><td>The three formulas above</td><td>Ali Khan; 1st Quarter; 4 days</td></tr>
+</tbody></table></div>
+<p class="explanation">Combining also means adding calculated fields to the data so it can be analysed, for example a Profit column (<code>=D2-E2</code>), a Month column and a Quarter column, each with a heading and a suitable format. Place new columns where the task says, and use relative references so the formula can be replicated down every record.</p>
+<div class="callout tip"><p>A value made by joining a number and text (such as "4 days") is text, so it can no longer be added up or averaged. Keep the number in its own column if you will need to calculate with it, and use the joined version only for display.</p></div>
+
+<h3 class="sub-title">Displaying data to communicate information</h3>
+<p class="explanation">A table of 5,000 records does not tell anyone anything. Summaries and charts show the patterns: which product sells most, which sensor reads highest, how sales change over the year. Pivot tables and pivot charts are the main tools for this.</p>
+
+<h4>Pivot table reports</h4>
+<p class="explanation">A <strong>pivot table</strong> is an interactive summary of a data set. You choose fields to group by and a field to calculate, and it groups all the records and works out the totals, counts or averages for you. You can rearrange ("pivot") it by dragging fields, without changing the source data.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 320" role="img" aria-label="Layout of a pivot table: a filter field at the top, the column field across, the row field down the left, the values in the grid, and grand totals at the edges">
+<rect class="dg-accent" x="30" y="14" width="300" height="38"/>
+<text class="dg-text" x="180" y="38" text-anchor="middle">Filters: Month (All)</text>
+<rect class="dg-box" x="230" y="72" width="460" height="42"/>
+<text class="dg-text" x="460" y="98" text-anchor="middle">Columns: Sensor type</text>
+<rect class="dg-box" x="30" y="114" width="200" height="150"/>
+<text class="dg-text" x="130" y="185" text-anchor="middle">Rows: Model</text>
+<rect class="dg-fill" x="230" y="114" width="460" height="150"/>
+<text class="dg-text" x="460" y="180" text-anchor="middle">Values: Average of Reading</text>
+<text class="dg-small" x="460" y="202" text-anchor="middle">one cell for each Model and Sensor type</text>
+<rect class="dg-box" x="30" y="264" width="660" height="34"/>
+<text class="dg-small" x="360" y="286" text-anchor="middle">Grand totals (can be shown or hidden)</text>
+</svg>
+<figcaption>The four areas of a pivot table. A field placed in Rows or Columns groups the data; a field in Values is calculated; a field in Filters chooses which records are included.</figcaption></figure>
+<p class="explanation">How to create a pivot table report:</p>
+<ol>
+<li>Make sure the source data is a clean list: one heading row, one record per row, no blank rows or columns, no merged cells.</li>
+<li>Click in the data and insert a pivot table. Check the range, and choose to place it on a new sheet (or a given sheet and cell).</li>
+<li>Drag the field to group by into <strong>Rows</strong> (for example Model).</li>
+<li>Drag a second grouping field into <strong>Columns</strong> if needed (for example Sensor type).</li>
+<li>Drag the field to calculate into <strong>Values</strong>. Change the summary from sum to the function needed: count, average, maximum, minimum.</li>
+<li>Drag a field into <strong>Filters</strong>, or add a <strong>slicer</strong> (a set of buttons), to let the user choose which records are shown (for example one month).</li>
+<li>Format it: number format and decimal places on the value field, show or hide grand totals, a layout and style, clear headings.</li>
+<li>If the source data changes, <strong>refresh</strong> the pivot table so it updates.</li>
+</ol>
+<div class="callout example"><p>Data sources a pivot table can analyse: a spreadsheet range or table of related data, a database table or query, a CSV file, or data exported from another system (for example an SQL query result).</p></div>
+
+<div class="derive" data-title="Average reading of each sensor type for each robot model">
+<div class="step"><p>The task: a CSV file has fields Model, SensorType and Reading, with thousands of records. Show the average reading of each sensor type for each model, to at most 2 decimal places, with grand totals hidden, and the single largest average highlighted yellow.</p></div>
+<div class="step"><p>Insert a pivot table from the data. Rows: Model. Columns: SensorType. Values: Reading.</p></div>
+<div class="step"><p>Open the value field settings. Change "Sum of Reading" to "Average of Reading". Set the number format to 2 decimal places.</p></div>
+<div class="step"><p>In the design options, turn grand totals off for rows and columns.</p></div>
+<div class="step"><p>Select only the average values (not the labels or totals). Add a conditional formatting rule: top 1 item, with a yellow fill.</p><p class="why">The marks are separate: pivot layout (models as rows, the six sensor types as columns), correct averages, decimal places and totals hidden, and conditional formatting applied to the values only, with a top 1 rule and a yellow background.</p></div>
 </div>
 
-<div class="callout warn"><p>A feature is not good or bad on its own. A very powerful query builder is appropriate for a data analyst but not for a reception desk that only needs to book appointments.</p></div>
+<p class="explanation">A pivot table does the same job as a "group by" query in a database. Run this to see the averages a pivot table would show. Change <code>AVG</code> to <code>MAX</code> or <code>COUNT</code> to see other summaries.</p>
+<div class="runner" data-lang="sql" data-title="What a pivot table calculates"><pre class="runner-setup">CREATE TABLE Readings (Model TEXT, SensorType TEXT, Reading REAL);
+INSERT INTO Readings VALUES ('R1','Heat',41.2),('R1','Heat',43.0),('R1','Light',310),('R1','Light',298),
+('R2','Heat',39.5),('R2','Heat',40.1),('R2','Light',275),('R2','Light',281),
+('R3','Heat',45.8),('R3','Light',330),('R3','Light',326),('R3','Heat',44.6);</pre><pre>SELECT Model,
+  ROUND(AVG(CASE WHEN SensorType='Heat'  THEN Reading END),2) AS AvgHeat,
+  ROUND(AVG(CASE WHEN SensorType='Light' THEN Reading END),2) AS AvgLight
+FROM Readings
+GROUP BY Model;</pre></div>
+
+<h4>The same summary with formulas</h4>
+<p class="explanation">Some tasks accept a summary table made with formulas instead of a pivot table. The formulas use the criteria in the table's labels, so they can be replicated.</p>
+<pre class="code" data-lang="text"><code>=SUMIF(Data!$B$2:$B$900,$A3,Data!$E$2:$E$900)
+=AVERAGEIFS(Data!$C$2:$C$900,Data!$A$2:$A$900,$A3,Data!$B$2:$B$900,B$2)
+=COUNTIFS(Data!$D$2:$D$400,"&gt;="&amp;A5,Data!$D$2:$D$400,"&lt;"&amp;B5)</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Formula</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>SUMIF</code></td><td>Adds the merits (column E) of every record whose house (column B) matches the house in <code>A3</code>.</td></tr>
+<tr><td><code>AVERAGEIFS</code></td><td>Averages the readings for the model in <code>A3</code> and the sensor type in <code>B2</code>. The mixed references (<code>$A3</code>, <code>B$2</code>) let it be copied across and down.</td></tr>
+<tr><td><code>COUNTIFS</code></td><td>Counts the scores that are at least the lower limit in <code>A5</code> and below the upper limit in <code>B5</code>: a frequency count for one interval.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Count days by wind direction">
+<div class="step"><p>The task: column C of a weather file holds the wind direction as an angle (0 to 359 degrees). Put each day into NE, SE, SW or NW and count each.</p></div>
+<div class="step"><p>Categorise in a new column D, replicated down:</p><pre class="code" data-lang="text"><code>=IF(C2&lt;90,"NE",IF(C2&lt;180,"SE",IF(C2&lt;270,"SW","NW")))</code></pre></div>
+<div class="step"><p>In a bordered summary table with the four directions as labels in <code>G3:G6</code>, count each:</p><pre class="code" data-lang="text"><code>=COUNTIF($D$2:$D$366,G3)</code></pre></div>
+<div class="step"><p>Chart the table as a column chart with a title, axis titles and a legend.</p><p class="why">Using the label cell <code>G3</code> as the criterion (not typing "NE") means one formula can be copied to all four rows.</p></div>
+</div>
+
+<h4>Pivot charts</h4>
+<p class="explanation">A <strong>pivot chart</strong> is a chart based on a pivot table. It is linked to the table: when the table is filtered, sliced or rearranged, the chart changes too. A pivot chart shows the summary visually, so trends and comparisons are easier to see.</p>
+<ol>
+<li>Click in the pivot table and insert a pivot chart (or select the table's data and insert a chart).</li>
+<li>Choose a chart type that suits the data: column or bar to compare categories, line for change over time, pie for parts of one whole.</li>
+<li>Add a chart title, axis titles and a legend where there is more than one series.</li>
+<li>Format it as the task says: colours of series, plot area, gridlines, font sizes, fixed axis maximum and minimum.</li>
+<li>Hide the field buttons on the chart if the task asks for a clean look (filtering is then done with slicers or the table).</li>
+<li>Connect slicers to both the pivot table and the chart, so one selection updates both.</li>
+</ol>
+<p class="explanation">A <strong>dynamic chart title</strong> changes with the user's selection. Put the title text in a cell with a formula, then link the chart title to that cell (select the title, type <code>=</code> in the formula bar and click the cell).</p>
+<pre class="code" data-lang="text"><code>="Customer orders for "&amp;B1</code></pre>
+<p class="explanation">Here <code>B1</code> holds the year chosen from a drop-down list (made with data validation, list of allowed values). When the user picks 2023, the title reads "Customer orders for 2023".</p>
+
+<h4>Dashboards</h4>
+<p class="explanation">A <strong>dashboard</strong> is one sheet that shows several pivot tables, charts and key figures together, with slicers or drop-down lists that let the user choose what is shown. Keep the source data on a separate sheet, keep the layout tidy (for example without gridlines and with a consistent colour scheme), and label every chart.</p>
+
+<h4>Benefits of pivot tables and pivot charts</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Limitations</th></tr></thead>
+<tbody>
+<tr><td>Analyse large quantities of data at once, quickly.</td><td>They summarise; they do not show individual records (unless you drill down).</td></tr>
+<tr><td>Interactive: drag fields, filter and slice to gain insight and find patterns rapidly.</td><td>Must be refreshed when the source data changes, or they show old results.</td></tr>
+<tr><td>Many different reports from one data set, without changing the source.</td><td>The source must be clean and in a list layout, or the results are wrong.</td></tr>
+<tr><td>Easy to use with little training; no formulas need to be written.</td><td>Less flexible than formulas for unusual calculations.</td></tr>
+<tr><td>Can use external files and data exported from databases (SQL).</td><td>Pivot charts are tied to the pivot table's layout.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe the benefits of pivot tables for data analysis" (4 marks) the credited points are: analyse large quantities of data at once; interactive, giving insight; many reports from one data set; easy with little training; find patterns rapidly; and can work with external files or SQL exports.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which is a reason for using database software rather than paper files?</p><div class="mcq-options"><button data-why="Databases do not remove the need for backups.">It removes the need to back up data</button><button data-correct>Records can be searched and sorted in seconds</button><button data-why="Databases need users to follow rules, and mistakes can still happen.">It makes data entry errors impossible</button><button data-why="Security needs access rights; it does not happen on its own.">It makes data secure without any set-up</button></div><p class="mcq-why">Fast searching and sorting is a main benefit. The other options overstate what database software does.</p></div>
-<div class="mcq"><p class="mcq-q">Why does a school database need stricter access levels than a shop stock list?</p><div class="mcq-options"><button data-why="The size of the database is not the main reason.">Schools have more records</button><button data-why="Colour has no effect on security.">Schools use more colours</button><button data-correct>It holds private data about children</button><button data-why="Both can be searched.">Shops cannot search data</button></div><p class="mcq-why">The context (private data about children) decides which features are most important.</p></div>
-<div class="mcq"><p class="mcq-q">A date picker is used instead of a free-text date box. Which benefit is this mainly?</p><div class="mcq-options"><button data-why="This is about how data is entered, not how it is shown on paper.">Better printing</button><button data-why="Security is about who can access data.">Stronger passwords</button><button data-why="Speed of searching depends on queries and indexing.">Faster searching</button><button data-correct>Better data accuracy</button></div><p class="mcq-why">A picker only allows valid dates, so wrong entries are avoided.</p></div>
-<div class="mcq"><p class="mcq-q">Which statement is the best part of an evaluation?</p><div class="mcq-options"><button data-why="This describes, but does not judge.">The form has a save button.</button><button data-why="No link to the scenario and no reason.">The form is good.</button><button data-correct>The combo box suits the receptionist because it speeds entry and avoids spelling errors.</button><button data-why="This is a feature list with no judgement.">The database has forms, queries and reports.</button></div><p class="mcq-why">An evaluation names the feature, links it to the scenario and gives a reason.</p></div>
+<div class="mcq"><p class="mcq-q">Two branches have stock lists with the same fields. What is the correct way to consolidate them into one list?</p><div class="mcq-options"><button data-why="The heading row would become a false record in the middle of the data.">Copy the whole second file, including its heading row, below the first</button><button data-correct>Copy the second file's records without its heading row below the first, then check the record count</button><button data-why="Splitting separates parts of one field; it does not combine files.">Use text to columns on the second file</button><button data-why="A pivot table summarises one list; it does not join two files.">Insert a pivot table on each file</button></div><p class="mcq-why">Append the records only, then check the total equals the sum of the two files.</p></div>
+<div class="mcq"><p class="mcq-q">Cell A2 holds "M204 Blue mug". Which formula returns "M204"?</p><div class="mcq-options"><button data-why="This returns the text after the first space.">=MID(A2,FIND(" ",A2)+1,LEN(A2))</button><button data-why="This includes the space and would return the first 5 characters.">=LEFT(A2,FIND(" ",A2))</button><button data-correct>=LEFT(A2,FIND(" ",A2)-1)</button><button data-why="RIGHT takes characters from the end of the text.">=RIGHT(A2,4)</button></div><p class="mcq-why">FIND gives the position of the space (5); LEFT takes the 4 characters before it.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a reason for transforming data before analysis?</p><div class="mcq-options"><button data-why="That is cleaning, not transformation.">To delete duplicate records</button><button data-correct>Dates are stored as text and must be converted to a date type</button><button data-why="Hiding columns is presentation, not transformation.">To hide columns that are not needed</button><button data-why="A chart displays the data; it does not transform it.">To create a chart</button></div><p class="mcq-why">Transformation changes format, structure or data type to what is required.</p></div>
+<div class="mcq"><p class="mcq-q">In a pivot table, you want the average sales for each region. Where does the Region field go?</p><div class="mcq-options"><button data-why="The Values area is for the field being calculated (Sales).">Values</button><button data-why="A filter chooses which records to include; it does not show each region as a row.">Filters</button><button data-why="Region is used to group, not to be calculated.">Nowhere: type it as a formula</button><button data-correct>Rows</button></div><p class="mcq-why">Region groups the data (Rows); Sales goes in Values, summarised by Average.</p></div>
+<div class="mcq"><p class="mcq-q">A pivot chart shows last month's figures even though new records were added to the source data. Why?</p><div class="mcq-options"><button data-why="Pivot charts can show any number of records.">Pivot charts can only show one month</button><button data-correct>The pivot table has not been refreshed</button><button data-why="Hiding field buttons does not affect the data shown.">The field buttons were hidden</button><button data-why="Grand totals do not control which records are included.">Grand totals are switched off</button></div><p class="mcq-why">A pivot table (and its chart) is updated from the source only when it is refreshed.</p></div>
 
-<!-- coverage: "17.1.1 why database software is used to hold and manipulate data" -> Why database software is used (h3) -->
-<!-- coverage: "17.1.2 features affected by the requirements of a given context" -> How context affects features (h3) -->
-<!-- coverage: "17.1.3 evaluate effectiveness and appropriateness of features for a scenario" -> Evaluating features for a scenario (h3) -->
+<!-- coverage: "transforming and cleaning data to extract meaningful information" -> Transforming and cleaning data (h3): Data cleaning (h4) table and ms; Data transformation (h4) reasons and formula table -->
+<!-- coverage: "getting data from different sources" -> Getting data from different sources (h3), Importing a CSV file -->
+<!-- coverage: "comparing and consolidating data from two data sources" -> Comparing and consolidating (h4): append, consolidate summary, COUNTIF/VLOOKUP comparison -->
+<!-- coverage: "splitting data into discrete fields" -> Splitting data into discrete fields (h4): text to columns steps and LEFT/MID/FIND formulas -->
+<!-- coverage: "merging and combining data into required fields" -> Merging and combining data (h4): &, CHOOSE, calculated fields -->
+<!-- coverage: "displaying data: pivot table reports" -> Pivot table reports (h4): SVG layout, steps, worked example, SQL runner; formula alternative (h4) -->
+<!-- coverage: "displaying data: pivot charts" -> Pivot charts (h4), dynamic titles, Dashboards (h4) -->
+<!-- coverage: (digest) benefits of pivot tables; data sources for pivot tables -> Benefits (h4) table and ms; example callout -->

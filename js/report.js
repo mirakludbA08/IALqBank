@@ -42,9 +42,11 @@
     physics: /\b(S\d{1,3}|P[36]\.[a-z]+)\b/g,
     chemistry: /\b(C\d{1,2}\.\d{1,2}|P[36]\.[a-z]+)\b/g,
     biology: /\b(B\d\.\d{1,2}|P[36]\.[a-z]+)\b/g,
-    maths: /\b((?:FP[1-3]|P[1-4]|M[1-3]|S[1-3]|D1)\.\d+\.\d+)\b/g
+    maths: /\b((?:FP[1-3]|P[1-4]|M[1-3]|S[1-3]|D1)\.\d+\.\d+)\b/g,
+    it: /\b(IT\d{1,2}\.\d)\b/g,
+    cs: /\b(CS\d{1,2}\.\d)\b/g
   };
-  const EXAMPLE = { physics: 'S25', chemistry: 'C6.5', biology: 'B2.15', maths: 'P1.2.3' };
+  const EXAMPLE = { physics: 'S25', chemistry: 'C6.5', biology: 'B2.15', maths: 'P1.2.3', it: 'IT5.3', cs: 'CS8.1' };
 
   /* ---------- Markdown to page ---------- */
   const BLOCK = /^(#{1,6}\s|\s*\||\s*([-*+]|\d+[.)])\s+|\s*(---|\*\*\*|___)\s*$)/;
@@ -219,7 +221,7 @@
         while (used.has(id)) id += '-x';
         used.add(id);
         const h = el('h' + level, 'rp-h' + level);
-        const key = /^(\d+\.|Unit \w+)\s+(.+)$/.exec(b.text);
+        const key = /^(\d+\.|Unit \w+|Paper \d)\s+(.+)$/.exec(b.text);
         if (key && level <= 3) {
           h.appendChild(el('span', 'rp-n', key[1].replace(/\.$/, '')));
           h.appendChild(document.createTextNode(' '));
@@ -315,8 +317,10 @@
 
   function init() {
     const label = S.label;
-    seo(label + ' study report · Edexcel IAL · IAL Prep',
-      'Where the marks are in Edexcel IAL ' + label + ': each unit\'s share of the marks, its topics and its most-tested spec points.',
+    const board = S.board ? S.board + ' A Level' : 'Edexcel IAL';   // Computer Science is Cambridge's
+    const unit = (S.unitWord || 'unit').toLowerCase();
+    seo(label + ' study report · ' + board + ' · IAL Prep',
+      'Where the marks are in ' + board + ' ' + label + ': each ' + unit + '\'s share of the marks, its topics and its most-tested spec points.',
       'report?s=' + subject);
     // The title types in as the page comes up (js/control.js).
     if (window.CTL && window.CTL.typeIn) window.CTL.typeIn($('#rp-title'), label + ' study report');

@@ -15,8 +15,8 @@
     chemistry: { label: 'Chemistry', notes: 'notes/chemistry/', bank: true },
     biology: { label: 'Biology', notes: 'notes/biology/', bank: true },
     maths: { label: 'Maths', bank: true },
-    // IT: notes, a question bank and past papers, no study report.
-    it: { label: 'IT', notes: 'notes/it/', bank: true, report: false, drive: false },
+    // IT: Cambridge (CAIE 9626) papers, in the extra bank; notes, a question bank and past papers.
+    it: { label: 'IT', notes: 'notes/it/', bank: true, report: false, drive: false, board: 'Cambridge International AS & A Level' },
     // Computer Science: Cambridge (CAIE 9618 and 9608) papers, in the extra bank like IT's.
     cs: { label: 'Computer Science', notes: 'notes/cs/', bank: true, report: false, drive: false, board: 'Cambridge International AS & A Level' }
   };
@@ -274,7 +274,14 @@
         const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         const per = ((act[day] = act[day] || {})[subject] = act[day][subject] || {});
         per._p = Array.isArray(per._p) ? per._p : [];
-        if (per._p.indexOf(id) < 0) per._p.push(id);
+        // The planner matches a paper to its unit by how the id starts (WPH14_Jan2024 is WPH14's).
+        // A Computer Science id starts with its syllabus and variant (CS9618_12_...), so the
+        // planner's code for its paper goes in front: 9618/1_CS9618_12_Jun2025.
+        // IT the same (IT9626_11_...: 9626/1_...; its practical papers are components 02 and 04).
+        const m = subject === 'cs' && /^CS96\d8_(\d)\d_/.exec(id);
+        const t = subject === 'it' && /^IT9626_(\d)(\d)_/.exec(id);
+        const logged = m ? '9618/' + m[1] + '_' + id : t ? '9626/' + (t[1] === '0' ? t[2] : t[1]) + '_' + id : id;
+        if (per._p.indexOf(logged) < 0) per._p.push(logged);
         localStorage.setItem('ialqb_activity', JSON.stringify(act));
       } catch (e) { /* storage blocked: the planner cannot see it */ }
     }
@@ -322,7 +329,9 @@
     let lastUnit = null;
     try { lastUnit = localStorage.getItem(KEY_UNIT); } catch (e) { /* storage blocked */ }
     [['unit', '#f-unit'], ['year', '#f-year'], ['show', '#f-show']].forEach(([k, sel]) => {
-      const v = params.get(k) || (k === 'unit' && !params.has('unit') ? lastUnit : null);
+      let v = params.get(k) || (k === 'unit' && !params.has('unit') ? lastUnit : null);
+      // The study planner names a Computer Science paper 9618/1; this page's lists call it P1.
+      if (k === 'unit' && v && /^96(18|26)\/\d$/.test(v)) v = 'P' + v.slice(-1);
       const box = $(sel);
       if (v && Array.from(box.options).some((o) => o.value === v)) {
         box.value = v;

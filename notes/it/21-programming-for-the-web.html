@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming for the web · Cambridge International AS & A Level IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/21-programming-for-the-web">
+<meta name="description" content="Revise Cambridge IT (9626) Topic 21: JavaScript in HTML pages, events, innerHTML, styles, data types, operators, loops, functions and timers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Programming for the web · Cambridge International AS & A Level IT notes">
+<meta property="og:description" content="Revise Cambridge IT (9626) Topic 21: JavaScript in HTML pages, events, innerHTML, styles, data types, operators, loops, functions and timers.">
+<meta property="og:url" content="https://ialprep.com/notes/it/21-programming-for-the-web">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-it.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Programming for the web</h1>
+<p class="IntroductionText">This topic is about using JavaScript to make web pages interactive. Topic 21 has one sub-topic, 21.1, which covers putting scripts into HTML pages, changing text, images and styles, showing and hiding elements, displaying output, reacting to events and using popups, and then the language itself: values, data types, operators, conditions, loops, functions and timing events. It is an A Level topic: Paper 3 asks you to describe and explain code, and Paper 4 gives you an HTML or JavaScript file to complete, test and save.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-21-1"><span class="spec-badge"><small>Spec</small>21.1</span>Programming for the web</h2>
+
+<div class="callout spec"><p>You must be able to use JavaScript to: add interactivity to a web page, with code inside the HTML and in external script files; change HTML content (text, numbers, calculations, string manipulation, images and their properties); change styles with <code>document.getElementById(id).style.property</code>; show and hide elements with <code>style.visibility</code> and <code>style.display</code>; display data with <code>innerHTML</code>, <code>document.write()</code>, <code>window.alert()</code> and <code>console.log()</code>; react to the events onload, onchange, onclick, onmouseover, onmouseout and onkeydown; and use <code>confirm()</code> and <code>prompt()</code>. You must know the structure and syntax of JavaScript: statements made of values, operators, expressions, keywords and comments; data types and type conversion; variables, arrays and objects; arithmetic, assignment, string, comparison, logical and ternary operators; if, else, else if and switch; for, for/in, while and do/while loops and break; functions run by an event, from code or self-invoked; and the timing methods <code>setTimeout()</code> and <code>setInterval()</code>.</p></div>
+
+<ul class="key-concepts">
+<li>JavaScript is written between <code>&lt;script&gt;</code> tags in the HTML page, or in an external <code>.js</code> file linked with <code>&lt;script src="file.js"&gt;&lt;/script&gt;</code>.</li>
+<li><code>document.getElementById("id")</code> finds an element. Then <code>.innerHTML</code> changes its content, <code>.value</code> reads or sets an input box, <code>.src</code> changes an image and <code>.style.property</code> changes its style.</li>
+<li>An <strong>event</strong> is an action or occurrence on the page, caused by the user or the browser (a click, a key press, the page finishing loading). An event attribute such as <code>onclick="calc()"</code> runs a function when it happens.</li>
+<li>Input box values are always strings: convert with <code>Number()</code> before adding, or <code>"2" + "3"</code> gives <code>"23"</code>.</li>
+<li><code>==</code> compares value only; <code>===</code> compares value and type. <code>5 == "5"</code> is true; <code>5 === "5"</code> is false.</li>
+<li>A <code>while</code> loop tests its condition at the start and may never run; a <code>do/while</code> loop tests at the end and always runs at least once.</li>
+<li><code>setTimeout(f, ms)</code> runs a function once after a delay; <code>setInterval(f, ms)</code> runs it again and again until <code>clearInterval()</code>.</li>
+</ul>
+
+<h3 class="sub-title">Adding JavaScript to a web page</h3>
+<p class="explanation"><strong>JavaScript</strong> is a scripting language that runs in the web browser. HTML gives a page its structure and CSS its style; JavaScript adds <strong>interactivity</strong>: it collects user input, reacts to what the user does, does calculations and changes the page without loading a new one.</p>
+
+<h4>Inserting JavaScript in HTML</h4>
+<p class="explanation">Code inside the page goes between <code>&lt;script&gt;</code> and <code>&lt;/script&gt;</code> tags. These can be in the <code>&lt;head&gt;</code> or the <code>&lt;body&gt;</code>. Putting them at the end of the body means the elements already exist when the code runs. Short code can also be written straight into an event attribute.</p>
+<pre class="code" data-lang="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h2 id="heading"&gt;Welcome&lt;/h2&gt;
+  &lt;button onclick="document.getElementById('heading').innerHTML = 'Hello!'"&gt;Click&lt;/button&gt;
+  &lt;script&gt;
+    // internal script: runs as the page loads
+    document.getElementById("heading").innerHTML = "Welcome to our shop";
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h4>Creating and using external scripts</h4>
+<p class="explanation">An <strong>external script</strong> is a plain text file with the extension <code>.js</code> that holds only JavaScript (no <code>&lt;script&gt;</code> tags inside it). The HTML page links to it with the <code>src</code> attribute:</p>
+<pre class="code" data-lang="html"><code>&lt;script src="Cupcake.js"&gt;&lt;/script&gt;</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Internal script (in the HTML)</th><th>External script (.js file)</th></tr></thead>
+<tbody>
+<tr><td>Everything is in one file, so it is simple for a small page.</td><td>HTML and JavaScript are kept apart, so both are easier to read and maintain.</td></tr>
+<tr><td>The code must be copied into every page that needs it.</td><td>One file can be used by many pages; a change is made once.</td></tr>
+<tr><td>Downloaded every time the page is.</td><td>The browser can cache the file, so later pages load faster.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>In practical tasks that supply a <code>.js</code> file, a mark is given for linking it with <code>&lt;script src="TH.js"&gt;&lt;/script&gt;</code> in the HTML. Check the file name and its case exactly: a wrong name gives no error message, the code just does not run.</p></div>
+
+<h3 class="sub-title">Displaying data</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Where the output goes</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>innerHTML</code></td><td>Into an HTML element, replacing what was inside it. The usual way to show results on the page. HTML tags in the string are obeyed.</td><td><code>document.getElementById("result").innerHTML = "Total: " + total;</code></td></tr>
+<tr><td><code>document.write()</code></td><td>Into the HTML output, at the point where the script runs, while the page loads. If it is called after the page has loaded (for example from a button), it replaces the whole page. Used mainly for testing.</td><td><code>document.write("&lt;p&gt;Hello&lt;/p&gt;");</code></td></tr>
+<tr><td><code>window.alert()</code></td><td>Into an alert box that pops up with an OK button. The user must close it to continue. <code>window.</code> can be left out.</td><td><code>window.alert("Please enter your name");</code></td></tr>
+<tr><td><code>console.log()</code></td><td>Into the browser console (in the developer tools), not on the page. Used for testing and debugging.</td><td><code>console.log(total);</code></td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>An input box has a <code>value</code>, not <code>innerHTML</code>. To read it use <code>document.getElementById("Fname").value</code>; to clear it use <code>document.getElementById("Fname").value = "";</code>. Mark schemes do not credit <code>innerHTML</code> for clearing an input.</p></div>
+
+<h3 class="sub-title">Changing HTML content</h3>
+<h4>Text and numbers, with calculations</h4>
+<p class="explanation">Read values from the page, calculate, and write the result back with <code>innerHTML</code>. Values read from inputs are strings, so convert them to numbers first.</p>
+<pre class="code" data-lang="js"><code>function calculate() {
+    let price = Number(document.getElementById("price").value);
+    let qty = Number(document.getElementById("qty").value);
+    let total = price * qty;
+    // round to 2 decimal places for money
+    document.getElementById("result").innerHTML = "Total cost: " + total.toFixed(2);
+}</code></pre>
+<p class="explanation">To round to one decimal place you can use <code>height.toFixed(1)</code> (which gives a string) or <code>Math.round(height * 10) / 10</code> (which gives a number).</p>
+
+<h4>String manipulation</h4>
+<p class="explanation">A <strong>string</strong> is a sequence of characters. It is created by putting the characters in quotes, single or double (<code>"IT"</code> or <code>'IT'</code>), or with the String object constructor (<code>new String("IT")</code>). Characters are numbered from 0.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>text1 + " " + text2</code> or <code>text1.concat(" ", text2)</code></td><td>Joins (concatenates) strings.</td><td><code>"Cambridge Examinations"</code></td></tr>
+<tr><td><code>text3.length</code></td><td>Number of characters.</td><td><code>22</code></td></tr>
+<tr><td><code>text3.slice(10, 22)</code></td><td>Extracts from start position up to (not including) end position.</td><td><code>"Examinations"</code></td></tr>
+<tr><td><code>text3.substring(10, 22)</code></td><td>Like slice, from start up to end.</td><td><code>"Examinations"</code></td></tr>
+<tr><td><code>text3.substr(10, 12)</code></td><td>Extracts a given length from a start position.</td><td><code>"Examinations"</code></td></tr>
+<tr><td><code>text3.toUpperCase()</code>, <code>toLowerCase()</code></td><td>Changes case.</td><td><code>"CAMBRIDGE EXAMINATIONS"</code></td></tr>
+<tr><td><code>text3.indexOf("E")</code></td><td>Position of the first match (&minus;1 if none).</td><td><code>10</code></td></tr>
+<tr><td><code>text3.replace("Cambridge", "IT")</code></td><td>Replaces the first match.</td><td><code>"IT Examinations"</code></td></tr>
+<tr><td><code>text3.charAt(0)</code></td><td>The character at a position.</td><td><code>"C"</code></td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe how text1 and text2 are concatenated into text3" (2 marks): use the <code>+</code> operator (or <code>concat()</code>), with a space in quotes between them, assigned to a declared variable, for example <code>let text3 = text1 + " " + text2;</code>. "Describe one method to extract Examinations" (2 marks): name <code>slice</code>, <code>substring</code> or <code>substr</code>, and describe the start position and the end position (or length).</p></div>
+
+<h4>Images and image properties</h4>
+<p class="explanation">Change an image by setting its <code>src</code> property to a new file name. Other properties, such as <code>width</code>, <code>height</code> and <code>alt</code>, can be changed the same way.</p>
+<pre class="code" data-lang="html"><code>&lt;img id="cake" src="vanilla.png" width="200" alt="Vanilla cupcake"&gt;
+&lt;button onclick="showCake('chocolate.png')"&gt;Chocolate&lt;/button&gt;
+&lt;script&gt;
+function showCake(file) {
+    document.getElementById("cake").src = file;
+    document.getElementById("cake").width = 300;
+    document.getElementById("cake").alt = "Cupcake";
+}
+&lt;/script&gt;</code></pre>
+
+<h3 class="sub-title">Changing styles, showing and hiding</h3>
+<p class="explanation">Any CSS property of an element can be changed with <code>document.getElementById(id).style.property = new style</code>. The new style is a string. CSS names with a hyphen are written in camel case: <code>background-color</code> becomes <code>backgroundColor</code>, <code>font-size</code> becomes <code>fontSize</code>.</p>
+<pre class="code" data-lang="js"><code>document.getElementById("warning").style.color = "red";
+document.getElementById("warning").style.backgroundColor = "yellow";
+document.getElementById("warning").style.fontSize = "24px";</code></pre>
+<p class="explanation">There are two ways to hide an element:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th><code>style.visibility</code></th><th><code>style.display</code></th></tr></thead>
+<tbody>
+<tr><td>To hide</td><td><code>document.getElementById("btn").style.visibility = "hidden";</code></td><td><code>document.getElementById("btn").style.display = "none";</code></td></tr>
+<tr><td>To show</td><td><code>... .style.visibility = "visible";</code></td><td><code>... .style.display = "block";</code> (or <code>"inline"</code>)</td></tr>
+<tr><td>Effect on layout</td><td>The element is invisible but still takes up its space; there is a gap.</td><td>The element is removed from the layout; the elements below move up.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Reacting to HTML events</h3>
+<p class="explanation">An <strong>HTML event</strong> is an action, occurrence or change on a web page, caused by the user (clicking, typing, moving the mouse) or by the browser (a page or image finishing loading). JavaScript reacts to an event by naming a function in the element's event attribute; when the event happens, control passes to that function.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Event</th><th>What starts it</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td><code>onload</code></td><td>The page (or an image) has completely finished loading. Put on <code>&lt;body&gt;</code> or <code>&lt;img&gt;</code>.</td><td>Set starting values; show a welcome message; start a timer.</td></tr>
+<tr><td><code>onchange</code></td><td>The value of an input, drop-down list or text area has been changed (and the user leaves it or picks a new option).</td><td>Clear the totals when a new day is chosen; check an entry.</td></tr>
+<tr><td><code>onclick</code></td><td>The user clicks (or taps) an element.</td><td>A button that calculates, submits or swaps an image.</td></tr>
+<tr><td><code>onmouseover</code></td><td>The mouse pointer moves onto an element.</td><td>Show extra text or highlight a menu item.</td></tr>
+<tr><td><code>onmouseout</code></td><td>The mouse pointer moves off an element.</td><td>Put the default text or style back.</td></tr>
+<tr><td><code>onkeydown</code></td><td>The user presses a key (while the element has focus).</td><td>Check each character typed; react to the Enter key.</td></tr>
+</tbody></table></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 170" role="img" aria-label="Event flow: the user clicks, the onclick event fires, the named function runs, getElementById finds the element, innerHTML changes and the browser shows the new text">
+<defs><marker id="arr-21-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="10" y="40" width="120" height="50"/>
+<text class="dg-text" x="70" y="70" text-anchor="middle">User clicks</text>
+<rect class="dg-fill" x="150" y="40" width="120" height="50"/>
+<text class="dg-text" x="210" y="70" text-anchor="middle">onclick fires</text>
+<rect class="dg-box" x="290" y="40" width="120" height="50"/>
+<text class="dg-text" x="350" y="70" text-anchor="middle">Function runs</text>
+<rect class="dg-box" x="430" y="40" width="120" height="50"/>
+<text class="dg-small" x="490" y="70" text-anchor="middle">getElementById</text>
+<rect class="dg-accent" x="570" y="40" width="140" height="50"/>
+<text class="dg-text" x="640" y="70" text-anchor="middle">Page updated</text>
+<line class="dg-line" x1="130" y1="65" x2="148" y2="65" marker-end="url(#arr-21-1-a)"/>
+<line class="dg-line" x1="270" y1="65" x2="288" y2="65" marker-end="url(#arr-21-1-a)"/>
+<line class="dg-line" x1="410" y1="65" x2="428" y2="65" marker-end="url(#arr-21-1-a)"/>
+<line class="dg-line" x1="550" y1="65" x2="568" y2="65" marker-end="url(#arr-21-1-a)"/>
+<text class="dg-small" x="70" y="115" text-anchor="middle">on a button</text>
+<text class="dg-small" x="210" y="115" text-anchor="middle">onclick="change()"</text>
+<text class="dg-small" x="350" y="115" text-anchor="middle">change() is called</text>
+<text class="dg-small" x="490" y="115" text-anchor="middle">finds the h2 by id</text>
+<text class="dg-small" x="640" y="115" text-anchor="middle">innerHTML = new text</text>
+<text class="dg-small" x="360" y="155" text-anchor="middle">The browser shows the new text at once, without loading a new page.</text>
+</svg>
+<figcaption>How a click changes the text of a heading.</figcaption></figure>
+<div class="callout ms"><p>"Describe how a click changes the text" (4 marks): <code>onclick</code> captures the click; control passes to the function; the id is passed or used to find the element; <code>innerHTML</code> changes the heading's text; the new text is displayed. "Describe what is meant by an HTML event" (2 marks): an action, occurrence or change on a web page; caused by the user or by the browser.</p></div>
+
+<p class="explanation">Try all six events here. Hover over the heading, change the quantity and press Tab, type in the price box, and use the buttons. Edit the code and run it again.</p>
+<div class="runner" data-lang="web" data-title="Events, innerHTML, styles and show/hide"><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt; #msg { padding: 8px; background: #eef3ff; } &lt;/style&gt;
+&lt;/head&gt;
+&lt;body onload="ready()"&gt;
+&lt;h3 id="title" onmouseover="hoverOn()" onmouseout="hoverOff()"&gt;Hover over me&lt;/h3&gt;
+Price: &lt;input id="price" value="2.50" onkeydown="typing()"&gt;
+Quantity: &lt;input id="qty" type="number" value="3" onchange="calc()"&gt;
+&lt;button onclick="calc()"&gt;Total&lt;/button&gt;
+&lt;button onclick="toggle()"&gt;Show / hide&lt;/button&gt;
+&lt;p id="msg"&gt;&lt;/p&gt;
+&lt;script&gt;
+function ready() { document.getElementById("msg").innerHTML = "Page loaded"; }
+function hoverOn() { document.getElementById("title").style.color = "red"; }
+function hoverOff() { document.getElementById("title").style.color = "black"; }
+function typing() { document.getElementById("msg").innerHTML = "Typing a price..."; }
+function calc() {
+  let total = Number(document.getElementById("price").value) *
+              Number(document.getElementById("qty").value);
+  document.getElementById("msg").innerHTML = "Total: " + total.toFixed(2);
+}
+function toggle() {
+  let m = document.getElementById("msg");
+  if (m.style.display == "none") { m.style.display = "block"; }
+  else { m.style.display = "none"; }
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+
+<h3 class="sub-title">User interaction with popups</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Popup</th><th>What the user sees</th><th>What it returns</th></tr></thead>
+<tbody>
+<tr><td><code>alert("message")</code></td><td>A message and an OK button.</td><td>Nothing. It only informs.</td></tr>
+<tr><td><code>confirm("message")</code></td><td>A message with OK and Cancel buttons.</td><td><code>true</code> if OK is clicked, <code>false</code> if Cancel.</td></tr>
+<tr><td><code>prompt("message", "default")</code></td><td>A message, a text box (with optional default text), OK and Cancel.</td><td>The text typed, as a string; <code>null</code> if Cancel.</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="js"><code>let name = prompt("Please enter your name", "Guest");
+if (name != null &amp;&amp; name != "") {
+    document.getElementById("greet").innerHTML = "Hello " + name;
+}
+if (confirm("Delete all bookings?")) {
+    BookingData = [];          // only runs if the user clicked OK
+} else {
+    alert("Nothing was deleted");
+}</code></pre>
+
+<h3 class="sub-title">The structure and syntax of JavaScript</h3>
+<p class="explanation">A JavaScript program is a list of <strong>statements</strong>, instructions that the browser carries out one after another. Each statement normally ends with a semicolon. JavaScript is <strong>case sensitive</strong>: <code>total</code> and <code>Total</code> are different variables, and <code>getElementByID</code> will not work. A statement is made of:</p>
+<ul>
+<li><strong>Values</strong>: either <strong>literals</strong>, fixed values written in the code (<code>15</code>, <code>2.5</code>, <code>"Cambridge"</code>, <code>true</code>), or <strong>variables</strong>, named stores whose values can change.</li>
+<li><strong>Operators</strong>: symbols that act on values. The values they act on are called <strong>operands</strong>: in <code>4 * x</code> the operands are <code>4</code> and <code>x</code>.</li>
+<li><strong>Expressions</strong>: a combination of values, variables and operators that is worked out to give a single value, for example <code>price * qty</code> or <code>"Hello " + name</code>.</li>
+<li><strong>Keywords</strong>: reserved words that tell the browser what action to take, such as <code>let</code>, <code>var</code>, <code>const</code>, <code>if</code>, <code>else</code>, <code>switch</code>, <code>for</code>, <code>while</code>, <code>do</code>, <code>break</code>, <code>function</code> and <code>return</code>. They cannot be used as variable names.</li>
+<li><strong>Comments</strong>: notes that are not executed (below).</li>
+</ul>
+<pre class="code" data-lang="js"><code>let total = price * qty + 5;   // keyword, variable, operators, literal, comment</code></pre>
+<p class="explanation">Variables are declared with <code>let</code> (a variable whose value can change, visible in its block), <code>const</code> (a constant that cannot be reassigned) or <code>var</code> (the older keyword). Names may contain letters, digits, <code>_</code> and <code>$</code> but cannot start with a digit. As well as keywords, avoid names of HTML and window objects, properties and event handlers (such as <code>window</code>, <code>document</code>, <code>alert</code>, <code>name</code>, <code>onclick</code>), and words reserved in other languages such as Java.</p>
+
+<h4>Comments</h4>
+<p class="explanation">Comments annotate and explain the code. They make it easier for others (and you later) to understand, maintain and debug it, and a line can be "commented out" to stop it running while testing.</p>
+<pre class="code" data-lang="js"><code>// A single-line comment: everything after // on this line is ignored
+let rate = 0.2;   // a comment can follow code
+
+/* A multi-line comment
+   can cover several lines.
+   Used to describe what a function does. */</code></pre>
+<div class="callout ms"><p>Practical tasks often say "add comments to your code": at least one comment that explains what a part of the code does earns a mark. "Explain why comments are used" (2 marks): to explain the code; to make it easier to understand and debug; to disable code while testing; using <code>//</code> and <code>/* */</code>.</p></div>
+
+<h3 class="sub-title">Data types, variables, arrays and objects</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Data type</th><th>What it holds</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Number</td><td>Any number, whole or decimal (there is one number type).</td><td><code>let age = 17;</code> <code>let price = 2.5;</code></td></tr>
+<tr><td>String</td><td>A sequence of characters in quotes.</td><td><code>let town = "Lagos";</code></td></tr>
+<tr><td>Boolean</td><td><code>true</code> or <code>false</code>.</td><td><code>let paid = false;</code></td></tr>
+<tr><td>Array</td><td>An ordered list of values in square brackets, indexed from 0.</td><td><code>let scores = [12, 7, 15];</code></td></tr>
+<tr><td>Object</td><td>Named properties, each with a value, in curly brackets.</td><td><code>let pupil = {first: "Ana", age: 17};</code></td></tr>
+</tbody></table></div>
+<p class="explanation">JavaScript is <strong>dynamically typed</strong>: a variable takes the type of the value it holds, and the <code>typeof</code> operator reports it (an array reports as <code>"object"</code>).</p>
+<pre class="code" data-lang="js"><code>// Arrays
+let days = ["Mon", "Tue", "Wed"];
+console.log(days[0]);          // Mon  (first item is index 0)
+console.log(days.length);      // 3
+days.push("Thu");              // adds an item to the end
+days[1] = "Tuesday";           // changes an item
+
+// Objects
+let pupil = {first: "Ana", age: 17};
+console.log(pupil.first);      // Ana   (dot notation)
+console.log(pupil["age"]);     // 17    (bracket notation)
+pupil.form = "12B";            // a new property is added by assigning a value to it
+
+// An array of objects, as used for bookings
+let BookingData = [];
+BookingData.push({Fname: "Khan", Gname: "Sara", Cname: "Private", day: "Monday"});</code></pre>
+
+<h4>Type conversions</h4>
+<p class="explanation"><strong>Type conversion</strong> changes a value from one data type to another. JavaScript sometimes does it automatically, which can surprise you, so convert explicitly.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Code</th><th>Result</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>Number("42")</code></td><td><code>42</code></td><td>String to number.</td></tr>
+<tr><td><code>parseInt("42.7")</code>, <code>parseFloat("42.7")</code></td><td><code>42</code>, <code>42.7</code></td><td>String to whole number, or to decimal number.</td></tr>
+<tr><td><code>Number("abc")</code></td><td><code>NaN</code></td><td>"Not a Number": the text cannot be converted.</td></tr>
+<tr><td><code>String(42)</code> or <code>(42).toString()</code></td><td><code>"42"</code></td><td>Number to string.</td></tr>
+<tr><td><code>"5" + 2</code></td><td><code>"52"</code></td><td>Automatic: <code>+</code> with a string joins, so 2 becomes <code>"2"</code>.</td></tr>
+<tr><td><code>"5" * 2</code></td><td><code>10</code></td><td>Automatic: <code>*</code> only works on numbers, so <code>"5"</code> becomes 5.</td></tr>
+<tr><td><code>Boolean(0)</code>, <code>Boolean("hi")</code></td><td><code>false</code>, <code>true</code></td><td>0 and the empty string are false; other values are true.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Operators</h3>
+<h4>Arithmetic and algebraic operators</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Use</th><th>Example (x = 7)</th></tr></thead>
+<tbody>
+<tr><td><code>+</code></td><td>Addition</td><td><code>x + 2</code> gives 9</td></tr>
+<tr><td><code>-</code></td><td>Subtraction</td><td><code>x - 2</code> gives 5</td></tr>
+<tr><td><code>*</code></td><td>Multiplication</td><td><code>x * 2</code> gives 14</td></tr>
+<tr><td><code>/</code></td><td>Division</td><td><code>x / 2</code> gives 3.5</td></tr>
+<tr><td><code>%</code></td><td>Modulus: the remainder after division</td><td><code>x % 2</code> gives 1</td></tr>
+<tr><td><code>**</code></td><td>Exponentiation: raises the first operand to the power of the second</td><td><code>x ** 2</code> gives 49</td></tr>
+<tr><td><code>++</code></td><td>Increment: adds 1 to a variable</td><td><code>x++</code> makes x 8</td></tr>
+<tr><td><code>--</code></td><td>Decrement: subtracts 1 from a variable</td><td><code>x--</code> makes x 6</td></tr>
+</tbody></table></div>
+<p class="explanation">Arithmetic is written like algebra, and <strong>operator precedence</strong> decides the order the operations are done: brackets first, then <code>**</code>, then <code>*</code>, <code>/</code> and <code>%</code>, then <code>+</code> and <code>-</code>; operators of equal precedence are done left to right. So <code>2 + 3 * 4</code> is 14 but <code>(2 + 3) * 4</code> is 20.</p>
+
+<h4>Assignment and string operators</h4>
+<p class="explanation">The <strong>assignment operator</strong> <code>=</code> gives a value to a variable. Compound assignment operators do a calculation and assign in one step.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Example</th><th>Same as</th></tr></thead>
+<tbody>
+<tr><td><code>=</code></td><td><code>x = 5</code></td><td>x becomes 5</td></tr>
+<tr><td><code>+=</code></td><td><code>x += 5</code></td><td><code>x = x + 5</code></td></tr>
+<tr><td><code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code></td><td><code>x *= 2</code></td><td><code>x = x * 2</code></td></tr>
+<tr><td><code>+</code> on strings</td><td><code>"Hi " + "Ana"</code></td><td><code>"Hi Ana"</code> (concatenation)</td></tr>
+<tr><td><code>+=</code> on strings</td><td><code>text += "&lt;br&gt;"</code></td><td>Adds to the end of the string</td></tr>
+</tbody></table></div>
+
+<h4>Comparison operators</h4>
+<p class="explanation">Comparison operators compare two values and return <code>true</code> or <code>false</code>. They are used in conditions (if, while, for) to decide what happens, and to test equality or inequality.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Meaning</th><th>Example (x = 5)</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>==</code></td><td>Equal to (value only; types are converted)</td><td><code>x == "5"</code></td><td>true</td></tr>
+<tr><td><code>===</code></td><td>Equal value and equal type</td><td><code>x === "5"</code></td><td>false</td></tr>
+<tr><td><code>!=</code></td><td>Not equal to (value)</td><td><code>x != 8</code></td><td>true</td></tr>
+<tr><td><code>!==</code></td><td>Not equal value or not equal type</td><td><code>x !== "5"</code></td><td>true</td></tr>
+<tr><td><code>&gt;</code></td><td>Greater than</td><td><code>x &gt; 8</code></td><td>false</td></tr>
+<tr><td><code>&lt;</code></td><td>Less than</td><td><code>x &lt; 8</code></td><td>true</td></tr>
+<tr><td><code>&gt;=</code></td><td>Greater than or equal to</td><td><code>x &gt;= 5</code></td><td>true</td></tr>
+<tr><td><code>&lt;=</code></td><td>Less than or equal to</td><td><code>x &lt;= 4</code></td><td>false</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain the differences between === and !==" (4 marks): <code>===</code> returns true only if the value and the type are both equal; <code>!==</code> returns true if the value or the type is different, and false only if both are equal.</p></div>
+<p class="explanation"><strong>Type operators</strong> compare or report types: <code>typeof x</code> gives the type as a string (<code>"number"</code>), and <code>x instanceof Array</code> tests whether an object is of a given kind.</p>
+
+<h4>Logical operators</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Name</th><th>True when</th><th>Example (age = 17)</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;&amp;</code></td><td>AND</td><td>both conditions are true</td><td><code>age &gt;= 16 &amp;&amp; age &lt; 19</code> is true</td></tr>
+<tr><td><code>||</code></td><td>OR</td><td>at least one condition is true</td><td><code>age &lt; 5 || age &gt; 65</code> is false</td></tr>
+<tr><td><code>!</code></td><td>NOT</td><td>the condition is false (it reverses it)</td><td><code>!(age &gt; 18)</code> is true</td></tr>
+</tbody></table></div>
+<p class="explanation">Logical operators join or reverse conditions in <code>if</code> statements and loops. They work on any data type: an empty string counts as false, so <code>if (Fname &amp;&amp; Gname)</code> is true only when both names have been entered. <code>!!value</code> (double NOT) converts a value to its Boolean. Precedence is NOT first, then AND, then OR.</p>
+
+<h4>The conditional (ternary) operator</h4>
+<p class="explanation">The <strong>ternary operator</strong> <code>condition ? valueIfTrue : valueIfFalse</code> chooses between two values in a single statement.</p>
+<pre class="code" data-lang="js"><code>let result = mark &gt;= 50 ? "Pass" : "Fail";
+
+// the same with if...else
+let result;
+if (mark &gt;= 50) {
+    result = "Pass";
+} else {
+    result = "Fail";
+}</code></pre>
+<div class="callout ms"><p>"Explain why the ternary operator could be used instead of if...else" (3 marks): it is a single statement; shorter to write; less complex and easier to follow; easier to debug; more efficient.</p></div>
+
+<h3 class="sub-title">Conditional statements</h3>
+<p class="explanation">Conditional statements carry out different actions depending on whether a condition is true or false.</p>
+<pre class="code" data-lang="js"><code>let num = Number(document.getElementById("entry").value);
+if (num &gt; 100) {
+    msg = "Too high";                 // runs if the condition is true
+} else if (num &lt; 1) {
+    msg = "Too low";                  // tested only if the first was false
+} else {
+    msg = "Accepted";                 // runs if every condition was false
+}
+document.getElementById("out").innerHTML = msg;</code></pre>
+<div class="callout ms"><p>"Explain how if...else statements test a number entered in a web form and output a message" (4 marks): the number is stored in a variable; a condition using comparison operators gives a Boolean result; if it is true one action is carried out; if it is false the else action is carried out; a message is output for each branch.</p></div>
+
+<h4>switch and break</h4>
+<p class="explanation">A <strong>switch</strong> statement tests one variable or expression against several possible values. Each value has a <code>case</code> block. When a case matches, its code runs; <code>break</code> then exits the switch. Without <code>break</code> the code carries on into the next case. <code>default</code> runs when no case matches.</p>
+<pre class="code" data-lang="js"><code>switch (day) {
+    case "Saturday":
+    case "Sunday":
+        price = 12;
+        break;
+    case "Wednesday":
+        price = 6;          // half-price day
+        break;
+    default:
+        price = 9;
+}</code></pre>
+<p class="explanation"><code>break</code> is also used to leave a loop early: the loop stops and the code after it runs.</p>
+<div class="callout ms"><p>"Describe the use of switch(name)" (4 marks): the variable holds the value to be tested; switch takes it and compares it with each case; each case has a block of code; break exits when a match is found; default runs when there is no match. "Explain why break is used" (2 marks): to exit a switch or a loop; the code after it is then executed.</p></div>
+
+<h3 class="sub-title">Loops</h3>
+<p class="explanation">A loop is an <strong>iterative method</strong>: it repeats a block of code over and over, for example working through the elements of an array one at a time and operating on each one.</p>
+
+<h4>for loop</h4>
+<pre class="code" data-lang="js"><code>for (statement1; statement2; statement3) {
+    // code block
+}
+// example: add up an array
+let total = 0;
+for (let i = 0; i &lt; scores.length; i++) {
+    total += scores[i];
+}</code></pre>
+<ul>
+<li><strong>Statement 1</strong> runs once, before the loop: it initialises the counter (<code>let i = 0</code>).</li>
+<li><strong>Statement 2</strong> is the condition, tested before each repetition: the loop runs while it is true (<code>i &lt; scores.length</code>).</li>
+<li><strong>Statement 3</strong> runs after each repetition: it increments or decrements the counter (<code>i++</code>).</li>
+</ul>
+<p class="explanation">All three statements are optional. If the condition is left out, the loop never ends unless a <code>break</code> stops it. A <code>for</code> loop is used when the number of repetitions is known.</p>
+
+<h4>for/in loop</h4>
+<p class="explanation">A <code>for/in</code> loop goes through the <strong>properties of an object</strong> (or the indexes of an array). The variable takes each property name in turn.</p>
+<pre class="code" data-lang="js"><code>let car = {make: "Toyota", colour: "blue", year: 2021};
+let text = "";
+for (let prop in car) {
+    text += prop + ": " + car[prop] + "&lt;br&gt;";
+}
+document.getElementById("details").innerHTML = text;</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>for loop</th><th>for/in loop</th></tr></thead>
+<tbody>
+<tr><td>Similarities</td><td colspan="2">Both repeat a block of code; both stop after a limited number of iterations.</td></tr>
+<tr><td>Controlled by</td><td>A counter, a condition and an increment that you write.</td><td>The properties of the object: one iteration per property.</td></tr>
+<tr><td>Best for</td><td>Indexing arrays in order, or a known number of repeats.</td><td>Going through the properties of an object (the order is not guaranteed).</td></tr>
+</tbody></table></div>
+
+<h4>while and do/while loops</h4>
+<pre class="code" data-lang="js"><code>// while: condition tested at the start
+let guess = prompt("Guess the number");
+while (guess != "7") {
+    guess = prompt("Wrong. Try again");
+}
+
+// do/while: condition tested at the end, so the block runs at least once
+let pin;
+do {
+    pin = prompt("Enter a 4-digit PIN");
+} while (pin.length != 4);</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>while</th><th>do/while</th></tr></thead>
+<tbody>
+<tr><td>Condition tested at the start, before the block.</td><td>Condition tested at the end, after the block.</td></tr>
+<tr><td>May never run, if the condition is false at the start.</td><td>Always runs at least once.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Use a <code>while</code> loop instead of a <code>for</code> loop when the number of iterations is not known in advance: it simply runs until a condition is met.</p></div>
+
+<p class="explanation">Run this to see data types, type conversion, comparisons and every kind of loop. Change values and run it again.</p>
+<div class="runner" data-lang="js" data-title="Types, operators and loops"><pre>let price = 4.5;                        // number
+let scores = [12, 7, 15];               // array
+let pupil = {first: "Ana", age: 17};    // object
+console.log(typeof price + ", " + typeof "Ana" + ", " + typeof true + ", " + typeof scores);
+console.log(("5" + 2) + " | " + ("5" * 2) + " | " + (Number("5") + 2));
+console.log((5 == "5") + " " + (5 === "5") + " " + (5 != "5") + " " + (5 !== "5"));
+
+let total = 0;                          // for loop over an array
+for (let i = 0; i &lt; scores.length; i++) {
+  total += scores[i];
+}
+console.log("Total " + total + ", mean " + (total / scores.length).toFixed(1));
+
+for (let key in pupil) {                // for/in loop over an object
+  console.log(key + ": " + pupil[key]);
+}
+
+let n = 1;                              // while loop
+while (n &lt; 50) { n = n * 3; }
+console.log("First power of 3 over 50: " + n);
+
+let runs = 0;                           // do/while runs once even though
+do { runs++; } while (runs &lt; 0);        // the condition is false
+console.log("do/while ran " + runs + " time");
+
+let grade = total &gt;= 30 ? "Pass" : "Fail";   // ternary
+switch (grade) {
+  case "Pass": console.log("Well done"); break;
+  default: console.log("Try again");
+}</pre></div>
+
+<h3 class="sub-title">Functions</h3>
+<p class="explanation">A <strong>function</strong> is a named block of code that performs a task. It is declared with the <code>function</code> keyword and only runs when it is called. Functions are used so code can be reused (written once, called many times), and to break a program into parts that are easier to understand and test. A function can take inputs (<strong>parameters</strong>) and send a value back with <code>return</code>.</p>
+<pre class="code" data-lang="js"><code>function area(width, height) {      // width and height are parameters
+    return width * height;           // sends the result back
+}
+let a = area(4, 3);                  // 4 and 3 are arguments; a is 12</code></pre>
+<p class="explanation">A function can be executed in three ways:</p>
+<ul>
+<li><strong>When an event occurs</strong>: the function is named in an event attribute, for example <code>&lt;button onclick="calculate()"&gt;</code>.</li>
+<li><strong>When invoked (called) from code</strong>: another statement calls it, for example <code>let a = area(4, 3);</code>, or a timer calls it.</li>
+<li><strong>Automatically (self-invoked)</strong>: the function is wrapped in brackets and followed by <code>()</code>, so it runs as soon as the browser reads it, without being called.</li>
+</ul>
+<pre class="code" data-lang="js"><code>(function () {
+    document.getElementById("year").innerHTML = "Exam year: 2026";
+})();</code></pre>
+
+<h3 class="sub-title">Timing events</h3>
+<p class="explanation">Timing events let code run after a delay, or repeatedly at a set interval. Both are methods of the <code>window</code> object and take two parameters: the function to run and the time in <strong>milliseconds</strong> (1000 ms = 1 second).</p>
+<pre class="code" data-lang="js"><code>// setTimeout: run once, after 3 seconds
+let t = setTimeout(showOffer, 3000);
+clearTimeout(t);                     // cancels it if it has not run yet
+
+// setInterval: run every 1 second until stopped
+let count = 10;
+let timer = setInterval(countDown, 1000);
+function countDown() {
+    document.getElementById("clock").innerHTML = count;
+    count--;
+    if (count &lt; 0) {
+        clearInterval(timer);        // stops the repeats
+    }
+}</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th><code>setTimeout()</code></th><th><code>setInterval()</code></th></tr></thead>
+<tbody>
+<tr><td>Similarities</td><td colspan="2">Both are window methods; both take a function and a time in milliseconds; both return an id that can be used to cancel them.</td></tr>
+<tr><td>Runs the function</td><td>Once, after the delay.</td><td>Repeatedly, every interval, until stopped.</td></tr>
+<tr><td>Stopped with</td><td><code>clearTimeout(id)</code> (before it runs)</td><td><code>clearInterval(id)</code></td></tr>
+<tr><td>Use</td><td>A message after a delay; a single pause.</td><td>A clock, a countdown, an image slideshow or animation.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Common errors</h3>
+<p class="explanation">A string must start and end with the same kind of quote. If the same quote appears inside the string, it ends the string early, the rest of the line is a syntax error, and the script stops.</p>
+<pre class="code" data-lang="js"><code>// Error: the second " ends the string early
+document.getElementById("demo").innerHTML = "We call it "the Lion City" here";
+
+// Correct: different quotes inside, or escape them with a backslash
+document.getElementById("demo").innerHTML = "We call it 'the Lion City' here";
+document.getElementById("demo").innerHTML = "We call it \"the Lion City\" here";</code></pre>
+<ul>
+<li>A mistyped id or wrong case (<code>getElementById("Total")</code> when the id is <code>total</code>) finds nothing, so the code fails.</li>
+<li>A function named in the HTML must match the function name in the script exactly.</li>
+<li>Forgetting <code>Number()</code> makes <code>+</code> join strings instead of adding.</li>
+<li>Using <code>=</code> (assignment) in a condition instead of <code>==</code> or <code>===</code> (comparison).</li>
+</ul>
+
+<h3 class="sub-title">Worked examples of practical tasks</h3>
+
+<div class="derive" data-title="Complete a function: total the sales">
+<div class="step"><p>Task: the page has five morning inputs with ids <code>am1</code> to <code>am5</code>, and five afternoon inputs <code>pm1</code> to <code>pm5</code>. A button <code>&lt;button onclick="totals()"&gt;Click to total the sales&lt;/button&gt;</code> must show the morning, afternoon and overall totals in elements <code>amTotal</code>, <code>pmTotal</code> and <code>allTotal</code>. Changing the day in the drop-down list must clear everything.</p></div>
+<div class="step"><p>Declare a variable for each total, then loop through the ids. The id is built by joining a string and the counter: <code>"am" + i</code>. Convert each value with <code>Number()</code>.</p>
+<pre class="code" data-lang="js"><code>function totals() {
+    let am = 0;
+    let pm = 0;
+    for (let i = 1; i &lt;= 5; i++) {
+        am += Number(document.getElementById("am" + i).value);
+        pm += Number(document.getElementById("pm" + i).value);
+    }
+    let total = am + pm;
+    document.getElementById("amTotal").innerHTML = am;
+    document.getElementById("pmTotal").innerHTML = pm;
+    document.getElementById("allTotal").innerHTML = total;
+}</code></pre></div>
+<div class="step"><p>For the day list, add <code>onchange="clearAll()"</code> to the <code>&lt;select&gt;</code> and write the function. Inputs are cleared with <code>value</code>; the results with <code>innerHTML</code>.</p>
+<pre class="code" data-lang="js"><code>function clearAll() {
+    for (let i = 1; i &lt;= 5; i++) {
+        document.getElementById("am" + i).value = "";
+        document.getElementById("pm" + i).value = "";
+    }
+    document.getElementById("amTotal").innerHTML = "";
+    document.getElementById("pmTotal").innerHTML = "";
+    document.getElementById("allTotal").innerHTML = "";
+}</code></pre></div>
+<div class="step"><p>Test: enter values, click the button and check the totals by hand; change the day and check everything is blank.</p><p class="why">Marks: onclick calls a matching function; variables for am, pm and total; the correct ids with numeric conversion; getElementById and innerHTML to display; onchange calls a function that clears entries and totals.</p></div>
+</div>
+
+<div class="derive" data-title="Validate a form before adding a record">
+<div class="step"><p>Task: <code>addData()</code> must read the given name, family name, company and day into <code>Gname</code>, <code>Fname</code>, <code>Cname</code> and <code>day</code> and push them to the array <code>BookingData</code>. If either name is empty, show an alert and add nothing. A blank company is stored as <code>Private</code>. After adding, clear the input boxes.</p></div>
+<div class="step"><p>Read each input into its own declared variable with <code>.value</code>.</p></div>
+<div class="step"><p>Test the names with logical operators. <code>Fname == "" || Gname == ""</code> is true if either is empty.</p></div>
+<div class="step"><p>Test the company in a separate if...else, then push an object and clear the boxes.</p>
+<pre class="code" data-lang="js"><code>function addData() {
+    let Gname = document.getElementById("Gname").value;
+    let Fname = document.getElementById("Fname").value;
+    let Cname;
+    let day = document.getElementById("day").value;
+    if (Fname == "" || Gname == "") {
+        alert("Please enter both a given name and a family name");
+    } else {
+        if (document.getElementById("Cname").value == "") {
+            Cname = "Private";
+        } else {
+            Cname = document.getElementById("Cname").value;
+        }
+        BookingData.push({Fname, Gname, Cname, day});   // short for {Fname: Fname, ...}
+        // clear the input boxes (value, not innerHTML)
+        document.getElementById("Fname").value = "";
+        document.getElementById("Gname").value = "";
+        document.getElementById("Cname").value = "";
+    }
+}</code></pre></div>
+<div class="step"><p>Test with normal data, with a blank company (Private should show), and with a missing name (the alert should show and the array should not change).</p><p class="why">The same test can be written <code>if (Fname &amp;&amp; Gname) { add } else { alert }</code>, because an empty string counts as false.</p></div>
+</div>
+
+<div class="derive" data-title="Change the page from an event: mouseover text">
+<div class="step"><p>Task: when the pointer moves over an image of a product, show its description in the paragraph <code>info</code>; when it moves off, show the default text again. Add comments.</p></div>
+<div class="step"><p>In the HTML, add both events to the image, naming two functions:</p>
+<pre class="code" data-lang="html"><code>&lt;img id="phone" src="phone.png" onmouseover="showPhone()" onmouseout="resetText()"&gt;
+&lt;p id="info"&gt;Move the pointer over a product.&lt;/p&gt;</code></pre></div>
+<div class="step"><p>In the script, each function finds the paragraph by its id and sets <code>innerHTML</code>.</p>
+<pre class="code" data-lang="js"><code>// Shows the description when the pointer is over the phone
+function showPhone() {
+    document.getElementById("info").innerHTML = "6.1 inch screen, 128 GB storage";
+}
+// Puts the default text back when the pointer leaves
+function resetText() {
+    document.getElementById("info").innerHTML = "Move the pointer over a product.";
+}</code></pre><p class="why">Check that the function names in the HTML and the script match exactly, and that the page loads with no errors in the console.</p></div>
+</div>
+
+<div class="derive" data-title="Start and stop an image animation with a timer">
+<div class="step"><p>Task: a Start button cycles three images every 100 ms in the image with id <code>ImageDisplay</code>, forever. A Stop button below it halts the animation.</p></div>
+<div class="step"><p>Store the file names in an array and keep the current index in a variable. <code>%</code> makes the index go back to 0 after the last image.</p>
+<pre class="code" data-lang="js"><code>let frames = ["frame1.png", "frame2.png", "frame3.png"];
+let current = 0;
+let timer;
+
+function Animate() {
+    current = (current + 1) % frames.length;     // 0, 1, 2, 0, 1, 2 ...
+    document.getElementById("ImageDisplay").src = frames[current];
+}
+function Start() {
+    timer = setInterval(Animate, 100);            // every 100 ms
+}
+function Stop() {
+    clearInterval(timer);
+}</code></pre></div>
+<div class="step"><p>Link the script and add the buttons in the HTML:</p>
+<pre class="code" data-lang="html"><code>&lt;script src="Animate.js"&gt;&lt;/script&gt;
+&lt;img id="ImageDisplay" src="frame1.png"&gt;
+&lt;button onclick="Start()"&gt;Start&lt;/button&gt;&lt;br&gt;
+&lt;button onclick="Stop()"&gt;Stop&lt;/button&gt;</code></pre></div>
+</div>
+
+<div class="derive" data-title="Explain how given code produces a list">
+<div class="step"><p>Question: explain how this code produces the list of papers on the page.</p>
+<pre class="code" data-lang="html"><code>1  &lt;p id="ALP3"&gt;&lt;/p&gt;
+2  &lt;script&gt;
+3  let qp = ["Paper 1", "Paper 2", "Paper 3", "Paper 4"];
+4  let paper = "";
+5  for (let x in qp) {
+6      paper += qp[x] + "&lt;br&gt;";
+7  }
+8  document.getElementById("ALP3").innerHTML = paper;
+9  &lt;/script&gt;</code></pre></div>
+<div class="step"><p>Line 1 creates an empty paragraph with id <code>ALP3</code>. Lines 2 and 9: the JavaScript is embedded in script tags. Line 3 creates the array <code>qp</code>. Line 4 initialises <code>paper</code> as an empty string.</p></div>
+<div class="step"><p>Line 5: a for/in loop goes through the array, with <code>x</code> taking each index (0 to 3). Line 6 concatenates each item and a line break <code>&lt;br&gt;</code> onto <code>paper</code>. The loop ends when there are no more items.</p></div>
+<div class="step"><p>Line 8 writes the finished string into the paragraph with <code>innerHTML</code>, so the four papers appear on separate lines.</p><p class="why">For "explain" questions on given code, refer to the line numbers and say what each part does and why.</p></div>
+</div>
+
+<div class="mcq"><p class="mcq-q">An input box with id <code>qty</code> holds 4. What does <code>document.getElementById("qty").value + 1</code> give?</p><div class="mcq-options"><button data-why="That needs Number() to convert the string first.">5</button><button data-correct>"41"</button><button data-why="The value is a string, but + with a string joins rather than failing.">NaN</button><button data-why="value gives what is in the box, not the element.">An error, because an input has no value</button></div><p class="mcq-why">Input values are strings, so + concatenates. Use <code>Number(...) + 1</code> to get 5.</p></div>
+<div class="mcq"><p class="mcq-q">Which line hides a button but leaves a gap where it was?</p><div class="mcq-options"><button data-why="display none removes the element from the layout, so there is no gap.">document.getElementById("b").style.display = "none";</button><button data-why="This empties the button's text but leaves the button visible.">document.getElementById("b").innerHTML = "";</button><button data-correct>document.getElementById("b").style.visibility = "hidden";</button><button data-why="This is not how styles are set; the property must be after .style.">document.getElementById("b").hidden = "visibility";</button></div><p class="mcq-why">visibility hidden keeps the element's space; display none removes it.</p></div>
+<div class="mcq"><p class="mcq-q">What is the value of <code>7 !== "7"</code>?</p><div class="mcq-options"><button data-correct>true</button><button data-why="The values match but the types differ (number and string), so !== is true.">false</button><button data-why="Comparison operators return a Boolean, not a number.">0</button><button data-why="It is a valid comparison.">undefined</button></div><p class="mcq-why">!== is true when the value or the type differs. Here the types differ.</p></div>
+<div class="mcq"><p class="mcq-q">Which event runs code when the user moves the pointer off an element?</p><div class="mcq-options"><button data-why="onmouseover runs when the pointer moves onto the element.">onmouseover</button><button data-why="onchange runs when an input's value is changed.">onchange</button><button data-why="onkeydown runs when a key is pressed.">onkeydown</button><button data-correct>onmouseout</button></div><p class="mcq-why">onmouseout is used to restore the default text or style after onmouseover.</p></div>
+<div class="mcq"><p class="mcq-q">A page must update a clock every second until a Stop button is pressed. Which is the best choice?</p><div class="mcq-options"><button data-why="setTimeout runs the function only once.">setTimeout() with clearTimeout()</button><button data-correct>setInterval() with clearInterval()</button><button data-why="A loop would freeze the page; it cannot wait one second between runs.">A while loop that runs forever</button><button data-why="A do/while loop also cannot wait between runs.">A do/while loop with break</button></div><p class="mcq-why">setInterval repeats the function every 1000 ms; clearInterval stops it.</p></div>
+</div>
+</main>
+</body>
+</html>

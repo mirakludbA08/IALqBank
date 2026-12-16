@@ -1,0 +1,232 @@
+<h2 class="section-title" id="sp-10-4"><span class="spec-badge"><small>Spec</small>10.4</span>File and data management</h2>
+
+<div class="callout spec"><p>You must be able to: describe different file types and what each is used for; explain why generic file formats are needed; describe proprietary and open-source file formats and why open-source formats are needed; explain how indexed sequential access and direct file access find records; describe hierarchical, network, object-oriented and relational database management systems, with the advantages and disadvantages of each; and describe the features of a management information system (MIS) and how organisations use one.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>generic file format</strong> (such as .txt, .csv, .rtf) can be opened by most software, so data can move between different packages and operating systems.</li>
+<li>A <strong>proprietary</strong> format belongs to a company and is best read by its own software; an <strong>open</strong> format has a published specification that anyone can use free of charge.</li>
+<li><strong>Indexed sequential access</strong>: an index points to the area where a record is stored; that area is then read record by record. <strong>Direct access</strong> calculates where a record is (with a hashing algorithm) and goes straight to it.</li>
+<li>Database models: <strong>hierarchical</strong> (tree, each child has one parent), <strong>network</strong> (records can have many parents), <strong>object-oriented</strong> (objects with attributes and methods), <strong>relational</strong> (linked tables).</li>
+<li>An <strong>MIS</strong> turns data from across an organisation into reports, charts and predictions that help managers make decisions.</li>
+</ul>
+
+<h3 class="sub-title">Different file types and their use</h3>
+<p class="explanation">The <strong>file type</strong> (format) is shown by the file extension. It tells software how the data in the file is organised.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Extension</th><th>What it is</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>.txt</td><td>Plain text: characters only, no formatting.</td><td>Notes, program code, moving text between packages.</td></tr>
+<tr><td>.csv</td><td>Comma separated values: a text file where each line is a record and the items (fields) are separated by commas.</td><td>Moving tables of data between spreadsheets and databases; importing data.</td></tr>
+<tr><td>.rtf</td><td>Rich text format: text with basic formatting (fonts, bold, sizes, tables).</td><td>Moving formatted documents between different word processors.</td></tr>
+<tr><td>.pdf</td><td>Portable document format: a fixed page layout that looks the same on every device.</td><td>Documents to read or print but not edit: forms, reports, exported database reports.</td></tr>
+<tr><td>.html / .css</td><td>Web page content and its style sheet.</td><td>Web pages viewed in a browser.</td></tr>
+<tr><td>.jpg, .png, .gif, .svg</td><td>Images: .jpg is compressed (lossy) for photos; .png is lossless with transparency; .gif allows simple animation; .svg is vector.</td><td>Photos, logos, web graphics.</td></tr>
+<tr><td>.mp3, .wav</td><td>Sound: .mp3 compressed, .wav uncompressed.</td><td>Music, sound effects.</td></tr>
+<tr><td>.mp4</td><td>Video with sound, compressed.</td><td>Videos for the web and devices.</td></tr>
+<tr><td>.zip</td><td>A compressed archive of one or more files.</td><td>Sending or storing many files in less space.</td></tr>
+<tr><td>Native formats (for example .docx, .odt, .xlsx, .ods)</td><td>A package's own format, keeping every feature it supports: formulas, styles, macros, charts.</td><td>Saving work you will keep editing in the same kind of software.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Why generic file formats are needed</h3>
+<p class="explanation">A <strong>generic file format</strong> is one that is recognised by most software packages and operating systems. Different packages store data in their own formats, and one package often cannot load another's file. If you save in a generic format, any package can open the data, so it can be moved between a word processor, a spreadsheet and a database, or between users with different software.</p>
+<ul>
+<li><strong>.txt</strong> for text from a word processor: any package can read it.</li>
+<li><strong>.csv</strong> for tables from a spreadsheet: a database can import it as a table.</li>
+<li><strong>.rtf</strong> for documents that need to keep simple formatting between word processors.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Saving as .csv or .txt: benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Smaller file, so less storage and quicker to send.</td><td>All formatting is lost (fonts, colours, number and currency formats, column widths).</td></tr>
+<tr><td>Shorter processing time to open and save.</td><td>No data types: numbers, dates and text are not told apart, so they must be set again on import.</td></tr>
+<tr><td>Can be opened by many applications, with no licence for a particular package.</td><td>Formulas are lost: only their results are saved.</td></tr>
+<tr><td>Easy to exchange between applications, computers and operating systems.</td><td>Only one sheet or table per file; no images, charts or binary data.</td></tr>
+<tr><td>Human readable, and can be edited in a text editor.</td><td>Commas or special characters inside data can break the columns; CSV has no single strict standard.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain what a csv file is" (1 mark): a text file in which data items are separated by commas. "Describe the changes when the csv is reopened in a spreadsheet": formulas are lost (only values remain), number and currency formatting is lost, and column widths are reset so data may be cut off.</p></div>
+<div class="callout ms"><p>"Justify the need for generic file formats" (8 marks): files saved in one package's format may not open in incompatible software; generic formats are compatible across packages and operating systems; then give examples with reasons (.txt for text, .csv for tables, .rtf for formatted text). A bullet list without explanation is capped at 6.</p></div>
+<div class="callout tip"><p>A shared file may not open because it was saved in a format the other person's software cannot read (fix: save in a generic format), it is infected by a virus (fix: virus check before sending), it is password protected (fix: share the password securely), or the user lacks access rights (fix: grant permissions).</p></div>
+
+<h3 class="sub-title">Proprietary and open-source file formats</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Proprietary file format</th><th>Open-source (open) file format</th></tr></thead>
+<tbody>
+<tr><td>Owner</td><td>Created and owned by a company.</td><td>Specification is published and often maintained by a standards body.</td></tr>
+<tr><td>How it is encoded</td><td>The encoding is secret, or licensed, so mainly the company's own software decodes it fully.</td><td>Anyone can read the specification and see how data is stored.</td></tr>
+<tr><td>Cost and rights</td><td>Other developers may have to pay a licence; it may be protected by copyright or patents.</td><td>Free to use, with no copyright or patent restrictions on the format.</td></tr>
+<tr><td>Who can use it</td><td>Users usually need the company's (often paid) software.</td><td>Can be used by both proprietary and open-source software.</td></tr>
+<tr><td>Examples</td><td>The native files of many graphics, audio and design packages (for example .psd, .wma).</td><td>.odt, .ods, .png, .html, .csv, .txt</td></tr>
+</tbody></table></div>
+<p class="explanation">Why open-source file formats are needed:</p>
+<ul>
+<li><strong>Affordability</strong>: not everyone can buy proprietary software. With an open format, free software can open the file.</li>
+<li><strong>Compatibility</strong>: data can be transferred between people and organisations who use different software, because there is a common standard.</li>
+<li><strong>Long-term access</strong>: archived files can still be opened in years to come, even if the company that made a proprietary format stops supporting it.</li>
+<li><strong>No lock-in</strong>: users are not forced to stay with one company's software to keep using their own files.</li>
+</ul>
+<div class="callout ms"><p>"Explain what an open-source file format is" (3 marks): its specification is published; anyone can use it, free of charge; it can be used by proprietary and open-source software; maintained by a standards body; give an example such as .csv.</p></div>
+
+<h3 class="sub-title">Indexed sequential access</h3>
+<p class="explanation">First, <strong>sequential access</strong>: records are read in the order they are stored, one by one from the start, until the wanted record is found. This is slow for one record in a large file.</p>
+<p class="explanation"><strong>Indexed sequential access</strong> is a mixture of sequential and direct access. The records are stored in order of a key field (for example surname) in fixed-length records. An <strong>index</strong> holds key values with <strong>pointers</strong> to the place on the disk where each section of records starts. To find a record:</p>
+<ol>
+<li>Search the index for the section that will contain the key (for example the section for surnames beginning with P).</li>
+<li>Follow the pointer straight to that section's location on disk, skipping every record before it.</li>
+<li>Read the records in that section sequentially, one by one, until the wanted record is found (or the section ends).</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-label="Index of letters with pointers to sections of a file stored in alphabetical order; the P pointer leads to the P section, which is read record by record until Patel">
+<defs><marker id="arr-10-4-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-text dg-bold" x="100" y="25" text-anchor="middle">Index</text>
+<rect class="dg-box" x="15" y="40" width="170" height="40"/>
+<text class="dg-text" x="100" y="65" text-anchor="middle">A to D: block 1</text>
+<rect class="dg-box" x="15" y="80" width="170" height="40"/>
+<text class="dg-text" x="100" y="105" text-anchor="middle">E to O: block 2</text>
+<rect class="dg-accent" x="15" y="120" width="170" height="40"/>
+<text class="dg-text" x="100" y="145" text-anchor="middle">P to S: block 3</text>
+<rect class="dg-box" x="15" y="160" width="170" height="40"/>
+<text class="dg-text" x="100" y="185" text-anchor="middle">T to Z: block 4</text>
+<text class="dg-text dg-bold" x="470" y="25" text-anchor="middle">File on disk, in surname order</text>
+<rect class="dg-box" x="260" y="40" width="420" height="40"/>
+<text class="dg-small" x="470" y="65" text-anchor="middle">Block 1: Adams, Brown, Cole, Diaz</text>
+<rect class="dg-box" x="260" y="80" width="420" height="40"/>
+<text class="dg-small" x="470" y="105" text-anchor="middle">Block 2: Evans, Garcia, Khan, Okoro</text>
+<rect class="dg-fill" x="260" y="120" width="420" height="40"/>
+<text class="dg-small" x="470" y="145" text-anchor="middle">Block 3: Park, Patel, Ross, Singh</text>
+<rect class="dg-box" x="260" y="160" width="420" height="40"/>
+<text class="dg-small" x="470" y="185" text-anchor="middle">Block 4: Tan, Wong, Young, Zhou</text>
+<line class="dg-line" x1="185" y1="140" x2="258" y2="140" marker-end="url(#arr-10-4-a)"/>
+<text class="dg-small" x="222" y="132" text-anchor="middle">pointer</text>
+<text class="dg-small" x="470" y="230" text-anchor="middle">1. Search index: P is in block 3.  2. Jump to block 3.</text>
+<text class="dg-small" x="470" y="255" text-anchor="middle">3. Read Park (no), Patel (found): blocks 1 and 2 are never read.</text>
+</svg>
+<figcaption>Indexed sequential access. The index narrows the search to one block; that block is searched sequentially.</figcaption></figure>
+<p class="explanation">A file can have several indexes, each built on a different key field and giving a different order. The records use fixed-length fields, so the position of each record within a block can be worked out.</p>
+<div class="callout ms"><p>"Explain indexed sequential access, using the example of finding Patel" (8 marks): records can be accessed sequentially or via the index; the index holds pointers to disk locations; this avoids searching the whole file, so retrieval is fast; the index narrows the search to a section, which is then searched sequentially; fields are of fixed length. Example: look up P in the index, skip the records for A to O, read the P records one by one until Patel is found.</p></div>
+
+<h3 class="sub-title">Direct file access</h3>
+<p class="explanation"><strong>Direct (random) access</strong> goes straight to a record without reading any other record and without an index search. The record's key (for example a booking number) is put through a <strong>hashing algorithm</strong>, a calculation that gives the address on disk where the record is stored. When the record is first saved, the same calculation decides where it goes, so it can be found again at once.</p>
+<ul>
+<li>Example algorithm: divide the key by the number of storage locations and use the remainder as the address (1257 MOD 100 = 57).</li>
+<li>If two keys give the same address (a <strong>collision</strong>), the record is put in the next free space or an overflow area.</li>
+<li>Uses: systems that need one record very quickly, such as airline and hotel booking systems, stock look-up at a till, or bank balance enquiries.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Access method</th><th>How a record is found</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Sequential</td><td>Read from the start, one by one, until found.</td><td>Processing every record in order, such as a monthly payroll run.</td></tr>
+<tr><td>Indexed sequential</td><td>Index points to a section; that section is read in order.</td><td>Files used both for batch processing in order and for looking up single records.</td></tr>
+<tr><td>Direct</td><td>Address calculated from the key; go straight there.</td><td>Fast look-up of single records in real-time systems.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Database management systems</h3>
+<p class="explanation">A <strong>database management system (DBMS)</strong> is the software that creates, stores, organises and retrieves the data in a database, and controls who can access it. DBMSs differ in the <strong>model</strong> they use to link records.</p>
+
+<h4>Hierarchical</h4>
+<p class="explanation">Records are arranged in a <strong>tree</strong>. Each record (a child) has exactly one parent; a parent can have many children, so all relationships are one-to-many. The structure is fixed by dependencies and gives defined levels of access: a user at one level can reach the records below it. To find a record you start at the root and follow the path down.</p>
+<p class="explanation">Example: a company's staff. The managing director's record is the root; under it are the directors; under each director are the department managers; under each manager, the staff. The managing director can see every record; a director sees only the records in their own departments.</p>
+
+<h4>Network</h4>
+<p class="explanation">Like a hierarchy, but a record can have <strong>more than one parent</strong> (owner). Records are linked by pointers in a graph, so many-to-many relationships can be shown. Example: a student record linked to several course records, and each course linked to several students.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Left: hierarchical tree where each child has one parent. Right: network where the record Student A has two parents, Course 1 and Course 2">
+<text class="dg-text dg-bold" x="180" y="22" text-anchor="middle">Hierarchical</text>
+<rect class="dg-fill" x="120" y="35" width="120" height="36"/>
+<text class="dg-text" x="180" y="58" text-anchor="middle">MD</text>
+<rect class="dg-box" x="30" y="115" width="130" height="36"/>
+<text class="dg-text" x="95" y="138" text-anchor="middle">Director 1</text>
+<rect class="dg-box" x="200" y="115" width="130" height="36"/>
+<text class="dg-text" x="265" y="138" text-anchor="middle">Director 2</text>
+<rect class="dg-box" x="10" y="195" width="80" height="36"/>
+<text class="dg-small" x="50" y="218" text-anchor="middle">Staff</text>
+<rect class="dg-box" x="100" y="195" width="80" height="36"/>
+<text class="dg-small" x="140" y="218" text-anchor="middle">Staff</text>
+<rect class="dg-box" x="225" y="195" width="80" height="36"/>
+<text class="dg-small" x="265" y="218" text-anchor="middle">Staff</text>
+<line class="dg-line" x1="180" y1="71" x2="95" y2="115"/>
+<line class="dg-line" x1="180" y1="71" x2="265" y2="115"/>
+<line class="dg-line" x1="95" y1="151" x2="50" y2="195"/>
+<line class="dg-line" x1="95" y1="151" x2="140" y2="195"/>
+<line class="dg-line" x1="265" y1="151" x2="265" y2="195"/>
+<line class="dg-dash" x1="360" y1="20" x2="360" y2="245"/>
+<text class="dg-text dg-bold" x="540" y="22" text-anchor="middle">Network</text>
+<rect class="dg-fill" x="400" y="60" width="120" height="36"/>
+<text class="dg-text" x="460" y="83" text-anchor="middle">Course 1</text>
+<rect class="dg-fill" x="560" y="60" width="120" height="36"/>
+<text class="dg-text" x="620" y="83" text-anchor="middle">Course 2</text>
+<rect class="dg-box" x="400" y="170" width="120" height="36"/>
+<text class="dg-text" x="460" y="193" text-anchor="middle">Student A</text>
+<rect class="dg-box" x="560" y="170" width="120" height="36"/>
+<text class="dg-text" x="620" y="193" text-anchor="middle">Student B</text>
+<line class="dg-line" x1="460" y1="96" x2="460" y2="170"/>
+<line class="dg-line" x1="620" y1="96" x2="460" y2="170"/>
+<line class="dg-line" x1="620" y1="96" x2="620" y2="170"/>
+<text class="dg-small" x="540" y="240" text-anchor="middle">Student A has two parents</text>
+</svg>
+<figcaption>In a hierarchy each record has one parent. In a network a record can belong to several owners.</figcaption></figure>
+
+<h4>Object-oriented</h4>
+<p class="explanation">Data is stored as <strong>objects</strong>, as in object-oriented programming. Each object holds its data (<strong>attributes</strong>) together with the <strong>methods</strong> (procedures) that act on it. Objects belong to <strong>classes</strong>, and a class can <strong>inherit</strong> attributes and methods from another. It handles complex data well: images, video, sound, maps, engineering drawings (CAD) and multimedia. Example: a <code>Vehicle</code> class with a <code>Car</code> subclass that inherits make and model and adds its own attributes.</p>
+
+<h4>Relational</h4>
+<p class="explanation">Data is stored in <strong>tables</strong> (relations) of rows (records) and columns (fields). Each table has a primary key, and tables are linked by foreign keys. Data can be normalised (10.2) and queried with a query language such as SQL. This is the most widely used model and the one you build in the practical exam.</p>
+
+<h4>Advantages and disadvantages</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>DBMS</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Hierarchical</td><td>Simple and fast to search down a known path; clear parent-child structure suits data that is naturally a tree; easy to set access levels; data integrity, because a child cannot exist without its parent.</td><td>Inflexible: limited to one-to-many relationships; hard to add new relationships or change the structure; a record needed under two parents must be duplicated; deleting a parent deletes its children.</td></tr>
+<tr><td>Network</td><td>Supports many-to-many relationships; less duplication than hierarchical; fast access by following pointers.</td><td>Complex to design and maintain; changing the structure means changing many pointers; needs programmers who know the structure.</td></tr>
+<tr><td>Object-oriented</td><td>Stores complex data types (multimedia, CAD) and their behaviour together; inheritance means less repeated code; fits well with object-oriented programs.</td><td>More complex to learn and design; less standard querying than SQL; fewer people with the skills; can be slower for simple tabular data.</td></tr>
+<tr><td>Relational</td><td>Flexible: any relationship can be made through keys; normalisation removes redundancy; powerful queries; easy to add tables and fields; widely supported and understood.</td><td>Needs careful design and normalisation; joining many tables can be slow on very large data; complex data such as multimedia is not handled as naturally.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain what a hierarchical DBMS is" (3 to 4 marks): a tree-like structure; records linked in parent-child relationships; each child has only one parent; one-to-many relationships only; defined access levels; inflexible and limited to one type of relationship.</p></div>
+
+<h3 class="sub-title">Management information systems (MIS)</h3>
+<h4>Features of an MIS</h4>
+<p class="explanation">A <strong>management information system</strong> is a computer-based system that collects data from all parts of an organisation and turns it into information that managers use to plan, control and make decisions.</p>
+<ul>
+<li>It is a computer-based tool for managers to organise, evaluate and manage their departments.</li>
+<li>It gives <strong>past, present and predictive</strong> information (what happened, what is happening, what is likely to happen).</li>
+<li>It includes <strong>data resources</strong>: databases that hold the organisation's data.</li>
+<li>It includes <strong>hardware</strong> (servers, computers, networks) and <strong>software</strong>, including decision-making (decision support) software.</li>
+<li>It includes <strong>people</strong> and <strong>project management</strong> applications.</li>
+<li>It produces <strong>reports</strong> at regular intervals, and <strong>graphs and charts</strong>, for different levels of management.</li>
+<li>It often includes specialised parts: a <strong>decision support system</strong>, an <strong>executive information system</strong> for senior managers, and <strong>marketing</strong>, <strong>accounting</strong> and <strong>human resources</strong> information systems.</li>
+</ul>
+<p class="explanation">The <strong>MIS manager</strong> analyses the organisation's information problems, designs and maintains the MIS applications, and trains staff to use them.</p>
+
+<h4>How organisations use an MIS</h4>
+<ul>
+<li><strong>Decision making</strong>: managers base decisions on accurate, up-to-date information rather than guesses.</li>
+<li><strong>Gathering and analysing data</strong> on personnel, sales, stock and production, coordinated from different departments.</li>
+<li><strong>Database queries</strong> to answer specific questions, such as which branch sold the most last month.</li>
+<li><strong>Regular reports</strong> to managers (daily, weekly, monthly), with charts of sales, revenue and production.</li>
+<li><strong>Comparing reports</strong> with previous ones to <strong>spot trends</strong> and <strong>make predictions</strong>, for example forecasting demand.</li>
+<li><strong>Evaluating performance</strong> of teams, staff and branches against targets.</li>
+<li><strong>Project management</strong>: planning resources and tracking progress.</li>
+</ul>
+<div class="callout example"><p>A bank: the MIS gathers data from every branch. Managers receive weekly reports on new accounts and loans, compare them with last year's to spot a fall in mortgage applications, evaluate each branch's performance, and use predictive information to decide where to open or close branches.</p></div>
+<div class="callout ms"><p>"Describe how a company can use MIS software" (6 marks) wants uses, not components: decision making, coordinating data, past/present/predictive information, queries, reports, trends and charts. If a question says "other than producing reports" or "not what an MIS consists of", answers on those points score nothing.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Why would you save a spreadsheet as .csv before importing it into a database?</p><div class="mcq-options"><button data-why="CSV loses formatting; it does not keep it.">It keeps the cell formatting</button><button data-correct>It is a generic format the database software can read</button><button data-why="CSV saves the results of formulas, not the formulas.">It keeps the formulas</button><button data-why="A CSV has no data types; they are set on import.">It stores the data type of each field</button></div><p class="mcq-why">CSV is a plain text, generic format that almost every package can import as a table.</p></div>
+<div class="mcq"><p class="mcq-q">In indexed sequential access, what happens after the index is searched?</p><div class="mcq-options"><button data-why="That is plain sequential access; the index avoids it.">The whole file is read from the start</button><button data-why="That describes hashing in direct access.">The key is put through a hashing algorithm</button><button data-correct>The pointer leads to a section, which is read record by record</button><button data-why="The index narrows the search but the section is still read in order.">The record is read directly with no further search</button></div><p class="mcq-why">The index narrows the search to one section; that section is then searched sequentially.</p></div>
+<div class="mcq"><p class="mcq-q">Which feature is typical of a hierarchical database?</p><div class="mcq-options"><button data-correct>Each child record has exactly one parent</button><button data-why="That is the network model.">A record can have several parents</button><button data-why="That is the object-oriented model.">Data is stored with its methods</button><button data-why="That is the relational model.">Tables are linked by foreign keys</button></div><p class="mcq-why">The tree structure only allows one-to-many relationships, which makes it inflexible.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a reason open-source file formats are needed?</p><div class="mcq-options"><button data-why="Open formats often make files no smaller.">They always give smaller files</button><button data-why="Secret encoding is a feature of proprietary formats.">Their encoding is kept secret</button><button data-correct>Files can be opened without buying a particular company's software</button><button data-why="Open formats are free to use; licences belong to proprietary formats.">Users pay a licence that funds development</button></div><p class="mcq-why">Affordability, compatibility between different software and long-term access to archives are the credited reasons.</p></div>
+<div class="mcq"><p class="mcq-q">A sales manager uses the MIS to compare this quarter's sales report with last year's. What is this use?</p><div class="mcq-options"><button data-why="Data entry is collecting data, not analysing it.">Data entry</button><button data-correct>Spotting trends to support decision making</button><button data-why="Hashing is a file access method.">Hashing records</button><button data-why="Normalisation is a database design process.">Normalising data</button></div><p class="mcq-why">Comparing reports over time shows trends, which help managers make predictions and decisions.</p></div>
+
+<!-- coverage: "different file types and their use" -> Different file types and their use (h3) table -->
+<!-- coverage: "why generic file formats are needed" -> Why generic file formats are needed (h3), csv/txt benefits and drawbacks table, ms callouts, tip on files that will not open -->
+<!-- coverage: "proprietary and open-source file formats" -> Proprietary and open-source file formats (h3) table -->
+<!-- coverage: "why open-source file formats are needed" -> Proprietary and open-source file formats (h3) list and ms callout -->
+<!-- coverage: "using indexed sequential access" -> Indexed sequential access (h3), steps, SVG diagram, ms callout (Patel example) -->
+<!-- coverage: "using direct file access" -> Direct file access (h3), hashing, comparison table -->
+<!-- coverage: "database management systems: hierarchical" -> Hierarchical (h4), diagram -->
+<!-- coverage: "database management systems: network" -> Network (h4), diagram -->
+<!-- coverage: "database management systems: object-oriented" -> Object-oriented (h4) -->
+<!-- coverage: "database management systems: relational" -> Relational (h4) -->
+<!-- coverage: "the features of a management information system (MIS)" -> Features of an MIS (h4) -->
+<!-- coverage: "how an MIS can be used by organisations" -> How organisations use an MIS (h4), bank example, ms callout -->
+<!-- coverage: "advantages and disadvantages of the different types of DBMS" -> Advantages and disadvantages (h4) table -->
+<!-- coverage: (digest, earlier syllabus) storage media comparisons (Blu-ray, tape, SSD) left out: not in the 10.4 syllabus text -->

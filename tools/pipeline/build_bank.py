@@ -70,7 +70,7 @@ def rebuild_pages(paper):
 def main():
     subject = sys.argv[1]
     pp.TRIM_ANSWER_SPACE = subject == "maths"
-    pp.CAIE = subject == "cs"
+    pp.CAIE = subject in ("cs", "it")
     tax = load_taxonomy(subject)
     globals()["subject"] = subject
     raw_root = os.path.join(BANK, subject, "_raw")

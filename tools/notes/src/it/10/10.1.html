@@ -1,122 +1,742 @@
-<h2 class="section-title" id="sp-10-1"><span class="spec-badge"><small>Spec</small>10.1</span>Principles of design</h2>
+<h2 class="section-title" id="sp-10-1"><span class="spec-badge"><small>Spec</small>10.1</span>Creating a database</h2>
 
-<div class="callout spec"><ul>
-<li>Know the four planning tools: wireframes, mock-ups, a web-design style guide and prototyping.</li>
-<li>Use web typography: web-safe fonts and embedding web fonts.</li>
-<li>Use design principles for page layout: visual hierarchy, flow, colour theory, balance and contrast.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: give each field a suitable data type (text, alphanumeric, integer, decimal, date, time, Boolean) and field size; describe one-to-one, one-to-many and many-to-many relationships; explain primary, compound, foreign and composite keys and referential integrity; compare flat files with relational databases; create relationships; create and interpret conceptual, logical and physical entity relationship diagrams; create a relational database and set its keys; validate and verify data entry and test the validation; choose and build the right kind of query (simple, complex, static and dynamic parameter, nested, summary and cross-tab, find-duplicates, make-table, append, delete and update) using text, number, date, time, wildcard and Boolean criteria; calculate with calculated fields and calculated controls; sort data on one or more fields; design data entry forms (with radio buttons, drop-down menus, form controls and linked subforms), grouped reports with calculated controls, and a switchboard menu; and import (csv, txt) and export (table, query, report, csv, txt, rtf) data.</p></div>
 
 <ul class="key-concepts">
-<li>A <b>wireframe</b> shows layout only. A <b>mock-up</b> shows the real look. A <b>style guide</b> sets the rules. A <b>prototype</b> is a working model.</li>
-<li>A <b>web-safe font</b> is installed on almost every device, so the page looks the same and loads fast.</li>
-<li>A <b>web font</b> is loaded from a file or a service, using <code>@font-face</code> or a <code>&lt;link&gt;</code>.</li>
-<li>Visual hierarchy tells the user what to read first. Flow guides the eye through the page.</li>
-<li>Good contrast makes text readable. Balance stops the page looking lopsided.</li>
+<li>A <strong>relational database</strong> stores data in several linked tables, each about one thing. A <strong>primary key</strong> in one table appears as a <strong>foreign key</strong> in another to make the link.</li>
+<li>Only one-to-one and one-to-many relationships can be built. A many-to-many relationship is made with a <strong>link table</strong> and two one-to-many relationships.</li>
+<li><strong>Referential integrity</strong> means every foreign key value must match an existing primary key value, so there are no orphan records.</li>
+<li>A <strong>static</strong> parameter is typed into the query design and never changes; a <strong>dynamic</strong> parameter makes the query ask the user for the value each time it runs.</li>
+<li>A <strong>calculated field</strong> is worked out in a query (it can be searched and sorted); a <strong>calculated control</strong> is a box on a form or report that shows a result such as <code>=Sum([Fee])</code>.</li>
+<li>Validation checks that data is reasonable; verification checks that it was copied correctly. Neither proves the data is true.</li>
 </ul>
 
-<h3 class="sub-title">Designing web pages: the four tools</h3>
-<p class="explanation">Designers plan a page before they code it. Each tool adds more detail than the one before.</p>
-<div class="table-wrap"><table><thead><tr><th>Tool</th><th>What it is</th><th>What it shows</th><th>What it does not show</th></tr></thead><tbody>
-<tr><td><b>Wireframe</b></td><td>A simple, usually black-and-white, outline of a page.</td><td>Layout, where blocks go, their proportions and widths, often file names and links between pages.</td><td>Colours, real fonts, images, exact look.</td></tr>
-<tr><td><b>Mock-up</b></td><td>A static, full-colour picture of the finished page.</td><td>Exact appearance: colours, fonts, images, spacing. Used to get client approval.</td><td>It does not work. Nothing can be clicked.</td></tr>
-<tr><td><b>Web-design style guide</b></td><td>A document of rules for the whole site.</td><td>Colour codes, fonts and sizes, logo use, image style, spacing, button and link styles. Keeps every page consistent.</td><td>Where items are placed on a page.</td></tr>
-<tr><td><b>Prototype</b></td><td>An early working version of the site, or part of it.</td><td>How it behaves: links, menus and forms can be tried. Used to test with users and fix problems early.</td><td>It may be incomplete or have no real data behind it.</td></tr>
+<h3 class="sub-title">Data types and field sizes</h3>
+<p class="explanation">Every field (column) in a table has a <strong>data type</strong>, which decides what can be stored in it and what can be done with it. It also has a <strong>field size</strong> (field length): the most characters a text field can hold, or the kind of number a numeric field holds. Choosing the smallest suitable size saves storage and acts as a simple check on input.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Data type</th><th>What it holds</th><th>Example fields</th><th>Field size to set</th></tr></thead>
+<tbody>
+<tr><td>Text</td><td>Letters (and spaces) only, such as words and names.</td><td><code>Forename</code>, <code>Town</code>, <code>Metal</code></td><td>The length of the longest value, for example 12 for a surname field if the longest surname has 12 letters.</td></tr>
+<tr><td>Alphanumeric</td><td>Any characters: letters, digits, spaces and symbols. Used for codes and for "numbers" that are never calculated.</td><td><code>Reg_No</code> (<code>AB12CDE</code>), <code>Telephone</code> (<code>+254 20 555 0101</code>), <code>Product_Code</code></td><td>The exact length of a fixed code (7 for a car registration) or the longest value.</td></tr>
+<tr><td>Numeric: integer</td><td>Whole numbers only, positive or negative. Can be used in calculations.</td><td><code>Quantity</code>, <code>Stock_Held</code>, <code>Doors</code></td><td>Integer (or long integer for very large whole numbers). No decimal places.</td></tr>
+<tr><td>Numeric: decimal (real)</td><td>Numbers with a fractional part.</td><td><code>Weight_kg</code> (2.75), <code>Factor</code> (0.125), <code>Speed_GHz</code></td><td>Decimal, with the number of decimal places set (for example 1 or 2).</td></tr>
+<tr><td>Date</td><td>A calendar date, stored so it can be sorted and compared.</td><td><code>Order_Date</code>, <code>Date_of_Birth</code></td><td>A format such as <code>dd/mm/yyyy</code>.</td></tr>
+<tr><td>Time</td><td>A time of day.</td><td><code>Start_Time</code>, <code>Order_Time</code></td><td>A format such as <code>hh:mm</code> (24-hour).</td></tr>
+<tr><td>Boolean</td><td>Only two values: Yes/No or True/False. Shown as a check box.</td><td><code>Paid</code>, <code>Monthly_Terms</code>, <code>VisionSystem</code></td><td>Yes/No format; needs only 1 byte (or 1 bit).</td></tr>
 </tbody></table></div>
+<div class="callout ms"><p>"Choose a data type for a telephone number and give a reason": alphanumeric (text), because a number type would lose the leading 0, the field may hold spaces or a + sign, and no calculations are done on it. For "number of children": integer, because there are no fractions of a child and it may be calculated with. For "employed or not employed": Boolean, because there are only two states and text would use more storage.</p></div>
+<div class="callout warn"><p>Do not give a code like <code>00417</code> or a phone number a numeric type: leading zeros disappear. Ask "will I ever do arithmetic on it?" If not, it is alphanumeric. Currency and percentage types are covered with the data dictionary in 10.3; in practical tasks money fields are often set to currency with 2 decimal places.</p></div>
 
-<figure class="diagram"><svg viewBox="0 0 720 300" role="img" aria-label="A simple wireframe: header with logo and menu, a main content block, a side block and a footer">
-<rect class="dg-box" x="150" y="10" width="420" height="280"/>
-<rect class="dg-fill" x="165" y="22" width="390" height="46"/>
-<text class="dg-text" x="215" y="50" text-anchor="middle">Logo</text>
-<text class="dg-text" x="440" y="50" text-anchor="middle">Menu: Home | Shop | Contact</text>
-<rect class="dg-box" x="165" y="80" width="270" height="140"/>
-<text class="dg-text" x="300" y="155" text-anchor="middle">Main content (text, image)</text>
-<rect class="dg-box" x="447" y="80" width="108" height="140"/>
-<text class="dg-small" x="501" y="155" text-anchor="middle">Side block</text>
-<rect class="dg-fill" x="165" y="232" width="390" height="46"/>
-<text class="dg-text" x="360" y="260" text-anchor="middle">Footer: contact, copyright</text>
-</svg><figcaption>A wireframe shows blocks and their positions only. No colour, no final text.</figcaption></figure>
+<h3 class="sub-title">Flat files and relational databases</h3>
+<p class="explanation">A <strong>flat file</strong> database holds all the data in one table. Each record holds everything about one item, so details that apply to many records (a customer's address on every order) are typed again and again. This repetition is <strong>data redundancy</strong>.</p>
+<p class="explanation">A <strong>relational database</strong> holds data in several tables, each about one area (customers, orders, stock). The tables are linked by key fields, so each fact is stored once, and queries and reports can use data from several tables together.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Flat file</th><th>Relational database</th></tr></thead>
+<tbody>
+<tr><td>Structure</td><td>One table</td><td>Several linked tables</td></tr>
+<tr><td>Redundant data</td><td>Lots: data repeated in many records</td><td>Little: each fact stored once</td></tr>
+<tr><td>Storage</td><td>Larger file for the same data</td><td>Smaller file, less storage</td></tr>
+<tr><td>Updating</td><td>A change (a new address) must be made in every record, so some copies are missed and data becomes inconsistent</td><td>Change it once; every related record sees the new value</td></tr>
+<tr><td>Errors</td><td>More typing, so more data entry errors</td><td>Less data entry, so fewer errors; referential integrity stops invalid links</td></tr>
+<tr><td>Searching and reports</td><td>Simple searches are easy; complex ones across areas are hard</td><td>Faster searching; complex queries and reports can combine tables</td></tr>
+<tr><td>Security</td><td>All or nothing</td><td>Access can be given to some tables and not others</td></tr>
+<tr><td>Setting up</td><td>Quick and easy; little skill needed</td><td>Needs planning (keys, relationships, normalisation) and more skill</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>When each is more appropriate.</strong> A flat file suits a small amount of data about one kind of thing that one person uses, such as a club's list of members or a personal book list with no repeated details. A relational database suits larger amounts of data about several related things, used by many people, where the same details would otherwise be repeated: a shop's customers, orders and stock, or a school's students, classes and teachers.</p>
+<div class="callout ms"><p>"Justify using a relational database" (4 marks) or "describe the benefits of a relational database over a flat file" (6 marks): complex queries and reports across tables; quicker searching; reduced (no) redundant data; smaller file size and less storage; easier to modify, because related data is updated in one place; fewer errors and less data entry; integrity constraints; better security. "Describe what is meant by a relational database" (5 marks): several tables, each about one area; linked by primary and foreign (or compound) keys; with one-to-one or one-to-many relationships; queries and reports can use more than one table.</p></div>
 
-<div class="callout ms"><p>For "assess how useful the wireframe, mock-up and style guide were" the marks are for: the wireframe shows layout, proportions, file names and widths; the mock-up shows exact appearance, colours and spacing and helps testing; the style guide gives specifications but not placement; none is enough alone. A top-level answer judges all three and uses evidence from the scenario.</p></div>
+<h3 class="sub-title">Key fields</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Key</th><th>What it is</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Primary key</td><td>A field whose value is unique for every record, so it identifies one record. It cannot be blank. There is one primary key per table. It is used to link tables and makes searching quicker, because the table is indexed on it.</td><td><code>Cust_No</code> in Customer; <code>Product_Code</code> in Stock</td></tr>
+<tr><td>Foreign key</td><td>A field in one table that holds values of the primary key of another table. It links the two tables to form a relationship and is used to enforce referential integrity. A table can have several foreign keys, and a foreign key value can appear many times.</td><td><code>Cust_No</code> and <code>Product_Code</code> in the Orders table</td></tr>
+<tr><td>Composite key</td><td>A primary key made from the contents of two or more fields, because no single field is unique on its own.</td><td><code>Room</code> + <code>Date</code> + <code>Period</code> in a room bookings table</td></tr>
+<tr><td>Compound key</td><td>A primary key made by combining more than one foreign key. It is usually found in a link table.</td><td><code>Student_ID</code> + <code>Trip_ID</code> in a Student_Trip link table</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Mark scheme wording to learn. Composite key: "a primary key that uses the contents of two or more fields to create a unique value". Compound key: "a primary key that combines more than one foreign key to create a unique value". Foreign key: "a primary key from another table used in this table to link the tables". Primary key features (3 marks): unique values; cannot be blank; one per table; uniquely identifies each record; links tables; makes searches quicker.</p></div>
+<div class="callout tip"><p>Every compound key is also a kind of composite key (it uses two or more fields), but a composite key is a compound key only if each of its fields is a foreign key. In the examples above, <code>Room</code>, <code>Date</code> and <code>Period</code> are not keys of other tables, so that is composite, not compound.</p></div>
+<p class="explanation">When no field (or sensible group of fields) is unique, add a new field such as <code>Order_ID</code> with an <strong>autonumber</strong> data type: the software gives each new record the next number, so it is always unique. Practical mark schemes often credit an added ID primary key in an orders table, but in other tasks they say "no ID fields" where a natural key such as <code>Reg_No</code> already exists. Read the task.</p>
 
-<div class="derive" data-title="Which tool answers which question?"><div class="step"><p>A client asks: "Will the logo be on the left or right?"</p></div><div class="step"><p>Wireframe (layout). A mock-up also shows it.</p></div><div class="step"><p>The client asks: "What exact colour is the button?"</p><p>Mock-up shows it. The style guide records the colour code (for example <code>#1A73E8</code>).</p></div><div class="step"><p>The client asks: "Does the menu work on a phone?"</p><p>Prototype. Only a working version can be tried.</p><p class="why">Match the question to what each tool contains: layout, look, rules, behaviour.</p></div></div>
-
-<h3 class="sub-title">Web typography</h3>
-<p class="explanation">A <b>font</b> must exist on the user's device, or be sent to it. If the chosen font is missing, the browser swaps in a different one and the page looks different.</p>
-<p class="explanation"><b>Web-safe fonts</b> are fonts installed on almost all computers and phones, such as Arial, Verdana, Times New Roman, Georgia and Courier New. Developers use them because:</p>
+<h3 class="sub-title">The three relationships</h3>
+<p class="explanation">A <strong>relationship</strong> is a link between two tables, made by matching a primary key in one table with a foreign key in the other.</p>
 <ul>
-<li>the page loads faster, as nothing extra has to be downloaded;</li>
-<li>the text looks the same on different browsers and devices;</li>
-<li>the content is always visible, with no missing characters.</li>
+<li><strong>One-to-one (1:1)</strong>: each record in one table relates to only one record in the other, and the other way round. Example: each Student has one Locker and each Locker belongs to one Student. Used to split off data that is private or rarely used, such as staff medical details.</li>
+<li><strong>One-to-many (1:M)</strong>: one record in the first table relates to many records in the second, but each record in the second relates to only one in the first. Example: one Customer places many Orders; each Order is for one Customer. This is by far the most common relationship.</li>
+<li><strong>Many-to-many (M:N)</strong>: many records in one table relate to many in the other. Example: a Student takes many Courses and a Course has many Students. A many-to-many relationship cannot be created directly in a relational database. It is replaced by a <strong>link table</strong> (Enrolment) holding the primary keys of both tables as foreign keys, giving two one-to-many relationships.</li>
 </ul>
-<p class="explanation">A <b>font stack</b> lists fall-backs in order, ending with a generic family such as <code>sans-serif</code>.</p>
-<pre class="code" data-lang="css"><code>body {
-    font-family: Verdana, Arial, sans-serif;
-}</code></pre>
-<p class="explanation"><b>Embedding web fonts</b> means loading a font that the user may not have, so you can use a special design. There are two ways.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 350" role="img" aria-label="Crow's foot notation for one-to-one, one-to-many and many-to-many relationships, and a many-to-many relationship resolved with a link table">
+<rect class="dg-box" x="20" y="20" width="160" height="40"/>
+<text class="dg-text" x="100" y="45" text-anchor="middle">Student</text>
+<rect class="dg-box" x="540" y="20" width="160" height="40"/>
+<text class="dg-text" x="620" y="45" text-anchor="middle">Locker</text>
+<line class="dg-line" x1="180" y1="40" x2="540" y2="40"/>
+<line class="dg-line" x1="194" y1="30" x2="194" y2="50"/>
+<line class="dg-line" x1="526" y1="30" x2="526" y2="50"/>
+<text class="dg-small" x="360" y="32" text-anchor="middle">one-to-one</text>
+<rect class="dg-box" x="20" y="100" width="160" height="40"/>
+<text class="dg-text" x="100" y="125" text-anchor="middle">Customer</text>
+<rect class="dg-box" x="540" y="100" width="160" height="40"/>
+<text class="dg-text" x="620" y="125" text-anchor="middle">Orders</text>
+<line class="dg-line" x1="180" y1="120" x2="540" y2="120"/>
+<line class="dg-line" x1="194" y1="110" x2="194" y2="130"/>
+<line class="dg-line" x1="522" y1="120" x2="540" y2="110"/>
+<line class="dg-line" x1="522" y1="120" x2="540" y2="130"/>
+<text class="dg-small" x="360" y="112" text-anchor="middle">one-to-many: one customer, many orders</text>
+<rect class="dg-box" x="20" y="180" width="160" height="40"/>
+<text class="dg-text" x="100" y="205" text-anchor="middle">Student</text>
+<rect class="dg-box" x="540" y="180" width="160" height="40"/>
+<text class="dg-text" x="620" y="205" text-anchor="middle">Course</text>
+<line class="dg-dash" x1="180" y1="200" x2="540" y2="200"/>
+<line class="dg-line" x1="198" y1="200" x2="180" y2="190"/>
+<line class="dg-line" x1="198" y1="200" x2="180" y2="210"/>
+<line class="dg-line" x1="522" y1="200" x2="540" y2="190"/>
+<line class="dg-line" x1="522" y1="200" x2="540" y2="210"/>
+<text class="dg-small" x="360" y="192" text-anchor="middle">many-to-many: cannot be built directly</text>
+<rect class="dg-box" x="20" y="280" width="150" height="40"/>
+<text class="dg-text" x="95" y="305" text-anchor="middle">Student</text>
+<rect class="dg-fill" x="285" y="280" width="150" height="40"/>
+<text class="dg-text" x="360" y="305" text-anchor="middle">Enrolment</text>
+<rect class="dg-box" x="550" y="280" width="150" height="40"/>
+<text class="dg-text" x="625" y="305" text-anchor="middle">Course</text>
+<line class="dg-line" x1="170" y1="300" x2="285" y2="300"/>
+<line class="dg-line" x1="184" y1="290" x2="184" y2="310"/>
+<line class="dg-line" x1="267" y1="300" x2="285" y2="290"/>
+<line class="dg-line" x1="267" y1="300" x2="285" y2="310"/>
+<line class="dg-line" x1="435" y1="300" x2="550" y2="300"/>
+<line class="dg-line" x1="453" y1="300" x2="435" y2="290"/>
+<line class="dg-line" x1="453" y1="300" x2="435" y2="310"/>
+<line class="dg-line" x1="536" y1="290" x2="536" y2="310"/>
+<text class="dg-small" x="360" y="262" text-anchor="middle">resolved: link table with two one-to-many relationships</text>
+<text class="dg-small" x="360" y="340" text-anchor="middle">Enrolment holds Student_ID and Course_ID (a compound key)</text>
+</svg>
+<figcaption>Crow's foot notation. A single bar means "one"; the three-pronged crow's foot means "many". The many end is always the table that holds the foreign key.</figcaption></figure>
+<div class="callout ms"><p>"Describe how a many-to-many relationship could be created" (3 marks): it cannot exist directly; create a link table; the primary keys of both tables appear as foreign keys in the link table; this gives two one-to-many relationships. "Describe one-to-one" (1 mark): each record relates to only one record in the other table. "Describe one-to-many" (1 mark): one record relates to many records in the other table.</p></div>
+
+<h3 class="sub-title">Referential integrity</h3>
+<p class="explanation"><strong>Referential integrity</strong> keeps the relationships between tables consistent: every foreign key value must refer to a primary key value that exists in the related table. When it is enforced, the software:</p>
+<ul>
+<li>refuses a new order for <code>Cust_No</code> 99 if there is no customer 99;</li>
+<li>refuses (or warns about) deleting a customer who still has orders, because the orders would become <strong>orphan records</strong> that point to nothing;</li>
+<li>refuses changing a customer's <code>Cust_No</code> while orders use it, unless <strong>cascade update</strong> is set, which changes the foreign keys too. <strong>Cascade delete</strong> deletes the related orders along with the customer.</li>
+</ul>
+<p class="explanation"><strong>Why it is important.</strong> It keeps the data consistent and up to date; it stops orphan data; it makes sure foreign keys are always valid; it prevents the deletion of records that other records depend on; and it reduces redundant data. Reports built from the tables can then be trusted.</p>
+<div class="callout ms"><p>(i) Define referential integrity (1 mark): relationships stay consistent because a foreign key must reference an existing primary key. (ii) Why it is important (3 marks): avoids redundancy; avoids orphan data; foreign keys are valid; prevents deletion of related records. "Discuss the importance" (4 marks) adds: used in database design; data kept consistent and up to date; warns when deleting parent data.</p></div>
+<div class="callout tip"><p>Practical tasks sometimes say to enforce referential integrity "where appropriate", and the mark scheme then wants it on some links and not others. For example, the Customer to Orders link was enforced, but the Stock to Orders link was not, so old orders could keep an item code after the item was removed from stock. Do exactly what the task says for each link.</p></div>
+
+<h3 class="sub-title">Creating and using relationships</h3>
+<p class="explanation">To create a relationship, the two linked fields must have the same data type and field size (a foreign key <code>Cust_No</code> that is integer must link to an integer primary key <code>Cust_No</code>). An autonumber primary key links to an integer (long integer) foreign key.</p>
 <ol>
-<li>Use your own font file (such as .woff2) with <code>@font-face</code>.</li>
-<li>Link to a font service (for example Google Fonts) with a <code>&lt;link&gt;</code> in the <code>&lt;head&gt;</code>, then use the name in CSS.</li>
+<li>Create the tables and set each primary key first.</li>
+<li>Open the relationships window and add the tables.</li>
+<li>Drag the primary key of the "one" table onto the matching foreign key of the other table.</li>
+<li>Tick "enforce referential integrity" if required (and cascade update or delete if asked).</li>
+<li>Check the type shown: if the field at one end is a primary key and the other is not, the software shows <strong>one-to-many</strong>; if both fields are primary keys (or unique), it shows <strong>one-to-one</strong>. If it shows "indeterminate", a primary key is missing.</li>
+<li>Save, and take a screenshot of the relationships for your evidence.</li>
 </ol>
-<pre class="code" data-lang="css"><code>@font-face {
-    font-family: "BrandFont";
-    src: url("fonts/brandfont.woff2") format("woff2");
-}
-h1 {
-    font-family: "BrandFont", Georgia, serif;
-}</code></pre>
-<pre class="code" data-lang="html"><code>&lt;link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto&amp;display=swap"&gt;</code></pre>
-<div class="table-wrap"><table><thead><tr><th></th><th>Web-safe font</th><th>Embedded web font</th></tr></thead><tbody>
-<tr><td>Download needed</td><td>No</td><td>Yes, so slightly slower</td></tr>
-<tr><td>Look</td><td>Common, standard</td><td>Distinctive, matches the brand</td></tr>
-<tr><td>Risk</td><td>Looks plain</td><td>Font may fail to load, so keep a fall-back</td></tr>
-</tbody></table></div>
-<div class="callout warn"><p>Always add a fall-back web-safe font after an embedded font. If the download fails, the browser uses the fall-back.</p></div>
+<p class="explanation"><strong>Using relationships.</strong> Once tables are related, a query can use fields from all of them: the software matches each order to its customer and stock item through the keys. A form can show a customer with a subform of that customer's orders, and a report can group orders by customer.</p>
 
-<h3 class="sub-title">Design principles for layout</h3>
-<h4>Visual hierarchy</h4>
-<p class="explanation"><b>Visual hierarchy</b> is arranging items so the most important is noticed first. Use larger size, bold weight, strong colour, and a high position. A big heading, then a sub-heading, then body text shows the order of importance. Users often scan in an F-pattern: across the top, then down the left side.</p>
-<h4>Flow</h4>
-<p class="explanation"><b>Flow</b> is the path the eye follows through the page. Good flow leads from the heading to the main content and then to a call to action such as "Buy now". Blocks, alignment, white space and lines guide the eye. Pages in left-to-right languages usually flow from top left to bottom right.</p>
-<h4>Colour theory</h4>
-<p class="explanation"><b>Colour theory</b> is choosing colours that work together and suit the message. A colour wheel helps.</p>
-<div class="table-wrap"><table><thead><tr><th>Scheme</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>Complementary</td><td>Two colours opposite each other on the wheel (blue and orange). Strong and lively.</td></tr>
-<tr><td>Analogous</td><td>Colours next to each other (blue, blue-green, green). Calm and harmonious.</td></tr>
-<tr><td>Monochromatic</td><td>One colour in light and dark tints. Simple and consistent.</td></tr>
+<h3 class="sub-title">Entity relationship diagrams (ERDs)</h3>
+<p class="explanation">An <strong>entity</strong> is a thing about which data is stored (Customer, Order, Stock); it becomes a table. An <strong>attribute</strong> is one item of data about an entity; it becomes a field. An <strong>entity relationship diagram</strong> shows the entities, their attributes and the relationships between them. There are three levels, from the first idea to the finished design.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Conceptual ERD</th><th>Logical ERD</th><th>Physical ERD</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>The big picture: what the database is about, agreed with the client</td><td>The detailed structure, independent of any software</td><td>The design exactly as it will be built</td></tr>
+<tr><td>Shows</td><td>Entity names, attribute names, relationships (1 and many)</td><td>Entities, all attributes, primary and foreign keys marked, relationships; many-to-many replaced by link tables</td><td>Table and field names as built, primary and foreign keys, data types, field lengths, relationships</td></tr>
+<tr><td>Does not show</td><td>Data types, keys, field sizes</td><td>Field sizes or software-specific settings</td><td>(Shows everything needed to build it)</td></tr>
 </tbody></table></div>
-<p class="explanation">Colours also carry meaning. Red can mean danger or sale, green can mean success. Use few colours, and use them the same way on every page.</p>
-<h4>Balance and contrast</h4>
-<p class="explanation"><b>Balance</b> is the even spread of visual weight. <b>Symmetrical</b> balance mirrors items on both sides (formal, stable). <b>Asymmetrical</b> balance uses different items that still feel equal (a big image on one side, a small block of bold text on the other). White space helps balance.</p>
-<p class="explanation"><b>Contrast</b> is a clear difference between items, such as dark text on a light background, or a bright button on a plain page. Contrast makes text readable and draws attention to what matters.</p>
-<div class="callout ms"><p>For "assess the effectiveness of design principles in the mock-up" the marks are for: F-pattern and visual hierarchy, blocks guiding flow, a complementary colour scheme, asymmetric header and footer with symmetric content, good contrast and spacing, and weaknesses such as a hover effect that users cannot discover. You need at least two principles, judged with evidence from the mock-up.</p></div>
-<div class="callout tip"><p>In an assess answer, name the principle, point to a feature in the mock-up, say whether it works and why. Then give one weakness.</p></div>
+<figure class="diagram">
+<svg viewBox="0 0 720 270" role="img" aria-label="Conceptual ERD with three entities Customer, Orders and Stock; Customer one-to-many Orders, Stock one-to-many Orders">
+<rect class="dg-box" x="20" y="30" width="180" height="200" rx="14"/>
+<text class="dg-text dg-bold" x="110" y="58" text-anchor="middle">Customer</text>
+<line class="dg-line" x1="20" y1="70" x2="200" y2="70"/>
+<text class="dg-small" x="110" y="95" text-anchor="middle">Cust_No</text>
+<text class="dg-small" x="110" y="117" text-anchor="middle">Forename</text>
+<text class="dg-small" x="110" y="139" text-anchor="middle">Surname</text>
+<text class="dg-small" x="110" y="161" text-anchor="middle">Town</text>
+<text class="dg-small" x="110" y="183" text-anchor="middle">Telephone</text>
+<text class="dg-small" x="110" y="205" text-anchor="middle">Monthly_Terms</text>
+<rect class="dg-box" x="270" y="30" width="180" height="200" rx="14"/>
+<text class="dg-text dg-bold" x="360" y="58" text-anchor="middle">Orders</text>
+<line class="dg-line" x1="270" y1="70" x2="450" y2="70"/>
+<text class="dg-small" x="360" y="95" text-anchor="middle">Order_ID</text>
+<text class="dg-small" x="360" y="117" text-anchor="middle">Cust_No</text>
+<text class="dg-small" x="360" y="139" text-anchor="middle">Product_Code</text>
+<text class="dg-small" x="360" y="161" text-anchor="middle">Order_Date</text>
+<text class="dg-small" x="360" y="183" text-anchor="middle">Quantity</text>
+<text class="dg-small" x="360" y="205" text-anchor="middle">Sale_Price</text>
+<rect class="dg-box" x="520" y="30" width="180" height="200" rx="14"/>
+<text class="dg-text dg-bold" x="610" y="58" text-anchor="middle">Stock</text>
+<line class="dg-line" x1="520" y1="70" x2="700" y2="70"/>
+<text class="dg-small" x="610" y="95" text-anchor="middle">Product_Code</text>
+<text class="dg-small" x="610" y="117" text-anchor="middle">Description</text>
+<text class="dg-small" x="610" y="139" text-anchor="middle">Metal</text>
+<text class="dg-small" x="610" y="161" text-anchor="middle">Price</text>
+<text class="dg-small" x="610" y="183" text-anchor="middle">Stock_Held</text>
+<line class="dg-line" x1="200" y1="130" x2="270" y2="130"/>
+<line class="dg-line" x1="212" y1="120" x2="212" y2="140"/>
+<line class="dg-line" x1="252" y1="130" x2="270" y2="120"/>
+<line class="dg-line" x1="252" y1="130" x2="270" y2="140"/>
+<line class="dg-line" x1="450" y1="130" x2="520" y2="130"/>
+<line class="dg-line" x1="468" y1="130" x2="450" y2="120"/>
+<line class="dg-line" x1="468" y1="130" x2="450" y2="140"/>
+<line class="dg-line" x1="508" y1="120" x2="508" y2="140"/>
+<text class="dg-small" x="360" y="255" text-anchor="middle">conceptual: names only, no data types, keys or field sizes</text>
+</svg>
+<figcaption>A conceptual ERD for a jewellery shop. One customer places many orders; one stock item appears in many orders. The Orders table is the "many" side of both links.</figcaption></figure>
+<p class="explanation">The same design as a <strong>physical ERD</strong> would add the keys, types and lengths to each attribute, for example:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Orders (physical)</th><th>Key</th><th>Data type</th><th>Field size / format</th></tr></thead>
+<tbody>
+<tr><td><code>Order_ID</code></td><td>PK</td><td>Autonumber (integer)</td><td>Long integer</td></tr>
+<tr><td><code>Cust_No</code></td><td>FK</td><td>Integer</td><td>Long integer</td></tr>
+<tr><td><code>Product_Code</code></td><td>FK</td><td>Alphanumeric</td><td>8</td></tr>
+<tr><td><code>Order_Date</code></td><td></td><td>Date</td><td><code>dd/mm/yyyy</code></td></tr>
+<tr><td><code>Quantity</code></td><td></td><td>Integer</td><td>Integer</td></tr>
+<tr><td><code>Sale_Price</code></td><td></td><td>Decimal (currency)</td><td>2 decimal places</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>Creating an ERD from data files (practical).</strong></p>
+<ol>
+<li>Open each data file and list the columns. Decide which things (entities) the data is about.</li>
+<li>Move each attribute to the entity it describes. Data that repeats (a customer's address on many orders) belongs in its own entity.</li>
+<li>Give short, clear attribute names with no spaces or special characters (<code>Cust_No</code>, not <code>Customer Number:</code>). Split data so each field holds one item (forename and surname apart).</li>
+<li>Find the key that links each pair of entities and decide which end is "many" (the end that will hold the foreign key). Replace any many-to-many with a link table.</li>
+<li>Draw each entity as a (rounded) rectangle with its name at the top, above a separator line, and its attributes below. Join them with crow's foot lines.</li>
+<li>For a logical ERD mark the primary and foreign keys; for a physical ERD add data types and field lengths.</li>
+</ol>
+<p class="explanation"><strong>Interpreting an ERD.</strong> Read each line from both ends: "one Customer has many Orders; each Order has one Customer". The entity at the crow's foot holds the foreign key. An attribute marked PK is the primary key; one that matches another entity's primary key is a foreign key.</p>
+<div class="callout ms"><p>Conceptual ERD tasks (16 to 32 marks) credited: the conceptual style (no data types, keys or lengths; rounded rectangles); the correct number of entities with sensible names at the top; short attribute names without spaces; each attribute in the right entity; each one-to-many link drawn with the "one" and "many" symbols at the correct ends. Physical ERD tasks also credited primary keys, data types (for example all alphanumeric) and field lengths matched to the longest data (Forename 26, room codes 2 characters), and a link entity with a compound key and two foreign keys.</p></div>
 
-<div class="runner" data-lang="web" data-title="Contrast and hierarchy"><pre>&lt;style&gt;
-body { font-family: Verdana, Arial, sans-serif; background: #ffffff; }
-h1 { font-size: 32px; color: #0b2a4a; }
-h2 { font-size: 20px; color: #0b2a4a; }
-p  { font-size: 16px; color: #333333; }
-.cta { background: #e65100; color: #ffffff; padding: 10px 20px; border: 0; font-size: 18px; }
-&lt;/style&gt;
-&lt;h1&gt;Everyone 4 Sport&lt;/h1&gt;
-&lt;h2&gt;Join a club today&lt;/h2&gt;
-&lt;p&gt;Find a team near you.&lt;/p&gt;
-&lt;button class="cta"&gt;Sign up&lt;/button&gt;</pre></div>
+<h3 class="sub-title">Creating a relational database and setting key fields</h3>
+<ol>
+<li>Plan the tables from the ERD (or the data dictionary). Each table is about one entity, normalised to 3NF (see 10.2).</li>
+<li>Create each table: type the field names exactly as planned, choose each data type, and set field sizes, formats (<code>dd/mm/yyyy</code>, 2 decimal places) and validation rules.</li>
+<li><strong>Set the key field</strong>: select the primary key field and set it as the primary key (a key symbol appears). For a composite or compound key, select all the fields together, then set them as the key. The software then refuses duplicate or blank values in it.</li>
+<li>Enter or import the data (see importing, below), then check the number of records is right.</li>
+<li>Create the relationships between the tables, enforcing referential integrity where asked.</li>
+<li>Save the database with the file name the task asks for.</li>
+</ol>
+<div class="callout warn"><p>Common lost marks: field names with spaces; a phone number set to a number type; a field length left at the default (255) when the task says "appropriate field lengths"; a date in the wrong format; Boolean data stored as text "Y" and "N" when the task says Yes/No; forgetting to set a primary key, which leaves a relationship "indeterminate"; importing so that the header row becomes a record.</p></div>
+
+<h3 class="sub-title">Validating and verifying data entry</h3>
+<h4>Validation rules</h4>
+<p class="explanation"><strong>Validation</strong> is an automatic check by the software that data entered is reasonable and follows set rules. If it fails, the data is rejected and a <strong>validation text</strong> message tells the user what to enter. It cannot check that data is correct: a date of birth of 12/03/2008 typed as 21/03/2008 still passes.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>What it does</th><th>Example rule typed into the field's validation rule</th></tr></thead>
+<tbody>
+<tr><td>Range check</td><td>Value lies between a lower and an upper limit</td><td><code>&gt;=0 And &lt;=100</code> for a test mark</td></tr>
+<tr><td>Limit check</td><td>Only one limit</td><td><code>&gt;=0</code> for <code>Stock_Held</code></td></tr>
+<tr><td>Type check</td><td>Data is of the right type</td><td>Set by the data type itself: letters are refused in an integer field</td></tr>
+<tr><td>Length check</td><td>Correct number of characters</td><td><code>Len([Reg_No])=7</code>, or set the field size</td></tr>
+<tr><td>Format (picture) check</td><td>Characters follow a pattern; an <strong>input mask</strong> does the same while typing</td><td><code>Like "[A-Z][A-Z]######"</code>, or input mask <code>LL000000</code> for 2 letters then 6 digits</td></tr>
+<tr><td>Presence check</td><td>Field is not left empty</td><td><code>Is Not Null</code>, or set "Required" to Yes</td></tr>
+<tr><td>Lookup (list) check</td><td>Value is one of a fixed list</td><td><code>"Gold" Or "Silver" Or "Platinum"</code> (or <code>In("Gold","Silver","Platinum")</code>), often shown as a drop-down</td></tr>
+<tr><td>Date check</td><td>A sensible date</td><td><code>&lt;=Date()</code> for a date of birth (not in the future)</td></tr>
+</tbody></table></div>
+
+<h4>Testing validation applied to a database</h4>
+<p class="explanation">After setting a rule you must prove it works by entering test data and recording what happens in a <strong>test plan</strong>. Use three kinds of test data:</p>
+<ul>
+<li><strong>Normal</strong> data: sensible values the rule should accept.</li>
+<li><strong>Extreme</strong> (boundary) data: values exactly on the limits, which should be accepted; testers often also try the value just outside each limit, which should be rejected.</li>
+<li><strong>Abnormal</strong> (erroneous) data: values that should be rejected, such as the wrong type or out of range.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Field and rule</th><th>Test data</th><th>Type</th><th>Expected result</th><th>Actual result</th></tr></thead>
+<tbody>
+<tr><td><code>Mark</code>: <code>&gt;=0 And &lt;=100</code></td><td>57</td><td>Normal</td><td>Accepted</td><td>Accepted</td></tr>
+<tr><td></td><td>0</td><td>Extreme</td><td>Accepted</td><td>Accepted</td></tr>
+<tr><td></td><td>100</td><td>Extreme</td><td>Accepted</td><td>Accepted</td></tr>
+<tr><td></td><td>101</td><td>Abnormal (just outside)</td><td>Rejected with message</td><td>Rejected: "Enter a mark from 0 to 100"</td></tr>
+<tr><td></td><td>-5</td><td>Abnormal</td><td>Rejected with message</td><td>Rejected</td></tr>
+<tr><td></td><td>abc</td><td>Abnormal (wrong type)</td><td>Rejected</td><td>Rejected by the data type</td></tr>
+</tbody></table></div>
+<p class="explanation">If the actual result differs from the expected result, correct the rule and test again. Take screenshots of the error messages as evidence.</p>
+
+<h4>Verifying data entry</h4>
+<p class="explanation"><strong>Verification</strong> checks that data has been copied or typed accurately from the source.</p>
+<ul>
+<li><strong>Visual check</strong> (proofreading): after typing, the user compares what is on the screen with the source document, or the form shows the data back for the user to confirm.</li>
+<li><strong>Double entry</strong>: the data is typed twice (or by two people) and the computer compares the two copies; if they differ, the user is asked to re-enter it. On a form this can be two boxes, such as "Email" and "Confirm email".</li>
+<li>After an import, compare the number of records and a few sample values with the source file.</li>
+</ul>
+<div class="callout warn"><p>Do not mix the two up. A range check is validation (is it reasonable?). Typing a password twice is verification (was it copied correctly?). Both together still cannot prove the source data was true.</p></div>
+
+<h3 class="sub-title">Choosing the right type of query</h3>
+<p class="explanation">A <strong>query</strong> asks the database for the records (and fields) that meet some <strong>criteria</strong>, or changes records. Choosing the right type matters as much as building it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Query type</th><th>What it does</th><th>Use it when</th></tr></thead>
+<tbody>
+<tr><td>Simple</td><td>One criterion on one field</td><td>The search depends on one thing only ("all gold items")</td></tr>
+<tr><td>Complex</td><td>Criteria on more than one field, or several criteria, joined with AND, OR, NOT</td><td>Several conditions must be combined ("gold items costing over $500")</td></tr>
+<tr><td>Static parameter</td><td>The criteria are typed into the design and stay the same every run</td><td>The same search is run often with the same value (pass mark 40; customers in Nairobi)</td></tr>
+<tr><td>Dynamic parameter</td><td>The query prompts the user to type the criteria each time it runs</td><td>The value changes from run to run (whichever customer is on the phone)</td></tr>
+<tr><td>Nested</td><td>A query inside, or built on, another query; the inner one runs first and its result is used by the outer one</td><td>A search must work on the result of another search, or compare with a value worked out from the data (items above the average price)</td></tr>
+<tr><td>Summary</td><td>Groups records and works out totals, averages, counts, minimum and maximum for each group</td><td>Totals per group are needed rather than every record (total sold per trader)</td></tr>
+<tr><td>Cross-tab (pivot table)</td><td>A summary laid out as a grid: one field down the side, another across the top, a total in each cell</td><td>Two groupings must be compared at once (quantity sold per town for each metal)</td></tr>
+</tbody></table></div>
+
+<h4>Static and dynamic parameters compared</h4>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Static parameter</th><th>Dynamic parameter</th></tr></thead>
+<tbody>
+<tr><td>How the value is set</td><td>Hard coded in the query design</td><td>Typed by the user at a prompt each time the query runs</td></tr>
+<tr><td>Advantages</td><td>No prompt to answer, so it runs straight away; quicker for a search repeated with the same value; no chance of the user typing a wrong value; less technical knowledge needed to set up</td><td>Flexible: one query searches for any value; fewer saved queries, so a smaller file; efficient; the user needs no technical knowledge to change the search; saves time; user-friendly</td></tr>
+<tr><td>Disadvantages</td><td>To search for another value the design must be edited or another query saved, so many queries build up; the user needs knowledge of query design to change it</td><td>The value must be typed every run; a typing error gives wrong or no results; more technical knowledge needed to set up the prompt</td></tr>
+<tr><td>Better when</td><td>The criterion never or rarely changes</td><td>The criterion changes each time</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe a dynamic parameter query" (2 marks): the query prompts the user for input; the parameter can be changed each time; it searches on the criteria needed at the time. Similarities with static (for a "compare" question): both search on criteria, both return the matching records, both can be complex. In an 8-mark "evaluate" answer, give points for and against each type (a maximum of 6 if only one type is covered) and finish by saying when each is better.</p></div>
+<div class="callout ms"><p>"Describe a summary query": it summarises field values for each group; it is an aggregate (group by) query using functions such as SUM, AVG, MIN, MAX and COUNT. "Describe a complex query": it searches on more than one field or criterion, using Boolean operators such as AND, OR, NOT. "Describe a nested query": a query within another query (a subquery); the result of one is used as a parameter of the other; the innermost runs first. "Differences between simple and complex" (4 marks): simple uses one field and a single criterion; complex uses more than one field and criteria, with Boolean operators (give two, such as AND and OR).</p></div>
+
+<h3 class="sub-title">Performing searches</h3>
+<p class="explanation">The examples below use a jewellery shop database with three tables: <strong>Customer</strong> (<code>Cust_No</code>, <code>Forename</code>, <code>Surname</code>, <code>Town</code>, <code>Country</code>, <code>Telephone</code>, <code>Monthly_Terms</code>), <strong>Stock</strong> (<code>Product_Code</code>, <code>Description</code>, <code>Metal</code>, <code>Price</code>, <code>Stock_Held</code>) and <strong>Orders</strong> (<code>Order_ID</code>, <code>Cust_No</code>, <code>Product_Code</code>, <code>Order_Date</code>, <code>Order_Time</code>, <code>Quantity</code>, <code>Sale_Price</code>). Each query is shown as it appears in a query design grid: one column per field, with rows for the table, sort, show and criteria. Criteria on the same row are joined by AND; criteria on different rows (the "or" row) are joined by OR.</p>
+
+<h4>Building any select query</h4>
+<ol>
+<li>Create a new query in design view and add the tables needed. Related tables are joined automatically by their relationship.</li>
+<li>Add the fields to the grid in the order they are to be shown (drag them, or double-click).</li>
+<li>Type the criteria in the Criteria row under the right fields.</li>
+<li>Set any sort, and untick Show for a field used only for searching.</li>
+<li>Run the query and check the records. Save it with a sensible name.</li>
+</ol>
+
+<h4>Simple query on a single criterion</h4>
+<p class="explanation">Find every gold item.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Product_Code</th><th>Description</th><th>Metal</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Stock</td><td>Stock</td><td>Stock</td><td>Stock</td></tr>
+<tr><td><strong>Sort</strong></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><strong>Show</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><strong>Criteria</strong></td><td></td><td></td><td><code>"Gold"</code></td><td></td></tr>
+</tbody></table></div>
+
+<h4>Complex queries using multiple criteria</h4>
+<p class="explanation"><strong>AND</strong>: gold items that cost more than $500. Both criteria are on the same row, so a record must meet both.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Description</th><th>Metal</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Stock</td><td>Stock</td><td>Stock</td></tr>
+<tr><td><strong>Sort</strong></td><td></td><td></td><td>Descending</td></tr>
+<tr><td><strong>Show</strong></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><strong>Criteria</strong></td><td></td><td><code>"Gold"</code></td><td><code>&gt;500</code></td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>OR</strong>: items made of gold or of platinum. The second value goes on the "or" row (or is written in one cell as <code>"Gold" Or "Platinum"</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Description</th><th>Metal</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Stock</td><td>Stock</td><td>Stock</td></tr>
+<tr><td><strong>Show</strong></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><strong>Criteria</strong></td><td></td><td><code>"Gold"</code></td><td></td></tr>
+<tr><td><strong>or</strong></td><td></td><td><code>"Platinum"</code></td><td></td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>AND with OR</strong>: gold or platinum items costing more than $500. Because each row is a separate AND group, the price criterion must be repeated on both rows. Leaving it off the "or" row would list every platinum item whatever its price.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Description</th><th>Metal</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Stock</td><td>Stock</td><td>Stock</td></tr>
+<tr><td><strong>Show</strong></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><strong>Criteria</strong></td><td></td><td><code>"Gold"</code></td><td><code>&gt;500</code></td></tr>
+<tr><td><strong>or</strong></td><td></td><td><code>"Platinum"</code></td><td><code>&gt;500</code></td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>NOT</strong>: every item that is not silver: criterion <code>Not "Silver"</code> (or <code>&lt;&gt;"Silver"</code>) under <code>Metal</code>.</p>
+
+<h4>Operators and criteria for each kind of data</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Kind</th><th>Criterion</th><th>Finds</th></tr></thead>
+<tbody>
+<tr><td>Text</td><td><code>"Nairobi"</code></td><td>Exactly Nairobi (text goes in quotation marks; most software is not case-sensitive)</td></tr>
+<tr><td>Numeric</td><td><code>&gt;=40</code></td><td>40 or more</td></tr>
+<tr><td>Numeric</td><td><code>&lt;10</code></td><td>Less than 10</td></tr>
+<tr><td>Numeric</td><td><code>=0</code> or just <code>0</code></td><td>Equal to 0</td></tr>
+<tr><td>Numeric range</td><td><code>&gt;=100 And &lt;=500</code> (or <code>Between 100 And 500</code>)</td><td>100 to 500 inclusive</td></tr>
+<tr><td>Date</td><td><code>&gt;#31/12/2024#</code></td><td>Dates after 31 December 2024 (dates go between # signs)</td></tr>
+<tr><td>Date range</td><td><code>Between #01/01/2025# And #31/03/2025#</code></td><td>The first three months of 2025</td></tr>
+<tr><td>Date (year)</td><td><code>Year([Order_Date])=2025</code> as a calculated column, or the date range for that year</td><td>Any date in 2025</td></tr>
+<tr><td>Time</td><td><code>&lt;#12:00#</code></td><td>Morning times (before noon)</td></tr>
+<tr><td>Boolean</td><td><code>Yes</code> (or <code>True</code>); <code>No</code> (or <code>False</code>)</td><td>Ticked; not ticked</td></tr>
+<tr><td>Wildcard <code>*</code></td><td><code>Like "*LED*"</code></td><td>Any text containing LED anywhere (<code>*</code> stands for any number of characters)</td></tr>
+<tr><td>Wildcard <code>*</code></td><td><code>Like "S*"</code></td><td>Text starting with S</td></tr>
+<tr><td>Wildcard <code>?</code></td><td><code>Like "RG??0101"</code></td><td><code>?</code> stands for exactly one character</td></tr>
+<tr><td>Wildcard <code>#</code></td><td><code>Like "AB#"</code></td><td><code>#</code> stands for one digit (AB1, AB7)</td></tr>
+<tr><td>Empty</td><td><code>Is Null</code> / <code>Is Not Null</code></td><td>Field blank / field filled</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Wildcards are needed when a field holds a longer piece of text and you search for part of it. A task once asked for cars with LED lighting where the lighting was listed inside an extras field: <code>Like "*LED*"</code> finds it, but <code>"LED"</code> alone finds nothing. In SQL (used in the runners below) the wildcards are <code>%</code> for any characters and <code>_</code> for one character.</p></div>
+
+<div class="derive" data-title="A complex query with dates, Boolean and a wildcard">
+<div class="step"><p>Find all opal items ordered between 1 January and 31 March 2025 by customers on monthly terms. Show surname, description, order date and quantity, latest first.</p></div>
+<div class="step"><p>The data is in three tables, so add Customer, Orders and Stock. Choose the fields: <code>Surname</code>, <code>Description</code>, <code>Order_Date</code>, <code>Quantity</code>, and <code>Monthly_Terms</code> (needed only for searching, so not shown).</p></div>
+<div class="step"><p>Write each criterion on one row so they are joined by AND:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Surname</th><th>Description</th><th>Order_Date</th><th>Quantity</th><th>Monthly_Terms</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Customer</td><td>Stock</td><td>Orders</td><td>Orders</td><td>Customer</td></tr>
+<tr><td><strong>Sort</strong></td><td></td><td></td><td>Descending</td><td></td><td></td></tr>
+<tr><td><strong>Show</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td><strong>Criteria</strong></td><td></td><td><code>Like "*opal*"</code></td><td><code>Between #01/01/2025# And #31/03/2025#</code></td><td></td><td><code>Yes</code></td></tr>
+</tbody></table></div></div>
+<div class="step"><p>Run it and check a record by hand: an opal ring ordered on 14/02/2025 by a monthly-terms customer should appear; a silver ring or an April order should not.</p><p class="why">Every criterion is on the same row, so a record must pass all three. The wildcard is needed because "opal" is only part of the description ("Opal ring").</p></div>
+</div>
+
+<h4>Static parameter queries</h4>
+<p class="explanation">A static parameter query has its value fixed in the design. Find customers in Nairobi, Kenya:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Forename</th><th>Surname</th><th>Town</th><th>Country</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Customer</td><td>Customer</td><td>Customer</td><td>Customer</td></tr>
+<tr><td><strong>Show</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><strong>Criteria</strong></td><td></td><td></td><td><code>"Nairobi"</code></td><td><code>"Kenya"</code></td></tr>
+</tbody></table></div>
+
+<h4>Dynamic parameter queries</h4>
+<p class="explanation">For a dynamic parameter, type a prompt in square brackets in the Criteria cell. Because the text in brackets is not a field name, the software asks the user for it when the query runs. Make the prompt a clear instruction.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Forename</th><th>Surname</th><th>Town</th><th>Product_Code</th><th>Order_Date</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Customer</td><td>Customer</td><td>Customer</td><td>Orders</td><td>Orders</td></tr>
+<tr><td><strong>Show</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><strong>Criteria</strong></td><td></td><td><code>[Enter the customer's surname]</code></td><td></td><td></td><td><code>Between [Enter start date] And [Enter end date]</code></td></tr>
+</tbody></table></div>
+<p class="explanation">When run, it shows three prompts one after another. To let the user type only part of a value, join wildcards to the prompt: <code>Like "*" &amp; [Enter part of the description] &amp; "*"</code>.</p>
+<div class="callout ms"><p>A practical task asked for a query that prompts for the customer and the model. Marks were given for each prompt being in the right field and for "suitable prompt text": the prompt must tell the user what to type, for example <code>[Enter the model name]</code>, not <code>[x]</code>.</p></div>
+<div class="callout warn"><p>Do not spell the prompt the same as a field name: <code>[Surname]</code> is read as the field, so no prompt appears and every record matches itself.</p></div>
+
+<h4>Nested queries</h4>
+<p class="explanation">A <strong>nested query</strong> uses the result of one query inside another. The innermost query runs first. There are two common ways.</p>
+<ol>
+<li><strong>A query built on a query.</strong> Query 1, <code>qry2025Orders</code>, selects orders with <code>Order_Date</code> in 2025. Query 2 is created with <code>qry2025Orders</code> (not a table) as its source, and adds <code>Metal</code> = <code>"Gold"</code>. Running Query 2 runs Query 1 first. This is useful when the first query is reused by several others.</li>
+<li><strong>A subquery in a criterion.</strong> To list items priced above the average price, the criterion under <code>Price</code> is itself a query:</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Description</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Stock</td><td>Stock</td></tr>
+<tr><td><strong>Show</strong></td><td>Yes</td><td>Yes</td></tr>
+<tr><td><strong>Criteria</strong></td><td></td><td><code>&gt;(SELECT Avg([Price]) FROM Stock)</code></td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="sql"><code>SELECT Description, Price
+FROM Stock
+WHERE Price &gt; (SELECT AVG(Price) FROM Stock);   -- inner query runs first</code></pre>
+
+<h4>Finding and removing duplicate records</h4>
+<p class="explanation">Imported data often contains the same record twice. A <strong>find duplicates query</strong> groups records on the fields that should be unique together and shows groups with more than one record.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Forename</th><th>Surname</th><th>Telephone</th><th>Cust_No</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Customer</td><td>Customer</td><td>Customer</td><td>Customer</td></tr>
+<tr><td><strong>Total</strong></td><td>Group By</td><td>Group By</td><td>Group By</td><td>Count</td></tr>
+<tr><td><strong>Show</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><strong>Criteria</strong></td><td></td><td></td><td></td><td><code>&gt;1</code></td></tr>
+</tbody></table></div>
+<ol>
+<li>Run the find duplicates query (or use the software's find duplicates wizard) to list each repeated person and how many copies there are.</li>
+<li>Note the key of the copy to keep (usually the first).</li>
+<li>Remove the others: delete them from the table, or run a delete query whose criterion picks out their key values.</li>
+<li>Run the find duplicates query again: it should return no records.</li>
+</ol>
+
+<h4>Action queries: make-table, append, delete and update</h4>
+<p class="explanation">These queries change data rather than just showing it. Run them once only, and back up the database first, because the changes cannot be undone.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Query</th><th>What it does</th><th>Example design</th></tr></thead>
+<tbody>
+<tr><td>Make-table</td><td>Creates a new table from the records the query selects</td><td>Select all Stock fields with <code>Metal</code> = <code>"Gold"</code>; set the query type to make-table with the new name <code>Gold_Stock</code></td></tr>
+<tr><td>Append</td><td>Adds the selected records to the end of an existing table (field names and types must match)</td><td>Select orders with <code>Order_Date</code> <code>&lt;#01/01/2024#</code>; append to <code>Order_Archive</code></td></tr>
+<tr><td>Delete</td><td>Removes every record that meets the criteria</td><td>From Orders, criterion <code>&lt;#01/01/2024#</code> under <code>Order_Date</code> (after appending them to the archive)</td></tr>
+<tr><td>Update</td><td>Changes values in the records that meet the criteria</td><td>Field <code>Price</code>, Update To <code>[Price]*1.05</code>, criterion <code>"Silver"</code> under <code>Metal</code> (a 5% price rise on silver)</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Update query grid</th><th>Price</th><th>Metal</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Stock</td><td>Stock</td></tr>
+<tr><td><strong>Update To</strong></td><td><code>[Price]*1.05</code></td><td></td></tr>
+<tr><td><strong>Criteria</strong></td><td></td><td><code>"Silver"</code></td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Run a delete or update query as a select query first, check that exactly the right records are listed, then change its type. A delete query with no criteria empties the whole table. Running an update query twice applies the change twice (a 10.25% rise instead of 5%).</p></div>
+
+<h4>Summarising data and cross-tab queries</h4>
+<p class="explanation">A <strong>summary query</strong> turns on the Total row. Each field is either <strong>Group By</strong> (records with the same value form a group) or an aggregate function: <code>Sum</code>, <code>Avg</code>, <code>Count</code>, <code>Min</code>, <code>Max</code>. The result has one row per group. Stock held and average price for each metal:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Metal</th><th>Stock_Held</th><th>Price</th><th>Product_Code</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Stock</td><td>Stock</td><td>Stock</td><td>Stock</td></tr>
+<tr><td><strong>Total</strong></td><td>Group By</td><td>Sum</td><td>Avg</td><td>Count</td></tr>
+<tr><td><strong>Sort</strong></td><td>Ascending</td><td></td><td></td><td></td></tr>
+<tr><td><strong>Show</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody></table></div>
+<p class="explanation">A <strong>cross-tab query</strong> (like a spreadsheet pivot table) summarises by two fields at once. Choose one field as the <strong>row heading</strong>, one as the <strong>column heading</strong>, and one to be totalled as the <strong>value</strong>. Total quantity sold in each town for each metal:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Town</th><th>Metal</th><th>Quantity</th></tr></thead>
+<tbody>
+<tr><td><strong>Table</strong></td><td>Customer</td><td>Stock</td><td>Orders</td></tr>
+<tr><td><strong>Total</strong></td><td>Group By</td><td>Group By</td><td>Sum</td></tr>
+<tr><td><strong>Crosstab</strong></td><td>Row Heading</td><td>Column Heading</td><td>Value</td></tr>
+</tbody></table></div>
+<p class="explanation">Result:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Town</th><th>Gold</th><th>Platinum</th><th>Silver</th></tr></thead>
+<tbody>
+<tr><td>Kisumu</td><td>1</td><td>1</td><td></td></tr>
+<tr><td>Mombasa</td><td></td><td></td><td>5</td></tr>
+<tr><td>Nairobi</td><td>3</td><td></td><td>2</td></tr>
+</tbody></table></div>
+
+<p class="explanation">Try the queries in SQL. The runner uses the same three tables. Change the metal or the wildcard and run it again.</p>
+<div class="runner" data-lang="sql" data-title="Complex query with a wildcard"><pre class="runner-setup">CREATE TABLE Customer (Cust_No INTEGER PRIMARY KEY, Forename TEXT, Surname TEXT, Town TEXT, Monthly_Terms INTEGER);
+INSERT INTO Customer VALUES (1,'Amira','Hassan','Nairobi',1),(2,'Ben','Otieno','Mombasa',0),(3,'Chen','Li','Nairobi',0),(4,'Dina','Patel','Kisumu',1);
+CREATE TABLE Stock (Product_Code TEXT PRIMARY KEY, Description TEXT, Metal TEXT, Price REAL, Stock_Held INTEGER);
+INSERT INTO Stock VALUES ('RG000101','Opal ring','Gold',650,4),('RS000102','Plain ring','Silver',85,12),('NG000201','Opal necklace','Gold',920,2),('ES000301','Stud earrings','Silver',45,20),('BP000401','Bangle','Platinum',1200,1),('RG000105','Signet ring','Gold',480,6);
+CREATE TABLE Orders (Order_ID INTEGER PRIMARY KEY, Cust_No INTEGER REFERENCES Customer(Cust_No), Product_Code TEXT REFERENCES Stock(Product_Code), Order_Date TEXT, Quantity INTEGER);
+INSERT INTO Orders VALUES (1,1,'RG000101','2025-01-14',1),(2,3,'RS000102','2025-02-02',2),(3,2,'ES000301','2025-02-20',5),(4,1,'NG000201','2025-03-08',1),(5,4,'BP000401','2025-03-15',1),(6,3,'RG000105','2025-04-01',1),(7,4,'RG000101','2025-04-11',1);</pre><pre>SELECT Description, Metal, Price
+FROM Stock
+WHERE Metal = 'Gold' AND Description LIKE '%ring%'
+ORDER BY Price DESC;</pre></div>
+
+<h3 class="sub-title">Calculations: calculated fields and calculated controls</h3>
+<p class="explanation">A <strong>calculated field</strong> is a new column in a query whose value is worked out from other fields each time the query runs. Type a new name, a colon, then the expression, with field names in square brackets. It is not stored in a table, so it is always up to date. It can be given criteria and sorted like any other field.</p>
+<pre class="code" data-lang="text"><code>Item_Total: [Sale_Price]*[Quantity]
+Tax: Round([Item_Total]*0.16,2)
+Price_Inc_Tax: [Price]*1.16
+Cost: [Model_Price]+[Drive_Price]+[Extras_Price]+(200*[Factor])
+Sensor_Total: [Cameras]+[Microphones]+[Touch]+[Light]+[Sonar]+[Infrared]
+Reorder: IIf([Stock_Held]&lt;5,"Reorder","OK")
+Outstanding: [Cost]-[Paid]</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Sale_Price</th><th>Quantity</th><th>Item_Total</th><th>Stock_Held</th><th>Reorder</th></tr></thead>
+<tbody>
+<tr><td>650.00</td><td>2</td><td>1300.00</td><td>4</td><td>Reorder</td></tr>
+<tr><td>85.00</td><td>3</td><td>255.00</td><td>12</td><td>OK</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Arithmetic operators</strong>: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code> (power), with brackets to control the order.</li>
+<li><strong>Numeric functions</strong>: <code>Round(x,2)</code> rounds to 2 decimal places; <code>Int(x)</code> keeps the whole-number part; in summaries <code>Sum</code>, <code>Avg</code>, <code>Count</code>, <code>Min</code>, <code>Max</code>.</li>
+<li><strong>Logical functions</strong>: <code>IIf(condition, value if true, value if false)</code> gives one of two results, for example <code>IIf([Outstanding]&gt;0,"Owes","Paid")</code>. Conditions can use <code>And</code>, <code>Or</code>, <code>Not</code>.</li>
+<li>A calculated field can use a value from another calculated field, as long as both are in the query: <code>Price: 1.8*[Cost]+1000</code> uses <code>Cost</code> above.</li>
+</ul>
+<p class="explanation">A <strong>calculated control</strong> is a text box on a form or report whose <strong>control source</strong> is an expression starting with <code>=</code>. It shows a result on screen or on the page but is not a field in any table or query.</p>
+<pre class="code" data-lang="text"><code>=[Sale_Price]*[Quantity]         (in the detail section: a line total)
+=Sum([Item_Total])               (in a group footer: the total for that group)
+=Sum([Item_Total])               (in the report footer: the grand total)
+=Count([Order_ID])               (number of orders)
+=Date()                          (today's date)
+="Page " &amp; [Page] &amp; " of " &amp; [Pages]</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Calculated field</th><th>Calculated control</th></tr></thead>
+<tbody>
+<tr><td>Where</td><td>In a query (some software also allows a calculated field in a table)</td><td>On a form or report</td></tr>
+<tr><td>Written as</td><td><code>Item_Total: [Sale_Price]*[Quantity]</code></td><td><code>=[Sale_Price]*[Quantity]</code> or <code>=Sum([Item_Total])</code></td></tr>
+<tr><td>Can be searched and sorted?</td><td>Yes, and used by other queries and reports</td><td>No; it only displays</td></tr>
+<tr><td>Best for</td><td>Values needed in criteria, sorting or several reports</td><td>Group and grand totals, page numbers, dates</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>A grouped report task credited the calculated field <code>Item_Total = Sale_Price * Quantity</code> created at run time (2 marks), then order totals and a grand total (2 + 3). A robot task credited a calculated sensor total that added all six sensor fields, together with the customer criterion. Using a calculated field in the query, then <code>=Sum()</code> controls in the report, is the reliable method.</p></div>
+
+<h3 class="sub-title">Sorting data</h3>
+<ul>
+<li><strong>Ascending</strong>: A to Z, smallest to largest, earliest date or time to latest.</li>
+<li><strong>Descending</strong>: Z to A, largest to smallest, latest to earliest.</li>
+<li><strong>Sorting on more than one criterion</strong>: the records are sorted on the first (primary) sort field, and only where those values are equal does the second sort field decide the order. In a query design grid the sort fields act from left to right, so put the primary sort field to the left of the secondary one. To sort by surname and then forename, put <code>Surname</code> (Ascending) left of <code>Forename</code> (Ascending).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Surname (1st, ascending)</th><th>Forename (2nd, ascending)</th><th>Order_Date (3rd, descending)</th></tr></thead>
+<tbody>
+<tr><td>Hassan</td><td>Amira</td><td>08/03/2025</td></tr>
+<tr><td>Hassan</td><td>Amira</td><td>14/01/2025</td></tr>
+<tr><td>Hassan</td><td>Omar</td><td>02/02/2025</td></tr>
+<tr><td>Li</td><td>Chen</td><td>01/04/2025</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>In a report, set sorting in the report's group and sort options, not only in the query: the report's own grouping and sorting decide the order on the page. A mark scheme for a "descending sort within group" checked the order inside each group, after the grouping.</p></div>
+
+<h3 class="sub-title">Designing and creating a data entry form</h3>
+<p class="explanation">A <strong>data entry form</strong> shows one record at a time with labelled boxes, so users can add and edit data without seeing the whole table. A good form is clear, quick to use and reduces errors.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Design feature</th><th>Good practice and why</th></tr></thead>
+<tbody>
+<tr><td>Font styles and sizes</td><td>A plain sans-serif font, the same throughout; a larger bold title (say 18 to 20 pt), clear labels (11 to 12 pt). Consistency makes it easy to read; too many fonts distract.</td></tr>
+<tr><td>Spacing between fields</td><td>Even gaps between rows of fields, and labels lined up with their boxes, so the eye moves easily from one to the next.</td></tr>
+<tr><td>Object width and height</td><td>Each box big enough to show the longest value (a 30-character address box is wider than a 1-character code), so no data is cut off.</td></tr>
+<tr><td>White space</td><td>Empty space around and between groups of fields so the form is not cluttered.</td></tr>
+<tr><td>Radio buttons</td><td>An option group of buttons where the user must pick exactly one from a small fixed set, such as Payment: Cash / Card / Monthly. Prevents typing errors.</td></tr>
+<tr><td>Drop-down menus</td><td>A combo (drop-down) box where the user chooses from a longer list, such as <code>Metal</code>, or a <code>Cust_No</code> list showing customers' names from the Customer table. Only valid values can be chosen, so it also validates.</td></tr>
+<tr><td>Highlighting key fields</td><td>The primary key (and required fields) shown in bold, a different colour or with a border, so the user knows they must be filled and unique.</td></tr>
+<tr><td>Form controls</td><td>Labels and text boxes; check boxes for Boolean fields; combo and list boxes; option groups; command buttons (Add new record, Save, Delete, Find, Next, Previous, Close, Return to menu).</td></tr>
+<tr><td>Linked subforms</td><td>A form placed inside a main form showing the related records from the "many" table, linked by the key field. A Customer main form with an Orders subform shows only that customer's orders, and new orders get that <code>Cust_No</code> automatically.</td></tr>
+<tr><td>Title and instructions</td><td>A clear title and short instructions on how to complete the form (credited by mark schemes).</td></tr>
+</tbody></table></div>
+<ol>
+<li>Create a form based on the table (or a query): use the form wizard or a blank form, and add all the fields needed.</li>
+<li>Name the form sensibly with no spaces (<code>frmStock</code>).</li>
+<li>Add a title in the form header and a short line of instructions.</li>
+<li>Arrange the fields in a logical order (the order of the source document), line up the labels, edit labels into readable words ("Product code", not <code>Product_Code</code>), and size each box to fit its data.</li>
+<li>Replace boxes with the right controls: radio buttons for small fixed choices, a drop-down for lists, a check box for Yes/No.</li>
+<li>Highlight the key field. Add command buttons for adding, saving and closing.</li>
+<li>For a subform, make sure the one-to-many relationship exists, then add the subform control and set its link fields (<code>Cust_No</code> to <code>Cust_No</code>).</li>
+<li>Test the form by entering a new record, including invalid data, to check that validation messages appear.</li>
+</ol>
+<div class="callout ms"><p>For "create a data entry form so a new stock item can be added" (6 marks): a form for the Stock table with a suitable name without spaces and a title (3); instructions on how to complete it (1); all fields present with suitable labels, field sizes, layout and white space (2). A results form task also credited a dynamic heading field, fields set out in two equal aligned columns, and a calculated Pass/Resit/Retake control with conditional formatting (green for Pass, red otherwise).</p></div>
+
+<h3 class="sub-title">Designing, creating and editing a database report</h3>
+<p class="explanation">A <strong>report</strong> presents data from a table or query for printing or exporting. Its sections are:</p>
+<ul>
+<li><strong>Report header</strong>: once at the top of the first page (title, logo, author details).</li>
+<li><strong>Page header</strong>: at the top of every page (column labels).</li>
+<li><strong>Group header</strong>: at the start of each group (the group's value, such as the trader's name).</li>
+<li><strong>Detail</strong>: once for every record.</li>
+<li><strong>Group footer</strong>: at the end of each group (group totals).</li>
+<li><strong>Report footer</strong>: once at the end (grand totals).</li>
+<li><strong>Page footer</strong>: at the bottom of every page (page numbers, date, candidate details).</li>
+</ul>
+
+<h4>Grouped reports</h4>
+<p class="explanation">A <strong>grouped report</strong> puts records with the same value in a field together under a heading, with a subtotal after each group. Groups can be nested: group by customer, then by order inside each customer.</p>
+<ol>
+<li>Build a query first with the fields, criteria and calculated fields the report needs.</li>
+<li>Create a report from the query (the report wizard is fine), choose the fields, and choose the grouping field (for example <code>Trader</code>).</li>
+<li>Set the sort order inside each group.</li>
+<li>In design view: put the group field in the group header (with or without a label, as asked), move or delete labels, align the detail fields under their labels.</li>
+<li>Add calculated controls in the group footer and report footer (below).</li>
+<li>To start each group on a new page, set the group footer's "force new page" property to after section.</li>
+<li>Add the title, page footer details, and set the page to A4 portrait or landscape so all data is visible on one page width.</li>
+<li>Preview, check the records and totals by hand, then export to PDF if asked.</li>
+</ol>
+
+<h4>Controls and calculated controls in reports</h4>
+<p class="explanation">A <strong>control</strong> is any object on a form or report. <strong>Bound</strong> controls show a field's data; <strong>unbound</strong> controls show fixed content (a label, a line, an image such as a logo); <strong>calculated</strong> controls show the result of an expression.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Section</th><th>Control</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td>Report header</td><td>Label (white text on black, centred)</td><td>The report title</td></tr>
+<tr><td>Group header</td><td>Text box bound to <code>Trader</code></td><td>The trader's name</td></tr>
+<tr><td>Detail</td><td>Text boxes bound to <code>Reg_No</code>, <code>Sold_for</code>, <code>Fee</code></td><td>One line per car</td></tr>
+<tr><td>Group footer</td><td><code>=Sum([Sold_for])</code> and <code>=Sum([Fee])</code> with a label and a line above</td><td>Totals for each trader</td></tr>
+<tr><td>Report footer</td><td><code>=Sum([Sold_for])</code></td><td>Grand total for all traders</td></tr>
+<tr><td>Page footer</td><td><code>="Page " &amp; [Page] &amp; " of " &amp; [Pages]</code>, <code>=Date()</code></td><td>Page number and date</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>The same expression <code>=Sum([Fee])</code> gives a different answer depending on where it is placed: in a group footer it adds only that group's records; in the report footer it adds all records. Never put <code>=Sum()</code> in the page footer: most software will not calculate it there.</p></div>
+<div class="callout ms"><p>Report tasks credit precise details: the exact title text and its formatting; grouping with no labels if asked; fields aligned; correct totals below each group with a dividing line, in bold, with no boxes; only the required records (for example only sold cars); dates as dd/mm/yyyy; one group per page; candidate details in the right place; all data fully visible; the report exported as one PDF. Check every one against the task before exporting.</p></div>
+
+<h4>Editing a report</h4>
+<p class="explanation">To edit an existing report, open it in design (or layout) view. You can change the record source to another query, move a field to a different section (for example move <code>Model</code> into the report header and close the gap it leaves in the detail), change the grouping and sorting, resize controls, change fonts, and add or remove controls. A task asked students to copy a report, base it on a new parameter query, move a field into the header without a gap in the details, and sort by serial number.</p>
+
+<h3 class="sub-title">Designing and creating a switchboard or menu</h3>
+<p class="explanation">A <strong>switchboard</strong> (menu) is a form with command buttons that open the other parts of the database: data entry forms, queries and reports, and a button to close the database. It means users do not need to know where objects are or how they work, and they cannot accidentally change the design.</p>
+<ol>
+<li>Create a blank form, name it (<code>frmMenu</code>) and give it a title.</li>
+<li>Add a command button for each task. For each, choose the action (open form, open report, run query, close database) and the object, and give it clear text such as "Add a new customer" or "Print monthly invoices".</li>
+<li>Group related buttons (Data entry, Searches, Reports) and line them up with even spacing.</li>
+<li>On every other form add a "Return to menu" button.</li>
+<li>Set the menu as the form that opens automatically when the database starts.</li>
+<li>Test every button.</li>
+</ol>
+<p class="explanation">A sub-menu can be another menu form opened from a button, so that a large system stays simple at each level.</p>
+
+<h3 class="sub-title">Importing data</h3>
+<p class="explanation">Practical tasks supply data as text files to be imported into tables.</p>
+<ul>
+<li>A <strong>csv</strong> (comma-separated values) file is plain text with one record per line and fields separated by commas. Text that contains a comma is put inside a <strong>text qualifier</strong>, usually double quotation marks.</li>
+<li>A <strong>txt</strong> file is plain text; its fields are separated by a delimiter such as a tab, or sit in fixed-width columns.</li>
+</ul>
+<ol>
+<li>Open the file in a text editor first to see its delimiter, whether the first row holds field names, and any oddities (fields joined with <code>@</code>, dates in a different format).</li>
+<li>Choose import from a text file, pick the file, and choose delimited (and the delimiter: comma, tab, semicolon) or fixed width.</li>
+<li>Tick "first row contains field names" if it does, and set the text qualifier.</li>
+<li>Set each field's name and data type; skip any column the task says not to import.</li>
+<li>Choose the primary key (or let the software add an ID only if the task wants one), and import into a new table or append to an existing table.</li>
+<li>Open the table: check the number of records against the file, then set field sizes, formats and validation in design view.</li>
+</ol>
+<div class="callout warn"><p>Check the record count: mark schemes credit the exact number imported (for example 199, 796 and 38 records). If an import error table appears, some values did not match the data type; fix the type and import again rather than accept lost data.</p></div>
+
+<h3 class="sub-title">Exporting data</h3>
+<p class="explanation">Exporting saves data from the database in a format other software can open.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Export</th><th>What it gives</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Table</td><td>All the records and fields of a table</td><td>Back up the data, or move it to another database or a spreadsheet</td></tr>
+<tr><td>Query</td><td>Only the records and fields the query selects (including calculated fields)</td><td>Send a selection, such as this month's orders, to someone else or to a mail merge</td></tr>
+<tr><td>Report</td><td>The formatted report</td><td>Print, email or publish it (often as PDF or rtf)</td></tr>
+<tr><td>csv</td><td>Plain text with comma-separated fields, no formatting</td><td>Opened by almost any spreadsheet or database; a data source for mail merge</td></tr>
+<tr><td>txt</td><td>Plain text, delimited or fixed width</td><td>Any software, including simple text editors and older systems</td></tr>
+<tr><td>rtf</td><td>Rich text format: text with formatting (fonts, bold, tables)</td><td>Open a report or table in a word processor to edit or include it in a document</td></tr>
+</tbody></table></div>
+<ol>
+<li>Select the table, query or report in the navigation list.</li>
+<li>Choose export and the format (text file for csv or txt, rtf, or PDF for a report).</li>
+<li>For csv or txt, choose the delimiter, whether to include field names in the first row, and the text qualifier.</li>
+<li>Give the file name and location the task asks for, and save. Open the exported file to check it.</li>
+</ol>
+<div class="callout tip"><p>Practical tasks almost always ask for reports to be exported as PDF evidence (for example "step_3" files, one page wide, A4 portrait). PDF keeps the exact layout but cannot easily be edited; rtf can be edited; csv and txt keep only the data.</p></div>
+
+<p class="explanation">A summary query with a calculated field across three tables, in SQL. Change <code>SUM</code> to <code>AVG</code> or <code>COUNT</code>, or group by <code>Town</code>.</p>
+<div class="runner" data-lang="sql" data-title="Summary query with a calculated field"><pre class="runner-setup">CREATE TABLE Customer (Cust_No INTEGER PRIMARY KEY, Forename TEXT, Surname TEXT, Town TEXT, Monthly_Terms INTEGER);
+INSERT INTO Customer VALUES (1,'Amira','Hassan','Nairobi',1),(2,'Ben','Otieno','Mombasa',0),(3,'Chen','Li','Nairobi',0),(4,'Dina','Patel','Kisumu',1);
+CREATE TABLE Stock (Product_Code TEXT PRIMARY KEY, Description TEXT, Metal TEXT, Price REAL, Stock_Held INTEGER);
+INSERT INTO Stock VALUES ('RG000101','Opal ring','Gold',650,4),('RS000102','Plain ring','Silver',85,12),('NG000201','Opal necklace','Gold',920,2),('ES000301','Stud earrings','Silver',45,20),('BP000401','Bangle','Platinum',1200,1),('RG000105','Signet ring','Gold',480,6);
+CREATE TABLE Orders (Order_ID INTEGER PRIMARY KEY, Cust_No INTEGER REFERENCES Customer(Cust_No), Product_Code TEXT REFERENCES Stock(Product_Code), Order_Date TEXT, Quantity INTEGER);
+INSERT INTO Orders VALUES (1,1,'RG000101','2025-01-14',1),(2,3,'RS000102','2025-02-02',2),(3,2,'ES000301','2025-02-20',5),(4,1,'NG000201','2025-03-08',1),(5,4,'BP000401','2025-03-15',1),(6,3,'RG000105','2025-04-01',1),(7,4,'RG000101','2025-04-11',1);</pre><pre>SELECT Customer.Surname,
+       COUNT(Orders.Order_ID) AS Orders_Placed,
+       SUM(Orders.Quantity * Stock.Price) AS Total_Spent
+FROM Customer
+JOIN Orders ON Orders.Cust_No = Customer.Cust_No
+JOIN Stock ON Stock.Product_Code = Orders.Product_Code
+GROUP BY Customer.Surname
+ORDER BY Total_Spent DESC;</pre></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which planning tool shows layout and block widths but no colour?</p><div class="mcq-options"><button data-why="A mock-up shows exact colours, fonts and images.">Mock-up</button><button data-correct>Wireframe</button><button data-why="A style guide holds rules, not the position of blocks.">Style guide</button><button data-why="A prototype is a working model, not a layout outline.">Prototype</button></div><p class="mcq-why">A wireframe is an outline of layout only.</p></div>
-<div class="mcq"><p class="mcq-q">Why do developers use web-safe fonts?</p><div class="mcq-options"><button data-why="Web-safe fonts do not need to be downloaded, so this would be the opposite.">They must be downloaded from a server</button><button data-why="Web-safe fonts are common, not unusual.">They are unusual fonts that stand out</button><button data-why="Web-safe fonts do not change the page's colours.">They change the colours of the page</button><button data-correct>They are installed on most devices, so the page loads fast and looks the same</button></div><p class="mcq-why">Local installation gives speed and consistency.</p></div>
-<div class="mcq"><p class="mcq-q">Which CSS rule is used to embed your own font file?</p><div class="mcq-options"><button data-why="font-weight sets how bold text is.">font-weight</button><button data-why="@import-style colour rules do not load fonts; colour is set with color.">color</button><button data-correct>@font-face</button><button data-why="text-align positions text.">text-align</button></div><p class="mcq-why"><code>@font-face</code> names the font and gives its file with <code>src</code>.</p></div>
-<div class="mcq"><p class="mcq-q">A designer makes the heading larger and bolder than the body text. Which principle is this?</p><div class="mcq-options"><button data-why="Balance is about even visual weight on the page.">Balance</button><button data-why="Flow is the path the eye takes.">Flow</button><button data-correct>Visual hierarchy</button><button data-why="Colour theory is about choosing colours.">Colour theory</button></div><p class="mcq-why">Size and weight show which item is most important.</p></div>
+<div class="mcq"><p class="mcq-q">A Student_Trip table has the key Student_ID + Trip_ID, where both fields are primary keys of other tables. What kind of key is this?</p><div class="mcq-options"><button data-why="A foreign key links to another table, but here the two fields together form this table's primary key.">A foreign key</button><button data-correct>A compound key</button><button data-why="A single primary key is one field; this uses two.">A simple primary key</button><button data-why="An autonumber key is generated by the software, not made of other keys.">An autonumber key</button></div><p class="mcq-why">A compound key is a primary key made by combining more than one foreign key. It is typical of a link table.</p></div>
+<div class="mcq"><p class="mcq-q">How is a many-to-many relationship between Student and Course built?</p><div class="mcq-options"><button data-why="Relational databases cannot store a many-to-many link directly.">Link Student_ID to Course_ID directly</button><button data-why="That would repeat course data in every student record, like a flat file.">Put all course fields in the Student table</button><button data-correct>Add a link table holding both primary keys as foreign keys, giving two one-to-many relationships</button><button data-why="A one-to-one link would let each student take only one course.">Make it a one-to-one relationship</button></div><p class="mcq-why">The link table (Enrolment) sits on the "many" side of both one-to-many relationships.</p></div>
+<div class="mcq"><p class="mcq-q">In a query grid, <code>"Gold"</code> is on the Criteria row under Metal and <code>"Platinum"</code> is on the or row. <code>&gt;500</code> is only on the Criteria row under Price. Which records appear?</p><div class="mcq-options"><button data-why="The price criterion is not on the or row, so it does not apply to platinum.">Gold and platinum items over $500 only</button><button data-correct>Gold items over $500, and every platinum item</button><button data-why="A record cannot be both gold and platinum, so an AND of the two would find nothing; the rows are joined by OR.">No records</button><button data-why="The criteria do restrict the gold items to those over $500.">Every gold and every platinum item</button></div><p class="mcq-why">Each row is a separate AND group. To limit platinum by price too, repeat <code>&gt;500</code> on the or row.</p></div>
+<div class="mcq"><p class="mcq-q">A teacher always searches for students with a mark of 40 or more. Which query is best?</p><div class="mcq-options"><button data-correct>A static parameter query with <code>&gt;=40</code> in the criteria</button><button data-why="A prompt every time wastes time and risks a wrong value when the value never changes.">A dynamic parameter query that prompts for the pass mark</button><button data-why="A cross-tab summarises by two fields; it does not list the students.">A cross-tab query</button><button data-why="A delete query would remove the records.">A delete query</button></div><p class="mcq-why">The pass mark is fixed, so it can be hard coded: no prompt, no chance of a typing error.</p></div>
+<div class="mcq"><p class="mcq-q">Where should <code>=Sum([Fee])</code> go to show the total fee for each trader in a report grouped by trader?</p><div class="mcq-options"><button data-why="In the detail section it repeats for every record.">Detail section</button><button data-why="Page footers do not calculate aggregate totals reliably, and pages do not match groups.">Page footer</button><button data-why="The report footer gives one grand total for all traders.">Report footer</button><button data-correct>Trader group footer</button></div><p class="mcq-why">A calculated control in a group footer adds only the records of that group.</p></div>
 
-<!-- coverage: "10.1.1a wireframes" -> Designing web pages: the four tools (table, diagram) -->
-<!-- coverage: "10.1.1b mock-ups" -> same table, mark scheme callout -->
-<!-- coverage: "10.1.1c web-design style guide" -> same table -->
-<!-- coverage: "10.1.1d prototyping" -> same table, worked example -->
-<!-- coverage: "10.1.2a web-safe fonts" -> Web typography (h3), font stack -->
-<!-- coverage: "10.1.2b embedding web fonts" -> Web typography: @font-face and link -->
-<!-- coverage: "10.1.3a visual hierarchy" -> Visual hierarchy (h4) -->
-<!-- coverage: "10.1.3b flow" -> Flow (h4) -->
-<!-- coverage: "10.1.3c colour theory" -> Colour theory (h4) -->
-<!-- coverage: "10.1.3d balance and contrast" -> Balance and contrast (h4) -->
+<!-- coverage: "data type and field size: text" -> Data types and field sizes (h3) table row Text -->
+<!-- coverage: "data type and field size: alphanumeric" -> Data types and field sizes (h3) table row Alphanumeric; ms and warn callouts -->
+<!-- coverage: "data type and field size: numeric (integer, decimal)" -> Data types and field sizes (h3) rows Integer and Decimal -->
+<!-- coverage: "data type and field size: date" -> Data types and field sizes (h3) row Date -->
+<!-- coverage: "data type and field size: time" -> Data types and field sizes (h3) row Time -->
+<!-- coverage: "data type and field size: Boolean" -> Data types and field sizes (h3) row Boolean -->
+<!-- coverage: "the three relationships: one-to-one, one-to-many, many-to-many" -> The three relationships (h3), crow's foot SVG, ms callout -->
+<!-- coverage: "function of key fields: primary key" -> Key fields (h3) table and ms callout -->
+<!-- coverage: "function of key fields: compound key" -> Key fields (h3) table, ms callout, tip -->
+<!-- coverage: "function of key fields: foreign key" -> Key fields (h3) table and ms callout -->
+<!-- coverage: "function of key fields: composite key" -> Key fields (h3) table, ms callout, tip -->
+<!-- coverage: "referential integrity and its importance" -> Referential integrity (h3), ms callout, tip -->
+<!-- coverage: "difference between a flat file and a relational database and why one might be more appropriate" -> Flat files and relational databases (h3) table and "when each is more appropriate" -->
+<!-- coverage: "creating and using relationships: one-to-one, one-to-many" -> Creating and using relationships (h3) steps and "using relationships" -->
+<!-- coverage: "creating and interpreting an ERD: conceptual" -> Entity relationship diagrams (h3) table, conceptual ERD SVG, creating steps, ms callout -->
+<!-- coverage: "creating and interpreting an ERD: logical" -> Entity relationship diagrams (h3) table and creating step 6 -->
+<!-- coverage: "creating and interpreting an ERD: physical" -> Entity relationship diagrams (h3) table and physical Orders table -->
+<!-- coverage: "creating a relational database" -> Creating a relational database and setting key fields (h3) steps -->
+<!-- coverage: "setting key fields" -> Creating a relational database and setting key fields (h3) step 3; autonumber in Key fields (h3) -->
+<!-- coverage: "validate and verify data entry: using validation rules" -> Validation rules (h4) table -->
+<!-- coverage: "testing validation applied to a database" -> Testing validation applied to a database (h4) test plan -->
+<!-- coverage: "verifying data entry" -> Verifying data entry (h4) -->
+<!-- coverage: "query types: when static and dynamic parameters should be used" -> Static and dynamic parameters compared (h4) table and ms callout -->
+<!-- coverage: "query types: when simple, complex, nested and summary (including cross-tab/pivot) should be used" -> Choosing the right type of query (h3) table and ms callout -->
+<!-- coverage: "searches: simple query on a single criterion" -> Simple query on a single criterion (h4) grid -->
+<!-- coverage: "searches: complex queries using multiple criteria" -> Complex queries using multiple criteria (h4) AND, OR, AND with OR, NOT grids; derive example; SQL runner -->
+<!-- coverage: "searches: static parameter queries" -> Static parameter queries (h4) grid -->
+<!-- coverage: "searches: dynamic parameter queries" -> Dynamic parameter queries (h4) grid, ms and warn callouts -->
+<!-- coverage: "searches: nested queries" -> Nested queries (h4) query on a query, subquery grid and SQL listing -->
+<!-- coverage: "searches: using queries to find and remove duplicate records" -> Finding and removing duplicate records (h4) -->
+<!-- coverage: "searches: queries to create new tables, append, delete and update" -> Action queries (h4) table and update grid -->
+<!-- coverage: "searches: summarising data (including cross-tab queries)" -> Summarising data and cross-tab queries (h4) grids and result; summary SQL runner -->
+<!-- coverage: "searches: text, numeric, date, time, wildcard, Boolean operators AND OR NOT, >, <, =, >=, <=" -> Operators and criteria for each kind of data (h4) table; Complex queries (h4) -->
+<!-- coverage: "calculations with arithmetic operations and numeric and logical functions" -> Calculations (h3) listing and bullets (Round, Int, Sum, Avg, IIf) -->
+<!-- coverage: "calculated controls and calculated fields" -> Calculations (h3) both listings and comparison table; report controls table -->
+<!-- coverage: "sorting: ascending, descending, on more than one criterion" -> Sorting data (h3) and example table -->
+<!-- coverage: "form: font styles and sizes" -> Designing and creating a data entry form (h3) table row -->
+<!-- coverage: "form: spacing between fields" -> form table row -->
+<!-- coverage: "form: object width and height to display data" -> form table row -->
+<!-- coverage: "form: use of white space" -> form table row -->
+<!-- coverage: "form: radio buttons" -> form table row -->
+<!-- coverage: "form: drop-down menus" -> form table row -->
+<!-- coverage: "form: highlighting key fields" -> form table row -->
+<!-- coverage: "form: form controls" -> form table row and steps -->
+<!-- coverage: "form: linked subforms" -> form table row and step 7 -->
+<!-- coverage: "report: grouped report" -> Grouped reports (h4) steps; report sections list -->
+<!-- coverage: "report: controls" -> Controls and calculated controls in reports (h4) -->
+<!-- coverage: "report: calculated controls" -> Controls and calculated controls in reports (h4) table and tip -->
+<!-- coverage: "designing, creating and editing a database report" -> Designing, creating and editing a database report (h3); Editing a report (h4) -->
+<!-- coverage: "switchboard/menu" -> Designing and creating a switchboard or menu (h3) -->
+<!-- coverage: "importing data: csv, txt" -> Importing data (h3) -->
+<!-- coverage: "exporting data: table, query, report, csv, txt, rtf" -> Exporting data (h3) table and steps -->

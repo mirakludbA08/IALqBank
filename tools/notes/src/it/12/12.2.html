@@ -1,120 +1,233 @@
-<h2 class="section-title" id="sp-12-2"><span class="spec-badge"><small>Spec</small>12.2</span>Relational databases</h2>
+<h2 class="section-title" id="sp-12-2"><span class="spec-badge"><small>Spec</small>12.2</span>Data mining</h2>
 
-<div class="callout spec"><ul>
-<li>What data redundancy is and the problems it causes.</li>
-<li>What normalisation is and why it is needed.</li>
-<li>How to normalise data into first, second and third normal forms.</li>
-<li>How to design a logical data model: normalised data, relations and relationships.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: describe the process of data mining; describe the tasks in each of its six stages (business understanding, data understanding, data preparation, data modelling, evaluation and deployment); explain how and why data mining is used in national security, surveillance, businesses, scientific research, healthcare and the analysis of social and economic trends; and discuss the advantages and disadvantages of data mining to individuals and organisations, including having all the information in one place and the ethical and privacy concerns.</p></div>
 
 <ul class="key-concepts">
-<li><strong>Redundancy</strong> is the same data stored more than once.</li>
-<li>Redundancy wastes storage and causes insert, update and delete anomalies and inconsistency.</li>
-<li><strong>Normalisation</strong> splits data into linked tables so each fact is stored once.</li>
-<li>1NF: no repeating groups. 2NF: no partial dependencies. 3NF: no non-key dependencies.</li>
-<li>Write tables as Table (<u>primary key</u>, field, foreign key*). Relationships are one-to-many, one-to-one or many-to-many.</li>
+<li><strong>Data mining</strong> is analysing a large quantity of data to discover trends, patterns and relationships that were not known before, so that predictions and decisions can be made.</li>
+<li>The six stages in order: business understanding, data understanding, data preparation, data modelling, evaluation, deployment. The process is a cycle: evaluation can send the project back to an earlier stage.</li>
+<li>The model is checked against the <strong>success criteria</strong> set in the business understanding stage.</li>
+<li>Businesses use it for targeted marketing, fraud detection and predicting demand; healthcare for finding causes of disease and effective treatments; governments for security and trends.</li>
+<li>The main drawbacks are privacy and ethical concerns, cost, the skills needed and inaccurate results from poor data.</li>
 </ul>
 
-<h3 class="sub-title">Data redundancy and its problems</h3>
-<p class="explanation"><strong>Data redundancy</strong> means the same data is stored more than once. A flat file where a customer's address is repeated on every order row is an example.</p>
-<p class="explanation">Problems:</p>
-<ul>
-<li><strong>Wasted storage</strong>, which costs money and slows searching and backups.</li>
-<li><strong>Inconsistency</strong>: one copy is changed and the others are not, so the database holds conflicting values and integrity is lost.</li>
-<li><strong>Update anomaly</strong>: changing one fact means changing many rows. Missing one causes errors.</li>
-<li><strong>Insert anomaly</strong>: you cannot add a fact without another. For example, you cannot add a new product until someone orders it.</li>
-<li><strong>Delete anomaly</strong>: deleting one record removes other facts too. Deleting the only order for a customer also deletes the customer.</li>
-</ul>
-<div class="callout ms"><p>"Explain one benefit of removing redundancy" is a linked 2 marks: less storage used; values cannot get out of step, so data is more consistent; faster queries. Say the benefit and then the reason.</p></div>
-
-<h3 class="sub-title">Normalisation: concept and need</h3>
-<p class="explanation"><strong>Normalisation</strong> is a step-by-step process that organises data into separate related tables so that redundancy is removed and each fact is held once. Tables are linked by keys.</p>
-<p class="explanation">Need: it reduces redundancy, avoids the anomalies above, improves consistency and integrity (related data is changed in one place) and makes the database easier to maintain.</p>
-<div class="callout ms"><p>A benefit "other than reduced redundancy" is credited as: improved consistency or fewer insert, update and delete anomalies, because related data changes together; or better integrity, because related data is held in one place. "More accurate" or "up to date" alone is not credited.</p></div>
-
-<h3 class="sub-title">Keys</h3>
-<ul>
-<li>A <strong>primary key</strong> uniquely identifies each record in a table. It is underlined.</li>
-<li>A <strong>composite key</strong> is a primary key made of two or more fields together.</li>
-<li>A <strong>foreign key</strong> is a field that holds the primary key of another table, creating a link. It is marked with a star (*).</li>
-</ul>
-<p class="explanation">The notation used in exams is one line per table: <code>Employee (<u>empID</u>, empName, postcode)</code>. A foreign key is shown as <code>empID*</code>. A composite key underlines every field in it.</p>
-
-<h3 class="sub-title">First, second and third normal form</h3>
-<div class="table-wrap"><table><thead><tr><th>Form</th><th>Rule</th><th>Fix</th></tr></thead><tbody>
-<tr><td><strong>1NF</strong></td><td>Every field holds one value (atomic). No repeating groups of fields or rows. There is a primary key.</td><td>Split repeats into separate rows; choose a key.</td></tr>
-<tr><td><strong>2NF</strong></td><td>In 1NF, and every non-key field depends on the <em>whole</em> key. No <strong>partial dependency</strong> (only matters with a composite key).</td><td>Move fields that depend on part of the key to their own table.</td></tr>
-<tr><td><strong>3NF</strong></td><td>In 2NF, and no non-key field depends on another non-key field (<strong>transitive dependency</strong>).</td><td>Move those fields to their own table; keep the link as a foreign key.</td></tr>
+<h3 class="sub-title">The process of data mining</h3>
+<p class="explanation"><strong>Data mining</strong> is the process of analysing very large quantities of data, often from many sources (a <strong>data warehouse</strong>), to find patterns, trends and relationships. It uses software that applies statistics and machine learning to the data. The results are turned into a <strong>model</strong>: a set of rules or a formula that describes the patterns and can predict outcomes for new data.</p>
+<p class="explanation">Data mining looks for:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Task</th><th>What it finds</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Anomaly (outlier) detection</td><td>Records that do not fit the usual pattern.</td><td>An unusual card payment that may be fraud.</td></tr>
+<tr><td>Association (dependency) rules</td><td>Items or events that occur together.</td><td>Customers who buy bread often buy butter.</td></tr>
+<tr><td>Clustering</td><td>Groups of similar records, without groups being set in advance.</td><td>Groups of customers with similar buying habits.</td></tr>
+<tr><td>Classification</td><td>Puts new records into known groups.</td><td>Classing a loan applicant as low or high risk.</td></tr>
+<tr><td>Regression</td><td>A formula that predicts a number from other values.</td><td>Predicting next month's sales.</td></tr>
+<tr><td>Summarisation</td><td>A short overview of the data, with charts and tables.</td><td>A report on an economic trend.</td></tr>
 </tbody></table></div>
-<p class="explanation">A way to remember 3NF: every non-key field depends on the key, the whole key and nothing but the key.</p>
+<div class="callout ms"><p>"Describe what is meant by data mining" (2 marks): analysing a large quantity of data (1) to discover trends and patterns (1).</p></div>
 
-<div class="derive" data-title="Normalise an orders table to 3NF">
-<div class="step"><p>Unnormalised data: Order (OrderID, OrderDate, CustID, CustName, then for each item bought: ProdID, ProdName, Qty). One order can contain many items.</p></div>
-<div class="step"><p><strong>1NF.</strong> Remove the repeating group so each row holds one item. The key becomes OrderID and ProdID together.</p><p>Order (<u>OrderID</u>, <u>ProdID</u>, OrderDate, CustID, CustName, ProdName, Qty)</p></div>
-<div class="step"><p><strong>2NF.</strong> OrderDate, CustID and CustName depend only on OrderID. ProdName depends only on ProdID. Only Qty needs both. Split:</p><p>Order (<u>OrderID</u>, OrderDate, CustID, CustName)<br>OrderLine (<u>OrderID</u>*, <u>ProdID</u>*, Qty)<br>Product (<u>ProdID</u>, ProdName)</p></div>
-<div class="step"><p><strong>3NF.</strong> In Order, CustName depends on CustID, which is not the key. Move it out:</p><p>Order (<u>OrderID</u>, OrderDate, CustID*)<br>Customer (<u>CustID</u>, CustName)<br>OrderLine (<u>OrderID</u>*, <u>ProdID</u>*, Qty)<br>Product (<u>ProdID</u>, ProdName)</p><p class="why">Check: each fact (customer name, product name) is stored once, and every non-key field depends on its table's key only.</p></div>
-</div>
+<h3 class="sub-title">Stages in the data mining process</h3>
+<p class="explanation">The six stages come from a standard method for data mining projects. They are carried out in order, but the process is iterative: the team often goes back to an earlier stage, and after deployment a new cycle can begin.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 330" role="img" aria-label="The six stages of data mining in a cycle: business understanding, data understanding, data preparation, data modelling, evaluation, deployment, with arrows back from evaluation to business understanding and between understanding stages and between preparation and modelling">
+<defs><marker id="arr-12-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="30" y="30" width="190" height="50"/>
+<text class="dg-text" x="125" y="52" text-anchor="middle">1 Business</text>
+<text class="dg-text" x="125" y="70" text-anchor="middle">understanding</text>
+<rect class="dg-box" x="265" y="30" width="190" height="50"/>
+<text class="dg-text" x="360" y="52" text-anchor="middle">2 Data</text>
+<text class="dg-text" x="360" y="70" text-anchor="middle">understanding</text>
+<rect class="dg-box" x="500" y="30" width="190" height="50"/>
+<text class="dg-text" x="595" y="52" text-anchor="middle">3 Data</text>
+<text class="dg-text" x="595" y="70" text-anchor="middle">preparation</text>
+<rect class="dg-box" x="500" y="200" width="190" height="50"/>
+<text class="dg-text" x="595" y="230" text-anchor="middle">4 Data modelling</text>
+<rect class="dg-accent" x="265" y="200" width="190" height="50"/>
+<text class="dg-text" x="360" y="230" text-anchor="middle">5 Evaluation</text>
+<rect class="dg-fill" x="30" y="200" width="190" height="50"/>
+<text class="dg-text" x="125" y="230" text-anchor="middle">6 Deployment</text>
+<line class="dg-line" x1="220" y1="50" x2="263" y2="50" marker-end="url(#arr-12-2-a)"/>
+<line class="dg-line" x1="265" y1="65" x2="222" y2="65" marker-end="url(#arr-12-2-a)"/>
+<line class="dg-line" x1="455" y1="55" x2="498" y2="55" marker-end="url(#arr-12-2-a)"/>
+<line class="dg-line" x1="580" y1="80" x2="580" y2="198" marker-end="url(#arr-12-2-a)"/>
+<line class="dg-line" x1="615" y1="200" x2="615" y2="82" marker-end="url(#arr-12-2-a)"/>
+<line class="dg-line" x1="500" y1="225" x2="457" y2="225" marker-end="url(#arr-12-2-a)"/>
+<line class="dg-line" x1="265" y1="225" x2="222" y2="225" marker-end="url(#arr-12-2-a)"/>
+<polyline class="dg-dash" points="340,200 340,140 160,140 160,82" fill="none" marker-end="url(#arr-12-2-a)"/>
+<text class="dg-small" x="250" y="132" text-anchor="middle">criteria not met: go back</text>
+<line class="dg-dash" x1="60" y1="200" x2="60" y2="82" marker-end="url(#arr-12-2-a)"/>
+<text class="dg-small" x="70" y="170" text-anchor="start">new cycle</text>
+<text class="dg-small" x="360" y="290" text-anchor="middle">After deployment the model is monitored, and a new cycle can begin.</text>
+</svg>
+<figcaption>The data mining cycle. Two-way arrows show stages the team often moves back and forth between; the dashed arrows show returning to the start.</figcaption></figure>
 
-<div class="derive" data-title="Normalise employees with several phone numbers and projects">
-<div class="step"><p>Flat data: empID, empName, postcode, telephone (several per employee), projID, projName (an employee works on several projects).</p></div>
-<div class="step"><p>Employee facts depend on empID alone: Employee (<u>empID</u>, empName, postcode).</p></div>
-<div class="step"><p>Telephone numbers repeat for an employee: Contact (<u>empID</u>*, <u>telephone</u>) with a composite key.</p></div>
-<div class="step"><p>Project facts depend on projID alone: Project (<u>projID</u>, projName). Which employee works on which project is a many-to-many link, so use Work (<u>empID</u>*, <u>projID</u>*).</p><p class="why">A many-to-many relationship is always broken into two one-to-many relationships with a linking table.</p></div>
-</div>
-<div class="callout ms"><p>For "write a third normal form model" the marks are for: the right number of tables, a primary key in each (composite where needed), only the correct foreign keys, every field in the right table with nothing missing or extra, and correct notation (one line per table, keys underlined, foreign keys starred). Without the parenthetical notation the maximum is reduced by one mark.</p></div>
-<div class="callout warn"><p>Common mistakes: forgetting the linking table for a many-to-many; leaving a repeating item inside a table; putting a foreign key in the wrong table (it goes on the "many" side); mixing two different valid solutions.</p></div>
-
-<h3 class="sub-title">Logical data model: relations and relationships</h3>
-<p class="explanation">A <strong>logical data model</strong> shows the entities (tables or relations), their attributes (fields), the keys and the relationships between entities. It does not say which DBMS will be used. It is drawn as an entity-relationship (E-R) diagram or written in the one-line notation.</p>
-<p class="explanation">An <strong>entity</strong> is something we store data about (Customer). A <strong>relation</strong> is the table that holds it. Relationship types:</p>
+<h4>1 Business understanding</h4>
+<p class="explanation">Understand what the organisation wants to achieve before touching any data.</p>
 <ul>
-<li><strong>One-to-one (1:1)</strong>: one record matches one record, such as one person and one passport.</li>
-<li><strong>One-to-many (1:M)</strong>: one customer places many orders. The foreign key sits in the "many" table.</li>
-<li><strong>Many-to-many (M:M)</strong>: a student takes many courses and a course has many students. It is replaced by a linking table.</li>
+<li>Identify the <strong>business goals</strong> (for example "reduce card fraud losses by 20%").</li>
+<li>Assess the situation: the problem, the resources, staff, data available, risks, costs and benefits.</li>
+<li>Define the <strong>data mining goals</strong> in technical terms (for example "predict whether a transaction is fraudulent") and the <strong>success criteria</strong> for the model.</li>
+<li>Produce a <strong>project plan</strong> with the stages, timings and tools.</li>
 </ul>
 
-<figure class="diagram">
-<svg viewBox="0 0 720 200" role="img" aria-label="E-R diagram: Customer one-to-many Order, Order one-to-many OrderLine, Product one-to-many OrderLine">
-<defs><marker id="arr-12-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="dg-fill" x="10" y="60" width="140" height="70" rx="6"/>
-<text class="dg-bold" x="80" y="85" text-anchor="middle">Customer</text>
-<text class="dg-small" x="80" y="108" text-anchor="middle">CustID, CustName</text>
-<rect class="dg-fill" x="200" y="60" width="140" height="70" rx="6"/>
-<text class="dg-bold" x="270" y="85" text-anchor="middle">Order</text>
-<text class="dg-small" x="270" y="108" text-anchor="middle">OrderID, CustID*</text>
-<rect class="dg-fill" x="390" y="60" width="140" height="70" rx="6"/>
-<text class="dg-bold" x="460" y="85" text-anchor="middle">OrderLine</text>
-<text class="dg-small" x="460" y="108" text-anchor="middle">OrderID*, ProdID*</text>
-<rect class="dg-fill" x="570" y="60" width="140" height="70" rx="6"/>
-<text class="dg-bold" x="640" y="85" text-anchor="middle">Product</text>
-<text class="dg-small" x="640" y="108" text-anchor="middle">ProdID, ProdName</text>
-<line class="dg-line" x1="150" y1="95" x2="200" y2="95"/>
-<line class="dg-line" x1="340" y1="95" x2="390" y2="95"/>
-<line class="dg-line" x1="530" y1="95" x2="570" y2="95"/>
-<path class="dg-line" d="M186,95 L200,85 M186,95 L200,105"/>
-<path class="dg-line" d="M376,95 L390,85 M376,95 L390,105"/>
-<path class="dg-line" d="M544,95 L530,85 M544,95 L530,105"/>
-<text class="dg-small" x="360" y="170" text-anchor="middle">A crow's foot is the "many" end. * marks a foreign key.</text>
-</svg>
-<figcaption>A logical data model for the orders example. Each line is a one-to-many relationship; 1 is at the "one" end and M at the "many" end.</figcaption></figure>
+<h4>2 Data understanding</h4>
+<p class="explanation">Find out what data exists and whether it is good enough.</p>
+<ul>
+<li>Gather (collect) the initial data and list its sources.</li>
+<li>Describe and document the data: its format, number of records, fields and their meaning.</li>
+<li>Load (populate) the data into the analysis tool.</li>
+<li>Explore the data: look for anomalies and make visual checks (charts) for early patterns.</li>
+<li>Verify the data quality: is it complete, correct, with missing values or errors?</li>
+</ul>
 
-<div class="derive" data-title="Designing a logical data model from a scenario">
-<div class="step"><p>A canoe shop has Equipment, Customers and Technicians. Customers rent equipment. Technicians inspect equipment. Draw the model.</p></div>
-<div class="step"><p>Customers and equipment are many-to-many (a customer rents many items; an item is rented many times). Add a Rental entity.</p></div>
-<div class="step"><p>Equipment and technicians are many-to-many through inspections. Add an Inspection entity.</p></div>
-<div class="step"><p>Relationships, all one-to-many: Equipment-Rental, Customer-Rental, Equipment-Inspection, Technician-Inspection. Foreign keys go in Rental and Inspection.</p><p class="why">Linking entities hold the foreign keys of both sides.</p></div>
+<h4>3 Data preparation</h4>
+<p class="explanation">Turn the raw data into the final data set for modelling. This is often the longest stage.</p>
+<ul>
+<li>Select the relevant data (which records and fields), taking account of quality and technical limits.</li>
+<li>Clean the data: remove corrupt or duplicate records, correct errors, deal with missing values, remove irrelevant data.</li>
+<li>Construct data: create derived fields or records (for example age from date of birth, total spend per customer).</li>
+<li>Integrate data: merge data from different sources.</li>
+<li>Format the data, and summarise or aggregate it where needed, so that the modelling tool can use it.</li>
+</ul>
+
+<h4>4 Data modelling</h4>
+<p class="explanation">Apply data mining techniques to the prepared data to build the model.</p>
+<ul>
+<li>Select the modelling technique (clustering, classification, association, regression).</li>
+<li>Design a test: split the data into a training set (to build the model) and a test set (to check it).</li>
+<li>Build the model by running the tool on the training data.</li>
+<li>Assess the model technically: how accurate it is on the test data. Adjust settings and rebuild if needed; go back to data preparation if the data needs changing.</li>
+</ul>
+
+<h4>5 Evaluation</h4>
+<p class="explanation">Decide whether the model meets the business goals.</p>
+<ul>
+<li>Check the model against the success criteria set in business understanding.</li>
+<li>Review the whole process and the outcomes of earlier tests: was anything missed?</li>
+<li>Produce evaluation reports.</li>
+<li>Decide the next step: if the criteria are not met, send the model back for amendment (to an earlier stage); if they are met, move to deployment.</li>
+</ul>
+
+<h4>6 Deployment</h4>
+<p class="explanation">Put the model to use in the organisation.</p>
+<ul>
+<li>Plan how the model will be used and how the results will be reported.</li>
+<li>Apply the model to new data (for example, check each new transaction for fraud).</li>
+<li>Plan monitoring and maintenance, because the data and patterns change over time.</li>
+<li>Produce the final report and review the project for errors and lessons learnt.</li>
+</ul>
+<div class="callout ms"><p>Questions ask "describe the tasks in the ... phase" for 3 or 4 marks. One mark per task, so learn three or four for each stage. For data preparation the credited tasks are: select relevant data, select by quality or technical limits, remove corrupt records, clean irrelevant data, construct derived records, merge, summarise or aggregate. For evaluation: check against success criteria, send back for amendment if not met, check earlier test outcomes, produce reports, move to deployment if met.</p></div>
+<div class="callout tip"><p>Keep data understanding (look at the data) separate from data preparation (change the data). One past mark scheme for "data modelling" also credited data understanding tasks such as gathering and exploring data, but the safe answer describes choosing a technique, designing a test, building and assessing the model.</p></div>
+
+<div class="derive" data-title="Describe the process of creating a fraud detection model for a bank (8 marks)">
+<div class="step"><p>A data mining company is asked to build a model that flags fraudulent card transactions. Describe the process.</p></div>
+<div class="step"><p><strong>Business understanding:</strong> meet the bank to agree the goal (cut fraud losses), assess the resources and data available, set the data mining goal (classify each transaction as fraud or not) and success criteria (for example catch 90% of fraud with few false alarms), and write a project plan.</p></div>
+<div class="step"><p><strong>Data understanding:</strong> collect past transaction records, including those known to be fraud; describe the fields (amount, time, place, shop type); explore them for patterns such as payments in two countries within an hour; check the quality.</p></div>
+<div class="step"><p><strong>Data preparation:</strong> select the useful fields, remove duplicate and corrupt records, derive new fields such as "distance from last transaction", and merge customer and transaction data.</p></div>
+<div class="step"><p><strong>Modelling:</strong> choose a classification technique, train it on part of the data and test it on the rest.</p></div>
+<div class="step"><p><strong>Evaluation:</strong> compare the results with the success criteria; if too many genuine payments are flagged, go back and improve the model.</p><p><strong>Deployment:</strong> install the model in the bank's system to check every new transaction in real time, document it, and monitor and update it as fraudsters change methods.</p><p class="why">Up to one mark is given for naming three stages; the rest are for describing what happens in each, applied to the bank.</p></div>
 </div>
-<div class="callout ms"><p>E-R diagram questions credit: each entity with a primary key, all attributes present with none extra, foreign keys in the "many" entity, new entities where needed (such as Comment or Photographer), and the correct relationship type on each link.</p></div>
 
-<div class="callout ms"><p>The 6-mark "discuss problems of redundancy and how normalisation helps" is levelled. Cover wasted storage and cost, anomalies, inconsistency harming integrity; then normalisation splits data into tables linked by keys, stores each field once and reaches 3NF. A balanced, developed discussion reaches the top level.</p></div>
+<h3 class="sub-title">How and why data mining is used</h3>
+
+<h4>National security</h4>
+<p class="explanation">Intelligence agencies mine phone records, travel records, financial transactions and internet activity to find links between suspects and patterns that suggest a planned attack. Anomaly detection flags unusual behaviour, such as large transfers to known groups. Why: to prevent terrorism and serious crime before it happens, and to direct limited investigators to the highest risks.</p>
+
+<h4>Surveillance</h4>
+<p class="explanation">Data from CCTV with facial recognition, number-plate cameras, mobile phone locations and online activity is mined to track the movements of people and vehicles and to identify them. Why: to find suspects and missing people, to gather evidence, and to spot patterns of crime in particular places and times so police can be sent there.</p>
+
+<h4>Businesses</h4>
+<ul>
+<li><strong>Marketing:</strong> find which products are bought together (market basket analysis) to place them together or offer deals; group customers by recency, frequency and spend (RFM); send targeted coupons, emails and social media adverts; time sales; measure how well campaigns worked; analyse sales by demographic.</li>
+<li><strong>Predicting demand</strong> so the right stock is ordered and waste is cut.</li>
+<li><strong>Banking and finance:</strong> detect fraud by spotting unusual transactions; credit scoring (predict whether a loan will be repaid); find links between products to cross-sell; find trends in portfolios and investments.</li>
+<li><strong>Improving processes:</strong> detect faults in production, make operations more efficient.</li>
+<li>Why: to increase sales and profit, reduce costs and losses, and make decisions based on evidence rather than guesses.</li>
+</ul>
+<div class="callout example"><p>A supermarket mines loyalty card data and finds that a group of customers buys baby products. It sends them vouchers for nappies and baby food. More of these customers return, so profits rise.</p></div>
+
+<h4>Scientific research</h4>
+<p class="explanation">Scientists collect far more data than people can read: genome sequences, climate readings, telescope images, results from particle experiments. Data mining finds patterns and relationships in it, such as genes linked to a disease, or trends in temperature. Why: to form and test hypotheses faster and make discoveries that would not be found by hand.</p>
+
+<h4>Healthcare</h4>
+<ul>
+<li>Find patterns and trends in patient data, such as how a disease spreads.</li>
+<li>Analyse the causes of disease (links between lifestyle and illness).</li>
+<li>Assess which treatments are most effective for which patients.</li>
+<li>Standardise and speed up diagnosis by matching symptoms with past cases.</li>
+<li>Reduce costs by finding patterns in insurance claims and resource use.</li>
+<li>Detect fraudulent claims and abnormal outcomes (for example a hospital with unusually high death rates).</li>
+</ul>
+
+<h4>Analysis of social and economic trends</h4>
+<p class="explanation">Governments, economists and businesses mine census data, social media posts, search data, prices and spending records to see how society and the economy are changing: unemployment, house prices, spending habits, public opinion, migration. Why: to predict future trends, plan services (schools, hospitals, transport) and make economic policy. To give an overview of an economic trend, the tasks are: detect anomalies, find dependencies and relationships, cluster and classify the data, model the trend with regression, and summarise and report it with charts and tables.</p>
+
+<h3 class="sub-title">Advantages and disadvantages of data mining</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Organisations</td><td>
+<ul>
+<li>All the information is in one place (a data warehouse), so it can be analysed together and patterns across departments are found.</li>
+<li>Finds trends to predict customer behaviour and market changes.</li>
+<li>Targeted marketing and sales increase profit.</li>
+<li>Detects fraud and assesses loan risk.</li>
+<li>Decisions are faster and more reliable, based on evidence.</li>
+<li>Makes processes more efficient and detects faults.</li>
+</ul></td><td>
+<ul>
+<li>Expensive software, hardware and storage for huge data sets.</li>
+<li>The tools are complex and need skilled, costly staff.</li>
+<li>Inaccurate or irrelevant data gives wrong results and bad decisions.</li>
+<li>With all data in one place, a single breach exposes everything: a security liability and legal risk.</li>
+<li>Must comply with data protection law; data may need anonymising.</li>
+<li>Patterns found may be coincidences, not causes.</li>
+</ul></td></tr>
+<tr><td>Individuals</td><td>
+<ul>
+<li>Offers and adverts that match their interests.</li>
+<li>Their accounts are protected by fraud detection.</li>
+<li>Better healthcare from research and faster diagnosis.</li>
+<li>Better public services planned from trends.</li>
+</ul></td><td>
+<ul>
+<li>Loss of privacy: personal details and habits are analysed, often without them knowing.</li>
+<li>Loss of control over their data, which may be sold or shared.</li>
+<li>Data may not be anonymised, so individuals can be identified.</li>
+<li>Misuse: discrimination (refused a loan or insurance because of a group they belong to), or manipulation by targeted adverts.</li>
+<li>Stolen data can lead to identity theft.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h4>Ethical and privacy concerns</h4>
+<ul>
+<li><strong>Consent:</strong> people often do not know that data collected for one purpose (a loyalty card) is being mined for another.</li>
+<li><strong>Profiling and discrimination:</strong> a model may treat people unfairly because of patterns in their group, such as postcode, age or ethnicity.</li>
+<li><strong>Surveillance:</strong> governments mining everyone's data treat innocent people as suspects.</li>
+<li><strong>Re-identification:</strong> even anonymised data can sometimes be linked back to individuals by combining sources.</li>
+<li><strong>Security:</strong> the organisation is responsible for keeping huge amounts of personal data safe.</li>
+</ul>
+<div class="callout ms"><p>In 8-mark "discuss the benefits and drawbacks of data mining" questions, up to 2 marks go for describing data mining, and the maximum for one side is 6. A one-sided answer to a 6-mark question is capped at 5, and a list at 4. Explain each point in the scenario, for example "the bank can detect a fraudulent payment in real time, so it can stop the card before more money is lost".</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which problem is an update anomaly?</p><div class="mcq-options"><button data-why="That describes wasted storage.">The database uses extra disk space.</button><button data-correct>A customer's address is changed on one row but not on others.</button><button data-why="That describes a delete anomaly.">Deleting an order removes the only copy of the customer.</button><button data-why="That describes an insert anomaly.">A new product cannot be added until it is ordered.</button></div><p class="mcq-why">An update anomaly appears when repeated data must be changed in many places.</p></div>
-<div class="mcq"><p class="mcq-q">A table has a composite key. A field depends on only part of the key. The table breaks:</p><div class="mcq-options"><button data-why="1NF is about repeating groups and atomic values.">1NF</button><button data-why="3NF is about dependence on non-key fields.">3NF</button><button data-correct>2NF</button><button data-why="Normal forms are not about validation.">Validation rules</button></div><p class="mcq-why">A partial dependency breaks second normal form.</p></div>
-<div class="mcq"><p class="mcq-q">In Order (OrderID, Date, CustID, CustName), CustName depends on CustID. What is this?</p><div class="mcq-options"><button data-why="A partial dependency needs a composite key.">A partial dependency</button><button data-why="A repeating group is several values in one row.">A repeating group</button><button data-why="A foreign key links tables; this is a dependency.">A foreign key</button><button data-correct>A transitive dependency, removed in 3NF</button></div><p class="mcq-why">A non-key field depends on another non-key field, so CustName moves to a Customer table.</p></div>
-<div class="mcq"><p class="mcq-q">How is a many-to-many relationship handled in a logical model?</p><div class="mcq-options"><button data-why="Two tables cannot hold a many-to-many link directly.">Put a foreign key in either table</button><button data-correct>Add a linking table with a foreign key to each side</button><button data-why="Duplicating records is redundancy.">Repeat the records in both tables</button><button data-why="Removing data loses information.">Delete one of the entities</button></div><p class="mcq-why">The linking table turns it into two one-to-many relationships.</p></div>
+<div class="mcq"><p class="mcq-q">In which stage are the success criteria for the model first set?</p><div class="mcq-options"><button data-correct>Business understanding</button><button data-why="Evaluation checks the model against the criteria; it does not set them.">Evaluation</button><button data-why="Data understanding looks at the data available.">Data understanding</button><button data-why="Deployment puts the model to use.">Deployment</button></div><p class="mcq-why">The goals and success criteria are agreed at the start, then used in evaluation.</p></div>
+<div class="mcq"><p class="mcq-q">Removing corrupt records and creating a new field for "age" from date of birth happens in...</p><div class="mcq-options"><button data-why="Data understanding explores and checks the data but does not change it.">data understanding</button><button data-correct>data preparation</button><button data-why="Modelling applies techniques to data that is already prepared.">data modelling</button><button data-why="Deployment uses the finished model.">deployment</button></div><p class="mcq-why">Data preparation cleans, selects, constructs and merges data to make the final data set.</p></div>
+<div class="mcq"><p class="mcq-q">The model fails to meet the success criteria. What happens next?</p><div class="mcq-options"><button data-why="It must not be used if it does not meet the criteria.">It is deployed anyway and monitored</button><button data-why="The process is a cycle; a failed model is improved.">The project is always cancelled</button><button data-correct>It is sent back to an earlier stage to be amended</button><button data-why="The data is not destroyed; it is reused.">All the data is deleted</button></div><p class="mcq-why">Evaluation either sends the model back for amendment or approves it for deployment.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of having all the data in one place?</p><div class="mcq-options"><button data-why="This is an advantage.">Patterns across departments can be found</button><button data-correct>One security breach can expose all of it</button><button data-why="This is an advantage.">Analysis is quicker</button><button data-why="This is an advantage.">Data from many sources can be combined</button></div><p class="mcq-why">Holding everything together makes the store a valuable target and a legal liability.</p></div>
+<div class="mcq"><p class="mcq-q">A hospital mines patient records to find which drug works best for a type of cancer. This is an example of...</p><div class="mcq-options"><button data-why="This is about treatment, not security.">national security</button><button data-correct>healthcare: assessing the effectiveness of treatments</button><button data-why="No people are being watched or tracked.">surveillance</button><button data-why="This is not about society or the economy.">economic trend analysis</button></div><p class="mcq-why">Assessing treatment effectiveness is one of the main credited uses in healthcare.</p></div>
 
-<!-- coverage: "concept of data redundancy and problems" -> Data redundancy and its problems (h3) -->
-<!-- coverage: "concept of and need for normalisation" -> Normalisation: concept and need (h3) -->
-<!-- coverage: "normalise into first, second and third normal forms" -> Keys; First, second and third normal form (h3) with worked examples -->
-<!-- coverage: "design a logical data model (normalised data, relations, relationships)" -> Logical data model: relations and relationships (h3) -->
+<!-- coverage: "process of data mining" -> The process of data mining (h3), tasks table, ms callout -->
+<!-- coverage: "stages: 1 Business understanding" -> 1 Business understanding (h4); cycle diagram -->
+<!-- coverage: "stages: 2 Data understanding" -> 2 Data understanding (h4) -->
+<!-- coverage: "stages: 3 Data preparation" -> 3 Data preparation (h4), ms callout -->
+<!-- coverage: "stages: 4 Data modelling" -> 4 Data modelling (h4), tip callout -->
+<!-- coverage: "stages: 5 Evaluation" -> 5 Evaluation (h4), ms callout -->
+<!-- coverage: "stages: 6 Deployment" -> 6 Deployment (h4); worked example fraud model -->
+<!-- coverage: "how and why used in national security" -> National security (h4) -->
+<!-- coverage: "surveillance" -> Surveillance (h4) -->
+<!-- coverage: "businesses" -> Businesses (h4) including banking, example callout -->
+<!-- coverage: "scientific research" -> Scientific research (h4) -->
+<!-- coverage: "healthcare" -> Healthcare (h4) -->
+<!-- coverage: "the analysis of social and economic trends" -> Analysis of social and economic trends (h4) -->
+<!-- coverage: "advantages and disadvantages to individuals and organisations" -> Advantages and disadvantages of data mining (h3) table -->
+<!-- coverage: "all information is in one place" -> adv/disadv table, organisations rows -->
+<!-- coverage: "ethical and privacy concerns" -> Ethical and privacy concerns (h4) -->

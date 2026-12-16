@@ -1,145 +1,237 @@
-<h2 class="section-title" id="sp-2-2"><span class="spec-badge"><small>Spec</small>2.2</span>Network design and implementation</h2>
+<h2 class="section-title" id="sp-2-2"><span class="spec-badge"><small>Spec</small>2.2</span>System software</h2>
 
-<div class="callout spec"><p>You must know the transmission media (wireless: microwave, radio, light, satellite; wired: copper twisted pair and cable, fibre, powerline). You must know nine network metrics, eleven network components, and how to draw an outline network design for given requirements. You must also know IP addressing (IPv4, IPv6, static, dynamic, DHCP) and MAC addressing.</p></div>
+<div class="callout spec"><p>You must be able to describe the types and functions of system software: compilers, interpreters, linkers, device drivers, operating systems and utilities. You must explain how a program in a high-level language can be translated to run on different computer systems, using interpreters and cross compilers. You must be able to discuss the advantages and disadvantages of the different types of system software, especially compilers compared with interpreters.</p></div>
 
 <ul class="key-concepts">
-<li>Fibre sends light; copper sends electricity; wireless uses waves through the air.</li>
-<li>Bandwidth is the maximum capacity; speed and throughput are what you actually get.</li>
-<li>Hubs and repeaters work at the physical layer; switches and bridges use MAC addresses; routers use IP addresses; gateways convert between protocols.</li>
-<li>IP addresses locate a device on a network and can change; a MAC address is fixed to the NIC.</li>
-<li>A good design places devices sensibly, and links them with the right media.</li>
+<li><strong>System software</strong> runs and manages the computer and provides a platform for application software. <strong>Application software</strong> does tasks for the user.</li>
+<li>A <strong>compiler</strong> translates the whole program into machine code at once and creates an executable file. An <strong>interpreter</strong> translates and runs the program one line at a time.</li>
+<li>A <strong>linker</strong> combines object code files and library modules into one executable program.</li>
+<li>A <strong>device driver</strong> is the interface between the operating system and a hardware device; it translates requests.</li>
+<li>Code can run on different computer systems by using an interpreter on each system, or a <strong>cross compiler</strong> that makes machine code for a different (target) system.</li>
 </ul>
 
-<h3 class="sub-title">Transmission media</h3>
-<p>A <strong>transmission medium</strong> is what carries the signal between devices. Choose it by cost, speed, range, security and interference.</p>
-
-<h3 class="sub-title">Wireless media</h3>
-<div class="table-wrap"><table><thead><tr><th>Medium</th><th>Characteristics</th><th>Use</th></tr></thead><tbody>
-<tr><td><strong>Microwave</strong></td><td>High-frequency radio waves; need line of sight between dishes; high bandwidth; affected by heavy rain; dishes placed on towers</td><td>Point-to-point links between buildings, mobile masts</td></tr>
-<tr><td><strong>Radio</strong></td><td>Radio waves; pass through walls; short to medium range; can be intercepted; interference from other devices</td><td>Wi-Fi, Bluetooth, ZigBee, broadcast</td></tr>
-<tr><td><strong>Light</strong></td><td>Infrared or laser light through air; line of sight; cannot pass walls; short range</td><td>Remote controls, short building-to-building links</td></tr>
-<tr><td><strong>Satellite</strong></td><td>Signals sent up to a satellite and back down; covers remote areas and whole countries; high latency (long delay); costly; affected by weather</td><td>Satellite TV, GPS, links in remote places or at sea</td></tr>
+<h3 class="sub-title">System software and application software</h3>
+<p class="explanation"><strong>Software</strong> is the programs (data and instructions) that direct the operation of a computer and its hardware. <strong>Hardware</strong> is the physical components of a computer system. There are two types of software.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>System software</th><th>Application software</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>Manages the computer's hardware and software resources and provides a platform for applications to run on.</td><td>Lets the user carry out a task, such as writing a letter or editing a photo.</td></tr>
+<tr><td>When it runs</td><td>Mostly from start-up, in the background.</td><td>When the user asks for it.</td></tr>
+<tr><td>Need</td><td>Needed for the computer to work at all.</td><td>Not needed for the computer to work, but cannot run without system software.</td></tr>
+<tr><td>Purpose type</td><td>General purpose.</td><td>Specific purpose.</td></tr>
+<tr><td>Examples</td><td>Operating system, compiler, interpreter, linker, printer driver, anti-virus utility.</td><td>Word processor, spreadsheet, web browser, database, games.</td></tr>
 </tbody></table></div>
+<div class="callout ms"><p>For "describe the differences between system and application software" you need features of both types and at least two examples of each for full marks. A compiler and a printer driver are both examples of system software.</p></div>
 
-<h3 class="sub-title">Wired media</h3>
-<div class="table-wrap"><table><thead><tr><th>Medium</th><th>Characteristics</th><th>Use</th></tr></thead><tbody>
-<tr><td><strong>Copper: twisted pair</strong></td><td>Pairs of copper wires twisted together to reduce interference; cheap; electrical signals; limited range (about 100 m)</td><td>Ethernet cabling in LANs, telephone lines</td></tr>
-<tr><td><strong>Copper: cable (coaxial)</strong></td><td>A copper core with a shielding layer; less interference than twisted pair; carries high-frequency signals over longer distances</td><td>Cable TV, broadband connections</td></tr>
-<tr><td><strong>Fibre</strong></td><td>Glass or plastic strands carrying pulses of light; very high bandwidth; long range; immune to electrical interference; hard to tap; expensive and harder to install</td><td>Backbone links, links between buildings, long-distance connections</td></tr>
-<tr><td><strong>Powerline</strong></td><td>Data sent along the mains electrical wiring; no new cables needed; speed depends on the quality of the wiring; can suffer interference</td><td>Extending a network to a room where Wi-Fi is weak</td></tr>
-</tbody></table></div>
-<div class="callout ms"><p>A multiple-choice question asked what type of signal is sent over fibre-optic cable. The answer is light. Electricity is copper; microwave and radio travel through the air.</p></div>
+<h3 class="sub-title">Translators: why they are needed</h3>
+<p class="explanation">Programmers write in a <strong>high-level language</strong> (such as Python or Java): close to English and easy to read. The processor can only run <strong>machine code</strong> (binary instructions for that type of processor). A <strong>translator</strong> converts the <strong>source code</strong> (the high-level program) into machine code. Compilers and interpreters are both translators, and both are system software.</p>
 
-<h3 class="sub-title">Network metrics</h3>
-<p>A <strong>network metric</strong> is a measure of how well a network performs. They can be measured with monitoring tools and logging, or judged qualitatively.</p>
-<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Meaning</th><th>Good value</th></tr></thead><tbody>
-<tr><td><strong>Speed</strong></td><td>The actual rate at which data is transferred</td><td>High</td></tr>
-<tr><td><strong>Bandwidth</strong></td><td>The capacity of the link: the theoretical maximum data per second</td><td>High</td></tr>
-<tr><td><strong>Throughput</strong></td><td>The amount of data that actually gets through in a given time (after delays and errors)</td><td>High, close to bandwidth</td></tr>
-<tr><td><strong>Scalability</strong></td><td>How easily the network can grow (more users, devices, traffic) without losing performance</td><td>High</td></tr>
-<tr><td><strong>Latency</strong></td><td>The delay between sending data and it arriving</td><td>Low</td></tr>
-<tr><td><strong>Error rate</strong></td><td>The proportion of data (bits or packets) that arrives corrupted</td><td>Low</td></tr>
-<tr><td><strong>Packet loss</strong></td><td>The proportion of packets that never arrive</td><td>Low</td></tr>
-<tr><td><strong>Availability</strong></td><td>The proportion of time the network is working and usable</td><td>High</td></tr>
-<tr><td><strong>Jitter</strong></td><td>Variation in the delay of packets; packets arrive at uneven intervals</td><td>Low</td></tr>
-</tbody></table></div>
-<div class="callout example"><p>A motorway: bandwidth is the number of lanes, throughput is the cars that actually get through at rush hour, latency is the journey time, and jitter is how much that journey time varies.</p></div>
-<div class="callout warn"><p>Do not treat bandwidth and speed as the same. Bandwidth is the capacity or theoretical maximum; speed is the actual rate of transfer.</p></div>
-<div class="callout ms"><p>"Discuss how network metrics could be used to evaluate the small business network" (6 marks, levels): choose several metrics, say how each is measured (monitoring, logging, or qualitative feedback), say whether high or low is desirable, and apply it to the scenario (LAN, server, storage, backup, cloud access). A selection is enough, but the top level needs a developed, applied discussion.</p></div>
-
-<h3 class="sub-title">Network components</h3>
-<div class="table-wrap"><table><thead><tr><th>Component</th><th>Role</th></tr></thead><tbody>
-<tr><td><strong>Hub</strong></td><td>Physical layer. Receives data on one port and copies it to all other ports. No filtering; wastes bandwidth.</td></tr>
-<tr><td><strong>Repeater</strong></td><td>Physical layer. Regenerates and strengthens a weakening signal so it can travel further.</td></tr>
-<tr><td><strong>Switch</strong></td><td>Data link layer. Accepts data on an input port and sends it only to the correct output port, using MAC addresses. Filters traffic.</td></tr>
-<tr><td><strong>Bridge</strong></td><td>Data link layer. Joins two networks that use the same protocol, and forwards only the traffic meant for the other side, using MAC addresses.</td></tr>
-<tr><td><strong>Router</strong></td><td>Network layer. Joins different networks (for example a LAN to the internet) and forwards packets using IP addresses.</td></tr>
-<tr><td><strong>Gateway</strong></td><td>Joins networks that use different protocols and converts between them. Often the entry point to another network.</td></tr>
-<tr><td><strong>Multi-function device</strong></td><td>A combined router/switch (often with a modem and wireless access point), as in a home broadband box.</td></tr>
-<tr><td><strong>Modem</strong></td><td>Converts digital data to the analogue signal of a telephone or cable line, and back.</td></tr>
-<tr><td><strong>Server</strong></td><td>A powerful computer that provides services (files, printing, email, web, backup) to clients.</td></tr>
-<tr><td><strong>Network Interface Card (NIC)</strong></td><td>Hardware inside a device that connects it to a network; it holds the device's MAC address.</td></tr>
-<tr><td><strong>Wireless access point (WAP)</strong></td><td>Lets wireless devices connect to a wired network, using Wi-Fi.</td></tr>
-</tbody></table></div>
-<div class="table-wrap"><table><thead><tr><th>Device</th><th>Physical layer</th><th>Filters traffic</th><th>Forwards all traffic</th><th>Converts between protocols</th></tr></thead><tbody>
-<tr><td>Hub</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
-<tr><td>Repeater</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
-<tr><td>Switch</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
-<tr><td>Bridge</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
-<tr><td>Router</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
-<tr><td>Gateway</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td></tr>
-</tbody></table></div>
-<div class="callout ms"><p>A grid question matched these devices to the four functions. Marks went by the number of correct ticks. Another asked for the layer 2 device joining two same-protocol networks using MAC addresses: bridge. A hub is layer 1; a gateway and a router are layer 3.</p></div>
-
-<h3 class="sub-title">Outline network designs</h3>
-<p>You may be asked to draw a network for a described building or business. The location of the devices matters: put devices close to the component they connect to, and choose the medium to suit the distance and need.</p>
-<ol>
-<li>Show the internet connection and a router (or modem and router) at the edge.</li>
-<li>Connect fixed devices (servers, PCs, printers, storage) by cable through a <strong>switch</strong>.</li>
-<li>Add a <strong>wireless access point</strong> for laptops and phones.</li>
-<li>Use fibre where the distance is long or the data load is heavy; use wireless where cabling is difficult or devices move.</li>
-<li>Add a backup server where availability is vital.</li>
-<li>Label every link with its type (the key tells you which line style means which medium).</li>
-</ol>
-
-<figure class="diagram">
-<svg viewBox="0 0 720 300" role="img" aria-label="Outline design: internet, router, switch with server and PC by cable, and a wireless access point for a laptop">
-<rect class="dg-fill" x="20" y="120" width="110" height="46"/><text class="dg-text" x="75" y="148" text-anchor="middle">Internet</text>
-<rect class="dg-accent" x="190" y="120" width="110" height="46"/><text class="dg-text dg-bold" x="245" y="148" text-anchor="middle">Router</text>
-<rect class="dg-box" x="360" y="120" width="110" height="46"/><text class="dg-text" x="415" y="148" text-anchor="middle">Switch</text>
-<rect class="dg-box" x="590" y="20" width="110" height="46"/><text class="dg-text" x="645" y="48" text-anchor="middle">Server</text>
-<rect class="dg-box" x="590" y="120" width="110" height="46"/><text class="dg-text" x="645" y="148" text-anchor="middle">PC</text>
-<rect class="dg-box" x="590" y="220" width="110" height="46"/><text class="dg-text" x="645" y="248" text-anchor="middle">Printer</text>
-<rect class="dg-box" x="190" y="230" width="110" height="46"/><text class="dg-text" x="245" y="252" text-anchor="middle">Access</text><text class="dg-text" x="245" y="268" text-anchor="middle">point</text>
-<rect class="dg-box" x="20" y="230" width="110" height="46"/><text class="dg-text" x="75" y="258" text-anchor="middle">Laptop</text>
-<line class="dg-line" x1="130" y1="143" x2="190" y2="143"/>
-<line class="dg-line" x1="300" y1="143" x2="360" y2="143"/>
-<line class="dg-line" x1="470" y1="130" x2="590" y2="43"/>
-<line class="dg-line" x1="470" y1="143" x2="590" y2="143"/>
-<line class="dg-line" x1="470" y1="156" x2="590" y2="243"/>
-<line class="dg-line" x1="245" y1="166" x2="245" y2="230"/>
-<line class="dg-dash" x1="190" y1="253" x2="130" y2="253"/>
-<text class="dg-small" x="420" y="290" text-anchor="middle">Solid: cable. Dashed: wireless.</text>
-</svg>
-<figcaption>A small office: wired devices share a switch; a wireless access point serves the laptop.</figcaption></figure>
-
-<div class="callout ms"><p>Design questions are marked one mark per correct item, up to 10 or 12. Typical points: internet connection, router, switch used correctly (three or more devices on it), wireless access point, main and backup servers (fibre between them where needed), wireless links to mobile devices, and sensible placement of devices. Only draw what the question asks, and label each component.</p></div>
-
-<h3 class="sub-title">IP addressing</h3>
-<p>An <strong>IP address</strong> identifies a device on a network and shows where to send packets. It works at the network layer.</p>
-<div class="table-wrap"><table><thead><tr><th>Type</th><th>Features</th><th>Example</th></tr></thead><tbody>
-<tr><td><strong>IPv4</strong> (Internet Protocol version 4)</td><td>32 bits, written as four denary numbers (0 to 255) separated by dots; about 4.3 billion addresses, which is running out</td><td><code>192.168.1.20</code></td></tr>
-<tr><td><strong>IPv6</strong> (version 6)</td><td>128 bits, written as eight groups of four hexadecimal digits separated by colons; a vast number of addresses</td><td><code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code></td></tr>
-</tbody></table></div>
+<h3 class="sub-title">Compilers</h3>
+<p class="explanation">A <strong>compiler</strong> translates the whole high-level program in one go, before it is run. Its role:</p>
 <ul>
-<li>A <strong>static</strong> IP address is set by hand and stays the same each connection. Use it for servers and printers, which others must find reliably.</li>
-<li>A <strong>dynamic</strong> IP address is given automatically and may change each time the device reconnects. Use it for phones and laptops: no manual settings, no clashes, and addresses are reused.</li>
-<li><strong>Dynamic Host Configuration Protocol (DHCP)</strong> is the protocol that gives a device its address automatically. The DHCP server holds a pool of addresses and <em>leases</em> one to each device that joins.</li>
+<li>It translates all the source code into machine code (called <strong>object code</strong>).</li>
+<li>It creates an <strong>executable</strong> file that can be run again and again without translating again.</li>
+<li>It produces a list (report) of all the errors it finds, after compilation, to help debugging. The program will not run until every error is fixed.</li>
+<li>It can <strong>optimise</strong> the code so it runs faster or uses less memory.</li>
 </ul>
-<div class="callout ms"><p>Static addresses stay the same each connection (1); dynamic addresses change each time the device reconnects (1). For why a mobile device should have a dynamic address: no manual settings, avoids clashes with other networks or addresses already in use, the address is temporary and reused.</p></div>
 
-<h3 class="sub-title">MAC addressing</h3>
-<p>A <strong>Media Access Control (MAC) address</strong> is a unique hardware address, 48 bits long, written as six pairs of hexadecimal digits, for example <code>3C:52:82:1A:9F:07</code>. It is held in the device's network interface card (NIC) and works at the data link layer. Switches use MAC addresses to deliver frames to the right port.</p>
-<p>A router or access point can keep an allow list of MAC addresses. It checks each device's address against the list, and only listed devices connect. This stops unauthorised mobile devices. A hotspot also uses the MAC address to identify a device, reconnect it, or block it.</p>
+<h3 class="sub-title">Interpreters</h3>
+<p class="explanation">An <strong>interpreter</strong> translates and executes a program one line (statement) at a time. It operates like this:</p>
+<ol>
+<li>It reads one line of high-level code.</li>
+<li>It translates the line (into machine code or an intermediate form) and executes it immediately.</li>
+<li>If the line has an error, it stops and reports the error at that line.</li>
+<li>Otherwise it moves on to the next line.</li>
+</ol>
+<p class="explanation">No executable file is made. The interpreter must be <strong>resident in memory</strong> every time the program runs, but only a few lines of the program need to be in memory at once.</p>
 
-<div class="table-wrap"><table><thead><tr><th>Feature</th><th>IP address</th><th>MAC address</th></tr></thead><tbody>
-<tr><td>Identifies</td><td>A device's place on a network</td><td>The network card itself</td></tr>
-<tr><td>Can change?</td><td>Yes (dynamic) or fixed (static)</td><td>No (built into the NIC)</td></tr>
-<tr><td>Used by</td><td>Routers (network layer)</td><td>Switches and bridges (data link layer)</td></tr>
+<div class="derive" data-title="A program with a typing error in line 20">
+<div class="step"><p>A program has 50 lines. Line 20 has a typing error (a misspelt keyword). What happens with a compiler, and with an interpreter?</p></div>
+<div class="step"><p>Compiler: it translates the whole program first. It finds the error in line 20 and lists it in the error report after compilation. No executable is produced, so no part of the program runs until the error is fixed and the program is compiled again.</p></div>
+<div class="step"><p>Interpreter: it translates and runs lines 1 to 19, so their output appears. When it reaches line 20 it stops and reports the error on line 20. Once the line is corrected, the program can be run again.</p><p class="why">This is why interpreters make debugging easier: the error is found exactly where the program stopped.</p></div>
+</div>
+
+<h3 class="sub-title">Compiler and interpreter compared</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Compiler</th><th>Interpreter</th></tr></thead>
+<tbody>
+<tr><td>Translates the whole program at once.</td><td>Translates and runs one line at a time.</td></tr>
+<tr><td>Produces object code and an executable file.</td><td>Produces no object code or executable.</td></tr>
+<tr><td>Reports a list of errors after compilation.</td><td>Stops at the first error and reports it straight away.</td></tr>
+<tr><td>After any change, the whole program must be recompiled.</td><td>Code can be changed and rerun immediately (even changed while running).</td></tr>
+<tr><td>Executable runs fast; the compiler is not needed to run it.</td><td>Runs slower, because each line is translated every time it runs; the interpreter must be present.</td></tr>
 </tbody></table></div>
-<div class="callout ms"><p>A question showed the output of an operating-system network command with labelled lines. The answers: MAC or physical address, IPv6 address, IPv4 address, and DHCP server address. "IP address" on its own was not credited, so say which version.</p></div>
+<p class="explanation">Similarity: both are system software, and both translate high-level code into a form the computer can run.</p>
+
+<h3 class="sub-title">Advantages and disadvantages of compilers and interpreters</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Compiler</td><td>
+<ul>
+<li>Translated once, so no retranslation each time the program runs.</li>
+<li>The executable runs faster.</li>
+<li>Users do not need the compiler (translator) to run the program.</li>
+<li>Source code is not shared, so it is protected: harder for others to copy or for hackers to modify.</li>
+</ul></td><td>
+<ul>
+<li>The executable runs only on the operating system and processor type it was compiled for.</li>
+<li>Errors are only reported after the whole program is compiled, so debugging is harder and slower.</li>
+<li>Every change means recompiling the whole program.</li>
+<li>Compiling a large program uses more memory, and small pieces of code cannot easily be tested alone.</li>
+</ul></td></tr>
+<tr><td>Interpreter</td><td>
+<ul>
+<li>Portable: the same source code runs on any computer or OS that has an interpreter.</li>
+<li>Only one version of the source code to maintain.</li>
+<li>Easier debugging: errors are flagged as they are found, at the right line.</li>
+<li>Uses less memory: only a few lines are in RAM at a time.</li>
+</ul></td><td>
+<ul>
+<li>Runs more slowly, because the code is interpreted every time it runs.</li>
+<li>The interpreter must be installed (and kept up to date) on every computer that runs the program.</li>
+<li>The source code must be given to users, so it can be copied or changed.</li>
+</ul></td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Discuss benefits and drawbacks of a compiler" (8 marks): benefits such as compiled once, faster running, source not shared, security; drawbacks such as OS-specific, errors only after the whole compile, harder debugging, recompile after changes. At least one point each side, expanded. A list of bullets is capped below full marks.</p></div>
+
+<h3 class="sub-title">Linkers</h3>
+<p class="explanation">Large programs are written as separate <strong>modules</strong>, often by different programmers, and use ready-made <strong>library</strong> routines. The compiler turns each module into an object code file. A <strong>linker</strong> then:</p>
+<ul>
+<li>combines the object files produced by the compiler into one executable program;</li>
+<li>links in any library modules the program calls;</li>
+<li>replaces symbolic addresses (names of routines and variables in other modules) with real memory addresses.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 240" role="img" aria-label="Source code modules are compiled into object files, which the linker combines with library modules into one executable">
+<defs><marker id="arr-2-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="10" y="30" width="130" height="44"/>
+<text class="dg-text" x="75" y="57" text-anchor="middle">Module A</text>
+<rect class="dg-box" x="10" y="130" width="130" height="44"/>
+<text class="dg-text" x="75" y="157" text-anchor="middle">Module B</text>
+<rect class="dg-fill" x="180" y="30" width="110" height="44"/>
+<text class="dg-text" x="235" y="57" text-anchor="middle">Compiler</text>
+<rect class="dg-fill" x="180" y="130" width="110" height="44"/>
+<text class="dg-text" x="235" y="157" text-anchor="middle">Compiler</text>
+<rect class="dg-box" x="330" y="30" width="120" height="44"/>
+<text class="dg-text" x="390" y="57" text-anchor="middle">Object A</text>
+<rect class="dg-box" x="330" y="130" width="120" height="44"/>
+<text class="dg-text" x="390" y="157" text-anchor="middle">Object B</text>
+<rect class="dg-box" x="330" y="190" width="120" height="40"/>
+<text class="dg-small" x="390" y="215" text-anchor="middle">Library module</text>
+<rect class="dg-fill" x="490" y="80" width="90" height="44"/>
+<text class="dg-text dg-bold" x="535" y="107" text-anchor="middle">Linker</text>
+<rect class="dg-accent" x="610" y="80" width="100" height="44"/>
+<text class="dg-text" x="660" y="107" text-anchor="middle">Executable</text>
+<line class="dg-line" x1="140" y1="52" x2="178" y2="52" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="140" y1="152" x2="178" y2="152" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="290" y1="52" x2="328" y2="52" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="290" y1="152" x2="328" y2="152" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="450" y1="52" x2="488" y2="92" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="450" y1="152" x2="488" y2="112" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="450" y1="210" x2="500" y2="126" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="580" y1="102" x2="608" y2="102" marker-end="url(#arr-2-2-a)"/>
+</svg>
+<figcaption>Each module is compiled into object code. The linker joins the object files and library modules into one executable.</figcaption></figure>
+<p class="explanation">Why both are needed: the compiler translates each module, but cannot join separate modules. The linker needs the compiler's object files as its input.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages of using a linker</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Programs can be written in modules, so several programmers work in parallel and finish sooner.</li>
+<li>If a module has a bug, only that module is fixed and recompiled.</li>
+<li>Library modules are reused, so less code is written, saving time and cost.</li>
+<li>Modules can be loaded only when needed, so less RAM is used.</li>
+</ul></td><td>
+<ul>
+<li>Variable or routine names in different modules may clash.</li>
+<li>More detailed documentation is needed so that modules fit together.</li>
+<li>If a library module is missing, the program cannot be linked.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Device drivers</h3>
+<p class="explanation">A <strong>device driver</strong> is system software that controls a hardware device attached to the computer, such as a printer, graphics card or mouse. Its functions:</p>
+<ul>
+<li>It acts as the interface between the operating system (and applications) and the device.</li>
+<li>It translates requests from the OS into instructions the device understands, and translates messages from the device back. Each make and model of device has its own instruction set, so it needs its own driver.</li>
+<li>When installed, it lets the OS detect and identify the device.</li>
+<li>It activates and deactivates the device, logs errors, and handles settings such as caching.</li>
+</ul>
+<div class="callout example"><p>A <strong>printer driver</strong> converts a document sent by the word processor into the commands that this particular printer understands (paper size, colour, resolution). Without the correct driver the printer cannot print, or prints nonsense.</p></div>
+<div class="callout ms"><p>"Explain what a device driver is and why it is needed" marks: what it is (system software controlling a device; interface between OS or application and the device; translates requests) and why (the device fails without it; devices use different languages or instruction sets that must be converted).</p></div>
+
+<h3 class="sub-title">Operating systems</h3>
+<p class="explanation">An <strong>operating system (OS)</strong> is the system software that manages the computer's hardware and software resources and lets applications run. Its functions include:</p>
+<ul>
+<li><strong>Memory management</strong>: allocating RAM to programs and data, and freeing it afterwards.</li>
+<li><strong>Processor management</strong>: sharing processor time between tasks (multitasking).</li>
+<li><strong>Input and output</strong>: responding to input devices and sending data to output devices such as printers, through device drivers.</li>
+<li><strong>File management</strong>: organising files on storage in directories (folders), opening, closing, saving, copying and deleting files. It keeps an index of where each file is on the disk.</li>
+<li><strong>User interface</strong>: providing a way for the user to communicate with the computer (see 2.5).</li>
+<li><strong>Security</strong>: handling logins, user accounts and file access rights.</li>
+<li><strong>Error handling</strong>: detecting problems and showing error messages.</li>
+<li>Running programs and providing utilities.</li>
+</ul>
+<p class="explanation">Types of OS include <strong>multi-user</strong> (many users share one computer, such as a mainframe), <strong>multitasking</strong> (several programs run at once), <strong>real-time</strong> (responds immediately, for control systems) and <strong>distributed</strong> (one OS spread across several linked computers).</p>
+<div class="callout tip"><p>When a question says "other than security", do not mention passwords or access rights. Pick other functions, such as memory, processor time, files and input/output.</p></div>
+
+<h3 class="sub-title">Utilities</h3>
+<p class="explanation"><strong>Utility software</strong> is system software that does a specific maintenance task to help manage the computer's resources, such as anti-virus, back-up, compression, defragmentation and formatting. Many utilities come with the operating system. They are covered in detail in 2.3.</p>
+
+<h3 class="sub-title">Running a program on different computer systems</h3>
+<p class="explanation">Different computer systems have different processors and operating systems, so machine code made for one will not run on another. There are two ways to make one high-level program run on different systems.</p>
+<p class="explanation"><strong>Using interpreters.</strong> The source code is given out. Each computer system has its own interpreter, written for that system. The same source code then runs on any computer that has an interpreter for that language. Only one version of the source code has to be maintained. Drawbacks: it runs more slowly, every user needs the interpreter, and the source code is exposed.</p>
+<p class="explanation"><strong>Using cross compilers.</strong> A <strong>cross compiler</strong> is a compiler that runs on one computer system (the <strong>host</strong>) but produces machine code for a different computer system (the <strong>target</strong>). For example, a programmer on a PC compiles code that will run on a mobile phone or games console. A separate cross compiler is needed for each target system.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="A cross compiler on the host computer produces an executable for the target computer">
+<defs><marker id="arr-2-2-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-dash" x="10" y="20" width="430" height="140"/>
+<text class="dg-small" x="225" y="40" text-anchor="middle">Host computer (for example a PC)</text>
+<rect class="dg-box" x="30" y="70" width="140" height="60"/>
+<text class="dg-text" x="100" y="105" text-anchor="middle">Source code</text>
+<rect class="dg-fill" x="230" y="70" width="190" height="60"/>
+<text class="dg-text dg-bold" x="325" y="105" text-anchor="middle">Cross compiler</text>
+<rect class="dg-accent" x="500" y="60" width="200" height="80"/>
+<text class="dg-text" x="600" y="92" text-anchor="middle">Executable runs on</text>
+<text class="dg-text dg-bold" x="600" y="116" text-anchor="middle">target system</text>
+<line class="dg-line" x1="170" y1="100" x2="228" y2="100" marker-end="url(#arr-2-2-b)"/>
+<line class="dg-line" x1="420" y1="100" x2="498" y2="100" marker-end="url(#arr-2-2-b)"/>
+<text class="dg-small" x="360" y="185" text-anchor="middle">The output does not run on the host.</text>
+</svg>
+<figcaption>A cross compiler translates on the host for a different target system.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Cross compiler: advantages</th><th>Cross compiler: disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Code can be made for a target system that is too small or slow to run a compiler itself (for example an embedded device).</li>
+<li>The programmer can use a powerful host computer.</li>
+<li>Gives a fast executable and keeps the source code private.</li>
+</ul></td><td>
+<ul>
+<li>The compiled code does not run on the host, so it is harder to test.</li>
+<li>The code may run more slowly or less efficiently than code compiled on the target system.</li>
+<li>There can be more errors, because the target system differs from the host.</li>
+</ul></td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain why a compiler may not suit translating a program for different computer systems": compiled code runs only on the OS or platform it was compiled for; the target may differ; a cross compiler can be used, but then the code no longer runs on the host, may be slower and may have more errors.</p></div>
+<div class="callout warn"><p>Do not say a compiled program "runs on any computer". It runs only on the type of system it was compiled for. Portability is an advantage of interpreters.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which medium sends data as pulses of light?</p><div class="mcq-options"><button data-why="Twisted pair carries electrical signals.">Twisted pair copper</button><button data-correct>Fibre</button><button data-why="Powerline sends signals along mains wiring, not as light.">Powerline</button><button data-why="Microwaves are radio waves travelling through the air.">Microwave</button></div><p class="mcq-why">Fibre uses light in glass or plastic strands.</p></div>
-<div class="mcq"><p class="mcq-q">Which metric is the variation in the delay of packets?</p><div class="mcq-options"><button data-why="Latency is the delay itself, not its variation.">Latency</button><button data-why="Packet loss is the proportion of packets that never arrive.">Packet loss</button><button data-why="Throughput is the data that actually gets through.">Throughput</button><button data-correct>Jitter</button></div><p class="mcq-why">Jitter means packets arrive at uneven intervals, which harms calls and video.</p></div>
-<div class="mcq"><p class="mcq-q">Which device sends data only to the correct port, using MAC addresses?</p><div class="mcq-options"><button data-correct>Switch</button><button data-why="A hub copies data to every port.">Hub</button><button data-why="A repeater only regenerates the signal.">Repeater</button><button data-why="A gateway converts between protocols.">Gateway</button></div><p class="mcq-why">A switch learns which MAC address is on which port and filters traffic.</p></div>
-<div class="mcq"><p class="mcq-q">Why is a server usually given a static IP address?</p><div class="mcq-options"><button data-why="DHCP can still be used, but servers would be unreliable to find.">So that DHCP can change it daily</button><button data-why="Static addresses do not make a server faster.">To make it faster</button><button data-correct>So other devices can always find it at the same address</button><button data-why="MAC addresses are fixed; static IPs are not related to them being unique.">Because it has no MAC address</button></div><p class="mcq-why">A static address does not change on reconnection.</p></div>
-<div class="mcq"><p class="mcq-q">An IPv6 address is made of how many bits?</p><div class="mcq-options"><button data-why="32 bits is IPv4.">32</button><button data-why="48 bits is the length of a MAC address.">48</button><button data-why="64 is half of an IPv6 address.">64</button><button data-correct>128</button></div><p class="mcq-why">IPv6 uses 128 bits, giving far more addresses than IPv4.</p></div>
+<div class="mcq"><p class="mcq-q">Which translator produces an executable file that runs without the translator being present?</p><div class="mcq-options"><button data-why="An interpreter produces no executable and must be in memory whenever the program runs.">An interpreter</button><button data-correct>A compiler</button><button data-why="A device driver is not a translator for programs.">A device driver</button><button data-why="A linker joins object files; it does not translate high-level code.">A linker on its own</button></div><p class="mcq-why">A compiler translates the whole program once and creates an executable.</p></div>
+<div class="mcq"><p class="mcq-q">What does a linker do?</p><div class="mcq-options"><button data-why="That is an interpreter.">Translates and runs code one line at a time</button><button data-why="That is a device driver.">Translates requests between the OS and a printer</button><button data-correct>Combines object files and library modules into one executable</button><button data-why="That is a cross compiler.">Produces machine code for a different computer system</button></div><p class="mcq-why">It also replaces symbolic addresses with real addresses.</p></div>
+<div class="mcq"><p class="mcq-q">A software company wants one version of its source code to run on Windows, macOS and Linux. Which approach does this directly?</p><div class="mcq-options"><button data-why="Compiled machine code runs only on the system it was compiled for.">Compile once on Windows and copy the executable</button><button data-correct>Distribute source code to be run by an interpreter on each system</button><button data-why="A linker does not change which system the code runs on.">Use a linker</button><button data-why="Device drivers control hardware; they do not translate programs.">Install new device drivers</button></div><p class="mcq-why">Each system has its own interpreter, so the same source code runs on all of them.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of a cross compiler?</p><div class="mcq-options"><button data-why="This is a general compiler advantage, not a drawback.">It keeps the source code private</button><button data-why="Producing code for another system is its purpose, not a drawback.">It produces code for a different system</button><button data-correct>The code it produces cannot be run and tested on the host</button><button data-why="Cross compilers produce executables; no interpreter is needed.">Users need an interpreter</button></div><p class="mcq-why">The output is for the target system, so testing on the host is not possible.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a function of an operating system?</p><div class="mcq-options"><button data-why="That is application software.">Producing a newsletter</button><button data-correct>Allocating memory to programs</button><button data-why="That is the job of a compiler.">Translating a whole program into machine code</button><button data-why="That is application software.">Editing a photograph</button></div><p class="mcq-why">Memory management is one of the main functions of an OS.</p></div>
 
-<!-- coverage: "wireless: microwave, radio, light, satellite" -> Wireless media (h3) -->
-<!-- coverage: "wired: copper twisted pair and cable, fibre, powerline" -> Wired media (h3) -->
-<!-- coverage: "network metrics: speed, bandwidth, throughput, scalability, latency, error rate, packet loss, availability, jitter" -> Network metrics (h3) -->
-<!-- coverage: "components: switch, bridge, gateway, router, multi-function device, modem, repeater, server, NIC, WAP, hubs" -> Network components (h3) -->
-<!-- coverage: "outline designs for networks to meet requirements, location of devices" -> Outline network designs (h3) -->
-<!-- coverage: "IP addressing: IPv4, IPv6, static, dynamic, DHCP" -> IP addressing (h3) -->
-<!-- coverage: "MAC addressing" -> MAC addressing (h3) -->
+<!-- coverage: "types and functions of system software: compilers" -> Compilers (h3), Compiler and interpreter compared (h3) -->
+<!-- coverage: "types and functions of system software: interpreters" -> Interpreters (h3) with worked example -->
+<!-- coverage: "types and functions of system software: linkers" -> Linkers (h3) with SVG diagram -->
+<!-- coverage: "types and functions of system software: device drivers" -> Device drivers (h3) -->
+<!-- coverage: "types and functions of system software: operating systems" -> Operating systems (h3) -->
+<!-- coverage: "types and functions of system software: utilities" -> Utilities (h3), detail in 2.3 -->
+<!-- coverage: "how a high-level language is translated to run on different computer systems: interpreters" -> Running a program on different computer systems (h3) -->
+<!-- coverage: "how a high-level language is translated to run on different computer systems: cross compilers" -> Running a program on different computer systems (h3) with SVG diagram and table -->
+<!-- coverage: "advantages and disadvantages of different types of system software" -> Advantages and disadvantages of compilers and interpreters (h3), linker table, cross compiler table -->

@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spreadsheets · Cambridge International AS & A Level IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/08-spreadsheets">
+<meta name="description" content="Revise Cambridge IT (9626) Topic 8: spreadsheet structure, formatting, formulas, functions, validation, testing, sorting, pivot tables and charts.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Spreadsheets · Cambridge International AS & A Level IT notes">
+<meta property="og:description" content="Revise Cambridge IT (9626) Topic 8: spreadsheet structure, formatting, formulas, functions, validation, testing, sorting, pivot tables and charts.">
+<meta property="og:url" content="https://ialprep.com/notes/it/08-spreadsheets">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-it.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Spreadsheets</h1>
+<p class="IntroductionText">This topic is about building, checking and using spreadsheets. In 8.1 you create a spreadsheet: its page layout and structure, cell formatting, validation and protection, formulas with relative, absolute and mixed references, and the functions for calculating, counting, looking up, deciding, and working with dates and text. In 8.2 you test it with a test plan and normal, extreme and abnormal data; in 8.3 you use it to search, sort, summarise (pivot tables, subtotals, groups) and import or export data; and in 8.4 you present the data as graphs and charts. It is examined in Paper 1 (Theory), where you describe and explain, and in Paper 2 (Practical), where you build and edit spreadsheets on a computer.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-8-1"><span class="spec-badge"><small>Spec</small>8.1</span>Creating a spreadsheet</h2>
+
+<div class="callout spec"><p>You must be able to:</p>
+<ul>
+<li>set up the page for printing or the screen to suit the audience, the task and a house style: orientation, page size, fit to page, margins, headers and footers;</li>
+<li>change the structure: insert, delete, hide and resize rows and columns, and merge cells;</li>
+<li>control input with validation (for example a drop-down list), with suitable input and error messages;</li>
+<li>protect cells, rows, columns, worksheets and workbooks, and freeze or unfreeze panes and windows;</li>
+<li>write formulas with +, -, *, / and indices, and replicate them using relative, absolute and mixed references, named cells and named ranges, and explain why each kind of reference is used;</li>
+<li>use functions to calculate, count, look up, make decisions, work with dates and times, work with text, apply conditions, trap errors, nest functions and transpose data;</li>
+<li>format cells (date and time, text, numeric, currency, percentage, fractions, text orientation, alignment) and their emphasis (size, style, colour, shading, merge, borders, comments, conditional formatting);</li>
+<li>explain how a spreadsheet's requirements depend on its audience (age, specialism) and purpose.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li>Every formula starts with <code>=</code>. A <strong>relative reference</strong> (<code>B2</code>) changes when the formula is copied; an <strong>absolute reference</strong> (<code>$B$2</code>) stays fixed; a <strong>mixed reference</strong> (<code>B$2</code> or <code>$B2</code>) fixes only the row or only the column.</li>
+<li>For an exact lookup always give the last argument: <code>FALSE</code> or <code>0</code> in VLOOKUP and HLOOKUP, <code>0</code> in MATCH.</li>
+<li><strong>Validation</strong> stops wrong data being entered; it cannot stop data that is allowed but wrong. An <strong>input message</strong> tells the user what to enter; an <strong>error message</strong> tells them what was wrong and what range is allowed.</li>
+<li>Formatting changes how a value is shown, not the value stored. Use ROUND, ROUNDUP or ROUNDDOWN to change the value itself.</li>
+<li>Locking cells has no effect until the worksheet is protected. Unlock the input cells first, then protect the sheet.</li>
+<li>IFERROR wraps a formula and shows your own result (often <code>""</code>, a blank) in place of an error such as <code>#N/A</code>.</li>
+</ul>
+
+<p class="explanation">Most examples on this page use the small table below, on a worksheet called <code>Sales</code>. The first column of each cell table on this page shows the row number; the header row shows the column letters.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Name</td><td>Region</td><td>Month</td><td>Sales</td><td>Paid</td></tr>
+<tr><td>2</td><td>Ali</td><td>North</td><td>Jan</td><td>120</td><td>Yes</td></tr>
+<tr><td>3</td><td>Bea</td><td>South</td><td>Jan</td><td>95</td><td>No</td></tr>
+<tr><td>4</td><td>Chen</td><td>North</td><td>Feb</td><td>150</td><td>Yes</td></tr>
+<tr><td>5</td><td>Dev</td><td>East</td><td>Feb</td><td></td><td></td></tr>
+<tr><td>6</td><td>Eva</td><td>South</td><td>Mar</td><td>80</td><td>Yes</td></tr>
+<tr><td>7</td><td>Finn</td><td>North</td><td>Mar</td><td>200</td><td>No</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Page and screen structure</h3>
+<p class="explanation">A spreadsheet is often printed or shown to other people, so its layout must suit the <strong>audience</strong>, the <strong>task specification</strong> and any <strong>house style</strong>. A house style is a set of rules an organisation uses on all its documents so they look the same: fonts, colours, logo, and what goes in headers and footers. These settings are found in the page layout or page setup options.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>What it does</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td><strong>Page orientation</strong></td><td><strong>Portrait</strong> is taller than wide; <strong>landscape</strong> is wider than tall.</td><td>Landscape for a sheet with many columns, or to show formulas, which are wider than their results.</td></tr>
+<tr><td><strong>Page size</strong></td><td>The paper the sheet is printed on, such as A4, A3 or Letter.</td><td>A3 for a large table or a poster; A4 for most reports; the size the task asks for.</td></tr>
+<tr><td><strong>Fit to page</strong></td><td>Scales the printout so it fits a set number of pages, for example 1 page wide by 1 page tall.</td><td>When a sheet would spill onto a second page by one or two columns. In practical papers, printouts must usually fit on one page wide so every column can be read.</td></tr>
+<tr><td><strong>Margins</strong></td><td>The blank space between the edge of the paper and the printed area (top, bottom, left, right, plus header and footer distances). The sheet can also be centred on the page.</td><td>Narrow margins fit more on a page; wide margins leave room for notes or binding.</td></tr>
+<tr><td><strong>Header and footer</strong></td><td>Text printed at the top (header) or bottom (footer) of every page. It can hold fixed text and automatic fields: page number, number of pages, date, time, file name, sheet name.</td><td>To show your name and candidate details, the file name, the date printed, or "Page 1 of 3". A house style often fixes what goes where.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Set up a printout to a task specification">
+<div class="step"><p>Task: "Print the Sales sheet in landscape on a single A4 page, showing the formulas. Put your name on the left of the header and an automated file name on the right of the footer."</p></div>
+<div class="step"><p>1. Open page setup. Choose orientation <strong>Landscape</strong> and paper size <strong>A4</strong>.</p></div>
+<div class="step"><p>2. Under scaling choose <strong>Fit to 1 page wide by 1 tall</strong>.</p></div>
+<div class="step"><p>3. Edit the header: type your name in the left section. Edit the footer: in the right section insert the <strong>file name</strong> field (it updates itself if the file is renamed).</p></div>
+<div class="step"><p>4. Switch on <strong>show formulas</strong>, widen the columns so every formula can be read in full, and print with row and column headings so the examiner can see which cell holds which formula.</p><p class="why">Formulas printouts are only marked if every formula is fully visible. Check the print preview before printing.</p></div>
+</div>
+<p class="explanation">On screen, the same ideas apply: a sheet meant to be read on a screen should fit the window without scrolling sideways, use a zoom level that makes the text readable, and keep headings visible (see freezing panes below).</p>
+
+<h3 class="sub-title">Creating and editing the structure</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Action</th><th>How</th><th>What to watch for</th></tr></thead>
+<tbody>
+<tr><td><strong>Insert rows and columns</strong></td><td>Select a row (or column) by its number (or letter), then choose Insert. The new row goes above the selected row; a new column goes to the left of the selected column.</td><td>Formulas that refer to cells below or to the right are updated automatically. A SUM over <code>D2:D7</code> grows to <code>D2:D8</code> if the row is inserted inside the range.</td></tr>
+<tr><td><strong>Delete rows and columns</strong></td><td>Select the row or column, then choose Delete. The rows below move up (or the columns to the right move left).</td><td>A formula that referred to a deleted cell shows <code>#REF!</code>. Clearing contents (pressing Delete on the keyboard) is different: it empties the cells but leaves the row in place.</td></tr>
+<tr><td><strong>Hide rows and columns</strong></td><td>Select them and choose Hide. To show them again select the rows or columns either side and choose Unhide.</td><td>Hidden cells still hold data and are still used by formulas. Hiding is used for working columns (lookup tables, helper calculations) the user does not need to see. It is not security: anyone can unhide them unless the sheet is protected.</td></tr>
+<tr><td><strong>Resize rows and columns</strong></td><td>Drag the boundary between headings, double-click it to <strong>autofit</strong> to the widest entry, or type an exact width or height.</td><td>A number too wide for its column shows <code>#####</code>; widen the column. A task may ask for a row to be "half the height" of another: type the exact height.</td></tr>
+<tr><td><strong>Merge cells</strong></td><td>Select a block of adjacent cells and choose Merge (or Merge and Centre). They become one cell.</td><td>Only the top-left cell's content is kept. Use it for titles across a table. Merged cells can make sorting and copying harder, so do not merge inside a data table.</td></tr>
+</tbody></table></div>
+<p class="explanation">Worksheets are part of the structure too: you can insert a new worksheet, rename it (double-click its tab), move it and delete it. A practical task often starts "add a new worksheet named User Interface".</p>
+
+<h3 class="sub-title">Controlling data input with validation</h3>
+<p class="explanation"><strong>Validation</strong> is an automatic check, made by the software as data is entered, that the data is sensible and obeys set rules. Data that breaks the rule is rejected (or warned about). Validation cannot check that data is correct: 45 may be a valid age and still be the wrong age. To set it up, select the cells, open the data validation settings, choose what is allowed, and fill in the input message and error alert tabs.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Allow</th><th>Example rule</th><th>What it checks</th></tr></thead>
+<tbody>
+<tr><td>Whole number</td><td>between 1 and 120</td><td>Range check on integers</td></tr>
+<tr><td>Decimal</td><td>greater than or equal to 0</td><td>Range check on any number</td></tr>
+<tr><td><strong>List</strong></td><td>Source: <code>North,South,East,West</code> or <code>=Teacher!$B$2:$B$29</code></td><td>Lookup check; gives a <strong>drop-down menu</strong></td></tr>
+<tr><td>Date</td><td>between 01/01/2025 and 31/12/2026</td><td>Range check on dates</td></tr>
+<tr><td>Time</td><td>between 09:00 and 17:00</td><td>Range check on times</td></tr>
+<tr><td>Text length</td><td>equal to 6</td><td>Length check (a code with exactly 6 characters)</td></tr>
+<tr><td>Custom</td><td>A formula that must be TRUE, such as <code>=ISNUMBER(B3)</code></td><td>Any rule a formula can express</td></tr>
+</tbody></table></div>
+<h4>The drop-down menu</h4>
+<ol>
+<li>Select the input cell, for example <code>B4</code>.</li>
+<li>Open data validation and set Allow to <strong>List</strong>.</li>
+<li>In Source either type the items separated by commas (<code>X,O</code>) or point to a range that holds them, such as <code>=Teacher!$B$2:$B$29</code> on another worksheet. A range is better when the list is long or may change.</li>
+<li>Keep <strong>in-cell drop-down</strong> ticked so an arrow appears beside the cell. Tick <strong>ignore blank</strong> if the cell may be left empty.</li>
+<li>Add an input message and an error message (next section), then test it with a valid item, an invalid item and a blank.</li>
+</ol>
+<p class="explanation">A list does not have to show a drop-down. One past task asked that a cell accept only blank or the letter Y in either case, with no drop-down: use a list with source <code>Y,y</code>, untick in-cell drop-down and tick ignore blank. (Text comparison in a spreadsheet ignores case, so a custom rule <code>=B3="Y"</code> also accepts y.) Apply the same rule to every cell that needs it: copy the rule or select all the cells before setting it.</p>
+<div class="callout ms"><p>For a drop-down list task the marks are for: list validation, the correct source range (with the sheet name, for example <code>Teacher!$B$2:$B$29</code>), the rule applied to every required cell, an input prompt, and an error message that states the allowed values. For a date rule: the date format, the start and end dates, and an error message giving the correct range.</p></div>
+
+<h3 class="sub-title">Input and error messages</h3>
+<p class="explanation">An <strong>input message</strong> appears as soon as the user selects the cell, before anything is typed. It tells the user what to enter. An <strong>error message</strong> (error alert) appears only when invalid data is entered. A good error message says what was wrong and what is allowed, so the user can put it right.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Cell</th><th>Input message</th><th>Error message</th></tr></thead>
+<tbody>
+<tr><td>Date of lesson</td><td>Title: Lesson date. Text: Enter a date in 2025 or 2026 as dd/mm/yyyy.</td><td>Title: Invalid date. Text: The date must be between 01/01/2025 and 31/12/2026.</td></tr>
+<tr><td>Game square</td><td>Choose X or O from the list, or leave the square blank.</td><td>Only X, O or a blank square is allowed.</td></tr>
+<tr><td>Bad example</td><td>Enter data.</td><td>Error.</td></tr>
+</tbody></table></div>
+<p class="explanation">The error alert has three styles. <strong>Stop</strong> refuses the entry (use this to enforce a rule). <strong>Warning</strong> asks "Continue?" and lets the user keep it. <strong>Information</strong> only tells the user and accepts it. The last row of the table shows messages that would gain no credit: they do not say what is wanted.</p>
+<div class="callout tip"><p>Messages should match the audience: short, polite, in plain words, and with the exact range or list. For young users a friendly tone; for specialists the correct units ("Enter the mass in grams, 0 to 500").</p></div>
+
+<h3 class="sub-title">Protecting cells and their content</h3>
+<p class="explanation"><strong>Protection</strong> stops users changing parts of a spreadsheet by accident or on purpose: formulas, lookup tables, labels and the structure. Every cell is marked <strong>locked</strong> by default, but locking only takes effect when the worksheet is protected.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What</th><th>How</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><strong>Cells</strong></td><td>Select the input cells and clear the <em>Locked</em> box in the cell format protection settings. Leave all other cells locked. Optionally tick <em>Hidden</em> on formula cells. Then protect the sheet.</td><td>Users can type only in the unlocked input cells. Hidden formulas show their result but not the formula.</td></tr>
+<tr><td><strong>Rows</strong> and <strong>columns</strong></td><td>Select whole rows or columns and lock (or unlock) them in the same way; in the sheet protection options leave "insert rows", "delete rows", "format columns" and similar options unticked.</td><td>The rows or columns cannot be edited, deleted, inserted, resized or unhidden.</td></tr>
+<tr><td><strong>Worksheets</strong></td><td>Protect sheet, with an optional password, and choose what users may still do (select unlocked cells, sort, use filters).</td><td>All locked cells on that sheet are read-only.</td></tr>
+<tr><td><strong>Workbooks</strong></td><td>Protect the workbook <strong>structure</strong>: sheets cannot be added, deleted, renamed, moved, hidden or unhidden. Or set a password to <strong>open</strong> the file (it is encrypted) or to <strong>modify</strong> it (others can open it read-only).</td><td>Protects the whole file, not just one sheet.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Protect a cost calculator so only the inputs can be changed">
+<div class="step"><p>Task: on the User Interface sheet the user types in <code>B4</code> and <code>B5</code>; every other cell holds a label or a formula and must not be changed.</p></div>
+<div class="step"><p>1. Select <code>B4:B5</code>. In the cell format protection settings untick <strong>Locked</strong>.</p></div>
+<div class="step"><p>2. Protect the sheet with a password. Allow "select unlocked cells" only.</p></div>
+<div class="step"><p>3. Test: typing in <code>B4</code> works; typing in <code>B8</code> (a formula) gives a message that the cell is protected.</p><p class="why">If you protect first and unlock later, the unlock option is greyed out. Unlock, then protect.</p></div>
+</div>
+
+<h3 class="sub-title">Freezing and unfreezing panes and windows</h3>
+<p class="explanation"><strong>Freezing panes</strong> keeps chosen rows and columns on screen while the rest of the sheet scrolls. It is used so headings stay visible in a long or wide table.</p>
+<ul>
+<li><strong>Freeze top row</strong> keeps row 1 visible when scrolling down.</li>
+<li><strong>Freeze first column</strong> keeps column A visible when scrolling right.</li>
+<li><strong>Freeze panes</strong> at a chosen cell freezes every row above it and every column to its left. Select <code>B2</code> and freeze panes to keep both row 1 and column A in view.</li>
+<li><strong>Unfreeze panes</strong> removes the freeze.</li>
+</ul>
+<p class="explanation">Windows can be arranged in a similar way. <strong>Split</strong> divides one window into two or four panes that scroll separately, so you can compare row 5 with row 500. A <strong>new window</strong> opens a second view of the same workbook, so two worksheets can be arranged side by side; changes in one view appear in the other. Freezing affects only the screen, not the printout (for that, set print titles so heading rows repeat on every page).</p>
+
+<h3 class="sub-title">Formulas</h3>
+<p class="explanation">A <strong>formula</strong> is a calculation in a cell. It starts with <code>=</code> and may contain values, cell references, operators and functions. When a cell it refers to changes, the result is recalculated automatically.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operation</th><th>Operator</th><th>Example</th><th>Result (D2 = 120, D3 = 95)</th></tr></thead>
+<tbody>
+<tr><td>Addition</td><td><code>+</code></td><td><code>=D2+D3</code></td><td>215</td></tr>
+<tr><td>Subtraction</td><td><code>-</code></td><td><code>=D2-D3</code></td><td>25</td></tr>
+<tr><td>Multiplication</td><td><code>*</code></td><td><code>=D2*1.2</code></td><td>144</td></tr>
+<tr><td>Division</td><td><code>/</code></td><td><code>=D2/4</code></td><td>30</td></tr>
+<tr><td>Indices (powers)</td><td><code>^</code></td><td><code>=2^8</code> or <code>=D3^2</code></td><td>256 or 9025</td></tr>
+</tbody></table></div>
+<p class="explanation">The order of operations is the same as in mathematics (BIDMAS): brackets first, then indices, then multiplication and division from left to right, then addition and subtraction. So <code>=2+3*4</code> gives 14 but <code>=(2+3)*4</code> gives 20. A square root is a power of one half: <code>=A2^(1/2)</code>.</p>
+<div class="derive" data-title="Formulas from a building task">
+<div class="step"><p>Footing length = wall length (in <code>B11</code>) + footing width (in <code>B14</code>) minus 0.1. Rectangular footing length = 2 times (length in <code>F11</code> + width in <code>F12</code>) minus 0.4.</p></div>
+<div class="step"><p>Write each one exactly as described, using brackets where the description groups terms.</p>
+<pre class="code" data-lang="text"><code>B16:  =B11+B14-0.1
+F16:  =2*(F11+F12)-0.4</code></pre></div>
+<div class="step"><p>With <code>F11</code> = 8 and <code>F12</code> = 5: 2 * 13 - 0.4 = 25.6.</p><p class="why">Without the brackets, <code>=2*F11+F12-0.4</code> gives 20.6: only the length is doubled. The 1-mark formulas in practical papers are lost this way.</p></div>
+</div>
+<div class="callout warn"><p>Use cell references, not the numbers you can see. <code>=B11+B14-0.1</code> is right; <code>=12+0.6-0.1</code> gives the same answer today but is wrong as soon as <code>B11</code> changes, and gains no marks.</p></div>
+
+<h3 class="sub-title">Relative, absolute and mixed referencing</h3>
+<p class="explanation"><strong>Replication</strong> means copying a formula into other cells (by dragging the fill handle or copy and paste) so the same calculation is done on each row or column. How each reference behaves when copied depends on the <code>$</code> signs. A <code>$</code> fixes the part that follows it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Written</th><th>When copied down one row</th><th>When copied right one column</th></tr></thead>
+<tbody>
+<tr><td><strong>Relative</strong></td><td><code>B2</code></td><td>becomes <code>B3</code></td><td>becomes <code>C2</code></td></tr>
+<tr><td><strong>Absolute</strong></td><td><code>$B$2</code></td><td>stays <code>$B$2</code></td><td>stays <code>$B$2</code></td></tr>
+<tr><td><strong>Mixed</strong> (row fixed)</td><td><code>B$2</code></td><td>stays <code>B$2</code></td><td>becomes <code>C$2</code></td></tr>
+<tr><td><strong>Mixed</strong> (column fixed)</td><td><code>$B2</code></td><td>becomes <code>$B3</code></td><td>stays <code>$B2</code></td></tr>
+</tbody></table></div>
+<h4>Why each type is used</h4>
+<ul>
+<li>A <strong>relative</strong> reference is used when each copy must use the data in its own row or column. The reference changes relative to where the formula is placed: <code>=D2*1.2</code> in row 2 becomes <code>=D3*1.2</code> in row 3.</li>
+<li>An <strong>absolute</strong> reference is used when every copy must use the same single cell, such as a tax rate, a conversion factor or a lookup table. It does not change when the formula is copied.</li>
+<li>A <strong>mixed</strong> reference is used when a formula is copied both across and down (a two-way table) and one cell must stay in its row while moving across columns, or stay in its column while moving down rows.</li>
+<li>Most formulas need both: some references stay fixed while others change.</li>
+</ul>
+<div class="derive" data-title="Absolute reference: converting ounces to grams">
+<div class="step"><p>Weights in ounces are in <code>E5:R16</code>. The conversion factor (28.3495 grams per ounce) is in one cell, <code>U19</code>. Put a formula in <code>E18</code> that converts <code>E5</code>, and can be copied to <code>E18:R29</code>.</p></div>
+<div class="step"><pre class="code" data-lang="text"><code>E18:  =E5*$U$19</code></pre><p><code>E5</code> is relative, so in <code>F18</code> it becomes <code>F5</code> and in <code>E19</code> it becomes <code>E6</code>. <code>$U$19</code> is absolute, so every copy multiplies by the same factor.</p></div>
+<div class="step"><p>If <code>U19</code> were relative, the copy in <code>E19</code> would use <code>U20</code>, which is empty, and give 0.</p><p class="why">Check a replicated formula by clicking a cell at the far corner of the range (here <code>R29</code>: <code>=R16*$U$19</code>).</p></div>
+</div>
+<div class="derive" data-title="Mixed reference: a lookup copied across a table">
+<div class="step"><p>Each column <code>E</code> to <code>R</code> is one chain; row 2 holds its metal type (Gold, Silver, Copper). A table in <code>$T$2:$V$3</code> has the metal names in row 2 and the cost per ounce in row 3. In <code>E31</code> work out metal cost = weight in <code>E5</code> times the cost per ounce of that column's metal, so it can be copied to <code>E31:R42</code>.</p></div>
+<div class="step"><pre class="code" data-lang="text"><code>E31:  =E5*HLOOKUP(E$2,$T$2:$V$3,2,FALSE)</code></pre></div>
+<div class="step"><p><code>E$2</code> is mixed: copying down keeps row 2 (the metal name) but copying right changes the column, so each column looks up its own metal. <code>E5</code> is relative (each cell uses its own weight). <code>$T$2:$V$3</code> is absolute (one lookup table).</p><p class="why">The mark scheme gave a mark specifically for <code>E$2</code> with only the row made absolute.</p></div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>2</td><td>1</td><td><code>=$A2*B$1</code> (1)</td><td><code>=$A2*C$1</code> (2)</td><td><code>=$A2*D$1</code> (3)</td></tr>
+<tr><td>3</td><td>2</td><td><code>=$A3*B$1</code> (2)</td><td><code>=$A3*C$1</code> (4)</td><td><code>=$A3*D$1</code> (6)</td></tr>
+</tbody></table></div>
+<p class="explanation">The table above is a times table made from one formula typed in <code>B2</code> and copied across and down. <code>$A2</code> always reads column A; <code>B$1</code> always reads row 1.</p>
+<div class="callout ms"><p>"Explain why absolute and relative references are needed" (4 marks): some references must stay fixed while others change when replicated; an absolute reference does not change when copied, with an example from the sheet (<code>$U$19</code>, the conversion factor); a relative reference changes with the position it is copied to, with an example (<code>E5</code> becomes <code>E6</code>). Give examples from the question's own formula.</p></div>
+<div class="callout tip"><p>While typing a reference, press F4 (or the equivalent key) to cycle through <code>B2</code>, <code>$B$2</code>, <code>B$2</code>, <code>$B2</code>.</p></div>
+
+<h4>Named cells and named ranges</h4>
+<p class="explanation">A <strong>named cell</strong> is a single cell given a meaningful name, such as <code>VAT</code> for <code>Settings!$B$2</code>. A <strong>named range</strong> is a block of cells given a name, such as <code>Rates</code> for <code>Rates!$A$2:$C$9</code>. Create a name by selecting the cells and typing the name in the Name Box (left of the formula bar), or with the define name option. A name cannot contain spaces or look like a cell reference.</p>
+<ul>
+<li>A name behaves like an <strong>absolute reference</strong>: it does not change when the formula is copied.</li>
+<li>Formulas are easier to read and check: <code>=D2*VAT</code> explains itself; <code>=D2*Settings!$B$2</code> does not.</li>
+<li><strong>Across several worksheets</strong>: a name with workbook scope can be used on any sheet without the sheet name, for example <code>=VLOOKUP(B4,Rates,3,FALSE)</code> on the Invoice sheet.</li>
+<li><strong>Across several workbooks</strong>: another file can use the name by putting the file name first, for example <code>=D2*Prices.xlsx!VAT</code>. This is an <strong>external reference</strong>; the value updates when the source file changes (both files must be kept together).</li>
+<li>Without names, references to another sheet use the sheet name and <code>!</code>: <code>=Teacher!B2</code>, and <code>='User Interface'!B4</code> if the sheet name contains a space.</li>
+</ul>
+<pre class="code" data-lang="text"><code>Without names:  =D2*Settings!$B$2
+With names:     =D2*VAT
+Lookup:         =VLOOKUP(A2,Rates,2,FALSE)</code></pre>
+
+<h3 class="sub-title">Functions that perform calculations</h3>
+<p class="explanation">A <strong>function</strong> is a ready-made formula with a name, such as <code>SUM</code>. Its <strong>arguments</strong> go in brackets, separated by commas. Arguments in square brackets below are optional. All results use the Sales table at the top of the page.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Function and syntax</th><th>Purpose</th><th>Example</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>SUM(range)</code></td><td>Adds all the numbers.</td><td><code>=SUM(D2:D7)</code></td><td>645</td></tr>
+<tr><td><code>AVERAGE(range)</code></td><td>The mean of the numbers. Blank cells and text are ignored (so not counted as 0).</td><td><code>=AVERAGE(D2:D7)</code></td><td>129 (645 / 5)</td></tr>
+<tr><td><code>MIN(range)</code></td><td>The smallest number.</td><td><code>=MIN(D2:D7)</code></td><td>80</td></tr>
+<tr><td><code>MAX(range)</code></td><td>The largest number.</td><td><code>=MAX(D2:D7)</code></td><td>200</td></tr>
+<tr><td><code>MAXA(range)</code></td><td>The largest value, but also counts logical values (TRUE = 1, FALSE = 0) and text (= 0) in the range.</td><td>See below</td><td></td></tr>
+<tr><td><code>INT(number)</code></td><td>Rounds <em>down</em> to the whole number below.</td><td><code>=INT(7.8)</code> and <code>=INT(-7.8)</code></td><td>7 and -8</td></tr>
+<tr><td><code>ROUND(number, digits)</code></td><td>Rounds to a number of decimal places (5 and above rounds up). Negative digits round to tens, hundreds.</td><td><code>=ROUND(3.14159,2)</code> and <code>=ROUND(1234,-2)</code></td><td>3.14 and 1200</td></tr>
+<tr><td><code>ROUNDUP(number, digits)</code></td><td>Always rounds away from zero.</td><td><code>=ROUNDUP(2.01,0)</code></td><td>3</td></tr>
+<tr><td><code>ROUNDDOWN(number, digits)</code></td><td>Always rounds towards zero.</td><td><code>=ROUNDDOWN(2.99,0)</code></td><td>2</td></tr>
+<tr><td><code>SUBTOTAL(function_num, range)</code></td><td>Does a calculation chosen by a number (9 = SUM, 1 = AVERAGE, 2 = COUNT, 3 = COUNTA, 4 = MAX, 5 = MIN). It ignores rows hidden by a filter and other SUBTOTALs in the range. Adding 100 (109, 101 ...) also ignores rows hidden by hand.</td><td><code>=SUBTOTAL(9,D2:D7)</code></td><td>645</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="MAX compared with MAXA">
+<div class="step"><p>Cells <code>G2:G5</code> hold: -3, -1, TRUE, the text "n/a". What do <code>=MAX(G2:G5)</code> and <code>=MAXA(G2:G5)</code> return?</p></div>
+<div class="step"><p>MAX looks only at numbers: -3 and -1. The largest is <strong>-1</strong>.</p></div>
+<div class="step"><p>MAXA also counts TRUE as 1 and the text as 0. The values are -3, -1, 1, 0, so the largest is <strong>1</strong>.</p><p class="why">MAXA matters when a range holds logical values or text that should count. MINA works the same way for the smallest value.</p></div>
+</div>
+<div class="derive" data-title="SUBTOTAL ignores hidden rows">
+<div class="step"><p>Row 7 (Finn, 200) is hidden by a filter. What do <code>=SUM(D2:D7)</code> and <code>=SUBTOTAL(9,D2:D7)</code> show?</p></div>
+<div class="step"><p>SUM still adds every cell: <strong>645</strong>. SUBTOTAL leaves out the filtered row: 645 - 200 = <strong>445</strong>.</p><p class="why">So SUBTOTAL gives the total of what the user can see. If the row was hidden by hand rather than by a filter, use 109 in place of 9.</p></div>
+</div>
+<div class="derive" data-title="Rounding in a practical task">
+<div class="step"><p>Task 1: convert a length in inches in <code>A5</code> to centimetres (1 inch = 2.54 cm), rounded down to a whole number. Task 2: volume = <code>B14*B15*B16</code> rounded up to the nearest 0.1 cubic metre. Task 3: cost = volume in <code>B17</code> at 124.3654 per cubic metre, to the nearest dollar.</p></div>
+<div class="step"><pre class="code" data-lang="text"><code>B5:   =ROUNDDOWN(A5*2.54,0)
+B17:  =ROUNDUP(B14*B15*B16,1)
+B18:  =ROUND(B17*124.3654,0)</code></pre></div>
+<div class="step"><p>With <code>A5</code> = 18: 18 * 2.54 = 45.72, rounded down to 45. The marks were for the function, the cell, the multiplication and the 0 places.</p><p class="why">"Rounded up", "rounded down" and "to the nearest" are three different functions. Number formatting to 0 decimal places would only change the display, and the hidden decimals would still be used in later sums.</p></div>
+</div>
+
+<h3 class="sub-title">Functions that count</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Function and syntax</th><th>What it counts</th><th>Example</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>COUNT(range)</code></td><td>Cells that contain numbers (dates count, as they are stored as numbers).</td><td><code>=COUNT(D2:D7)</code></td><td>5</td></tr>
+<tr><td><code>COUNTA(range)</code></td><td>Cells that are not empty (numbers, text, anything).</td><td><code>=COUNTA(A2:A7)</code></td><td>6</td></tr>
+<tr><td><code>COUNTBLANK(range)</code></td><td>Empty cells (and cells whose formula returns <code>""</code>).</td><td><code>=COUNTBLANK(D2:D7)</code></td><td>1</td></tr>
+<tr><td><code>COUNTIF(range, criterion)</code></td><td>Cells that meet one criterion.</td><td><code>=COUNTIF(B2:B7,"North")</code></td><td>3</td></tr>
+<tr><td><code>COUNTIFS(range1, criterion1, range2, criterion2, ...)</code></td><td>Rows that meet every criterion (AND).</td><td><code>=COUNTIFS(B2:B7,"North",E2:E7,"Yes")</code></td><td>2 (Ali, Chen)</td></tr>
+</tbody></table></div>
+<p class="explanation">A <strong>criterion</strong> is written in double quotes. It can be a value (<code>"North"</code>), a comparison (<code>"&gt;=100"</code>, <code>"&lt;&gt;Yes"</code>), or a wildcard (<code>"C*"</code> for anything starting with C, <code>"?"</code> for any one character). To compare with a cell, join the operator to the reference: <code>"&gt;"&amp;H1</code>.</p>
+<pre class="code" data-lang="text"><code>=COUNTIF(D2:D7,"&gt;=100")        3   (120, 150, 200)
+=COUNTIF(E2:E7,"&lt;&gt;Yes")         3   (No, blank, No)
+=COUNTIF(A2:A7,"C*")            1   (Chen)
+=COUNTIF(D2:D7,"&gt;"&amp;H1)         2   if H1 holds 120 (150, 200)</code></pre>
+
+<h3 class="sub-title">Functions that look up data</h3>
+<p class="explanation">A lookup finds a value in one part of a table and returns a matching value from another part. Lookup tables are often on a separate worksheet, so their references need the sheet name and should be absolute.</p>
+<p class="explanation">The examples use these tables on a worksheet named <code>Data</code>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>H</th><th>I</th><th></th><th>K</th><th>L</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Code</td><td>Discount</td><td></td><td>Mark from</td><td>Grade</td></tr>
+<tr><td>2</td><td>A</td><td>0%</td><td></td><td>0</td><td>U</td></tr>
+<tr><td>3</td><td>B</td><td>5%</td><td></td><td>40</td><td>C</td></tr>
+<tr><td>4</td><td>C</td><td>10%</td><td></td><td>60</td><td>B</td></tr>
+<tr><td>5</td><td>D</td><td>15%</td><td></td><td>80</td><td>A</td></tr>
+</tbody></table></div>
+
+<h4>VLOOKUP (vertical lookup)</h4>
+<pre class="code" data-lang="text"><code>=VLOOKUP(lookup_value, table, column_number, [range_lookup])</code></pre>
+<ul>
+<li>Searches <strong>down the first column</strong> of the table for the lookup value.</li>
+<li>Returns the value in the same row from the given column number of the table (1 = first column of the table).</li>
+<li><code>range_lookup</code>: <code>FALSE</code> or <code>0</code> means <strong>exact match</strong> (returns <code>#N/A</code> if not found). <code>TRUE</code>, <code>1</code> or left out means <strong>approximate match</strong>: it finds the largest value less than or equal to the lookup value, and the first column must be sorted in ascending order.</li>
+</ul>
+<pre class="code" data-lang="text"><code>=VLOOKUP("C",Data!$H$2:$I$5,2,FALSE)     10%
+=VLOOKUP(67,Data!$K$2:$L$5,2,TRUE)       B   (67 is at least 60 but below 80)</code></pre>
+<div class="callout ms"><p>"Describe how this formula works": <code>=D12*(1-VLOOKUP(E12,$D$5:$E$8,2,FALSE))</code>. Marks: it takes the code in <code>E12</code>; searches for it in the first column of <code>D5:E8</code>; returns the value from the 2nd column of the matching row; <code>FALSE</code> means it must be an exact match; then it multiplies the price by 1 minus that discount. Name the actual cells and values in the question, not just "the lookup value".</p></div>
+
+<h4>HLOOKUP (horizontal lookup)</h4>
+<pre class="code" data-lang="text"><code>=HLOOKUP(lookup_value, table, row_number, [range_lookup])</code></pre>
+<p class="explanation">The same as VLOOKUP turned on its side: it searches <strong>across the first row</strong> of the table and returns the value from the given row number. Use it when the lookup table is laid out in rows.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>T</th><th>U</th><th>V</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Gold</td><td>Silver</td><td>Copper</td></tr>
+<tr><td>3</td><td>2400</td><td>30</td><td>0.25</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="text"><code>=HLOOKUP("Silver",$T$2:$V$3,2,FALSE)     30</code></pre>
+
+<h4>LOOKUP</h4>
+<pre class="code" data-lang="text"><code>=LOOKUP(lookup_value, lookup_range, result_range)</code></pre>
+<p class="explanation">Searches a single row or column (the lookup range) and returns the value in the same position of the result range. It always does an approximate match, so the lookup range must be sorted in ascending order; it finds the largest value less than or equal to the lookup value.</p>
+<pre class="code" data-lang="text"><code>=LOOKUP(67,Data!$K$2:$K$5,Data!$L$2:$L$5)     B</code></pre>
+<div class="callout warn"><p>Do not use LOOKUP or an approximate VLOOKUP for codes or names: on unsorted data they return a wrong answer with no error. Use an exact match.</p></div>
+
+<h4>XLOOKUP</h4>
+<pre class="code" data-lang="text"><code>=XLOOKUP(lookup_value, lookup_range, return_range, [if_not_found], [match_mode], [search_mode])</code></pre>
+<p class="explanation">Searches the lookup range (a row or a column) and returns the matching item from the return range. It does an <strong>exact match by default</strong>, the return range can be to the left of the lookup range, and an optional fourth argument gives the result when nothing is found.</p>
+<pre class="code" data-lang="text"><code>=XLOOKUP("Chen",Sales!A2:A7,Sales!B2:B7)            North
+=XLOOKUP("North",Sales!B2:B7,Sales!A2:A7)           Ali  (looks left; first match)
+=XLOOKUP(H1,Sales!A2:A7,Sales!D2:D7,"Not found")    Not found  if H1 holds Zoe</code></pre>
+<div class="callout ms"><p>A past task: "place a lookup formula in B6 returning the code for the selected teacher". Credited: <code>=XLOOKUP(B4,Teacher!B2:B29,Teacher!A2:A29)</code>, one mark for each correct argument and one for the correct result. VLOOKUP cannot do this directly, because the code column (A) is to the left of the name column (B).</p></div>
+
+<h4>INDEX and MATCH</h4>
+<pre class="code" data-lang="text"><code>=INDEX(range, row_number, [column_number])
+=MATCH(lookup_value, lookup_range, [match_type])</code></pre>
+<ul>
+<li><strong>INDEX</strong> returns the value at a given position in a range: <code>=INDEX(Sales!D2:D7,3)</code> gives 150 (the 3rd item). With a two-dimensional range it needs a row and a column number.</li>
+<li><strong>MATCH</strong> returns the <em>position</em> (not the value) of an item in a row or column: <code>=MATCH("Dev",Sales!A2:A7,0)</code> gives 4. Match type <code>0</code> means exact match; leave it out or use 1 for an approximate match on ascending data.</li>
+<li>Together, MATCH finds the position and INDEX returns the value there. Two MATCH functions find a row and a column, for a <strong>two-way lookup</strong> in a grid.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Drink</td><td>Small</td><td>Medium</td><td>Large</td></tr>
+<tr><td>2</td><td>Tea</td><td>1.20</td><td>1.50</td><td>1.80</td></tr>
+<tr><td>3</td><td>Coffee</td><td>1.60</td><td>2.00</td><td>2.40</td></tr>
+<tr><td>4</td><td>Juice</td><td>1.50</td><td>1.90</td><td>2.30</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Two-way lookup with INDEX and two MATCHes">
+<div class="step"><p>The grid above is on a sheet named <code>Prices</code>. On the Order sheet the user picks a drink in <code>B4</code> (Coffee) and a size in <code>B5</code> (Large). In <code>B7</code> return the price.</p></div>
+<div class="step"><p>1. Row: <code>MATCH(B4,Prices!A2:A4,0)</code> finds Coffee at position <strong>2</strong>.</p></div>
+<div class="step"><p>2. Column: <code>MATCH(B5,Prices!B1:D1,0)</code> finds Large at position <strong>3</strong>.</p></div>
+<div class="step"><p>3. INDEX on the prices only (not the headings), using both positions:</p>
+<pre class="code" data-lang="text"><code>B7:  =INDEX(Prices!B2:D4,MATCH(B4,Prices!A2:A4,0),MATCH(B5,Prices!B1:D1,0))</code></pre><p>Row 2, column 3 of <code>B2:D4</code> is <strong>2.40</strong>.</p><p class="why">The row MATCH range must be the same height as the INDEX range and the column MATCH range the same width, or the positions will point to the wrong cell.</p></div>
+</div>
+<div class="callout ms"><p>INDEX with two MATCHes has appeared in several practical papers (10 marks): 2 marks for INDEX on the correct data range, 4 for the row MATCH (lookup cell, range down the first column, 0), and 4 for the column MATCH (lookup cell, range across the heading row, 0).</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Searches</th><th>Default match</th><th>Return to the left?</th><th>Not found</th></tr></thead>
+<tbody>
+<tr><td>LOOKUP</td><td>One row or column</td><td>Approximate (sorted data)</td><td>Yes (any result range)</td><td>#N/A</td></tr>
+<tr><td>VLOOKUP</td><td>First column of a table</td><td>Approximate unless FALSE</td><td>No</td><td>#N/A</td></tr>
+<tr><td>HLOOKUP</td><td>First row of a table</td><td>Approximate unless FALSE</td><td>No (only rows below)</td><td>#N/A</td></tr>
+<tr><td>XLOOKUP</td><td>Any row or column</td><td>Exact</td><td>Yes</td><td>Own message, or #N/A</td></tr>
+<tr><td>INDEX and MATCH</td><td>Any row or column, or both</td><td>Exact with 0</td><td>Yes</td><td>#N/A</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Functions that make decisions</h3>
+<h4>IF</h4>
+<pre class="code" data-lang="text"><code>=IF(condition, value_if_true, value_if_false)</code></pre>
+<p class="explanation">Tests a condition that is TRUE or FALSE and returns one of two results. Conditions use <code>=</code>, <code>&lt;&gt;</code> (not equal), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Text results go in double quotes; <code>""</code> (a <strong>null string</strong>) makes the cell look empty.</p>
+<pre class="code" data-lang="text"><code>=IF(D2&gt;=100,"Bonus","No bonus")         Bonus  (D2 = 120)
+=IF(D2&gt;=100,D2*0.05,0)                  6      (a calculation as a result)
+=IF(B13="","","Class 1")                shows Class 1 only when B13 has data</code></pre>
+
+<h4>AND and OR</h4>
+<pre class="code" data-lang="text"><code>=AND(condition1, condition2, ...)     TRUE only if every condition is TRUE
+=OR(condition1, condition2, ...)      TRUE if at least one condition is TRUE</code></pre>
+<p class="explanation">They are usually placed inside IF as its condition.</p>
+<pre class="code" data-lang="text"><code>=IF(AND(B2="North",E2="Yes"),"Paid North","")     Paid North  (row 2)
+=IF(OR(D2&lt;90,D2&gt;180),"Check","")                  ""  for 120;  Check  for 80 or 200</code></pre>
+<div class="callout ms"><p>A typical question gives a formula and asks you to describe how the spreadsheet calculates its result. For a formula such as <code>=IF(OR(B6&lt;5,B6&gt;8),"","4th Quarter")</code> the marks are for saying, in order, that it checks the value in <code>B6</code>; if B6 is below 5 or above 8 it shows a null string (the cell appears blank); otherwise (5 to 8) it displays 4th Quarter.</p></div>
+
+<h4>Nested IF and IFS</h4>
+<p class="explanation">A <strong>nested IF</strong> puts a second IF in the value-if-false (or value-if-true) part of the first, so more than two results are possible. Conditions are checked in order and the first TRUE one wins, so test the highest boundary first.</p>
+<pre class="code" data-lang="text"><code>=IF(B2&gt;=80,"A",IF(B2&gt;=60,"B",IF(B2&gt;=40,"C","U")))</code></pre>
+<p class="explanation"><strong>IFS</strong> does the same job without nesting: pairs of condition and result, in order. The last pair <code>TRUE,"U"</code> catches everything else (without it, a mark below 40 gives <code>#N/A</code>).</p>
+<pre class="code" data-lang="text"><code>=IFS(B2&gt;=80,"A",B2&gt;=60,"B",B2&gt;=40,"C",TRUE,"U")</code></pre>
+<div class="derive" data-title="Trace a nested IF">
+<div class="step"><p><code>B2</code> holds 67. What does the nested IF above return?</p></div>
+<div class="step"><p>67 &gt;= 80 is FALSE, so go to the next IF. 67 &gt;= 60 is TRUE, so return <strong>"B"</strong>. The third IF is never checked.</p><p class="why">If the order were reversed (<code>B2&gt;=40</code> first), 67 would return C, because 67 &gt;= 40 is TRUE. Count the brackets: one closing bracket for each IF, all at the end.</p></div>
+</div>
+<div class="derive" data-title="Conditional formatting for a noughts and crosses board">
+<div class="step"><p>The board is <code>B2:D4</code>, each cell X, O or blank. Turn a row green only when it holds three equal symbols, ignoring blank rows.</p></div>
+<div class="step"><p>Apply a formula rule to <code>B2:D2</code> (and similar rules for the other rows, columns and the two diagonals, eight rules in all):</p>
+<pre class="code" data-lang="text"><code>=AND($B2&lt;&gt;"",$B2=$C2,$C2=$D2)</code></pre></div>
+<div class="step"><p>AND makes the rule TRUE only when the first cell is not blank and all three cells are equal.</p><p class="why">Without <code>$B2&lt;&gt;""</code>, an empty row counts as "three the same" and turns green at the start of the game.</p></div>
+</div>
+
+<h3 class="sub-title">Functions for dates and times</h3>
+<p class="explanation">A spreadsheet stores a <strong>date</strong> as a whole number (the number of days since a fixed start date) and a <strong>time</strong> as a fraction of a day (12:00 is 0.5). This is why dates can be subtracted to give a number of days, and why the cell must be formatted to show a date rather than a number.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Function and syntax</th><th>Purpose</th><th>Example</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>DATE(year, month, day)</code></td><td>Builds a date from three numbers.</td><td><code>=DATE(2025,3,13)</code></td><td>13/03/2025</td></tr>
+<tr><td><code>TIME(hour, minute, second)</code></td><td>Builds a time.</td><td><code>=TIME(14,30,0)</code></td><td>14:30</td></tr>
+<tr><td><code>DAY(date)</code></td><td>The day of the month.</td><td><code>=DAY(B3)</code></td><td>13</td></tr>
+<tr><td><code>MONTH(date)</code></td><td>The month number, 1 to 12.</td><td><code>=MONTH(B3)</code></td><td>3</td></tr>
+<tr><td><code>YEAR(date)</code></td><td>The year.</td><td><code>=YEAR(B3)</code></td><td>2025</td></tr>
+<tr><td><code>WEEKDAY(date, [type])</code></td><td>The day of the week as a number. Default type 1: Sunday = 1 to Saturday = 7. Type 2: Monday = 1 to Sunday = 7.</td><td><code>=WEEKDAY(B3)</code> and <code>=WEEKDAY(B3,2)</code></td><td>5 and 4 (a Thursday)</td></tr>
+<tr><td><code>TEXT(value, format)</code></td><td>Shows a value as text in a chosen format; used to get a day or month name.</td><td><code>=TEXT(B3,"dddd")</code> and <code>=TEXT(B3,"mmmm")</code></td><td>Thursday and March</td></tr>
+</tbody></table></div>
+<p class="explanation">In the table, <code>B3</code> holds 13/03/2025. Calculating with dates and times:</p>
+<pre class="code" data-lang="text"><code>=B4-B3                 days between two dates (B4 = 01/04/2025 gives 19)
+=B3+30                 the date 30 days later (12/04/2025)
+=DATE(YEAR(B3),MONTH(B3)+1,1)      the first day of next month (01/04/2025)
+=(C2-B2)*24            hours worked: end time minus start time, times 24
+=TODAY()               today's date, updated each time the sheet opens (extra)</code></pre>
+<div class="callout ms"><p>Past tasks: "in B7 use a function returning the day number (Sunday = 1) of the date in B3" credited <code>=WEEKDAY(B3)</code>; "in B8 return the name of the day of the week" credited <code>=TEXT(B3,"dddd")</code>.</p></div>
+
+<h3 class="sub-title">Working with text: extract, join and test</h3>
+<h4>Extracting characters: LEFT, RIGHT, MID, FIND</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Function and syntax</th><th>Purpose</th><th>Example (A2 = "Maria Lopez", A3 = "TX-2025-0473")</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>LEFT(text, n)</code></td><td>The first n characters.</td><td><code>=LEFT(A3,2)</code></td><td>TX</td></tr>
+<tr><td><code>RIGHT(text, n)</code></td><td>The last n characters.</td><td><code>=RIGHT(A3,4)</code></td><td>0473</td></tr>
+<tr><td><code>MID(text, start, n)</code></td><td>n characters starting at position start (the first character is position 1).</td><td><code>=MID(A3,4,4)</code></td><td>2025</td></tr>
+<tr><td><code>FIND(find_text, text, [start])</code></td><td>The position of one piece of text inside another. Case-sensitive. <code>#VALUE!</code> if not found.</td><td><code>=FIND(" ",A2)</code></td><td>6</td></tr>
+<tr><td><code>LEN(text)</code></td><td>The number of characters (often needed with the others).</td><td><code>=LEN(A2)</code></td><td>11</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Split a full name into first name and surname">
+<div class="step"><p><code>A2</code> holds "Maria Lopez". Put the first name in <code>B2</code> and the surname in <code>C2</code>, with formulas that work for any name with one space.</p></div>
+<div class="step"><p>The space is at position <code>FIND(" ",A2)</code> = 6. The first name is everything before it: 6 - 1 = 5 characters.</p><pre class="code" data-lang="text"><code>B2:  =LEFT(A2,FIND(" ",A2)-1)          Maria</code></pre></div>
+<div class="step"><p>The surname starts one after the space and runs to the end: LEN 11 minus 6 = 5 characters.</p><pre class="code" data-lang="text"><code>C2:  =RIGHT(A2,LEN(A2)-FIND(" ",A2))   Lopez
+or   =MID(A2,FIND(" ",A2)+1,LEN(A2))   Lopez</code></pre><p class="why">FIND makes the formula work for names of any length, so it can be replicated down the column. A fixed number such as <code>=LEFT(A2,5)</code> only works for Maria.</p></div>
+</div>
+
+<h4>Extracting numeric values from strings</h4>
+<p class="explanation">LEFT, RIGHT and MID always return <strong>text</strong>, even when the characters are digits. Text "0473" cannot be found in a lookup column of numbers and is not counted by SUM. The <strong>VALUE</strong> function converts text that looks like a number into a number.</p>
+<pre class="code" data-lang="text"><code>=VALUE(RIGHT(A3,4))          473  (a number, so it can be calculated with)
+=VALUE(MID(A3,4,4))+1        2026</code></pre>
+<div class="derive" data-title="Decode a timetable string">
+<div class="step"><p><code>B9</code> holds a string of 3-character groups, one per class: subject letter, period number, room letter. For example "M2AE4B" means Maths in period 2 room A, then English in period 4 room B. Subject names are in <code>Data!$K$4:$L$13</code> (letter, name) and period times in <code>Data!$N$4:$O$7</code> (period as a number, time).</p></div>
+<div class="step"><p>Subject of class 1 (character 1) and class 2 (character 4):</p><pre class="code" data-lang="text"><code>B13:  =VLOOKUP(MID($B$9,1,1),Data!$K$4:$L$13,2,FALSE)
+C13:  =VLOOKUP(MID($B$9,4,1),Data!$K$4:$L$13,2,FALSE)</code></pre></div>
+<div class="step"><p>Time of class 1 (character 2). The period numbers in column N are numbers, so convert the text first:</p><pre class="code" data-lang="text"><code>B14:  =VLOOKUP(VALUE(MID($B$9,2,1)),Data!$N$4:$O$7,2,FALSE)
+B15:  =MID($B$9,3,1)          the room letter, no lookup needed</code></pre><p class="why">Across the row the start positions go 1, 4, 7, 10 for subjects, 2, 5, 8, 11 for times and 3, 6, 9, 12 for rooms. <code>$B$9</code> is absolute because every formula reads the same string. Without VALUE the lookup of "2" in a column of numbers gives <code>#N/A</code>.</p></div>
+</div>
+
+<h4>Concatenating strings</h4>
+<p class="explanation">To <strong>concatenate</strong> is to join strings end to end. Use the <code>&amp;</code> operator, or the function <code>CONCAT</code> (older name <code>CONCATENATE</code>). Spaces must be added as <code>" "</code>.</p>
+<pre class="code" data-lang="text"><code>=A2&amp;" "&amp;B2                     Maria Lopez   (A2 = Maria, B2 = Lopez)
+=CONCAT(A2," ",B2)               Maria Lopez
+=LEFT(E2,1)&amp;E3                   G12   (E2 = Gold, E3 = 12)
+="Total: "&amp;SUM(D2:D7)             Total: 645</code></pre>
+<div class="callout ms"><p>A past task said "without using CONCATENATE": the credited answer was <code>=LEFT(E2,1)&amp;E3</code>, replicated across to column R. Read each restriction in the question; using a banned function loses the marks.</p></div>
+
+<h4>Testing cell contents</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>TRUE when the cell holds</th><th>Example</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>ISTEXT(cell)</code></td><td>text</td><td><code>=ISTEXT(A2)</code></td><td>TRUE</td></tr>
+<tr><td><code>ISNUMBER(cell)</code></td><td>a number (including a date)</td><td><code>=ISNUMBER(D2)</code></td><td>TRUE</td></tr>
+<tr><td><code>ISBLANK(cell)</code></td><td>nothing at all</td><td><code>=ISBLANK(D5)</code></td><td>TRUE</td></tr>
+<tr><td><code>cell=""</code></td><td>nothing, or a formula returning <code>""</code></td><td><code>=IF(D5="","Missing",D5)</code></td><td>Missing</td></tr>
+</tbody></table></div>
+<p class="explanation">These are used inside IF to decide what to show, and in custom validation rules (<code>=ISNUMBER(B3)</code> allows only numbers). Note that ISBLANK is FALSE for a cell containing a formula that returns <code>""</code>, because the cell is not truly empty; testing <code>=""</code> treats both as blank.</p>
+
+<h3 class="sub-title">Conditional functions</h3>
+<p class="explanation">These do a calculation only on the rows that meet one or more criteria. The "S" versions take several criteria, all of which must be met. Note the different argument order: in SUMIF and AVERAGEIF the range to add comes last; in the "IFS" versions it comes first.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Function and syntax</th><th>Example on the Sales table</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>SUMIF(criteria_range, criterion, [sum_range])</code></td><td><code>=SUMIF(B2:B7,"North",D2:D7)</code></td><td>470 (120 + 150 + 200)</td></tr>
+<tr><td><code>SUMIFS(sum_range, criteria_range1, criterion1, ...)</code></td><td><code>=SUMIFS(D2:D7,B2:B7,"North",E2:E7,"Yes")</code></td><td>270 (120 + 150)</td></tr>
+<tr><td><code>COUNTIF(range, criterion)</code></td><td><code>=COUNTIF(E2:E7,"Yes")</code></td><td>3</td></tr>
+<tr><td><code>COUNTIFS(range1, criterion1, ...)</code></td><td><code>=COUNTIFS(B2:B7,"South",D2:D7,"&gt;90")</code></td><td>1 (Bea)</td></tr>
+<tr><td><code>AVERAGEIF(criteria_range, criterion, [average_range])</code></td><td><code>=AVERAGEIF(B2:B7,"South",D2:D7)</code></td><td>87.5 ((95 + 80) / 2)</td></tr>
+<tr><td><code>AVERAGEIFS(average_range, criteria_range1, criterion1, ...)</code></td><td><code>=AVERAGEIFS(D2:D7,B2:B7,"North",D2:D7,"&gt;=150")</code></td><td>175 ((150 + 200) / 2)</td></tr>
+<tr><td><code>MAXIFS(max_range, criteria_range1, criterion1, ...)</code></td><td><code>=MAXIFS(D2:D7,B2:B7,"South")</code></td><td>95</td></tr>
+<tr><td><code>MINIFS(min_range, criteria_range1, criterion1, ...)</code></td><td><code>=MINIFS(D2:D7,B2:B7,"North")</code></td><td>120</td></tr>
+</tbody></table></div>
+<p class="explanation"><strong>MAXIF and MINIF</strong>: the syllabus names these, but most spreadsheet software has no function with exactly these names. The largest (or smallest) value that meets one condition is found with MAXIFS (or MINIFS) given a single criterion, as above, or with MAX (or MIN) and IF nested together: <code>=MAX(IF(B2:B7="South",D2:D7))</code>, which some software needs entered as an array formula. If a question names a particular function, use that one.</p>
+<div class="derive" data-title="A criterion taken from a cell">
+<div class="step"><p>The user types a region in <code>H1</code> (South). In <code>H2</code> show the total sales for that region, and in <code>H3</code> the number of its sales over the value in <code>H4</code> (90).</p></div>
+<div class="step"><pre class="code" data-lang="text"><code>H2:  =SUMIF(B2:B7,H1,D2:D7)                       175
+H3:  =COUNTIFS(B2:B7,H1,D2:D7,"&gt;"&amp;H4)            1</code></pre><p class="why">A plain cell reference needs no quotes. A comparison with a cell joins the operator in quotes to the cell with <code>&amp;</code>; writing <code>"&gt;H4"</code> would compare with the text H4.</p></div>
+</div>
+
+<h3 class="sub-title">Error trapping</h3>
+<p class="explanation">When a formula cannot work it shows an <strong>error value</strong>. Error trapping catches it and shows something useful (a blank or a message) in its place.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Error</th><th>Usual cause</th></tr></thead>
+<tbody>
+<tr><td><code>#N/A</code></td><td>A lookup value was not found.</td></tr>
+<tr><td><code>#DIV/0!</code></td><td>Division by zero or by an empty cell.</td></tr>
+<tr><td><code>#VALUE!</code></td><td>The wrong type of data, such as text in a calculation, or FIND not finding its text.</td></tr>
+<tr><td><code>#REF!</code></td><td>A reference to a cell that was deleted.</td></tr>
+<tr><td><code>#NAME?</code></td><td>A misspelt function or an undefined name.</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="text"><code>=IFERROR(value, value_if_error)
+=ISERROR(value)                      TRUE if value is any error</code></pre>
+<ul>
+<li><strong>IFERROR</strong> returns the formula's result if there is no error, and the second argument if there is one: <code>=IFERROR(D2/C2,0)</code>.</li>
+<li><strong>ISERROR</strong> only tests; it returns TRUE or FALSE, so it is used inside IF: <code>=IF(ISERROR(D2/C2),"",D2/C2)</code>. This does the same job as IFERROR but calculates the formula twice.</li>
+<li><strong>IFNA</strong> (extra) works like IFERROR but catches only <code>#N/A</code>, so other mistakes still show.</li>
+</ul>
+<div class="derive" data-title="Show a blank, not #N/A, when there is no class">
+<div class="step"><p>The subject formula in <code>B13</code> shows <code>#N/A</code> when the timetable string has no class for that slot. Edit it to show a blank.</p></div>
+<div class="step"><p>Wrap the whole existing formula in IFERROR, with a null string as the second argument:</p><pre class="code" data-lang="text"><code>B13:  =IFERROR(VLOOKUP(MID($B$9,1,1),Data!$K$4:$L$13,2,FALSE),"")</code></pre></div>
+<div class="step"><p>Or show a message the user understands: <code>=IFERROR(VLOOKUP(B6,soil!$A$3:$C$16,2,FALSE)/1000,"Unsuitable for strip foundations")</code>.</p><p class="why">The mark schemes credit the correct syntax, a suitable result (blank or a message that explains), and applying it to every formula named in the task.</p></div>
+</div>
+
+<h3 class="sub-title">Nested functions</h3>
+<p class="explanation">A <strong>nested function</strong> is a function used as an argument of another function. The inner function is worked out first and its result is passed to the outer one. Many formulas on this page are nested.</p>
+<pre class="code" data-lang="text"><code>=ROUND(AVERAGE(D2:D7)/7,1)                        18.4  (129 / 7 = 18.43)
+=IF(COUNTBLANK(D2:D7)&gt;0,"Data missing","Complete")      Data missing
+=VLOOKUP(B6,soil!$A$3:$C$16,2,FALSE)/1000         width converted from mm to m
+=B15*(1+VLOOKUP(B7,climate!$A$3:$B$7,2,FALSE))    depth times (1 + frost factor)</code></pre>
+<div class="derive" data-title="Work out a nested formula from the inside">
+<div class="step"><p><code>=ROUNDUP(AVERAGEIF(B2:B7,"North",D2:D7)/7,0)</code>. What is the result?</p></div>
+<div class="step"><p>Innermost: AVERAGEIF of North sales = (120 + 150 + 200) / 3 = 156.67 (to 2 dp).</p></div>
+<div class="step"><p>Divide by 7: 22.38. ROUNDUP to 0 places: <strong>23</strong>.</p><p class="why">When writing a nested formula, check every function has its own pair of brackets and every argument is in the right function. The formula bar highlights matching brackets as you type.</p></div>
+</div>
+
+<h3 class="sub-title">Rotating data with TRANSPOSE</h3>
+<p class="explanation"><strong>TRANSPOSE</strong> turns rows into columns and columns into rows: the first row of the source becomes the first column of the result.</p>
+<pre class="code" data-lang="text"><code>=TRANSPOSE(range)</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th></th><th>F</th><th>G</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Jan</td><td>Feb</td><td>Mar</td><td>Apr</td><td></td><td>Jan</td><td>40</td></tr>
+<tr><td>2</td><td>40</td><td>55</td><td>38</td><td>61</td><td></td><td>Feb</td><td>55</td></tr>
+<tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td>Mar</td><td>38</td></tr>
+<tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td>Apr</td><td>61</td></tr>
+</tbody></table></div>
+<ol>
+<li>The source <code>A1:D2</code> is 2 rows by 4 columns, so the result needs 4 rows by 2 columns.</li>
+<li>Type <code>=TRANSPOSE(A1:D2)</code> in <code>F1</code>. In current software the result <strong>spills</strong> into <code>F1:G4</code> by itself; in older software select <code>F1:G4</code> first, type the formula and enter it as an array formula.</li>
+<li>The result is linked: change <code>B2</code> to 60 and <code>G2</code> changes too.</li>
+</ol>
+<p class="explanation">The paste special option <em>transpose</em> does the same rotation as a one-off copy of the values, with no link to the source.</p>
+<div class="callout tip"><p>The functions on this page are examples. A question that needs a function you have not met will name it, for example "use the DEC2BIN function to convert ...". Use the software's function help to find its arguments.</p></div>
+
+<h3 class="sub-title">Formatting cells</h3>
+<p class="explanation">A <strong>number format</strong> controls how a value is displayed. It does not change the value stored: 2.456 formatted to 2 decimal places shows 2.46 but is still 2.456 in calculations.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>What it does</th><th>Stored value</th><th>Shown as</th></tr></thead>
+<tbody>
+<tr><td><strong>Date</strong></td><td>Shows a date number in a chosen pattern: <code>dd/mm/yyyy</code>, <code>dd mmmm yyyy</code>, <code>ddd dd mmm</code>.</td><td>13/03/2025</td><td>13/03/2025 or 13 March 2025 or Thu 13 Mar</td></tr>
+<tr><td><strong>Time</strong></td><td>Shows a fraction of a day as a time: <code>hh:mm</code>, <code>hh:mm:ss</code>, <code>h:mm AM/PM</code>.</td><td>0.6041667</td><td>14:30 or 2:30 PM</td></tr>
+<tr><td><strong>Text</strong></td><td>Treats the entry as text, exactly as typed.</td><td>01234 567890</td><td>01234 567890 (the leading 0 is kept)</td></tr>
+<tr><td><strong>Numeric</strong></td><td>Sets decimal places and the thousands separator; negative numbers can be red or in brackets.</td><td>1234.5678</td><td>1,234.568 (3 dp)</td></tr>
+<tr><td><strong>Currency</strong></td><td>Adds a currency symbol, usually with 2 decimal places.</td><td>124.3654</td><td>$124.37</td></tr>
+<tr><td><strong>Percentage</strong></td><td>Multiplies the display by 100 and adds %.</td><td>0.15</td><td>15%</td></tr>
+<tr><td><strong>Fractions</strong></td><td>Shows the decimal part as a fraction, such as up to one digit (<code># ?/?</code>) or as eighths.</td><td>2.75</td><td>2 3/4</td></tr>
+<tr><td><strong>Text orientation</strong></td><td>Rotates text in the cell (for example 45 or 90 degrees) or stacks it vertically.</td><td>Region</td><td>Text running up the cell, for narrow column headings</td></tr>
+<tr><td><strong>Alignment</strong></td><td>Horizontal (left, centre, right), vertical (top, middle, bottom), wrap text (several lines in one cell), indent.</td><td></td><td>Labels right aligned next to their input cells; numbers right aligned so the digits line up</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Type 15% or 0.15, not 15 formatted as a percentage (which shows 1500%). Type a phone number or a code with leading zeros into a cell formatted as text first, or the zero is lost.</p></div>
+<div class="callout ms"><p>"Apply suitable number formatting": weights to 3 decimal places and money in $ to 2 decimal places were credited. Choose the format that fits the data: currency for money, percentage for rates, the date pattern the task gives (<code>dd mmmm yyyy</code> shows 13 March 2025).</p></div>
+
+<h3 class="sub-title">Formatting cell emphasis</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Emphasis</th><th>What it is</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><strong>Size</strong></td><td>Font size in points (12 pt body, 16 pt title).</td><td>Make titles stand out; larger text for young or older users.</td></tr>
+<tr><td><strong>Style</strong></td><td>Font face (serif or sans-serif) and bold, italic, underline.</td><td>Bold headings; a sans-serif font is often easier to read on screen. A house style fixes the font.</td></tr>
+<tr><td><strong>Colour</strong></td><td>The font colour.</td><td>White text on a black background for headings; red for warnings. Keep a high contrast.</td></tr>
+<tr><td><strong>Shading</strong></td><td>The background (fill) colour of a cell.</td><td>Show which cells are inputs, headings or results.</td></tr>
+<tr><td><strong>Merge</strong></td><td>Joins cells into one (see structure above).</td><td>A title centred across a table.</td></tr>
+<tr><td><strong>Borders</strong></td><td>Lines around or inside cells: thin, thick, double, dashed.</td><td>Separate parts of a table; thick borders on a game board or a totals row.</td></tr>
+<tr><td><strong>Comments</strong></td><td>A note attached to a cell, shown when the pointer is over it (a small mark appears in the cell corner).</td><td>Explain a formula or what to enter; leave a note for another user without changing the data.</td></tr>
+<tr><td><strong>Conditional formatting</strong></td><td>Formatting applied automatically only when the cell meets a rule; it changes if the value changes.</td><td>Highlight overdue dates, low stock, high marks or winning lines.</td></tr>
+</tbody></table></div>
+<h4>Conditional formatting</h4>
+<p class="explanation">Select the cells, then add a rule. Rules can be based on the cell's own value (greater than, between, equal to, text that contains), top or bottom values, duplicates, or a <strong>formula</strong> that returns TRUE or FALSE. Each rule has its own format (font colour, fill, border). Several rules can apply to the same cells.</p>
+<ol>
+<li>Select <code>D2:D7</code>.</li>
+<li>Add a rule: cell value less than 100; format red fill.</li>
+<li>Add another rule: cell value greater than or equal to 150; format green fill and bold.</li>
+<li>Test with values just either side of each boundary (99, 100, 149, 150).</li>
+</ol>
+<p class="explanation">A formula rule is written for the <strong>top-left cell</strong> of the selection and copied over the rest, so the referencing rules apply: use <code>$</code> on anything that must stay fixed.</p>
+<div class="derive" data-title="Hide a block of cells using conditional formatting">
+<div class="step"><p>Task: if the user types Y in <code>B3</code>, the cells <code>E8:G18</code> must seem to disappear.</p></div>
+<div class="step"><p>1. Select <code>E8:G18</code> and add a rule using a formula:</p><pre class="code" data-lang="text"><code>=$B$3="Y"</code></pre></div>
+<div class="step"><p>2. Set the format: white font on a white fill (matching foreground and background), and no borders if needed.</p><p class="why"><code>$B$3</code> must be absolute: without the <code>$</code> signs the rule for <code>F9</code> would test <code>C4</code>, not <code>B3</code>. The marks were for the range, the formula, and the matching colours.</p></div>
+</div>
+
+<h3 class="sub-title">Audience, purpose and use</h3>
+<p class="explanation">A spreadsheet must be designed for the people who will use it and the job it does. Questions describe a user and ask how the spreadsheet should suit them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Audience</th><th>Requirements</th></tr></thead>
+<tbody>
+<tr><td>Young children</td><td>Large, clear sans-serif text and bright colours; few cells to fill in; drop-down lists in place of typing; simple wording and friendly messages; protection so nothing important can be deleted; pictures or charts in place of numbers.</td></tr>
+<tr><td>Older people</td><td>Larger text and high contrast; plain, uncluttered layout; clear instructions and input messages; no need to scroll (fit the screen, freeze headings).</td></tr>
+<tr><td>Scientists</td><td>Accuracy and precision: many decimal places, scientific notation, correct units; statistical and mathematical functions; large data sets with frozen headings; charts with labelled axes and scales.</td></tr>
+<tr><td>Administrators</td><td>Currency, date and percentage formats; lookups and totals; validation to stop entry errors; protection of formulas; printouts in house style with headers and footers; conditional formatting to flag items needing action.</td></tr>
+<tr><td>Artists and designers</td><td>A visual layout: colour, shading, charts; simple calculations (costs, prices, quantities); fewer numbers on screen.</td></tr>
+</tbody></table></div>
+<p class="explanation">The purpose also matters. A sheet for entering data needs validation, input messages and protection. A sheet for printing needs page setup and a house style. A sheet for a manager needs summaries and charts. A sheet that many people share needs protection and clear instructions.</p>
+<div class="callout example"><p>A gym's membership sheet for front-desk staff (administrators): a drop-down list for the membership type, date validation for the joining date, an XLOOKUP for the fee, currency format, the formula cells locked, and conditional formatting that turns expired memberships red.</p></div>
+<div class="callout ms"><p>(Extra, from the digest) "Discuss the benefits and drawbacks of using a spreadsheet rather than a database for member records" was credited with a comparison. Benefits: calculations and formulas are easy, charts and conditional formatting are built in. Drawbacks: data spread over many sheets, queries and reports are harder, validation is weaker, and data may be repeated.</p></div>
+
+<div class="mcq"><p class="mcq-q">The formula <code>=D5*$U$19</code> in <code>E18</code> is copied to <code>F19</code>. What does the copy contain?</p><div class="mcq-options"><button data-why="The relative part must change when the formula moves one row down and one column right.">=D5*$U$19</button><button data-why="The absolute reference $U$19 never changes when copied.">=E6*$V$20</button><button data-correct>=E6*$U$19</button><button data-why="Moving one column right changes D to E and one row down changes 5 to 6.">=D6*$U$19</button></div><p class="mcq-why">D5 is relative, so it moves one column right and one row down to E6. $U$19 is absolute and stays the same.</p></div>
+<div class="mcq"><p class="mcq-q">Which formula finds the price in a grid where the product is in <code>B4</code> (matched against the row labels <code>A2:A4</code>) and the size in <code>B5</code> (matched against the column headings <code>B1:D1</code>)?</p><div class="mcq-options"><button data-why="MATCH returns a position, not the price, and here it would only find the row.">=MATCH(B4,A2:A4,0)</button><button data-why="VLOOKUP needs a column number, not a cell holding a size name.">=VLOOKUP(B4,A2:D4,B5,FALSE)</button><button data-why="The row and column MATCHes are the wrong way round.">=INDEX(B2:D4,MATCH(B5,B1:D1,0),MATCH(B4,A2:A4,0))</button><button data-correct>=INDEX(B2:D4,MATCH(B4,A2:A4,0),MATCH(B5,B1:D1,0))</button></div><p class="mcq-why">INDEX takes the row position first, then the column position. Each MATCH uses 0 for an exact match.</p></div>
+<div class="mcq"><p class="mcq-q"><code>B9</code> holds "M2A". Why does <code>=VLOOKUP(MID(B9,2,1),N4:O7,2,FALSE)</code> give <code>#N/A</code> when column N holds the numbers 1 to 4?</p><div class="mcq-options"><button data-correct>MID returns the text "2", which does not match the number 2; VALUE is needed</button><button data-why="Column 2 of N4:O7 is column O, which exists.">The column number 2 is outside the table</button><button data-why="FALSE gives an exact match, which is what is wanted for a code.">FALSE should be TRUE</button><button data-why="MID(B9,2,1) takes 1 character starting at position 2, which is the 2.">MID takes the wrong character</button></div><p class="mcq-why">LEFT, RIGHT and MID return text. <code>VALUE(MID(B9,2,1))</code> converts it to a number that can be found.</p></div>
+<div class="mcq"><p class="mcq-q">A user must type only in <code>B4</code> and <code>B5</code>; every other cell must be read-only. What should be done?</p><div class="mcq-options"><button data-why="All cells are locked by default; locking has no effect until the sheet is protected, and then B4 and B5 would be locked too.">Lock every cell except B4 and B5, and leave the sheet unprotected</button><button data-correct>Unlock B4 and B5, then protect the worksheet</button><button data-why="Hiding does not stop editing, and the user needs to see the formulas' results.">Hide every row except rows 4 and 5</button><button data-why="Freezing only keeps rows visible while scrolling; it does not stop editing.">Freeze panes at B6</button></div><p class="mcq-why">Cells are locked by default; protection makes the lock work. Unlocking the input cells first leaves them editable.</p></div>
+<div class="mcq"><p class="mcq-q">Cell <code>C2</code> holds 2.456 formatted to 2 decimal places, and <code>D2</code> holds <code>=C2*100</code>. What is stored in <code>D2</code>?</p><div class="mcq-options"><button data-why="Formatting changes only the display, not the value used in calculations.">246</button><button data-correct>245.6</button><button data-why="That would need ROUND(C2,0) first.">200</button><button data-why="Formatting does not stop the value being used.">An error</button></div><p class="mcq-why">C2 still holds 2.456. To change the value itself, use <code>=ROUND(C2,2)</code>.</p></div>
+
+<h2 class="section-title" id="sp-8-2"><span class="spec-badge"><small>Spec</small>8.2</span>Testing a spreadsheet</h2>
+
+<div class="callout spec"><p>You must be able to: create a test plan for a spreadsheet and carry it out, testing its functions, its validation rules and its conditional formatting; explain why test data must be chosen carefully; and choose normal, extreme and abnormal test data for a test plan. In Paper 2 you may have to write the test plan in a document, run the tests and add screenshots as evidence, or enter sets of test data and save the results.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>test plan</strong> is a table that lists each test before it is run: what is tested, where, the test data, the type of data, the expected result, the actual result and any action taken.</li>
+<li>The <strong>expected result</strong> is worked out independently (by hand or with a calculator) before the test. The test passes if the actual result matches it.</li>
+<li><strong>Normal data</strong> is inside the allowed range and should be accepted. <strong>Extreme data</strong> is on the limits of the range and should be accepted. <strong>Abnormal data</strong> is outside the range or the wrong type and should be rejected.</li>
+<li>Test functions by changing the input values and checking the output; test validation by entering data and seeing if it is accepted or rejected with an error message; test conditional formatting by checking every possible outcome of the rule.</li>
+<li>Screenshots of the actual results are the evidence that the tests were carried out.</li>
+</ul>
+
+<h3 class="sub-title">Why a spreadsheet must be tested</h3>
+<p class="explanation">A spreadsheet can look correct and still give wrong answers. A formula may point at the wrong cell, a relative reference may change when it is replicated, a validation rule may let a wrong value in, or a conditional formatting rule may colour the wrong cells. Users trust the numbers, so an error can lead to wrong bills, wrong orders or wrong decisions.</p>
+<p class="explanation">Testing has two parts:</p>
+<ul>
+<li><strong>Testing the structure</strong>: checking that each element of the spreadsheet works as it should. The syllabus names three elements: the <strong>functions</strong> (and formulas), the <strong>validation rules</strong> and the <strong>conditional formatting</strong>.</li>
+<li><strong>Testing with data</strong>: choosing values that will show whether each element works, including values that should be rejected and values on the edge of a range.</li>
+</ul>
+<div class="callout example"><p>A spreadsheet that calculates the number of tiles for a floor is tested by entering four different room sizes. For each one the tester works out the number of tiles by hand first. If the spreadsheet shows 74 tiles and the hand calculation also gives 74, that test passes.</p></div>
+
+<h3 class="sub-title">Creating a test plan</h3>
+<p class="explanation">A <strong>test plan</strong> is written before testing starts. It is a table with one row per test. It makes testing systematic, so nothing is missed, and it is a record that can be checked later. These are the usual columns:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Column</th><th>What goes in it</th></tr></thead>
+<tbody>
+<tr><td>Test number</td><td>1, 2, 3 ... so each test can be referred to.</td></tr>
+<tr><td>What is being tested (test type)</td><td>For example "validation of mark", "IF function for overtime pay", "conditional formatting of total".</td></tr>
+<tr><td>Location</td><td>The cell or range being tested, for example <code>B3</code> or <code>E3:E20</code>.</td></tr>
+<tr><td>Test data</td><td>The exact value or values that will be entered.</td></tr>
+<tr><td>Type of test data</td><td>Normal, extreme or abnormal.</td></tr>
+<tr><td>Expected result</td><td>What should happen: the value that should appear, "accepted", "rejected with error message", "cell turns green".</td></tr>
+<tr><td>Actual result</td><td>What did happen when the test was run (filled in during testing, with a screenshot as evidence).</td></tr>
+<tr><td>Comments / action needed</td><td>"Pass", or what was wrong and how it was corrected.</td></tr>
+</tbody></table></div>
+
+<h4>Applying the test plan</h4>
+<ol>
+<li>Work out the expected result for each test independently, for example with a calculator, before entering anything.</li>
+<li>Enter the test data in the cell named in the plan.</li>
+<li>Record the actual result and take a screenshot as evidence.</li>
+<li>Compare the actual result with the expected result.</li>
+<li>If they differ, find the cause (a wrong formula, a wrong reference, a wrong rule), correct it, and run the test again.</li>
+<li>Note in the comments column what was changed.</li>
+</ol>
+<div class="callout ms"><p>For "describe a test plan to make sure there are no errors in the formulae" (5 to 8 marks), the marks are for: a table with headings such as test, test data, expected result, actual result and comments (up to 2 marks); changing the input values to test each function named (for example the IF, SUM, MAX or VLOOKUP); calculating the expected results independently, by calculator; running the tests and noting any differences between expected and actual results.</p></div>
+<div class="callout warn"><p>"Check that it looks right" is not testing. The expected result must be written down before the test is run, and it must be specific: "E3 shows $475.00", not "correct answer".</p></div>
+
+<h3 class="sub-title">Testing functions</h3>
+<p class="explanation">To test a function, change the values it uses and check its output each time. Choose inputs so that every route through the formula is used. A formula with an IF has at least two routes (condition true and condition false), so it needs at least one test for each, plus a test on the exact value where it changes over.</p>
+<p class="explanation">This formula in <code>E3</code> calculates weekly pay. Hours over 40 are paid at 1.5 times the rate. (How IF works is in 8.1.)</p>
+<pre class="code" data-lang="text"><code>=IF(C3&gt;40,40*D3+(C3-40)*D3*1.5,C3*D3)</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Cell</th><th>Holds</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>C3</code></td><td>Hours worked</td><td>45</td></tr>
+<tr><td><code>D3</code></td><td>Hourly rate ($)</td><td>10.00</td></tr>
+<tr><td><code>E3</code></td><td>Pay ($), the formula above</td><td>475.00</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Test plan for the pay formula in E3">
+<div class="step"><p>Decide what must be tested: the "false" route (40 hours or fewer), the "true" route (more than 40 hours) and the changeover value of exactly 40.</p></div>
+<div class="step"><p>Choose the test data and work out each expected result with a calculator.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Test</th><th>Hours (C3)</th><th>Rate (D3)</th><th>Type</th><th>Expected E3</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>35</td><td>10.00</td><td>Normal, no overtime</td><td>35 × 10 = 350.00</td></tr>
+<tr><td>2</td><td>40</td><td>10.00</td><td>Extreme (changeover)</td><td>40 × 10 = 400.00</td></tr>
+<tr><td>3</td><td>45</td><td>10.00</td><td>Normal, overtime</td><td>400 + 5 × 15 = 475.00</td></tr>
+<tr><td>4</td><td>45</td><td>12.50</td><td>Normal, new rate</td><td>500 + 5 × 18.75 = 593.75</td></tr>
+</tbody></table></div></div>
+<div class="step"><p>Enter each set, record the actual value in E3 and take a screenshot. Compare actual with expected.</p><p class="why">If test 3 gave 450.00 the overtime part is wrong (the 1.5 is missing). If test 2 gave a different value from test 1's pattern, the comparison may be <code>&gt;=</code> instead of <code>&gt;</code>. Each test is chosen to catch a different mistake.</p></div>
+</div>
+<div class="callout tip"><p>Test replicated formulas in more than one row, especially the last row. A wrong relative reference often only shows up lower down, when the reference has moved off the data. Lookup functions should be tested with a value that is in the table and with one that is not.</p></div>
+<p class="explanation">In practical tasks you are often given several sets of test data. Enter each set in turn and save each result as a new file with the name given (for example <code>Tiles2_</code> to <code>Tiles5_</code>). The marks are for entering the data correctly and for the spreadsheet giving the right results, including any cells it should hide or show.</p>
+
+<h3 class="sub-title">Testing validation rules</h3>
+<p class="explanation">A <strong>validation rule</strong> (set up as in 8.1) limits what can be entered in a cell. To test it, try values that should be accepted and values that should be rejected. For each rejected value, check that the error message appears and that it tells the user what to do.</p>
+<p class="explanation">Example: cell <code>B3</code> holds a booking date. The rule allows dates from 1 January 2025 to 31 December 2026.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Test</th><th>What is tested</th><th>Location</th><th>Test data</th><th>Type</th><th>Expected result</th><th>Actual result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Date validation</td><td>B3</td><td>15/06/2025</td><td>Normal</td><td>Accepted</td><td>(screenshot)</td></tr>
+<tr><td>2</td><td>Date validation</td><td>B3</td><td>03/11/2026</td><td>Normal</td><td>Accepted</td><td>(screenshot)</td></tr>
+<tr><td>3</td><td>Date validation</td><td>B3</td><td>01/01/2025</td><td>Extreme</td><td>Accepted</td><td>(screenshot)</td></tr>
+<tr><td>4</td><td>Date validation</td><td>B3</td><td>31/12/2026</td><td>Extreme</td><td>Accepted</td><td>(screenshot)</td></tr>
+<tr><td>5</td><td>Date validation</td><td>B3</td><td>31/12/2024</td><td>Abnormal</td><td>Rejected, error message shown</td><td>(screenshot)</td></tr>
+<tr><td>6</td><td>Date validation</td><td>B3</td><td>next week</td><td>Abnormal (text)</td><td>Rejected, error message shown</td><td>(screenshot)</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For a practical "create a test plan for the validation in B3, run it and add screenshots" (12 marks), the marks were for: the test type (validation) and the location B3; columns for test data, data type, expected result and actual result; two extreme dates exactly on the limits; two normal dates; two abnormal entries; and screenshots of the actual results.</p></div>
+
+<h3 class="sub-title">Testing conditional formatting</h3>
+<p class="explanation"><strong>Conditional formatting</strong> changes how a cell looks when a condition is true (see 8.1). To test it, enter data that makes the condition true and data that makes it false, and check that the right format appears each time. Include the exact value where the format should change, and a blank cell.</p>
+<p class="explanation">Example: in <code>C2:C30</code> a mark of 50 or more should have a green fill, and a mark below 50 a red fill.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Test</th><th>Test data in C2</th><th>Type</th><th>Expected result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>72</td><td>Normal</td><td>Green fill</td></tr>
+<tr><td>2</td><td>31</td><td>Normal</td><td>Red fill</td></tr>
+<tr><td>3</td><td>50</td><td>Extreme</td><td>Green fill (50 is a pass)</td></tr>
+<tr><td>4</td><td>49</td><td>Extreme</td><td>Red fill</td></tr>
+<tr><td>5</td><td>(blank)</td><td>Abnormal</td><td>No fill</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Test 5 often fails. Many spreadsheets treat a blank cell as 0, so a rule "cell value less than 50" colours empty cells red. The fix is a formula rule that ignores blanks, such as <code>=AND(C2&lt;&gt;"",C2&lt;50)</code>. Only a planned test with a blank cell finds this.</p></div>
+<p class="explanation">When a rule depends on several cells, test the combinations. For example, a rule that turns three cells green when they all hold the same symbol (O, X or blank) must be tested with all O, all X, all blank, and a range of mixed combinations, each giving the right colour. Do not repeat the same combination: each test should check something new.</p>
+<p class="explanation">Conditional formatting is also a testing tool. A rule that highlights duplicate values can find duplicate email addresses or ID numbers in a list, so they can be corrected.</p>
+
+<h3 class="sub-title">Choosing test data</h3>
+<h4>The need for appropriate test data</h4>
+<p class="explanation">Test data must be chosen with a purpose. Random values may all fall in the middle of the range and never show a fault. Good test data:</p>
+<ul>
+<li>checks that correct data is <strong>accepted</strong> and gives the correct output;</li>
+<li>checks that wrong data is <strong>rejected</strong>, with a suitable error message;</li>
+<li>checks the <strong>limits</strong> of a range, where mistakes such as <code>&gt;</code> instead of <code>&gt;=</code> happen;</li>
+<li>uses every route through a formula (each outcome of each IF);</li>
+<li>has known expected results, so the actual result can be compared.</li>
+</ul>
+
+<h4>Normal, extreme and abnormal data</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>What it is</th><th>Purpose</th><th>Rule: whole number from 0 to 60</th></tr></thead>
+<tbody>
+<tr><td><strong>Normal</strong></td><td>Data of the correct type, inside the range, that the system expects to receive.</td><td>Tests that valid data is accepted and gives the expected output.</td><td>41, 17. Accepted.</td></tr>
+<tr><td><strong>Extreme</strong></td><td>Valid data on the limits (boundaries) of the range: the largest and smallest values allowed.</td><td>Tests that the limits are set correctly and are accepted.</td><td>0 and 60. Accepted.</td></tr>
+<tr><td><strong>Abnormal</strong></td><td>Data that should not be accepted: outside the range, or the wrong data type (also called invalid or erroneous data).</td><td>Tests that invalid data is rejected and an error message is shown.</td><td>68, -2, 12.5, pink. Rejected.</td></tr>
+</tbody></table></div>
+<figure class="diagram">
+<svg viewBox="0 0 720 210" role="img" aria-label="Number line for a rule allowing 0 to 60: minus 10 and 70 are abnormal, 0 and 60 are extreme, 41 is normal">
+<text class="dg-text dg-bold" x="360" y="30" text-anchor="middle">Validation rule: whole number &gt;= 0 and &lt;= 60</text>
+<rect class="dg-fill" x="120" y="60" width="450" height="34"/>
+<text class="dg-text" x="345" y="82" text-anchor="middle">accepted range</text>
+<line class="dg-line" x1="20" y1="120" x2="700" y2="120"/>
+<line class="dg-line" x1="45" y1="112" x2="45" y2="128"/>
+<line class="dg-line" x1="120" y1="112" x2="120" y2="128"/>
+<line class="dg-line" x1="428" y1="112" x2="428" y2="128"/>
+<line class="dg-line" x1="570" y1="112" x2="570" y2="128"/>
+<line class="dg-line" x1="645" y1="112" x2="645" y2="128"/>
+<circle class="dg-accent" cx="120" cy="120" r="7"/>
+<circle class="dg-accent" cx="570" cy="120" r="7"/>
+<text class="dg-text" x="45" y="150" text-anchor="middle">-10</text>
+<text class="dg-text" x="120" y="150" text-anchor="middle">0</text>
+<text class="dg-text" x="428" y="150" text-anchor="middle">41</text>
+<text class="dg-text" x="570" y="150" text-anchor="middle">60</text>
+<text class="dg-text" x="645" y="150" text-anchor="middle">70</text>
+<text class="dg-small" x="45" y="178" text-anchor="middle">abnormal</text>
+<text class="dg-small" x="120" y="178" text-anchor="middle">extreme</text>
+<text class="dg-small" x="428" y="178" text-anchor="middle">normal</text>
+<text class="dg-small" x="570" y="178" text-anchor="middle">extreme</text>
+<text class="dg-small" x="645" y="178" text-anchor="middle">abnormal</text>
+<text class="dg-small" x="360" y="202" text-anchor="middle">Text such as "pink" is also abnormal: it is the wrong data type.</text>
+</svg>
+<figcaption>Normal data lies inside the range, extreme data sits exactly on its limits, abnormal data is outside it or of the wrong type.</figcaption></figure>
+<div class="callout ms"><p>For "identify and justify three types of test data for numbers that must be in a set range" (6 marks): 2 marks each for normal (tests that valid data is accepted and gives the expected output), abnormal or invalid (tests that data outside the range or of the wrong type is rejected) and extreme or boundary (tests the limits of the range). For a "complete the table" question, each example must fit the rule given and you must say how the rule treats it: accepted or rejected.</p></div>
+<div class="callout warn"><p>Extreme data is valid and is accepted. A value just outside the range, such as 61, is abnormal. Do not give 60.5 as normal data for a whole-number rule: it is the wrong type, so it is abnormal.</p></div>
+
+<div class="derive" data-title="Choosing test data for a date rule">
+<div class="step"><p>A cell accepts a delivery date from 01/03/2026 to 31/05/2026. Give two normal, two extreme and two abnormal test values, and the expected result of each.</p></div>
+<div class="step"><p>Normal: any two dates well inside the range, such as 15/04/2026 and 02/05/2026. Expected: accepted.</p></div>
+<div class="step"><p>Extreme: the two limits, 01/03/2026 and 31/05/2026. Expected: accepted.</p></div>
+<div class="step"><p>Abnormal: one date outside the range, such as 28/02/2026 or 01/06/2026, and one entry of the wrong type, such as <code>tomorrow</code>. Expected: rejected and the error message shown.</p><p class="why">Writing the expected result next to each value is what turns a list of data into a test plan.</p></div>
+</div>
+
+<h3 class="sub-title">Finding problems in a spreadsheet's design</h3>
+<p class="explanation">Running tests can show a problem that is not a broken formula but a gap in the design. For example, a model asks the user to type <code>Y</code> in one of two cells (one for a wall, one for a building). If the user types <code>Y</code> in both, the model hides every result. The test shows the problem; the fix is to add validation that stops two <code>Y</code> entries, or conditional formatting that warns the user. When asked to describe a problem, say what input causes it, what goes wrong, and how a spreadsheet feature would prevent or flag it.</p>
+
+<div class="mcq"><p class="mcq-q">A cell accepts whole numbers from 1 to 100. Which value is extreme test data?</p><div class="mcq-options"><button data-why="50 is inside the range and not on a limit: it is normal data.">50</button><button data-why="101 is outside the range, so it is abnormal data.">101</button><button data-correct>100</button><button data-why="0 is outside the range, so it is abnormal data.">0</button></div><p class="mcq-why">Extreme data is on the limit of the range and should be accepted.</p></div>
+<div class="mcq"><p class="mcq-q">Why is the expected result written in the test plan before the test is run?</p><div class="mcq-options"><button data-why="The actual result is recorded during testing; that is a different column.">So the screenshot can be pasted next to it</button><button data-correct>So the actual result can be compared with an independently worked out answer</button><button data-why="The spreadsheet does not read the test plan.">So the spreadsheet can check its own answer</button><button data-why="Test data type is a separate column.">To show whether the data is normal or abnormal</button></div><p class="mcq-why">If the expected answer comes from the spreadsheet itself, a wrong formula would always "pass".</p></div>
+<div class="mcq"><p class="mcq-q">A conditional formatting rule colours marks below 40 red. Which test is most likely to find a fault no one expected?</p><div class="mcq-options"><button data-why="This tests the normal case only; it is unlikely to find a hidden fault.">Entering 20</button><button data-why="This tests the normal case for no format.">Entering 80</button><button data-why="Repeating a test checks nothing new.">Entering 20 a second time</button><button data-correct>Leaving the cell blank</button></div><p class="mcq-why">A blank cell is often treated as 0, so it is wrongly coloured red. Boundary values such as 39 and 40 should also be tested.</p></div>
+<div class="mcq"><p class="mcq-q">Which entry is abnormal data for a rule "whole number from 0 to 60"?</p><div class="mcq-options"><button data-why="60 is on the limit and is accepted: extreme data.">60</button><button data-correct>12.5</button><button data-why="0 is on the limit and is accepted: extreme data.">0</button><button data-why="33 is inside the range: normal data.">33</button></div><p class="mcq-why">12.5 is inside the range of values but is not a whole number, so the rule should reject it.</p></div>
+
+<h2 class="section-title" id="sp-8-3"><span class="spec-badge"><small>Spec</small>8.3</span>Using a spreadsheet</h2>
+
+<div class="callout spec"><p>You must be able to: extract data from a spreadsheet by searching with text, numbers, dates and times, the Boolean operators AND, OR and NOT, the comparison operators <code>&gt;</code>, <code>&lt;</code>, <code>=</code>, <code>&gt;=</code>, <code>&lt;=</code>, and "contains", "starts with" and "ends with"; sort data in ascending or descending order on one column or several; summarise and display data with pivot tables, pivot charts, subtotals and groups; and import and export data as csv, txt and pdf files and as graphs and charts. Paper 2 tests these as practical tasks; Paper 1 asks you to explain the steps.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>filter</strong> shows only the rows that meet the search criteria. The other rows are hidden, not deleted.</li>
+<li>Criteria on the same row (or in one custom filter joined by AND) must all be true; criteria joined by OR need only one to be true. NOT is written <code>&lt;&gt;</code> ("not equal to").</li>
+<li>Always select every column of the data before sorting, or the rows break apart and the data loses its integrity. For a sort on several columns, add a level for each extra column, in order of priority.</li>
+<li>A <strong>pivot table</strong> summarises a long list by grouping it into rows and columns and calculating a sum, count or average for each group. A <strong>pivot chart</strong> is a chart linked to it.</li>
+<li><strong>Subtotals</strong> insert a total row after each group of a sorted list; <strong>groups</strong> let rows or columns be collapsed and expanded.</li>
+<li>CSV and TXT files hold only data as plain text, so formulas and formatting are lost. PDF is for a fixed, read-only copy to print or share.</li>
+</ul>
+
+<h3 class="sub-title">Extracting data</h3>
+<p class="explanation"><strong>Extracting data</strong> means finding and showing only the records (rows) that meet one or more <strong>criteria</strong>. The usual tool is a <strong>filter</strong>. When a filter is applied, each heading gets a drop-down button. Choosing a criterion hides every row that does not match. The hidden rows are still there: clearing the filter brings them back.</p>
+<p class="explanation">The examples in this section use this table of staff, in <code>A5:E11</code> (headings in row 5).</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+<tbody>
+<tr><td>5</td><td><strong>Name</strong></td><td><strong>Job</strong></td><td><strong>Branch</strong></td><td><strong>Start date</strong></td><td><strong>Wage ($)</strong></td></tr>
+<tr><td>6</td><td>Ahmed Khan</td><td>Secretary</td><td>Leeds</td><td>12/03/2019</td><td>820</td></tr>
+<tr><td>7</td><td>Bea Lowe</td><td>Driver</td><td>York</td><td>05/09/2021</td><td>690</td></tr>
+<tr><td>8</td><td>Carl Ng</td><td>Secretary</td><td>York</td><td>22/01/2023</td><td>710</td></tr>
+<tr><td>9</td><td>Dina Roy</td><td>Manager</td><td>Leeds</td><td>30/06/2015</td><td>1250</td></tr>
+<tr><td>10</td><td>Eve Patel</td><td>Secretary</td><td>Hull</td><td>14/11/2020</td><td>905</td></tr>
+<tr><td>11</td><td>Femi Ade</td><td>Driver</td><td>Leeds</td><td>08/02/2024</td><td>640</td></tr>
+</tbody></table></div>
+
+<h4>Searching using text</h4>
+<p class="explanation">A <strong>text filter</strong> matches words. An exact search, <code>Job = Secretary</code>, shows rows 6, 8 and 10. Text searches can also match part of an entry:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Search</th><th>Meaning</th><th>Written as a criterion</th><th>Rows shown</th></tr></thead>
+<tbody>
+<tr><td><strong>Contains</strong></td><td>The text appears anywhere in the entry.</td><td><code>*Pat*</code></td><td>Eve Patel (10)</td></tr>
+<tr><td><strong>Starts with</strong> (begins with)</td><td>The entry begins with the text.</td><td><code>D*</code> on Job</td><td>Drivers (7, 11)</td></tr>
+<tr><td><strong>Ends with</strong></td><td>The entry finishes with the text.</td><td><code>*s</code> on Branch</td><td>Leeds (6, 9, 11)</td></tr>
+<tr><td>Does not contain</td><td>The text is not anywhere in the entry.</td><td><code>&lt;&gt;*e*</code> on Branch</td><td>York and Hull (7, 8, 10)</td></tr>
+</tbody></table></div>
+<p class="explanation">The <code>*</code> is a <strong>wildcard</strong> that stands for any number of characters (including none). A <code>?</code> stands for exactly one character, so <code>B?a*</code> matches "Bea Lowe". In a filter drop-down you can choose "Contains", "Begins with" or "Ends with" from a text-filter menu and type only the text; the wildcards are added for you.</p>
+<div class="callout warn"><p>Text searches usually ignore upper and lower case, but they do not ignore spaces or spelling. "Secretary " with a trailing space, or "Secetary", will not match. Errors like this in the data are a common reason a filter seems to miss records.</p></div>
+
+<h4>Searching using numbers, dates and times</h4>
+<p class="explanation">Numbers, dates and times are searched with the comparison operators:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Meaning</th><th>Example on the staff table</th><th>Rows shown</th></tr></thead>
+<tbody>
+<tr><td><code>=</code></td><td>equal to</td><td>Wage <code>=905</code></td><td>10</td></tr>
+<tr><td><code>&gt;</code></td><td>greater than</td><td>Wage <code>&gt;750</code></td><td>6, 9, 10</td></tr>
+<tr><td><code>&lt;</code></td><td>less than</td><td>Wage <code>&lt;700</code></td><td>7, 11</td></tr>
+<tr><td><code>&gt;=</code></td><td>greater than or equal to</td><td>Start date <code>&gt;=01/01/2021</code></td><td>7, 8, 11</td></tr>
+<tr><td><code>&lt;=</code></td><td>less than or equal to</td><td>Start date <code>&lt;=31/12/2019</code></td><td>6, 9</td></tr>
+</tbody></table></div>
+<p class="explanation">A date is stored as a number (a count of days), so "after" means <code>&gt;</code> and "before" means <code>&lt;</code>. A time is stored as a fraction of a day, so times work the same way: a column of start times filtered with <code>&gt;=09:00</code> AND <code>&lt;12:00</code> shows the morning only. In a filter drop-down, the number and date menus offer these as "greater than", "between", "before", "after" and so on.</p>
+<div class="callout warn"><p>A date filter only works if the column holds real dates, not text that looks like a date. Imported data (see below) often arrives as text, or with day and month swapped. Check the format of the column before filtering on it.</p></div>
+
+<h4>Boolean operators: AND, OR, NOT</h4>
+<ul>
+<li><strong>AND</strong>: every criterion must be true. Secretaries AND wage over 750 gives rows 6 and 10.</li>
+<li><strong>OR</strong>: at least one criterion must be true. Branch = Hull OR Branch = York gives rows 7, 8 and 10.</li>
+<li><strong>NOT</strong>: the criterion must be false. Job NOT Driver (<code>&lt;&gt;Driver</code>) gives rows 6, 8, 9 and 10.</li>
+</ul>
+<p class="explanation">With a simple filter, criteria on <em>different</em> columns are joined by AND: filtering Job for Secretary and then Wage for greater than 750 leaves only rows that pass both. A custom filter on one column can join two conditions with AND or OR (for example Wage <code>&gt;=700</code> AND <code>&lt;=900</code>).</p>
+<p class="explanation">For harder searches, an <strong>advanced filter</strong> uses a <strong>criteria range</strong>: a copy of the headings with the criteria typed underneath. Criteria on the <strong>same row</strong> are joined by AND. Criteria on <strong>different rows</strong> are joined by OR.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Job</th><th>Branch</th><th>Wage ($)</th></tr></thead>
+<tbody>
+<tr><td>Secretary</td><td></td><td>&gt;750</td></tr>
+<tr><td>Manager</td><td></td><td></td></tr>
+</tbody></table></div>
+<p class="explanation">This criteria range means (Job = Secretary AND Wage &gt; 750) OR (Job = Manager). It shows rows 6, 9 and 10. To use a column twice with AND (for example a date between two limits), repeat the heading: two "Start date" headings with <code>&gt;=01/01/2020</code> and <code>&lt;=31/12/2021</code> on the same row show rows 7 and 10.</p>
+
+<div class="derive" data-title="Filter for secretaries earning more than $750">
+<div class="step"><p>Explain the steps to show only the secretaries who earn more than $750 (6 marks).</p></div>
+<div class="step"><p>1. Select the data with its headings, <code>A5:E11</code>.</p><p>2. Apply a filter (autofilter), so each heading has a drop-down button.</p></div>
+<div class="step"><p>3. Open the drop-down on Job (column B). 4. Untick all, then tick Secretary only.</p></div>
+<div class="step"><p>5. Open the drop-down on Wage (column E), choose a number filter "greater than" and type 750. 6. Click OK.</p><p class="why">Result: Ahmed Khan (820) and Eve Patel (905). Carl Ng is a secretary but earns 710, so he is hidden. The two filters are on different columns, so they are joined by AND.</p></div>
+</div>
+<div class="callout ms"><p>For "explain how to filter..." the marks are one per step: select the range with headings, apply the filter, filter the text column for the value, use a number filter with the correct operator and value, confirm. To print only some columns of the filtered rows, add: highlight the column(s) needed and print the selection.</p></div>
+<div class="callout tip"><p>In a practical task, a criterion that needs several columns (for example "donated to all three charities") is often easier if you first add a helper column with a formula (such as a <code>COUNT</code> of the three columns, see 8.1) and then filter on that column. Keep the headings when you extract the records.</p></div>
+<p class="explanation">The same criteria can be used in formulas instead of a filter: <code>=COUNTIFS(B6:B11,"Secretary",E6:E11,"&gt;750")</code> gives 2, and <code>=COUNTIF(A6:A11,"*Pat*")</code> counts names containing "Pat". The functions themselves are covered in 8.1.</p>
+
+<h3 class="sub-title">Sorting data</h3>
+<p class="explanation"><strong>Sorting</strong> puts the rows in order of the values in one or more columns.</p>
+<ul>
+<li><strong>Ascending</strong>: smallest to largest (A to Z for text, earliest to latest for dates, 0 to 9 for numbers).</li>
+<li><strong>Descending</strong>: largest to smallest (Z to A, latest to earliest, 9 to 0).</li>
+</ul>
+<p class="explanation">A <strong>single-column sort</strong> uses one column as the key. A <strong>multi-column sort</strong> (multi-level sort) uses a second column to put in order the rows that have the same value in the first column, a third column for rows that still tie, and so on. The first column chosen is the most important.</p>
+<div class="callout warn"><p><strong>Data integrity.</strong> Select all the columns of the data, not just the column you are sorting by. If only one column is sorted, its values move but the rest of each row does not, so names end up next to the wrong ages. Also make sure the heading row is not sorted in with the data (tick "my data has headers" or select from the first data row).</p></div>
+
+<div class="derive" data-title="A two-level sort: what ends up where?">
+<div class="step"><p>Rows 2 to 7 hold Name, Age and Exams: Ali 17 3; Ben 16 4; Cara 17 5; Dev 16 2; Ema 18 4; Finn 16 5. The data is sorted by Age ascending, then by Exams descending. What is in row 5?</p></div>
+<div class="step"><p>First key, Age ascending: the 16s, then the 17s, then the 18.</p><p>Second key, Exams descending, inside each age: 16: Finn 5, Ben 4, Dev 2. 17: Cara 5, Ali 3. 18: Ema 4.</p></div>
+<div class="step"><p>Order in rows 2 to 7: Finn, Ben, Dev, Cara, Ali, Ema. Row 5 holds <strong>Cara, 17, 5</strong>.</p><p class="why">If instead it is sorted by Age descending then Exams ascending, the order is Ema; Ali, Cara; Dev, Ben, Finn, so row 5 holds Dev, 16, 2. Work one key at a time and the answer follows.</p></div>
+</div>
+
+<h4>Steps for a multi-column sort</h4>
+<ol>
+<li>Select the whole data range (for example <code>A2:D15</code>), or one cell in it and let the spreadsheet find the range.</li>
+<li>Open the Sort dialogue (Data, Sort).</li>
+<li>Tick "my data has headers" if the headings are selected.</li>
+<li>Sort by the first column (for example Make), in ascending order.</li>
+<li>Add a level. Then by the second column (for example Model), in descending order.</li>
+<li>Add another level if needed (for example Value, ascending). Click OK.</li>
+</ol>
+<div class="callout ms"><p>For "using only the sort feature, explain how to produce this order" (3 to 6 marks): one mark each for selecting the correct range (all columns), sorting on the correct first column in the correct direction, adding a level, and sorting on the correct second column in the correct direction. For "describe how this table has been sorted", look for the column whose values are grouped together (the first key), then see how the rows inside each group are ordered (the second key).</p></div>
+
+<div class="derive" data-title="Sort by a value that is not yet in the spreadsheet">
+<div class="step"><p>A sheet holds each player's goals in column J and games played in column I, rows 3 to 20. List the players with the highest goals-per-game average first.</p></div>
+<div class="step"><p>1. In <code>K3</code> enter <code>=J3/I3</code>. 2. Replicate it down to <code>K20</code>.</p></div>
+<div class="step"><p>3. Highlight the data including the new column (for example <code>F3:K20</code>). 4. Open the Sort dialogue. 5. Sort by column K. 6. Choose descending.</p><p class="why">The sort can only use values that exist in a column, so the average must be calculated first.</p></div>
+</div>
+
+<h3 class="sub-title">Summarising and displaying data</h3>
+<h4>Pivot tables</h4>
+<p class="explanation">A <strong>pivot table</strong> is an interactive table that summarises a large list. You choose which field goes down the side (rows), which goes across the top (columns), which field is calculated (values) and how (sum, count, average, maximum). It groups matching entries together and calculates each group automatically, with row and column totals if wanted. The source data is not changed.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 250" role="img" aria-label="Source data list feeding a pivot table with four areas: filters, columns, rows and values">
+<defs><marker id="arr-8-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="55" width="210" height="150"/>
+<text class="dg-text dg-bold" x="125" y="88" text-anchor="middle">Source data</text>
+<text class="dg-small" x="125" y="118" text-anchor="middle">Date | Destination | Late</text>
+<text class="dg-small" x="125" y="143" text-anchor="middle">one row per record</text>
+<text class="dg-small" x="125" y="168" text-anchor="middle">headings in the first row</text>
+<line class="dg-line" x1="230" y1="130" x2="276" y2="130" marker-end="url(#arr-8-3-a)"/>
+<rect class="dg-box" x="280" y="20" width="200" height="95"/>
+<text class="dg-text dg-bold" x="380" y="55" text-anchor="middle">Filters</text>
+<text class="dg-small" x="380" y="82" text-anchor="middle">show only some records</text>
+<rect class="dg-box" x="500" y="20" width="200" height="95"/>
+<text class="dg-text dg-bold" x="600" y="55" text-anchor="middle">Columns</text>
+<text class="dg-small" x="600" y="82" text-anchor="middle">Date across the top</text>
+<rect class="dg-box" x="280" y="135" width="200" height="95"/>
+<text class="dg-text dg-bold" x="380" y="170" text-anchor="middle">Rows</text>
+<text class="dg-small" x="380" y="197" text-anchor="middle">Destination down the side</text>
+<rect class="dg-fill" x="500" y="135" width="200" height="95"/>
+<text class="dg-text dg-bold" x="600" y="170" text-anchor="middle">Values</text>
+<text class="dg-small" x="600" y="197" text-anchor="middle">Sum of Late</text>
+</svg>
+<figcaption>Each field of the source data is dragged into one of the four areas of the pivot table layout.</figcaption></figure>
+
+<div class="derive" data-title="Pivot table of minutes late per destination per day">
+<div class="step"><p>The source list has the fields Date, Destination and Late (minutes): 01/03 Airport 4; 01/03 Docks 0; 01/03 Airport 6; 02/03 Docks 3; 02/03 Airport 2; 02/03 Docks 5. Show the total minutes late for each destination on each day.</p></div>
+<div class="step"><p>1. Click in the data (or select it with its headings). 2. Insert a pivot table, on a new worksheet. 3. Drag Destination to Rows. 4. Drag Date to Columns. 5. Drag Late to Values and make sure it shows Sum (not Count).</p></div>
+<div class="step"><p>Result:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sum of Late</th><th>01/03</th><th>02/03</th><th>Grand total</th></tr></thead>
+<tbody>
+<tr><td>Airport</td><td>10</td><td>2</td><td>12</td></tr>
+<tr><td>Docks</td><td>0</td><td>8</td><td>8</td></tr>
+<tr><td>Grand total</td><td>10</td><td>10</td><td>20</td></tr>
+</tbody></table></div>
+<p class="why">If the task says "daily totals but no destination totals", switch off the grand totals for rows and keep them for columns in the pivot table options. Check one cell by hand: Airport on 01/03 is 4 + 6 = 10.</p></div>
+</div>
+<ul>
+<li>A pivot table does not update by itself when the source data changes: <strong>refresh</strong> it.</li>
+<li>Value fields can be formatted (for example currency with 2 decimal places), and field names replaced with full, meaningful headings.</li>
+<li>Within a pivot table, items can be <strong>grouped</strong>: dates by month or year, numbers into bands (0 to 9, 10 to 19, ...).</li>
+</ul>
+<div class="callout ms"><p>Practical pivot table tasks are marked on: the correct field as rows, the correct field as columns, the correct field as values with the correct calculation (sum), correct values, totals shown or removed as asked, full names as labels, and the formatting (for example $ with 2 decimal places, fitted to one page).</p></div>
+
+<h4>Pivot charts</h4>
+<p class="explanation">A <strong>pivot chart</strong> is a chart drawn from a pivot table, and linked to it. When the pivot table is changed, filtered or refreshed, the chart changes too. It has <strong>field buttons</strong> on the chart itself, so the user can filter or change what is shown (for example show one destination only) without leaving the chart. Chart types and formatting are as in 8.4.</p>
+
+<h4>Subtotals</h4>
+<p class="explanation">The <strong>subtotal</strong> tool adds a total (or average, count, maximum) after each group of rows in a list, and a grand total at the end. The list must first be <strong>sorted</strong> on the column that defines the groups, or each group will be split up.</p>
+<ol>
+<li>Sort the data by the group column, for example Branch.</li>
+<li>Select the data and open the Subtotal dialogue (Data, Subtotal).</li>
+<li>"At each change in": Branch. "Use function": Sum. "Add subtotal to": Pay.</li>
+<li>Click OK. To add averages as well, run it again with Average and untick "replace current subtotals".</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>Branch</th><th>Name</th><th>Pay ($)</th></tr></thead>
+<tbody>
+<tr><td>Hull</td><td>A. Shah</td><td>1500</td></tr>
+<tr><td>Hull</td><td>B. Okoro</td><td>1700</td></tr>
+<tr><td><strong>Hull Total</strong></td><td></td><td><strong>3200</strong></td></tr>
+<tr><td>Leeds</td><td>C. Liu</td><td>2000</td></tr>
+<tr><td>Leeds</td><td>D. Ford</td><td>1800</td></tr>
+<tr><td>Leeds</td><td>E. Mensah</td><td>2100</td></tr>
+<tr><td><strong>Leeds Total</strong></td><td></td><td><strong>5900</strong></td></tr>
+<tr><td><strong>Grand Total</strong></td><td></td><td><strong>9100</strong></td></tr>
+</tbody></table></div>
+<p class="explanation">Each total row holds a <code>SUBTOTAL</code> formula, such as <code>=SUBTOTAL(9,C2:C3)</code> (9 means sum, 1 means average). The grand total ignores the subtotal rows above it, so nothing is counted twice. The tool also adds an outline at the side (see groups below) so you can show only the totals.</p>
+<p class="explanation"><code>SUBTOTAL</code> (see 8.1) ignores rows hidden by a filter, but <code>SUM</code> does not. So to total only some staff without deleting the others, filter the others out and use <code>SUBTOTAL</code>:</p>
+<pre class="code" data-lang="text"><code>=SUBTOTAL(9,D2:D40)     total of the visible pay values only
+=SUBTOTAL(1,D2:D40)     average of the visible pay values only</code></pre>
+<div class="callout warn"><p>Do not delete records to leave them out of a total: they are lost, and the mark scheme credits filtering them out. Use the filter plus <code>SUBTOTAL</code>.</p></div>
+
+<h4>Groups</h4>
+<p class="explanation"><strong>Grouping</strong> joins a set of rows or columns so they can be collapsed (hidden) or expanded (shown) with one click. Select the rows or columns and choose Group. An outline bar appears at the side or top with a <strong>minus</strong> button to collapse the group and a <strong>plus</strong> button to expand it, and numbered level buttons (1, 2, 3) to show more or less detail. For example, the detail rows for each branch can be grouped so a manager sees only the branch totals, then expands one branch to see its staff. Grouping does not change or delete any data. Ungroup removes it.</p>
+
+<h3 class="sub-title">Importing and exporting data</h3>
+<p class="explanation"><strong>Importing</strong> brings data from another file into the spreadsheet. <strong>Exporting</strong> saves the spreadsheet's data, or part of it, in a format another program can use.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>What it is</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td><strong>csv</strong> (comma separated values)</td><td>Plain text. One record per line; fields separated by commas.</td><td>Opens in almost any spreadsheet, database or program; small file; good for moving data between systems (for example into a database).</td><td>Values only: no formulas, formatting, charts or extra worksheets. Commas inside data can split fields wrongly. Leading zeros and dates can be changed when opened.</td></tr>
+<tr><td><strong>txt</strong> (text file)</td><td>Plain text. Fields separated by a tab, space or other character, or in fixed-width columns.</td><td>Readable by any program; tab separation avoids the problem of commas in the data.</td><td>As csv: no formulas or formatting. The delimiter must be chosen correctly on import or all the data lands in one column.</td></tr>
+<tr><td><strong>pdf</strong> (portable document format)</td><td>A fixed page layout, looks the same on every device.</td><td>Good for printing, sharing and reports; layout cannot be changed by the reader; no software needed but a viewer.</td><td>Not for further calculation: data cannot easily be edited. Importing a table from a pdf often loses the columns and needs tidying.</td></tr>
+<tr><td><strong>Graphs and charts</strong></td><td>A chart copied into another document or saved as an image file.</td><td>Puts the chart in a report or presentation; a linked chart updates when the data changes.</td><td>An image or embedded copy does not update; a linked copy breaks if the spreadsheet is moved.</td></tr>
+</tbody></table></div>
+
+<h4>Importing a csv or txt file</h4>
+<ol>
+<li>Add a new worksheet and give it a short, meaningful name (for example <code>Climate</code>).</li>
+<li>Import the file (open it, or use the import from text/csv command).</li>
+<li>Choose the <strong>delimiter</strong>: comma for csv; tab, space or another character for txt; or fixed width.</li>
+<li>Check that the first row is used as headings.</li>
+<li>Set the data type of any column that might be changed: <strong>text</strong> for codes with leading zeros (such as phone numbers or <code>007</code>), and the correct date order (day, month, year) for dates.</li>
+<li>Check the result: every field in its own column, no rows lost, then format it (for example percentages, see 8.1).</li>
+</ol>
+<p class="explanation">Practical tasks often ask you to <strong>combine</strong> several csv files into one table. Copy the data from each file below the last, without repeating the heading rows, check the columns are in the same order in every file (move any that are swapped), remove duplicated columns or records, then sort as asked. If one file has its data the other way round (records across instead of down), rotate it with Paste Special, Transpose (or the <code>TRANSPOSE</code> function, see 8.1) before combining.</p>
+<div class="callout warn"><p>After importing and editing, save the work in the spreadsheet's own format if it has formulas, several worksheets or formatting. Saving as csv keeps only the values of one worksheet. Save as csv only when the task asks for it, for example to import into a database.</p></div>
+
+<h4>Exporting</h4>
+<ul>
+<li><strong>csv or txt</strong>: save as (or export) and choose the format. Only the current worksheet is saved.</li>
+<li><strong>pdf</strong>: set the print area to the part needed (for example only the summary table), set the page layout (orientation, fit to one page, header and footer, see 8.1), then export or print to pdf. Check the result is on one page if asked.</li>
+<li><strong>Graphs and charts</strong>: copy the chart and paste it into a word-processed document or presentation, either <strong>embedded</strong> (a copy that stays the same) or <strong>linked</strong> (it updates when the spreadsheet changes); or save it as an image (for example PNG).</li>
+</ul>
+<p class="explanation">Data can also be linked between workbooks: a formula that refers to a cell in another workbook (an external reference) shows that cell's value and updates when the other workbook changes, so totals copied to a summary workbook stay correct.</p>
+
+<h3 class="sub-title">Benefits and drawbacks of storing data in a spreadsheet</h3>
+<p class="explanation">These features together explain why a spreadsheet is used to store and analyse records such as sales or test scores.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Data can be sorted and filtered quickly to find records.</td><td>Becomes hard to manage as it grows large and complex; databases handle related tables better.</td></tr>
+<tr><td>Formulas recalculate automatically when data changes.</td><td>Ranges in formulas, charts and pivot tables may need updating when records are added.</td></tr>
+<tr><td>Pivot tables, subtotals and charts summarise the data and show trends (for example a student's scores over time).</td><td>Producing well-formatted reports is harder than in a database report tool.</td></tr>
+<tr><td>Can be used for modelling ("what if" questions).</td><td>Complex searches need advanced filters, which need more skill.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>In "discuss the benefits and drawbacks" (6 marks), you need at least one benefit and one drawback, each expanded in the scenario. A list without expansion is capped at 5.</p></div>
+
+<div class="mcq"><p class="mcq-q">In an advanced filter criteria range, two criteria are typed on the same row. How are they combined?</p><div class="mcq-options"><button data-why="Criteria on different rows are joined by OR.">OR</button><button data-correct>AND</button><button data-why="NOT is written with &lt;&gt; inside one criterion.">NOT</button><button data-why="The second criterion is not ignored.">Only the first is used</button></div><p class="mcq-why">Same row means both must be true; different rows means either can be true.</p></div>
+<div class="mcq"><p class="mcq-q">A user selects only column C and sorts it into ascending order. What is the problem?</p><div class="mcq-options"><button data-why="A single column can be sorted; the issue is what happens to the other columns.">The sort will not run</button><button data-why="The values are sorted correctly; it is the rows that break.">The values in C are in the wrong order</button><button data-correct>The rows lose their integrity: column C no longer matches the rest of each record</button><button data-why="Sorting does not delete data.">The other columns are deleted</button></div><p class="mcq-why">Select every column of the data so each record moves as a whole.</p></div>
+<div class="mcq"><p class="mcq-q">Which criterion finds every surname that ends with "son"?</p><div class="mcq-options"><button data-why="This finds entries that start with son.">son*</button><button data-why="This finds son anywhere, such as Sonia or Hudsons.">*son*</button><button data-why="? stands for exactly one character, so this matches four-letter names only.">?son</button><button data-correct>*son</button></div><p class="mcq-why">The wildcard * at the start stands for any characters before "son".</p></div>
+<div class="mcq"><p class="mcq-q">Before using the subtotal tool to total pay for each branch, what must be done?</p><div class="mcq-options"><button data-why="A pivot table is a different way to summarise; it is not needed first.">Create a pivot table</button><button data-why="Filtering hides rows but does not put each branch's rows together.">Filter the branch column</button><button data-correct>Sort the data by branch</button><button data-why="Exporting would lose the formulas the tool adds.">Save it as a csv file</button></div><p class="mcq-why">The tool inserts a total at each change in the branch column, so each branch must be in one block.</p></div>
+<div class="mcq"><p class="mcq-q">A workbook with formulas on three worksheets is saved as a csv file. What is kept?</p><div class="mcq-options"><button data-why="csv cannot hold more than one sheet.">All three worksheets with their formulas</button><button data-why="csv does not store formatting.">The formatting but not the formulas</button><button data-correct>The values of one worksheet only</button><button data-why="Charts are not stored in csv.">The charts only</button></div><p class="mcq-why">csv is plain text: one sheet, values only, no formulas, formatting or charts.</p></div>
+
+<h2 class="section-title" id="sp-8-4"><span class="spec-badge"><small>Spec</small>8.4</span>Graphs and charts</h2>
+
+<div class="callout spec"><p>You must be able to: create the graph or chart that suits a given purpose (bar chart, pie chart, line graph, comparative bar chart, comparative line graph and combination chart), choosing the right data series from contiguous or non-contiguous data or from specified ranges; and format a chart with a title, legend, segment labels, segment values and percentages, category axis labels, series labels, field selection buttons, value axis labels, scales (maximum, minimum and data intervals), a secondary axis and an extracted pie chart sector. Paper 2 asks you to create and label charts; Paper 1 asks you to choose, justify, evaluate or improve them.</p></div>
+
+<ul class="key-concepts">
+<li>Bar charts compare separate categories; line graphs show a trend over time; pie charts show each part as a proportion of a whole.</li>
+<li>Comparative charts show two or more data series on the same axes. A combination chart uses two chart types, often with a secondary value axis when the series use different units or scales.</li>
+<li>A <strong>data series</strong> is one set of related values plotted together; the <strong>categories</strong> are the labels they are plotted against.</li>
+<li>Non-contiguous ranges (columns that are not next to each other) are selected by holding Ctrl while selecting the second range.</li>
+<li>Every chart needs a meaningful title and enough labelling (axis titles, axis labels, legend or data labels) for the reader to understand it without the spreadsheet.</li>
+</ul>
+
+<h3 class="sub-title">Choosing a chart for the purpose</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Chart</th><th>What it shows</th><th>Use it when</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Bar chart</strong> (vertical bars are often called a column chart)</td><td>One bar per category; the length of the bar shows the value.</td><td>Comparing values for separate categories.</td><td>Number of patients in each hospital department.</td></tr>
+<tr><td><strong>Comparative bar chart</strong> (clustered bar chart)</td><td>Two or more bars side by side for each category, one per data series, with a legend.</td><td>Comparing several series across the same categories.</td><td>Profit in each quarter for 2025 and 2026 side by side.</td></tr>
+<tr><td><strong>Line graph</strong></td><td>Values plotted as points against an ordered axis (usually time) and joined by a line.</td><td>Showing a trend or change over time.</td><td>Monthly sales over a year.</td></tr>
+<tr><td><strong>Comparative line graph</strong></td><td>Two or more lines on the same axes, one per series, with a legend.</td><td>Comparing trends of several series over the same period.</td><td>Profit trend for each of five years, quarter by quarter.</td></tr>
+<tr><td><strong>Pie chart</strong></td><td>A circle divided into sectors; each sector's angle is its share of the total.</td><td>Showing parts of a whole: proportions or percentages of one total. Only one data series, few categories.</td><td>Percentage of each charity's income in the total.</td></tr>
+<tr><td><strong>Combination chart</strong></td><td>Two chart types in one, usually bars for one series and a line for another, often with a secondary axis.</td><td>Showing two related series with different units or very different sizes.</td><td>Total patients per department (bars) and average waiting time (line).</td></tr>
+</tbody></table></div>
+
+<h4>Bar chart or line graph?</h4>
+<p class="explanation">Both have a category axis (x) and a value axis (y). A <strong>bar chart</strong> is best for comparing separate categories: the reader compares the heights of the bars. Its value axis should start at zero, otherwise the bar lengths mislead; but starting at zero can make small changes hard to see. A <strong>line graph</strong> is best for data that changes over time: the line joins the points so the reader sees the <strong>trend</strong> (rising, falling, seasonal). Its value axis does not have to start at zero, so small changes can be shown clearly.</p>
+<div class="callout ms"><p>For "describe the most appropriate chart, with reasons": comparing values in one period, a bar (column) chart, because the heights of the bars show the values and are easy to compare; showing the trend over several years, a line graph, because the points are plotted against time and joined, which emphasises the trend. In an "analyse the effectiveness" question, describe both charts (axes, what each shows), then compare them in the scenario; a bare list is capped.</p></div>
+
+<h4>When a pie chart works, and when it does not</h4>
+<p class="explanation">A pie chart only makes sense when the values are parts of one whole, so that the sectors add up to 100%. It suits a small number of categories.</p>
+<p class="explanation">Disadvantages of pie charts:</p>
+<ul>
+<li>They take up more space than a bar chart for the same data.</li>
+<li>Angles and areas are harder to compare than bar lengths, especially when sectors are close in size.</li>
+<li>There is no value scale, so exact values cannot be read unless they are labelled.</li>
+<li>They become hard to read with many segments, and the labels are hard to fit.</li>
+<li>They show only one data series, so they cannot compare groups or show change over time.</li>
+</ul>
+<div class="callout warn"><p>Do not use a pie chart for data that is not parts of a whole (for example the average delay to each destination), or for too many categories. A mark scheme criticised a pie chart for both reasons: the data was not a whole, and there were too many sectors to read.</p></div>
+
+<h3 class="sub-title">Selecting the data</h3>
+<p class="explanation">A <strong>data series</strong> is a set of related values plotted together, such as "Number sold" for every toy. Each series has a <strong>series name</strong> (its heading) and its values. The <strong>categories</strong> are the labels the values are plotted against, such as the toy names; they appear on the category axis or, in a pie chart, as the segment labels. Choosing an <strong>appropriate data series</strong> means plotting only the values that answer the question: not a total row (a pie of the parts plus the total is wrong), and not an unrelated column.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type of selection</th><th>What it is</th><th>How</th></tr></thead>
+<tbody>
+<tr><td><strong>Contiguous data</strong></td><td>The labels and values are in cells next to each other, in one block, for example <code>F3:G7</code>.</td><td>Drag across the whole block, including the headings.</td></tr>
+<tr><td><strong>Non-contiguous data</strong></td><td>The labels and values are in separate blocks, for example names in column A and totals in column G.</td><td>Select the first range, then hold Ctrl and select the second range (each the same number of rows).</td></tr>
+<tr><td><strong>Specified range(s)</strong></td><td>The exact cells the question names, for example "use the data in <code>B4:B9</code> and <code>E4:E9</code>".</td><td>Select exactly those cells, or type the ranges for each series in the chart's select-data dialogue.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="A pie chart from non-contiguous data">
+<div class="step"><p>A sheet lists toys in <code>A8:A13</code> and the number of each sold in <code>G8:G13</code>. Columns B to F hold other data. Identify the best chart to show each toy's sales as a proportion of the total, and describe how to produce it.</p></div>
+<div class="step"><p>The data is parts of a whole (each toy's share of all toys sold), so the best chart is a <strong>pie chart</strong>.</p></div>
+<div class="step"><p>1. Select the toy names <code>A8:A13</code>. 2. Hold Ctrl and select the numbers sold <code>G8:G13</code>. 3. Insert a chart. 4. Choose pie.</p><p class="why">Without Ctrl, dragging from A8 to G13 would plot columns B to F as well. The two ranges must cover the same rows so each label matches its value.</p></div>
+</div>
+<div class="callout tip"><p>Include the heading cells in the selection when you can: the spreadsheet then uses them as the series names in the legend. If the series come out the wrong way round (rows plotted where you wanted columns), use the "switch row/column" option rather than starting again.</p></div>
+
+<h4>Steps to create a chart</h4>
+<ol>
+<li>Select the category labels and the data series (contiguous, or non-contiguous with Ctrl).</li>
+<li>Insert a chart and choose its type (bar, line, pie, combination).</li>
+<li>Check the series and categories are correct; add or edit series in the select-data dialogue if needed.</li>
+<li>Add the chart title, axis titles, legend or data labels.</li>
+<li>Set the axis scales if needed.</li>
+<li>Place the chart on the sheet or a chart sheet, or copy it into a document (see 8.3).</li>
+</ol>
+
+<h3 class="sub-title">Formatting a chart</h3>
+<p class="explanation">A chart must make sense on its own, to the audience it is for. These are the elements you may be asked to add or change.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Element</th><th>What it is</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Title</strong></td><td>Says what the chart shows, including what, where and when.</td><td>"Patients seen per department, January to June 2026".</td></tr>
+<tr><td><strong>Legend</strong></td><td>A key that matches each colour or pattern to a series (or, in a pie, to a segment).</td><td>Blue bars = 2025, grey bars = 2026.</td></tr>
+<tr><td><strong>Segment labels</strong></td><td>The category name written on or beside each pie sector.</td><td>"Science", "Arts".</td></tr>
+<tr><td><strong>Segment values</strong></td><td>The actual value of each sector shown on it.</td><td>"240 students".</td></tr>
+<tr><td><strong>Percentages</strong></td><td>Each sector's share of the total, calculated by the chart.</td><td>"40%".</td></tr>
+<tr><td><strong>Category axis labels</strong></td><td>The labels along the category (x) axis, and its title.</td><td>Jan, Feb, Mar ...; axis title "Sales month".</td></tr>
+<tr><td><strong>Series labels</strong> (data labels)</td><td>The value (or series name) of each bar or point written on the chart.</td><td>The average pay shown on top of each "Average" bar.</td></tr>
+<tr><td><strong>Field selection buttons</strong></td><td>Buttons on a pivot chart (see 8.3) that let the reader filter or change the fields shown.</td><td>A "Destination" button to show only the Airport bars.</td></tr>
+<tr><td><strong>Value axis labels</strong></td><td>The numbers along the value (y) axis, and its title with units.</td><td>0, 2500, 5000 ...; axis title "Number of patients".</td></tr>
+<tr><td><strong>Scales</strong></td><td>The range and spacing of the value axis.</td><td>0 to 10000 in steps of 2500.</td></tr>
+<tr><td><strong>Axis scale (maximum and minimum)</strong></td><td>The highest and lowest values on an axis, set by hand instead of automatically.</td><td>Maximum set to 10000 so it matches another chart.</td></tr>
+<tr><td><strong>Data intervals</strong></td><td>The step between the labelled values on an axis (the major unit).</td><td>Intervals of 1 minute, or 0.5 for 30 seconds.</td></tr>
+<tr><td><strong>Secondary axis</strong></td><td>A second value axis, usually on the right, for a series with different units or size.</td><td>Average waiting time in minutes on the right; patients on the left.</td></tr>
+<tr><td><strong>Extract a pie chart sector</strong></td><td>Pull one sector out from the rest (explode it) to draw attention to it.</td><td>The IT sector pulled out of a pie of courses.</td></tr>
+</tbody></table></div>
+
+<h4>Axis scales and data intervals</h4>
+<p class="explanation">The spreadsheet chooses the axis scale automatically, but a task may ask you to set it. Open the format options for the value axis and set:</p>
+<ul>
+<li>the <strong>minimum</strong> (usually 0 for a bar chart);</li>
+<li>the <strong>maximum</strong> (for example 10000), so the data fills the chart or so two charts can be compared fairly;</li>
+<li>the <strong>major unit</strong> (data interval), for example 1000, or 0.5 for steps of 30 seconds when the values are in minutes.</li>
+</ul>
+<div class="callout warn"><p>A value axis that does not start at zero makes small differences between bars look large. That can mislead the reader. If you change the minimum on a bar chart, there must be a reason, and the axis labels must make it clear.</p></div>
+
+<h4>A combination chart with a secondary axis</h4>
+<p class="explanation">When two series use different units, one axis cannot suit both. Here, numbers of patients run to thousands but waiting times are under 60 minutes. On one axis, the waiting-time line would be a flat line along the bottom. Putting it on a <strong>secondary axis</strong> gives it its own scale.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 420" role="img" aria-label="Combination chart: bars for patients per department on the left axis from 0 to 10000, and a line for average waiting time on the right axis from 0 to 60 minutes">
+<text class="dg-text dg-bold" x="350" y="28" text-anchor="middle">Patients and average waiting time by department</text>
+<text class="dg-small" x="110" y="58" text-anchor="middle">Patients</text>
+<text class="dg-small" x="590" y="58" text-anchor="middle">Wait (min)</text>
+<line class="dg-line" x1="110" y1="70" x2="110" y2="330"/>
+<line class="dg-line" x1="110" y1="330" x2="590" y2="330"/>
+<line class="dg-line" x1="590" y1="70" x2="590" y2="330"/>
+<line class="dg-dash" x1="110" y1="70" x2="590" y2="70"/>
+<line class="dg-dash" x1="110" y1="135" x2="590" y2="135"/>
+<line class="dg-dash" x1="110" y1="200" x2="590" y2="200"/>
+<line class="dg-dash" x1="110" y1="265" x2="590" y2="265"/>
+<text class="dg-small" x="102" y="334" text-anchor="end">0</text>
+<text class="dg-small" x="102" y="269" text-anchor="end">2500</text>
+<text class="dg-small" x="102" y="204" text-anchor="end">5000</text>
+<text class="dg-small" x="102" y="139" text-anchor="end">7500</text>
+<text class="dg-small" x="102" y="74" text-anchor="end">10000</text>
+<text class="dg-small" x="598" y="334" text-anchor="start">0</text>
+<text class="dg-small" x="598" y="269" text-anchor="start">15</text>
+<text class="dg-small" x="598" y="204" text-anchor="start">30</text>
+<text class="dg-small" x="598" y="139" text-anchor="start">45</text>
+<text class="dg-small" x="598" y="74" text-anchor="start">60</text>
+<rect class="dg-fill" x="140" y="117" width="60" height="213"/>
+<rect class="dg-fill" x="260" y="164" width="60" height="166"/>
+<rect class="dg-fill" x="380" y="229" width="60" height="101"/>
+<rect class="dg-fill" x="500" y="262" width="60" height="68"/>
+<polyline class="dg-line" points="170,148 290,222 410,252 530,200" fill="none"/>
+<circle class="dg-accent" cx="170" cy="148" r="5"/>
+<circle class="dg-accent" cx="290" cy="222" r="5"/>
+<circle class="dg-accent" cx="410" cy="252" r="5"/>
+<circle class="dg-accent" cx="530" cy="200" r="5"/>
+<text class="dg-small" x="170" y="350" text-anchor="middle">Surgery</text>
+<text class="dg-small" x="290" y="350" text-anchor="middle">Medicine</text>
+<text class="dg-small" x="410" y="350" text-anchor="middle">Children</text>
+<text class="dg-small" x="530" y="350" text-anchor="middle">Eye clinic</text>
+<text class="dg-small" x="350" y="372" text-anchor="middle">Department</text>
+<rect class="dg-fill" x="150" y="392" width="16" height="14"/>
+<text class="dg-small" x="174" y="404" text-anchor="start">Number of patients (left axis)</text>
+<line class="dg-line" x1="400" y1="399" x2="430" y2="399"/>
+<circle class="dg-accent" cx="415" cy="399" r="4"/>
+<text class="dg-small" x="438" y="404" text-anchor="start">Average wait (right axis)</text>
+</svg>
+<figcaption>A combination chart: bars on the primary (left) axis, set to a maximum of 10000; a line on the secondary (right) axis in minutes. The title, both axis titles, the category axis title and labels, and the legend are all present.</figcaption></figure>
+<div class="derive" data-title="Making the combination chart">
+<div class="step"><p>Create a chart of the total patients per department with a value axis maximum of 10000, then add the average waiting time as a second series and label it.</p></div>
+<div class="step"><p>1. Select the department names and the patient totals (Ctrl if they are not next to each other). 2. Insert a bar (column) chart. 3. Format the value axis: maximum 10000, major unit 2500.</p></div>
+<div class="step"><p>4. Add a second series (select data, add): name "Average wait", values the waiting-time cells. 5. Change this series' chart type to line. 6. Format the series to plot on the secondary axis, and set that axis's maximum (for example 60) and interval (15).</p></div>
+<div class="step"><p>7. Add the chart title, a title for each value axis (with units), the category axis title "Department", and a legend.</p><p class="why">The marks were for: bars plus a line; the title; the primary axis title with its maximum reset to 10000; correct data; the x axis title and labels; the secondary axis with its title, scale and correct data.</p></div>
+</div>
+
+<h4>Pie chart labels and an extracted sector</h4>
+<figure class="diagram">
+<svg viewBox="0 0 720 340" role="img" aria-label="Pie chart of students by course with segment labels and percentages: Science 40 percent, Arts 25 percent, Business 20 percent, and IT 15 percent pulled out from the pie">
+<path class="dg-fill" d="M230,170 L230,60 A110,110 0 0 1 294.7,259 Z"/>
+<path class="dg-box" d="M230,170 L294.7,259 A110,110 0 0 1 141,234.7 Z"/>
+<path class="dg-fill" d="M230,170 L141,234.7 A110,110 0 0 1 141,105.3 Z"/>
+<path class="dg-accent" d="M221.8,154 L132.8,89.3 A110,110 0 0 1 221.8,44 Z"/>
+<text class="dg-small" x="358" y="128" text-anchor="start">Science 40%</text>
+<text class="dg-small" x="230" y="305" text-anchor="middle">Arts 25%</text>
+<text class="dg-small" x="98" y="174" text-anchor="end">Business 20%</text>
+<text class="dg-small" x="158" y="34" text-anchor="end">IT 15% (extracted)</text>
+<text class="dg-text dg-bold" x="590" y="70" text-anchor="middle">Students by course, 2026</text>
+<rect class="dg-fill" x="500" y="105" width="16" height="16"/>
+<text class="dg-small" x="526" y="118" text-anchor="start">Science (240)</text>
+<rect class="dg-box" x="500" y="135" width="16" height="16"/>
+<text class="dg-small" x="526" y="148" text-anchor="start">Arts (150)</text>
+<rect class="dg-fill" x="500" y="165" width="16" height="16"/>
+<text class="dg-small" x="526" y="178" text-anchor="start">Business (120)</text>
+<rect class="dg-accent" x="500" y="195" width="16" height="16"/>
+<text class="dg-small" x="526" y="208" text-anchor="start">IT (90)</text>
+<text class="dg-small" x="590" y="250" text-anchor="middle">Total: 600 students</text>
+</svg>
+<figcaption>A labelled pie chart: a title, segment labels with percentages, a legend that also gives the segment values, and one sector extracted to draw attention to it.</figcaption></figure>
+<p class="explanation">To <strong>extract a sector</strong>, click the pie once to select all the sectors, click again to select just one, then drag it outwards (or set its "point explosion" in the format options). Segment labels, values and percentages are added as data labels; choose which of category name, value and percentage to show.</p>
+<div class="callout ms"><p>For "describe how to improve this pie chart" (4 marks): add a title (for example "Number of students on each course in 2026"); label each sector with its course name; show percentages or values on the sectors; use clearly different colours; add a legend. Each point needs an example from the scenario.</p></div>
+<div class="callout tip"><p>For a chart that will be printed in black and white, colours that look different on screen may print as the same grey. Use patterns or clearly different shades for the sectors, and put labels on the sectors so a legend is not needed.</p></div>
+
+<h3 class="sub-title">Evaluating a chart</h3>
+<p class="explanation">Exam questions show a chart and ask you to evaluate or improve it for an audience. Check:</p>
+<ul>
+<li><strong>Chart type</strong>: does it suit the data and the purpose? A pie needs parts of a whole and few categories.</li>
+<li><strong>Title</strong>: does it say what the data is, and when? It should describe the data, not name the audience ("Chart for the Directors" is not a useful title).</li>
+<li><strong>Dates and units</strong>: are dates written so they cannot be misread (for example 3 July 2026 rather than 03/07/26)? Are units given?</li>
+<li><strong>Labels</strong>: are axes titled and labelled? Are segments or bars labelled with names, values or percentages?</li>
+<li><strong>Legend</strong>: is it there when needed, with full names, not codes?</li>
+<li><strong>Scale</strong>: does the value axis start at a sensible place, with sensible intervals?</li>
+<li><strong>Audience</strong>: is the detail and wording right for who will read it?</li>
+</ul>
+<div class="callout example"><p>A pie chart of crew members who flew 1 to 7 flights had a title naming the Directors, a date in an ambiguous format, no values on the sectors, and seven sectors for data that was not a single whole. A better choice is a bar chart titled "Number of crew members by flights flown, before 1 June 2026", with axis titles and the values on the bars.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which chart best shows how a shop's monthly sales changed over two years?</p><div class="mcq-options"><button data-why="A pie shows parts of one whole, not change over time.">Pie chart</button><button data-correct>Line graph</button><button data-why="Bars compare separate categories; with 24 months a line shows the trend more clearly.">Bar chart</button><button data-why="A secondary axis is only needed for a second series with different units.">Combination chart with a secondary axis</button></div><p class="mcq-why">The points are plotted against time and joined, which shows the trend.</p></div>
+<div class="mcq"><p class="mcq-q">Product names are in A2:A9 and sales in E2:E9. How do you select them for a chart?</p><div class="mcq-options"><button data-why="This also selects columns B to D, which would be plotted as extra series.">Drag from A2 to E9</button><button data-why="The labels are needed for the categories.">Select E2:E9 only</button><button data-correct>Select A2:A9, hold Ctrl, select E2:E9</button><button data-why="Shift selects everything in between, like dragging.">Select A2:A9, hold Shift, select E2:E9</button></div><p class="mcq-why">Ctrl adds a separate (non-contiguous) range to the selection.</p></div>
+<div class="mcq"><p class="mcq-q">A chart shows sales in thousands of dollars and the number of staff (2 to 9) for each branch. What should be added so the staff series can be read?</p><div class="mcq-options"><button data-correct>A secondary value axis for the staff series</button><button data-why="Extracting applies to a pie chart sector.">An extracted sector</button><button data-why="A larger maximum would make the staff values even harder to see.">A larger maximum on the primary axis</button><button data-why="A legend names the series but does not fix the scale.">A legend only</button></div><p class="mcq-why">The two series use very different scales, so each needs its own value axis.</p></div>
+<div class="mcq"><p class="mcq-q">What does the "major unit" (data interval) of a value axis set?</p><div class="mcq-options"><button data-why="That is the maximum.">The highest value on the axis</button><button data-why="That is the minimum.">The lowest value on the axis</button><button data-correct>The step between the labelled values</button><button data-why="That is the axis title.">The name of the axis</button></div><p class="mcq-why">For example, an interval of 0.5 labels the axis every 30 seconds when the values are in minutes.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of a pie chart?</p><div class="mcq-options"><button data-why="This is a strength of a pie chart.">It shows each part as a share of the whole</button><button data-correct>Exact values cannot be read from it unless they are labelled</button><button data-why="Percentages can be shown on a pie chart.">It cannot show percentages</button><button data-why="Pie charts can have a title.">It cannot have a title</button></div><p class="mcq-why">A pie has no value scale. Sectors of similar size are also hard to compare.</p></div>
+</div>
+</main>
+</body>
+</html>

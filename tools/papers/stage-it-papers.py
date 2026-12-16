@@ -1,28 +1,28 @@
-"""Put the IT past papers on the site: copy them into the extra bank's folder under the site's file
-names and write data/papers-it.json, the list the past papers page reads.
+"""Stage the Cambridge (CAIE) IT papers: copy them into the extra bank's folder under the site's
+paper ids and write data/papers-it.json, the list the past papers page reads.
 
-Usage: python tools/papers/stage-it-papers.py <IAL_IT folder> [<paper id>_DF=<zip> ...]
+Usage: python -I tools/papers/stage-it-papers.py <folder of downloaded papers> [--bank <bank folder>]
 
-    python tools/papers/stage-it-papers.py "C:\\...\\PastPapers\\papers\\IAL_IT" WIT12_Jun2025_DF="C:\\...\\DF\\Unknown\\U2_DF_1777525237625.zip"
+The download folder has one folder per session (2023-may-june, ...), with Cambridge's own file names:
 
-The folder holds QP/<year>/, MS/<year>/ and DF/<year>/ with files named
-IAL_IT_<year>_<MayJune|June|Oct|Jan>_U<1-4>_<QP|MS|DF>[_<number>].<pdf|zip>. A data-files zip that
-is not named that way is given by hand as <paper id>_DF=<path>.
+    9626_s23_qp_11.pdf      question paper, May/June 2023, component 11 (Paper 1, variant 1)
+    9626_w22_ms_32.pdf      mark scheme, October/November 2022, component 32
+    9626_m24_qp_02.pdf      Paper 2 (practical; one version, written 02, or 2 in the first years)
+    9626_s23_sf_04.zip      the source files a practical paper needs
+    ... _er (examiner report) and _gt (grade thresholds) are left out
 
-IT's PDFs are not in R2 or on GitHub like the other subjects': they are in the extra bank (the
-Pages project ialprep-bank, see tools/deploy-extra-bank.py), under papers/it/, and
-data/papers-it.json says so with "base". The past papers page (js/papers.js) links there.
+A paper's id is IT9626_<component>_<Mon><year>, for example IT9626_11_Jun2023 or IT9626_02_Mar2024.
+The code printed on a paper's first page ("9626/11", "May/June 2023") is checked against its name;
+a file that disagrees is reported and left out. So is a paper whose pages carry a download site's
+own stamp or watermark (found by the site's name in the page text): its questions would be cut with
+the watermark across them.
 
-Writes  <extra>/papers/it/<paper id>_QP.pdf, _MS.pdf and _DF.zip (the data files of the practical
-        units, WIT12 and WIT14)
-        data/papers-it.json
+Cloudflare Pages takes no file over 25 MiB, so a larger set of source files is repacked into
+parts (<id>_SF1.zip, _SF2.zip, ...); a single source file over that size is left out and reported.
 
-Cloudflare Pages takes files of 25 MiB at most. A larger data-files zip is cut into parts
-(_DF1.zip, _DF2.zip, ...), each a zip of some of its files, folders kept.
-
-    IALQ_EXTRA  the extra bank's folder    default "ialprep-bank" beside the repository folder
-
-Then: python tools/deploy-extra-bank.py --preview, look, and python tools/deploy-extra-bank.py.
+Writes  <extra>/papers/it/<id>_QP.pdf, _MS.pdf, _SF.zip               (IALQ_EXTRA, or "ialprep-bank"
+        beside the repository), data/papers-it.json in the repository, and with --bank hard links
+        of the question papers and mark schemes in <bank>/_release/it/ for process_papers.py.
 """
 import json
 import os
@@ -31,126 +31,166 @@ import shutil
 import sys
 import zipfile
 
-SITE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-EXTRA = os.path.abspath(os.environ.get("IALQ_EXTRA") or os.path.join(os.path.dirname(SITE), "ialprep-bank"))
+import pymupdf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.abspath(os.path.join(HERE, "..", ".."))
+EXTRA = os.environ.get("IALQ_EXTRA") or os.path.join(os.path.dirname(SITE), "ialprep-bank")
 BASE = "https://ialprep-bank.pages.dev/papers/it/"
-LIMIT = 25 * 1024 * 1024
-PART = 23 * 1024 * 1024       # what goes in one part of a zip that has to be cut up
-MONTH = {"MayJune": "Jun", "June": "Jun", "May": "Jun", "Oct": "Oct", "Nov": "Oct", "Jan": "Jan"}
-MONTH_ORDER = {"Jan": 0, "Jun": 1, "Oct": 2}
-NAME = re.compile(r"^IAL_IT_(20\d\d)_([A-Za-z]+)_U([1-4])_(QP|MS|DF)(?:_\d+)?\.(pdf|zip)$")
-# Pearson gives the IT units no titles (the specification calls them Unit 1 to Unit 4): these
-# name what each one covers, from its topics.
+MONTHS = {"m": "Mar", "s": "Jun", "w": "Nov"}
+SESSION = {"Jun": r"May/June", "Nov": r"October/November", "Mar": r"(?:February/)?March"}
 UNITS = [
-    {"code": "WIT11", "name": "Unit 1: IT systems, networks and data", "spec": "2018"},
-    {"code": "WIT12", "name": "Unit 2: Web development (HTML, CSS, JavaScript)", "spec": "2018"},
-    {"code": "WIT13", "name": "Unit 3: Data, enabling and emerging technologies", "spec": "2018"},
-    {"code": "WIT14", "name": "Unit 4: Relational database development", "spec": "2018"},
+    {"code": "P1", "name": "Paper 1: Theory"},
+    {"code": "P2", "name": "Paper 2: Practical"},
+    {"code": "P3", "name": "Paper 3: Advanced Theory"},
+    {"code": "P4", "name": "Paper 4: Advanced Practical"},
 ]
+KINDS = {"qp": ("QP", ".pdf", None), "ms": ("MS", ".pdf", None), "sf": ("SF", ".zip", "Source files")}
+STAMP = re.compile(r"papacambridge|downloaded from|licensed for hosting", re.I)
+PART_MAX = 23 * 1024 * 1024      # a part's members (as packed in the download) add up to less than this
 
 
-def split_zip(src, out_dir, stem):
-    """Cut a zip that is too large into parts of whole files. Returns [(file name, bytes)]."""
-    z = zipfile.ZipFile(src)
-    parts, now, size = [], [], 0
-    for info in z.infolist():
-        if info.is_dir() or "__MACOSX" in info.filename or info.filename.endswith("Thumbs.db"):
-            continue
-        if info.compress_size > PART:
-            raise SystemExit("%s: %s alone is over the size one part can be" % (src, info.filename))
-        if now and size + info.compress_size > PART:
-            parts.append(now)
-            now, size = [], 0
-        now.append(info)
-        size += info.compress_size
-    if now:
-        parts.append(now)
-    made = []
-    for k, infos in enumerate(parts, 1):
-        name = "%s%d.zip" % (stem, k)
-        path = os.path.join(out_dir, name)
-        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as out:
-            for info in infos:
-                out.writestr(info, z.read(info))
-        made.append((name, os.path.getsize(path)))
-    return made
+def split_zip(path, out, pid, problems):
+    """Repack a set of source files over the size limit into parts. Returns the parts' file names
+    and the names of the files too big for any part; parts already there from an earlier run are kept."""
+    with zipfile.ZipFile(path) as z:
+        groups, size, too_big = [[]], 0, []
+        for info in z.infolist():
+            if info.is_dir():
+                continue
+            if info.compress_size > PART_MAX:
+                problems.append("source file over 25 MiB, left out: %s in %s" % (info.filename, os.path.basename(path)))
+                too_big.append(os.path.basename(info.filename))
+                continue
+            if groups[-1] and size + info.compress_size > PART_MAX:
+                groups.append([])
+                size = 0
+            groups[-1].append(info)
+            size += info.compress_size
+        names = []
+        for k, group in enumerate(groups, 1):
+            name = "%s_SF%d.zip" % (pid, k)
+            dest = os.path.join(out, name)
+            if not os.path.exists(dest):
+                with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as part:
+                    for info in group:
+                        part.writestr(info, z.read(info.filename))
+            names.append(name)
+    return names, too_big
+
+
+def first_page(path):
+    with pymupdf.open(path) as doc:
+        return " ".join(doc[i].get_text() for i in range(min(2, len(doc))))
 
 
 def main():
-    args = sys.argv[1:]
-    if not args or not os.path.isdir(args[0]):
+    args = [a for a in sys.argv[1:]]
+    bank = None
+    if "--bank" in args:
+        bank = args[args.index("--bank") + 1]
+        del args[args.index("--bank"):args.index("--bank") + 2]
+    if len(args) != 1 or not os.path.isdir(args[0]):
         print(__doc__)
         sys.exit(2)
     src = args[0]
-    if not os.path.isdir(EXTRA):
-        sys.exit("the extra bank's folder is not there: %s (set IALQ_EXTRA)" % EXTRA)
-    found = {}      # paper id -> {"QP": path, "MS": path, "DF": path}
-    odd = []
-    for root, _, names in os.walk(src):
-        for n in sorted(names):
-            m = NAME.match(n)
-            if not m or m.group(2) not in MONTH:
-                odd.append(os.path.relpath(os.path.join(root, n), src))
-                continue
-            pid = "WIT1%s_%s%s" % (m.group(3), MONTH[m.group(2)], m.group(1))
-            kinds = found.setdefault(pid, {})
-            if m.group(4) in kinds:
-                sys.exit("two %s files for %s: %s and %s" % (m.group(4), pid, kinds[m.group(4)], n))
-            kinds[m.group(4)] = os.path.join(root, n)
-    for a in args[1:]:
-        m = re.match(r"^(WIT1[1-4]_(?:Jan|Jun|Oct)20\d\d)_DF=(.+)$", a)
-        if not m or not os.path.isfile(m.group(2)):
-            sys.exit("not <paper id>_DF=<zip that exists>: %s" % a)
-        found.setdefault(m.group(1), {})["DF"] = m.group(2)
-        odd = [o for o in odd if os.path.abspath(os.path.join(src, o)) != os.path.abspath(m.group(2))]
-    out_dir = os.path.join(EXTRA, "papers", "it")
-    os.makedirs(out_dir, exist_ok=True)
-    keep = set()
-    papers = []
-
-    def put(path, name):
-        dest = os.path.join(out_dir, name)
-        if not (os.path.exists(dest) and os.path.getsize(dest) == os.path.getsize(path)):
-            shutil.copyfile(path, dest)
-        keep.add(name)
-        return {"file": name, "bytes": os.path.getsize(dest)}
-
-    for pid in sorted(found, key=lambda p: (int(p[-4:]), MONTH_ORDER[p[6:9]], p[:5])):
-        kinds = found[pid]
-        if "QP" not in kinds:
-            print("  left out, no question paper:", pid)
+    out = os.path.join(EXTRA, "papers", "it")
+    os.makedirs(out, exist_ok=True)
+    papers, problems, skipped, stamped = {}, [], 0, set()
+    for folder in sorted(os.listdir(src)):
+        d = os.path.join(src, folder)
+        if not os.path.isdir(d):
             continue
-        p = {"id": pid, "code": pid[:5], "year": int(pid[-4:]), "month": pid[6:9], "variant": None,
-             "qp": put(kinds["QP"], pid + "_QP.pdf")}
-        if "MS" in kinds:
-            p["ms"] = put(kinds["MS"], pid + "_MS.pdf")
-        else:
-            print("  no mark scheme:", pid)
-        if "DF" in kinds:
-            if os.path.getsize(kinds["DF"]) <= LIMIT:
-                x = put(kinds["DF"], pid + "_DF.zip")
-                x["label"] = "Data files"
-                p["extra"] = [x]
+        for fn in sorted(os.listdir(d)):
+            m = re.match(r"^9626_([msw])(\d\d)_(qp|ms|sf|er|gt)(?:_(\d{1,2}))?\.(pdf|zip)$", fn)
+            if not m:
+                problems.append("name not understood: %s/%s" % (folder, fn))
+                continue
+            if m.group(3) in ("er", "gt"):
+                skipped += 1
+                continue
+            mon, year, kind = MONTHS[m.group(1)], "20" + m.group(2), m.group(3)
+            comp = (m.group(4) or "").zfill(2)
+            if not re.match(r"^(0[24]|[13][1-3])$", comp):
+                problems.append("component not understood: %s/%s" % (folder, fn))
+                continue
+            path = os.path.join(d, fn)
+            if kind in ("qp", "ms"):
+                # the paper itself says what it is ("9626/02", or "9626/2" on older mark schemes)
+                text = first_page(path)
+                if STAMP.search(text):
+                    stamped.add("IT9626_%s_%s%s" % (comp, mon, year))
+                    continue
+                code = re.search(r"\b9626/(\d{1,2})\b", text)
+                if not code or code.group(1).zfill(2) != comp or not re.search(SESSION[mon] + r"\s+" + year, text):
+                    problems.append("first page does not match the name (%s): %s/%s" % (code.group(0) if code else "no code", folder, fn))
+                    continue
+            pid = "IT9626_%s_%s%s" % (comp, mon, year)
+            papers.setdefault(pid, {"comp": comp, "n": int(comp[1] if comp[0] == "0" else comp[0]), "mon": mon, "year": int(year)})[kind] = path
+    for pid in sorted(stamped):
+        papers.pop(pid, None)
+        problems.append("carries a download site's stamp or watermark: %s" % pid)
+        for f in os.listdir(out):                       # copies made by a run before this rule
+            if f.startswith(pid + "_"):
+                os.remove(os.path.join(out, f))
+        rel = os.path.join(bank, "_release", "it") if bank else None
+        for f in (os.listdir(rel) if rel and os.path.isdir(rel) else []):
+            if f.startswith(pid + "_"):
+                os.remove(os.path.join(rel, f))
+    listed, copied = [], 0
+    for pid, p in sorted(papers.items(), key=lambda kv: (kv[1]["year"], {"Mar": 0, "Jun": 1, "Nov": 2}[kv[1]["mon"]], kv[1]["comp"].replace("0", "") + kv[1]["comp"])):
+        if "qp" not in p:
+            problems.append("no question paper: %s" % pid)
+            continue
+        entry = {"id": pid, "code": "P%d" % p["n"], "year": p["year"], "month": p["mon"], "variant": "9626/%s" % p["comp"]}
+        for kind, (tag, ext, label) in KINDS.items():
+            if kind not in p:
+                continue
+            if kind == "sf" and os.path.getsize(p[kind]) > 24 * 1024 * 1024:
+                parts, too_big = split_zip(p[kind], out, pid, problems)
+                for k, name in enumerate(parts, 1):
+                    text = "Source files, part %d of %d" % (k, len(parts)) if len(parts) > 1 else "Source files"
+                    if too_big and k == len(parts):
+                        # the host takes no file over 25 MiB: say which one is not here
+                        text += " (without %s, too large to host)" % " and ".join(too_big)
+                    entry.setdefault("extra", []).append({"file": name, "bytes": os.path.getsize(os.path.join(out, name)), "label": text})
+                whole = os.path.join(out, "%s_SF.zip" % pid)
+                if os.path.exists(whole):
+                    os.remove(whole)        # the whole set, copied by a run before this rule
+                continue
+            name = "%s_%s%s" % (pid, tag, ext)
+            dest = os.path.join(out, name)
+            if not os.path.exists(dest) or os.path.getsize(dest) != os.path.getsize(p[kind]):
+                shutil.copyfile(p[kind], dest)
+                copied += 1
+            f = {"file": name, "bytes": os.path.getsize(dest)}
+            if kind == "qp":
+                entry["qp"] = f
+            elif kind == "ms":
+                entry["ms"] = f
             else:
-                made = split_zip(kinds["DF"], out_dir, pid + "_DF")
-                p["extra"] = [{"file": n, "label": "Data files, part %d of %d" % (k, len(made)), "bytes": b}
-                              for k, (n, b) in enumerate(made, 1)]
-                keep.update(n for n, _ in made)
-                print("  %s data files cut into %d parts (the zip is %.0f MB)" % (pid, len(made), os.path.getsize(kinds["DF"]) / 1048576))
-        elif pid[:5] in ("WIT12", "WIT14"):
-            print("  no data files:", pid)
-        papers.append(p)
-    for n in os.listdir(out_dir):
-        if n not in keep:
-            os.remove(os.path.join(out_dir, n))
-            print("  removed, no longer in the list:", n)
-    data = {"subject": "it", "tag": "papers-it", "base": BASE, "units": UNITS, "papers": papers}
+                entry.setdefault("extra", []).append(dict(f, label=label))
+            if bank and kind in ("qp", "ms"):
+                rel = os.path.join(bank, "_release", "it")
+                os.makedirs(rel, exist_ok=True)
+                link = os.path.join(rel, name)
+                if not os.path.exists(link):
+                    try:
+                        os.link(dest, link)
+                    except OSError:
+                        shutil.copyfile(dest, link)
+        listed.append(entry)
     with open(os.path.join(SITE, "data", "papers-it.json"), "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
-    for o in odd:
-        print("  not used (name not understood):", o)
-    total = sum(os.path.getsize(os.path.join(out_dir, n)) for n in keep)
-    print("IT papers: %d | files in %s: %d, %.0f MB" % (len(papers), out_dir, len(keep), total / 1048576))
+        json.dump({"subject": "it", "tag": "papers-it", "base": BASE, "units": UNITS, "papers": listed},
+                  f, ensure_ascii=False, separators=(",", ":"))
+    big = [e["id"] for e in listed for x in [e.get("qp"), e.get("ms")] + e.get("extra", []) if x and x["bytes"] > 25 * 1024 * 1024]
+    print("IT papers: %d | with a mark scheme: %d | with source files: %d | files copied now: %d | reports and thresholds left out: %d" % (
+        len(listed), sum(1 for e in listed if "ms" in e), sum(1 for e in listed if "extra" in e), copied, skipped))
+    print("by paper:", {u["code"]: sum(1 for e in listed if e["code"] == u["code"]) for u in UNITS})
+    if big:
+        print("over 25 MiB (Cloudflare Pages will refuse them):", big)
+    for p in problems:
+        print("LEFT OUT:", p)
 
 
 if __name__ == "__main__":

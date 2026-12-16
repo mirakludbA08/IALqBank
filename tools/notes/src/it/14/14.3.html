@@ -1,0 +1,137 @@
+<h2 class="section-title" id="sp-14-3"><span class="spec-badge"><small>Spec</small>14.3</span>Network servers</h2>
+
+<div class="callout spec"><p>You must be able to: describe the types of network server (file, web, mail, applications, print, FTP, proxy and virtual servers); explain the role and function of servers in a network; describe how servers operate, including the "request and response" method of communication between clients and servers, and how servers work together in server farms; and give the advantages and disadvantages of each type of server in a given scenario.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>server</strong> is a computer (or a program) that provides a service to other computers, the <strong>clients</strong>, on a network.</li>
+<li>Clients and servers talk by <strong>request and response</strong>: the client sends a request, the server processes it and sends back a response (the resource, or an error).</li>
+<li>Each server type does one job: files, web pages, email, running software, printing, file transfer, or acting as a go-between (proxy).</li>
+<li>A <strong>virtual server</strong> is a software instance of a server, with its own operating system, sharing one physical machine with other virtual servers.</li>
+<li>A <strong>server farm</strong> is a group of servers that work together as one, with the workload shared (balanced) between them.</li>
+</ul>
+
+<h3 class="sub-title">The role of servers in a network</h3>
+<p class="explanation">The function of a server is to <strong>centralise</strong> a resource or a service so that many clients can use it. A server usually has a fast processor, a lot of memory and storage, a fast network connection, and is kept running all the time. It runs server software that waits ("listens") for requests from clients, checks that the client is allowed to make the request, does the work, and replies. Centralising things on servers means data is in one place, so it can be secured, backed up and managed by a network manager, and users can reach it from any client.</p>
+<p class="explanation">One physical computer can run several server programs, and one service can be spread over many computers. "Server" means the role, not a particular box.</p>
+
+<h3 class="sub-title">Request and response</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Request and response: the client sends a request to the server, the server checks it and finds or creates the resource, then sends a response back to the client">
+<defs><marker id="arr-14-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="30" y="70" width="160" height="100"/>
+<text class="dg-text dg-bold" x="110" y="110" text-anchor="middle">Client</text>
+<text class="dg-small" x="110" y="132" text-anchor="middle">e.g. a web browser</text>
+<rect class="dg-fill" x="530" y="70" width="160" height="100"/>
+<text class="dg-text dg-bold" x="610" y="110" text-anchor="middle">Server</text>
+<text class="dg-small" x="610" y="132" text-anchor="middle">e.g. a web server</text>
+<line class="dg-line" x1="190" y1="95" x2="528" y2="95" marker-end="url(#arr-14-3-a)"/>
+<text class="dg-small" x="360" y="85" text-anchor="middle">1. Request (GET /products.html)</text>
+<line class="dg-line" x1="530" y1="150" x2="192" y2="150" marker-end="url(#arr-14-3-a)"/>
+<text class="dg-small" x="360" y="170" text-anchor="middle">3. Response (200 OK + the page, or 404 Not Found)</text>
+<text class="dg-small" x="610" y="200" text-anchor="middle">2. checks the request,</text>
+<text class="dg-small" x="610" y="216" text-anchor="middle">finds or builds the resource</text>
+<text class="dg-small" x="360" y="245" text-anchor="middle">The cycle repeats for every image, style sheet and script the page needs</text>
+</svg>
+<figcaption>The request and response method. The client always starts the exchange; the server answers.</figcaption></figure>
+<ol>
+<li>The client opens a connection to the server (for example to its address and a port number, such as port 443 for HTTPS).</li>
+<li>The client sends a <strong>request</strong> in the format the protocol sets (HTTP, SMTP, FTP and so on), saying what it wants.</li>
+<li>The server checks the request: is it valid, and is this client (user) allowed to make it?</li>
+<li>The server processes it: reads a file, runs a query, runs a script.</li>
+<li>The server sends a <strong>response</strong>: the resource requested, or a status or error message.</li>
+<li>The client may send further requests; when finished, the connection is closed.</li>
+</ol>
+<div class="callout ms"><p>"Explain how a web server provides a browser with the content of an online store's pages" (6 marks): resources are stored on the server, each with a unique address (URI/URL); the browser sends a request; a connection is set up; HTTPS/TLS secures it; the server responds with the resource or an error code; request and response repeat for each resource; the connection is closed.</p></div>
+
+<h3 class="sub-title">Types of server</h3>
+
+<h4>File server</h4>
+<p class="explanation">A <strong>file server</strong> stores users' files and shared files centrally. Users log on and open, save and share files on the server as though they were on their own drive. It controls <strong>access rights</strong> (who can read, change or delete each folder), and its files are backed up centrally. Example: a school stores every student's work on a file server so they can reach it from any computer.</p>
+
+<h4>Web server</h4>
+<p class="explanation">A <strong>web server</strong> stores web pages (HTML documents) and their associated files (images, style sheets, scripts) and sends them to browsers that request them, using HTTP or HTTPS. It can also run <strong>server-side scripts</strong> to build pages from a database, for example the product pages and shopping basket of an online store.</p>
+
+<h4>Mail server</h4>
+<p class="explanation">A <strong>mail server</strong> manages email accounts for a domain (such as <code>@company.com</code>). It receives emails sent by users' clients using <strong>SMTP</strong> and forwards them towards the recipient's mail server, again by SMTP. Incoming email is stored in users' mailboxes until they collect it with <strong>POP3</strong> (download, usually then deleted from the server) or <strong>IMAP</strong> (kept on the server and synchronised across devices). This is a <strong>store and forward</strong> system. Mail servers also filter spam and malware.</p>
+<ol>
+<li>The user's email client logs on to the mail server and sends the email with SMTP (request).</li>
+<li>The server accepts it (response), finds the recipient's mail server from the domain, and forwards the email to it with SMTP.</li>
+<li>The recipient's server stores it in the recipient's mailbox.</li>
+<li>The recipient's client logs on and requests new mail with IMAP or POP3; the server responds by sending the messages.</li>
+</ol>
+
+<h4>Applications server</h4>
+<p class="explanation">An <strong>applications server</strong> runs software for clients. Either the software is installed once on the server and loaded by clients over the network, or (more often now) the program runs on the server and clients only send input and display the results, for example a company's stock control or accounts system used through a browser. Software is installed, licensed and updated in one place, and the clients can be low-powered.</p>
+
+<h4>Print server</h4>
+<p class="explanation">A <strong>print server</strong> manages shared printers. It accepts print jobs from clients, stores them in a <strong>queue</strong> (spooling), and sends them to a printer when it is free. It can allocate jobs to the least busy printer, give some users or jobs priority, authenticate users, and keep accounts of pages printed so <strong>quotas</strong> can be set or departments charged.</p>
+
+<h4>FTP server</h4>
+<p class="explanation">An <strong>FTP server</strong> stores files for upload and download using the <strong>File Transfer Protocol</strong>. It is used for large files, for uploading a website to a web host, and for software downloads.</p>
+<ol>
+<li>The client connects to the server, using an address such as <code>ftp://ftp.example.com</code>. This opens a <strong>control connection</strong> on port 21.</li>
+<li>The client logs on with the <code>USER</code> and <code>PASS</code> commands, or as "anonymous" if the server allows public downloads.</li>
+<li>The client sends commands (list a folder, change folder, get a file, put a file). For each transfer a separate <strong>data connection</strong> is opened: in <strong>active mode</strong> the server connects back to the client (from port 20); in <strong>passive mode</strong> the client opens it to a port the server names, which works better through firewalls.</li>
+<li>The server sends replies with status codes to acknowledge each command. An interrupted transfer can be restarted from where it stopped, if the server supports it.</li>
+</ol>
+<p class="explanation">Plain FTP sends user names, passwords and data <strong>unencrypted</strong>. Secure versions (FTPS, using TLS, or SFTP, using SSH) should be used for anything private.</p>
+
+<h4>Proxy server</h4>
+<p class="explanation">A <strong>proxy server</strong> is an intermediary (go-between) for requests from clients on a LAN to servers on the internet. The client sends its request to the proxy; the proxy checks it, makes the request to the web server on the client's behalf, receives the page, checks it, and passes it to the client. Its roles:</p>
+<ul>
+<li><strong>Filtering</strong>: blocks websites on a blacklist or with unsuitable content (for example in a school), and can block malware.</li>
+<li><strong>Caching</strong>: keeps copies of pages recently fetched; if another user asks for the same page it is sent from the cache, which is faster and saves internet bandwidth.</li>
+<li><strong>Anonymity</strong>: web servers see only the proxy's IP address, so the internal addresses of the clients are hidden (and many devices share one external address).</li>
+<li><strong>Logging and monitoring</strong>: records which users visited which sites.</li>
+<li><strong>Authentication</strong>: users may have to log on before using the internet.</li>
+</ul>
+
+<h4>Virtual server</h4>
+<p class="explanation">A <strong>virtual server</strong> is a software instance of a server running in the memory of a physical computer (the host). Software called a <strong>hypervisor</strong> divides the host's processors, RAM and storage between several virtual servers. Each has its own operating system and server software and behaves like a separate machine, but they all share the same hardware. Hosting companies sell virtual servers for websites; a company can run its file, mail and web servers as three virtual servers on one physical machine.</p>
+
+<h3 class="sub-title">Server farms</h3>
+<p class="explanation">A <strong>server farm</strong> (server cluster) is a large collection of servers in one place that work together as if they were one very powerful server. A <strong>load balancer</strong> (a central management unit) receives incoming requests and shares them out between the servers, sending each to a server that is free. This means:</p>
+<ul>
+<li>far more requests can be handled than by one server (search engines, large websites, cloud services);</li>
+<li>if one server fails, its work moves to the others, so the service keeps running (redundancy);</li>
+<li>servers can be added as demand grows, or taken out for maintenance without stopping the service.</li>
+</ul>
+<p class="explanation">Server farms need a lot of electricity and cooling, backup power supplies, and physical security. They are usually housed in data centres.</p>
+<div class="callout ms"><p>"Describe a server farm" (2 marks): a collection of servers working as one; workloads are shared or balanced; managed by a central unit that assigns tasks. "Describe a virtual server" (2 marks): a software instance of a server running in RAM; with its own OS and server software; on hardware shared with other virtual servers.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of each type of server</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Server</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>File server</td><td>Files in one place, so easy to find and share; central backup; access rights protect files; users reach their files from any client.</td><td>If it fails, nobody can reach their files; it is a target for hackers and ransomware; cost of the server and its management; slow if many users open large files at once.</td></tr>
+<tr><td>Web server</td><td>Information available all the time to anyone, anywhere; one copy to update; dynamic pages from a database.</td><td>Must be secured against attacks (for example denial of service); needs bandwidth and must cope with peaks; downtime loses sales. Running your own needs expertise, so many firms rent hosting.</td></tr>
+<tr><td>Own mail server</td><td>Company email addresses and departmental accounts; the company sets its own email policy, quotas, filtering and archiving; email stays on its own premises.</td><td>Complex; needs expert staff; cost of hardware and software; some ISPs block outgoing SMTP; a badly set up server can be put on spam blacklists, so its mail is rejected.</td></tr>
+<tr><td>Applications server</td><td>Software installed, licensed and updated once; clients can be cheaper; everyone uses the same version.</td><td>If it fails, no one can use the software; heavy load on the server and the network; licence costs for many users.</td></tr>
+<tr><td>Print server</td><td>Printers are shared, so fewer are bought; jobs are queued and prioritised; quotas and accounting reduce waste; failover to another printer.</td><td>Single point of failure for printing; cost to administer; long queues at busy times; the shared printer may be far from the user; confidential printouts left in a shared tray can be seen by others.</td></tr>
+<tr><td>FTP server</td><td>Transfers very large files that are too big for email; transfers can be restarted; anonymous access for public downloads; many files at once.</td><td>Plain FTP is unencrypted, so passwords and files can be intercepted; anonymous access can be abused; one server can be overloaded by many downloads.</td></tr>
+<tr><td>Proxy server</td><td>Filters unsuitable or malicious sites; caching speeds up access and saves bandwidth; hides internal IP addresses; logs show who visited what; can authenticate users.</td><td>Can slow down access, as every request goes through it; cached pages may be out of date; its logs of users' browsing could be exposed if it is breached; filtering may block useful sites; it is a single point of failure for internet access.</td></tr>
+<tr><td>Virtual server</td><td>Fewer physical machines, so lower hardware, power, cooling, space and maintenance costs; a new server can be set up (or replaced) in minutes; easy to back up and restore a whole server as a file; updates with little downtime.</td><td>If the host hardware fails, all its virtual servers fail at once; virtual servers share RAM, processor, storage and bandwidth, so one busy server slows the others; a security flaw could leak data between virtual servers; harder to back up and manage.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Scenario questions (8 marks, for example "discuss the benefits and drawbacks of a print server" or "of virtual servers for hosting websites") allow at most 6 marks on one side, and at most 6 for a plain list. Some give a mark for first defining the server. Apply each point to the scenario: "the print server queues the jobs, so twenty staff can share two printers in the office".</p></div>
+
+<div class="callout tip"><p>Do not confuse the server types with protocols: a mail server <em>uses</em> SMTP, POP3 and IMAP; a web server <em>uses</em> HTTP(S); an FTP server <em>uses</em> FTP. Protocols are covered in 14.6.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">In the request and response method, which statement is correct?</p><div class="mcq-options"><button data-why="The client starts the exchange; the server waits for requests.">The server sends pages to clients before they ask</button><button data-correct>The client sends a request, and the server processes it and returns the resource or an error</button><button data-why="That describes peer-to-peer.">Each computer acts as both client and server</button><button data-why="The response can be an error such as 404 Not Found.">The server always returns the resource, even if it does not exist</button></div><p class="mcq-why">The server listens, checks and processes the request, then responds.</p></div>
+<div class="mcq"><p class="mcq-q">How does a proxy server's cache help a school?</p><div class="mcq-options"><button data-why="Caching does not filter; filtering is a separate role.">It blocks unsuitable websites</button><button data-why="That is the role of a print server.">It queues print jobs</button><button data-correct>Pages fetched once are stored, so later requests are answered faster without using the internet connection</button><button data-why="A cache does not encrypt.">It encrypts all web traffic</button></div><p class="mcq-why">Caching speeds up access and saves bandwidth, though cached pages can be out of date.</p></div>
+<div class="mcq"><p class="mcq-q">What is the main risk of running five virtual servers on one physical host?</p><div class="mcq-options"><button data-why="Virtual servers reduce hardware cost.">Higher hardware costs</button><button data-why="Virtual servers save space.">More space in the server room</button><button data-why="New virtual servers can be created in minutes.">Slow to set up a new server</button><button data-correct>If the host fails, all five servers fail together</button></div><p class="mcq-why">The shared hardware is a single point of failure, and the servers compete for its resources.</p></div>
+<div class="mcq"><p class="mcq-q">An FTP client connects to a server. What is port 21 used for?</p><div class="mcq-options"><button data-correct>The control connection that carries commands such as USER and PASS</button><button data-why="Data goes over a separate data connection.">The file data itself</button><button data-why="That is HTTPS, port 443.">Encrypted web pages</button><button data-why="Email is sent with SMTP, not FTP.">Sending email</button></div><p class="mcq-why">FTP keeps commands on the control connection and opens a separate data connection for each transfer.</p></div>
+<div class="mcq"><p class="mcq-q">What does the load balancer in a server farm do?</p><div class="mcq-options"><button data-why="That is a print server.">Queues print jobs</button><button data-why="That is a proxy server.">Blocks websites</button><button data-correct>Shares incoming requests between the servers so none is overloaded</button><button data-why="That is the hypervisor in a virtual server.">Divides one machine's RAM between virtual servers</button></div><p class="mcq-why">It assigns each task to a free server, so the farm works as one powerful server and survives a failure.</p></div>
+
+<!-- coverage: "types of network servers: file server" -> File server (h4), advantages table -->
+<!-- coverage: "web server" -> Web server (h4), request/response diagram, ms callout, advantages table -->
+<!-- coverage: "mail server" -> Mail server (h4) with steps, advantages table -->
+<!-- coverage: "applications server" -> Applications server (h4), advantages table -->
+<!-- coverage: "print server" -> Print server (h4), advantages table -->
+<!-- coverage: "FTP server" -> FTP server (h4) with steps, advantages table -->
+<!-- coverage: "proxy server" -> Proxy server (h4), advantages table -->
+<!-- coverage: "virtual server" -> Virtual server (h4), ms callout, advantages table -->
+<!-- coverage: "role of servers: the function of servers in a network" -> The role of servers in a network (h3) -->
+<!-- coverage: "operations: the request and response method" -> Request and response (h3), diagram, steps, ms callout; mail server steps -->
+<!-- coverage: "operations: within server farms" -> Server farms (h3), ms callout -->
+<!-- coverage: "advantages and disadvantages of each type of server for a given scenario" -> Advantages and disadvantages of each type of server (h3) table and ms callout -->

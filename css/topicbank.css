@@ -491,10 +491,36 @@
   /* The pictures are only what was inside the paper's frame, sometimes with the first line close
      to the top: a little paper above and below. */
   padding: 6px 0;
-  border: 8px solid var(--paper-frame);
-  outline: 1px solid var(--line);
-  outline-offset: 0;
-  background: #fff;
+  border: 8px solid transparent;
+  background: transparent;
+  /* The question in the page's own colours, not a white sheet stuck on it: in light mode its white
+     takes the card's colour (multiply); in dark mode it is turned over, light writing on the card
+     (invert, with the hue turned back so a coloured line keeps its colour; screen lets the card
+     show through what is now black). Photographs are put back by .is-photo, below. */
+  mix-blend-mode: multiply;
+}
+[data-theme="dark"] .topicbank .qcard-img,
+[data-theme="dark"] .topicbank .tb-zoom-img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+.topicbank .qcard-pic { --qx: 8px; --qy: 14px; }
+.topicbank .tb-zoom-sheet { --qx: 0px; --qy: 10px; position: relative; }
+/* A copy of the picture cut down to one photograph (js/topicbank.js addPhotos), over the picture and
+   never turned over. Only dark mode needs it. */
+.topicbank .qcard-img.is-photo,
+.topicbank .tb-zoom-img.is-photo { display: none; }
+[data-theme="dark"] .topicbank .qcard-img.is-photo,
+[data-theme="dark"] .topicbank .tb-zoom-img.is-photo {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  filter: none;
+  mix-blend-mode: normal;
+  pointer-events: none;
+  clip-path: inset(
+    calc(var(--qy) + (100% - 2 * var(--qy)) * var(--pt))
+    calc(var(--qx) + (100% - 2 * var(--qx)) * var(--pr))
+    calc(var(--qy) + (100% - 2 * var(--qy)) * var(--pb))
+    calc(var(--qx) + (100% - 2 * var(--qx)) * var(--pl)) round 3px);
 }
 .topicbank .qcard-pic:not(.has-paper) .qcard-img { cursor: zoom-in; }
 .topicbank.tb-focus .qcard-pic .qcard-img { cursor: default; }
@@ -1328,6 +1354,7 @@
   .topicbank .qcard { padding: 14px 12px 12px; }
   .topicbank .qcard-head { flex-direction: column; gap: 8px; }
   .topicbank .qcard-img { border-width: 4px; }
+  .topicbank .qcard-pic { --qx: 4px; --qy: 10px; }
   .topicbank .qcard-zoom { top: 10px; right: 10px; }
   .topicbank .qcard-pic.has-paper .qcard-zoom { bottom: 10px; }
   .topicbank .qcard-actions .act { flex: 1 1 auto; min-height: 44px; }
@@ -1405,6 +1432,9 @@
 .topicbank .tb-zoom-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px; background: var(--field); touch-action: pan-x pan-y pinch-zoom; }
 .topicbank .tb-zoom-sheet { --z: 1; width: calc(var(--z) * 100%); max-width: calc(var(--z) * 1100px); margin: 0 auto; background: #fff; outline: 1px solid var(--line); }
 .topicbank .tb-zoom-img { display: block; width: 100%; height: auto; padding: 10px 0; background: #fff; }
+/* Dark mode: the enlarged question is light on the panel too (a mark scheme stays a white sheet). */
+[data-theme="dark"] .topicbank .tb-zoom:not(.is-ms) .tb-zoom-sheet { background: var(--panel-solid, #1c1c1f); }
+[data-theme="dark"] .topicbank .tb-zoom-img { background: transparent; }
 .topicbank .tb-zoom-ms { position: relative; }
 html.tb-zoom-open,
 html.tb-zoom-open body { overflow: hidden; }

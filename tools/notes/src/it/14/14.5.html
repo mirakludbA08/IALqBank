@@ -1,0 +1,221 @@
+<h2 class="section-title" id="sp-14-5"><span class="spec-badge"><small>Spec</small>14.5</span>Data transmission across networks</h2>
+
+<div class="callout spec"><p>You must be able to: define bandwidth and bit rate, and describe the bandwidths offered by different transmission media and internet access technologies (Ethernet, fibre optic, wireless and mobile communications); describe real-time and on-demand streaming and how bit rate and bandwidth affect the streaming of audio and video; describe the properties and features of fibre optic cable, copper cable (coaxial and twisted pair) and lasers, and their typical applications; explain how the medium affects the bandwidth available for data transmission, for audio and video streaming and for ultra-high definition television; and give the advantages and disadvantages of each method.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Bandwidth</strong> is the maximum amount of data a channel can carry per second (strictly, the range of frequencies it can carry). <strong>Bit rate</strong> is the number of bits actually sent per second.</li>
+<li>Bit rates are measured in bits per second: kbps, Mbps, Gbps (1 Mbps = 1 000 000 bits per second). Remember 1 byte = 8 bits.</li>
+<li>A stream plays smoothly only if the bandwidth available is at least the stream's bit rate. If not, it buffers, stalls or drops to a lower quality.</li>
+<li><strong>Fibre optic</strong> carries light: the highest bandwidth, longest distances, no electrical interference, but costly and fragile. <strong>Copper</strong> (twisted pair, coaxial) carries electrical signals: cheaper and easier to fit, but lower bandwidth and suffers interference.</li>
+<li><strong>Lasers</strong> can send data as a light beam through the air between buildings (free-space optics) and are the light source in long-distance fibre.</li>
+</ul>
+
+<h3 class="sub-title">Speed of transmission: bandwidth and bit rate</h3>
+<p class="explanation"><strong>Bandwidth</strong> has two meanings. In signals it is the <strong>range of frequencies</strong> a transmission medium or channel can carry, measured in hertz (Hz): a channel that carries 2.400 GHz to 2.420 GHz has a bandwidth of 20 MHz. In networking it is used for the <strong>maximum data transfer rate</strong> of a channel or connection, measured in bits per second. The two are linked: the wider the range of frequencies, the more data can be sent each second.</p>
+<p class="explanation"><strong>Bit rate</strong> is the number of bits transmitted (or processed) per unit of time, measured in bits per second (bps). It is the rate actually achieved, which is never more than the bandwidth. For audio and video, the bit rate is also the amount of data used for each second of the recording, for example a 5 Mbps HD video stream.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Unit</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>bps</td><td>bits per second</td></tr>
+<tr><td>kbps</td><td>1 000 bits per second</td></tr>
+<tr><td>Mbps</td><td>1 000 000 bits per second</td></tr>
+<tr><td>Gbps</td><td>1 000 000 000 bits per second</td></tr>
+</tbody></table></div>
+<p class="explanation">The bit rate a connection can reach depends on:</p>
+<ul>
+<li>the <strong>bandwidth</strong> of the channel;</li>
+<li><strong>noise</strong> and interference (the signal-to-noise ratio): more noise means more errors and resent data;</li>
+<li>the <strong>number of signal levels</strong> used: a signal with 4 levels carries 2 bits per change instead of 1;</li>
+<li>in practice also: distance (signals weaken), the number of users sharing the connection, and congestion.</li>
+</ul>
+<div class="callout ms"><p>"Describe how the bit rate of a video stream is measured" (2 marks): bit rate is bits per unit time, in units such as kbps or Mbps; in practice, stream a file of known size, capture the traffic with software over a period of time, and calculate the bits per second. "Identify two factors that affect bit rate": available bandwidth; noise (signal-to-noise ratio); number of signal levels.</p></div>
+
+<div class="derive" data-title="How long will the download take?">
+<div class="step"><p>A 2.4 GB software update is downloaded over a connection with a bit rate of 40 Mbps. How long does it take? (Use 1 GB = 1000 MB.)</p></div>
+<div class="step"><p>Convert to bits in the same unit as the bit rate: 2.4 GB = 2400 MB = 2400 &times; 8 = 19 200 Mb.</p></div>
+<div class="step"><p>Time = data &divide; bit rate = 19 200 &divide; 40 = <strong>480 seconds</strong> (8 minutes).</p><p class="why">Always change bytes to bits (&times; 8) first. Real downloads take longer, because the connection is shared and packets carry headers.</p></div>
+</div>
+
+<h3 class="sub-title">Bandwidths of transmission media and access technologies</h3>
+<p class="explanation">The figures below are typical maximums; real speeds are lower and change as technology improves. What matters for the exam is the order: fibre is fastest, then copper Ethernet and modern Wi-Fi, then mobile and older copper telephone lines.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Medium or technology</th><th>Typical bandwidth</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Ethernet over twisted pair</td><td>100 Mbps, 1 Gbps, 10 Gbps</td><td>Up to 100 m per cable. Cat5e for 1 Gbps; Cat6a for 10 Gbps. Each switch port has the full bandwidth.</td></tr>
+<tr><td>Fibre optic</td><td>10 Gbps to 100 Gbps per link, far more with several wavelengths; home fibre broadband 100 Mbps to several Gbps</td><td>Many kilometres without a repeater. Used for backbones, undersea cables and fibre to the premises (FTTP).</td></tr>
+<tr><td>Coaxial cable (cable broadband)</td><td>Hundreds of Mbps to over 1 Gbps download</td><td>Shared between homes in a street; often fibre to the street cabinet, coaxial into the home.</td></tr>
+<tr><td>Copper telephone line: ADSL</td><td>Download up to about 24 Mbps; upload much lower (under 1 Mbps)</td><td>Asymmetric: more download than upload. Speed falls the further the home is from the telephone exchange. Uses a filter and a special modem.</td></tr>
+<tr><td>Copper telephone line: SDSL</td><td>Equal upload and download (a few Mbps)</td><td>Symmetric; aimed at businesses that send as much as they receive (video conferencing, servers). Costs more.</td></tr>
+<tr><td>Fibre to the cabinet (FTTC, VDSL)</td><td>Up to about 80 Mbps</td><td>Fibre to the street cabinet, then a short copper line to the home.</td></tr>
+<tr><td>ISDN (older)</td><td>128 kbps (basic) to about 2 Mbps (primary rate)</td><td>Digital voice, video and data together over the telephone network; circuit switched. Largely replaced.</td></tr>
+<tr><td>Wireless: Wi-Fi</td><td>Hundreds of Mbps (Wi-Fi 4) to several Gbps (Wi-Fi 5, 6)</td><td>Shared by all devices on the access point; falls with distance, walls and interference.</td></tr>
+<tr><td>Mobile: 3G</td><td>A few Mbps</td><td>Enough for web and low-quality video.</td></tr>
+<tr><td>Mobile: 4G</td><td>Typically 20 to 100 Mbps</td><td>HD video streaming on phones.</td></tr>
+<tr><td>Mobile: 5G</td><td>Hundreds of Mbps to over 1 Gbps (higher in theory)</td><td>Low latency; can replace home broadband where there is no fibre.</td></tr>
+<tr><td>Satellite broadband</td><td>Tens to a few hundred Mbps</td><td>Available almost anywhere; geostationary satellites add a long delay (latency).</td></tr>
+<tr><td>Free-space laser</td><td>Up to about 10 Gbps</td><td>Over a few kilometres, line of sight.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>ADSL questions credit: Asymmetric Digital Subscriber Line; broadband over the copper telephone line; download faster than upload; a microfilter and special modem; aimed at home users. For video conferencing, its upload speed is usually too low; <strong>SDSL</strong> (Symmetric DSL, equal up and down, aimed at businesses, higher cost) suits high-quality video conferencing better.</p></div>
+
+<h4>Cabled Ethernet compared with Wi-Fi</h4>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Cabled Ethernet</th><th>Wi-Fi</th></tr></thead>
+<tbody>
+<tr><td>Speed</td><td>High and steady; each device has its own link to the switch</td><td>Lower in practice; shared by all devices on the access point; falls with distance and walls</td></tr>
+<tr><td>Latency</td><td>Low</td><td>Higher and more variable</td></tr>
+<tr><td>Connecting</td><td>Plug in the cable</td><td>Find the network, negotiate a connection, enter credentials</td></tr>
+<tr><td>Security</td><td>Must physically plug in or tap the cable</td><td>Signals spread outside the building, so are easier to intercept; must be encrypted (WPA2, WPA3)</td></tr>
+<tr><td>Interference</td><td>Little (twisted pair resists noise)</td><td>Other networks, microwave ovens, walls</td></tr>
+<tr><td>Installation and mobility</td><td>Cabling costs money and time; devices stay at a desk; cables can be a trip hazard</td><td>Cheap to set up and add devices; users move freely</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain why Ethernet is used to send data on cabled LANs" (4 marks): robust cables that resist noise; high data rates; more secure; connectionless, with little extra traffic; all nodes have equal privileges; no routing is needed within the LAN.</p></div>
+
+<h3 class="sub-title">Data streaming</h3>
+<p class="explanation"><strong>Bit streaming</strong> is sending a sequence of bits serially over a network so that audio or video can be played as it arrives, without waiting for the whole file to download. The player keeps a <strong>buffer</strong>: it stores a few seconds of data ahead of what is being played, so short drops in speed do not interrupt playback.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Real-time (live) streaming</th><th>On-demand streaming</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>The event is encoded and sent as it happens</td><td>The media is pre-recorded and stored on a server</td></tr>
+<tr><td>When it can be watched</td><td>Only as it happens (unless also recorded)</td><td>At any time, as often as the user likes</td></tr>
+<tr><td>Control</td><td>Cannot skip ahead; everyone sees the same moment</td><td>Pause, rewind and skip</td></tr>
+<tr><td>Buffer</td><td>Small, to keep the delay short</td><td>Can be larger, so smoother playback</td></tr>
+<tr><td>Examples</td><td>Live sport, news, concerts, video calls, live radio</td><td>Film and TV catch-up services, music services, podcasts, online lessons</td></tr>
+</tbody></table></div>
+
+<h4>The impact of bit rate and bandwidth on streaming</h4>
+<ul>
+<li>Each stream needs a certain bit rate. A higher bit rate means more data per second: higher resolution, higher frame rate, more detail and better sound.</li>
+<li>The available bandwidth limits the bit rate that can be used. If the bandwidth is lower than the stream's bit rate, the data arrives too slowly: the buffer empties, so the video <strong>stalls</strong> and shows "buffering", or frames are dropped and the picture is jerky.</li>
+<li>A low bit rate means more compression: loss of detail, blocky images (artefacts) and poorer sound.</li>
+<li>Most services use <strong>adaptive bit rate</strong> streaming: the server keeps several versions at different bit rates and the player switches between them as the bandwidth changes, so the picture gets worse instead of stopping.</li>
+<li>The bandwidth is shared: four people streaming in one house need four times the bit rate.</li>
+<li>For live video calls, delay matters as much as speed. One-to-one calls need around 512 kbps; HD calls 2 to 4 Mbps each way, so the upload bandwidth matters too.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Stream</th><th>Typical bit rate needed</th></tr></thead>
+<tbody>
+<tr><td>Music (compressed audio)</td><td>128 to 320 kbps</td></tr>
+<tr><td>Standard definition video</td><td>about 3 Mbps</td></tr>
+<tr><td>High definition video (1080p)</td><td>about 5 to 8 Mbps</td></tr>
+<tr><td>Ultra-high definition video (4K)</td><td>about 15 to 25 Mbps</td></tr>
+</tbody></table></div>
+<p class="explanation">Streams are kept this small by a <strong>codec</strong> (coder-decoder). The coder compresses (and may encrypt) the digital audio or video before sending, to reduce the bandwidth needed; the decoder at the receiver reverses this for playback. Without compression, HD video would need about 1.5 Gbps:</p>
+<div class="derive" data-title="Why video must be compressed">
+<div class="step"><p>Calculate the bit rate of uncompressed 1080p video: 1920 &times; 1080 pixels, 24-bit colour, 30 frames per second.</p></div>
+<div class="step"><p>Bits per frame = 1920 &times; 1080 &times; 24 = 49 766 400 bits.</p></div>
+<div class="step"><p>Bits per second = 49 766 400 &times; 30 = 1 492 992 000 bps, about <strong>1.5 Gbps</strong>. A codec cuts this to about 5 Mbps, roughly 300 times smaller.</p><p class="why">This is why streaming is possible on ordinary broadband and 4G at all.</p></div>
+</div>
+<div class="derive" data-title="Can this home stream 4K?">
+<div class="step"><p>A family's ADSL line gives 12 Mbps download. They want to watch a film in 4K, which needs 25 Mbps. What happens, and how much data does a 2-hour film use at the HD rate of 5 Mbps?</p></div>
+<div class="step"><p>12 Mbps is less than 25 Mbps, so the 4K stream cannot be delivered fast enough. The buffer empties and the film stalls, or adaptive streaming drops it to HD, which 12 Mbps can carry (if no one else in the house is using the line heavily).</p></div>
+<div class="step"><p>Data used at 5 Mbps: 5 &times; 2 &times; 60 &times; 60 = 36 000 Mb. &divide; 8 = 4 500 MB = <strong>4.5 GB</strong>.</p><p class="why">To watch 4K the family would need a faster medium: fibre to the premises, cable broadband or a good 5G connection.</p></div>
+</div>
+<div class="callout ms"><p>"Describe the effect of bit rate on the quality of streamed video" (4 marks): bit rate is the data per unit time; bandwidth limits the bit rate that can be used; too little bandwidth gives stalling and buffering; low rates lose detail or look jerky; higher rates give higher quality, with examples of rates.</p></div>
+
+<h3 class="sub-title">Transmission methods: copper, fibre and lasers</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 250" role="img" aria-label="Left: cross-section of a coaxial cable with copper core, insulator, braided shield and outer jacket. Right: a fibre optic cable with light reflecting along the core, surrounded by cladding, from a laser or LED to a photodetector">
+<defs><marker id="arr-14-5-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<circle class="dg-box" cx="110" cy="125" r="80"/>
+<circle class="dg-dash" cx="110" cy="125" r="62"/>
+<circle class="dg-box" cx="110" cy="125" r="45"/>
+<circle class="dg-fill" cx="110" cy="125" r="12"/>
+<line class="dg-line" x1="167" y1="68" x2="210" y2="51"/>
+<text class="dg-small" x="215" y="55" text-anchor="start">Outer jacket</text>
+<line class="dg-line" x1="170" y1="109" x2="210" y2="95"/>
+<text class="dg-small" x="215" y="99" text-anchor="start">Braided shield</text>
+<line class="dg-line" x1="154" y1="137" x2="210" y2="140"/>
+<text class="dg-small" x="215" y="144" text-anchor="start">Insulator</text>
+<line class="dg-line" x1="119" y1="133" x2="210" y2="185"/>
+<text class="dg-small" x="215" y="189" text-anchor="start">Copper core</text>
+<text class="dg-text dg-bold" x="110" y="235" text-anchor="middle">Coaxial cable</text>
+<text class="dg-small" x="385" y="58" text-anchor="start">Laser / LED</text>
+<text class="dg-small" x="700" y="58" text-anchor="end">Photodetector</text>
+<rect class="dg-box" x="380" y="70" width="320" height="110"/>
+<rect class="dg-fill" x="380" y="100" width="320" height="50"/>
+<text class="dg-small" x="540" y="90" text-anchor="middle">cladding</text>
+<text class="dg-small" x="540" y="170" text-anchor="middle">cladding</text>
+<polyline class="dg-line" fill="none" points="380,125 420,102 470,148 520,102 570,148 620,102 670,148 698,132" marker-end="url(#arr-14-5-a)"/>
+<text class="dg-small" x="540" y="205" text-anchor="middle">light stays in the glass core by total internal reflection</text>
+<text class="dg-text dg-bold" x="540" y="235" text-anchor="middle">Fibre optic cable</text>
+</svg>
+<figcaption>A coaxial cable's shield keeps out interference. A fibre's light pulses reflect off the boundary between the core and the cladding.</figcaption></figure>
+
+<h4>Fibre optic</h4>
+<p class="explanation">A <strong>fibre optic</strong> cable is made of very thin strands of glass (or plastic). Each fibre has a <strong>core</strong> surrounded by <strong>cladding</strong> of a slightly different glass, then protective layers.</p>
+<ol>
+<li>At the sender, the electrical signals are converted into pulses of light by a <strong>laser</strong> or an <strong>LED</strong>. The data is modulated onto the light (in the simplest form, light on = 1, light off = 0).</li>
+<li>The light travels along the core. Each time it hits the boundary with the cladding it is reflected back in (<strong>total internal reflection</strong>), so it stays inside the fibre even round gentle bends.</li>
+<li>At the receiver, a <strong>photodetector</strong> converts the light pulses back into electrical signals.</li>
+</ol>
+<p class="explanation"><strong>Single-mode</strong> fibre has a very narrow core and uses a laser (coherent light of one wavelength): it gives the highest bandwidth over the longest distances. <strong>Multimode</strong> fibre has a wider core and can use cheaper LEDs: it is for short runs, such as inside a building. Several signals can share one fibre using different wavelengths (colours) of light.</p>
+<div class="callout ms"><p>"Describe how data is transmitted using fibre optic technology" (6 marks): electrical signals are converted to light and back; an LED or laser sends light along the fibre; the data is modulated onto the light (carrier); lasers for long distances, LEDs for short; coherent laser light gives greater bandwidth; a photodetector at the receiver.</p></div>
+
+<h4>Copper cables: twisted pair</h4>
+<p class="explanation"><strong>Twisted pair</strong> cable has (usually four) pairs of insulated copper wires, each pair twisted together. The twisting cancels out much of the electromagnetic interference from outside and the <strong>crosstalk</strong> between pairs. Data is sent as electrical signals. <strong>UTP</strong> (unshielded twisted pair) is the normal Ethernet cable with RJ45 plugs; <strong>STP</strong> (shielded) has foil shielding for noisy places such as factories. Categories (Cat5e, Cat6, Cat6a) give 1 to 10 Gbps up to 100 m. Twisted pair can also carry electrical power to devices such as WAPs and IP cameras (Power over Ethernet). Telephone lines are also twisted pair copper, used for ADSL broadband.</p>
+
+<h4>Copper cables: coaxial</h4>
+<p class="explanation"><strong>Coaxial cable</strong> has a single copper core, a layer of insulation, a braided metal shield and an outer jacket, all on the same axis. The shield blocks interference, so it carries high-frequency signals over longer distances than twisted pair. It is used for cable TV and cable broadband, connecting TV aerials and satellite dishes, and CCTV. It is thicker, stiffer and more expensive than twisted pair, and has mostly been replaced by twisted pair in LANs.</p>
+
+<h4>Lasers</h4>
+<p class="explanation">A laser produces a narrow, coherent beam of light of one wavelength. Apart from being the light source in single-mode fibre, a laser can send data <strong>through the air</strong> (<strong>free-space optical communication</strong>). A laser transmitter on one building sends a beam, modulated with the data, to a receiver on another building, in direct line of sight. Lasers are also used for links between satellites and between satellites and ground stations, because the beam spreads very little.</p>
+
+<h3 class="sub-title">Typical applications</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Typical applications</th></tr></thead>
+<tbody>
+<tr><td>Fibre optic</td><td>Internet backbones; undersea cables between continents; links between telephone exchanges; fibre broadband to homes and street cabinets; backbones between floors and buildings of a LAN; data centres; cable TV networks.</td></tr>
+<tr><td>Twisted pair</td><td>Ethernet LANs in homes, offices and schools (computer to switch); telephone lines and ADSL; Power over Ethernet devices.</td></tr>
+<tr><td>Coaxial</td><td>Cable TV and cable broadband into the home; aerial and satellite dish leads; CCTV cameras; older LANs.</td></tr>
+<tr><td>Lasers</td><td>Short links between buildings where cable cannot be laid (across a road or river) or temporary links; satellite-to-satellite and space links; the light source in long-distance fibre.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">The effect of the medium on available bandwidth</h3>
+<h4>For data transmission</h4>
+<p class="explanation">Light in fibre can be switched on and off far faster than an electrical signal in copper and loses very little strength, so fibre offers the most bandwidth over the longest distance. Copper loses strength and picks up noise, so its bandwidth falls as the cable gets longer: Ethernet is limited to 100 m, and ADSL speed drops with distance from the exchange. Wireless media share their bandwidth between all users in range, and lose it to distance, walls, weather and interference.</p>
+<h4>For audio and video streaming services</h4>
+<p class="explanation">A user can stream at a quality only if their access medium supports the bit rate. A fibre or cable connection easily carries several HD or 4K streams at once. ADSL on a long copper line may manage only one HD stream. 3G gives only low-resolution video; 4G and Wi-Fi give HD on a phone; 5G can carry 4K. Live streaming and video calls also need upload bandwidth, which asymmetric connections (ADSL, cable) have little of.</p>
+<h4>For ultra-high definition television systems</h4>
+<p class="explanation"><strong>Ultra-high definition (UHD)</strong> television has 3840 &times; 2160 pixels (4K), four times HD, or 7680 &times; 4320 (8K). Streamed over the internet, 4K needs about 25 Mbps for each TV. So:</p>
+<ul>
+<li>customers on <strong>fibre</strong> (FTTP) can receive UHD easily, even on several TVs; fibre gives the ISP the bandwidth to offer it, but it is costly to lay to every home;</li>
+<li>customers on <strong>copper</strong> lines far from the exchange may not reach 25 Mbps, so UHD is not available to them; fibre to the cabinet helps by shortening the copper part;</li>
+<li><strong>coaxial</strong> cable networks can deliver UHD to homes on them;</li>
+<li><strong>4G</strong> may not reliably reach the bit rate and has data limits; <strong>5G</strong> can;</li>
+<li><strong>satellite</strong> broadcasting reaches rural areas where cables do not, and can carry UHD channels, but needs a dish and has limited channel capacity.</li>
+</ul>
+<div class="callout ms"><p>"Analyse how the transmission media used by ISPs affect the availability of UHD TV to customers" (8 marks) credits: about 25 Mbps is needed; satellite; the limits of 4G and 5G; copper's bandwidth and the distance from the exchange; fibre's high bandwidth but high cost; fibre to the cabinet.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of each method</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Fibre optic</td><td>Very high bandwidth; very low signal loss, so long runs without repeaters; no electrical interference and no crosstalk, because it carries light; not affected by lightning or weather; hard to tap without being noticed, so more secure; light and thin, with high tensile strength; no spark risk, so safe in hazardous places.</td><td>Expensive to buy and install; specialist equipment and skills needed to join (splice) and test it; signal loss at joins; the glass breaks if bent too sharply and is easily damaged; needs converters to and from electrical signals.</td></tr>
+<tr><td>Twisted pair (copper Ethernet)</td><td>Cheap and easy to install and terminate; flexible; can carry power (PoE); higher bandwidth, lower latency and harder to hack than Wi-Fi; twisting reduces interference.</td><td>Lower bandwidth than fibre; limited to about 100 m; suffers electromagnetic interference and crosstalk (UTP especially); can be tapped more easily than fibre; more costly to install than wireless; cables are a trip hazard and stop users moving.</td></tr>
+<tr><td>Coaxial</td><td>Shielding gives good resistance to interference; carries high frequencies further than twisted pair; durable; cable networks already exist in many towns.</td><td>Thicker, heavier and less flexible than twisted pair; more expensive than twisted pair; lower bandwidth than fibre; cable broadband bandwidth is shared by neighbours.</td></tr>
+<tr><td>Lasers (free space)</td><td>High bandwidth; quick to set up with no cables to dig in; no radio licence needed; narrow beam is hard to intercept and does not interfere with radio; good where cables cannot be laid.</td><td>Needs a clear line of sight; fog, heavy rain, snow and dust weaken or block the beam; short range (a few km); buildings swaying can misalign it; birds or objects can break the link; eye safety must be managed.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Discuss the benefits and drawbacks of fibre optic cables" (8 marks) allows at most 6 for one side and 1 for a conclusion. "Explain reasons, other than cost, why companies prefer fibre" credits: long runs; low signal loss; tensile strength; no electrical interference; weather resistance; very high bandwidth.</p></div>
+<div class="callout warn"><p>Do not write "fibre is faster because light travels faster". Signals in copper also travel at a large fraction of the speed of light. Fibre's advantage is its <em>bandwidth</em> (how many bits per second) and its low signal loss, not the speed of the signal.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A 600 MB file is sent over a 20 Mbps connection. About how long does it take?</p><div class="mcq-options"><button data-why="This forgets to convert bytes to bits.">30 seconds</button><button data-correct>240 seconds</button><button data-why="This multiplies instead of dividing.">12 000 seconds</button><button data-why="This divides by 8 instead of multiplying.">3.75 seconds</button></div><p class="mcq-why">600 MB &times; 8 = 4800 Mb; 4800 &divide; 20 = 240 s.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a difference between real-time and on-demand streaming?</p><div class="mcq-options"><button data-why="Both are sent as a stream of bits and use a buffer.">Only on-demand uses a buffer</button><button data-why="Both send data serially over a network.">Only real-time sends bits serially</button><button data-correct>On-demand media is pre-recorded and can be watched at any time; real-time is live</button><button data-why="Both need enough bandwidth for their bit rate.">Real-time needs no bandwidth</button></div><p class="mcq-why">Live streams are sent as events happen; on-demand media is stored and can be replayed, paused and skipped.</p></div>
+<div class="mcq"><p class="mcq-q">What happens when the available bandwidth is lower than a video stream's bit rate?</p><div class="mcq-options"><button data-why="The picture cannot improve with less data.">The picture becomes sharper</button><button data-correct>The buffer empties, so the video stalls or drops to a lower quality</button><button data-why="Bit rate is set by the stream, not raised by a slow connection.">The bit rate increases to make up</button><button data-why="Nothing makes the connection itself faster.">The connection speeds up automatically</button></div><p class="mcq-why">Data arrives more slowly than it is played; adaptive streaming switches to a lower bit rate to keep playing.</p></div>
+<div class="mcq"><p class="mcq-q">Why is fibre optic cable not affected by electrical interference?</p><div class="mcq-options"><button data-why="Shielding is how coaxial cable resists interference.">It has a braided metal shield</button><button data-why="Twisting is how twisted pair reduces interference.">Its wires are twisted together</button><button data-why="Fibre is laid underground and in the open; burying is not the reason.">It is always buried deep underground</button><button data-correct>It carries pulses of light, not electrical signals</button></div><p class="mcq-why">Electromagnetic interference affects electrical signals in metal, not light in glass.</p></div>
+<div class="mcq"><p class="mcq-q">A company wants a 10 Gbps link to its second office 500 m away across a river, where cables cannot be laid. Which method suits best?</p><div class="mcq-options"><button data-why="Twisted pair needs a cable and is limited to 100 m.">Twisted pair</button><button data-correct>A free-space laser link</button><button data-why="Coaxial needs a cable across the river.">Coaxial cable</button><button data-why="ADSL is far too slow and runs over phone lines.">ADSL</button></div><p class="mcq-why">A laser beam gives high bandwidth over a short line-of-sight distance with no cable, though fog can interrupt it.</p></div>
+
+<!-- coverage: "speed of transmission: how bandwidth is defined" -> Speed of transmission: bandwidth and bit rate (h3) -->
+<!-- coverage: "how bit rates are defined" -> Speed of transmission (h3), units table, factors list, ms callout, download worked example -->
+<!-- coverage: "bandwidths of different transmission media and internet access technologies: ethernet, fibre optic, wireless, mobile communications" -> Bandwidths of transmission media and access technologies (h3) table; Cabled Ethernet compared with Wi-Fi (h4) -->
+<!-- coverage: "data streaming: real time and on demand media streams" -> Data streaming (h3) comparison table -->
+<!-- coverage: "impact of bit rate and bandwidth on streaming audio and video" -> The impact of bit rate and bandwidth on streaming (h4), bit rate table, codec, two worked examples, ms callout -->
+<!-- coverage: "properties, features and characteristics: fibre optic" -> Fibre optic (h4), diagram, ms callout -->
+<!-- coverage: "copper cables (coaxial and twisted pair)" -> Copper cables: twisted pair (h4); Copper cables: coaxial (h4); diagram -->
+<!-- coverage: "lasers" -> Lasers (h4) -->
+<!-- coverage: "typical applications of each method" -> Typical applications (h3) table -->
+<!-- coverage: "effect of the medium on available bandwidth for data transmission" -> For data transmission (h4) -->
+<!-- coverage: "for audio and video streaming services" -> For audio and video streaming services (h4) -->
+<!-- coverage: "for ultra-high definition television systems" -> For ultra-high definition television systems (h4), ms callout -->
+<!-- coverage: "advantages and disadvantages of each method" -> Advantages and disadvantages of each method (h3) table, ms callout; Ethernet vs Wi-Fi table -->
+<!-- coverage: (digest) ADSL, SDSL, ISDN -> access technologies table and ms callout -->

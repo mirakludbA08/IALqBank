@@ -1,0 +1,327 @@
+<h2 class="section-title" id="sp-14-8"><span class="spec-badge"><small>Spec</small>14.8</span>Mobile communication systems</h2>
+
+<div class="callout spec"><p>You must be able to: describe the structure of a cellular network (cells, base stations, switching centres and links to other networks); explain how 3G, 4G and 5G are used for mobile communications and how they differ; explain how satellite communication systems transfer data, including how the data is prepared, sent and received; and describe how satellites are used for GPS, global mapping, surveillance, telecommunications (television and radio broadcasting, telephones) and ultra-high definition television. Be ready to discuss the benefits and drawbacks of mobile networks and of satellite systems.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>cellular network</strong> divides an area into small <strong>cells</strong>, each served by a low-power <strong>base station</strong>. Adjacent cells use different frequencies; distant cells re-use the same ones.</li>
+<li>When a phone moves from one cell to the next, the call or data session is passed to the new base station. This is <strong>handover</strong> (handoff).</li>
+<li>3G uses circuit switching for voice and packet switching for data; 4G is all packet switched (IP) with OFDM and MIMO; 5G adds very high bandwidth, very low latency and room for about a million devices per km<sup>2</sup>.</li>
+<li>Satellite data is encoded, compressed, encrypted and modulated, sent up on an <strong>uplink</strong> frequency, re-transmitted by a <strong>transponder</strong> on a different <strong>downlink</strong> frequency, and received by a dish with an <strong>LNB</strong>.</li>
+<li>In GPS the <strong>receiver</strong>, not the satellite, works out the position. It times signals from at least 3 satellites (4 for height) and uses <strong>trilateration</strong>.</li>
+</ul>
+
+<h3 class="sub-title">Structure of a cellular network</h3>
+<p class="explanation">A mobile phone is a two-way radio. It cannot send a signal far, because it has a small battery and a small aerial. So the network brings a receiver close to every phone. The area is divided into many small <strong>cells</strong>, drawn as hexagons because hexagons fit together with no gaps. In reality the cells overlap slightly so that there are no dead spots.</p>
+<p class="explanation">Each cell has a <strong>base station</strong> (a cell tower or mast with antennas and a radio transceiver). It sends and receives radio frequency (RF) signals to and from the phones in its cell. Base stations are low power and short range. That is deliberate: a signal that does not travel far will not interfere with cells further away that use the same frequency.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 360" role="img" aria-label="Seven hexagonal cells, each with a base station. The centre cell uses frequency f1 and the six around it alternate f2 and f3. Base stations are linked to a mobile switching centre, which connects to the public telephone network and the internet.">
+<defs><marker id="arr-14-8-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polygon class="dg-fill" points="120,200 145,156.7 195,156.7 220,200 195,243.3 145,243.3"/>
+<polygon class="dg-box" points="120,113.4 145,70.1 195,70.1 220,113.4 195,156.7 145,156.7"/>
+<polygon class="dg-box" points="195,156.7 220,113.4 270,113.4 295,156.7 270,200 220,200"/>
+<polygon class="dg-box" points="195,243.3 220,200 270,200 295,243.3 270,286.6 220,286.6"/>
+<polygon class="dg-box" points="120,286.6 145,243.3 195,243.3 220,286.6 195,329.9 145,329.9"/>
+<polygon class="dg-box" points="45,243.3 70,200 120,200 145,243.3 120,286.6 70,286.6"/>
+<polygon class="dg-box" points="45,156.7 70,113.4 120,113.4 145,156.7 120,200 70,200"/>
+<text class="dg-text dg-bold" x="170" y="195" text-anchor="middle">f1</text>
+<text class="dg-text" x="170" y="108" text-anchor="middle">f2</text>
+<text class="dg-text" x="245" y="152" text-anchor="middle">f3</text>
+<text class="dg-text" x="245" y="238" text-anchor="middle">f2</text>
+<text class="dg-text" x="170" y="282" text-anchor="middle">f3</text>
+<text class="dg-text" x="95" y="238" text-anchor="middle">f2</text>
+<text class="dg-text" x="95" y="152" text-anchor="middle">f3</text>
+<circle class="dg-accent" cx="170" cy="212" r="5"/>
+<circle class="dg-accent" cx="170" cy="125" r="5"/>
+<circle class="dg-accent" cx="245" cy="168" r="5"/>
+<circle class="dg-accent" cx="245" cy="255" r="5"/>
+<circle class="dg-accent" cx="170" cy="299" r="5"/>
+<circle class="dg-accent" cx="95" cy="255" r="5"/>
+<circle class="dg-accent" cx="95" cy="168" r="5"/>
+<line class="dg-dash" x1="250" y1="168" x2="398" y2="195"/>
+<line class="dg-dash" x1="250" y1="255" x2="398" y2="210"/>
+<rect class="dg-fill" x="400" y="175" width="170" height="50"/>
+<text class="dg-text dg-bold" x="485" y="198" text-anchor="middle">Switching centre</text>
+<text class="dg-small" x="485" y="216" text-anchor="middle">core network</text>
+<rect class="dg-box" x="600" y="90" width="110" height="50"/>
+<text class="dg-text dg-bold" x="655" y="113" text-anchor="middle">PSTN</text>
+<text class="dg-small" x="655" y="130" text-anchor="middle">landline calls</text>
+<rect class="dg-box" x="600" y="260" width="110" height="50"/>
+<text class="dg-text dg-bold" x="655" y="283" text-anchor="middle">Internet</text>
+<text class="dg-small" x="655" y="300" text-anchor="middle">data</text>
+<line class="dg-line" x1="540" y1="175" x2="598" y2="130" marker-end="url(#arr-14-8-a)"/>
+<line class="dg-line" x1="540" y1="225" x2="598" y2="270" marker-end="url(#arr-14-8-a)"/>
+<text class="dg-small" x="330" y="160" text-anchor="middle">cable or microwave links</text>
+<text class="dg-small" x="170" y="352" text-anchor="middle">dot = base station (mast)</text>
+</svg>
+<figcaption>A cluster of seven cells. No two touching cells share a frequency, so the same three frequency sets can be re-used again and again across the country. Base stations connect to a switching centre, which connects to the telephone network and the internet.</figcaption></figure>
+
+<h4>The parts of a cellular network</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Mobile phone (handset)</td><td>A two-way radio. It sends and receives RF signals to and from the nearest base station.</td></tr>
+<tr><td>Cell</td><td>The small area served by one base station. Cells are small in cities (many users) and larger in the countryside.</td></tr>
+<tr><td>Base station (cell tower)</td><td>Antennas and a transceiver on a tower or building. Low power, short range. Links the phones in its cell to the rest of the network.</td></tr>
+<tr><td>Mobile switching centre (MSC) and core network</td><td>Base stations are connected to it by cable, fibre or microwave links. It routes calls and data, keeps track of which cell each phone is in, and controls handover between cells.</td></tr>
+<tr><td>Circuit-switched core</td><td>In older networks (2G and 3G), voice calls and text messages pass through a circuit-switched part of the core.</td></tr>
+<tr><td>Packet-switched core</td><td>Data (web, email, video) passes through a packet-switched part of the core. From 4G, voice is also sent as packets.</td></tr>
+<tr><td>Link to the PSTN and the internet</td><td>The core connects to the <strong>public switched telephone network</strong> (PSTN), so mobiles can call landlines, and to the internet for data.</td></tr>
+</tbody></table></div>
+
+<h4>How a call or data session travels</h4>
+<ol>
+<li>The phone sends an RF signal to the base station of the cell it is in.</li>
+<li>The base station passes it over a cable or microwave link to the switching centre.</li>
+<li>The switching centre finds where the other phone is (which cell) or routes the data to the internet or the PSTN.</li>
+<li>The signal is sent to the base station of the receiving phone's cell, which transmits it by radio to that phone.</li>
+<li>If a phone moves into another cell during the call, the switching centre hands the call over to the new base station without cutting it off (<strong>handover</strong>).</li>
+</ol>
+
+<h4>How many phones share the network without interference</h4>
+<ul>
+<li><strong>Frequency re-use</strong>: adjacent cells use different frequencies; cells far enough apart can re-use the same frequencies, because the low-power signals do not reach that far.</li>
+<li>Different frequencies (or time slots) are used for sending and receiving.</li>
+<li><strong>Multiplexing</strong> (multiple access): many phones in one cell share the channel by dividing it by frequency (FDMA), by time slot (TDMA), by code (CDMA, a <strong>spread spectrum</strong> method), or by many narrow sub-carriers (OFDMA in 4G and 5G).</li>
+<li><strong>MIMO</strong> (multiple input, multiple output): several antennas on the base station and the phone send and receive several streams at once.</li>
+<li><strong>Directional antennas</strong> split a cell into sectors, so each sector is served separately.</li>
+</ul>
+<div class="callout ms"><p>"Describe the structure of a cellular network" (3 to 4 marks) credits: small areas (cells), each with a base station or tower with antennas; low power, short range radio; adjacent cells use different frequencies; many base stations linked to a core switching network (circuit switched for voice and text, packet switched for data) and to the PSTN; handover (handoff) as the phone moves. "Explain how many phones can connect without interference" credits: multiplexing, spread spectrum, MIMO, directional antennas, different frequencies in adjacent cells, frequency re-use by distant cells.</p></div>
+
+<h3 class="sub-title">3G, 4G and 5G</h3>
+<p class="explanation">Each "generation" (G) is a new set of standards for mobile networks. Later generations give more bandwidth (faster data), lower <strong>latency</strong> (the delay before data starts to arrive) and room for more devices. Speeds below are typical peak figures; real speeds are lower and depend on signal and traffic.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>3G</th><th>4G (LTE)</th><th>5G</th></tr></thead>
+<tbody>
+<tr><td>Typical peak speed</td><td>A few Mbps (up to about 40 Mbps with upgrades)</td><td>About 100 Mbps moving, up to 1 Gbps stationary</td><td>Up to about 10 to 20 Gbps</td></tr>
+<tr><td>Latency</td><td>About 100 ms or more</td><td>About 30 to 50 ms</td><td>As low as about 1 ms</td></tr>
+<tr><td>Switching</td><td>Circuit switching for voice, packet switching for data</td><td>Packet switching only: everything, voice included, is sent as IP packets</td><td>Packet switching (IP)</td></tr>
+<tr><td>Key methods</td><td>Spread spectrum (CDMA)</td><td>OFDM (many sub-carriers), MIMO antennas, multiplexed IP packets, smoother handovers</td><td>Higher frequencies, massive MIMO, beam-forming, many small cells</td></tr>
+<tr><td>Main uses</td><td>Calls, texts, web browsing, email, video calls</td><td>Smooth HD video streaming, fast downloads, online gaming, video calls</td><td>UHD video on demand, huge numbers of IoT devices and sensors, machine-to-machine control, connected vehicles, replacing home broadband</td></tr>
+</tbody></table></div>
+
+<h4>How 4G gives a better service than 3G</h4>
+<ul>
+<li>Higher bandwidth, so files and videos download faster and streams buffer less.</li>
+<li>OFDM splits the channel into many narrow sub-carriers, which carry more data and resist interference.</li>
+<li>MIMO antennas send several data streams at once.</li>
+<li>It is all IP, packet switched, so voice and data share the same efficient network.</li>
+<li>Handovers between cells are smoother, so streams are not interrupted.</li>
+<li>If there is no 4G signal the phone falls back to 3G.</li>
+</ul>
+
+<h4>Comparing 3G and 4G</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Similarities</th><th>Differences</th></tr></thead>
+<tbody>
+<tr><td>Both are cellular mobile networks using base stations and handover.</td><td>4G is much faster and has lower latency, so streaming is smoother.</td></tr>
+<tr><td>Both allow web browsing, email, video calls and streaming.</td><td>3G uses circuit switching for voice; 4G is packet switched only.</td></tr>
+<tr><td>Both give mobile internet access almost anywhere there is coverage.</td><td>On 3G the phone battery usually lasts longer and data has often been cheaper; 4G needs a newer phone.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Compare and contrast" needs at least one similarity and at least one difference for full marks. A list of 4G features only scores as differences.</p></div>
+
+<h4>5G</h4>
+<p class="explanation">5G uses higher radio frequencies, which carry far more data but do not travel as far and are blocked more easily by walls. So 5G needs many more, smaller cells. <strong>Beam-forming</strong> aims the signal at each device instead of spreading it in all directions.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Improvements of 5G</th><th>Drawbacks of introducing 5G</th></tr></thead>
+<tbody>
+<tr><td>Huge capacity: about a million devices per km<sup>2</sup>, so it suits the Internet of Things and smart cities.</td><td>Shorter range, so many more masts are needed; the infrastructure is costly.</td></tr>
+<tr><td>Very low latency, so machines can control machines in real time (self-driving cars, remote surgery, factory robots, gaming).</td><td>Frequencies are crowded and there can be interference.</td></tr>
+<tr><td>Higher bandwidth, even in crowded places such as stadiums; UHD video on demand.</td><td>Users need new 5G devices; staff need training.</td></tr>
+<tr><td>Seamless handover and fewer dropped connections.</td><td>More connected devices means more targets for cyber-attacks.</td></tr>
+<tr><td>Can replace landlines and fixed broadband in homes; supports remote sensors.</td><td>Coverage at first only in cities, which can widen the digital divide.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Benefits and drawbacks of mobile networks</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Can be used almost anywhere there is coverage, which is far wider than Wi-Fi hotspots.</td><td>Gaps in coverage in remote areas, tunnels and some buildings; the signal may be poor.</td></tr>
+<tr><td>Mobility: users can call and use the internet while travelling and work on the move.</td><td>Data plans can be expensive, especially when roaming abroad.</td></tr>
+<tr><td>The phone's location can be found, which helps navigation and emergency services.</td><td>Phones are easily lost or stolen, with the data on them.</td></tr>
+<tr><td>Mobile data is generally more secure than open public Wi-Fi, because it is encrypted between phone and base station.</td><td>Data security risks remain (for example syncing to the cloud, apps leaking data).</td></tr>
+<tr><td>Internet access for people who have no fixed line.</td><td>Heavy use drains the battery; time can be wasted; not everyone can afford a smartphone (digital divide).</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For an 8-mark "discuss", the maximum for one side is 6, and the top level needs justified points on both sides, ideally compared with other networks (for example "the coverage is far wider than Wi-Fi hotspots, so a salesperson can reply to email on a train"), and a conclusion.</p></div>
+
+<h3 class="sub-title">How satellite communication systems transfer data</h3>
+<p class="explanation">A <strong>communications satellite</strong> is a relay in space. It receives a signal from Earth, amplifies it and sends it back down to a wide area. Satellites are placed in different orbits:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Orbit</th><th>Height</th><th>Features</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>Geostationary (GEO)</td><td>About 35,800 km above the equator</td><td>Orbits once a day, so it stays over the same point. A dish can be fixed, pointing at it. Three cover most of the Earth. Long distance gives a delay of about a quarter of a second each way.</td><td>TV broadcasting, some satellite internet, weather images</td></tr>
+<tr><td>Medium Earth orbit (MEO)</td><td>About 2,000 to 35,000 km</td><td>Moves across the sky; a group (constellation) is needed for full coverage.</td><td>GPS (about 20,200 km)</td></tr>
+<tr><td>Low Earth orbit (LEO)</td><td>About 500 to 2,000 km</td><td>Moves very fast (round the Earth in about 90 minutes), so hundreds or thousands are needed in a constellation. Short distance gives low latency.</td><td>Modern satellite internet, satellite phones, imaging and surveillance</td></tr>
+</tbody></table></div>
+
+<h4>How data is prepared, sent and received</h4>
+<figure class="diagram">
+<svg viewBox="0 0 720 380" role="img" aria-label="An uplink station sends a signal to a satellite transponder, which sends it down on a different frequency to a dish with an LNB, which passes it to a receiver or set-top box">
+<defs><marker id="arr-14-8-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-fill" x="280" y="20" width="160" height="55"/>
+<text class="dg-text dg-bold" x="360" y="44" text-anchor="middle">Satellite</text>
+<text class="dg-small" x="360" y="63" text-anchor="middle">transponder</text>
+<rect class="dg-box" x="40" y="230" width="170" height="50"/>
+<text class="dg-text dg-bold" x="125" y="260" text-anchor="middle">Ground station</text>
+<rect class="dg-box" x="500" y="230" width="180" height="50"/>
+<text class="dg-text dg-bold" x="590" y="260" text-anchor="middle">Dish and LNB</text>
+<rect class="dg-box" x="500" y="320" width="180" height="45"/>
+<text class="dg-text dg-bold" x="590" y="348" text-anchor="middle">Receiver box</text>
+<line class="dg-line" x1="125" y1="228" x2="295" y2="78" marker-end="url(#arr-14-8-b)"/>
+<line class="dg-line" x1="425" y1="78" x2="585" y2="228" marker-end="url(#arr-14-8-b)"/>
+<line class="dg-line" x1="590" y1="280" x2="590" y2="318" marker-end="url(#arr-14-8-b)"/>
+<text class="dg-small" x="150" y="140" text-anchor="middle">uplink, about 14 GHz</text>
+<text class="dg-small" x="580" y="140" text-anchor="middle">downlink, about 11 GHz</text>
+<text class="dg-small" x="360" y="96" text-anchor="middle">receive, amplify,</text>
+<text class="dg-small" x="360" y="112" text-anchor="middle">change frequency</text>
+<text class="dg-small" x="125" y="300" text-anchor="middle">encode, compress, encrypt,</text>
+<text class="dg-small" x="125" y="316" text-anchor="middle">add error checks, modulate</text>
+<text class="dg-small" x="390" y="347" text-anchor="middle">demodulate, decrypt, decode</text>
+</svg>
+<figcaption>The path of satellite data. The uplink and downlink use different frequencies so the strong outgoing signal does not drown the weak incoming one.</figcaption></figure>
+<ol>
+<li><strong>Prepare</strong>: the data (TV pictures, phone calls, internet packets) is digitised and compressed (for TV, by MPEG or HEVC encoding). It may be encrypted so that only paying customers can use it. Error-correction data is added. Several channels are multiplexed into one stream.</li>
+<li><strong>Modulate and send</strong>: the stream is modulated onto a high-frequency carrier wave. A large dish at the <strong>ground station</strong> (uplink station) points at the satellite and transmits it on the <strong>uplink</strong> frequency. Signals may be <strong>polarised</strong> (horizontal or vertical) so two signals can share a frequency.</li>
+<li><strong>Relay</strong>: a <strong>transponder</strong> on the satellite receives the weak signal, amplifies it, changes it to the lower <strong>downlink</strong> frequency and transmits it back to Earth, either over a wide area or in narrow <strong>spot beams</strong> aimed at one region.</li>
+<li><strong>Receive</strong>: the user's dish needs a clear line of sight to the satellite. The curved dish focuses the signal on the <strong>LNB</strong> (low-noise block downconverter), which amplifies it and converts it to a lower frequency that can travel along a cable.</li>
+<li><strong>Decode</strong>: the receiver (set-top box, satellite modem or phone) demodulates the signal, checks and corrects errors, decrypts it (for example with a subscription card) and decodes it into pictures, sound or data.</li>
+</ol>
+
+<h4>Satellite internet access</h4>
+<p class="explanation">For internet access the data must go both ways. The user's dish and satellite modem send requests up to the satellite, which relays them down to a <strong>gateway</strong> ground station connected to the internet. The reply comes back the same way: gateway, satellite, user dish. The modem converts between the satellite signal and normal IP packets for the user's router. Geostationary systems use one satellite with spot beams; low Earth orbit systems use a constellation and pass the connection from satellite to satellite as they move overhead.</p>
+<div class="derive" data-title="Why geostationary internet feels slow">
+<div class="step"><p>A geostationary satellite is about 36,000 km up. Radio travels at about 300,000 km/s. How long does a request take to reach the gateway, and how long before the reply arrives?</p></div>
+<div class="step"><p>User to satellite to gateway: 36,000 + 36,000 = 72,000 km. Time = 72,000 / 300,000 = 0.24 s.</p></div>
+<div class="step"><p>The reply makes the same trip back: another 0.24 s. Round trip is about 0.5 s before any processing.</p><p class="why">This is the "signal delay" (latency) the mark schemes list as a drawback. It does not matter for TV, but it hurts video calls and online games. A LEO satellite at 550 km gives a round trip of only a few milliseconds of travel time.</p></div>
+</div>
+
+<h4>Benefits and drawbacks of satellite data transfer</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Covers huge areas, including oceans, deserts, mountains and remote islands where cables cannot be laid.</td><td>Very expensive to build and launch; satellites have a limited lifespan (fuel runs out).</td></tr>
+<tr><td>No ground infrastructure (cables, masts) needed between sender and receiver, so quicker to set up in remote areas and after disasters.</td><td>Hard or impossible to repair once in orbit.</td></tr>
+<tr><td>Cost does not rise with distance: sending 100 km or 5,000 km costs the same.</td><td>Signal delay (latency), especially with geostationary satellites.</td></tr>
+<tr><td>Works for moving users: ships, aircraft, vehicles.</td><td>Heavy rain, snow and storms weaken the signal (rain fade).</td></tr>
+<tr><td>A geostationary dish can be fixed, pointing at one spot; one satellite reaches a whole country.</td><td>Needs a clear line of sight; buildings, trees and reflections cause problems.</td></tr>
+<tr><td>High bandwidth: many channels at once.</td><td>LEO satellites move fast, so many are needed and the receiver must hand over between them; space debris and interference in space.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Global positioning systems (GPS)</h3>
+<p class="explanation"><strong>GPS</strong> is a satellite navigation system owned by the USA. At least 24 satellites (about 31 are in use) orbit at about 20,200 km in six orbital planes, so at least four are above the horizon from any point on Earth. Other countries run similar systems (Galileo, GLONASS, BeiDou), and many receivers use several of them.</p>
+<p class="explanation">The satellites only transmit. They do not know where the receiver is and they do not calculate anything for it. Each satellite continuously broadcasts:</p>
+<ul>
+<li>its identity and health;</li>
+<li>the exact time the signal was sent, from an on-board <strong>atomic clock</strong>;</li>
+<li>its exact position in orbit (the <strong>ephemeris</strong>);</li>
+<li>the <strong>almanac</strong>: the rough positions of all the satellites, so the receiver knows which ones to look for.</li>
+</ul>
+
+<h4>How the receiver works out its position</h4>
+<ol>
+<li>The receiver picks up signals from satellites in its line of sight.</li>
+<li>It compares the code in each signal with a copy it generates itself, to find the time the signal took to arrive (time received minus time sent).</li>
+<li>Distance to the satellite = travel time &times; speed of light (about 300,000 km/s).</li>
+<li>Knowing the distance to one satellite places the receiver somewhere on a sphere around it. With three satellites the spheres meet at one point on the Earth's surface: this is <strong>trilateration</strong>.</li>
+<li>A fourth satellite corrects the error in the receiver's cheap clock and gives the height (altitude), which an aircraft needs. More satellites give better accuracy.</li>
+<li>The position (latitude, longitude, altitude) is shown on a stored map; repeated fixes give speed and direction.</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 720 420" role="img" aria-label="Three circles, each the distance from one satellite, crossing at a single point which is the receiver's position">
+<circle class="dg-line" cx="250" cy="140" r="114" fill="none"/>
+<circle class="dg-line" cx="440" cy="150" r="117" fill="none"/>
+<circle class="dg-dash" cx="300" cy="300" r="98.5" fill="none"/>
+<circle class="dg-fill" cx="250" cy="140" r="6"/>
+<circle class="dg-fill" cx="440" cy="150" r="6"/>
+<circle class="dg-fill" cx="300" cy="300" r="6"/>
+<text class="dg-small" x="250" y="128" text-anchor="middle">Satellite 1</text>
+<text class="dg-small" x="440" y="138" text-anchor="middle">Satellite 2</text>
+<text class="dg-small" x="300" y="322" text-anchor="middle">Satellite 3</text>
+<circle class="dg-accent" cx="340" cy="210" r="7"/>
+<text class="dg-text dg-bold" x="575" y="300" text-anchor="middle">Receiver is where</text>
+<text class="dg-text dg-bold" x="575" y="320" text-anchor="middle">all three meet</text>
+<line class="dg-line" x1="515" y1="290" x2="348" y2="214"/>
+</svg>
+<figcaption>Trilateration (shown flat). Each circle is the set of points at the measured distance from one satellite. Two circles cross at two points; the third circle picks out one. In 3D the circles are spheres and a fourth satellite fixes the clock error and height.</figcaption></figure>
+<div class="derive" data-title="Distance to a GPS satellite">
+<div class="step"><p>A signal is sent at 12:00:00.000 and received 0.068 s later. How far away is the satellite?</p></div>
+<div class="step"><p>Distance = time &times; speed = 0.068 &times; 300,000 km/s.</p></div>
+<div class="step"><p>Distance = 20,400 km.</p><p class="why">An error of one millionth of a second in the timing gives an error of 300 m. That is why the satellites carry atomic clocks and why a fourth satellite is used to correct the receiver's clock.</p></div>
+</div>
+<div class="callout warn"><p>A common wrong answer is "the satellite tracks the car and sends it its position". The receiver calculates its own position from the timed signals. GPS satellites do not receive anything from the user, so GPS alone cannot track a person; a tracker must send its position over a mobile network.</p></div>
+
+<h4>Why the position may not be accurate</h4>
+<ul>
+<li>Signals are blocked by tall buildings, tunnels, dense trees or being indoors.</li>
+<li>Too few satellites in view, or they are bunched together in the sky (poor geometry).</li>
+<li>Signals reflect off buildings before arriving (<strong>multipath</strong>), so they take longer.</li>
+<li>The atmosphere (ionosphere, heavy cloud, storms) slows the signal.</li>
+<li>Errors in the receiver's clock or in the satellite's reported orbit; interference or deliberate jamming.</li>
+<li>Low battery in the device, or an out-of-date map.</li>
+</ul>
+
+<h4>Uses of GPS</h4>
+<p class="explanation">Satnav in vehicles; tracking delivery vehicles, goods and stolen cars (with a mobile link); military navigation and guided weapons; aircraft and ship navigation; synchronising the clocks of mobile phone networks; surveying and cartography; geotagging photographs; tour guide apps; location-based games and geocaching; fitness trackers; farming (self-steering tractors); geology (measuring the movement of plates); astronomy.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits of GPS (for a delivery driver)</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Accurate position and turn-by-turn directions, so less time is lost.</td><td>Drivers lose local knowledge and may follow a route blindly (narrow roads, closed roads).</td></tr>
+<tr><td>Plans the best route, and can avoid traffic jams if live traffic is added.</td><td>Looking at the screen or entering a destination is a distraction.</td></tr>
+<tr><td>No need to buy or read paper maps; cheap or free in a phone.</td><td>Maps must be updated; the signal can be lost in tunnels and cities.</td></tr>
+<tr><td>The company can track deliveries and tell customers when to expect them.</td><td>Batteries run down; reliance on a system run by one country's military.</td></tr>
+<tr><td>Global coverage, over land and sea, with no political boundaries and no charge.</td><td>Privacy: drivers may be tracked by the employer all day.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Global mapping systems</h3>
+<p class="explanation">A <strong>global mapping system</strong> builds and shows maps of the whole world. Earth observation (imaging) satellites photograph the surface in high detail and in different wavelengths (visible, infrared, radar). The images are joined together and combined with GPS positions, surveyed road data and other layers of information in a <strong>geographic information system</strong> (GIS). The result is a digital map that can be zoomed, searched and kept up to date.</p>
+<ul>
+<li>Uses: online maps with satellite views, route planning, finding businesses, planning new roads and buildings, monitoring deforestation, floods, crops and ice, and helping rescue teams after disasters.</li>
+<li>GPS places the user on the map, so the two systems work together in a satnav or a phone map app.</li>
+<li>Drawbacks: images can be out of date; cloud hides the ground in visible images; detailed images raise privacy and security concerns.</li>
+</ul>
+
+<h3 class="sub-title">Surveillance and telecommunications</h3>
+<h4>Surveillance</h4>
+<p class="explanation">Imaging satellites, usually in low Earth orbit, watch the Earth. Governments use them for military reconnaissance, border monitoring and to verify treaties. They also monitor weather (weather satellites show storms and hurricanes forming), pollution, wildfires, illegal fishing and the spread of floods. Radar satellites can see through cloud and at night. The images are sent down to ground stations when the satellite passes over them. Drawbacks: high cost and concerns about privacy and spying.</p>
+
+<h4>Television and radio broadcasting</h4>
+<p class="explanation">A broadcaster sends its channels from an uplink station to a geostationary satellite. The satellite transmits them back down over a whole country or continent, and every home with a dish pointing at that satellite can receive them. This is <strong>direct broadcast</strong> (or direct-to-home) satellite TV. Satellites also feed signals to cable networks and to land-based transmitters, and carry digital radio and live news links from outside broadcast vans.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits of satellite TV and radio</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Wide coverage from one satellite, cheaper than building land transmitters over long distances.</td><td>Each home needs a dish, an LNB and a receiver, and a clear line of sight to the satellite.</td></tr>
+<tr><td>Reaches difficult terrain (mountains, islands) and remote homes.</td><td>High set-up cost for the broadcaster (building and launching the satellite).</td></tr>
+<tr><td>High bandwidth, so hundreds of channels, including HD and UHD.</td><td>Heavy rain or snow can interrupt the picture.</td></tr>
+<tr><td>Encryption allows subscription (pay) channels.</td><td>The satellite has a limited lifespan and cannot easily be repaired; signal delay on live links.</td></tr>
+</tbody></table></div>
+
+<h4>Telephones</h4>
+<p class="explanation">Satellite phones talk directly to satellites (often a LEO constellation), so they work at sea, in deserts, on mountains and in disaster zones where there are no masts. They need a clear view of the sky, the handsets and calls are expensive, and there can be a delay. Satellites also carry long-distance and international telephone traffic between countries, and calls and internet access on ships and aircraft.</p>
+
+<h3 class="sub-title">Ultra-high definition television systems</h3>
+<p class="explanation"><strong>Ultra-high definition</strong> (UHD) television has far more pixels than HD: 4K UHD is 3840 &times; 2160 pixels (four times full HD) and 8K is 7680 &times; 4320. UHD broadcasts may also use a wider range of brightness and colour (HDR) and higher frame rates. This makes the data much larger, so:</p>
+<ul>
+<li>it is compressed with more efficient codecs (such as HEVC, also called H.265) before transmission;</li>
+<li>it needs much more bandwidth per channel, so satellites use high-capacity transponders and modern transmission standards that pack more bits into each signal;</li>
+<li>the viewer needs a UHD television and a UHD-capable receiver box and decoder, and the dish and LNB must receive the right signals;</li>
+<li>by internet or 5G, UHD streaming needs a fast, steady connection (roughly 25 Mbps for 4K).</li>
+</ul>
+<p class="explanation">Satellite suits UHD because one transmission reaches millions of homes at once, however many are watching, while streaming must send a separate copy to every viewer.</p>
+
+<div class="callout tip"><p>For satellite "evaluate" questions, organise your answer under coverage, cost, speed and delay, reliability (weather, line of sight), and maintenance. Give at least two points on each side, explain each in the context, and finish with a reasoned conclusion, for example "satellite is the best choice for remote areas where cables are too expensive, despite the delay".</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Why do adjacent cells in a cellular network use different frequencies?</p><div class="mcq-options"><button data-why="Range depends on power, not on using different frequencies.">So that each base station can reach further</button><button data-correct>So that signals in neighbouring cells do not interfere with each other</button><button data-why="Phones in every cell can call phones in any other cell.">So that phones in one cell cannot call the next cell</button><button data-why="Frequencies are re-used, not saved for 5G.">To keep some frequencies free for 5G</button></div><p class="mcq-why">Low-power base stations and different frequencies in touching cells stop interference; distant cells can re-use the same frequencies.</p></div>
+<div class="mcq"><p class="mcq-q">Which feature belongs to 4G but not to 3G?</p><div class="mcq-options"><button data-why="Both 3G and 4G use cells and base stations.">Cells and base stations</button><button data-why="Handover happens in every cellular generation.">Handover between cells</button><button data-why="Both allow video calls.">Video calls</button><button data-correct>Everything, including voice, sent as IP packets</button></div><p class="mcq-why">3G still used circuit switching for voice; 4G is packet switched only, using OFDM and MIMO.</p></div>
+<div class="mcq"><p class="mcq-q">In GPS, what calculates the position of a car?</p><div class="mcq-options"><button data-correct>The receiver in the car, using the timing of signals from several satellites</button><button data-why="Satellites only transmit; they receive nothing from the car.">The nearest GPS satellite</button><button data-why="Ground stations only control and correct the satellites.">A ground station that tracks the car</button><button data-why="GPS works with no mobile signal at all.">The mobile phone base station</button></div><p class="mcq-why">Distance = travel time &times; speed of light for each satellite, then trilateration, all done in the receiver.</p></div>
+<div class="mcq"><p class="mcq-q">What does the LNB on a satellite dish do?</p><div class="mcq-options"><button data-why="Decryption is done by the receiver box.">Decrypts the subscription channels</button><button data-why="The dish shape does the focusing; the LNB receives the focused signal.">Points the dish at the satellite</button><button data-correct>Amplifies the weak signal and converts it to a lower frequency for the cable</button><button data-why="A home dish for TV only receives.">Sends the uplink to the satellite</button></div><p class="mcq-why">LNB stands for low-noise block downconverter.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a drawback of geostationary satellites for internet access?</p><div class="mcq-options"><button data-why="Being fixed in the sky is a benefit: the dish does not move.">They stay over the same point</button><button data-correct>The long distance causes a delay of about half a second for a round trip</button><button data-why="Three can cover most of the Earth.">They cover only a small area</button><button data-why="That is a drawback of LEO satellites.">They move across the sky in about 90 minutes</button></div><p class="mcq-why">At about 36,000 km up, each hop takes about 0.12 s, so request and reply take about 0.5 s.</p></div>
+
+<!-- coverage: "cellular networks: structure of a cellular network" -> Structure of a cellular network (h3): diagram, parts table, how a call travels, interference list, ms callout -->
+<!-- coverage: "use of 3G, 4G and 5G systems for mobile communications" -> 3G, 4G and 5G (h3): comparison table, 4G over 3G, compare 3G/4G, 5G improvements and drawbacks; Benefits and drawbacks of mobile networks (h3) -->
+<!-- coverage: "how satellite communication systems are used for transferring data" -> How satellite communication systems transfer data (h3): orbits table, satellite internet, benefits and drawbacks -->
+<!-- coverage: "how communications data is prepared, sent and received by satellite communication systems" -> How data is prepared, sent and received (h4): diagram and numbered steps; latency worked example -->
+<!-- coverage: "global positioning systems (GPS)" -> Global positioning systems (GPS) (h3): how it works, trilateration diagram, distance worked example, accuracy, uses, benefits and drawbacks -->
+<!-- coverage: "global mapping systems" -> Global mapping systems (h3) -->
+<!-- coverage: "surveillance" -> Surveillance (h4) -->
+<!-- coverage: "telecommunications (television and radio broadcasting, telephones)" -> Television and radio broadcasting (h4) with table; Telephones (h4) -->
+<!-- coverage: "ultra-high definition television systems" -> Ultra-high definition television systems (h3) -->

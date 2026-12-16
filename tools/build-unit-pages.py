@@ -694,6 +694,35 @@ def subject_page(s, v):
 
 # ---------------------------------------------------------------- home page list
 
+# IT and Computer Science have no unit pages: on the home page each of their units opens its
+# questions in the bank, and the subject's name its notes.
+HOME_EXTRA = [
+    ('it', 'IT', 'notes/it/', [
+        ('9626/1', '1', 'Paper 1: Theory, topics 1 to 7'),
+        ('9626/2', '2', 'Paper 2: Practical, topics 8 to 11'),
+        ('9626/3', '3', 'Paper 3: Advanced Theory, topics 12 to 16'),
+        ('9626/4', '4', 'Paper 4: Advanced Practical, topics 17 to 21')]),
+    ('cs', 'Computer Science', 'notes/cs/', [
+        ('9618/1', '1', 'Paper 1: Theory Fundamentals'),
+        ('9618/2', '2', 'Paper 2: Fundamental Problem-solving and Programming Skills'),
+        ('9618/3', '3', 'Paper 3: Advanced Theory'),
+        ('9618/4', '4', 'Paper 4: Practical')]),
+]
+
+
+def home_extra():
+    out = []
+    for key, label, notes, units in HOME_EXTRA:
+        out.append('                <div class="lu-col" data-subject="%s">' % key)
+        out.append('                    <h3><a href="%s">%s</a></h3>' % (notes, e(label)))
+        out.append('                    <ul>')
+        for code, n, title in units:
+            out.append('                        <li><a href="questions?s=%s&amp;unit=%s"><span class="up-code">%s</span> <span class="lu-name">%s</span></a></li>' % (key, n, e(code), e(title)))
+        out.append('                    </ul>')
+        out.append('                </div>')
+    return out
+
+
 def home_units(subjects):
     out = ['        <!-- units:start (written by tools/build-unit-pages.py) -->',
            '        <section class="landing-units ctl-in" aria-labelledby="units-title">',
@@ -707,6 +736,7 @@ def home_units(subjects):
             out.append('                        <li><a href="%s/%s"><span class="up-code">%s</span> <span class="lu-name">%s</span></a></li>' % (s.key, u.slug, e(u.code), e(u.title)))
         out.append('                    </ul>')
         out.append('                </div>')
+    out += home_extra()
     out += ['            </div>', '        </section>', '        <!-- units:end -->']
     return out
 

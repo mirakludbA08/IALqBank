@@ -123,7 +123,7 @@ def main():
             continue
         pid = r["paper_id"]
         # WPH11A_Jan2026 is Unit WPH11; a Cambridge paper, CS9618_12_Jun2023, is component CS9618_12
-        m = re.match(r"(W[A-Z]{2}\d{2})A?_([A-Za-z]+)(\d{4})$", pid) or re.match(r"(CS\d{4}_\d{2})_([A-Za-z]+)(\d{4})$", pid)
+        m = re.match(r"(W[A-Z]{2}\d{2})A?_([A-Za-z]+)(\d{4})$", pid) or re.match(r"((?:CS|IT)\d{4}_\d{2})_([A-Za-z]+)(\d{4})$", pid)
         unit_code, month, year = (m.group(1), m.group(2), int(m.group(3))) if m else (pid, "", 0)
         img_name = safe_file(r["id"]) + ".webp"
         src = r.get("screenshot")
@@ -132,7 +132,9 @@ def main():
             im = Image.open(src).convert("RGB")
             if im.width > WIDTH:
                 im = im.resize((WIDTH, int(im.height * WIDTH / im.width)), Image.LANCZOS)
-            im.save(os.path.join(img_dir, img_name), "WEBP", quality=QUALITY, method=6)
+            # IALQ_EXPORT_QUALITY: a higher quality for pictures that tools/tidy-question-images.py
+            # is about to save again at its own (so they are not squeezed twice).
+            im.save(os.path.join(img_dir, img_name), "WEBP", quality=int(os.environ.get("IALQ_EXPORT_QUALITY") or QUALITY), method=6)
             ok = True
         else:
             no_img += 1

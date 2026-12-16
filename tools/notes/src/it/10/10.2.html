@@ -1,65 +1,196 @@
-<h2 class="section-title" id="sp-10-2"><span class="spec-badge"><small>Spec</small>10.2</span>Principles of accessibility</h2>
+<h2 class="section-title" id="sp-10-2"><span class="spec-badge"><small>Spec</small>10.2</span>Normalisation to third normal form (3NF)</h2>
 
-<div class="callout spec"><p>Know how to make a website usable by the widest possible audience, including people with visual, hearing, movement and thinking difficulties, by following the Web Content Accessibility Guidelines (WCAG).</p></div>
+<div class="callout spec"><p>You must be able to: describe the characteristics of data in unnormalised form (UNF), first normal form (1NF), second normal form (2NF) and third normal form (3NF); explain what normalisation is and give its advantages and disadvantages; and normalise a set of data to 1NF, then 2NF, then 3NF, both on paper and by building the tables of a relational database in the practical exam.</p></div>
 
 <ul class="key-concepts">
-<li><b>Accessibility</b> means everyone can use the site, whatever their ability, device or situation.</li>
-<li>The <b>WCAG</b> are guidelines from the W3C. They are built on four principles: <b>POUR</b>.</li>
-<li>POUR = Perceivable, Operable, Understandable, Robust.</li>
-<li>WCAG has three conformance levels: A (minimum), AA (the usual target) and AAA (highest).</li>
-<li>Many fixes are simple HTML: alt text, labels, headings, good contrast, keyboard access.</li>
+<li><strong>Normalisation</strong> is the process of organising data into related tables so that data is not stored more than once (no <strong>redundant</strong> data). It is done in stages: UNF, then 1NF, then 2NF, then 3NF.</li>
+<li><strong>1NF</strong>: atomic data, no repeating groups, and a primary key that makes every record unique.</li>
+<li><strong>2NF</strong>: in 1NF, and every non-key field depends on the whole primary key (no partial dependencies).</li>
+<li><strong>3NF</strong>: in 2NF, and no non-key field depends on another non-key field (no non-key dependencies).</li>
+<li>Advantages: no duplicated data, smaller files, fewer errors, a change is made once and applies everywhere. Disadvantages: more tables and relationships, harder queries and forms, more time and expertise to set up.</li>
 </ul>
 
-<h3 class="sub-title">Why accessibility matters</h3>
-<p class="explanation">A site is <b>accessible</b> when people with disabilities can perceive, understand, navigate and interact with it. Barriers include:</p>
+<h3 class="sub-title">What normalisation is</h3>
+<p class="explanation">A <strong>flat file</strong> keeps all the data in one table. When one customer orders many products, or one student goes on many trips, the same details (a name, an address, a price) are typed again on many rows. This repeated data is called <strong>redundant data</strong>.</p>
+<p class="explanation"><strong>Normalisation</strong> breaks the flat file into several smaller tables, each about one thing (one <strong>entity</strong>, such as Student or Trip), and links them with key fields. Each fact is then stored in one place only. It is an <strong>iterative</strong> process: you check the data against the rules of each normal form in turn and split tables until the rules are met.</p>
+<p class="explanation">Words you need:</p>
 <ul>
-<li>visual: blindness, low vision, colour blindness;</li>
-<li>hearing: deafness;</li>
-<li>movement: cannot use a mouse, tremor;</li>
-<li>thinking and learning: dyslexia, difficulty concentrating, memory problems.</li>
+<li><strong>Attribute</strong>: a field (a column), such as <code>Surname</code>.</li>
+<li><strong>Atomic data</strong>: each field holds one single value that cannot sensibly be split. "Ana Silva" is not atomic; <code>Forename</code> "Ana" and <code>Surname</code> "Silva" are.</li>
+<li><strong>Repeating group</strong>: a set of values that appears many times for one record, either as many values in one cell or as repeated columns (<code>Trip1</code>, <code>Trip2</code>, <code>Trip3</code>).</li>
+<li><strong>Primary key</strong>: the field (or fields) whose value is unique for every record. A key made of two or more fields is a <strong>compound</strong> or <strong>composite key</strong> (see 10.1).</li>
+<li><strong>Dependency</strong>: field B depends on field A if knowing A tells you B. Knowing a <code>TripID</code> tells you the trip's <code>Cost</code>.</li>
+<li><strong>Partial dependency</strong>: a non-key field depends on only part of a composite key.</li>
+<li><strong>Non-key dependency</strong> (also called a transitive dependency): a non-key field depends on another non-key field.</li>
 </ul>
-<p class="explanation">Accessible design also helps everyone else: someone on a phone in bright sunlight, someone with a broken arm, someone reading in a second language. It widens the audience, and in many countries the law expects it.</p>
+<div class="callout ms"><p>For "describe what is meant by normalisation" (4 marks) the credited points are: it organises data into tables; it splits data into related tables; it avoids data redundancy and data loss; it improves efficiency; it makes data atomic; it has three forms (1NF, 2NF, 3NF); it is an iterative, multi-stage process.</p></div>
 
-<h3 class="sub-title">The Web Content Accessibility Guidelines (WCAG)</h3>
-<p class="explanation">The <b>Web Content Accessibility Guidelines (WCAG)</b> are published by the World Wide Web Consortium (W3C). They give testable success criteria under four principles.</p>
-<div class="table-wrap"><table><thead><tr><th>Principle</th><th>Meaning</th><th>Examples of how to meet it</th></tr></thead><tbody>
-<tr><td><b>Perceivable</b></td><td>Users can sense the content with at least one of their senses.</td><td>Alt text on images (<code>alt</code>); captions and transcripts for audio and video; good colour contrast; text that can be resized; do not use colour alone to give meaning.</td></tr>
-<tr><td><b>Operable</b></td><td>Users can use every control and move around.</td><td>Everything works from the keyboard; visible focus; no time limits that cannot be extended; nothing flashing; skip links; clear headings and page titles.</td></tr>
-<tr><td><b>Understandable</b></td><td>Content and controls are clear and behave predictably.</td><td>Simple language; set the page language (<code>lang="en"</code>); labels on form fields; clear error messages; consistent navigation.</td></tr>
-<tr><td><b>Robust</b></td><td>Content works with many browsers and assistive technologies, now and later.</td><td>Valid, semantic HTML; WAI-ARIA where needed; names and roles that screen readers can read.</td></tr>
+<h3 class="sub-title">The characteristics of each normal form</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Form</th><th>Characteristics of the data</th></tr></thead>
+<tbody>
+<tr><td>Unnormalised form (UNF, also written 0NF)</td><td>Data as collected, usually in one flat table. It may have repeating groups (several values in one field, or repeated columns), non-atomic fields (a whole name or address in one field), and no primary key that makes every row unique. Data is duplicated.</td></tr>
+<tr><td>First normal form (1NF)</td><td>Every field is atomic. There are no repeating groups: each row holds one occurrence. Each row is unique and identified by a primary key (often composite at this stage). There may still be a lot of duplicated data.</td></tr>
+<tr><td>Second normal form (2NF)</td><td>The data is in 1NF, and every non-key field depends on the <em>whole</em> primary key. There are no partial dependencies. Data that depends on only part of the key has been moved to its own table.</td></tr>
+<tr><td>Third normal form (3NF)</td><td>The data is in 2NF, and no non-key field depends on another non-key field. Every non-key field depends on the key, the whole key and nothing but the key.</td></tr>
 </tbody></table></div>
-<p class="explanation">Each success criterion has a level.</p>
-<div class="table-wrap"><table><thead><tr><th>Level</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>A</td><td>The essential minimum.</td></tr>
-<tr><td>AA</td><td>The standard most sites aim for (for example, text contrast of at least 4.5 to 1).</td></tr>
-<tr><td>AAA</td><td>The highest level. Hard to reach for every page.</td></tr>
+<div class="callout tip"><p>A memory line for 3NF: every non-key field depends on "the key, the whole key, and nothing but the key". "The key" is 1NF (there is a key), "the whole key" is 2NF, "nothing but the key" is 3NF.</p></div>
+<div class="callout warn"><p>A 1NF table whose primary key is a single field is already in 2NF, because a partial dependency needs a key with more than one part. So 2NF problems only appear where the key is composite.</p></div>
+<div class="callout ms"><p>"State what 2NF means" (2 marks): it is already in 1NF (1); all non-key attributes depend entirely on the primary key, with no partial dependencies (1). For 3NF, give "it is in 2NF" and "there are no non-key dependencies".</p></div>
+
+<h3 class="sub-title">Normalising a database: a worked example</h3>
+<p class="explanation">A school keeps the trips that students have booked in one table. Learn the method here; the same steps work for any data in the exam.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Student_ID</th><th>Name</th><th>Form</th><th>Form_Tutor</th><th>Trips (ID, name, cost, paid)</th></tr></thead>
+<tbody>
+<tr><td>S000101</td><td>Ana Silva</td><td>12A</td><td>Mr Okafor</td><td>T01 Museum 25.00 25.00; T03 Theatre 40.00 20.00</td></tr>
+<tr><td>S000102</td><td>Raj Patel</td><td>12B</td><td>Ms Chen</td><td>T01 Museum 25.00 25.00</td></tr>
+<tr><td>S000103</td><td>Lena Novak</td><td>12A</td><td>Mr Okafor</td><td>T02 Zoo 18.50 0.00; T03 Theatre 40.00 40.00</td></tr>
 </tbody></table></div>
 
-<h3 class="sub-title">Making a page accessible in practice</h3>
+<div class="derive" data-title="UNF: why this data is unnormalised">
+<div class="step"><p>Look for the three signs of UNF.</p></div>
+<div class="step"><p><code>Name</code> is not atomic: it holds a forename and a surname.</p></div>
+<div class="step"><p>The trips are a repeating group: one student row holds several trips, each with an ID, name, cost and amount paid.</p></div>
+<div class="step"><p>So the table is in UNF. It also repeats facts: "Museum 25.00" and "Mr Okafor" are stored more than once.</p><p class="why">In an exam answer, name the field that breaks the rule ("Name holds two values", "Trips holds several values per row"). That earns the marks; a general "it has repeating data" often does not.</p></div>
+</div>
+
+<div class="derive" data-title="UNF to 1NF">
+<div class="step"><p>Make every field atomic: split <code>Name</code> into <code>Forename</code> and <code>Surname</code>. Split the trip details into <code>Trip_ID</code>, <code>Trip_Name</code>, <code>Cost</code> and <code>Paid</code>.</p></div>
+<div class="step"><p>Remove the repeating group: write one row for each student and trip, copying the student details onto each row.</p></div>
+<div class="step"><p>Choose a primary key. <code>Student_ID</code> alone is no longer unique (Ana has two rows), and neither is <code>Trip_ID</code>. Together, <code>Student_ID + Trip_ID</code> is unique, so it becomes the composite primary key.</p></div>
+<div class="step"><p>Result (key fields underlined in the exam, shown here with *):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Student_ID*</th><th>Trip_ID*</th><th>Forename</th><th>Surname</th><th>Form</th><th>Form_Tutor</th><th>Trip_Name</th><th>Cost</th><th>Paid</th></tr></thead>
+<tbody>
+<tr><td>S000101</td><td>T01</td><td>Ana</td><td>Silva</td><td>12A</td><td>Mr Okafor</td><td>Museum</td><td>25.00</td><td>25.00</td></tr>
+<tr><td>S000101</td><td>T03</td><td>Ana</td><td>Silva</td><td>12A</td><td>Mr Okafor</td><td>Theatre</td><td>40.00</td><td>20.00</td></tr>
+<tr><td>S000102</td><td>T01</td><td>Raj</td><td>Patel</td><td>12B</td><td>Ms Chen</td><td>Museum</td><td>25.00</td><td>25.00</td></tr>
+<tr><td>S000103</td><td>T02</td><td>Lena</td><td>Novak</td><td>12A</td><td>Mr Okafor</td><td>Zoo</td><td>18.50</td><td>0.00</td></tr>
+<tr><td>S000103</td><td>T03</td><td>Lena</td><td>Novak</td><td>12A</td><td>Mr Okafor</td><td>Theatre</td><td>40.00</td><td>40.00</td></tr>
+</tbody></table></div>
+<p class="why">This is 1NF: atomic fields, one trip per row, a unique key. It has more duplication than before, which the next stages remove.</p></div>
+</div>
+
+<div class="derive" data-title="1NF to 2NF">
+<div class="step"><p>The key is composite, so test each non-key field: does it need the whole key (<code>Student_ID</code> and <code>Trip_ID</code>), or only one part?</p></div>
+<div class="step"><p><code>Forename</code>, <code>Surname</code>, <code>Form</code>, <code>Form_Tutor</code> depend only on <code>Student_ID</code>. That is a partial dependency.</p></div>
+<div class="step"><p><code>Trip_Name</code> and <code>Cost</code> depend only on <code>Trip_ID</code>. Another partial dependency.</p></div>
+<div class="step"><p><code>Paid</code> needs both: it is what <em>this</em> student has paid for <em>this</em> trip. It stays with the whole key.</p></div>
+<div class="step"><p>Move each group into its own table, keyed by the part it depends on:</p>
 <ul>
-<li><b>Text alternatives.</b> Every meaningful image has <code>alt</code> text that says what it shows. A purely decorative image has <code>alt=""</code>, so a screen reader skips it.</li>
-<li><b>Contrast and size.</b> Use dark text on a light background (or the reverse), a clear, large font, and let users enlarge text.</li>
-<li><b>Colour.</b> Do not rely on colour alone (for example "the red fields are wrong"). Add text or an icon.</li>
-<li><b>Keyboard.</b> Users must be able to reach and use every link, button and form with the Tab and Enter keys.</li>
-<li><b>Structure.</b> Use headings in order (h1, then h2, and so on) and semantic elements, so a screen reader user can jump around.</li>
-<li><b>Forms.</b> Link each input to a <code>&lt;label&gt;</code>.</li>
-<li><b>Media.</b> Give captions for speech and sound, and a transcript.</li>
-<li><b>Language.</b> Short sentences, plain words, and a simple layout with limited choices.</li>
+<li><strong>Students</strong> (<u>Student_ID</u>, Forename, Surname, Form, Form_Tutor)</li>
+<li><strong>Trips</strong> (<u>Trip_ID</u>, Trip_Name, Cost)</li>
+<li><strong>Bookings</strong> (<u>Student_ID, Trip_ID</u>, Paid)</li>
 </ul>
-<pre class="code" data-lang="html"><code>&lt;html lang="en"&gt;
-...
-&lt;img src="bus.jpg" alt="Red double-decker bus on Tower Bridge"&gt;
-&lt;label for="email"&gt;Email address&lt;/label&gt;
-&lt;input type="email" id="email" name="email"&gt;</code></pre>
+<p class="why">Bookings is a <strong>link table</strong>. One student books many trips and one trip has many students (many-to-many), so the link table turns that into two one-to-many relationships. Its two key fields are also foreign keys.</p></div>
+</div>
 
-<div class="callout ms"><p>For "explain one feature of the web page that makes it accessible" the marks are for a feature plus its benefit (2 marks, linked): for example only two options, minimal content, high-contrast text, a clear large font, simple language, or large buttons with one choice. Do not answer "screen readers" or just "it is easy to use".</p></div>
-<div class="callout example"><p>A bank page has two big buttons, "Pay" and "Check balance", black text on white, 24 px font. The large font helps people with poor sight read it. The two options help people who find choices hard.</p></div>
-<div class="callout warn"><p>"Accessible" is not the same as "easy to use for everyone in general". Name a group of users and say how the feature helps them.</p></div>
+<div class="derive" data-title="2NF to 3NF">
+<div class="step"><p>In each table, ask: does any non-key field depend on another non-key field?</p></div>
+<div class="step"><p>In <strong>Students</strong>, <code>Form_Tutor</code> is decided by <code>Form</code>: every student in 12A has Mr Okafor. Knowing the form tells you the tutor. That is a non-key dependency.</p></div>
+<div class="step"><p>Move it to a new table with <code>Form</code> as its primary key. <code>Form</code> stays in Students as a foreign key.</p></div>
+<div class="step"><p>The 3NF tables:</p>
+<ul>
+<li><strong>Students</strong> (<u>Student_ID</u>, Forename, Surname, Form*)</li>
+<li><strong>Forms</strong> (<u>Form</u>, Form_Tutor)</li>
+<li><strong>Trips</strong> (<u>Trip_ID</u>, Trip_Name, Cost)</li>
+<li><strong>Bookings</strong> (<u>Student_ID*, Trip_ID*</u>, Paid)</li>
+</ul>
+<p class="why">* marks a foreign key. Check: if Mr Okafor leaves, his name is changed in one row of Forms; if the theatre trip's cost changes, one row of Trips is changed. Nothing is stored twice except the key values that link the tables.</p></div>
+</div>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-label="Relationships of the 3NF tables: Forms one-to-many Students, Students one-to-many Bookings, Trips one-to-many Bookings">
+<rect class="dg-fill" x="20" y="30" width="160" height="36"/>
+<text class="dg-text dg-bold" x="100" y="54" text-anchor="middle">Forms</text>
+<rect class="dg-box" x="20" y="66" width="160" height="70"/>
+<text class="dg-small" x="30" y="90" text-anchor="start">PK Form</text>
+<text class="dg-small" x="30" y="115" text-anchor="start">Form_Tutor</text>
+<rect class="dg-fill" x="270" y="30" width="180" height="36"/>
+<text class="dg-text dg-bold" x="360" y="54" text-anchor="middle">Students</text>
+<rect class="dg-box" x="270" y="66" width="180" height="120"/>
+<text class="dg-small" x="280" y="90" text-anchor="start">PK Student_ID</text>
+<text class="dg-small" x="280" y="115" text-anchor="start">Forename</text>
+<text class="dg-small" x="280" y="140" text-anchor="start">Surname</text>
+<text class="dg-small" x="280" y="165" text-anchor="start">FK Form</text>
+<rect class="dg-fill" x="520" y="30" width="180" height="36"/>
+<text class="dg-text dg-bold" x="610" y="54" text-anchor="middle">Trips</text>
+<rect class="dg-box" x="520" y="66" width="180" height="95"/>
+<text class="dg-small" x="530" y="90" text-anchor="start">PK Trip_ID</text>
+<text class="dg-small" x="530" y="115" text-anchor="start">Trip_Name</text>
+<text class="dg-small" x="530" y="140" text-anchor="start">Cost</text>
+<rect class="dg-fill" x="370" y="210" width="200" height="30"/>
+<text class="dg-text dg-bold" x="470" y="231" text-anchor="middle">Bookings</text>
+<rect class="dg-box" x="370" y="240" width="200" height="55"/>
+<text class="dg-small" x="380" y="260" text-anchor="start">PK, FK Student_ID</text>
+<text class="dg-small" x="380" y="284" text-anchor="start">PK, FK Trip_ID; Paid</text>
+<line class="dg-line" x1="180" y1="90" x2="270" y2="160"/>
+<text class="dg-small" x="190" y="84" text-anchor="start">1</text>
+<text class="dg-small" x="252" y="152" text-anchor="middle">M</text>
+<line class="dg-line" x1="360" y1="186" x2="420" y2="210"/>
+<text class="dg-small" x="350" y="202" text-anchor="middle">1</text>
+<text class="dg-small" x="425" y="204" text-anchor="middle">M</text>
+<line class="dg-line" x1="610" y1="161" x2="530" y2="210"/>
+<text class="dg-small" x="624" y="178" text-anchor="middle">1</text>
+<text class="dg-small" x="545" y="204" text-anchor="middle">M</text>
+</svg>
+<figcaption>The 3NF tables and their one-to-many (1 to M) relationships. The link table Bookings resolves the many-to-many relationship between Students and Trips.</figcaption></figure>
+
+<h4>A second example in the exam's style</h4>
+<p class="explanation">A holiday company lists its villas like this: <code>Villa_Class</code> (for example Gold), <code>Villa_Names</code> (several names in one field), <code>Cost_per_day</code>, <code>Service</code> (the level of service, which is set by the cost).</p>
+<ol>
+<li><strong>Why UNF</strong>: <code>Villa_Names</code> holds several values in one field.</li>
+<li><strong>1NF</strong>: one row per villa. The key is a composite of <code>Villa_Class + Villa_Name</code> (or a new <code>Villa_ID</code>).</li>
+<li><strong>Why not 2NF</strong>: <code>Cost_per_day</code> and <code>Service</code> depend on the class only, which is part of the key.</li>
+<li><strong>2NF</strong>: Villas (<u>Villa_Name</u>, Villa_Class) and Classes (<u>Villa_Class</u>, Cost_per_day, Service).</li>
+<li><strong>Why not 3NF</strong>: <code>Service</code> depends on <code>Cost_per_day</code>, which is a non-key field.</li>
+<li><strong>3NF</strong>: Villas (<u>Villa_Name</u>, Villa_Class), Classes (<u>Villa_Class</u>, Cost_per_day), Services (<u>Cost_per_day</u>, Service). <code>Cost_per_day</code> is the primary key of the new table.</li>
+</ol>
+<div class="callout ms"><p>"Describe how a 1NF table is converted to 2NF": find the fields that depend on only part of the composite key (partial dependencies), move them into a new table, and make that part of the key the new table's primary key; it stays in the old table as a foreign key. For "explain why this is not in 3NF", name the non-key field and the non-key field it depends on.</p></div>
+
+<h3 class="sub-title">Normalising in the practical exam</h3>
+<p class="explanation">Paper 2 gives you one or more files (CSV, text or RTF) and asks you to build a relational database in 3NF. The marks are for the tables, their fields and keys, data types and field sizes, record counts and relationships, not for writing about the forms.</p>
+<ol>
+<li>Open each source file and read every column. Note which values repeat (the same trader name on many rows, the same buyer on many cars).</li>
+<li>List the entities (Trader, Car, Buyer). Each becomes a table. A many-to-many link needs a link table.</li>
+<li>Make the fields atomic: split full names and addresses into separate fields. Leave out fields that can be calculated (an age, a "To Pay" amount, a total).</li>
+<li>Give each table a primary key: an existing unique code, an autonumber field, or a compound key (for example flight number + date + time) when no single field is unique.</li>
+<li>Name tables and fields sensibly: short, meaningful, consistent style, and no spaces (for example <code>StudentID</code>, <code>TripCost</code>). Follow any naming rule the paper gives.</li>
+<li>Set the data types and sizes: text sizes to fit the longest value (<code>Student_ID</code> length 7), currency with 2 decimal places, Boolean (yes/no) for two-state fields, date/time for dates. A foreign key must have the same type and size as the primary key it links to.</li>
+<li>Import or append the data into each table so that each record appears once. Remove duplicates (a find duplicates query or a make-table query that groups rows helps).</li>
+<li>Create the relationships, one-to-many from each primary key to its foreign key, and enforce referential integrity.</li>
+<li>Check the record count of each table against what the data should give (for example 155 cars and 112 buyers), and take the screenshots the paper asks for.</li>
+</ol>
+<div class="callout ms"><p>Typical practical marks: each table with the right fields and no duplicated field (except foreign keys); a valid primary key in each table (a compound key on two fields can be worth 3 marks); correct data types and lengths; the right number of records in each table; and each relationship (often 2 marks for the correct link and 1 for the one-to-many type).</p></div>
+<div class="callout warn"><p>Common lost marks: a field duplicated in two tables, a name left as one field, a foreign key with a different data type from its primary key (so the relationship cannot be made), duplicate records left in a table, and spaces in field names when the paper says not to use them.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of normalisation</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>No redundant data: each item is stored once, so files are smaller and use less storage.</td><td>More tables and more relationships, which take longer to design and set up.</td></tr>
+<tr><td>A change is made in one place and applies to every related record (changes propagate), so no out-of-date copies.</td><td>Queries, forms and reports are harder to build, because they must join several tables.</td></tr>
+<tr><td>Fewer data entry errors, because data is not typed many times. No conflicting copies of the same fact.</td><td>Needs more expertise to understand and create; the structure is more complex for users.</td></tr>
+<tr><td>Better data integrity, especially with referential integrity enforced.</td><td>Data broken into very atomic fields or replaced by codes can be hard for people to read and may be pointless for the task.</td></tr>
+<tr><td>Searching is easier and queries can be faster, because tables are smaller and logically grouped.</td><td>Joining many tables can slow down some queries on very large databases.</td></tr>
+<tr><td>Tables are easier to modify and extend, for example adding a field to one entity.</td><td>For a very small data set, the extra work may not be worth it.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>In "discuss the advantages and disadvantages" (8 marks), give at least two points on each side and explain each one. The maximum for one side is usually 6, and a plain list is capped at 6. For example, write "because each customer's address is stored only once, a change of address is made in one place and is correct in every order", not just "easier to update".</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">What does the P in POUR stand for?</p><div class="mcq-options"><button data-why="Perceivable is the P, not Programmable.">Programmable</button><button data-correct>Perceivable</button><button data-why="Predictable is not one of the four principles. The U is Understandable.">Predictable</button><button data-why="Portable is not a WCAG principle.">Portable</button></div><p class="mcq-why">POUR is Perceivable, Operable, Understandable, Robust.</p></div>
-<div class="mcq"><p class="mcq-q">Which feature mainly helps a blind user who uses a screen reader?</p><div class="mcq-options"><button data-why="Colour does not help a blind user.">A bright colour scheme</button><button data-why="Animation may make a page harder to use.">Animated banners</button><button data-correct>Alt text on images</button><button data-why="A bigger logo helps users with some sight, not blind users.">A larger logo</button></div><p class="mcq-why">The screen reader reads the alt text aloud in place of the image.</p></div>
-<div class="mcq"><p class="mcq-q">A page can be used fully with the keyboard. Which principle is this?</p><div class="mcq-options"><button data-why="Perceivable is about sensing the content.">Perceivable</button><button data-why="Understandable is about clear language and behaviour.">Understandable</button><button data-why="Robust is about working with different technologies.">Robust</button><button data-correct>Operable</button></div><p class="mcq-why">Operable means users can use all controls and navigate.</p></div>
+<div class="mcq"><p class="mcq-q">A table holds <code>CourseID</code>, <code>CourseName</code> and a field <code>Students</code> containing "Ali, Ben, Cara". Which form is it in?</p><div class="mcq-options"><button data-correct>Unnormalised form, because <code>Students</code> holds a repeating group</button><button data-why="1NF needs atomic fields with no repeating groups; this field holds three values.">First normal form</button><button data-why="It cannot be 2NF before it is in 1NF.">Second normal form</button><button data-why="It cannot be 3NF before it is in 1NF and 2NF.">Third normal form</button></div><p class="mcq-why">Several values in one field is a repeating group, so the data is unnormalised.</p></div>
+<div class="mcq"><p class="mcq-q">A 1NF table has the key <code>OrderID + ProductID</code>. <code>ProductName</code> depends only on <code>ProductID</code>. What is this?</p><div class="mcq-options"><button data-why="A non-key dependency is one non-key field depending on another non-key field.">A non-key dependency</button><button data-why="The field is atomic; that is not the problem.">A non-atomic field</button><button data-correct>A partial dependency, so the table is not in 2NF</button><button data-why="A repeating group is several values for one record; this table has one per row.">A repeating group</button></div><p class="mcq-why">It depends on part of the composite key, so it must move to a Products table keyed on <code>ProductID</code>.</p></div>
+<div class="mcq"><p class="mcq-q">Which change takes a 2NF table to 3NF?</p><div class="mcq-options"><button data-why="That is done going to 1NF.">Splitting full names into forename and surname</button><button data-correct>Moving a field that depends on another non-key field into its own table</button><button data-why="That removes partial dependencies, which is the step to 2NF.">Moving fields that depend on part of the key into a new table</button><button data-why="A 2NF table already has a primary key.">Adding a primary key</button></div><p class="mcq-why">3NF removes non-key (transitive) dependencies, such as a tutor's name that depends on the form.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of normalisation?</p><div class="mcq-options"><button data-why="Less storage is an advantage.">Files use less storage</button><button data-why="Changes propagating is an advantage.">A change in one table applies to all related records</button><button data-why="Fewer errors is an advantage.">Fewer data entry errors</button><button data-correct>Queries are harder to write because data is spread over many tables</button></div><p class="mcq-why">More tables mean more joins in queries, forms and reports, and more expertise is needed.</p></div>
+<div class="mcq"><p class="mcq-q">Students take many clubs and each club has many students. What does a 3NF design need?</p><div class="mcq-options"><button data-why="A many-to-many relationship cannot be built directly between two tables.">A direct many-to-many relationship between Students and Clubs</button><button data-why="That puts a repeating group back into the data.">A Clubs field in Students listing every club</button><button data-correct>A link table with <code>StudentID</code> and <code>ClubID</code> as a compound key</button><button data-why="One table for everything is a flat file with redundant data.">One table holding all students and clubs</button></div><p class="mcq-why">The link table gives two one-to-many relationships, and each row records one student in one club.</p></div>
 
-<!-- coverage: "10.2.1 make websites accessible to the widest possible audience" -> Why accessibility matters, Making a page accessible in practice -->
-<!-- coverage: "referring to WCAG" -> The WCAG (h3): POUR table, levels A/AA/AAA -->
+<!-- coverage: "characteristics of data in unnormalised form (UNF)" -> The characteristics of each normal form (h3) table; UNF derive -->
+<!-- coverage: "characteristics of data in first normal form (1NF)" -> The characteristics of each normal form (h3) table; UNF to 1NF derive -->
+<!-- coverage: "characteristics of data in second normal form (2NF)" -> The characteristics of each normal form (h3) table, warn and ms callouts -->
+<!-- coverage: "characteristics of data in third normal form (3NF)" -> The characteristics of each normal form (h3) table, tip callout -->
+<!-- coverage: "the normalisation of data" -> What normalisation is (h3), terms list, ms callout -->
+<!-- coverage: "advantages and disadvantages of normalisation" -> Advantages and disadvantages of normalisation (h3) table and ms callout -->
+<!-- coverage: "normalise a database to first normal form (1NF)" -> Normalising a database: a worked example (h3), UNF to 1NF derive; villa example (h4) -->
+<!-- coverage: "normalise a database to second normal form (2NF)" -> 1NF to 2NF derive; villa example (h4) -->
+<!-- coverage: "normalise a database to third normal form (3NF)" -> 2NF to 3NF derive, relationship diagram; villa example (h4); Normalising in the practical exam (h3) -->

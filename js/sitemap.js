@@ -382,12 +382,15 @@ window.IALQB_SITE = {
     ]
   },
 
-  // IT has a question bank and past papers only: no notes, study report or unit pages (the menu and
-  // the past papers page leave those links out when they are not named here). Pearson gives the IT
-  // units no titles; these say what each covers. Its questions and papers are in the extra bank.
+  // IT is Cambridge International AS & A Level Information Technology (CAIE 9626), not Pearson. It
+  // has a question bank, past papers, notes (notes/it/) and a study report, but no unit pages (the
+  // menu and the past papers page leave out the links that are not named here). Its four "units"
+  // are its four papers. Its questions and papers are in the extra bank.
   it: {
     label: 'IT',
-    code: 'WIT11',
+    code: '9626',
+    board: 'Cambridge',
+    report: 'reports/IT%20-%20Exam%20Study%20Report.md',
     unitPages: false,
     // notes:it:start (written by tools/notes/build-cs-it-notes.py)
     notesHome: 'notes/it/index.html',
@@ -395,53 +398,56 @@ window.IALQB_SITE = {
     lab: true,
     notes: [
       {
-        level: "AS", unit: "Unit 1", code: "WIT11", name: "IT systems, networks and data",
+        level: "AS", unit: "Paper 1", code: "9626/1", name: "Theory",
         pages: [
-          ["01-hardware-and-software.html", "Hardware and software", "devices, technologies, file sizes, operating systems, licences, updates"],
-          ["02-networks.html", "Networks", "network models, protocols, media, components, addressing, security"],
-          ["03-the-online-environment.html", "The online environment", "internet, web, scripting, digital footprint, communities, cloud"],
-          ["04-it-systems.html", "IT systems", "system design, dataflow diagrams, flowcharts, devices, storage"],
-          ["05-data-and-databases.html", "Data and databases", "data, information, relational databases, keys, ER diagrams, SQL"],
-          ["06-wider-issues.html", "Wider issues", "environment, law, ethics, smart cities, location awareness"]
+          ["01-data-processing-and-information.html", "Data processing and information", "data, information, encryption, validation, batch and real-time processing"],
+          ["02-hardware-and-software.html", "Hardware and software", "mainframes, system software, utilities, interfaces"],
+          ["03-monitoring-and-control.html", "Monitoring and control", "sensors, calibration, actuators, control systems, flowcharts"],
+          ["04-algorithms-and-flowcharts.html", "Algorithms and flowcharts", "pseudocode, loops, IF and CASE, flowchart symbols, errors"],
+          ["05-esecurity.html", "eSecurity", "personal data, phishing, firewalls, malware, prevention"],
+          ["06-the-digital-divide.html", "The digital divide", "digital divide, causes, effects, groups, solutions"],
+          ["07-expert-systems.html", "Expert systems", "expert systems, inference engine, knowledge base, chaining"]
         ]
       },
       {
-        level: "AS", unit: "Unit 2", code: "WIT12", name: "Web development (HTML, CSS, JavaScript)",
+        level: "AS", unit: "Paper 2", code: "9626/2", name: "Practical",
         pages: [
-          ["07-understanding-the-functionality-of-html.html", "Understanding the functionality of HTML", "HTML structure, text, lists, links, images, tables, forms, media"],
-          ["08-understanding-the-functionality-of-css.html", "Understanding the functionality of CSS", "CSS selectors, box model, colours, positioning, responsive design, animations"],
-          ["09-understanding-the-functions-of-javascript.html", "Understanding the functions of JavaScript", "DOM, regular expressions, events, programming, modal boxes, debugging"],
-          ["10-designing-web-pages.html", "Designing web pages", "wireframes, fonts, layout, accessibility, menus, testing"],
-          ["11-the-semantic-web.html", "The semantic web", "semantic HTML, SEO, text meaning, figure, WAI-ARIA"]
+          ["08-spreadsheets.html", "Spreadsheets", "formulas, functions, validation, testing, pivot tables, charts"],
+          ["09-modelling.html", "Modelling", "what-if, goal seek, models, simulations, spreadsheets"],
+          ["10-database-and-file-concepts.html", "Database and file concepts", "tables, keys, queries, forms, reports, 3NF, file access"],
+          ["11-video-and-audio-editing.html", "Video and audio editing", "trimming, transitions, credits, sampling, compression, formats"]
         ]
       },
       {
-        level: "A2", unit: "Unit 3", code: "WIT13", name: "Data, enabling and emerging technologies",
+        level: "A2", unit: "Paper 3", code: "9626/3", name: "Advanced Theory",
         pages: [
-          ["12-manipulating-data.html", "Manipulating data", "data integrity, validation, normalisation, relational databases, Big Data"],
-          ["13-enabling-technologies.html", "Enabling technologies", "virtualisation, distributed systems, HCI, cloud, encryption"],
-          ["14-using-it-systems-in-organisations.html", "Using IT systems in organisations", "TP, CRM, MIS, ITS, expert systems, changeover, maintenance, disaster recovery"],
-          ["15-systems-development.html", "Systems development", "project management, SMART, critical path, waterfall, agile, flow diagrams"],
-          ["16-emerging-technologies.html", "Emerging technologies", "machine learning, VR, AR, Internet of Things"]
+          ["12-it-in-society.html", "IT in society", "digital currency, data mining, social media, IT impact, e-learning"],
+          ["13-new-and-emerging-technologies.html", "New and emerging technologies", "AI, AR/VR, 3D printing, IoT, blockchain, impacts"],
+          ["14-communications-technology.html", "Communications technology", "networks, servers, cloud, protocols, wireless, security, recovery"],
+          ["15-project-management.html", "Project management", "project life cycle, PM software, Gantt, PERT, critical path"],
+          ["16-system-life-cycle.html", "System life cycle", "analysis, design, testing, changeover, agile, prototyping, maintenance"]
         ]
       },
       {
-        level: "A2", unit: "Unit 4", code: "WIT14", name: "Relational database development",
+        level: "A2", unit: "Paper 4", code: "9626/4", name: "Advanced Practical",
         pages: [
-          ["17-use-of-features-of-database-solutions.html", "Use of features of database solutions", "database applications, user needs, user experience, evaluating designs"],
-          ["18-relational-database-concepts.html", "Relational database concepts", "tables, data types, keys, relationships, validation, data entry"],
-          ["19-database-solutions.html", "Database solutions", "Tables, queries, reports, forms, macros, testing, evaluation"]
+          ["17-data-analysis-and-visualisation.html", "Data analysis and visualisation", "cleaning data, combining sources, pivot tables, pivot charts"],
+          ["18-mail-merge.html", "Mail merge", "data sources, master documents, fields, rules, conditional text"],
+          ["19-graphics-creation.html", "Graphics creation", "layers, colour, vector, bitmap, compression, text on path"],
+          ["20-animation.html", "Animation", "key frames, tweening, morphing, masks, animation types"],
+          ["21-programming-for-the-web.html", "Programming for the web", "JavaScript, events, innerHTML, operators, loops, timers"]
         ]
       }
     ],
     // notes:it:end
-    paperYears: '2019 to 2026',   // the sessions on the past papers page
+    unitWord: 'Paper',      // its four papers stand where the other subjects have units
+    paperYears: '2017 to 2025',   // the sessions on the past papers page
     bank: [
       { name: 'Question bank', units: [
-        ['1', 'IT systems, networks and data', 'AS'],
-        ['2', 'Web development (HTML, CSS, JavaScript)', 'AS'],
-        ['3', 'Data, enabling and emerging technologies', 'A2'],
-        ['4', 'Relational database development', 'A2']
+        ['1', 'Theory, topics 1 to 7', 'AS'],
+        ['2', 'Practical, topics 8 to 11', 'AS'],
+        ['3', 'Advanced Theory, topics 12 to 16', 'A2'],
+        ['4', 'Advanced Practical, topics 17 to 21', 'A2']
       ] }
     ]
   },
@@ -453,6 +459,7 @@ window.IALQB_SITE = {
     short: 'CS',            // on the menu bar and the subject tabs
     code: '9618',
     board: 'Cambridge',
+    report: 'reports/Computer%20Science%20-%20Exam%20Study%20Report.md',
     unitPages: false,
     // notes:cs:start (written by tools/notes/build-cs-it-notes.py)
     notesHome: 'notes/cs/index.html',

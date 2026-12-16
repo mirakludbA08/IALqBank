@@ -1,115 +1,320 @@
-<h2 class="section-title" id="sp-18-1"><span class="spec-badge"><small>Spec</small>18.1</span>Structuring data</h2>
+<h2 class="section-title" id="sp-18-1"><span class="spec-badge"><small>Spec</small>18.1</span>Mail merge</h2>
 
-<div class="callout spec"><ul>
-<li>Build and change a relational database using tables, records, fields and relationships.</li>
-<li>Choose the right data type for each field: text, number, date/time, currency, Boolean.</li>
-<li>Format data types, using common formats and your own customised formats.</li>
-<li>Judge whether a data structure suits the needs of a given scenario.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: explain when and why mail merge is used; explain why a data source and a master document are both needed; create, edit and use source data; create master documents for letters, labels (including custom labels) and directories; link a master document to a source file, using the correct field names and embedding a chart or table; insert merge fields, document properties, document fields and date/time fields; set up Fill-in and Ask fields with suitable prompts, and formula fields for automatic calculations, and explain when and why fields are set up; and specify rules to select recipients (editing, sorting, filtering) and to exclude them, including with the conditional fields If Then Else, Skip Record If and Next Record If, explaining when and why rules are needed.</p></div>
 
 <ul class="key-concepts">
-<li>A <strong>table</strong> holds one kind of thing. A <strong>record</strong> is one row. A <strong>field</strong> is one column.</li>
-<li>Each field has one data type. Choose the type from what you will do with the data, not from how it looks.</li>
-<li>Telephone numbers are Text (they start with 0 and you never add them up). Money is Currency. Dates are Date/Time.</li>
-<li>A field should be <strong>atomic</strong>: one value only. Do not store a list in one field.</li>
-<li>Do not store a value that can be calculated (such as years of service). Calculate it instead.</li>
+<li><strong>Mail merge</strong> combines one <strong>master document</strong> (the fixed text and layout) with a <strong>data source</strong> (one record per recipient) to make a personalised copy for each record.</li>
+<li>A <strong>merge field</strong> such as <code>{ MERGEFIELD Surname }</code> is replaced by that record's value. The field name must match the data source exactly.</li>
+<li><strong>Fill-in</strong> and <strong>Ask</strong> fields prompt the user to type a value during the merge; <code>\o</code> asks once for all documents.</li>
+<li><strong>If Then Else</strong> chooses text by a condition; <strong>Skip Record If</strong> leaves out a record when a condition is true; <strong>Next Record If</strong> moves on to the next record when a condition is true.</li>
+<li>Select recipients with non-manual methods (a filter, a query or a SKIPIF rule), not by picking names by hand, and always proofread the merged output.</li>
 </ul>
 
-<h3 class="sub-title">Tables, records, fields and relationships</h3>
-<p>A <strong>database</strong> is an organised collection of data. In a <strong>relational database</strong> the data is split into several tables that are linked together.</p>
+<h3 class="sub-title">When and why mail merge is used</h3>
+<p class="explanation">Use mail merge when the <strong>same document</strong> must go to <strong>many people</strong>, but with some details different for each one: a name, an address, an amount, a date, a paragraph that only some people need.</p>
 <ul>
-<li>A <strong>table</strong> stores data about one type of thing, such as staff or orders.</li>
-<li>A <strong>field</strong> is one column. It holds one item of data about each thing, such as <code>Surname</code>.</li>
-<li>A <strong>record</strong> is one row. It holds all the data about one thing, such as one member of staff.</li>
-<li>A <strong>relationship</strong> is a link between two tables, made by matching a field in one table to a field in the other (see 18.2).</li>
+<li>Letters: bills, reminders, exam result letters, contract changes, renewal offers, invitations.</li>
+<li>Emails: the same personalised message sent to each address in the data source.</li>
+<li>Labels: address labels for envelopes, product labels, name badges, tickets.</li>
+<li>Directories: a single list of all the records, such as a staff phone list, a price list or a catalogue.</li>
+<li>Certificates, cards and vouchers.</li>
 </ul>
-<div class="table-wrap"><table><thead><tr><th>StaffID</th><th>Surname</th><th>Telephone</th><th>StartDate</th></tr></thead><tbody>
-<tr><td>S01</td><td>Khan</td><td>07700900123</td><td>03/09/2019</td></tr>
-<tr><td>S02</td><td>Moore</td><td>07700900456</td><td>14/01/2021</td></tr>
+<div class="table-wrap"><table>
+<thead><tr><th>Why it is used (advantages)</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Saves time: one master document and one data source produce hundreds of documents automatically.</td><td>Setting up the master document, fields and rules takes time and skill; it is not worth it for a few letters.</td></tr>
+<tr><td>Each document is personalised, which looks more professional than "Dear Customer".</td><td>The data source must be accurate and up to date; any error in it is copied into the documents.</td></tr>
+<tr><td>Fewer errors: details are not retyped, so there are no typing mistakes and no letter goes with the wrong recipient's details.</td><td>An error in the master document (or a wrong field) appears in every document, and may only be found after printing.</td></tr>
+<tr><td>Only the master document needs proofreading, not every letter.</td><td>Letters can still feel generic or impersonal.</td></tr>
+<tr><td>Consistent style and layout in every document.</td><td>Field codes are easy to break when editing, causing errors.</td></tr>
+<tr><td>The master document and data source can be reused; conditional text gives different groups different content.</td><td>Needs software and some knowledge of fields and rules.</td></tr>
 </tbody></table></div>
-<p>Here the table has four fields and two records.</p>
+<div class="callout ms"><p>"Justify the use of mail merge" for a company emailing every customer (6 marks): saves time; only one master document and one data source; documents are compiled automatically; fewer documents to proofread; each one is personalised; fewer errors and no wrong recipient details; consistent style.</p></div>
 
-<p><strong>Constructing</strong> a database means creating the tables, adding the fields with their types, and setting the relationships. <strong>Amending</strong> it means changing it later: adding or deleting a field, changing a data type, adding a new table, or changing a relationship. In the exam practical you do this in Design view and then take a screenprint.</p>
+<h3 class="sub-title">Data sources and master documents</h3>
+<p class="explanation">A <strong>data source</strong> (source file) holds the variable data in a table: one <strong>record</strong> (row) per recipient and one <strong>field</strong> (column) per item, with the field names in the first row. It can be a spreadsheet, a database table or query, a CSV or text file, or a table in a word-processed document.</p>
+<p class="explanation">A <strong>master document</strong> (main document, template) holds everything that is the same in every copy: the letterhead, logo, fixed text and layout, plus <strong>merge fields</strong> that mark where each record's data goes and any rules.</p>
+<p class="explanation">Both are needed: the master document says what every document looks like; the data source says what changes from one document to the next. Keeping them separate means the data can be updated, or the letter reworded, without touching the other.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="A data source with three records and a master document with merge fields are combined by the merge into three personalised letters">
+<defs><marker id="arr-18-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="20" width="230" height="100"/>
+<text class="dg-text dg-bold" x="135" y="42" text-anchor="middle">Data source</text>
+<text class="dg-small" x="30" y="64" text-anchor="start">Title  Surname  Balance</text>
+<text class="dg-small" x="30" y="84" text-anchor="start">Mr     Okafor   120.00</text>
+<text class="dg-small" x="30" y="104" text-anchor="start">Ms     Chen     0.00</text>
+<rect class="dg-box" x="20" y="140" width="230" height="100"/>
+<text class="dg-text dg-bold" x="135" y="162" text-anchor="middle">Master document</text>
+<text class="dg-small" x="30" y="186" text-anchor="start">Dear «Title» «Surname»,</text>
+<text class="dg-small" x="30" y="208" text-anchor="start">Your balance is «Balance».</text>
+<text class="dg-small" x="30" y="230" text-anchor="start">(same text for everyone)</text>
+<rect class="dg-fill" x="310" y="100" width="110" height="60"/>
+<text class="dg-text dg-bold" x="365" y="136" text-anchor="middle">Merge</text>
+<line class="dg-line" x1="250" y1="70" x2="308" y2="118" marker-end="url(#arr-18-1-a)"/>
+<line class="dg-line" x1="250" y1="190" x2="308" y2="142" marker-end="url(#arr-18-1-a)"/>
+<rect class="dg-box" x="480" y="30" width="220" height="70"/>
+<text class="dg-small" x="490" y="58" text-anchor="start">Dear Mr Okafor,</text>
+<text class="dg-small" x="490" y="80" text-anchor="start">Your balance is 120.00.</text>
+<rect class="dg-box" x="480" y="160" width="220" height="70"/>
+<text class="dg-small" x="490" y="188" text-anchor="start">Dear Ms Chen,</text>
+<text class="dg-small" x="490" y="210" text-anchor="start">Your balance is 0.00.</text>
+<line class="dg-line" x1="420" y1="120" x2="478" y2="70" marker-end="url(#arr-18-1-a)"/>
+<line class="dg-line" x1="420" y1="140" x2="478" y2="190" marker-end="url(#arr-18-1-a)"/>
+</svg>
+<figcaption>One master document and one data source give one merged document per record.</figcaption></figure>
 
-<div class="runner" data-lang="sql" data-title="Build a table and add records"><pre class="runner-setup">CREATE TABLE Staff (
-    StaffID TEXT PRIMARY KEY,
-    Surname TEXT NOT NULL,
-    Telephone TEXT,
-    StartDate TEXT
-);
-INSERT INTO Staff VALUES ('S01', 'Khan', '07700900123', '2019-09-03');
-INSERT INTO Staff VALUES ('S02', 'Moore', '07700900456', '2021-01-14');</pre><pre>ALTER TABLE Staff ADD COLUMN Email TEXT;
-SELECT * FROM Staff;</pre></div>
-<div class="callout tip"><p>The runner above uses SQL. Your exam uses database software with Design view, but the ideas are the same: create a table, then amend it by adding a field.</p></div>
-
-<h3 class="sub-title">Data types</h3>
-<p>A <strong>data type</strong> tells the database what kind of data a field can hold. The software then stores it correctly, checks it and lets you sort and calculate with it.</p>
-
-<h3 class="sub-title">Text</h3>
-<div class="table-wrap"><table><thead><tr><th>Type</th><th>Meaning</th><th>Use for</th></tr></thead><tbody>
-<tr><td>Text (limited length)</td><td>A set maximum number of characters, for example 25 or 255.</td><td>Names, postcodes, telephone numbers, codes</td></tr>
-<tr><td>Text (unlimited length)</td><td>Long text with no fixed limit.</td><td>Long descriptions</td></tr>
-<tr><td>Memo</td><td>Very long text of many lines (called Long Text in newer software).</td><td>Notes and comments</td></tr>
-</tbody></table></div>
-<div class="callout warn"><p>Telephone numbers must be Text. A Number field drops the leading 0 and you would never do sums with a phone number. This is credited in the mark scheme many times.</p></div>
-<p>Product codes and ID codes that include letters (such as <code>ABC</code>) are Text too. Setting a sensible length (not always 255) stops over-long entries and saves space.</p>
-
-<h3 class="sub-title">Number</h3>
-<p>Use a number type for values you may compare or calculate with. The type is chosen by the size and kind of number.</p>
-<div class="table-wrap"><table><thead><tr><th>Type</th><th>What it holds</th></tr></thead><tbody>
-<tr><td>Byte</td><td>Whole numbers 0 to 255. Good for small values such as a rating of 1 to 5.</td></tr>
-<tr><td>Integer</td><td>Whole numbers, about -32,768 to 32,767.</td></tr>
-<tr><td>Long integer</td><td>Larger whole numbers, about plus or minus 2 billion.</td></tr>
-<tr><td>Double</td><td>Numbers with a decimal part and a very large range. Stored approximately.</td></tr>
-<tr><td>Decimal</td><td>Numbers with a decimal part stored exactly to a set number of digits and decimal places.</td></tr>
-</tbody></table></div>
-<p>Choose the smallest type that is big enough. Use a whole-number type when no decimals are needed (a count of people) and a decimal type when they are (a length of 1.5 hours).</p>
-
-<h3 class="sub-title">Date/time, currency and Boolean</h3>
+<h3 class="sub-title">Creating, editing and using source data</h3>
+<p class="explanation">Most practical tasks start by preparing the data source. A good data source has:</p>
 <ul>
-<li><strong>Date/Time</strong> holds dates, times or both. It lets you sort in date order and work out the gap between two dates. Use it for start dates, sale dates and start times.</li>
-<li><strong>Currency</strong> holds money, with a fixed number of decimal places and no rounding errors. Use it for prices, costs and amounts donated.</li>
-<li><strong>Boolean</strong> holds one of two values: Yes/No, On/Off or True/False. Use it for facts such as wheelchair access or availability.</li>
+<li>field names in the first row only, short and without odd characters, and no repeated headings;</li>
+<li>one record per row, with no blank rows or merged cells;</li>
+<li><strong>atomic</strong> fields: title, forename and surname in separate fields, and each address line in its own field, so they can be placed and tested separately;</li>
+<li>consistent formats (all dates as dates, all amounts as numbers or currency).</li>
 </ul>
-<div class="callout ms"><p>Past practical questions ask you to find and correct one wrong data type. Typical corrections credited: a duration changed to Number; a minimum selling price changed to Currency; a start date changed to Date/Time; wheelchair access changed to Yes/No; an email field changed to Hyperlink.</p></div>
-
-<h3 class="sub-title">Formatting data types</h3>
-<p>A <strong>format</strong> controls how a value is displayed. It does not change the value stored. Software offers common formats and lets you write your own customised ones.</p>
-<div class="table-wrap"><table><thead><tr><th>Data type</th><th>Common formats</th><th>Customised format example</th></tr></thead><tbody>
-<tr><td>Date/Time</td><td>Short date (14/01/2021), long date, time</td><td><code>dd-mmm-yy</code> shows 14-Jan-21</td></tr>
-<tr><td>Currency</td><td>Currency with symbol and 2 decimal places</td><td><code>"£"0.00</code> shows £5.50</td></tr>
-<tr><td>Number</td><td>Fixed, standard, percent, scientific</td><td><code>0.0</code> shows one decimal place</td></tr>
-<tr><td>Boolean</td><td>Yes/No, True/False, On/Off</td><td>Show as "Open" and "Closed"</td></tr>
-<tr><td>Text</td><td>Left as typed</td><td><code>&gt;</code> shows all capitals, <code>&lt;</code> all lower case</td></tr>
-</tbody></table></div>
-<div class="runner" data-lang="sql" data-title="Format a value when displaying it"><pre class="runner-setup">CREATE TABLE Sale (SaleID INTEGER PRIMARY KEY, Price REAL, SaleDate TEXT);
-INSERT INTO Sale VALUES (1, 5.5, '2021-01-14');
-INSERT INTO Sale VALUES (2, 120, '2021-02-03');</pre><pre>SELECT SaleID,
-       printf('%.2f', Price) AS PriceShown,
-       strftime('%d/%m/%Y', SaleDate) AS DateShown
-FROM Sale;</pre></div>
-
-<h3 class="sub-title">Evaluating a data structure</h3>
-<p>To <strong>evaluate</strong> a structure, judge how well it meets the needs of the scenario. Give good points, weaknesses and a reasoned conclusion. Check these in turn.</p>
 <ol>
-<li><strong>Atomic fields.</strong> Does any field hold several values, such as two telephone numbers in one field, or a full name that you cannot sort by surname?</li>
-<li><strong>Consistent data.</strong> Does the same thing appear in different forms (Full and Full Time)? This is an anomaly and breaks searching and counting.</li>
-<li><strong>No calculated data.</strong> Is a value stored that goes out of date, such as years of service? Store the start date and calculate instead.</li>
-<li><strong>Right data types.</strong> Is each type suited to its use?</li>
-<li><strong>Repeated data.</strong> Is the same detail typed again and again? Move it to its own table (see 18.2).</li>
+<li>Open the supplied file (CSV, text, RTF table, spreadsheet or database).</li>
+<li>Split joined data with a non-manual method: text to columns on a separator, or text functions such as <code>LEFT</code>, <code>MID</code>, <code>RIGHT</code> and <code>FIND</code> in a spreadsheet.</li>
+<li>Add any calculated or helper fields the letter will need, in the spreadsheet or as a database query: for example years subscribed, an offer code built from text, an age, or a count of bookings.</li>
+<li>Create a query (in a database) or a filtered sheet if only some records are needed and the task asks for the selection in the data source.</li>
+<li>Save it in the required format and name, then close it before linking it to the master document.</li>
 </ol>
-<div class="derive" data-title="Improve a staff table"><div class="step"><p>A staff table has: Name (&quot;Ann Khan&quot;), Telephone (&quot;0770 123, 0161 456&quot;), StaffType (&quot;Full&quot; and &quot;Full Time&quot;), YearsOfService (5). How should it be restructured?</p></div><div class="step"><p>Split Name into Forename and Surname so each field is atomic and you can sort by surname.</p></div><div class="step"><p>Move telephone numbers to a separate Contact table (StaffID, number, type) with a composite key, so a person can have any number of numbers.</p></div><div class="step"><p>Put staff types in a StaffType table and use a foreign key in the staff table. This removes Full against Full Time.</p></div><div class="step"><p>Delete YearsOfService and calculate it from the start date.</p><p class="why">This matches the mark scheme for the 9-mark analysis question: non-atomic telephone and name, inconsistent staff type, and a value that goes out of date.</p></div></div>
-<div class="callout ms"><p>For a levels-marked structure question, identify specific problems in the given data, say why each is a problem, and recommend a fix for each (new table, composite key, split field, foreign key, delete and calculate). Refer to the actual fields in the scenario.</p></div>
+<div class="derive" data-title="Building an offer code in the source data">
+<div class="step"><p>A renewal letter must quote an offer code made of the first letter of the suite name and the number of years subscribed, such as <code>W3</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Suite</td><td>Years</td><td>Offer_Code</td></tr>
+<tr><td>2</td><td>Writer</td><td>3</td><td></td></tr>
+</tbody></table></div></div>
+<div class="step"><p>In C2 type the formula and fill it down:</p>
+<pre class="code" data-lang="text"><code>=LEFT(A2,1)&amp;B2</code></pre></div>
+<div class="step"><p>C2 shows <code>W3</code>. The merge then uses <code>{ MERGEFIELD Offer_Code }</code>.</p><p class="why">Doing calculations in the data source keeps the master document simple, and the values can be checked in the table before merging.</p></div>
+</div>
+<div class="callout ms"><p>"Explain why source documents for a mail merge are proofread manually" (3 marks): spell and grammar checkers do not check everything; a person checks the content and context, homophones, punctuation, consistent formats, spacing, duplicated content and regional spelling.</p></div>
+
+<h3 class="sub-title">Creating a master document</h3>
+<h4>Letters</h4>
+<ol>
+<li>Open or create the document and choose the letters merge type.</li>
+<li>Type and format the fixed text: letterhead, logo, body text, closing. Leave the places for variable data empty.</li>
+<li>Link the data source (next section) and insert the merge fields, the date field and any rules.</li>
+<li>Preview the results for several records, then finish the merge to a new document, to a printer or to email.</li>
+<li>Save both the master document (with its fields) and the merged letters, with the names the task gives.</li>
+</ol>
+
+<h4>Labels, including custom labels</h4>
+<p class="explanation">A labels master document is a page divided into a grid of equal labels. You design the first label; the software copies the design to every label and puts a <code>{ NEXT }</code> (Next Record) field before each one, so each label shows the next record. The page fills with as many records as there are labels.</p>
+<p class="explanation">If no standard label matches, create a <strong>custom label</strong> by setting:</p>
+<ul>
+<li>page size and orientation (for example A4 landscape, 29.7 cm by 21 cm);</li>
+<li>label width and height;</li>
+<li>number of labels across and down;</li>
+<li>top margin and side margin;</li>
+<li>horizontal pitch (the distance from the left edge of one label to the left edge of the next) and vertical pitch (top to top).</li>
+</ul>
+<div class="derive" data-title="A custom label: 15 per page on A4 landscape">
+<div class="step"><p>The task asks for 15 labels on A4 landscape, each 9 cm by 3.5 cm, evenly spaced and centred on the page.</p></div>
+<div class="step"><p>Find the grid. A landscape page is 29.7 cm wide and 21 cm high. Five labels across would need 45 cm, too wide. Three across (27 cm) and five down (17.5 cm) fit: 3 &times; 5 = 15.</p></div>
+<div class="step"><p>Choose gaps: 0.5 cm between columns, so horizontal pitch = 9 + 0.5 = 9.5 cm. Width used = 9.5 + 9.5 + 9 = 28 cm. Side margin = (29.7 &minus; 28) &divide; 2 = 0.85 cm.</p></div>
+<div class="step"><p>0.3 cm between rows, so vertical pitch = 3.5 + 0.3 = 3.8 cm. Height used = 4 &times; 3.8 + 3.5 = 18.7 cm. Top margin = (21 &minus; 18.7) &divide; 2 = 1.15 cm.</p></div>
+<div class="step"><p>Enter: width 9 cm, height 3.5 cm, 3 across, 5 down, horizontal pitch 9.5 cm, vertical pitch 3.8 cm, side margin 0.85 cm, top margin 1.15 cm. Add borders if asked, design the first label, then update all labels.</p><p class="why">Check: margin + pitches + last label must equal the page size (0.85 + 28 + 0.85 = 29.7). A merge of 7 records onto this layout gives one page with 7 filled labels.</p></div>
+</div>
+
+<h4>A directory</h4>
+<p class="explanation">A <strong>directory</strong> (sometimes called a catalogue) merges <strong>all the records into one document</strong>, one after another, rather than one document per record. The master document holds only the layout of one entry, such as one line of a table or one paragraph. Use it for a staff phone list, a price list, a members' list or a catalogue.</p>
+<ol>
+<li>Choose the directory merge type and link the data source.</li>
+<li>Insert the fields for one entry, for example <code>«Surname», «Forename»</code> then a tab and <code>«Extension»</code>, and press Enter once at the end so each entry starts on a new line.</li>
+<li>Put any heading in a separate document or add it after merging, because anything in the master is repeated for every record.</li>
+<li>Sort and filter the records, then merge to a new document.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Letters</th><th>Labels</th><th>Directory</th></tr></thead>
+<tbody>
+<tr><td>Output</td><td>One document (or page) per record</td><td>Many records per page, one per label</td><td>All records in one continuous list</td></tr>
+<tr><td>Master holds</td><td>A whole letter</td><td>The design of one label, repeated</td><td>The layout of one entry</td></tr>
+<tr><td>Example</td><td>Bills, reminders</td><td>Envelope labels, tickets</td><td>Phone list, catalogue</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Linking a master document to a source file</h3>
+<ol>
+<li>In the master document choose to select recipients from an existing list.</li>
+<li>Browse to the source file and choose the sheet, table or query that holds the data. For a CSV or text file, confirm the separator and that the first row holds the field names.</li>
+<li>Check the recipient list shows the expected fields and number of records.</li>
+<li>Insert each merge field from the list of field names at the right place.</li>
+</ol>
+<h4>Identifying and using correct field names</h4>
+<ul>
+<li>The field names come from the first row of the data source. Use the field that really holds the data you need (for example <code>Address1</code> to <code>Address3</code> for a posted letter, not <code>Email</code>).</li>
+<li>A field typed by hand with a wrong name (or a name changed in the source after linking) gives an error or a blank in every document.</li>
+<li>Put spaces and punctuation between fields yourself: <code>«Title» «Initial» «Surname»</code> needs a space between each field. After "Dear", use the title and surname, not the forename, in a formal letter.</li>
+<li>Some characters in a field name (spaces, ?) may be changed or removed by the software, so check the name in the field list.</li>
+</ul>
+<h4>Embedding a chart or table</h4>
+<ul>
+<li>A <strong>table</strong> in the master document can hold merge fields in its cells, so each letter shows that record's values in a neat grid, for example a row for each module with <code>«Mark1»</code> and <code>«Grade1»</code>.</li>
+<li>A <strong>chart</strong> made in a spreadsheet can be embedded (or linked) in the master document, so it appears in every merged document, for example a chart of this year's prices. The chart is part of the fixed content: it is the same in every copy.</li>
+</ul>
+<pre class="code" data-lang="text"><code>Module      | Mark                     | Grade
+Databases   | { MERGEFIELD DB_Mark }   | { MERGEFIELD DB_Grade }
+Spreadsheets| { MERGEFIELD SS_Mark }   | { MERGEFIELD SS_Grade }</code></pre>
+
+<h3 class="sub-title">Inserting fields</h3>
+<p class="explanation">A <strong>field</strong> is a code in a document that the software replaces with a value. You can switch the view between field codes (<code>{ DATE \@ "dd MMMM yyyy" }</code>) and their results (16 December 2026). Field braces must be inserted with the software's insert-field command; braces typed from the keyboard are just text.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kind of field</th><th>What it inserts</th><th>Field code example</th></tr></thead>
+<tbody>
+<tr><td>Specified merge field</td><td>The value of a field from the current record.</td><td><code>{ MERGEFIELD Forename }</code></td></tr>
+<tr><td>Document property</td><td>A property stored with the file: author, title, subject, company, keywords.</td><td><code>{ DOCPROPERTY Author }</code>, <code>{ TITLE }</code></td></tr>
+<tr><td>Document field</td><td>Information about the document itself: file name (and path), page number, number of pages.</td><td><code>{ FILENAME \p }</code>, <code>{ PAGE }</code>, <code>{ NUMPAGES }</code></td></tr>
+<tr><td>Date field</td><td>Today's date, updated when the document is merged or opened.</td><td><code>{ DATE \@ "dd MMMM yyyy" }</code></td></tr>
+<tr><td>Time field</td><td>The current time.</td><td><code>{ TIME \@ "HH:mm" }</code></td></tr>
+</tbody></table></div>
+<p class="explanation">The <code>\@</code> switch sets a date or time format. It also works on a merged date: <code>{ MERGEFIELD Expiry \@ "dd-MMM" }</code> shows 30-Jun.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Format picture</th><th>Result for 5 March 2026</th></tr></thead>
+<tbody>
+<tr><td><code>dd MMMM yyyy</code></td><td>05 March 2026</td></tr>
+<tr><td><code>dd-MM-yyyy</code></td><td>05-03-2026</td></tr>
+<tr><td><code>dd.MM.yyyy</code></td><td>05.03.2026</td></tr>
+<tr><td><code>d MMM yy</code></td><td>5 Mar 26</td></tr>
+<tr><td><code>dddd</code></td><td>Thursday</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Capital <code>M</code> is month; small <code>m</code> is minutes. <code>dd/mm/yyyy</code> would put the minutes where the month should be. A date typed as text is not a date field: practical marks need a field that updates.</p></div>
+<div class="callout tip"><p>A number can be formatted with the <code>\#</code> switch: <code>{ MERGEFIELD Balance \# "$#,##0.00" }</code> shows 1250.5 as $1,250.50. Data from a spreadsheet can otherwise appear with many decimal places.</p></div>
+
+<h3 class="sub-title">Setting up fields</h3>
+<h4>Fields for manual completion: Fill-in and Ask</h4>
+<p class="explanation">Some information is not in the data source and changes each time the merge is run, such as the date of the next event. A field can <strong>prompt</strong> the user to type it during the merge.</p>
+<ul>
+<li>A <strong>Fill-in</strong> field shows a prompt and puts the answer where the field is.</li>
+<li>An <strong>Ask</strong> field shows a prompt and stores the answer in a <strong>bookmark</strong>. It shows nothing itself: you insert a <code>{ REF bookmark }</code> field wherever the answer is needed, so one answer can appear in several places.</li>
+</ul>
+<pre class="code" data-lang="text"><code>{ FILLIN "Type the date of the open evening, for example 12 March" \d "12 March" \o }
+
+{ ASK EventDate "Type the date of the open evening, for example 12 March" \d "12 March" \o }
+We look forward to seeing you on { REF EventDate }. Please reply before { REF EventDate }.</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>"Type the date ..."</code></td><td>The prompt shown to the user.</td></tr>
+<tr><td><code>\d "12 March"</code></td><td>The default answer, used if the user just presses OK.</td></tr>
+<tr><td><code>\o</code></td><td>Ask once, at the start of the merge, and use the answer in every merged document. Without it, the user is asked for every record.</td></tr>
+<tr><td><code>EventDate</code></td><td>(Ask only) the bookmark name that stores the answer.</td></tr>
+</tbody></table></div>
+<p class="explanation">An appropriate prompt says exactly what to enter and in what form ("Type the event date as day and month, for example 12 March"), so the answer fits the sentence it goes into. Without <code>\o</code>, the prompt should make clear which record it is for, so a different value can be typed for each.</p>
+<div class="callout ms"><p>"Explain how a field can prompt for and insert the event date in the invitations" (4 marks): insert a FILLIN field where the date goes; add the prompt text; use the right syntax with switches; <code>\d</code> gives default text; <code>\o</code> asks once and uses the answer in all merged invitations.</p></div>
+
+<h4>Fields for automatic completion: calculations</h4>
+<p class="explanation">A <strong>formula field</strong> (<code>=</code>) calculates a result from merge fields and numbers, and puts it in each document.</p>
+<pre class="code" data-lang="text"><code>Price after your 10% discount: { = { MERGEFIELD Price } * 0.9 \# "$#,##0.00" }
+Total modules taken: { = { MERGEFIELD Passes } + { MERGEFIELD Fails } }</code></pre>
+<p class="explanation">For a record with Price 80, the first line shows $72.00. The usual operators are <code>+ - * / ^</code>, and functions such as <code>SUM</code>, <code>ROUND</code> and <code>IF</code> can be used inside the formula.</p>
+
+<h4>When and why fields need to be set up</h4>
+<ul>
+<li>When the data is not in the data source and must be typed at merge time (Fill-in, Ask): the same master can be reused for each new event without editing it.</li>
+<li>When a value must be calculated for each recipient (formula fields): no hand calculation, so no arithmetic errors.</li>
+<li>When the document must show today's date, its file name or its author (date, document and property fields): they update automatically.</li>
+<li>When the text must change for different recipients (conditional fields, below).</li>
+</ul>
+
+<h3 class="sub-title">Specifying rules</h3>
+<h4>Selecting recipients: editing, sorting and filtering</h4>
+<ul>
+<li><strong>Editing</strong> the recipient list: tick or untick individual records, correct a value, or add a record. Fine for one or two changes, but practical tasks usually expect a non-manual selection.</li>
+<li><strong>Sorting</strong>: choose a field and ascending or descending order (up to three levels), so the documents come out in that order, for example by score descending, or by postcode for posting.</li>
+<li><strong>Filtering</strong>: set one or more rules made of a field, a comparison and a value, joined by AND or OR. Comparisons include equal to, not equal to, less than, greater than, less than or equal, greater than or equal, is blank, is not blank, contains, does not contain.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>And/Or</th><th>Field</th><th>Comparison</th><th>Compare to</th></tr></thead>
+<tbody>
+<tr><td></td><td><code>Category</code></td><td>Equal to</td><td>Bandages</td></tr>
+<tr><td>And</td><td><code>Sterile</code></td><td>Equal to</td><td>Yes</td></tr>
+</tbody></table></div>
+<p class="explanation">This filter keeps only sterile bandages. A query in a database data source can do the same, with wildcards (<code>Like "M*"</code>) and calculated criteria.</p>
+
+<h4>Excluding recipients</h4>
+<p class="explanation">To leave people out: untick them in the list; filter with "not equal to" (<code>Country</code> not equal to New Zealand; <code>Trader</code> not equal to Tawara Auto Emporium); filter on "is not blank" to leave out records with no email address; or put a rule field in the master document (below). For several named people, combine "not equal to" rules with AND.</p>
+
+<h4>Excluding recipients with conditional fields</h4>
+<p class="explanation"><strong>If Then Else</strong> tests a condition. If it is true, one piece of text (or field) is inserted; otherwise a different one is. It does not remove a record: it changes what that record's document says.</p>
+<pre class="code" data-lang="text"><code>{ IF { MERGEFIELD Balance } &gt; 0 "Please pay the amount due by the end of the month." "Thank you, your account is fully paid." }</code></pre>
+<p class="explanation">The parts are: <code>IF</code>, the expression to test (a field, an operator <code>= &lt;&gt; &lt; &lt;= &gt; &gt;=</code>, a value), the text if true, then the text if false. Text values to compare with go in quotes; with <code>=</code> and <code>&lt;&gt;</code> a text value may use the wildcards <code>*</code> (any characters) and <code>?</code> (one character).</p>
+<pre class="code" data-lang="text"><code>Your meeting is at { IF { MERGEFIELD Pay_Scale } = "M*" "14:00" "09:00" }.</code></pre>
+<p class="explanation">For more than two outcomes, <strong>nest</strong> one IF inside the false (or true) part of another. Three results need two IFs in one nested block:</p>
+<pre class="code" data-lang="text"><code>{ IF { MERGEFIELD Score } &gt;= 70 "You have passed."
+  { IF { MERGEFIELD Score } &gt;= 50 "You may resit the test." "You must retake the course." } }</code></pre>
+<pre class="code" data-lang="text"><code>{ IF { MERGEFIELD Country } = "UK" "London"
+  { IF { MERGEFIELD Country } = "Egypt" "London" "Hong Kong" } }</code></pre>
+<p class="explanation">Two conditions that must both be true (an AND) are also written by nesting: the inner IF is only reached when the outer one is true.</p>
+<pre class="code" data-lang="text"><code>{ IF { MERGEFIELD Warranty } = "Yes"
+  { IF { MERGEFIELD Year } &gt;= 2024 "Your warranty fee will be refunded." "Your warranty is confirmed." }
+  "This car has no warranty." }</code></pre>
+
+<p class="explanation"><strong>Skip Record If</strong> (<code>SKIPIF</code>) compares a field with a value. If the comparison is true, the current record is skipped: no document is produced for it, and the merge goes on to the next record. Put it at the start of the master document.</p>
+<pre class="code" data-lang="text"><code>{ SKIPIF { MERGEFIELD Email } = "" }
+{ SKIPIF { MERGEFIELD Country } = "New Zealand" }
+{ SKIPIF { MERGEFIELD Invite } = "No" }</code></pre>
+<p class="explanation"><strong>Next Record If</strong> (<code>NEXTIF</code>) also compares a field with a value. If the comparison is true, the merge moves to the next record and merges it into the <em>current</em> document, without starting a new one; if false, it carries on as normal. The fields after it take their values from the next record. It is mainly used in labels and directories to control which records share a page, and it can be used to pass over records that should not be merged.</p>
+<pre class="code" data-lang="text"><code>{ NEXTIF { MERGEFIELD Paid } = "Yes" }</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Rule</th><th>If the condition is true</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>If Then Else</td><td>Inserts the first text; otherwise inserts the second.</td><td>Different paragraphs, prices or times for different groups.</td></tr>
+<tr><td>Skip Record If</td><td>No document is made for this record.</td><td>Leave out customers with no email, or one country.</td></tr>
+<tr><td>Next Record If</td><td>Moves to the next record within the same document.</td><td>Labels, directories, passing over records.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Short written questions: If Then Else: a condition is defined; if it is met, specific information is inserted; if not, different information is inserted (3 marks). Skip Record If: it compares a field with a value; if true, the current record is omitted (2 marks). Next Record If: it compares a field with a value using a comparison operator; the result decides whether the next record is merged into the current document (3 marks).</p></div>
+<div class="callout ms"><p>In practical tasks, the conditional text marks are for a single nested block (not several separate IFs) with the correct criteria and text; the selection mark needs an efficient, non-manual method (a filter, query, wildcard or SKIPIF); and the merged output must contain exactly the right number of documents with the right text for named recipients.</p></div>
+
+<h4>When and why rules need to be specified</h4>
+<ul>
+<li>When only some records should get a document: no wasted paper, printing or postage, and no letters to the wrong people (a customer who has already paid, or someone who opted out).</li>
+<li>When different groups need different content: one master document replaces several versions.</li>
+<li>When the order matters: sorted documents are easier to check, post or hand out.</li>
+<li>Rules are applied automatically to every record, so they are faster and more reliable than choosing recipients by hand, and they still work when the data source is updated.</li>
+</ul>
+
+<h3 class="sub-title">Checking a mail merge for errors</h3>
+<ol>
+<li>Check the data source first: validate and verify the data, remove blank rows and duplicates, and check formats.</li>
+<li>Run the spell checker and grammar checker on the master document, then proofread it yourself.</li>
+<li>Show the field codes and check each field name, the spaces and punctuation around fields, and the syntax of every IF, SKIPIF and formula.</li>
+<li>Preview several records, including unusual ones (a blank address line, the longest name, each branch of each IF).</li>
+<li>Check the number of merged documents against the number expected from the data, and spot-check named recipients.</li>
+<li>Check the layout of the merged output: page breaks, consistent fonts, no field codes showing.</li>
+</ol>
+<div class="callout ms"><p>"Describe methods to eliminate errors when creating mail merge documents" (8 marks): spell and grammar checkers; proofreading; verification and validation of the data; checking the source file; checking the placement of merge fields; checking rules; checking spacing and formatting.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which data type should be used for a telephone number such as 07700900123?</p><div class="mcq-options"><button data-why="A Number field removes the leading 0 and you never calculate with a phone number.">Number (long integer)</button><button data-correct>Text</button><button data-why="Currency is for money only.">Currency</button><button data-why="Boolean holds only two values.">Boolean</button></div><p class="mcq-why">Text keeps the leading 0 and any spaces or brackets.</p></div>
-<div class="mcq"><p class="mcq-q">In a table, what is one record?</p><div class="mcq-options"><button data-why="That is a field.">One column</button><button data-why="That is the whole table.">All the data about every item</button><button data-correct>One row holding all the data about one item</button><button data-why="That is a data type.">The kind of data a field can hold</button></div><p class="mcq-why">Rows are records. Columns are fields.</p></div>
-<div class="mcq"><p class="mcq-q">A staff table stores YearsOfService as a number. Why is this poor design?</p><div class="mcq-options"><button data-why="Number is allowed for years.">Years cannot be a number</button><button data-why="Atomic means one value, and this is one value.">The field is not atomic</button><button data-correct>The value goes out of date; store the start date and calculate it</button><button data-why="The size of the type is not the main problem.">The field is too large</button></div><p class="mcq-why">Calculated values should be worked out when needed, so they are always correct.</p></div>
-<div class="mcq"><p class="mcq-q">A field holds the length of a class in hours, such as 1.5. Which type suits it best?</p><div class="mcq-options"><button data-why="Integer cannot hold the decimal part.">Integer</button><button data-why="Byte holds whole numbers only.">Byte</button><button data-correct>Double or decimal</button><button data-why="Date/Time is for dates and times of day.">Date/Time</button></div><p class="mcq-why">A decimal or double number type holds fractions of an hour.</p></div>
+<div class="mcq"><p class="mcq-q">Which field asks the user once for a value and lets it appear in three places in every letter?</p><div class="mcq-options"><button data-why="A Fill-in field inserts its answer only where it is placed.">A Fill-in field with \o</button><button data-correct>An Ask field with \o, and a REF field in each place</button><button data-why="A merge field reads a value from the data source; it does not prompt.">A MERGEFIELD</button><button data-why="SKIPIF leaves out records; it does not prompt.">A SKIPIF field</button></div><p class="mcq-why">Ask stores the answer in a bookmark; REF fields show it wherever it is needed; <code>\o</code> asks only once for the whole merge.</p></div>
+<div class="mcq"><p class="mcq-q">What does <code>{ SKIPIF { MERGEFIELD Email } = "" }</code> do?</p><div class="mcq-options"><button data-why="It does not insert text; that is IF.">Inserts a blank line where the email should be</button><button data-correct>Makes no document for records with a blank email field</button><button data-why="It omits those records rather than asking for them.">Asks the user to type a missing email address</button><button data-why="Sorting is done in the recipient list, not by SKIPIF.">Sorts the records by email address</button></div><p class="mcq-why">If the comparison is true the current record is skipped and the merge goes on to the next one.</p></div>
+<div class="mcq"><p class="mcq-q">Which date field gives "05 March 2026"?</p><div class="mcq-options"><button data-why="Lower-case mm gives minutes, not the month.">{ DATE \@ "dd mm yyyy" }</button><button data-why="This gives 05-03-2026.">{ DATE \@ "dd-MM-yyyy" }</button><button data-correct>{ DATE \@ "dd MMMM yyyy" }</button><button data-why="Typed text is not a field and will not update.">05 March 2026 typed as text</button></div><p class="mcq-why">MMMM gives the full month name; dd gives a two-digit day.</p></div>
+<div class="mcq"><p class="mcq-q">A staff phone list must show every employee in one document. Which master document type is needed?</p><div class="mcq-options"><button data-why="Letters give one document per record.">Letters</button><button data-why="Labels put records into a grid of labels.">Labels</button><button data-why="Emails send one message per record.">Email messages</button><button data-correct>Directory</button></div><p class="mcq-why">A directory merges all records one after another into a single document.</p></div>
+<div class="mcq"><p class="mcq-q">Letters need three different messages depending on a score. What is the best rule?</p><div class="mcq-options"><button data-correct>One nested IF block with two IF fields</button><button data-why="SKIPIF removes records; it cannot choose between messages.">Three SKIPIF fields</button><button data-why="Separate merges triple the work and risk missing records.">Three separate master documents</button><button data-why="A Fill-in field makes the user type each message by hand.">A Fill-in field for each letter</button></div><p class="mcq-why">The second IF goes in the false part of the first, giving three outcomes from one block, as mark schemes require.</p></div>
 
-<!-- coverage: "construct and amend relational databases: tables, records, fields, relationships" -> Tables, records, fields and relationships (h3) -->
-<!-- coverage: "text (limited length, unlimited length, memo)" -> Text (h3) -->
-<!-- coverage: "number (byte, integer, long integer, double, decimal)" -> Number (h3) -->
-<!-- coverage: "date/time, currency, Boolean (yes/no, on/off, true/false)" -> Date/time, currency and Boolean (h3) -->
-<!-- coverage: "format data types using common and customised formats" -> Formatting data types (h3) -->
-<!-- coverage: "evaluate appropriateness and effectiveness of a data structure for a scenario" -> Evaluating a data structure (h3) -->
+<!-- coverage: "when and why mail merge is used" -> When and why mail merge is used (h3), list and advantages/drawbacks table, ms callout -->
+<!-- coverage: "the need for data sources and master documents" -> Data sources and master documents (h3), SVG diagram -->
+<!-- coverage: "creating/editing and using source data" -> Creating, editing and using source data (h3), steps, offer code derive, proofreading ms callout -->
+<!-- coverage: "master document for letters" -> Letters (h4) -->
+<!-- coverage: "master document for labels (including custom labels)" -> Labels, including custom labels (h4), custom label derive -->
+<!-- coverage: "master document for a directory" -> A directory (h4), comparison table -->
+<!-- coverage: "link a master document to a source file" -> Linking a master document to a source file (h3) steps -->
+<!-- coverage: "identifying and using correct field names" -> Identifying and using correct field names (h4) -->
+<!-- coverage: "embedding a chart/table" -> Embedding a chart or table (h4) -->
+<!-- coverage: "inserting specified merge fields" -> Inserting fields (h3) table row Specified merge field -->
+<!-- coverage: "inserting document properties" -> Inserting fields (h3) table row Document property -->
+<!-- coverage: "inserting document fields" -> Inserting fields (h3) table row Document field -->
+<!-- coverage: "inserting date/time fields" -> Inserting fields (h3) table rows Date and Time, format table, warn callout -->
+<!-- coverage: "setting up fields for manual completion: using Fill-in and Ask fields" -> Fields for manual completion (h4), listing, switches table, ms callout -->
+<!-- coverage: "creating appropriate prompts to the user for manual completion" -> Fields for manual completion (h4), paragraph on appropriate prompts -->
+<!-- coverage: "for automatic completion calculations, including inserting formulas" -> Fields for automatic completion: calculations (h4) -->
+<!-- coverage: "when and why fields need to be set up" -> When and why fields need to be set up (h4) -->
+<!-- coverage: "rules for selecting recipients: editing, sorting, filtering" -> Selecting recipients: editing, sorting and filtering (h4), filter table -->
+<!-- coverage: "rules for excluding recipients" -> Excluding recipients (h4) -->
+<!-- coverage: "excluding recipients by inserting conditional fields: If Then Else" -> Excluding recipients with conditional fields (h4), IF listings including wildcard and nested IFs -->
+<!-- coverage: "excluding recipients by inserting conditional fields: Skip Record If" -> SKIPIF paragraph and listing, rules table -->
+<!-- coverage: "excluding recipients by inserting conditional fields: Next Record If" -> NEXTIF paragraph and listing, rules table -->
+<!-- coverage: "when and why rules need to be specified" -> When and why rules need to be specified (h4) -->
+<!-- coverage: (digest) eliminating errors and proofreading -> Checking a mail merge for errors (h3), ms callout -->

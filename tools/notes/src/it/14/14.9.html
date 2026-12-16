@@ -1,0 +1,290 @@
+<h2 class="section-title" id="sp-14-9"><span class="spec-badge"><small>Spec</small>14.9</span>Network security</h2>
+
+<div class="callout spec"><p>You must be able to: describe the threats to a network (brute force attacks, denial of service, botnets, malware, malicious actors, SQL injection and poor network policies); explain their impact on individuals and organisations (data destruction, manipulation and modification, theft by unauthorised users, identity theft); describe how networks are protected physically (barriers, locks, surveillance, alarms, security guards) and by software (biometrics, anti-malware, anti-virus and anti-spyware, encryption, access rights and permissions); explain how firewalls are configured to control access; and evaluate the advantages and disadvantages of each method.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>brute force</strong> attack tries every possible password or key until one works. Long, complex passwords and account lockouts defeat it.</li>
+<li>A <strong>denial of service</strong> (DoS) attack floods a server with requests so that genuine users cannot get through. A distributed attack (DDoS) uses many devices, often a <strong>botnet</strong>.</li>
+<li><strong>SQL injection</strong> types SQL code into a web form so that the database runs it, for example to log in without a password or to delete a table.</li>
+<li>Physical methods keep people away from the hardware; software methods stop people who reach the system from using or reading the data. Good security uses both in layers.</li>
+<li>A <strong>firewall</strong> checks every packet against a set of rules (source and destination IP address, port, protocol) and allows or blocks it. A good configuration denies everything not explicitly allowed.</li>
+</ul>
+
+<h3 class="sub-title">Network security threats</h3>
+
+<h4>Brute force</h4>
+<p class="explanation">A <strong>brute force attack</strong> uses software to try every possible combination of characters until it finds the right password, PIN or encryption key. A <strong>dictionary attack</strong> is a quicker version that tries common words and passwords first. Brute force always works in the end, but the time it takes grows very fast with the length of the password and the number of different characters allowed.</p>
+<div class="derive" data-title="How long would a brute force attack take?">
+<div class="step"><p>An attacker can try 1 billion (10<sup>9</sup>) passwords a second. How many combinations are there for a 4-digit PIN, and for an 8-character password using upper case, lower case and digits?</p></div>
+<div class="step"><p>4-digit PIN: 10 choices per position, so 10<sup>4</sup> = 10,000 combinations. Found in a hundred-thousandth of a second.</p></div>
+<div class="step"><p>8 characters from 26 + 26 + 10 = 62 symbols: 62<sup>8</sup> &asymp; 2.2 &times; 10<sup>14</sup> combinations, about 2.2 &times; 10<sup>5</sup> seconds, which is about 2.5 days to try them all.</p><p class="why">Adding symbols and length multiplies the work. A 12-character password from about 90 symbols has about 2.8 &times; 10<sup>23</sup> combinations: millions of years at that rate. Locking the account after a few wrong attempts stops online brute force altogether.</p></div>
+</div>
+
+<h4>Denial of service (DoS)</h4>
+<p class="explanation">A <strong>denial of service attack</strong> sends a server or network so many requests (or such large amounts of traffic) that it runs out of bandwidth, memory or processing power. It slows down or crashes, so genuine users are denied the service. In a <strong>distributed denial of service</strong> (DDoS) attack the requests come from thousands of devices with many different IP addresses, so they are hard to block. Data is not usually stolen, but the organisation loses sales and reputation, and a DoS can be used to distract staff while another attack takes place.</p>
+<div class="callout ms"><p>"Describe a DoS attack and suggest non-physical ways to reduce the risk" credits: overwhelming a server with requests, often from multiple IP addresses, so legitimate users cannot get service; then firewall rules that block or limit traffic from suspicious addresses, traffic analysis to spot unusual patterns, sending attack traffic to a "black hole" (sinkhole), and scrubbing centres that filter traffic before it arrives.</p></div>
+
+<h4>Botnets</h4>
+<p class="explanation">A <strong>botnet</strong> (robot network) is a group of internet-connected devices (computers, phones, cameras, routers, smart devices) that have been infected with <strong>bot</strong> malware and are controlled by a third party, the <strong>bot herder</strong>, without their owners knowing.</p>
+<ol>
+<li><strong>Set-up</strong>: the bot malware is installed unnoticed, through an infected email attachment, a download, a weak default password or an unpatched flaw. It can spread itself to other devices.</li>
+<li><strong>Control</strong>: each bot contacts a <strong>command and control (C&amp;C) server</strong>, or other bots, over the internet (for example through chat channels or websites) and waits for orders.</li>
+<li><strong>Use</strong>: the herder orders the bots to carry out DDoS attacks, send spam and phishing emails, log keystrokes and steal passwords and card details, install other malware or spyware, or use the owners' processing power and bandwidth (for example to mine cryptocurrency).</li>
+</ol>
+
+<h4>Malware</h4>
+<p class="explanation"><strong>Malware</strong> (malicious software) is any software written to damage a system, disrupt it or gain unauthorised access to data.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Virus</td><td>Attaches itself to a program or file and copies itself when that file is run. Can delete or corrupt data and fill storage.</td></tr>
+<tr><td>Worm</td><td>Spreads by itself across a network, with no host file and no user action. Uses up bandwidth.</td></tr>
+<tr><td>Trojan horse</td><td>Pretends to be useful software but carries a hidden harmful payload, often a backdoor that lets an attacker in.</td></tr>
+<tr><td>Spyware</td><td>Secretly records what the user does and sends it to a third party.</td></tr>
+<tr><td>Keylogger</td><td>Records every key pressed, to capture passwords and card numbers.</td></tr>
+<tr><td>Ransomware</td><td>Encrypts the victim's files and demands payment for the key.</td></tr>
+<tr><td>Adware and rootkits</td><td>Adware shows unwanted adverts; a rootkit hides deep in the operating system and gives the attacker administrator control while hiding other malware.</td></tr>
+</tbody></table></div>
+
+<h4>Malicious actors (perpetrators)</h4>
+<p class="explanation">A <strong>malicious actor</strong> (perpetrator, threat actor) is a person or group who deliberately attacks a network. Knowing who might attack helps decide how strong the defences must be.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Actor</th><th>Usual aim</th></tr></thead>
+<tbody>
+<tr><td>Cybercriminals</td><td>Money: stealing card details and identities, ransomware.</td></tr>
+<tr><td>Hackers and "script kiddies"</td><td>Challenge or reputation; script kiddies use ready-made tools with little skill.</td></tr>
+<tr><td>Hacktivists</td><td>A political or social cause: defacing websites, DoS, leaking data.</td></tr>
+<tr><td>Insiders (current or former employees)</td><td>Revenge or money. Dangerous because they already have access and know the systems.</td></tr>
+<tr><td>Competitors</td><td>Industrial espionage: stealing designs, prices and customer lists.</td></tr>
+<tr><td>State-sponsored groups</td><td>Spying, or disrupting another country's infrastructure. Highly skilled and well funded.</td></tr>
+</tbody></table></div>
+
+<h4>SQL injection</h4>
+<p class="explanation">Many websites build an SQL query from what a user types into a form. In an <strong>SQL injection</strong> attack the attacker types SQL code instead of normal data. If the site joins the input straight into its query, the database runs the attacker's code. This can log the attacker in without a password, show every record in a table, change data or delete a whole table.</p>
+<p class="explanation">The login page below builds its query by pasting the username and password between quote marks. The attacker types <code>anything</code> as the username and <code>' OR '1'='1</code> as the password. The query becomes:</p>
+<pre class="code" data-lang="sql"><code>SELECT * FROM Users WHERE username = 'anything' AND password = '' OR '1'='1';</code></pre>
+<p class="explanation">AND is worked out before OR, so the condition is "(username and password match) OR '1'='1'". Since '1'='1' is always true, every row is returned and the attacker is let in. Run it and see.</p>
+<div class="runner" data-lang="sql" data-title="SQL injection on a login query"><pre class="runner-setup">CREATE TABLE Users (username TEXT, password TEXT, role TEXT);
+INSERT INTO Users VALUES ('amira', 'T7#qLm29!x', 'admin');
+INSERT INTO Users VALUES ('ben', 'Rain-forest-88', 'staff');
+INSERT INTO Users VALUES ('chen', 'p@ssW0rd2024', 'staff');</pre><pre>SELECT * FROM Users WHERE username = 'anything' AND password = '' OR '1'='1';</pre></div>
+<p class="explanation">Prevention: use <strong>parameterised queries</strong> (prepared statements), so input is always treated as data and never as code; validate input (reject quote marks and SQL keywords where they are not expected); give the web application's database account only the access rights it needs; and do not show database error messages to users.</p>
+
+<h4>(Poor) network policies</h4>
+<p class="explanation">A <strong>network policy</strong> is the set of rules an organisation sets for using and managing its network. If the policies are poor, or are not enforced, the network is open to attack even with good hardware and software. Examples of poor policy:</p>
+<ul>
+<li>A weak password policy: short passwords allowed, never changed, shared or written down, default passwords left on devices.</li>
+<li>No policy for installing updates and security patches, so known flaws stay open.</li>
+<li>Users given more access rights than their job needs; accounts of staff who have left are not removed.</li>
+<li>No acceptable use policy, so staff download unsafe files, use peer-to-peer file sharing or plug in unknown USB drives.</li>
+<li>Personal devices (bring your own device) allowed on the network without checks.</li>
+<li>No staff training about phishing; no backup policy; no logging or monitoring.</li>
+</ul>
+<div class="derive" data-title="Why did the password policy reject these passwords?">
+<div class="step"><p>A strict password policy requires at least 8 characters, with upper case, lower case, digits and symbols, and no simple patterns. It rejected <code>abc</code> and <code>1234AAA</code>. Explain why.</p></div>
+<div class="step"><p><code>abc</code>: too short (3 characters); only lower-case letters; a simple, easily guessed sequence. A brute force or dictionary attack finds it at once.</p></div>
+<div class="step"><p><code>1234AAA</code>: too short (7); a sequence of digits and repeated characters; no lower case and no symbols.</p><p class="why">A strong example would be long and mixed, such as a passphrase of unrelated words with digits and symbols added.</p></div>
+</div>
+
+<div class="callout ms"><p>Extra (not in the 14.9 syllabus list, but asked in older papers): spoofing. <strong>DNS spoofing</strong> (cache poisoning) puts a false IP address in a DNS server so users are sent to a fake site; reduce it with secure DNS using digital signatures and HTTPS certificate checks. <strong>ARP spoofing</strong> links the attacker's MAC address to another device's IP address on a LAN so traffic is diverted to the attacker; reduce it with fixed ARP entries and switch security features. Virtual private networks are covered with network types earlier in this topic.</p></div>
+
+<h3 class="sub-title">Impact of network security threats</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Impact</th><th>Meaning and example</th><th>Effect on individuals</th><th>Effect on organisations</th></tr></thead>
+<tbody>
+<tr><td>Data destruction</td><td>Data is deleted or made unusable, for example a database record is deleted, or ransomware encrypts files.</td><td>Loss of photos, work and records that cannot be replaced.</td><td>Cannot trade or serve customers; cost of recovery; may break the law on keeping records.</td></tr>
+<tr><td>Manipulation and modification</td><td>Data is changed to a different value without permission, for example a spreadsheet cell changed from 100 to 101, or a price, grade or bank balance altered.</td><td>Wrong records (medical, exam, financial) may lead to wrong decisions about them.</td><td>Wrong decisions based on false data; fraud; loss of trust in data integrity. Small changes may go unnoticed for a long time.</td></tr>
+<tr><td>Theft by unauthorised users</td><td>Data is copied and taken: customer lists, designs, card details, passwords.</td><td>Money stolen from accounts; personal details sold or published.</td><td>Loss of trade secrets to competitors; fines for breaking data protection law; legal action by customers; damaged reputation.</td></tr>
+<tr><td>Identity theft</td><td>A criminal uses stolen personal details (name, date of birth, address, ID numbers, card details) to pretend to be the victim.</td><td>Loans, credit cards and purchases taken out in their name; damaged credit rating; stress and time to put it right.</td><td>Must compensate customers; may be used to open fraudulent accounts with the organisation.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "explain data destruction and data modification, with an example" (2 marks each): 1 mark for the definition (destruction is deleting data; modification is changing data to a different value) and 1 for an example (deleting a record from a database; changing a cell in a spreadsheet from 100 to 101).</p></div>
+
+<h3 class="sub-title">Physical methods of preventing security issues</h3>
+<p class="explanation">Physical security stops unauthorised people reaching the hardware: servers, network cabinets, computers and storage. If someone can sit at a server or carry off a disk, most software protection can be bypassed.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>How it protects</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Barriers</td><td>Fences, turnstiles, gates and security doors control who enters a site or room.</td><td>Visible deterrent; only people with a pass get in.</td><td>Expensive; people can "tailgate" through behind someone; can be climbed.</td></tr>
+<tr><td>Locks</td><td>Locked server rooms and cabinets; keypads, swipe cards or biometric locks on doors; cable locks bolting computers to desks.</td><td>Cheap and simple; electronic locks log who entered and when.</td><td>Keys and cards can be lost, copied or lent; codes can be seen or shared; a lock is useless if left open.</td></tr>
+<tr><td>Surveillance</td><td>CCTV cameras watch entrances and server rooms.</td><td>Deters intruders; records evidence; one person can watch many areas.</td><td>Only useful if someone watches or reviews it; privacy concerns; cameras can be avoided or disabled.</td></tr>
+<tr><td>Alarm systems</td><td>Sensors (infrared, door contacts, glass break) sound an alarm or alert a control centre.</td><td>Work 24 hours a day; quick response.</td><td>False alarms; must be set every time; intruders may act before help arrives.</td></tr>
+<tr><td>Security guards</td><td>Check passes and visitors, patrol the site, respond to alarms.</td><td>Can use judgement and react to the unexpected; strong deterrent.</td><td>Expensive (wages, 24-hour cover); can be bribed, tricked or make mistakes.</td></tr>
+</tbody></table></div>
+<p class="explanation">Other physical steps include positioning screens so they cannot be overlooked, security marking equipment, locking windows and keeping backups in a locked fire-proof safe. Physical methods do nothing against attacks that come in over the internet.</p>
+<div class="callout ms"><p>"Evaluate physical security methods" (8 marks, levels marked) needs the advantages and disadvantages of at least three methods, explained in the context, and a reasoned conclusion, for example "physical methods are essential for the server room but must be combined with software methods because most attacks arrive over the network".</p></div>
+
+<h3 class="sub-title">Software methods of preventing unauthorised access</h3>
+
+<h4>Biometric methods</h4>
+<p class="explanation"><strong>Biometrics</strong> identify a person by a unique physical or behavioural characteristic: fingerprint, face, iris or retina, voice, hand shape, or typing rhythm. At <strong>enrolment</strong> the characteristic is scanned and stored as a template. At login it is scanned again and compared with the template; access is given if they match closely enough. The software controls access to the computer, network or files.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Unique to each person, so very hard to forge or guess.</td><td>Enrolment and scanners cost money; every user must be enrolled.</td></tr>
+<tr><td>Cannot be forgotten, lost or lent to someone else like a password or card.</td><td>Errors: genuine users may be rejected (false rejection), impostors occasionally accepted (false acceptance).</td></tr>
+<tr><td>Quick to use; proves the person was actually present.</td><td>Characteristics change: cut fingers, injury, ageing, a cold affecting the voice.</td></tr>
+<tr><td>Can be combined with a password (two-factor authentication).</td><td>Privacy objections to storing body data; if the stored template is stolen it cannot be changed like a password.</td></tr>
+</tbody></table></div>
+
+<h4>Anti-malware, anti-virus and anti-spyware software</h4>
+<p class="explanation"><strong>Anti-malware</strong> is the general term for software that detects and removes malware. <strong>Anti-virus</strong> software is aimed mainly at viruses, worms and Trojans; <strong>anti-spyware</strong> looks for spyware, keyloggers and adware. Modern packages do all of these. They protect data, files and systems by:</p>
+<ul>
+<li>scanning files, emails, downloads and USB drives when they arrive and when they are opened (real-time scanning), and scanning the whole disk on a schedule;</li>
+<li>comparing files with a database of <strong>signatures</strong> (patterns of code) of known malware;</li>
+<li>using <strong>heuristics</strong> and behaviour monitoring to spot new malware that acts suspiciously (for example a program trying to encrypt many files or send keystrokes out);</li>
+<li><strong>quarantining</strong> infected files (moving them to a safe area where they cannot run) or deleting them;</li>
+<li>anti-spyware also blocks tracking and stops data being sent out secretly.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Detects and removes known malware automatically before it does harm.</td><td>Must be updated constantly; a new (zero-day) virus may not be in the signature database yet.</td></tr>
+<tr><td>Real-time protection without the user having to do anything.</td><td>Slows the computer while scanning; licences cost money.</td></tr>
+<tr><td>Anti-spyware protects passwords and personal data from keyloggers.</td><td>False positives can quarantine genuine files; it cannot repair data already destroyed.</td></tr>
+</tbody></table></div>
+
+<h4>Encryption</h4>
+<p class="explanation"><strong>Encryption</strong> scrambles data (plaintext) into a form that cannot be understood (ciphertext) using an algorithm and a <strong>key</strong>. Only someone with the correct key can decrypt it. It protects data <strong>in transit</strong> (HTTPS, VPNs, encrypted Wi-Fi) and data <strong>at rest</strong> (encrypted files, whole-disk encryption on laptops and USB drives). <strong>Symmetric</strong> encryption uses the same key to encrypt and decrypt; <strong>asymmetric</strong> encryption uses a public key to encrypt and a private key to decrypt.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Stolen or intercepted data is useless to the thief without the key.</td><td>Does not stop data being deleted, changed or stolen; it only stops it being read.</td></tr>
+<tr><td>Protects data on lost laptops and memory sticks.</td><td>If the key or password is lost, the data is lost too.</td></tr>
+<tr><td>Helps meet data protection laws.</td><td>Encrypting and decrypting takes processing time; ransomware uses encryption against the victim.</td></tr>
+</tbody></table></div>
+
+<h4>Access rights and permissions</h4>
+<p class="explanation"><strong>Access rights</strong> (permissions) decide what each authenticated user can do with each file, folder or resource. After a user logs in, the system checks an <strong>access control list</strong> (ACL) stored with the file or folder, listing users or groups and their rights.</p>
+<ul>
+<li><strong>Read</strong>: open and view (and copy) a file, or list a folder.</li>
+<li><strong>Write</strong> (modify): change or delete the file, or add files to a folder.</li>
+<li><strong>Execute</strong>: run a program or script.</li>
+<li>Rights are usually given to <strong>groups</strong> (by job role) rather than individuals, so a new member of staff is simply added to the right group.</li>
+<li>Rights set on a folder <strong>cascade</strong> (are inherited) to the files and folders inside it.</li>
+<li><strong>Deny by default</strong>: anyone not listed has no access. Give each user only what their job needs (least privilege).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Folder: Personnel records</th><th>Read</th><th>Write</th><th>Execute</th></tr></thead>
+<tbody>
+<tr><td>HR managers</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>HR assistants</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Department heads</td><td>Own department only</td><td>No</td><td>No</td></tr>
+<tr><td>All other staff</td><td>No (denied by default)</td><td>No</td><td>No</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages of access rights</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Users see only the data they need, which limits damage from mistakes and dishonest staff.</td><td>Takes time to set up and must be kept up to date as staff join, move and leave.</td></tr>
+<tr><td>Read-only access stops accidental or deliberate modification and destruction.</td><td>If an administrator account is hacked, all rights can be changed.</td></tr>
+<tr><td>Changes are quick for whole groups; access can be logged.</td><td>Too strict and staff cannot do their jobs; too loose and data is exposed.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain how different access rights can control access to files" (6 marks) credits: rights set for each user or group; held in access control lists; applied to files and folders; cascading from folders; deny by default; and what read, write and execute each allow. Just naming "read and write" scores little: say what each lets the user do.</p></div>
+
+<h3 class="sub-title">How firewalls are configured to control access</h3>
+<p class="explanation">A <strong>firewall</strong> is hardware or software that sits between two networks (usually the internal network and the internet) and checks all traffic passing between them. The network manager configures it with <strong>rules</strong>. Each packet is compared with the rules in order, and the first rule that matches decides whether it is allowed or dropped.</p>
+<ul>
+<li><strong>Packet filtering</strong>: rules check the source and destination IP address, the port number (which identifies the service, such as 443 for HTTPS) and the protocol (TCP or UDP).</li>
+<li><strong>Allow lists and block lists</strong>: traffic from listed trusted addresses is allowed; traffic from known bad addresses is blocked.</li>
+<li><strong>Default deny</strong>: the last rule blocks everything not explicitly allowed.</li>
+<li><strong>Stateful inspection</strong>: the firewall remembers connections started from inside and only lets in replies that belong to them.</li>
+<li><strong>Application (proxy) filtering</strong>: checks the content, for example blocking certain websites, file types or applications.</li>
+<li><strong>Outbound rules</strong> stop internal programs (such as spyware or a keylogger) sending data out.</li>
+<li><strong>Logging and alerts</strong>: blocked attempts are recorded and the administrator is warned of attacks.</li>
+</ul>
+<div class="derive" data-title="Reading a firewall rule set">
+<div class="step"><p>A small company's firewall has these inbound rules, checked from the top:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rule</th><th>Source IP</th><th>Destination</th><th>Port</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>203.0.113.0 to .255 (known attackers)</td><td>Any</td><td>Any</td><td>Deny</td></tr>
+<tr><td>2</td><td>Any</td><td>Web server 192.168.10.5</td><td>443 (HTTPS)</td><td>Allow</td></tr>
+<tr><td>3</td><td>Head office 198.51.100.7</td><td>File server 192.168.1.20</td><td>22 (SSH)</td><td>Allow</td></tr>
+<tr><td>4</td><td>Any</td><td>Any</td><td>Any</td><td>Deny</td></tr>
+</tbody></table></div>
+<p>What happens to (a) an HTTPS request from a customer to the web server, (b) an SSH login attempt from a café to the file server, (c) any packet from 203.0.113.50?</p></div>
+<div class="step"><p>(a) The customer's address is not in the blocked range, so rule 1 does not match. Rule 2 matches (web server, port 443): allowed.</p></div>
+<div class="step"><p>(b) Rule 3 only allows SSH from head office's address. The café's address does not match, so rule 4 (default deny) drops it and it is logged.</p></div>
+<div class="step"><p>(c) Rule 1 matches first: denied, even if it is aimed at the web server on port 443.</p><p class="why">The order matters: the first matching rule wins. That is why block rules go before allow rules and the default deny goes last.</p></div>
+</div>
+
+<h4>Two firewalls and a DMZ</h4>
+<p class="explanation">An organisation that runs public servers (web, email, FTP) can put them in a <strong>DMZ</strong> (demilitarised zone, or perimeter network) between two firewalls. The external firewall lets internet users reach only the DMZ. The internal firewall has different, stricter rules and controls traffic from the DMZ into the internal LAN, where the file and database servers are. An attacker who takes over the web server still has a second firewall to get through.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="Internet connects to an external firewall, then a DMZ holding web, email and FTP servers, then an internal firewall, then the internal LAN with file and database servers">
+<defs><marker id="arr-14-9-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="10" y="70" width="100" height="70"/>
+<text class="dg-text dg-bold" x="60" y="110" text-anchor="middle">Internet</text>
+<rect class="dg-accent" x="140" y="60" width="100" height="90"/>
+<text class="dg-text dg-bold" x="190" y="100" text-anchor="middle">External</text>
+<text class="dg-text dg-bold" x="190" y="120" text-anchor="middle">firewall</text>
+<rect class="dg-fill" x="270" y="40" width="170" height="130"/>
+<text class="dg-text dg-bold" x="355" y="68" text-anchor="middle">DMZ</text>
+<text class="dg-small" x="355" y="98" text-anchor="middle">web server</text>
+<text class="dg-small" x="355" y="120" text-anchor="middle">email server</text>
+<text class="dg-small" x="355" y="142" text-anchor="middle">FTP server</text>
+<rect class="dg-accent" x="470" y="60" width="100" height="90"/>
+<text class="dg-text dg-bold" x="520" y="100" text-anchor="middle">Internal</text>
+<text class="dg-text dg-bold" x="520" y="120" text-anchor="middle">firewall</text>
+<rect class="dg-box" x="600" y="40" width="110" height="130"/>
+<text class="dg-text dg-bold" x="655" y="68" text-anchor="middle">LAN</text>
+<text class="dg-small" x="655" y="98" text-anchor="middle">file server</text>
+<text class="dg-small" x="655" y="120" text-anchor="middle">database</text>
+<text class="dg-small" x="655" y="142" text-anchor="middle">staff PCs</text>
+<line class="dg-line" x1="110" y1="105" x2="138" y2="105" marker-end="url(#arr-14-9-a)"/>
+<line class="dg-line" x1="240" y1="105" x2="268" y2="105" marker-end="url(#arr-14-9-a)"/>
+<line class="dg-line" x1="440" y1="105" x2="468" y2="105" marker-end="url(#arr-14-9-a)"/>
+<line class="dg-line" x1="570" y1="105" x2="598" y2="105" marker-end="url(#arr-14-9-a)"/>
+<text class="dg-small" x="355" y="200" text-anchor="middle">internet users reach only the DMZ; the LAN is behind both firewalls</text>
+</svg>
+<figcaption>A DMZ between two firewalls. The two firewalls can have different rules, and an attacker must get through both to reach internal data.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages of a firewall</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>One device protects every computer on the network.</td><td>A single point of attack and of failure; if it is breached or fails, the whole network is exposed or cut off.</td></tr>
+<tr><td>Monitors and logs traffic and alerts staff to attacks.</td><td>Badly configured rules leave gaps or block legitimate applications.</td></tr>
+<tr><td>Enforces the organisation's access policies (blocked sites, ports, services).</td><td>Cannot stop malware that arrives by allowed routes (email attachments, USB drives) or a backdoor Trojan already inside.</td></tr>
+<tr><td>Can stop outbound traffic, such as a keylogger sending data out.</td><td>Does not remove malware; does not protect against insiders; can slow traffic.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain how a firewall keeps data safe from unauthorised users" (3 marks): it is a barrier between the networks; it checks the sender's IP address and the port of each packet against lists or rules; it allows or drops the packet; it logs attempts and alerts the administrator. For "why does a second firewall give more security": the attacker must pass two firewalls, the two can have different rules, and the internal servers are protected by both.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of the methods</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Best against</th><th>Main strength</th><th>Main weakness</th></tr></thead>
+<tbody>
+<tr><td>Physical (barriers, locks, CCTV, alarms, guards)</td><td>Theft and tampering by people on site</td><td>Stops direct access to servers and storage</td><td>No use against attacks over the internet; costly</td></tr>
+<tr><td>Biometrics</td><td>Impersonation, shared or stolen passwords</td><td>Unique, cannot be forgotten or lent</td><td>Cost, error rates, privacy</td></tr>
+<tr><td>Strong passwords and lockout</td><td>Brute force, guessing</td><td>Cheap and easy to apply</td><td>Users forget, reuse or write them down</td></tr>
+<tr><td>Anti-malware, anti-virus, anti-spyware</td><td>Malware, botnet infection, keyloggers</td><td>Automatic detection and removal</td><td>Needs constant updates; misses new malware</td></tr>
+<tr><td>Encryption</td><td>Theft and interception of data</td><td>Stolen data cannot be read</td><td>Does not stop deletion or change; key loss</td></tr>
+<tr><td>Access rights</td><td>Insiders, mistakes, unauthorised modification</td><td>Each user gets only what they need</td><td>Must be maintained; admin accounts are a target</td></tr>
+<tr><td>Firewall</td><td>Hackers, DoS, unwanted ports and services</td><td>Protects the whole network at its edge</td><td>Single point of failure; cannot stop allowed-route malware</td></tr>
+<tr><td>Input validation and parameterised queries</td><td>SQL injection</td><td>Input is never run as code</td><td>Every form must be written correctly</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>No single method is enough. In an evaluate question, explain how methods cover each other's weaknesses ("encryption protects data if a laptop is stolen, which the firewall cannot do") and end with a conclusion. Lists without explanation are capped (often at 5 or 6 marks), and one-sided answers lose marks too.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">What is the main aim of a denial of service attack?</p><div class="mcq-options"><button data-why="That describes data theft or spyware.">To copy the data on a server</button><button data-correct>To overload a server so genuine users cannot use it</button><button data-why="That is a brute force attack.">To try every possible password</button><button data-why="That is SQL injection.">To run commands on a database through a web form</button></div><p class="mcq-why">A DoS floods the server with requests; a DDoS does it from many devices, often a botnet.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the best defence against SQL injection?</p><div class="mcq-options"><button data-why="Biometrics control who logs in to a computer, not what is typed into a web form.">Biometric login for staff</button><button data-why="Encryption hides stored data but the database still runs the injected code.">Encrypting the database</button><button data-why="CCTV is physical security and does nothing to web traffic.">CCTV in the server room</button><button data-correct>Parameterised queries, so input is treated only as data</button></div><p class="mcq-why">With a parameterised query, <code>' OR '1'='1</code> is searched for as a password, not run as SQL.</p></div>
+<div class="mcq"><p class="mcq-q">A member of staff can open the price list but cannot change it. Which access right do they have?</p><div class="mcq-options"><button data-why="Write would let them change or delete it.">Write</button><button data-why="Execute lets a user run a program.">Execute</button><button data-correct>Read only</button><button data-why="With no access they could not open it.">No access (deny)</button></div><p class="mcq-why">Read-only access protects data from accidental or deliberate modification.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about a firewall is true?</p><div class="mcq-options"><button data-why="Removing malware is the job of anti-malware software.">It removes viruses from infected files</button><button data-why="It cannot stop malware that comes through allowed routes, such as an email attachment.">It stops all malware entering the network</button><button data-correct>It allows or blocks packets by checking them against rules such as IP address and port</button><button data-why="Encryption is done by other software (HTTPS, VPN, disk encryption).">It encrypts all data leaving the network</button></div><p class="mcq-why">Rules are checked in order and the first match decides; the last rule usually denies everything else.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of biometric access control?</p><div class="mcq-options"><button data-why="That is an advantage: users cannot forget their fingerprint.">It cannot be forgotten</button><button data-correct>A genuine user may be rejected if their characteristic changes, such as a cut finger</button><button data-why="That is an advantage: it is very hard to forge.">It is unique to each person</button><button data-why="That is an advantage: a biometric cannot be lent.">It cannot be shared with a friend</button></div><p class="mcq-why">Error rates, cost, changing characteristics and privacy objections are the credited drawbacks.</p></div>
+
+<!-- coverage: "network security threats: brute force" -> Brute force (h4) with worked example; password policy example -->
+<!-- coverage: "denial of service (DoS)" -> Denial of service (h4), ms callout -->
+<!-- coverage: "botnets" -> Botnets (h4) -->
+<!-- coverage: "malware" -> Malware (h4) table -->
+<!-- coverage: "malicious actors (perpetrators)" -> Malicious actors (h4) table -->
+<!-- coverage: "Structured Query Language (SQL) injection" -> SQL injection (h4), listing and sql runner, prevention -->
+<!-- coverage: "(poor) network policies" -> (Poor) network policies (h4), password policy worked example -->
+<!-- coverage: "impact: data destruction" -> Impact of network security threats (h3) table row and ms callout -->
+<!-- coverage: "manipulation and modification and theft by unauthorised users" -> Impact table rows Manipulation and modification, Theft by unauthorised users -->
+<!-- coverage: "identity theft" -> Impact table row Identity theft -->
+<!-- coverage: "use of barriers, locks, surveillance, alarm systems, security guards" -> Physical methods (h3) table with advantages and disadvantages -->
+<!-- coverage: "biometric methods" -> Biometric methods (h4) with table -->
+<!-- coverage: "anti-malware" and "anti-virus and anti-spyware software for protecting data, files and systems" -> Anti-malware, anti-virus and anti-spyware software (h4) -->
+<!-- coverage: "encryption" -> Encryption (h4) -->
+<!-- coverage: "access rights/permissions for protecting data and files" -> Access rights and permissions (h4), example ACL table, ms callout -->
+<!-- coverage: "how firewalls can be configured to control access to networks" -> How firewalls are configured (h3): rule types, rule set worked example, DMZ diagram, advantages and disadvantages -->
+<!-- coverage: "advantages and disadvantages of the various methods of network security" -> per-method tables; Advantages and disadvantages of the methods (h3) summary table -->
+<!-- coverage: (digest, extra) DNS spoofing, ARP spoofing -> marked extra callout under SQL injection/policies -->

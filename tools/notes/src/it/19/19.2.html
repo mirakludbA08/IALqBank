@@ -1,124 +1,186 @@
-<h2 class="section-title" id="sp-19-2"><span class="spec-badge"><small>Spec</small>19.2</span>User interface</h2>
+<h2 class="section-title" id="sp-19-2"><span class="spec-badge"><small>Spec</small>19.2</span>Vector graphics</h2>
 
-<div class="callout spec"><ul>
-<li>Create data entry forms (to amend and to add data), menus or dashboards, and action buttons.</li>
-<li>Create outputs that help users: data tables, reports, charts, error messages.</li>
-<li>Support users: choose which fields show, help text, meaningful errors and field names, dropdowns, radio buttons, input masks, restricted editing, a clear layout, good design.</li>
-<li>Create and use macros to add functions or shorten tasks.</li>
-<li>Evaluate and justify the user interface for a given problem.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to create and edit vector graphics that meet the needs of their application and audience, using: drawing tools (freehand, Bezier curves, straight lines, shape tools for rectangles, ellipses, circles, arcs, stars, polygons and spirals, and envelopes and perspective); selection tools (including convert to curves, replication and transformations); solid and gradient fills; and node and path editing (adding, moving and deleting nodes, Bezier handles, symmetrical, asymmetrical, cusp and smooth nodes, aligning and distributing nodes). You must also be able to convert a bitmap into editable vector shapes by tracing it, and give the advantages and disadvantages of doing so.</p></div>
 
 <ul class="key-concepts">
-<li>The user interface is how people use the database without touching the tables directly.</li>
-<li>Forms enter or amend data; menus and buttons move the user around; reports and charts show results.</li>
-<li>Good forms show only the needed fields, label them clearly, and restrict wrong or risky input.</li>
-<li>A dropdown, radio buttons or an input mask limits what the user can enter.</li>
-<li>A macro (or code) stores a list of actions behind a button, and can use IF, THEN, ELSE.</li>
-<li>A message that confirms a save should appear only if the save really happened.</li>
+<li>A <strong>vector graphic</strong> is stored as a set of mathematical instructions: shapes, coordinates of their nodes, sizes, line styles and colours. It is not stored as pixels.</li>
+<li>When a vector is resized, the software recalculates the shapes from the instructions, so the edges stay sharp at any size. A bitmap's pixels are stretched or thrown away, so it loses quality.</li>
+<li>A <strong>node</strong> is a control point on a path, at an x-y position. A path runs from node to node; <strong>Bezier handles</strong> on each node set the direction and depth of the curve.</li>
+<li>Node types: <strong>cusp</strong> (sharp corner, handles independent), <strong>smooth</strong> (handles in line, no corner), <strong>symmetrical</strong> (in line and equal length), <strong>asymmetrical</strong> (in line, different lengths).</li>
+<li><strong>Tracing</strong> turns a bitmap into vector shapes automatically. It gives a scalable, editable image but loses detail, reduces colours and often needs correcting by hand.</li>
 </ul>
 
-<h3 class="sub-title">Forms, menus, dashboards and buttons</h3>
-<div class="table-wrap"><table><thead><tr><th>Component</th><th>Purpose</th></tr></thead><tbody>
-<tr><td><strong>Data entry form for new data</strong></td><td>Opens on a blank record, ready for typing. Used to add records.</td></tr>
-<tr><td><strong>Data entry form to amend data</strong></td><td>Shows an existing record, found by a selector or search, so it can be edited and saved.</td></tr>
-<tr><td><strong>Menu</strong></td><td>A form of buttons that open the other forms and reports.</td></tr>
-<tr><td><strong>Dashboard</strong></td><td>A screen that shows key figures and charts at a glance, often with buttons to the detail.</td></tr>
-<tr><td><strong>Action button</strong></td><td>A button that runs a macro or code: save, close, open a form, print a report, clear the form.</td></tr>
-</tbody></table></div>
-<p>A form is <strong>bound</strong> when it is linked to a table or query, so typing changes the table. An <strong>unbound</strong> form is not linked. Its Save button must then run an <strong>append query</strong> or code to copy the values into the table.</p>
-<div class="callout ms"><p>For a data entry form the marks are for: opens ready for entry, only the required fields, an ID or date that is automatic and disabled, a combo box with a lookup list, at least three usability features (labels, title, instructions, sensible size), a clearly labelled save button, all fields saved, a message shown only when the record is valid and saved, and the form clearing for the next record.</p></div>
-
-<h3 class="sub-title">System outputs</h3>
+<h3 class="sub-title">What a vector graphic is</h3>
+<p class="explanation">A <strong>vector graphic</strong> is made of <strong>objects</strong>: lines, curves and shapes. Each object is described by data such as "a circle with its centre at (400, 300), radius 200, a 1 pt black outline and a red fill". To show the image, the software (and then the graphics card) works out which pixels to colour. This is called <strong>rendering</strong> or <strong>rasterising</strong>. Because a monitor is made of pixels, every vector must be converted to a bitmap before it can be displayed, but the file itself keeps the instructions.</p>
+<p class="explanation">The information a vector file stores for each object:</p>
 <ul>
-<li><strong>Data table</strong>: a datasheet or query result on screen. Good for checking or searching.</li>
-<li><strong>Report</strong>: a formatted, printable view with a title and totals (see 19.1).</li>
-<li><strong>Chart</strong>: shows comparisons or trends. Choose the type to suit the data.</li>
-<li><strong>Error message</strong>: tells the user what went wrong and how to fix it.</li>
+<li>the type of shape or the drawing instructions (circle, rectangle, path made of lines and curves);</li>
+<li>its position (the coordinates of its nodes, or its centre) and its dimensions (width, height, radius);</li>
+<li>line (stroke) parameters: width, colour and style (solid, dashed);</li>
+<li>fill: colour, gradient or pattern, and opacity;</li>
+<li>transformations such as rotation angle or skew;</li>
+<li>for text: the characters, font, size and style;</li>
+<li>the stacking order of the objects.</li>
 </ul>
-<p>Choosing a chart type:</p>
-<div class="table-wrap"><table><thead><tr><th>Type</th><th>Best for</th></tr></thead><tbody>
-<tr><td>Bar / column</td><td>Comparing amounts between categories.</td></tr>
-<tr><td>Pie</td><td>Parts of a whole (a few slices only).</td></tr>
-<tr><td>Line</td><td>Change over time.</td></tr>
+<div class="derive" data-title="What does the vector file store for two circles?"><div class="step"><p>A drawing on an 800 &times; 600 grid has a large circle centred at (400, 300) with radius 200, and a smaller circle inside it centred at (500, 300) with radius 100. Describe what a vector file stores.</p></div><div class="step"><p>An instruction to draw a circle, with centre (400, 300) and radius 200. An instruction to draw a second circle, with centre (500, 300) and radius 100.</p></div><div class="step"><p>For each circle: the outline width, style and colour; the fill colour; the opacity; and which circle is in front.</p><p class="why">This is about 100 bytes of text, whatever size the image is shown at. A bitmap of the same image at 800 &times; 600 in 24-bit colour would be 800 &times; 600 &times; 3 = 1 440 000 bytes before compression.</p></div></div>
+<p class="explanation">In an SVG file the same drawing is plain text (XML), so it can be read and edited in a text editor:</p>
+<pre class="code" data-lang="html"><code>&lt;svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"&gt;
+  &lt;circle cx="400" cy="300" r="200" fill="#ffcc00" stroke="#000000" stroke-width="1"/&gt;
+  &lt;circle cx="500" cy="300" r="100" fill="#ff0000" stroke="#000000" stroke-width="1"/&gt;
+&lt;/svg&gt;</code></pre>
+<div class="callout example"><p>One past practical task asked students to open an SVG template in a text editor and change the radius of the inner circle from 40 to 70, then save it. The change is just editing <code>r="40"</code> to <code>r="70"</code>, and the shape redraws perfectly at its new size.</p></div>
+
+<h4>Vector compared with bitmap</h4>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Vector</th><th>Bitmap</th></tr></thead>
+<tbody>
+<tr><td>Stored as</td><td>Mathematical descriptions of objects (coordinates, shapes, attributes)</td><td>A grid of pixels, each with its own colour value</td></tr>
+<tr><td>Resizing</td><td>Shapes are recalculated: no loss of quality, no pixelation</td><td>Pixels are added (interpolated) or removed: enlarging makes it blocky or blurred</td></tr>
+<tr><td>File size</td><td>Small for simple drawings; does not depend on display size</td><td>Depends on resolution and colour depth; large for big images</td></tr>
+<tr><td>Editing</td><td>Each object can be selected, moved, recoloured or reshaped separately</td><td>Edited pixel by pixel or by selected areas</td></tr>
+<tr><td>Realism</td><td>Poor for photographs; best for flat colours, gradients, lines and text</td><td>Photo-realistic, with subtle changes of colour and texture</td></tr>
+<tr><td>Uses</td><td>Logos, icons, diagrams, maps, CAD, outline fonts, SVG in HTML5 web pages, pen plotters and cutters</td><td>Photographs, scanned images, detailed artwork</td></tr>
 </tbody></table></div>
-<p>A good chart has a <strong>meaningful title</strong>, category names on the axis, an axis label or legend, a readable scale or data values, and a size that fits the report. A bar chart with one data series does not need a legend.</p>
-<div class="callout ms"><p>For "create a report displaying the query as a chart" the marks are: a suitable chart type, a meaningful title, names on the axis or legend, an axis label or legend, a scale or data values, and a fit-for-purpose size with the correct data.</p></div>
-<p>The data for a chart usually comes from a totals query:</p>
-<div class="runner" data-lang="sql" data-title="Query that feeds a chart"><pre class="runner-setup">CREATE TABLE sale (id INTEGER PRIMARY KEY, item TEXT, cost REAL);
-INSERT INTO sale VALUES (1,'Cake',12.5),(2,'Cake',14),(3,'Balloons',6),(4,'Music',40),(5,'Balloons',7.5);</pre><pre>SELECT item, SUM(cost) AS TotalCost
-FROM sale
-GROUP BY item
-ORDER BY TotalCost DESC;</pre></div>
+<div class="callout ms"><p>"Explain why vector graphics resize without quality loss but bitmaps usually do not" (6 marks): vectors use mathematical descriptions of shapes; their points are defined on x-y axes; when resized the shapes are recalculated and redrawn; a bitmap is a fixed grid of pixels; when enlarged, pixels have to be added (and when reduced, removed), so the image becomes blocky, blurred or loses detail.</p></div>
+<div class="callout ms"><p>"Evaluate the suitability of vector compared with bitmap graphics for web images and icons" (8 marks). Advantages: they scale to any screen with crisp edges; support transparency; small files load quickly; one version does for all screen sizes; easy to edit. Disadvantages: unsuitable for complex images and photographs; complex gradients are hard; can look different in different browsers; must still be rasterised to display, which needs processing power. At least two of each and a reasoned conclusion are needed for top marks; a bare list is capped at 6.</p></div>
+<div class="callout ms"><p>"Explain why the designer uses the SVG format" (4 marks): it is an open, royalty-free standard; it is text-based XML; it can be imported by many applications; it can be scripted and styled with CSS and animated; it is supported on the web, in print and on mobile devices; it has no compression loss; it scales without loss of quality.</p></div>
 
-<h3 class="sub-title">Supporting users</h3>
-<div class="table-wrap"><table><thead><tr><th>Feature</th><th>What it does</th><th>Example</th></tr></thead><tbody>
-<tr><td>Selecting or omitting fields</td><td>Shows only fields the user needs. Hides keys and automatic fields or makes them read-only.</td><td>No ProgrammerID box to type into.</td></tr>
-<tr><td>Help text</td><td>A prompt, control tip or instruction line that explains what to enter.</td><td>"Enter date as dd/mm/yyyy".</td></tr>
-<tr><td>Meaningful error messages</td><td>Say what is wrong and what to do.</td><td>"Sponsor name is missing. Please type it."</td></tr>
-<tr><td>Sensible field names</td><td>Labels in plain words with spaces.</td><td>"Start date", not "StrtDt".</td></tr>
-<tr><td><strong>Dropdown</strong> (combo box)</td><td>Pick from a list. Stops spelling mistakes. The list can come from a lookup table.</td><td>Level: Beginner, Intermediate, Advanced.</td></tr>
-<tr><td><strong>Radio buttons</strong> (option group)</td><td>Choose exactly one of a few visible options.</td><td>Full time or Part time.</td></tr>
-<tr><td><strong>Input mask</strong></td><td>Forces a pattern as the user types.</td><td>Postcode, phone number, <code>00/00/0000</code> date.</td></tr>
-<tr><td>Restricting editing</td><td>Locks or disables fields, or makes a form view-only, so key data cannot be changed by accident.</td><td>ID field disabled.</td></tr>
-<tr><td>Intuitive layout</td><td>Fields in a logical order, grouped, aligned, with the button at the end.</td><td>Top to bottom, Save at the bottom.</td></tr>
+<h3 class="sub-title">Creating a vector graphic for its application and audience</h3>
+<p class="explanation">Before drawing, read the requirements and plan. A graphic must suit where it will be used (the <strong>application</strong>: a website icon, a printed logo, a sign) and who will see it (the <strong>audience</strong>: children, customers, a company). In a practical task this means:</p>
+<ul>
+<li><strong>Size:</strong> set the page or object size in the units given (px for screen, mm or cm for print), for example a wheel 250 px across, or a jigsaw piece 80 mm square.</li>
+<li><strong>Colours:</strong> use the exact values given (RGB 180,0,0; <code>#505050</code>). Choose colours that suit the audience and that contrast well.</li>
+<li><strong>Proportions and symmetry:</strong> match the picture. Use grids, guides and snapping; draw half a symmetrical shape and reflect a copy.</li>
+<li><strong>Outlines:</strong> set the stroke width and colour (a "thin black outline", "1 pt", "no outline").</li>
+<li><strong>Transparency:</strong> leave the background empty if a transparent background is required.</li>
+<li><strong>Output:</strong> save as SVG, and export bitmaps (PNG for transparency) at the pixel size asked for.</li>
+</ul>
+
+<h3 class="sub-title">Vector drawing tools</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>How it is used</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Freehand (pencil)</td><td>Drag the pointer; the path follows the movement.</td><td>Natural lines, but it creates many nodes and wobbly curves. Use a smoothing setting, or simplify the path afterwards.</td></tr>
+<tr><td>Bezier (pen) tool</td><td>Click to place a node and get a straight segment; click and drag to place a node with handles and get a curve. Click the first node to close the shape.</td><td>The most precise way to draw any curved outline (a leaf, a guitar body, a flame). Fewer, well-placed nodes give smooth curves.</td></tr>
+<tr><td>Straight lines</td><td>Click at the start and end (the pen or a line tool). Hold the constrain key to keep the line horizontal, vertical or at 15&deg; or 45&deg; steps.</td><td>Spokes, strings, edges of a jigsaw piece.</td></tr>
+<tr><td>Rectangle</td><td>Drag out a box, or type the width and height. Corners can be rounded by setting a corner radius.</td><td>Hold the constrain key to draw a square.</td></tr>
+<tr><td>Ellipse and circle</td><td>Drag out an ellipse; hold the constrain key, or set equal width and height, for a circle.</td><td>Circle size can be typed exactly (for example a 30 px hub).</td></tr>
+<tr><td>Arc</td><td>An ellipse tool option: set a start and an end angle to draw part of the ellipse, either as an open arc, a closed segment (a "pie slice") or a chord.</td><td>Meter scales, a crescent bloom, a slice cut out of a cake.</td></tr>
+<tr><td>Star</td><td>Set the number of points and the ratio between the inner and outer radius (how spiky it is).</td><td>Stars, badges, a burst shape.</td></tr>
+<tr><td>Polygon</td><td>Set the number of sides (corners); the result is a regular polygon.</td><td>A hexagonal wheel hub; triangles.</td></tr>
+<tr><td>Spiral</td><td>Set the number of turns and how quickly the spiral opens out (divergence).</td><td>A swirl of icing, a snail shell.</td></tr>
+<tr><td>Envelope</td><td>Puts an object inside an editable outline; dragging the outline's nodes bends the object to fit it (arch, bulge, wave).</td><td>Curving a banner or a word.</td></tr>
+<tr><td>Perspective</td><td>Moves corner points independently so the object narrows away from the viewer.</td><td>Roundels on the wings of a plane; the side of a router box.</td></tr>
 </tbody></table></div>
-<div class="callout tip"><p>Use a dropdown for many options and radio buttons for two or three. Both reduce typing errors because the user cannot type something that is not on the list. Set "limit to list" so that this is enforced.</p></div>
+<div class="callout tip"><p>Shapes drawn with shape tools (rectangle, star, polygon) are "live": you change them with their own settings (corner radius, number of points). To bend them into another shape, first <strong>convert to curves</strong> (see below) so you can edit their nodes.</p></div>
 
-<h3 class="sub-title">Features of good design</h3>
+<h3 class="sub-title">Selection tools</h3>
+<p class="explanation">The <strong>selection (pick) tool</strong> selects whole objects to move, resize, rotate, skew or recolour them. Click one object; hold Shift (or the add key) to add more; or drag a box round several. Clicking twice on an object often switches the handles from resize to rotate and skew. The <strong>node (shape) tool</strong> selects the nodes of a path instead, for detailed reshaping.</p>
 <ul>
-<li><strong>Consistency</strong>: same fonts, colours and button positions on every screen.</li>
-<li><strong>Clear title</strong> and labels on every form.</li>
-<li><strong>Readable text</strong>: good size and strong contrast; not too many colours.</li>
-<li><strong>White space</strong> so the screen is not crowded.</li>
-<li><strong>Sensible window size</strong> so nothing is cut off and no scrolling is needed.</li>
-<li><strong>Logical tab order</strong>: the Tab key moves in reading order.</li>
-<li><strong>Instructions</strong> or help text and clearly labelled buttons.</li>
-<li><strong>Accessible</strong>: do not use colour alone to give meaning.</li>
+<li><strong>Convert to curves (object to path):</strong> turns a shape (rectangle, ellipse, star, text) into an ordinary path made of nodes and segments. You lose the shape's special settings (you can no longer type a new corner radius or number of points), but every node can now be moved, added, deleted and given handles. Used to turn an ellipse into an egg or a leaf, or to reshape letters.</li>
+<li><strong>Replication:</strong> making copies. <strong>Duplicate</strong> (or copy and paste) makes an independent copy, often slightly offset. <strong>Clone</strong> makes a linked copy: if you change the original, every clone changes too. <strong>Step and repeat / array / tile</strong> makes many copies at a set spacing or angle, for example 10 studs evenly spaced round a shield, 7 rivets along a seam, or 10 divisions round a meter scale.</li>
+<li><strong>Transformation tools:</strong> once selected, an object can be moved, resized, scaled, rotated (about a centre you can move), reflected, skewed or sheared, or fitted to an envelope or perspective (see 19.1). Values can be typed for accuracy (rotate 36&deg;, scale 50%).</li>
 </ul>
-<div class="callout warn"><p>"Easy to use" is not enough for a mark. Name the feature (for example "a combo box limits the level to three valid values") and say what it does.</p></div>
 
-<h3 class="sub-title">Macros</h3>
-<p>A <strong>macro</strong> is a saved list of actions that runs when an event happens, such as a button click. It adds functions to an object or shortens a process for the user. Code (for example VBA in Access) does the same job and can do more.</p>
+<h3 class="sub-title">Fill tools</h3>
 <ul>
-<li><strong>Program flow (if, then, else)</strong>: the macro makes a decision. For example, if the sponsor name is empty then show an error message, else save the record.</li>
-<li><strong>Data import/export</strong>: a button that imports a file into a table or exports a report to pdf or a spreadsheet.</li>
-<li><strong>Filter data or perform queries</strong>: a button that applies a filter to a form or runs a query or report.</li>
-<li><strong>User interface management</strong>: open a form, close a menu, go to a new record, show a message box, set a value, print.</li>
+<li><strong>Solid fill:</strong> one flat colour inside a closed shape, chosen from a palette, by typing RGB, hex, HSL or CMYK values, or with the colour picker. The fill can have an opacity below 100% so shapes behind show through.</li>
+<li><strong>Gradient fill:</strong> a smooth change between two or more colour stops. Choose linear or radial (some software has conical and square). Drag the gradient handles on the shape to set the direction or centre; click on the gradient line to add stops; give each stop a colour and opacity.</li>
 </ul>
-<pre class="code" data-lang="pseudocode"><code>ON CLICK Save button
-    IF SponsorName = "" THEN
-        SHOW MESSAGE "Please enter the sponsor name"
-    ELSE
-        RUN append query to save record
-        SHOW MESSAGE "Record saved"
-        CLEAR the form
-    ENDIF</code></pre>
-<p>A generated ID is often <code>max + 1</code> (in Access, <code>DMax("ID","tablename")+1</code>). The SQL below shows the idea behind it.</p>
-<div class="runner" data-lang="sql" data-title="Save button: next ID is max + 1"><pre class="runner-setup">CREATE TABLE staff (staff_id INTEGER PRIMARY KEY, name TEXT, start_date TEXT, status TEXT);
-INSERT INTO staff VALUES (7,'Ola','2023-01-09','Full Time'),(8,'Pat','2023-02-01','Part Time');</pre><pre>INSERT INTO staff (staff_id, name, start_date, status)
-VALUES ((SELECT MAX(staff_id) + 1 FROM staff), 'Quinn', DATE('now'), 'Full Time');
-SELECT * FROM staff;</pre></div>
-<div class="callout ms"><p>Typical macro marks: a presence check with an error message, the save message shown only when the record is valid, a confirm prompt where Yes saves and No shows a cancel message, a default value (such as Available or today's date), and a close button that warns about unsaved edits.</p></div>
+<div class="callout example"><p>Gradients make flat vector shapes look three-dimensional. A vertical light-dark gradient makes a gold rim look curved. A horizontal dark-light-dark gradient makes a panel look rounded. A small radial gradient from white to transparent, placed off-centre at the top right of a red balloon, makes a light bloom (a shine).</p></div>
+<div class="callout warn"><p>A fill only shows inside a closed path. If a shape will not fill, check that its first and last nodes are joined.</p></div>
 
-<h3 class="sub-title">Evaluate the user interface</h3>
-<p>Judge the interface against the problem and the users, and <strong>justify</strong> each feature.</p>
+<h3 class="sub-title">Node and path editing</h3>
+<p class="explanation">A <strong>path</strong> is a line made of <strong>segments</strong> joined at <strong>nodes</strong> (also called anchor points). A node is a control point at a defined x-y position. The start and end of a path are nodes; a closed path has its end joined to its start. A curved segment is controlled by <strong>Bezier handles</strong> (control arms) that stick out from the nodes at each end. The direction of a handle sets the direction the curve leaves the node; the length of a handle sets how far the curve bulges that way.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Left: a smooth symmetrical node with handles in a straight line. Right: a cusp node with handles at an angle making a sharp point.">
+<path class="dg-line" d="M40,200 C60,110 110,80 180,80 C250,80 300,110 320,200" fill="none"/>
+<line class="dg-dash" x1="110" y1="80" x2="250" y2="80"/>
+<circle class="dg-accent" cx="110" cy="80" r="5"/>
+<circle class="dg-accent" cx="250" cy="80" r="5"/>
+<rect class="dg-fill" x="174" y="74" width="12" height="12"/>
+<rect class="dg-box" x="35" y="195" width="10" height="10"/>
+<rect class="dg-box" x="315" y="195" width="10" height="10"/>
+<text class="dg-small" x="180" y="60" text-anchor="middle">smooth (symmetrical) node</text>
+<text class="dg-small" x="110" y="105" text-anchor="middle">handle</text>
+<text class="dg-small" x="250" y="105" text-anchor="middle">handle</text>
+<path class="dg-line" d="M400,200 C420,140 470,100 540,60 C560,120 630,160 680,200" fill="none"/>
+<line class="dg-dash" x1="470" y1="100" x2="540" y2="60"/>
+<line class="dg-dash" x1="540" y1="60" x2="560" y2="120"/>
+<circle class="dg-accent" cx="470" cy="100" r="5"/>
+<circle class="dg-accent" cx="560" cy="120" r="5"/>
+<rect class="dg-fill" x="534" y="54" width="12" height="12"/>
+<rect class="dg-box" x="395" y="195" width="10" height="10"/>
+<rect class="dg-box" x="675" y="195" width="10" height="10"/>
+<text class="dg-small" x="540" y="40" text-anchor="middle">cusp node</text>
+<text class="dg-small" x="620" y="130" text-anchor="middle">handles at an angle</text>
+<text class="dg-text" x="180" y="245" text-anchor="middle">Handles in a straight line: no corner</text>
+<text class="dg-text" x="540" y="245" text-anchor="middle">Handles independent: sharp point</text>
+</svg>
+<figcaption>Squares are nodes; dashed lines are Bezier handles ending in round control points. Dragging a control point reshapes the curve on that side of the node.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Node type</th><th>Handles</th><th>Effect on the path</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Cusp</td><td>Move independently: each can point any way and be any length.</td><td>A sharp corner or point.</td><td>The tip of a leaf, the points of a bite, a flame tip.</td></tr>
+<tr><td>Smooth</td><td>Always in a straight line through the node; moving one turns the other. Lengths can differ.</td><td>The path flows through with no corner.</td><td>Any rounded outline.</td></tr>
+<tr><td>Symmetrical</td><td>In a straight line and always the same length.</td><td>A smooth curve that bends equally on both sides of the node.</td><td>Even curves, such as the top of a dome.</td></tr>
+<tr><td>Asymmetrical</td><td>In a straight line but different lengths.</td><td>Smooth, but the curve is flatter on one side and deeper on the other.</td><td>Where a gentle curve meets a tighter one, such as a balloon body narrowing to its neck.</td></tr>
+</tbody></table></div>
+<h4>Editing operations</h4>
+<ul>
+<li><strong>Adding nodes:</strong> double-click the path, or select a segment and add a node in the middle. More nodes give more control over a complex shape.</li>
+<li><strong>Moving nodes:</strong> drag a node (or several) with the node tool, or nudge with the arrow keys. The segments on each side reshape.</li>
+<li><strong>Deleting nodes:</strong> select and delete. The path joins the neighbouring nodes, usually keeping a smooth curve. Deleting unneeded nodes (for example after freehand drawing or tracing) <strong>simplifies the path</strong>: it becomes smoother, easier to edit and the file is smaller. Many programs have a "simplify" or "reduce nodes" command.</li>
+<li><strong>Using Bezier handles:</strong> drag a handle's end to change the direction and depth of the curve. Convert a straight segment to a curve to give it handles; convert a curve to a line to remove them.</li>
+<li><strong>Changing node type:</strong> select a node and make it cusp, smooth, symmetrical or asymmetrical.</li>
+<li><strong>Joining and breaking:</strong> join two end nodes to close a path (needed before it can be filled); break a node to split a path in two.</li>
+<li><strong>Align and distribute nodes:</strong> select several nodes and align them horizontally or vertically (for example to make the bottom edge perfectly straight), or distribute them so they are evenly spaced (for example the points of a zigzag).</li>
+</ul>
+<div class="callout ms"><p>"Describe what a node is" (2 marks): a control point for lines or paths; it has a defined x-y position; it determines the direction of the path; nodes are the start and end points of paths. "Describe how node editing can change a vector image" (4 marks): nodes can be joined, moved, added and deleted; nodes can be made symmetrical, asymmetrical, cusp or smooth; the length and direction of the control arms can be adjusted.</p></div>
+<div class="callout ms"><p>"Describe techniques applied to shapes in a vector image to change its appearance" (6 marks): using Bezier handles; moving nodes; adding or deleting nodes; grouping and ungrouping; changing colour, transparency, size or rotation; editing the SVG XML code. "List five properties of a vector rectangle that can be changed" (5 marks): size (length, width); position (x, y, centre of rotation); outline (width, colour, style); fill (colour, gradient, opacity); angle of rotation or shear.</p></div>
+
+<h3 class="sub-title">Worked example: drawing a vector balloon</h3>
+<div class="derive" data-title="Draw a resizable vector balloon"><div class="step"><p>Task: draw a red balloon with a tapered body and short neck, combined into one shape with a single 1 pt black outline, a light bloom near the top right, and a string tied at the neck.</p></div><div class="step"><p>1. Draw an ellipse taller than it is wide for the body. Convert it to curves. 2. Select the bottom node and drag it down; make it a cusp so the body tapers to a point. Pull the side handles so the lower half narrows (asymmetrical nodes).</p></div><div class="step"><p>3. Draw a small trapezium (or a rectangle, converted to curves, with its top nodes moved together) for the neck, overlapping the tapered point. 4. Select both shapes and <strong>add (union)</strong> them into one shape.</p></div><div class="step"><p>5. Set the fill to red and the outline to black, 1 pt. Because it is one shape, there is a single outline and no line across the join.</p></div><div class="step"><p>6. Draw a small ellipse near the top right for the bloom. Give it a radial gradient from white (100% opacity) to white (0% opacity) and no outline. 7. Draw the string with the Bezier tool as a gently curving open path, starting at the neck, with no fill and a suitable stroke width.</p></div><div class="step"><p>8. Group everything and save as SVG. Duplicate the group and change the fill to make balloons of other colours.</p><p class="why">Each requirement in the task carries its own mark: the shape, the combining, the single outline, the colour, the bloom and its position, and the string.</p></div></div>
+
+<h3 class="sub-title">Converting bitmap images into editable vector shapes</h3>
+<p class="explanation"><strong>Tracing</strong> (trace bitmap, vectorising, auto-trace) is when the software looks at the pixels of a bitmap and draws vector paths around areas of similar colour or brightness. The result is a set of vector shapes, made of nodes and curves, that can be edited like any other.</p>
 <ol>
-<li>Name the feature.</li>
-<li>Say what it does for this user.</li>
-<li>Judge it: did it work well? Is there a weakness?</li>
+<li>Import or open the bitmap in the vector software and select it.</li>
+<li>Choose the trace bitmap command.</li>
+<li>Choose the mode: a single scan by brightness (black and white outline), edge detection, or a multiple scan by colour where you set the number of colours (the colour depth is reduced to that many).</li>
+<li>Set options such as the threshold, smoothing (smooth corners), removing small specks, and how closely to fit the pixels. Preview the result.</li>
+<li>Apply. The software detects the edges of each area and creates closed paths with nodes along them, each filled with the area's colour, often as a group, on top of the original bitmap.</li>
+<li>Move the vector away (or delete the original bitmap) and check it.</li>
+<li>Correct the shapes by hand: delete unwanted nodes and specks, fix edges with node editing, recolour fills.</li>
 </ol>
-<div class="callout example"><p>"The category combo box takes its list from the category table, so the clerk cannot mistype a category. A new category must first be added to the table, which is slower but keeps the data consistent."</p></div>
+<div class="callout ms"><p>"Describe how a bitmap image is converted into editable vector shapes" (2 marks): areas of the image are automatically traced into objects; nodes (anchors) are added along their edges; the shapes may need correcting manually; the colour depth is reduced.</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages of converting a bitmap to vector shapes</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>The result can be scaled to any size, for example from a business card to a billboard, without pixelation.</td><td>Fine detail, texture and photo-realism are lost; a photograph looks like a cartoon or poster.</td></tr>
+<tr><td>Each area becomes an editable shape: colours, nodes and outlines can be changed, and parts can be removed or reused.</td><td>The number of colours is reduced, so smooth shading becomes bands of flat colour.</td></tr>
+<tr><td>For simple images (logos, line art, signatures) the file is usually much smaller.</td><td>For complex images it makes thousands of nodes and shapes: the file can be larger than the bitmap, and slow to display and edit.</td></tr>
+<tr><td>Much quicker than redrawing an old logo or a sketch by hand.</td><td>The automatic result is often inaccurate (wobbly edges, missing or extra shapes) and needs time-consuming manual correction.</td></tr>
+<tr><td>The output can be used by devices that need paths, such as vinyl cutters, laser cutters, embroidery machines and plotters.</td><td>Low-resolution or noisy bitmaps trace badly; small text may become unreadable shapes.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Some practical tasks say "drawn, not traced". Marks are only given if you build the shape yourself with drawing tools. A traced shape has many irregular nodes, which examiners can see.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which feature forces a postcode to be typed in a set pattern?</p><div class="mcq-options"><button data-why="A dropdown limits choices to a list.">Dropdown</button><button data-why="Radio buttons select one visible option.">Radio buttons</button><button data-correct>Input mask</button><button data-why="Restricting editing locks a field.">Locked field</button></div><p class="mcq-why">An input mask sets the pattern of characters as the user types.</p></div>
-<div class="mcq"><p class="mcq-q">A save button should show "Record saved" only when:</p><div class="mcq-options"><button data-why="The message must depend on the save.">The button is clicked</button><button data-why="Opening the form does not save anything.">The form is opened</button><button data-why="Closing does not prove a save.">The form is closed</button><button data-correct>The record has passed the checks and been saved</button></div><p class="mcq-why">Mark schemes credit the message only when the record is valid and saved.</p></div>
-<div class="mcq"><p class="mcq-q">Why make an automatic ID field disabled on a form?</p><div class="mcq-options"><button data-why="Disabling does not change the layout.">To make the form look smaller</button><button data-correct>So the user cannot change a generated value by mistake</button><button data-why="The field still saves to the table.">So the value is not saved</button><button data-why="The user can still see it.">So it is hidden from the user</button></div><p class="mcq-why">The value is still shown and saved, but it cannot be edited.</p></div>
-<div class="mcq"><p class="mcq-q">Which chart type best shows total cost for each of five items?</p><div class="mcq-options"><button data-why="A line suits change over time.">Line chart</button><button data-correct>Column or bar chart</button><button data-why="Scatter suits two numeric values.">Scatter graph</button><button data-why="A table is not a chart.">Datasheet</button></div><p class="mcq-why">Columns or bars compare amounts between categories. Add a title and axis labels.</p></div>
-<div class="mcq"><p class="mcq-q">What does a macro with IF, THEN, ELSE add to a button?</p><div class="mcq-options"><button data-why="Styling is set on the form, not by IF.">A different colour</button><button data-why="A macro does not create tables by IF.">A new table</button><button data-why="That is not what the condition does.">A faster computer</button><button data-correct>A decision, so it responds differently to different input</button></div><p class="mcq-why">For example, show an error if a field is empty, otherwise save.</p></div>
+<div class="mcq"><p class="mcq-q">Why does a vector logo stay sharp when it is enlarged?</p><div class="mcq-options"><button data-why="A vector file does not store pixels.">It stores more pixels than a bitmap</button><button data-why="Compression has nothing to do with scaling quality here.">It uses lossless compression</button><button data-correct>The shapes are recalculated from their mathematical descriptions at the new size</button><button data-why="Monitors still show pixels; the vector is rasterised at the new size.">Monitors display vectors directly without pixels</button></div><p class="mcq-why">The instructions are redrawn at the new size, so no pixels are stretched.</p></div>
+<div class="mcq"><p class="mcq-q">Which node type gives a sharp corner?</p><div class="mcq-options"><button data-why="Smooth nodes keep the handles in line, so there is no corner.">Smooth</button><button data-correct>Cusp</button><button data-why="Symmetrical nodes are smooth with equal handles.">Symmetrical</button><button data-why="Asymmetrical nodes are smooth with unequal handles.">Asymmetrical</button></div><p class="mcq-why">A cusp node's handles move independently, so the path can change direction suddenly.</p></div>
+<div class="mcq"><p class="mcq-q">A designer wants to bend the corners of a star drawn with the star tool into curves. What must she do first?</p><div class="mcq-options"><button data-why="Grouping does not give access to the nodes.">Group it</button><button data-why="Tracing is for bitmaps, not vector shapes.">Trace it</button><button data-why="Flattening is for layers in bitmaps; it does not give editable nodes.">Flatten it</button><button data-correct>Convert it to curves</button></div><p class="mcq-why">Converting to curves turns the live shape into a path whose nodes and handles can be edited.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of tracing a detailed photograph into vector shapes?</p><div class="mcq-options"><button data-why="Scaling without pixelation is an advantage.">It can be scaled without pixelation</button><button data-correct>It loses detail and can create so many nodes that the file is larger</button><button data-why="Being able to edit shapes is an advantage.">Each area becomes an editable shape</button><button data-why="Tracing is quicker than redrawing; that is an advantage.">It is quicker than redrawing by hand</button></div><p class="mcq-why">Photographs have many small areas of colour, so tracing gives huge numbers of shapes and still looks less realistic.</p></div>
 
-<!-- coverage: "create data entry forms to amend and enter data, menus/dashboards, action buttons" -> Forms, menus, dashboards and buttons (h3) -->
-<!-- coverage: "data tables, reports, charts, error messages" -> System outputs (h3) -->
-<!-- coverage: "selecting/omitting fields, help text, meaningful error messages, field names, dropdown, radio buttons, input masks, restricting editing, layout" -> Supporting users (h3) -->
-<!-- coverage: "features of good design" -> Features of good design (h3) -->
-<!-- coverage: "macros: if then else, import/export, filter/queries, UI management" -> Macros (h3) -->
-<!-- coverage: "evaluate and justify user interface" -> Evaluate the user interface (h3) -->
+<!-- coverage: "creating a vector graphic that meets the requirements of its intended application and audience" -> Creating a vector graphic for its application and audience (h3); worked example balloon -->
+<!-- coverage: "vector drawing tools: freehand drawing, Bezier curves, straight lines" -> Vector drawing tools (h3) table rows -->
+<!-- coverage: "shape tools: rectangles, ellipses, circles, arcs, stars, polygons, spirals" -> Vector drawing tools (h3) table, one row each -->
+<!-- coverage: "application of envelopes and perspectives" -> Vector drawing tools (h3) table rows Envelope, Perspective -->
+<!-- coverage: "selection tools: convert to curves, replication, transformation tools" -> Selection tools (h3) -->
+<!-- coverage: "fill tools: solid, gradient" -> Fill tools (h3) -->
+<!-- coverage: "node and path editing: adding, moving and deleting nodes to simplify paths" -> Node and path editing (h3), Editing operations (h4) -->
+<!-- coverage: "using Bezier handles" -> Node and path editing (h3) SVG diagram and Editing operations -->
+<!-- coverage: "symmetrical, asymmetrical, cusp and smooth nodes" -> Node type table -->
+<!-- coverage: "align and distribute nodes" -> Editing operations (h4) last bullet -->
+<!-- coverage: "converting bitmap images into editable vector shapes, including trace bitmaps" -> Converting bitmap images into editable vector shapes (h3) steps and ms callout -->
+<!-- coverage: "advantages and disadvantages of converting a bitmap image into an editable vector shape" -> advantages/disadvantages table -->
+<!-- coverage: (digest) what a vector stores, SVG, vector vs bitmap, why resize without loss -> What a vector graphic is (h3) and Vector compared with bitmap (h4) -->

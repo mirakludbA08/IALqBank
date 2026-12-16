@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expert systems · Cambridge International AS & A Level IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/07-expert-systems">
+<meta name="description" content="Revise Cambridge IT (9626) Topic 7: expert system components, scenarios, forward and backward chaining, data and goal driven reasoning, pros and cons.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Expert systems · Cambridge International AS & A Level IT notes">
+<meta property="og:description" content="Revise Cambridge IT (9626) Topic 7: expert system components, scenarios, forward and backward chaining, data and goal driven reasoning, pros and cons.">
+<meta property="og:url" content="https://ialprep.com/notes/it/07-expert-systems">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-it.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Expert systems</h1>
+<p class="IntroductionText">This topic is about expert systems: programs that use the knowledge of human experts to suggest possible solutions to problems such as diagnosing an illness or a car engine fault. In 7.1 you learn the five components and how they work together, the scenarios where expert systems are used, how the inference engine reasons by forward chaining (data driven) and backward chaining (goal driven) with IF...THEN rules, and the advantages and disadvantages. It is examined in Paper 1 (Theory), often as "describe the components" and "explain forward and backward chaining" questions.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-7-1"><span class="spec-badge"><small>Spec</small>7.1</span>Expert systems</h2>
+
+<div class="callout spec"><p>You must be able to: describe how expert systems produce possible solutions for different scenarios; describe the components (user interface, inference engine, knowledge base as a database of facts and a rules base, explanation system, knowledge base editor); describe their use in mineral prospecting, investment analysis, financial planning, insurance planning, car engine fault diagnosis, medical diagnosis, route scheduling for delivery vehicles, and plant and animal identification; explain backward and forward chaining using IF...THEN rules; explain the terms data driven and goal driven and their use in diagnoses, gaming and artificial intelligence used to manipulate social media; and give the advantages and disadvantages of expert systems.</p></div>
+
+<ul class="key-concepts">
+<li>An <strong>expert system</strong> is a computer program that uses knowledge gathered from human experts to suggest possible solutions or decisions in one specialist area. It gives probabilities and explanations; a human makes the final decision.</li>
+<li>The <strong>knowledge base</strong> holds a database of facts and a <strong>rules base</strong> of IF...THEN rules.</li>
+<li>The <strong>inference engine</strong> is the reasoning part: it searches the knowledge base and applies the rules to the user's answers.</li>
+<li><strong>Forward chaining</strong> starts with the known data and fires rules until a goal is reached: it is <strong>data driven</strong>.</li>
+<li><strong>Backward chaining</strong> starts with a goal (hypothesis) and works back to find data that supports it: it is <strong>goal driven</strong>.</li>
+</ul>
+
+<h3 class="sub-title">How expert systems produce possible solutions</h3>
+<p class="explanation">An <strong>expert system</strong> copies the decision-making of a human expert in one narrow area (a <strong>domain</strong>), such as diagnosing car engine faults. It does not "know" the answer. It reasons from stored knowledge to give the most likely solutions.</p>
+<ol>
+<li>The user describes the problem through the user interface, for example entering symptoms.</li>
+<li>The system asks questions. Each new question depends on the answers already given.</li>
+<li>The inference engine compares the answers with the facts in the knowledge base and applies the IF...THEN rules in the rules base.</li>
+<li>It produces one or more possible solutions, often with a probability (for example "worn spark plugs: 80%").</li>
+<li>The explanation system shows how it reached each solution.</li>
+<li>The human user (doctor, mechanic, consultant) accepts or rejects the suggestion and makes the final decision.</li>
+</ol>
+<div class="callout ms"><p>"Without describing its components, explain how an expert system helps a doctor reach a diagnosis" (4 marks): the system asks questions; the doctor enters the symptoms and answers; the system reasons using IF...THEN rules; it outputs the probabilities of possible diagnoses; the doctor chooses the most appropriate one.</p></div>
+
+<h3 class="sub-title">Components of an expert system</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 330" role="img" aria-label="Expert system components: the user talks to the user interface, which talks to the inference engine, which searches the knowledge base of facts and rules. The explanation system links to the inference engine and user interface. A knowledge engineer updates the knowledge base through the knowledge base editor.">
+<defs><marker id="arr-7-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-accent" x="20" y="135" width="90" height="50"/>
+<text class="dg-text" x="65" y="165" text-anchor="middle">User</text>
+<rect class="dg-box" x="150" y="135" width="150" height="50"/>
+<text class="dg-text dg-bold" x="225" y="165" text-anchor="middle">User interface</text>
+<rect class="dg-fill" x="350" y="135" width="160" height="50"/>
+<text class="dg-text dg-bold" x="430" y="165" text-anchor="middle">Inference engine</text>
+<rect class="dg-box" x="560" y="120" width="145" height="80"/>
+<text class="dg-text dg-bold" x="632" y="145" text-anchor="middle">Knowledge base</text>
+<text class="dg-small" x="632" y="168" text-anchor="middle">facts (database)</text>
+<text class="dg-small" x="632" y="186" text-anchor="middle">rules base (IF...THEN)</text>
+<rect class="dg-box" x="350" y="250" width="160" height="50"/>
+<text class="dg-text dg-bold" x="430" y="280" text-anchor="middle">Explanation system</text>
+<rect class="dg-box" x="560" y="20" width="145" height="50"/>
+<text class="dg-text dg-bold" x="632" y="50" text-anchor="middle">KB editor</text>
+<rect class="dg-accent" x="350" y="20" width="160" height="50"/>
+<text class="dg-text" x="430" y="50" text-anchor="middle">Knowledge engineer</text>
+<line class="dg-line" x1="112" y1="160" x2="148" y2="160" marker-start="url(#arr-7-1-a)" marker-end="url(#arr-7-1-a)"/>
+<line class="dg-line" x1="302" y1="160" x2="348" y2="160" marker-start="url(#arr-7-1-a)" marker-end="url(#arr-7-1-a)"/>
+<line class="dg-line" x1="512" y1="160" x2="558" y2="160" marker-start="url(#arr-7-1-a)" marker-end="url(#arr-7-1-a)"/>
+<line class="dg-line" x1="430" y1="187" x2="430" y2="248" marker-end="url(#arr-7-1-a)"/>
+<polyline class="dg-line" points="350,275 225,275 225,187" fill="none" marker-end="url(#arr-7-1-a)"/>
+<line class="dg-line" x1="510" y1="45" x2="558" y2="45" marker-end="url(#arr-7-1-a)"/>
+<line class="dg-line" x1="632" y1="70" x2="632" y2="118" marker-end="url(#arr-7-1-a)"/>
+<text class="dg-small" x="200" y="300" text-anchor="middle">how it decided</text>
+</svg>
+<figcaption>The five components. The user interface, inference engine and explanation system together are often called the expert system shell.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Component</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>User interface</td><td>How the user communicates with the system. It displays questions, accepts the user's answers (often yes/no or choices from a menu), and outputs the possible solutions, probabilities and explanations.</td></tr>
+<tr><td>Inference engine</td><td>The reasoning part. It searches the knowledge base, compares the user's answers with the facts, and applies the relevant IF...THEN rules, using forward or backward chaining. It decides which question to ask next and produces the suggestions.</td></tr>
+<tr><td>Knowledge base</td><td>A store of the experts' knowledge. It has a <strong>database of facts</strong> about the domain and a <strong>rules base</strong> of IF...THEN rules that are used to interrogate the facts.</td></tr>
+<tr><td>Explanation system</td><td>Explains to the user how the system reached its conclusion: which rules were used and why a question was asked. It can show the reasoning and the probability of each solution.</td></tr>
+<tr><td>Knowledge base editor</td><td>Lets the <strong>knowledge engineer</strong> add, edit and delete facts and rules, so the knowledge base stays up to date.</td></tr>
+</tbody></table></div>
+
+<h4>The knowledge base: facts and rules base</h4>
+<p class="explanation">A <strong>fact</strong> is a piece of knowledge that is true in the domain, for example "a car engine has spark plugs". A <strong>rule</strong> links conditions to a conclusion using IF...THEN:</p>
+<pre class="code" data-lang="text"><code>IF engine will not start AND starter motor turns AND fuel tank not empty
+THEN possible fault is spark plugs</code></pre>
+<p class="explanation">The IF part is the <strong>condition</strong> (antecedent). The THEN part is the <strong>conclusion</strong> (consequent). When the IF part is true the rule <strong>fires</strong> and its THEN part becomes a new known fact.</p>
+<div class="callout ms"><p>"Describe how a knowledge base is used" (4 marks): it holds facts gathered from experts; it holds the rules used to interrogate the facts; it is interrogated (searched) by the inference engine, which uses the relevant rules; the rules are IF...THEN constructs. "Knowledge base" for 1 mark: a database of facts and a rules base.</p></div>
+
+<h4>Creating an expert system</h4>
+<ol>
+<li>A <strong>knowledge engineer</strong> gathers knowledge from experts (interviews, questionnaires, observation) and from other sources such as books and records.</li>
+<li>The knowledge is checked for relevance and organised.</li>
+<li>The facts are entered into the knowledge base, using the knowledge base editor.</li>
+<li>The rules base is designed and created as IF...THEN rules, and the rules are linked to the facts.</li>
+<li>The user interface is designed: the questions and the form of the answers.</li>
+<li>The inference engine and explanation system are set up (often a ready-made shell is used).</li>
+<li>The system is tested with known cases, and the results are compared with the experts' answers; it is then improved.</li>
+</ol>
+<div class="callout ms"><p>"Explain the role of the knowledge engineer" (3 marks): maintains the system; edits and adds facts in the knowledge base; edits and adds rules in the rules base; deletes rules that are no longer used.</p></div>
+<div class="callout warn"><p>"Describe the inference engine" needs what it <em>does</em>: it is the reasoning system; it searches the knowledge base; it applies the relevant IF...THEN rules; it uses forward or backward chaining; it may ask the user for more information. Saying "it is the brain of the system" earns nothing on its own.</p></div>
+
+<h3 class="sub-title">Scenarios where expert systems are used</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Scenario</th><th>What the user enters</th><th>What the system suggests</th></tr></thead>
+<tbody>
+<tr><td>Mineral prospecting</td><td>Geological data: rock types, soil samples, survey readings, location.</td><td>The most likely places to find a mineral (oil, gold, copper), with the probability of finding it, so drilling is not wasted.</td></tr>
+<tr><td>Investment analysis</td><td>Market data, company results, the investor's aims and attitude to risk.</td><td>Which shares or funds to buy or sell, with the expected return and risk.</td></tr>
+<tr><td>Financial planning</td><td>A client's income, savings, debts, age and goals (for example retirement).</td><td>A plan: how much to save, which savings, pension or mortgage products suit the client.</td></tr>
+<tr><td>Insurance planning</td><td>The applicant's details: age, health, job, car, address, claims history.</td><td>The level of risk, the premium to charge, or whether to reject the application. The consultant makes the final decision.</td></tr>
+<tr><td>Car engine fault diagnosis</td><td>Symptoms (will not start, noises, warning lights) and readings from the engine's sensors.</td><td>Possible faults with probabilities, and the repair needed.</td></tr>
+<tr><td>Medical diagnosis</td><td>The patient's symptoms, test results and history.</td><td>Possible illnesses with probabilities, further tests, and treatments. The doctor decides.</td></tr>
+<tr><td>Route scheduling for delivery vehicles</td><td>Destinations and parcels; stored data on locations, distances, vehicles and capacities, drivers' hours, speed limits, traffic.</td><td>Which driver and vehicle to use, the loading order, and the most efficient route to save fuel and time.</td></tr>
+<tr><td>Plant and animal identification</td><td>Features observed: size, colour, shape of leaves or beak, habitat, sounds.</td><td>The most likely species, with an explanation, so no reference books are needed.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe how the user interface is used when diagnosing a car engine fault" (2 marks): questions are displayed on screen; the user answers them; it outputs the explanation; it outputs suggested solutions and their probabilities. For route scheduling, marks go for what is stored (locations, vehicle types, working hours), what the user enters (destinations, parcels), and what is output (driver, vehicle, loading order, most efficient route).</p></div>
+
+<h3 class="sub-title">Forward chaining and backward chaining</h3>
+<p class="explanation">The inference engine uses one of two methods to work through the IF...THEN rules.</p>
+
+<h4>Forward chaining (data driven)</h4>
+<ol>
+<li>Start with the available data (the known facts and the user's answers).</li>
+<li>Search the rules base for a rule whose IF part is true.</li>
+<li>Fire that rule: add its THEN part to the known facts.</li>
+<li>Repeat with the new facts until a goal (conclusion) is reached or no more rules can fire.</li>
+</ol>
+
+<h4>Backward chaining (goal driven)</h4>
+<ol>
+<li>Start with a goal (a hypothesis), for example "the bird is a canary".</li>
+<li>Search the rules base for a rule whose THEN part matches the goal.</li>
+<li>Look at that rule's IF part. If it is known to be true, the goal is proved.</li>
+<li>If an IF condition is not yet known, add it to the list of goals (a sub-goal) and repeat, or ask the user.</li>
+<li>If the IF part turns out false, reject the hypothesis and try another goal.</li>
+</ol>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Forward chaining</th><th>Backward chaining</th></tr></thead>
+<tbody>
+<tr><td>Starts with</td><td>The data (facts)</td><td>A goal or hypothesis</td></tr>
+<tr><td>Which part of a rule it matches first</td><td>The IF part</td><td>The THEN part</td></tr>
+<tr><td>Direction</td><td>From facts to conclusion</td><td>From conclusion back to the facts that support it</td></tr>
+<tr><td>Also called</td><td>Data driven</td><td>Goal driven</td></tr>
+<tr><td>Best when</td><td>There are many possible conclusions and the data is known at the start</td><td>There are a few likely conclusions to test</td></tr>
+</tbody></table></div>
+
+<div class="derive" data-title="Forward chaining with a rules base">
+<div class="step"><p>Rules base:<br>R1: IF bird AND cannot fly AND very tall THEN ostrich<br>R2: IF bird AND sings AND about 15 cm long THEN canary<br>R3: IF canary THEN colour is yellow<br>Known facts: bird, sings, about 15 cm long. Goal: find its colour.</p></div>
+<div class="step"><p>The inference engine searches for a rule whose IF part is true. R1 needs "cannot fly" and "very tall", which are not known facts, so R1 is rejected.</p></div>
+<div class="step"><p>R2: bird, sings and 15 cm are all true, so R2 fires. "canary" is added to the facts.</p></div>
+<div class="step"><p>R3: "canary" is now true, so R3 fires. "colour is yellow" is added. The goal is reached and the engine stops.</p><p class="why">Each fired rule adds a new fact that lets the next rule fire. This is forward chaining because it started from the data.</p></div>
+</div>
+
+<div class="derive" data-title="Backward chaining with the same rules">
+<div class="step"><p>Goal (hypothesis): "the bird is yellow".</p></div>
+<div class="step"><p>Find a rule whose THEN part matches the goal: R3 (THEN colour is yellow). Its IF part, "canary", is not yet known, so "canary" becomes a new goal.</p></div>
+<div class="step"><p>Find a rule whose THEN part is "canary": R2. Its IF parts, bird, sings and about 15 cm long, become goals. Each is checked against the facts (or the user is asked).</p></div>
+<div class="step"><p>All three are true, so R2 is proved, so "canary" is true, so R3 is proved: the bird is yellow.</p><p class="why">It worked backwards from the goal to the facts. This is goal driven reasoning.</p></div>
+</div>
+
+<p class="explanation">Run this short forward-chaining engine. Change the starting facts (for example remove <code>"sings"</code>) and see which rules fire.</p>
+<div class="runner" data-lang="python" data-title="Forward chaining"><pre>rules = [
+    ({"bird", "cannot fly", "very tall"}, "ostrich"),
+    ({"bird", "sings", "about 15 cm"}, "canary"),
+    ({"canary"}, "yellow"),
+]
+facts = {"bird", "sings", "about 15 cm"}
+goal = "yellow"
+
+fired = True
+while fired and goal not in facts:
+    fired = False
+    for conditions, conclusion in rules:
+        if conditions &lt;= facts and conclusion not in facts:
+            print("IF", sorted(conditions), "THEN", conclusion, "-> fires")
+            facts.add(conclusion)
+            fired = True
+
+print("Goal reached:" if goal in facts else "Goal not reached:", goal)
+print("Facts now:", sorted(facts))</pre></div>
+
+<div class="callout ms"><p>"Explain the differences between forward and backward chaining" (6 marks, max 5 per type): forward starts with the data; finds a rule whose IF is true; the THEN part adds data; repeats until a goal is reached; data driven. Backward starts with goals; finds a rule whose THEN matches a goal; unknown IF parts are added as new goals; goal driven. Questions sometimes give facts, rules and a conclusion and ask which chaining was used (1 mark).</p></div>
+
+<h3 class="sub-title">Data driven and goal driven</h3>
+<p class="explanation"><strong>Data driven</strong> reasoning lets the data decide which rules are used: the system starts from the facts it is given and works towards whatever conclusion they lead to (forward chaining). <strong>Goal driven</strong> reasoning starts from a goal and decides which data it needs to prove or reach it (backward chaining).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>Data driven</th><th>Goal driven</th></tr></thead>
+<tbody>
+<tr><td>Diagnoses (medical, car engine, printer faults)</td><td>The symptoms are entered first; rules fire to reach the possible diagnoses. Useful when the cause could be anything.</td><td>The expert suspects a cause ("is it a flat battery?"); the system checks whether the symptoms support it, asking only the questions it needs. Useful for confirming a likely diagnosis.</td></tr>
+<tr><td>Gaming</td><td>Computer-controlled characters react to what the player does: IF the player enters the room THEN attack. The game's data (player position, health) decides the action.</td><td>A character is given a goal (reach the treasure, defeat the player) and works back to plan the steps needed to reach it, such as collecting a key before opening a door.</td></tr>
+<tr><td>Artificial intelligence used to manipulate social media</td><td>The system collects data about users (likes, shares, searches, time spent) and uses rules to decide what to show next, for example more posts like those the user clicked.</td><td>A goal is set, such as keeping users on the site longer or changing their opinion or buying behaviour. The system works back from that goal to choose which posts, adverts or messages to put in each user's feed.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the term goal driven" (4 marks): it uses backward chaining; it starts with goals (hypotheses); the inference engine finds a rule whose THEN part matches a goal; IF parts that are not known are added to the goals. "Explain data driven" (4 marks): forward chaining; the data determines which rules are used; it starts from the facts and works towards a goal; IF...THEN rules fire, new facts are added, and this repeats until the goal is reached.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of expert systems</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Holds the knowledge of many experts, so its advice can be better than one person's.</td><td>No common sense or emotion: it can only use the rules it has been given.</td></tr>
+<tr><td>Consistent: the same inputs always give the same output; fewer human errors.</td><td>Cannot cope with unusual cases that are not in its rules; wrong rules or data give wrong answers.</td></tr>
+<tr><td>Quick: considers many factors at once and gives answers faster than a person searching books.</td><td>High initial cost to build (experts' and knowledge engineers' time, software, testing).</td></tr>
+<tr><td>Available 24/7, with no breaks; can be used where no expert is present (remote areas).</td><td>The knowledge base must be kept up to date, which needs trained staff and costs money.</td></tr>
+<tr><td>Cheap to copy once built, so many branches can use it; reduces staff costs.</td><td>Users may rely on it too much and lose their own skills; staff may be replaced.</td></tr>
+<tr><td>The explanation system shows its reasoning; it keeps a permanent record of the knowledge even when experts retire.</td><td>Customers may dislike dealing with a computer, leading to bad reviews and lost customers.</td></tr>
+<tr><td>In business: more competitive, better advice and customer satisfaction; for delivery, the quickest routes reduce fuel costs.</td><td>Who is responsible if the advice is wrong (for example a wrong diagnosis) is unclear.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Tie each point to the scenario in the question. "Benefits to scientists identifying animals" earns marks for "no need to carry reference books into the field" and "gives the same identification each time", not for "it is good".</p></div>
+
+<div class="mcq"><p class="mcq-q">Which component applies the IF...THEN rules to the user's answers?</p><div class="mcq-options"><button data-why="The knowledge base stores the rules; it does not apply them.">Knowledge base</button><button data-correct>Inference engine</button><button data-why="The explanation system shows how a decision was reached.">Explanation system</button><button data-why="The editor is used by the knowledge engineer to change facts and rules.">Knowledge base editor</button></div><p class="mcq-why">The inference engine is the reasoning part: it searches the knowledge base and applies the rules.</p></div>
+<div class="mcq"><p class="mcq-q">An inference engine starts with "the fault is a flat battery" and looks for rules whose THEN part matches it. What is this?</p><div class="mcq-options"><button data-why="Forward chaining starts with the data and matches IF parts.">Forward chaining, data driven</button><button data-why="Forward chaining is data driven, not goal driven.">Forward chaining, goal driven</button><button data-correct>Backward chaining, goal driven</button><button data-why="Backward chaining is goal driven, not data driven.">Backward chaining, data driven</button></div><p class="mcq-why">Starting with a hypothesis and matching THEN parts is backward chaining, which is goal driven.</p></div>
+<div class="mcq"><p class="mcq-q">What does the knowledge base contain?</p><div class="mcq-options"><button data-why="Questions are shown by the user interface.">The questions shown to the user</button><button data-correct>A database of facts and a rules base</button><button data-why="That describes the explanation system's output.">An explanation of each decision</button><button data-why="Users' answers are inputs, not the stored knowledge.">Only the user's answers</button></div><p class="mcq-why">The knowledge base holds the experts' facts and the IF...THEN rules used to interrogate them.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of a medical expert system?</p><div class="mcq-options"><button data-why="Consistency is an advantage.">It gives the same diagnosis for the same symptoms</button><button data-why="Availability is an advantage.">It can be used 24 hours a day</button><button data-why="This is an advantage: it shows how it decided.">It has an explanation system</button><button data-correct>It cannot cope with an unusual case that is not in its rules</button></div><p class="mcq-why">It has no common sense, so cases outside its rules may get a wrong or no diagnosis; the doctor must decide.</p></div>
+<div class="mcq"><p class="mcq-q">Who uses the knowledge base editor?</p><div class="mcq-options"><button data-why="Patients use the user interface, if at all.">The patient</button><button data-correct>The knowledge engineer, to add, edit and delete facts and rules</button><button data-why="The inference engine reads the knowledge base; it does not edit it.">The inference engine</button><button data-why="The doctor uses the user interface to enter symptoms.">The doctor, to enter symptoms</button></div><p class="mcq-why">The editor keeps the knowledge base up to date.</p></div>
+</div>
+</main>
+</body>
+</html>

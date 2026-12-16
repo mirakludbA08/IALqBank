@@ -1,142 +1,198 @@
-<h2 class="section-title" id="sp-5-2"><span class="spec-badge"><small>Spec</small>5.2</span>Structured data</h2>
+<h2 class="section-title" id="sp-5-2"><span class="spec-badge"><small>Spec</small>5.2</span>Malware</h2>
 
-<div class="callout spec"><ul>
-<li>Explain why databases are used to structure data.</li>
-<li>Know the parts of a relational database: tables, primary keys, foreign keys, composite keys, records and fields.</li>
-<li>Understand entities and the relationships between them: one-to-one, one-to-many and many-to-many.</li>
-<li>Read and draw entity relationship diagrams (ERDs) for a given scenario.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: describe the types of malware (trojan, worm, spyware, adware, rootkit, malicious bots and ransomware); explain how malware is used for fraud, theft, industrial espionage and sabotage; describe the consequences of malware for organisations and for individuals; describe malware prevention software and physical methods of preventing malware; and give the advantages and disadvantages of these methods.</p></div>
 
 <ul class="key-concepts">
-<li>A <strong>database</strong> stores structured data in one place so it can be searched, updated and shared without repeating data.</li>
-<li>A <strong>table</strong> holds one entity. A <strong>record</strong> is one row. A <strong>field</strong> is one column.</li>
-<li>A <strong>primary key</strong> identifies each record. A <strong>foreign key</strong> is the primary key of another table. A <strong>composite key</strong> uses two or more fields together.</li>
-<li>Relationships are one-to-one, one-to-many or many-to-many. A many-to-many relationship is split with a linking table.</li>
-<li>In an ERD the foreign key goes in the table on the "many" side.</li>
+<li><strong>Malware</strong> (malicious software) is any program written to damage a computer, steal data, or take control without the owner's permission.</li>
+<li>A <strong>worm</strong> copies itself and spreads on its own; a <strong>trojan</strong> pretends to be useful software and does not copy itself.</li>
+<li><strong>Spyware</strong> secretly records what the user does and sends it to a third party; <strong>adware</strong> shows unwanted adverts to earn money.</li>
+<li>A <strong>rootkit</strong> hides itself and gives an attacker continued administrator access; <strong>ransomware</strong> encrypts files and demands payment; <strong>malicious bots</strong> join a computer to a botnet controlled by a bot herder.</li>
+<li>Anti-malware software must be kept up to date, and is not enough on its own: physical methods, firewalls, updates and careful users are needed too.</li>
 </ul>
 
-<h3 class="sub-title">Why databases are used</h3>
-<p class="explanation">A <strong>database</strong> is an organised collection of structured data. Compared with separate files or spreadsheets, a database:</p>
+<h3 class="sub-title">Types of malware</h3>
+
+<h4>Trojan</h4>
+<p class="explanation">A <strong>trojan</strong> (trojan horse) is a malicious program disguised as legitimate, useful software, such as a free game, a utility or an email attachment. It tricks the user into installing or opening it. It activates when it is run. It does <strong>not</strong> replicate itself or infect other files. Once running, it can:</p>
 <ul>
-<li>keeps each fact in one place, so there is less repeated data (less <strong>redundancy</strong>);</li>
-<li>means a change is made once and is correct everywhere, which keeps data consistent;</li>
-<li>lets users search and sort quickly with queries;</li>
-<li>lets many users share the same data at the same time;</li>
-<li>makes backup, security and access rights easier to manage;</li>
-<li>lets data be linked, for example a customer to their orders.</li>
+<li>create a <strong>back door</strong> that lets the attacker access and control the computer remotely;</li>
+<li>download other malware (ransomware is often started by a trojan);</li>
+<li>copy, delete or change data;</li>
+<li>use the computer as part of a denial of service (DDoS) attack.</li>
 </ul>
-<p class="explanation">There are drawbacks too: it costs money, administrators and training are needed, and the data must be organised into fields before it can be stored.</p>
 
-<h3 class="sub-title">Structure of a relational database</h3>
-<p class="explanation">A <strong>relational database</strong> holds data in several tables that are linked to each other.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td><strong>Table</strong></td><td>A set of data about one type of thing (an entity), for example customers. Made of rows and columns.</td></tr>
-<tr><td><strong>Record</strong></td><td>One row of a table: all the data about one item, for example one customer.</td></tr>
-<tr><td><strong>Field</strong></td><td>One column of a table: one piece of data about each item, for example <code>phone</code>. It has a name and a data type.</td></tr>
-<tr><td><strong>Primary key</strong></td><td>A field whose value is unique for every record, so it identifies exactly one record. It cannot be empty.</td></tr>
-<tr><td><strong>Foreign key</strong></td><td>A field in one table that holds the primary key value of a record in another table. It makes the link between the tables.</td></tr>
-<tr><td><strong>Composite key</strong></td><td>A primary key made of two or more fields together. No single field is unique, but the combination is.</td></tr>
-</tbody></table></div>
-
-<div class="derive" data-title="Finding the keys in two tables">
-<div class="step"><p>Table <code>tbl_store</code> has fields <code>storeNum</code>, <code>town</code>. Table <code>tbl_employee</code> has fields <code>empNum</code>, <code>name</code>, <code>storeNum</code>. Name the primary keys and the foreign key.</p></div>
-<div class="step"><p>Each store has its own <code>storeNum</code> and each employee has their own <code>empNum</code>. So the primary keys are <code>storeNum</code> (in <code>tbl_store</code>) and <code>empNum</code> (in <code>tbl_employee</code>).</p></div>
-<div class="step"><p><code>storeNum</code> also appears in <code>tbl_employee</code>, where it is not the primary key. It points to a record in <code>tbl_store</code>, so it is the foreign key.</p><p class="why">A foreign key is always the primary key of another table. The same field name appears in both tables.</p></div>
-</div>
-
-<div class="derive" data-title="Finding a composite key">
-<div class="step"><p>A shift table has fields <code>employee</code>, <code>date</code>, <code>start</code>, <code>end</code>. An employee can work on many dates and start at different times. Which fields make the key?</p></div>
-<div class="step"><p>One employee appears many times, so <code>employee</code> alone is not unique. The same goes for <code>date</code> and <code>start</code>.</p></div>
-<div class="step"><p>One employee cannot start two shifts at the same time on the same day. So <code>employee</code>, <code>date</code> and <code>start</code> together are unique. They form the composite key.</p><p class="why">The <code>end</code> field is not needed, because the first three already give a unique combination. Each part of a composite key may also be a foreign key.</p></div>
-</div>
-
-<div class="callout ms"><p>Typical mark-scheme answers: name the primary key field (1), name the foreign key (1), and for a composite key give all the fields in it and no others (1). In a past question, both fields of a composite primary key in one table were also the composite foreign key in another table, and both fields were needed for the mark.</p></div>
-
-<div class="callout warn"><p>A leading zero is lost if a value such as <code>004512</code> is stored as an integer. Identifier numbers that are not used in calculations, such as employee numbers and phone numbers, should be stored as text. The mark scheme credits: leading 0 would be dropped (1), because integers cannot hold leading zeros so the value must be stored as text (1).</p></div>
-
-<div class="callout ms"><p>A past question asked which field in an online store database could be calculated rather than entered: <code>Stock_remaining</code>. A calculated field can be worked out from other data, so it does not need to be typed in. For a price or height, a decimal type (float, real, decimal) is correct, not integer. For names, a text type (string, varchar) is correct.</p></div>
-
-<h3 class="sub-title">Entities and relationships</h3>
-<p class="explanation">An <strong>entity</strong> is a thing the organisation holds data about, such as a customer, a book or a booking. Each entity becomes one table. A <strong>relationship</strong> says how records in one entity are linked to records in another.</p>
-
-<div class="table-wrap"><table>
-<thead><tr><th>Relationship</th><th>Meaning</th><th>Example</th></tr></thead>
-<tbody>
-<tr><td><strong>One-to-one (1:1)</strong></td><td>One record in A is linked to at most one record in B, and the other way round.</td><td>One employee has one staff car park pass.</td></tr>
-<tr><td><strong>One-to-many (1:M)</strong></td><td>One record in A is linked to many records in B, but each record in B links to one record in A.</td><td>One customer places many orders. Each order belongs to one customer.</td></tr>
-<tr><td><strong>Many-to-many (M:M)</strong></td><td>Many records in A link to many records in B.</td><td>A student takes many courses. A course has many students.</td></tr>
-</tbody></table></div>
-
-<h3 class="sub-title">Resolving a many-to-many relationship</h3>
-<p class="explanation">A relational database cannot hold a many-to-many relationship directly. It is split into two one-to-many relationships by adding a <strong>linking table</strong> (also called a link or junction entity) between them. The linking table holds the primary key of each side as foreign keys. Together they usually form its composite primary key.</p>
-
-<h3 class="sub-title">Entity relationship diagrams</h3>
-<p class="explanation">An <strong>entity relationship diagram (ERD)</strong> shows the entities (boxes), their fields and the relationships (lines) between them. The exam gives the symbols in an appendix. In crow's foot style, which is used here:</p>
+<h4>Worm</h4>
+<p class="explanation">A <strong>worm</strong> is a standalone malicious program that <strong>replicates itself</strong> to spread to other computers. It does not need a host file and does not need the user to run it.</p>
 <ul>
-<li>a box is an entity, with its name at the top and its fields underneath;</li>
-<li>a plain end (a bar) on a line means "one";</li>
-<li>a three-pronged "crow's foot" means "many";</li>
-<li>underline the primary key field;</li>
-<li>mark each foreign key with an asterisk (*).</li>
+<li>It exploits security holes in operating systems and software to move across networks.</li>
+<li>It often spreads by emailing copies of itself to everyone in the user's contacts.</li>
+<li>Its copies fill storage and use up network bandwidth and processing power, so networks and computers slow down or crash.</li>
+<li>It may also change or delete files, or install a back door.</li>
 </ul>
 
+<h4>Spyware</h4>
+<p class="explanation"><strong>Spyware</strong> is malware that is installed without the user's knowledge and secretly records their activity. It gathers browsing habits, emails, usernames and passwords, and credit card details, and sends them to a third party. A <strong>keylogger</strong> is spyware that records every key pressed. Spyware may also switch on the webcam. It does not replicate itself, but it uses processing time, so the computer slows down.</p>
+
+<h4>Adware</h4>
+<p class="explanation"><strong>Adware</strong> is software that generates income for a third party by displaying unwanted adverts, often as pop-ups or by changing the browser's home page. It is usually installed without the user's knowledge, bundled with other free programs. It may track the sites the user visits so it can show targeted adverts, and sell this data. It slows the computer and can open the door to other, more harmful malicious programs.</p>
+
+<h4>Rootkit</h4>
+<p class="explanation">A <strong>rootkit</strong> is a set of software tools ("kit") that gives an attacker continued administrator-level ("root") access to a computer while hiding its own presence. It is often installed through phishing or a trojan.</p>
+<ul>
+<li>It buries itself deep in the operating system and may load before the operating system starts.</li>
+<li>It hides its files and processes from the user and from anti-malware software, and can disable anti-virus software.</li>
+<li>It lets the attacker control the computer remotely, change its settings and files, and spy on its use.</li>
+<li>It is very hard to detect and remove; the operating system may need to be reinstalled.</li>
+</ul>
+
+<h4>Malicious bots</h4>
+<p class="explanation">A <strong>bot</strong> (from "robot") is a program that carries out automated tasks. A <strong>malicious bot</strong> is self-propagating malware that infects a computer (the host), takes control of it and connects it to a central server. The infected computer is often called a <strong>zombie</strong>. Many of them together form a <strong>botnet</strong>, controlled by a criminal called the <strong>bot herder</strong>, usually without the owners noticing.</p>
 <figure class="diagram">
-<svg viewBox="0 0 720 200" role="img" aria-label="ERD: Student one-to-many Enrolment, Course one-to-many Enrolment">
-<title>Many-to-many resolved with a linking table</title>
-<rect class="dg-box" x="20" y="30" width="160" height="110"/>
-<line class="dg-line" x1="20" y1="62" x2="180" y2="62"/>
-<text class="dg-text dg-bold" x="100" y="52" text-anchor="middle">Student</text>
-<text class="dg-small" x="100" y="92" text-anchor="middle">StudentID (PK)</text>
-<text class="dg-small" x="100" y="118" text-anchor="middle">StudentName</text>
-<rect class="dg-fill" x="280" y="30" width="160" height="110"/>
-<line class="dg-line" x1="280" y1="62" x2="440" y2="62"/>
-<text class="dg-text dg-bold" x="360" y="52" text-anchor="middle">Enrolment</text>
-<text class="dg-small" x="360" y="92" text-anchor="middle">StudentID (PK)*</text>
-<text class="dg-small" x="360" y="118" text-anchor="middle">CourseID (PK)*</text>
-<rect class="dg-box" x="540" y="30" width="160" height="110"/>
-<line class="dg-line" x1="540" y1="62" x2="700" y2="62"/>
-<text class="dg-text dg-bold" x="620" y="52" text-anchor="middle">Course</text>
-<text class="dg-small" x="620" y="92" text-anchor="middle">CourseID (PK)</text>
-<text class="dg-small" x="620" y="118" text-anchor="middle">CourseTitle</text>
-<line class="dg-line" x1="180" y1="100" x2="280" y2="100"/>
-<line class="dg-line" x1="198" y1="90" x2="198" y2="110"/>
-<line class="dg-line" x1="256" y1="100" x2="280" y2="86"/>
-<line class="dg-line" x1="256" y1="100" x2="280" y2="114"/>
-<line class="dg-line" x1="440" y1="100" x2="540" y2="100"/>
-<line class="dg-line" x1="522" y1="90" x2="522" y2="110"/>
-<line class="dg-line" x1="464" y1="100" x2="440" y2="86"/>
-<line class="dg-line" x1="464" y1="100" x2="440" y2="114"/>
-<text class="dg-small" x="360" y="176" text-anchor="middle">PK = primary key, * = foreign key. Bar = one, crow's foot = many.</text>
+<svg viewBox="0 0 720 250" role="img" aria-label="Botnet: the bot herder sends commands through a command server to many infected computers (bots), which all send traffic to one target server in a DDoS attack">
+<defs><marker id="arr-5-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="100" width="130" height="50"/>
+<text class="dg-text dg-bold" x="85" y="130" text-anchor="middle">Bot herder</text>
+<rect class="dg-fill" x="200" y="100" width="150" height="50"/>
+<text class="dg-text" x="275" y="130" text-anchor="middle">Command server</text>
+<rect class="dg-box" x="410" y="20" width="120" height="44"/>
+<text class="dg-text" x="470" y="47" text-anchor="middle">Bot (zombie)</text>
+<rect class="dg-box" x="410" y="103" width="120" height="44"/>
+<text class="dg-text" x="470" y="130" text-anchor="middle">Bot (zombie)</text>
+<rect class="dg-box" x="410" y="186" width="120" height="44"/>
+<text class="dg-text" x="470" y="213" text-anchor="middle">Bot (zombie)</text>
+<rect class="dg-accent" x="580" y="100" width="120" height="50"/>
+<text class="dg-text dg-bold" x="640" y="130" text-anchor="middle">Target server</text>
+<line class="dg-line" x1="150" y1="125" x2="198" y2="125" marker-end="url(#arr-5-2-a)"/>
+<line class="dg-line" x1="350" y1="125" x2="408" y2="44" marker-end="url(#arr-5-2-a)"/>
+<line class="dg-line" x1="350" y1="125" x2="408" y2="125" marker-end="url(#arr-5-2-a)"/>
+<line class="dg-line" x1="350" y1="125" x2="408" y2="206" marker-end="url(#arr-5-2-a)"/>
+<line class="dg-line" x1="530" y1="44" x2="578" y2="112" marker-end="url(#arr-5-2-a)"/>
+<line class="dg-line" x1="530" y1="125" x2="578" y2="125" marker-end="url(#arr-5-2-a)"/>
+<line class="dg-line" x1="530" y1="208" x2="578" y2="138" marker-end="url(#arr-5-2-a)"/>
+<text class="dg-small" x="175" y="95" text-anchor="middle">commands</text>
+<text class="dg-small" x="640" y="180" text-anchor="middle">flooded with requests</text>
 </svg>
-<figcaption>Student and Course are many-to-many, so the linking table Enrolment sits between them. Each side is one-to-many, and the foreign keys are in Enrolment, on the "many" side.</figcaption>
-</figure>
+<figcaption>A botnet. The bot herder controls thousands of infected computers at once and can make them all attack one target.</figcaption></figure>
+<p class="explanation">A botnet can be used to:</p>
+<ul>
+<li>carry out a <strong>distributed denial of service (DDoS)</strong> attack: every bot sends requests to one server at the same time, so it is overloaded and genuine users cannot reach it;</li>
+<li>send huge numbers of spam and phishing emails;</li>
+<li>gather information with keyloggers and steal passwords;</li>
+<li>download and run other malware, and use the host's processing power and bandwidth.</li>
+</ul>
 
-<h3 class="sub-title">Creating an ERD from a scenario</h3>
-<div class="derive" data-title="Drawing an ERD for a library">
-<div class="step"><p>A library has members and books. A member can borrow many books over time, and each book can be borrowed by many members over time. Each loan has a loan date. Draw the ERD.</p></div>
-<div class="step"><p>List the entities: Member, Book. Member and Book are many-to-many, because members borrow many books and books are borrowed by many members.</p></div>
-<div class="step"><p>Add a linking entity, Loan. Give each entity a primary key: <code>MemberID</code>, <code>BookID</code>. For Loan use a composite key such as <code>MemberID</code>, <code>BookID</code> and <code>LoanDate</code>.</p></div>
-<div class="step"><p>Mark <code>MemberID</code> and <code>BookID</code> in Loan as foreign keys with an asterisk. Draw Member 1:M Loan and Book 1:M Loan, with the crow's foot at the Loan end.</p><p class="why">The foreign key always sits on the "many" side. Use the field names given in the question and do not add extra links or fields.</p></div>
-</div>
+<h4>Ransomware</h4>
+<p class="explanation"><strong>Ransomware</strong> is malware that locks the user out of their device or <strong>encrypts</strong> their files, then demands a payment (a <strong>ransom</strong>, often in cryptocurrency) for the decryption key. Some also threaten to publish the stolen data. It often arrives as a trojan in an infected email attachment or from a compromised website, and can spread through a network like a worm. It works at root (administrator) level and may target backups too, so the victim cannot simply restore their files. Paying does not guarantee the files will be returned.</p>
 
-<h3 class="sub-title">Interpreting an ERD</h3>
-<p class="explanation">To read an ERD, look at each line. Find the end with a crow's foot: that table is the "many" side and holds the foreign key. Read the relationship in both directions, for example "one Customer places many Orders" and "each Order belongs to one Customer". A one-to-one relationship has a bar at both ends. The foreign key can then go in either table, and the tables could in theory be joined into one.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Self-replicates?</th><th>Main feature</th><th>Typical harm</th></tr></thead>
+<tbody>
+<tr><td>Trojan</td><td>No</td><td>Disguised as genuine software; the user runs it</td><td>Back door, remote control, downloads other malware</td></tr>
+<tr><td>Worm</td><td>Yes</td><td>Standalone; spreads through security holes and contacts</td><td>Uses bandwidth and storage; slows or crashes networks</td></tr>
+<tr><td>Spyware</td><td>No</td><td>Secretly records activity (keylogger)</td><td>Passwords and card details sent to a third party</td></tr>
+<tr><td>Adware</td><td>No</td><td>Shows unwanted, targeted adverts</td><td>Pop-ups, slower computer, tracking, opens door to other malware</td></tr>
+<tr><td>Rootkit</td><td>No</td><td>Hidden administrator access</td><td>Remote control, disables anti-virus, very hard to remove</td></tr>
+<tr><td>Malicious bot</td><td>Yes</td><td>Joins the host to a botnet run by a bot herder</td><td>DDoS attacks, spam, stolen passwords</td></tr>
+<tr><td>Ransomware</td><td>Can spread like a worm</td><td>Encrypts files or locks the device</td><td>Data unusable until a ransom is paid</td></tr>
+<tr><td>Virus (extra: not in the syllabus list)</td><td>Yes</td><td>Attaches itself to a host file and needs that file to be run; may lie dormant until a trigger</td><td>Corrupts or deletes data; slows or crashes the computer</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the distinctive features" of a type of malware needs what makes it different: a trojan is disguised as genuine software and does not self-replicate; a worm is standalone, self-replicates and consumes bandwidth; spyware collects activity and passes data such as passwords to a remote party; adware generates adverts for revenue, targeted from the sites visited.</p></div>
+<div class="callout warn"><p>Do not mix up worms and trojans. A worm spreads by itself; a trojan needs the user to run it and does not copy itself. In "tick the true statements" questions, "a trojan replicates itself" is false and "worms occupy network bandwidth" is true.</p></div>
 
-<div class="callout ms"><p>ERD completion questions (4 to 12 marks) credit, one mark each: primary keys underlined (with a composite key in a link table), foreign keys marked with an asterisk, every relationship line present, and the correct relationship type for each line. A linking entity is named appropriately (not a random entity). Extra attributes, extra relationships or wrong keys can lose the mark for a complete correct diagram.</p></div>
+<h3 class="sub-title">Uses of malware</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>What it means</th><th>How malware does it</th></tr></thead>
+<tbody>
+<tr><td><strong>Fraud</strong></td><td>Deceiving someone to gain money or goods</td><td>Spyware and keyloggers capture bank logins and card details. The criminal then withdraws money, buys goods online, applies for a new PIN or an extra card, takes out loans in the victim's name (identity theft), or sells the details to other criminals. Adware and bots are used for click fraud on adverts.</td></tr>
+<tr><td><strong>Theft</strong></td><td>Taking data, money or computing resources</td><td>Stealing personal data, customer databases, passwords and intellectual property; using a victim's processing power (for example to mine cryptocurrency); extorting money with ransomware.</td></tr>
+<tr><td><strong>Industrial espionage</strong></td><td>Spying on a rival company to gain a business advantage</td><td>A trojan or targeted spyware is unknowingly downloaded by an employee, often through a phishing email. It exploits weaknesses in software to reach files such as product designs, plans, prices and research (intellectual property) and sends them back to the hacker or rival company.</td></tr>
+<tr><td><strong>Sabotage</strong></td><td>Deliberately damaging or disrupting systems</td><td>Worms and other malware delete or corrupt data, crash systems or interfere with control systems in factories or utilities; botnets launch DDoS attacks to take websites offline.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain how malware can be used to carry out industrial espionage" (4 marks): it is downloaded unknowingly; it is spyware or a trojan; it gives access to files such as intellectual property and plans; the data is returned to the hacker; it exploits software weaknesses; spyware can be targeted at one company. Other uses credited include theft, sabotage, extortion for financial gain and tracking keystrokes.</p></div>
 
-<div class="callout tip"><p>Method for an ERD question: (1) underline a primary key in every table; (2) for each one-to-many line, put the primary key of the "one" table into the "many" table as a foreign key and star it; (3) check that every many-to-many has a linking table; (4) check there are no extra links.</p></div>
+<h3 class="sub-title">Consequences of malware</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>For organisations</th><th>For individuals</th></tr></thead>
+<tbody>
+<tr><td>Operations are disrupted: systems are down, staff cannot work, orders cannot be taken, so income is lost.</td><td>Personal data such as passwords, bank details and addresses is stolen.</td></tr>
+<tr><td>Data is corrupted, deleted or encrypted, and may have to be restored from backups or recreated.</td><td>Money is taken from bank accounts and unauthorised purchases are made.</td></tr>
+<tr><td>Customer and business data is stolen, including trade secrets that rivals can use.</td><td>Identity theft: loans and accounts opened in their name, damaging their credit record.</td></tr>
+<tr><td>Legal action and fines for failing to protect personal data.</td><td>Files, photos and documents are lost or encrypted by ransomware.</td></tr>
+<tr><td>Ransom demands and blackmail.</td><td>Blackmail, for example with images from a webcam or private messages.</td></tr>
+<tr><td>The cost of cleaning up: isolating infected machines, experts, new security, staff time.</td><td>The computer runs slowly, crashes, or shows constant adverts; time and money are spent repairing it.</td></tr>
+<tr><td>Loss of reputation and customer confidence, so customers go elsewhere.</td><td>Browsing and usage are tracked, so privacy is lost; stress and loss of trust.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Analyse the consequences for organisations of hackers using malware on networks" (8 marks) needs each consequence expanded: for example "a ransomware attack encrypts the customer database, so orders cannot be processed until it is restored, and the company loses income". Bullet points or unexpanded points are capped at 6.</p></div>
+
+<h3 class="sub-title">Malware prevention software</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Software</th><th>How it works and how to use it</th></tr></thead>
+<tbody>
+<tr><td><strong>Anti-virus (anti-malware)</strong></td><td>Scans files, emails and downloads and compares them with a database of known malware <strong>signatures</strong>; <strong>heuristic</strong> checking looks for suspicious behaviour to catch new malware. Found files are deleted or moved to <strong>quarantine</strong> (isolated so they cannot run). It should run all the time (real-time scanning) plus regular full scans, and its database must be updated often. Run only one anti-virus program, as two can conflict.</td></tr>
+<tr><td><strong>Anti-spyware</strong></td><td>Detects and removes spyware and keyloggers, and blocks spyware from installing, using real-time scanning and an up-to-date list of known spyware.</td></tr>
+<tr><td>Anti-adware and pop-up blockers</td><td>Detect and remove adware; stop pop-up adverts.</td></tr>
+<tr><td><strong>Firewall</strong></td><td>Filters incoming and outgoing traffic, blocking connections from unknown sources and stopping malware sending data out (see 5.1).</td></tr>
+<tr><td>Spam filter</td><td>Moves suspicious emails, which may carry malware attachments or links, to a junk folder.</td></tr>
+<tr><td>Operating system and software updates</td><td>Patches close the security holes that worms and rootkits exploit. Set updates to install automatically.</td></tr>
+<tr><td>Download and site blocking</td><td>The network manager blocks the downloading of programs and access to known malicious sites.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Physical malware prevention methods</h3>
+<p class="explanation">Physical methods stop malware reaching the computer through devices and connections.</p>
+<ul>
+<li>Ban removable media (USB memory sticks, external drives) and personal devices, or disable USB ports, so infected files cannot be brought in.</li>
+<li>Use a separate <strong>sandbox</strong> computer, not connected to the network, to open and check unknown files and media before they are used.</li>
+<li>Disconnect computers from the network or internet when it is not needed, or keep critical systems completely separate (air-gapped).</li>
+<li>Lock rooms and computers so unauthorised people cannot plug devices in or install software.</li>
+<li>Keep backups on media that is disconnected and stored securely, so ransomware cannot reach them and data can be restored.</li>
+</ul>
+<h4>Policies and safe practice</h4>
+<p class="explanation">Network managers also tell staff to:</p>
+<ul>
+<li>follow the organisation's anti-malware policy;</li>
+<li>download software only from trusted sources;</li>
+<li>be careful with links and email attachments, especially from unknown senders;</li>
+<li>report suspicious sites, emails or unusual computer behaviour at once;</li>
+<li>keep their knowledge of threats up to date through training.</li>
+</ul>
+<div class="callout ms"><p>"Describe additional methods (beyond anti-malware software) a network manager can use to prevent malware" (6 marks): anti-malware policies; reporting suspicious sites and emails; caution with links; banning removable media and personal devices; a sandbox computer; installing updates; a firewall; blocking downloads.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of malware prevention methods</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Anti-virus software</td><td>Detects, quarantines and removes known malware automatically; real-time scanning stops infection before files are opened; protects personal data from theft, fraud and identity theft</td><td>Only detects malware it knows about, so it must be updated constantly and misses brand-new malware; slows the computer; pop-ups and restarts are annoying; false positives can quarantine genuine files; gives a false sense of security; does not detect every type (rootkits can hide from it)</td></tr>
+<tr><td>Anti-spyware software</td><td>Stops passwords and card details being sent to criminals; scans in real time</td><td>May miss spyware that is already installed or disguised; needs updating; another program using resources</td></tr>
+<tr><td>Firewall</td><td>Blocks hacking attempts and malware sending data out; logs attacks</td><td>Does not stop malware the user downloads or brings in on a USB stick; must be configured correctly; can block genuine traffic</td></tr>
+<tr><td>Software updates</td><td>Close security holes, preventing worms and rootkits that exploit them</td><td>Take time; may need restarts; occasionally cause problems with other software</td></tr>
+<tr><td>Banning removable media and personal devices</td><td>Removes a major route for infection</td><td>Less convenient; staff cannot easily move files; hard to enforce</td></tr>
+<tr><td>Sandbox computer</td><td>Unknown files are tested safely, away from the network</td><td>Costs an extra computer; slows work down; some malware detects a sandbox and stays hidden</td></tr>
+<tr><td>Policies and staff training</td><td>Reduce the human errors (clicking links, opening attachments) most attacks rely on</td><td>Cost time and money; rely on people following them; must be kept up to date</td></tr>
+<tr><td>Offline backups</td><td>Data can be restored after ransomware or sabotage without paying</td><td>Do not prevent infection; must be made regularly and tested; storage costs</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>No single method is enough. In an "evaluate" answer, a good conclusion is that a combination (up-to-date anti-malware, a firewall, updates, physical controls and trained users) gives the best protection, because each method covers a weakness of the others.</p></div>
+<div class="callout ms"><p>"Identify and explain three disadvantages of anti-virus software" (6 marks) is marked in matched pairs (2 each): it slows the system, because scanning uses processing time; it is limited to known viruses, so it needs regular updates; it gives a false sense of security; it gives false positives; it does not detect all types of malware; its pop-ups and restarts are annoying.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">In a relational database, which term is one row of a table?</p><div class="mcq-options"><button data-why="A field is one column. It holds one type of data.">Field</button><button data-why="A key is a field (or fields) used to identify or link records.">Key</button><button data-correct>Record</button><button data-why="An entity is the thing the table is about. It is not a row.">Entity</button></div><p class="mcq-why">A record is a row and holds all the data about one item. A field is a column.</p></div>
-<div class="mcq"><p class="mcq-q">The table Order has fields OrderID, OrderDate and CustomerID. CustomerID is also the primary key of table Customer. What is CustomerID in Order?</p><div class="mcq-options"><button data-why="The primary key of Order is OrderID, because it identifies each order.">Primary key</button><button data-why="A composite key has two or more fields forming the key together. That does not apply here.">Composite key</button><button data-why="A record is a row, not a field.">Record</button><button data-correct>Foreign key</button></div><p class="mcq-why">A field that is the primary key of another table and is used to link the two is a foreign key.</p></div>
-<div class="mcq"><p class="mcq-q">One teacher teaches many classes, and each class has one teacher. Where does the foreign key go?</p><div class="mcq-options"><button data-why="Teacher is the one side. The foreign key does not go there.">In the Teacher table</button><button data-correct>In the Class table</button><button data-why="Both tables do not need one. Only the many side holds the foreign key.">In both tables</button><button data-why="A one-to-many relationship does not need a linking table.">In a new linking table</button></div><p class="mcq-why">The foreign key goes in the "many" table. Class holds TeacherID.</p></div>
-<div class="mcq"><p class="mcq-q">Actors appear in many films and each film has many actors. How is this stored in a relational database?</p><div class="mcq-options"><button data-why="Repeating fields makes the data hard to search and wastes space.">Add Film1, Film2, Film3 fields to the Actor table</button><button data-why="Merging the tables repeats data and breaks the structure.">Merge Actor and Film into one table</button><button data-correct>Add a linking table holding ActorID and FilmID</button><button data-why="A one-to-one relationship would be wrong, because the data is many-to-many.">Link them with a one-to-one relationship</button></div><p class="mcq-why">A many-to-many relationship is split into two one-to-many relationships using a linking table.</p></div>
-<div class="mcq"><p class="mcq-q">Why must an employee number such as 004512 be stored as text and not as an integer?</p><div class="mcq-options"><button data-why="Text is not smaller. The reason is about the value.">Text takes less storage</button><button data-why="Integers can be negative, but that is not the issue.">Integers cannot be negative</button><button data-why="Integers can be sorted. The issue is the leading zeros.">Integers cannot be sorted</button><button data-correct>Integers drop leading zeros</button></div><p class="mcq-why">An integer would store 4512 and lose the leading 00, so identifiers like this are stored as text.</p></div>
+<div class="mcq"><p class="mcq-q">Which type of malware copies itself across a network without the user running it?</p><div class="mcq-options"><button data-why="A trojan needs the user to run it and does not self-replicate.">Trojan</button><button data-why="Adware shows adverts; it does not self-replicate.">Adware</button><button data-correct>Worm</button><button data-why="Spyware records activity but does not self-replicate.">Spyware</button></div><p class="mcq-why">A worm is standalone and self-replicating, spreading through security holes and email contacts.</p></div>
+<div class="mcq"><p class="mcq-q">Which malware gives an attacker continued administrator access while hiding itself from anti-virus software?</p><div class="mcq-options"><button data-correct>Rootkit</button><button data-why="Ransomware encrypts files and demands payment; it does not need to stay hidden.">Ransomware</button><button data-why="Adware displays adverts.">Adware</button><button data-why="A worm spreads; hiding and root access are the features of a rootkit.">Worm</button></div><p class="mcq-why">"Root" means administrator access and "kit" the set of tools; it hides deep in the operating system.</p></div>
+<div class="mcq"><p class="mcq-q">A rival company plants spyware to copy a firm's product designs. Which use of malware is this?</p><div class="mcq-options"><button data-why="Sabotage is damaging or disrupting systems, not copying designs.">Sabotage</button><button data-correct>Industrial espionage</button><button data-why="Fraud is deceiving someone for money, such as using stolen card details.">Fraud</button><button data-why="Ransomware extortion demands a payment.">Extortion</button></div><p class="mcq-why">Spying on a rival to gain its secrets is industrial espionage.</p></div>
+<div class="mcq"><p class="mcq-q">Why is anti-virus software alone not enough protection?</p><div class="mcq-options"><button data-why="It does remove known malware.">It cannot remove any malware</button><button data-why="Anti-virus software works on networks as well.">It only works on computers not connected to a network</button><button data-correct>It cannot detect new malware until its database is updated</button><button data-why="Anti-virus software can run continuously in real time.">It only runs once a month</button></div><p class="mcq-why">Signature checking only finds malware that is already known, so new threats can get through.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a physical method of preventing malware?</p><div class="mcq-options"><button data-why="That is software.">Installing anti-spyware</button><button data-why="That is a software filter.">Using a spam filter</button><button data-why="That is a software update.">Installing patches</button><button data-correct>Disabling USB ports so memory sticks cannot be used</button></div><p class="mcq-why">Physical methods block the routes malware travels by, such as removable media.</p></div>
 
-<!-- coverage: "why databases are used to structure data" -> Why databases are used (h3) -->
-<!-- coverage: "tables, records, fields" -> Structure of a relational database (h3) -->
-<!-- coverage: "primary keys, foreign keys, composite keys" -> Structure of a relational database (h3) and worked examples -->
-<!-- coverage: "entities and relationships: one-to-one, one-to-many, many-to-many" -> Entities and relationships; Resolving a many-to-many relationship (h3) -->
-<!-- coverage: "interpret and create entity relationship diagrams" -> Entity relationship diagrams; Creating an ERD from a scenario; Interpreting an ERD (h3) -->
+<!-- coverage: "types of malware: trojan" -> Trojan (h4), comparison table -->
+<!-- coverage: "worms" -> Worm (h4), comparison table, warn -->
+<!-- coverage: "spyware" -> Spyware (h4) -->
+<!-- coverage: "adware" -> Adware (h4) -->
+<!-- coverage: "rootkit" -> Rootkit (h4), MCQ -->
+<!-- coverage: "malicious bots" -> Malicious bots (h4), botnet SVG -->
+<!-- coverage: "ransomware" -> Ransomware (h4) -->
+<!-- coverage: "uses of malware: fraud" -> Uses of malware (h3) table row Fraud -->
+<!-- coverage: "theft" -> Uses of malware (h3) table row Theft -->
+<!-- coverage: "industrial espionage" -> Uses of malware (h3) table row Industrial espionage, ms callout -->
+<!-- coverage: "sabotage" -> Uses of malware (h3) table row Sabotage -->
+<!-- coverage: "consequences of malware for organisations and individuals" -> Consequences of malware (h3) two-column table, ms callout -->
+<!-- coverage: "malware prevention software" -> Malware prevention software (h3) table -->
+<!-- coverage: "physical malware prevention methods" -> Physical malware prevention methods (h3); policies (h4) -->
+<!-- coverage: "advantages and disadvantages of the methods of malware prevention" -> Advantages and disadvantages of malware prevention methods (h3) table, ms callout -->
+<!-- coverage: (digest, extra) virus -> comparison table row marked extra; pharming and smishing are taught in 5.1 -->

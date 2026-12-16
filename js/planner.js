@@ -16,7 +16,7 @@
   const D = P.date;
   const W = P.words;
   const SUBJECTS = P.SUBJECTS;
-  const ORDER = ['physics', 'chemistry', 'biology', 'maths'];
+  const ORDER = ['physics', 'chemistry', 'biology', 'maths', 'it', 'cs'];
   const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const SCHOOL = [[0, 'None'], [30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1½ hours'], [120, '2 hours'], [180, '3 hours']];
@@ -24,7 +24,7 @@
   const WEEKEND = [4, 5];   // Friday and Saturday (Monday is 0): the weekend picked to start with
   const PER_DAY = [0, 15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240];
   const MATHS = { P1: 'WMA11', P2: 'WMA12', P3: 'WMA13', P4: 'WMA14', FP1: 'WFM01', FP2: 'WFM02', FP3: 'WFM03', M1: 'WME01', M2: 'WME02', M3: 'WME03', S1: 'WST01', S2: 'WST02', S3: 'WST03', D1: 'WDM11' };
-  const PREFIX = { physics: 'WPH1', chemistry: 'WCH1', biology: 'WBI1' };
+  const PREFIX = { physics: 'WPH1', chemistry: 'WCH1', biology: 'WBI1', it: '9626/', cs: '9618/' };   // as tools/build-plan-data.py
   const CTL = P.ui;   // js/control.js (in CRAZY mode its notes are the old design's)
   const ARROW = P.ARROW;
 
@@ -47,7 +47,7 @@
     const out = [];
     site.bank.forEach((g) => g.units.forEach((u) => {
       const code = s === 'maths' ? MATHS[u[0]] : PREFIX[s] + u[0];
-      if (code) out.push({ s: s, key: u[0], code: code, name: u[1], label: (s === 'maths' ? u[0] : 'Unit ' + u[0]) + ': ' + u[1] });
+      if (code) out.push({ s: s, key: u[0], code: code, name: u[1], label: (s === 'maths' ? u[0] : (site.unitWord || 'Unit') + ' ' + u[0]) + ': ' + u[1] });
     }));
     return out;
   }
@@ -231,9 +231,9 @@
       const body = el('div', 'pl-exam-body');
       const head = el('p', 'pl-exam-t');
       const a = el('a', null, e.u);
-      a.href = P.rel(e.unit.page);
+      a.href = P.rel(e.unit.page || 'questions.html?s=' + e.s + '&unit=' + encodeURIComponent(e.unit.key));
       if (e.kind === 'test') head.append(a, ' ', el('span', 'pl-exam-test', e.name || 'School test'));
-      else head.append(a, ' ' + (e.unit.s === 'maths' ? e.unit.key : 'Unit ' + e.unit.key) + ': ' + e.unit.name);
+      else head.append(a, ' ' + P.unitName(e.unit));
       body.appendChild(head);
       const when = el('p', 'pl-exam-when');
       when.textContent = (n < 0 ? 'Taken ' : '') + D.dayShort(e.date) + (e.sess ? ', ' + W.session(e.sess) : '') + (e.custom ? (e.kind === 'test' ? ', your own test' : '') : ', ' + W.durShort(e.mins));
@@ -477,7 +477,7 @@
     const e = ctx.exams.find((x) => x.u === topicUnit);
     const panel = $('#v-topics .pl-panel');
     panel.dataset.subject = u.s;
-    $('#topics-h').textContent = u.code + ' ' + (u.s === 'maths' ? u.key : 'Unit ' + u.key) + ': ' + u.name;
+    $('#topics-h').textContent = u.code + ' ' + P.unitName(u);
     const pts = u.pts.filter((p) => p.q);
     const sum = $('#topics-sum');
     sum.textContent = '';
@@ -605,6 +605,12 @@
     const list = $('#setup-units');
     list.textContent = '';
     list.dataset.subject = setup.subject;
+    const note = $('#setup-note');
+    if (note) {
+      note.textContent = setup.subject === 'cs' || setup.subject === 'it'
+        ? 'Tick each paper you are sitting and give its date. Cambridge sets its dates by region, so take them from your own exam timetable.'
+        : 'Tick each unit you are sitting and pick its exam series. The dates are from Pearson\'s final timetables.';
+    }
     unitsOf(setup.subject).forEach((u) => {
       const li = el('li', 'pl-unit');
       const chosen = setup.exams.get(u.code);
@@ -643,7 +649,8 @@
       other.setAttribute('role', 'radio');
       other.setAttribute('aria-checked', String(!!chosen && !!chosen.date));
       other.dataset.k = 'ser:' + u.code + ':other';
-      other.append(el('span', 'pl-series-t', 'Another date'), el('span', 'pl-series-d', chosen && chosen.date ? D.dayShort(chosen.date) : 'a resit or later series'));
+      // A unit with no dates in data/exams.json (Computer Science, Cambridge's): the student's own date.
+      other.append(el('span', 'pl-series-t', options.length ? 'Another date' : 'Your exam date'), el('span', 'pl-series-d', chosen && chosen.date ? D.dayShort(chosen.date) : options.length ? 'a resit or later series' : 'from your timetable'));
       other.addEventListener('click', () => pick(null, (chosen && chosen.date) || D.add(D.today(), 60)));
       seg.appendChild(other);
       box.addEventListener('change', () => {
@@ -842,8 +849,11 @@
     setup.exams = new Map();
     setup.tests = [];
     if (plan) {
-      plan.exams.forEach((x) => setup.exams.set(x.u, Object.assign({}, x)));
-      setup.tests = (Array.isArray(plan.tests) ? plan.tests : []).map((t) => Object.assign({}, t));
+      // A unit that no longer exists (IT was Edexcel's WIT units before it became Cambridge 9626) is
+      // left out, so an old plan does not show a unit with no name.
+      const known = (u) => !ctx || !ctx.units || ctx.units.has(u);
+      plan.exams.forEach((x) => { if (known(x.u)) setup.exams.set(x.u, Object.assign({}, x)); });
+      setup.tests = (Array.isArray(plan.tests) ? plan.tests : []).filter((t) => known(t.u)).map((t) => Object.assign({}, t));
       const mins = plan.mins.slice(0, 7);
       setup.weekend = new Set(Array.isArray(plan.weekend) ? plan.weekend : WEEKEND);
       // A plan saved before the weekend question: its usual times from its days.

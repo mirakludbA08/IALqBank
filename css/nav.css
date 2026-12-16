@@ -375,6 +375,18 @@ body { padding-top: var(--site-nav-h); }
 /* The home page shows "Pick up where you left off" itself (js/landing.js): no second Continue. */
 body.has-resume .site-nav-continue { display: none; }
 
+/* Narrow phones with Continue in the bar: the six controls are wider than the screen and Menu fell off
+   the right edge. The logo keeps its mark and drops the name (still read out); the narrowest phones
+   also drop the theme button, which is on the settings page too. */
+@media (max-width: 420px) {
+  body:not(.has-resume) .site-nav-bar:has(.site-nav-continue) .site-nav-logo > span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
+@media (max-width: 350px) {
+  body:not(.has-resume) .site-nav-bar:has(.site-nav-continue) .site-nav-theme { display: none; }
+}
+
 /* Touch screens: everything in the bar and its panels is at least 44px to tap. */
 @media (pointer: coarse) {
   .site-nav-continue, .site-nav-theme, .site-nav-settings, .site-nav-planner, .site-nav-burger { min-height: 44px; }

@@ -1,128 +1,301 @@
-<h2 class="section-title" id="sp-12-1"><span class="spec-badge"><small>Spec</small>12.1</span>Data integrity</h2>
+<h2 class="section-title" id="sp-12-1"><span class="spec-badge"><small>Spec</small>12.1</span>Digital currencies</h2>
 
-<div class="callout spec"><ul>
-<li>Why data integrity matters and how it is kept (data governance).</li>
-<li>What a data dictionary is, what it contains and what it is used for; how to read and write one.</li>
-<li>What validation is and why it is needed.</li>
-<li>How to read and design validation rules: presence, range, lookup, list, length, format and check digit.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: describe the types of digital currency (digital or electronic currency, virtual currency, cryptocurrency, central bank digital base money and stored value cards), their characteristics and uses; describe centralised systems (debit cards, credit cards, electronic point of sale) and decentralised systems (Bitcoin, Litecoin, peer-to-peer electronic monetary systems, mobile electronic wallets); explain how blockchains work as distributed ledgers for cryptocurrencies; discuss the impact and risks of digital currencies on individuals, businesses, governments and the global economy; and give the advantages and disadvantages of each type.</p></div>
 
 <ul class="key-concepts">
-<li><strong>Data integrity</strong> means data is accurate, complete, consistent and reliable.</li>
-<li>Data governance keeps integrity using policies, access rights, backups, audit trails and normalisation.</li>
-<li>A data dictionary describes every field: name, data type, size, key, validation and more.</li>
-<li>Validation checks data is reasonable. It does not prove data is true.</li>
-<li>Seven validation types: presence, range, lookup, list, length, format, check digit.</li>
+<li><strong>Digital currency</strong> is money that exists only in electronic form. It is an internet-based medium of exchange with near-instant transactions.</li>
+<li>A <strong>centralised</strong> system has a central authority (a bank or central bank) that issues, controls and records the money. A <strong>decentralised</strong> system has no central bank: payments go peer-to-peer and are recorded by the users' computers.</li>
+<li>A <strong>cryptocurrency</strong> is decentralised and uses cryptography to secure transactions. Its record is a <strong>blockchain</strong>, a <strong>distributed ledger</strong> copied to every member of the network.</li>
+<li><strong>Central bank digital base money</strong> is a digital form of a country's own currency, issued and guaranteed by its central bank. It is legal tender.</li>
+<li>A <strong>stored value card</strong> holds the money on the card itself, so a lost card means lost money.</li>
+<li>Digital currencies give fast, cheap, cross-border payments, but bring volatility, fraud, money laundering, loss of tax and loss of the government's control over money.</li>
 </ul>
 
-<h3 class="sub-title">Data integrity and why it matters</h3>
-<p class="explanation"><strong>Data integrity</strong> is the accuracy, completeness, consistency and reliability of data over its whole life. Decisions, reports and services all rely on it. Poor integrity can mean wrong bills, wrong medical records, lost customers, fines and bad business decisions.</p>
-<p class="explanation">Causes of weak integrity (besides users typing false or inaccurate data):</p>
+<h3 class="sub-title">Types of digital currency</h3>
+<p class="explanation"><strong>Fiat currency</strong> is the normal money of a country (pounds, dollars, rupees), issued by its government and backed by trust in that government. The types of digital currency below either represent fiat money electronically or are new forms of money.</p>
+
+<h4>Digital (electronic) currency</h4>
+<p class="explanation"><strong>Digital currency</strong>, also called <strong>electronic currency</strong>, is any money that is held and transferred only in electronic form. It has no physical notes or coins. It is the general term: virtual currencies, cryptocurrencies and central bank digital money are all types of digital currency. Money in a bank account that is spent by card or online transfer is electronic money too.</p>
 <ul>
-<li>Human transcription errors, such as typing 1956 instead of 1965.</li>
-<li>Malware, hacking, or a lack of access rights letting people change data.</li>
-<li>Processing or program errors, or a lack of validation.</li>
-<li>Undetected errors during transmission.</li>
-<li>Hardware failure, such as a disk fault.</li>
+<li>Characteristics: exists only as data; transferred over networks; transactions are almost instant; can be used 24/7 and across borders; needs a device and usually an internet connection.</li>
+<li>Uses: online shopping, paying bills, transfers between people, international payments.</li>
 </ul>
-<div class="callout ms"><p>"Give two causes of weak data integrity other than false or inaccurate data" gets 1 mark each for: transcription errors, malware or hacking or poor access rights, program errors or no validation, transmission errors, hardware failure.</p></div>
+<div class="callout ms"><p>"Explain what is meant by digital currency" (2 marks): it is an internet-based medium of exchange; it allows instantaneous transactions; it is a type of electronic money (it has no physical form).</p></div>
 
-<h3 class="sub-title">Maintaining integrity: data governance</h3>
-<p class="explanation"><strong>Data governance</strong> is the set of rules, roles and processes an organisation uses to keep its data accurate, secure and properly used. Methods include:</p>
+<h4>Virtual currency</h4>
+<p class="explanation">A <strong>virtual currency</strong> is a digital currency that is <strong>unregulated</strong>: it is issued and controlled by its developers (not a bank or government) and is used and accepted among the members of a particular virtual community. Examples are the coins or tokens inside an online game or a platform's reward points. Some can be exchanged for real money; others can only be spent inside the community. Cryptocurrencies are one type of virtual currency.</p>
 <ul>
-<li><strong>Validation</strong> on input (see below).</li>
-<li><strong>Removing redundancy</strong> by normalising the database, so each fact is stored once.</li>
-<li><strong>Access controls</strong> and <strong>least privilege</strong>: each user gets only the rights they need.</li>
-<li><strong>Audit trails</strong>: a record of who changed what and when.</li>
-<li><strong>Backups</strong> and an <strong>archive</strong>. An archive holds old data for the long term, often offline or in the cloud, in a different location, compressed, on slow media that is slow to restore.</li>
-<li><strong>User policies</strong>: staff rights and responsibilities, acceptable use, no password sharing, penalties for breaking the rules.</li>
-<li><strong>Password rules</strong>: a mix of digits, upper case and lower case, and a minimum length such as 8.</li>
+<li>Characteristics: not legal tender; no central bank; value set by the issuer or by demand; may use cryptography.</li>
+<li>Uses: buying items in games and virtual worlds, rewards, payments between members of a community.</li>
 </ul>
-<div class="callout ms"><p>Past marks went for: normalise or remove redundancy, access controls, audit trails, backups, least privilege; archive stored offline or in the cloud at a different location; password rules with a mix of characters and minimum length 8.</p></div>
 
-<h3 class="sub-title">The data dictionary</h3>
-<p class="explanation">A <strong>data dictionary</strong> is a document that describes the structure of a database: every table and every field in it. It holds data about data (metadata).</p>
-<p class="explanation"><strong>Features</strong> (what it holds about each field): field name, data type, size or length, whether the field is required, validation rule or format, key status (primary or foreign), an example value, a description and sometimes an alias.</p>
-<p class="explanation"><strong>Functions</strong> (what it is for):</p>
+<h4>Cryptocurrency</h4>
+<p class="explanation">A <strong>cryptocurrency</strong> is a virtual currency that uses <strong>cryptography</strong> (encryption and digital signatures) to secure transactions and to control the creation of new units. It is decentralised: there is no central bank, payments go directly between users, and every transaction is recorded on a blockchain. Bitcoin and Litecoin are examples.</p>
 <ul>
-<li>It gives developers and users one agreed description of the data.</li>
-<li>It helps keep data consistent, because every field has a defined type and rule.</li>
-<li>It supports design and maintenance, so new staff can understand the database.</li>
-<li>It documents the validation rules that protect integrity.</li>
+<li>Characteristics: decentralised; peer-to-peer; pseudonymous (users are identified by wallet addresses, not names); transactions cannot be reversed; a fixed or limited supply; value changes with demand.</li>
+<li>Uses: online payments, sending money abroad, investment and speculation, smart contracts.</li>
 </ul>
-<div class="callout ms"><p>"Give two items a data dictionary holds about each field": name, data type, size, required, validation rule, key status, example, description, alias (1 mark each).</p></div>
 
-<h3 class="sub-title">Interpreting and constructing a data dictionary</h3>
-<p class="explanation">To construct one, look at sample data or a form and decide for each field:</p>
+<h4>Central bank digital base money</h4>
+<p class="explanation"><strong>Central bank digital base money</strong> (often called a central bank digital currency, CBDC) is a digital form of a country's <strong>sovereign</strong> (official) currency.</p>
+<ul>
+<li>It is issued and guaranteed by the central bank, not by a commercial bank.</li>
+<li>It is <strong>legal tender</strong>: it must be accepted as payment in that country.</li>
+<li>Its value is set against the fiat currency: one digital pound is worth one pound.</li>
+<li>It can be transferred peer-to-peer, directly between users' digital wallets.</li>
+<li>Uses: an alternative to cash as fewer people use notes and coins; cheaper and faster payments, including cross-border; giving people without a bank account access to digital payments.</li>
+</ul>
+<div class="callout ms"><p>"Describe the characteristics of central bank digital base money" (4 marks): a digital form of sovereign currency; issued and guaranteed by the central bank; legal tender; value set against the fiat currency; can be transferred peer-to-peer.</p></div>
+
+<h4>Stored value cards</h4>
+<p class="explanation">A <strong>stored value card</strong> has a sum of money recorded <strong>on the card itself</strong> (on its chip or magnetic strip), not in a bank account linked to it. Money is loaded onto the card in advance (topped up), and each payment reduces the value on the card. Examples: transport cards, gift cards, prepaid phone cards, cafeteria cards.</p>
+<ul>
+<li>A <strong>closed-loop</strong> card can only be used with the issuer (a city's transport card, a shop's gift card).</li>
+<li>An <strong>open-loop</strong> (prepaid) card carries a card scheme logo and can be used in many shops.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits of stored value cards (for example on transport and in a cafe)</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>No authentication is needed, so payment is quick and the user can stay anonymous.</td><td>If the card is lost, damaged or expires, the value on it is lost; if the issuer fails, the money may be lost.</td></tr>
+<tr><td>Payment is immediate and can be processed offline, without a network connection.</td><td>Only suitable for low-value payments; balances are usually kept low.</td></tr>
+<tr><td>No merchant fees for the seller in a closed-loop system; the issuer keeps control of the system.</td><td>The value cannot be transferred between different issuers' cards.</td></tr>
+<tr><td>If the card is lost, the loss is limited to the small balance on it.</td><td>There is no cap on charges as there may be with a bank card, and less legal protection.</td></tr>
+<tr><td>No cash is needed and no credit check, so anyone, including children, can have one.</td><td>The card must be topped up before use.</td></tr>
+</tbody></table></div>
+
+<h4>Stored value cards compared with credit cards</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Stored value card</th><th>Credit card</th></tr></thead>
+<tbody>
+<tr><td>Physical card with chip or strip</td><td colspan="2">Both (similarity)</td></tr>
+<tr><td>Card number</td><td colspan="2">Both have one (similarity)</td></tr>
+<tr><td>Contactless payment</td><td colspan="2">Both can be contactless (similarity)</td></tr>
+<tr><td>Where the balance is held</td><td>On the card</td><td>On the issuer's computer system</td></tr>
+<tr><td>Whose money is spent</td><td>Money loaded in advance</td><td>Money borrowed from the issuer, paid back later</td></tr>
+<tr><td>Anonymity</td><td>Can be anonymous</td><td>Linked to a named account holder</td></tr>
+<tr><td>Authentication</td><td>Usually none</td><td>PIN, signature or security code</td></tr>
+<tr><td>Limits</td><td>The value on the card</td><td>A credit limit set by the issuer</td></tr>
+<tr><td>Online use</td><td>Often not possible (closed-loop)</td><td>Yes</td></tr>
+<tr><td>Fees</td><td>Few or none</td><td>Interest on unpaid balances, merchant fees</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Compare stored value cards and credit cards" (8 marks) needs at least two similarities (chip or strip, card numbers, PIN on some, contactless) and at least two differences (where the balance is held, anonymity, limits, online use, fees, authentication). Write in sentences that name both cards.</p></div>
+
+<h3 class="sub-title">Centralised systems</h3>
+<p class="explanation">In a <strong>centralised</strong> system, a central authority (a bank, card company or central bank) issues the money, authorises each payment and keeps the only official record. Users must trust that authority. Payments can be reversed or disputed through it.</p>
+
+<h4>Debit cards</h4>
+<p class="explanation">A <strong>debit card</strong> takes money directly from the holder's bank account at the time of the payment. The bank checks that there is enough money (or an agreed overdraft) before authorising it.</p>
+
+<h4>Credit cards</h4>
+<p class="explanation">A <strong>credit card</strong> lets the holder borrow money from the card issuer up to a credit limit. The holder receives a monthly statement and pays back later; interest is charged on any amount not repaid on time.</p>
+
+<h4>Electronic point of sale (EPOS)</h4>
+<p class="explanation">An <strong>electronic point of sale</strong> is the computerised checkout where goods are scanned and paid for. When a card is used, the EPOS terminal carries out an <strong>electronic funds transfer at point of sale</strong> (EFTPOS):</p>
 <ol>
-<li>A clear field name. Name the table too.</li>
-<li>The data type: text (string), integer, decimal or currency, date, Boolean.</li>
-<li>The size. Text needs a sensible maximum length. A date is usually 10 characters (dd/mm/yyyy).</li>
-<li>Whether it is the primary key, a foreign key or neither.</li>
-<li>Whether it is required, and any validation or format.</li>
+<li>The goods are scanned and the total is calculated.</li>
+<li>The card is inserted, swiped or tapped; the chip or strip is read.</li>
+<li>The customer enters a PIN (not usually needed for a small contactless payment).</li>
+<li>The terminal contacts the card issuer's bank, which checks the card is valid, not reported stolen, and has enough funds or credit.</li>
+<li>If authorised, the amount is taken from the customer's account (or added to the credit card balance) and transferred to the shop's account. A receipt is printed and the stock records are updated.</li>
 </ol>
-<div class="callout warn"><p>Numbers you never calculate with, such as phone numbers, must be text. An integer would drop a leading zero. Money should be decimal or currency, not integer. IDs that are counted up automatically are integers.</p></div>
-
-<div class="derive" data-title="Data dictionary for an Employee table">
-<div class="step"><p>Build a data dictionary for Employee with these fields: ID (allocated automatically, 1, 2, 3...), last name, phone (10 digits, 07 start), date of birth, drives (yes or no).</p></div>
-<div class="step"><p>ID: integer, size not needed, primary key, required.</p></div>
-<div class="step"><p>Last name: text, size 15 or more, required.</p></div>
-<div class="step"><p>Phone: text (so the leading 0 is kept), size 10 or 11, format check.</p></div>
-<div class="step"><p>Date of birth: date, size 10, format dd/mm/yyyy. Drives: Boolean.</p>
-<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Size</th><th>Key</th><th>Required</th><th>Validation</th></tr></thead><tbody>
-<tr><td>empID</td><td>Integer</td><td>-</td><td>Primary</td><td>Yes</td><td>Unique</td></tr>
-<tr><td>lastName</td><td>Text</td><td>15</td><td>-</td><td>Yes</td><td>Presence, length</td></tr>
-<tr><td>phone</td><td>Text</td><td>10</td><td>-</td><td>Yes</td><td>Format</td></tr>
-<tr><td>dob</td><td>Date</td><td>10</td><td>-</td><td>Yes</td><td>Format, range</td></tr>
-<tr><td>drives</td><td>Boolean</td><td>-</td><td>-</td><td>Yes</td><td>-</td></tr>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits of electronic funds transfer</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Fast; available at any time and internationally.</td><td>Daily limits on the amount that can be paid.</td></tr>
+<tr><td>Every payment leaves a record.</td><td>Cyber-crime such as card fraud and hacking.</td></tr>
+<tr><td>Less cash is handled, so less theft.</td><td>No anonymity: payments can be traced.</td></tr>
+<tr><td>Lower handling costs than cash.</td><td>A system failure or loss of connection stops all payments.</td></tr>
 </tbody></table></div>
-<p class="why">Marks go for suitable types, a primary key, sensible sizes and format validation.</p></div>
-</div>
 
-<div class="callout ms"><p>In data dictionary questions each mark is for one sensible choice: an appropriate type, a primary key shown, sensible text sizes, date format, email or other format validation, and a sensible table name.</p></div>
+<h3 class="sub-title">Decentralised systems</h3>
+<p class="explanation">In a <strong>decentralised</strong> system there is no central bank or regulator. Payments go <strong>peer-to-peer</strong> (directly from one user to another), and the record is kept by many computers in the network.</p>
+<div class="callout ms"><p>"Explain why Bitcoin is decentralised" (2 marks): there is no central bank; payments are made peer-to-peer; there is no central regulatory authority.</p></div>
 
-<h3 class="sub-title">Data validation: concept and need</h3>
-<p class="explanation"><strong>Validation</strong> is an automatic check that data entered is reasonable and allowed. It is done by the software as data is input. Its need: it stops many errors before they enter the system, protects integrity, saves time fixing mistakes and stops programs failing on bad data.</p>
-<div class="callout warn"><p>Validation does not check that data is correct. A date of birth of 05/03/2008 passes validation even if the real date was 03/05/2008. Data can be <strong>valid but inaccurate</strong>: valid means it fits the rules and is plausible; accurate means it is true. Checking accuracy needs verification, such as double entry or proofreading.</p></div>
+<h4>Bitcoin</h4>
+<p class="explanation"><strong>Bitcoin</strong> was the first cryptocurrency (2009). Its transactions are recorded on a public blockchain. New bitcoins are created by <strong>mining</strong>: computers compete to solve a difficult mathematical puzzle, and the winner adds the next block of transactions and is rewarded with new bitcoins. The total supply is limited to 21 million coins.</p>
+<p class="explanation">How one Bitcoin holder buys goods from another:</p>
+<ol>
+<li>The buyer sets up a <strong>Bitcoin wallet</strong> (software that holds the keys) and gets a wallet address.</li>
+<li>The buyer buys bitcoins from an exchange, paying with a card or bank transfer; they arrive in the wallet.</li>
+<li>The seller gives the buyer their wallet address (often as a QR code).</li>
+<li>The buyer sends the agreed amount from their wallet to the seller's address, signing it with their private key.</li>
+<li>The transaction is checked by the network and added to the blockchain; the seller sees the bitcoins arrive and releases the goods.</li>
+</ol>
+<p class="explanation">Some holders also use a Bitcoin debit card, which converts bitcoins to ordinary money at the moment of payment.</p>
 
-<h3 class="sub-title">Validation rules</h3>
-<div class="table-wrap"><table><thead><tr><th>Check</th><th>What it does</th><th>Example</th></tr></thead><tbody>
-<tr><td><strong>Presence</strong></td><td>Data must be entered; the field cannot be blank.</td><td>Equipment name, password</td></tr>
-<tr><td><strong>Range</strong></td><td>Number or date must lie between a minimum and a maximum.</td><td>Rental hours 1 to 12; age 0 to 120</td></tr>
-<tr><td><strong>Lookup</strong></td><td>Value must match one found in another table or stored list, often chosen from a drop-down.</td><td>Programme code checked against a Programme table</td></tr>
-<tr><td><strong>List</strong></td><td>Value must be one of a short fixed set of allowed values.</td><td>Size is S, M or L</td></tr>
-<tr><td><strong>Length</strong></td><td>Number of characters must be exact, or within a minimum and maximum.</td><td>Name 1 to 25 characters; phone 11 digits</td></tr>
-<tr><td><strong>Format</strong></td><td>Data must follow a set pattern of letters, digits and symbols.</td><td>Postcode; email with @; date dd/mm/yyyy; LLNNNNNNN</td></tr>
-<tr><td><strong>Check digit</strong></td><td>An extra digit, worked out from the other digits by a formula, is recalculated on entry and must match.</td><td>Credit card number; ISBN; barcode</td></tr>
+<h4>Litecoin</h4>
+<p class="explanation"><strong>Litecoin</strong> is a cryptocurrency created in 2011 from Bitcoin's code. It works in the same decentralised, blockchain-based way but adds a new block about every 2.5 minutes (Bitcoin about every 10), so payments are confirmed faster and fees are lower. It has a larger maximum supply (84 million coins). It is used for quick, low-cost payments.</p>
+
+<h4>Peer-to-peer electronic monetary systems</h4>
+<p class="explanation">A <strong>peer-to-peer (P2P) electronic monetary system</strong> lets a user send money directly to another user, usually through an app, using only their phone number, email or user name. The money may come from a balance held in the app or from a linked bank account. Cryptocurrencies are one form; P2P payment apps are another.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages over cash</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>No cash needs to be carried, so nothing to lose or have stolen.</td><td>A payment sent to the wrong person usually cannot be reversed.</td></tr>
+<tr><td>Transfers are fast, even over long distances.</td><td>The balance may need topping up before use.</td></tr>
+<tr><td>No currency exchange charges with some systems.</td><td>There can be delays before money is available.</td></tr>
+<tr><td>Some systems are not tracked by banks, giving privacy.</td><td>They can be used for illegal transactions.</td></tr>
+<tr><td>Bills can be split easily between friends.</td><td>An internet connection and a device are needed.</td></tr>
 </tbody></table></div>
-<p class="explanation">Lookup and list are close. Use <em>list</em> for a small fixed set written into the rule; use <em>lookup</em> when the allowed values are held in a table that can change.</p>
 
-<div class="derive" data-title="Check digit worked example (modulus 11)">
-<div class="step"><p>An ID has digits 4 3 7 and a check digit. Weights are 4, 3, 2. Find the check digit.</p></div>
-<div class="step"><p>Multiply each digit by its weight: 4 x 4 = 16, 3 x 3 = 9, 7 x 2 = 14.</p></div>
-<div class="step"><p>Add: 16 + 9 + 14 = 39. Divide by 11: 39 = 3 x 11 + 6, so the remainder is 6.</p></div>
-<div class="step"><p>Check digit = 11 - 6 = 5. The full code is 4375.</p><p class="why">On entry the computer repeats the sum. If the answer differs from the last digit, the code has been mistyped.</p></div>
-</div>
-<p class="explanation">A check digit catches common mistakes such as a wrong digit or two swapped digits. It does not prove the number belongs to a real person or item.</p>
+<h4>Mobile electronic wallets</h4>
+<p class="explanation">A <strong>mobile electronic wallet</strong> is an app on a mobile device that stores payment card details or digital money and lets the user make digital payments, often contactless using <strong>NFC</strong> (near field communication) by holding the phone near the terminal.</p>
+<p class="explanation">Setting up a mobile wallet before the first payment:</p>
+<ol>
+<li>Download and install the wallet app.</li>
+<li>Register: create an account and enter a phone number.</li>
+<li>Enter the verification code sent by SMS to confirm the phone number.</li>
+<li>Enter card details or link a bank account.</li>
+<li>The bank validates the payment details (for example with another code); the card is added and can be used.</li>
+</ol>
+<div class="callout tip"><p>A mobile wallet that stores bank cards is still using the centralised card system behind it; a wallet that holds cryptocurrency is decentralised. Say which you mean in your answer.</p></div>
 
-<div class="derive" data-title="Choosing the validation for a form">
-<div class="step"><p>Name the validation for each field: Surname (up to 25 characters), Password (must be entered), Subject (from a set of options), Credit card number, Postcode.</p></div>
-<div class="step"><p>Surname: length check (0 &lt; length &lt;= 25). Password: presence check.</p></div>
-<div class="step"><p>Subject: list or lookup check. Credit card: check digit. Postcode: format check.</p></div>
-</div>
-<div class="callout tip"><p>Always say what the rule is, not only its name: "range check, hours between 1 and 12". Choose the check that fits the data. Do not say "validation" on its own.</p></div>
+<h3 class="sub-title">Blockchains as distributed ledgers</h3>
+<p class="explanation">A <strong>ledger</strong> is a record of transactions. A <strong>distributed ledger</strong> is a shared database that is copied to every member (node) of the network. It is decentralised: no single person or bank owns it. All the copies are <strong>synchronised</strong> each time a transaction is added, so everyone sees the same record.</p>
+<p class="explanation">A <strong>blockchain</strong> is the data structure used for the distributed ledger of a cryptocurrency. Transactions are grouped into <strong>blocks</strong>, and each block is linked to the one before it.</p>
+<p class="explanation">Each block holds:</p>
+<ul>
+<li>the <strong>transaction data</strong> (a record of every transaction in the block: sender, receiver, amount);</li>
+<li>a <strong>timestamp</strong>;</li>
+<li>its own <strong>hash</strong>: a value calculated from the contents of the block, unique to it, like a fingerprint;</li>
+<li>the <strong>hash of the previous block</strong>, which links the blocks into a chain.</li>
+</ul>
+<p class="explanation">Each transaction also carries the sender's unique cryptographic (digital) signature.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 230" role="img" aria-label="Three blocks in a chain. Each block holds transaction data, a timestamp, its own hash and the hash of the previous block, which points back to the block before">
+<defs><marker id="arr-12-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="30" width="190" height="150"/>
+<text class="dg-text dg-bold" x="115" y="55" text-anchor="middle">Block 1</text>
+<text class="dg-small" x="115" y="82" text-anchor="middle">Transactions</text>
+<text class="dg-small" x="115" y="104" text-anchor="middle">Timestamp</text>
+<text class="dg-small" x="115" y="126" text-anchor="middle">Previous hash: 0000</text>
+<rect class="dg-fill" x="35" y="140" width="160" height="28"/>
+<text class="dg-small" x="115" y="159" text-anchor="middle">Hash: 8F2A</text>
+<rect class="dg-box" x="265" y="30" width="190" height="150"/>
+<text class="dg-text dg-bold" x="360" y="55" text-anchor="middle">Block 2</text>
+<text class="dg-small" x="360" y="82" text-anchor="middle">Transactions</text>
+<text class="dg-small" x="360" y="104" text-anchor="middle">Timestamp</text>
+<text class="dg-small" x="360" y="126" text-anchor="middle">Previous hash: 8F2A</text>
+<rect class="dg-fill" x="280" y="140" width="160" height="28"/>
+<text class="dg-small" x="360" y="159" text-anchor="middle">Hash: 3C71</text>
+<rect class="dg-box" x="510" y="30" width="190" height="150"/>
+<text class="dg-text dg-bold" x="605" y="55" text-anchor="middle">Block 3</text>
+<text class="dg-small" x="605" y="82" text-anchor="middle">Transactions</text>
+<text class="dg-small" x="605" y="104" text-anchor="middle">Timestamp</text>
+<text class="dg-small" x="605" y="126" text-anchor="middle">Previous hash: 3C71</text>
+<rect class="dg-fill" x="525" y="140" width="160" height="28"/>
+<text class="dg-small" x="605" y="159" text-anchor="middle">Hash: D90B</text>
+<line class="dg-line" x1="265" y1="122" x2="212" y2="122" marker-end="url(#arr-12-1-a)"/>
+<line class="dg-line" x1="510" y1="122" x2="457" y2="122" marker-end="url(#arr-12-1-a)"/>
+<text class="dg-small" x="360" y="210" text-anchor="middle">Change Block 1 and its hash changes, so Block 2 no longer matches: the tampering shows.</text>
+</svg>
+<figcaption>Each block stores the hash of the block before it. The hash values here are shortened examples.</figcaption></figure>
 
-<div class="callout example"><p>A shop form asks for quantity. A range check stops 0 or 5000. A presence check stops a blank. Neither stops the user typing 7 when they meant 17. That is accuracy, not validity.</p></div>
+<h4>How a transaction is added</h4>
+<ol>
+<li>A user requests a transaction and signs it with their private key.</li>
+<li>The transaction is broadcast to all the nodes in the peer-to-peer network.</li>
+<li>The nodes check (validate) it: the signature is genuine and the sender has the funds.</li>
+<li>Valid transactions are grouped into a new block. In Bitcoin, miners compete to solve a puzzle to add it (<strong>proof of work</strong>); the network must agree (reach <strong>consensus</strong>) that the block is valid.</li>
+<li>The block is given a timestamp and its hash, and is linked to the chain by the previous block's hash.</li>
+<li>Every node updates its copy of the ledger, so all copies are synchronised. The transaction is complete and cannot be changed.</li>
+</ol>
+<p class="explanation">Why it is secure: to change an old transaction, an attacker would have to recalculate the hash of that block and of every block after it, and do this on more than half of all the copies in the network at once. This is practically impossible, so the record is <strong>immutable</strong> (cannot be changed) and trusted without a bank.</p>
+
+<h4>Other uses of blockchain</h4>
+<ul>
+<li>The distributed ledger of a cryptocurrency.</li>
+<li><strong>Smart contracts</strong> (below).</li>
+<li>Storing medical records securely, so that each change is recorded and can be shared between hospitals.</li>
+<li>Tracking goods through a supply chain; land and property registers.</li>
+</ul>
+
+<h4>Smart contracts</h4>
+<p class="explanation">A <strong>smart contract</strong> is a program stored on a blockchain that carries out an agreement automatically.</p>
+<ol>
+<li>The parties agree the conditions of the contract.</li>
+<li>The conditions are written as code using if-then logic (for example IF the goods are delivered THEN pay the seller).</li>
+<li>The code is stored in the blockchain, so nobody can change it.</li>
+<li>It runs only when the conditions are met and it is authorised.</li>
+<li>When it completes, the blockchain is updated with the result.</li>
+</ol>
+
+<h4>Drawbacks of blockchain</h4>
+<ul>
+<li>Needs a great deal of computing power and electricity (proof of work), so it is costly and harms the environment.</li>
+<li>Approval is slow, because every node must update its copy before a transaction is final.</li>
+<li>With many nodes the network can become congested.</li>
+<li>Different blockchains are often incompatible, so they cannot share data.</li>
+<li>Data cannot be removed, which conflicts with a person's right to have their data deleted.</li>
+</ul>
+<div class="callout ms"><p>"Describe what is meant by a distributed ledger" (2 marks): a shared database; copied to all members; decentralised; all copies synchronised at each transaction. "Describe one drawback of blockchain" (2 marks) wants a point and its expansion, for example "approval is slow (1) because every node must update before the transaction is complete (1)".</p></div>
+
+<h3 class="sub-title">Impact and risks of digital currencies</h3>
+
+<h4>On individuals</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Positive</th><th>Negative and risks</th></tr></thead>
+<tbody>
+<tr><td>Fast and cheap transfers, including abroad, with no exchange rates for cryptocurrency.</td><td>Cryptocurrency value is volatile: savings can lose much of their value in days.</td></tr>
+<tr><td>Cryptocurrency transactions are encrypted and pseudonymous, giving privacy.</td><td>Payments cannot be reversed: money sent by mistake or to a fraudster is gone.</td></tr>
+<tr><td>Cryptocurrency cannot be forged (no counterfeits) and cannot be seized by a government or frozen by a bank.</td><td>If the private key or wallet is lost, the money is lost, and there is no proof of ownership.</td></tr>
+<tr><td>People without a bank account can make digital payments using a phone.</td><td>Not backed by any government; few shops accept it; it is banned in some countries.</td></tr>
+<tr><td>No cash to carry; payments can be made at any time.</td><td>Scams, hacked exchanges and software errors; no consumer protection.</td></tr>
+</tbody></table></div>
+
+<h4>On businesses</h4>
+<ul>
+<li>Positive: lower transaction fees than card payments; faster settlement; can sell to a global market without currency conversion; no chargebacks (a customer cannot reverse a cryptocurrency payment); new business models such as smart contracts.</li>
+<li>Negative: value may fall between sale and conversion to normal money; need new systems and trained staff; few customers use cryptocurrency; legal and tax rules are unclear or changing; risk of hacking and theft of digital funds.</li>
+</ul>
+
+<h4>On governments</h4>
+<ul>
+<li>Positive: a central bank digital currency is cheaper to run than printing cash; payments can be traced, reducing tax evasion (for CBDC); faster benefit and tax payments; more people included in the financial system.</li>
+<li>Negative: cryptocurrencies are hard to trace, so they are used for money laundering, tax evasion and buying illegal goods; harder to collect tax; less control over the money supply and interest rates; harder to protect consumers; a CBDC raises surveillance and privacy concerns among citizens.</li>
+</ul>
+
+<h4>On the global economy</h4>
+<ul>
+<li>Positive: faster and cheaper global trade and international payments; access to finance for people in poorer economies; competition for banks.</li>
+<li>Negative and risks: monetary instability and inflation if large amounts of money move outside central bank control; volatility and investment losses that can spread across markets; system-wide fraud; weaker monetary controls; fragmentation of the payment system into incompatible currencies; loss of tax revenue and consumer protection; money laundering across borders; large energy use from mining.</li>
+</ul>
+<div class="callout ms"><p>"Analyse the risks to an economy of increased digital currency use" (6 marks) credits: monetary instability and inflation; volatility; investment losses; system-wide fraud; eroded monetary controls; fragmentation; loss of tax and consumer protection; money laundering. A list without explanation is capped at 5.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of the types of digital currency</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Virtual currency</td><td>Secured by cryptography (where used); unregulated, so no bank fees or controls; a captive market inside the community; same value in every country; faster transfers.</td><td>Only accepted within a restricted community; no link to the real economy; no intrinsic value; users must trust the developer; value can fluctuate.</td></tr>
+<tr><td>Cryptocurrency</td><td>No counterfeits; irreversible, so no chargebacks; pseudonymous; cheap, fast international transfers; cannot be seized; no exchange rates.</td><td>Volatile; not backed by a government; little accepted; banned in some countries; lost keys mean lost money; software errors; heavy energy use; used for crime.</td></tr>
+<tr><td>Central bank digital base money</td><td>Legal tender and backed by the central bank, so safe and stable; can be used online and, in some designs, offline; integrated payments; cross-border payments; access to finance for the unbanked; an alternative to cash; secure.</td><td>The state could watch every payment (surveillance); privacy and security risks if hacked; costly to set up; competes with commercial banks, which may lose deposits.</td></tr>
+<tr><td>Stored value cards</td><td>Quick, anonymous, offline; no merchant fees; loss limited to the balance.</td><td>Value lost if the card is lost or the issuer fails; low values only; not transferable between issuers.</td></tr>
+<tr><td>Centralised card systems</td><td>Regulated and protected: fraudulent payments can be refunded; widely accepted; credit available.</td><td>Fees for merchants; payments are traced; failure of the central system stops payments; card fraud.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>In 8-mark "discuss" or "evaluate" questions on digital currency, about one mark goes for a definition, the maximum for one side is usually 5 or 6, and a bare list is capped at 6. "Evaluate" needs a conclusion, for example "cryptocurrency is useful for fast international transfers, but its volatility makes it a poor store of savings".</p></div>
+<div class="callout warn"><p>Do not say cryptocurrency is completely anonymous or untraceable. Every transaction is visible on the public blockchain; only the owner's real name is hidden behind the wallet address. "Pseudonymous" or "hard to trace" is safer.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">A date of birth of 31/02/2000 is rejected. Which check is the most likely cause?</p><div class="mcq-options"><button data-why="Presence only checks that something was typed.">Presence check</button><button data-correct>Format or range check on the date</button><button data-why="A check digit applies to codes such as card numbers.">Check digit</button><button data-why="Lookup compares with values stored in another table.">Lookup check</button></div><p class="mcq-why">31/02 is not a possible date, so the date rules reject it.</p></div>
-<div class="mcq"><p class="mcq-q">Which statement about validation is correct?</p><div class="mcq-options"><button data-why="Validation cannot know the true value.">It proves data is correct.</button><button data-why="Verification is the check that data matches the source.">It compares data with the original source.</button><button data-correct>It checks data is reasonable and allowed, but not that it is true.</button><button data-why="Validation is done by software, not only by people.">It is only done by people reading the data.</button></div><p class="mcq-why">Data can be valid but inaccurate.</p></div>
-<div class="mcq"><p class="mcq-q">Which field should be stored as text, not as an integer?</p><div class="mcq-options"><button data-why="Quantity is counted and used in sums.">Quantity in stock</button><button data-why="Age is a number used in calculation.">Age</button><button data-why="Total spend should be decimal or currency.">Total spend</button><button data-correct>Mobile phone number</button></div><p class="mcq-why">Phone numbers are not calculated with and often start with 0, which an integer would drop.</p></div>
-<div class="mcq"><p class="mcq-q">Which is NOT normally held in a data dictionary?</p><div class="mcq-options"><button data-why="Data type is a standard entry.">Data type of a field</button><button data-why="Key status is a standard entry.">Whether a field is a primary key</button><button data-correct>The full list of customer records</button><button data-why="Validation rules are recorded for each field.">Validation rule of a field</button></div><p class="mcq-why">The dictionary describes the structure of the data, not the records.</p></div>
-<div class="mcq"><p class="mcq-q">The last digit of a barcode is recalculated from the other digits when scanned. This is a:</p><div class="mcq-options"><button data-why="Range checks that a value lies between limits.">Range check</button><button data-why="Length checks the number of characters.">Length check</button><button data-correct>Check digit</button><button data-why="Presence checks that data exists.">Presence check</button></div><p class="mcq-why">The extra digit is worked out by a formula and checked on input.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement describes central bank digital base money?</p><div class="mcq-options"><button data-why="That describes a cryptocurrency such as Bitcoin.">It is created by mining and has no central authority</button><button data-correct>It is a digital form of the national currency, issued by the central bank and legal tender</button><button data-why="That is a closed-loop stored value card.">Its value is stored on a card that only works with one issuer</button><button data-why="That is a virtual currency such as game coins.">It can only be spent inside one online game</button></div><p class="mcq-why">CBDC is sovereign money in digital form: guaranteed by the central bank and valued one-to-one with the fiat currency.</p></div>
+<div class="mcq"><p class="mcq-q">Why is it practically impossible to change an old transaction in a blockchain?</p><div class="mcq-options"><button data-why="Blockchains are decentralised; there is no central server to lock.">The central server locks old records</button><button data-why="Blockchain data is usually readable by all members.">The data is encrypted so nobody can read it</button><button data-correct>Each block stores the previous block's hash, so a change breaks every later block on all copies</button><button data-why="Timestamps record when a block was added; they do not stop changes.">Old blocks are deleted after a timestamp</button></div><p class="mcq-why">An attacker would need to recalculate every later hash on most copies of the ledger at once.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a drawback of a stored value card?</p><div class="mcq-options"><button data-why="Offline processing is a benefit.">Payments can be processed offline</button><button data-why="No authentication makes it quick: a benefit.">No PIN is needed</button><button data-why="This limits the loss: a benefit.">Only a small balance is held</button><button data-correct>If the card is lost or damaged, the value on it is lost</button></div><p class="mcq-why">The money is held on the card itself, not in an account, so losing the card loses the money.</p></div>
+<div class="mcq"><p class="mcq-q">Which is an example of a centralised payment system?</p><div class="mcq-options"><button data-why="Bitcoin has no central bank.">Bitcoin</button><button data-correct>A debit card payment at an EPOS terminal</button><button data-why="Litecoin is a decentralised cryptocurrency.">Litecoin</button><button data-why="Crypto wallets transfer peer-to-peer without a central authority.">Sending cryptocurrency from one wallet to another</button></div><p class="mcq-why">The card issuer's bank authorises the payment and keeps the record.</p></div>
+<div class="mcq"><p class="mcq-q">A smart contract runs when...</p><div class="mcq-options"><button data-why="A smart contract runs automatically; no bank approves it.">a bank manager approves it</button><button data-correct>the conditions written into its code are met</button><button data-why="It is stored in the blockchain and cannot be edited by one party.">either party edits it</button><button data-why="Mining adds blocks; it does not trigger contracts.">a miner solves a puzzle</button></div><p class="mcq-why">Its if-then code runs automatically once the agreed conditions are met, and the blockchain is updated.</p></div>
 
-<!-- coverage: "importance of data integrity and methods of maintaining it (data governance)" -> Data integrity and why it matters; Maintaining integrity: data governance (h3) -->
-<!-- coverage: "concept, features and functions of a data dictionary" -> The data dictionary (h3) -->
-<!-- coverage: "interpret and construct a data dictionary" -> Interpreting and constructing a data dictionary (h3) -->
-<!-- coverage: "concept of and need for data validation" -> Data validation: concept and need (h3) -->
-<!-- coverage: "validation rules: presence, range, lookup, list, length, format, check digit" -> Validation rules (h3) -->
+<!-- coverage: "types, characteristics and uses of digital currencies" -> Types of digital currency (h3) -->
+<!-- coverage: "digital/electronic currency" -> Digital (electronic) currency (h4), ms callout -->
+<!-- coverage: "virtual currency" -> Virtual currency (h4); advantages and disadvantages table -->
+<!-- coverage: "cryptocurrency" -> Cryptocurrency (h4); impact on individuals table -->
+<!-- coverage: "central bank digital base money" -> Central bank digital base money (h4), ms callout; adv/disadv table -->
+<!-- coverage: "stored value cards" -> Stored value cards (h4), benefits/drawbacks table, comparison with credit cards -->
+<!-- coverage: "centralised systems (debit, credit cards, electronic point of sale)" -> Centralised systems (h3): Debit cards, Credit cards, EPOS (h4) with EFT table -->
+<!-- coverage: "decentralised systems: Bitcoin" -> Bitcoin (h4) with buying steps -->
+<!-- coverage: "decentralised systems: Litecoin" -> Litecoin (h4) -->
+<!-- coverage: "peer-to-peer electronic monetary systems" -> Peer-to-peer electronic monetary systems (h4) table -->
+<!-- coverage: "mobile electronic wallets" -> Mobile electronic wallets (h4) set-up steps -->
+<!-- coverage: "use of blockchains as distributed ledgers for cryptocurrencies" -> Blockchains as distributed ledgers (h3), diagram, how a transaction is added, uses, smart contracts, drawbacks -->
+<!-- coverage: "impact and risks on individuals" -> On individuals (h4) table -->
+<!-- coverage: "impact and risks on businesses" -> On businesses (h4) -->
+<!-- coverage: "impact and risks on governments" -> On governments (h4) -->
+<!-- coverage: "impact and risks on the global economy" -> On the global economy (h4), ms callout -->
+<!-- coverage: "advantages and disadvantages of different types of digital currency" -> Advantages and disadvantages of the types of digital currency (h3) table -->

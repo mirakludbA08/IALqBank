@@ -27,14 +27,18 @@ SUBJECTS = {
     "chemistry": {"root": r"D:\IALqBank_D\Chem", "code": "WCH"},
     "biology": {"root": r"D:\IALqBank_D\Bio\Biology", "code": "WBI"},
     "maths": {"root": r"D:\IALqBank_D\Maths\Math", "code": "W(?:MA|ME|ST|FM|DM)"},
-    # IT papers are only ever read from the release staging folders (--release).
-    "it": {"root": r"D:\IALqBank_D\IT", "code": "WIT"},
+    # IT is Cambridge (CAIE) Information Technology, syllabus 9626: staged papers only (--release).
+    "it": {"root": r"D:\IALqBank_D\IT", "code": "IT"},
     # Cambridge (CAIE) Computer Science, syllabuses 9608 and 9618: staged papers only (--release).
     "cs": {"root": r"D:\IALqBank_D\CS", "code": "CS"},
 }
 # Cambridge papers are laid out differently from Pearson's: see split_questions_caie. Set by main().
 CAIE = False
-CAIE_NOISE = re.compile(r"^\u00a9 UCLES|^\d{4}/\d{2}/[A-Z]/[A-Z]/\d{2}|^\[Turn over|^PMT$|^\d{1,2}$|^BLANK PAGE|^DO NOT WRITE IN THIS")
+CAIE_NOISE = re.compile(r"^\u00a9 UCLES|^\u00a9 Cambridge University Press|^\d{4}/\d{2}/[A-Z]/[A-Z]/\d{2}|^\[Turn over|^PMT$|^\d{1,2}$"
+                        r"|^BLANK PAGE|^DO NOT WRITE IN THIS|^\*\s*\d{8,}\s*\*$|^DFD$|^[,\s\x00-\x1f]+$")
+# IT: the page furniture (margin strips, the barcode at the head of the page) is painted out of the
+# page pictures before the questions are cut from them, so no crop carries any. Set by main().
+CLEAN_PAGES = False
 # IALQ_BANK and IALQ_RELEASE name the working folders on a computer without the D: drive layout.
 BANK = os.environ.get("IALQ_BANK") or r"D:\IAL-drive-papers\bank"
 DPI = 110
@@ -128,7 +132,8 @@ def release_inventory(subject, min_year=2025):
         m = re.match(r"^(W[A-Z]{2}\d{2})(A?)_([A-Za-z]+)(\d{4})_QP\.pdf$", fn)
         if not m:
             # a Cambridge paper: CS9618_12_Jun2023 (syllabus, component, session)
-            m = re.match(r"^(CS\d{4}_\d{2})()_([A-Za-z]+)(\d{4})_QP\.pdf$", fn)
+            # (IT9626_11_Jun2023 the same; a practical paper is component 02 or 04)
+            m = re.match(r"^((?:CS|IT)\d{4}_\d{2})()_([A-Za-z]+)(\d{4})_QP\.pdf$", fn)
         if not m or int(m.group(4)) < min_year:
             continue
         unit, var, month, year = m.group(1), m.group(2), m.group(3), m.group(4)
@@ -216,7 +221,8 @@ def bbox_pages_fitz(pdf):
             lines.sort(key=lambda l: (round(l["y0"] / 3), l["x0"]))
             pages.append({"w": pg.rect.width, "h": pg.rect.height, "lines": lines})
     # A file set in one font throughout (Cambridge's papers from late 2024) says nothing about bold.
-    if not any(l["bold"] for p in pages for l in p["lines"]):
+    # (A stamp a download site prints in the foot margin is not the paper's own text.)
+    if not any(l["bold"] for p in pages[1:] for l in p["lines"] if 45 < l["y0"] < p["h"] - 60):
         for p in pages:
             for l in p["lines"]:
                 l["bold"] = None
@@ -313,12 +319,14 @@ def caie_markers(pages):
     Question 1 starts."""
     starts = []
     boxes = []
+    every_box = []
     for pi, p in enumerate(pages):
         if pi == 0:
             continue        # the cover
         for ln in p["lines"]:
             txt = ln["text"].strip()
-            m = re.match(r"^([1-9]\d?)(\s|$)", txt)
+            # (an IT practical paper heads each one "Task 2 - A stop motion animation")
+            m = re.match(r"^(?:Task\s+)?([1-9]\d?)(\s|$)", txt)
             if (m and 46 <= ln["x0"] <= 56 and 45 < ln["y0"] < p["h"] - 60 and ln.get("bold") is not False
                     and int(m.group(1)) == len(starts) + 1):
                 starts.append((pi, ln["y0"]))
@@ -327,6 +335,11 @@ def caie_markers(pages):
                 b = re.search(r"(?:^|\s)\[(\d{1,2})\]$", txt)
             if b and starts:
                 boxes.append((pi, ln["y1"], int(b.group(1))))
+            if b:
+                every_box.append((pi, ln["y1"], int(b.group(1))))
+    if not starts and every_box:
+        # A practical paper whose tasks carry no numbers: each one runs up to its marks box.
+        return [(b[0], b[1], k + 1, b[2]) for k, b in enumerate(every_box)], (1, 50)
     markers = []
     for k, st in enumerate(starts):
         nxt = starts[k + 1] if k + 1 < len(starts) else (len(pages), 0)
@@ -432,7 +445,35 @@ def render_pages_fitz(pdf, outdir):
     with pymupdf.open(pdf) as doc:
         width = max(2, len(str(len(doc))))
         for i, pg in enumerate(doc):
+            if CLEAN_PAGES and i:
+                paint_out_furniture(pg)
             pg.get_pixmap(dpi=DPI).save(os.path.join(outdir, "pg-%0*d.jpg" % (width, i + 1)), jpg_quality=80)
+
+
+def paint_out_furniture(pg):
+    """White over what a Cambridge page prints outside its text column (49 to 548 points across):
+    the "DO NOT WRITE IN THIS MARGIN" strips and corner marks, and, on the layout used from late
+    2024, the barcode at the head of the page, which reaches down beside the first line of text.
+    The page is only changed in memory."""
+    import pymupdf
+    w, h = pg.rect.width, pg.rect.height
+    rects = [pymupdf.Rect(0, 0, 40, h), pymupdf.Rect(557, 0, w, h)]
+    body_top = h
+    small = []
+    for b in pg.get_text("dict")["blocks"]:
+        for ln in b.get("lines", []):
+            for sp in ln["spans"]:
+                if not sp["text"].strip():
+                    continue
+                x0, y0, x1, y1 = sp["bbox"]
+                if sp["size"] <= 6.5 and y1 < 64 and x1 - x0 > 60:
+                    small.append((x0, x1, y1))          # the barcode is set in a 5 point bar font
+                elif sp["size"] > 8 and 56 < y0 < body_top and 40 < x0 < 557:
+                    body_top = y0
+    for x0, x1, y1 in small:
+        rects.append(pymupdf.Rect(x0 - 10, 0, x1 + 10, min(y1 + 3, body_top - 1)))
+    for r in rects:
+        pg.draw_rect(r, color=(1, 1, 1), fill=(1, 1, 1), width=0, overlay=True)
 
 
 def render_pages(pdf, outdir):
@@ -647,9 +688,10 @@ def process(subject, entry):
 
 
 def main():
-    global TRIM_ANSWER_SPACE, CAIE
+    global TRIM_ANSWER_SPACE, CAIE, CLEAN_PAGES
     subject = sys.argv[1]
-    CAIE = subject == "cs"
+    CAIE = subject in ("cs", "it")
+    CLEAN_PAGES = subject == "it"
     TRIM_ANSWER_SPACE = subject == "maths"
     only = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].isdigit() else None
     limit = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else None

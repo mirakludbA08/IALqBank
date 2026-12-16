@@ -44,9 +44,12 @@ entries.append((url('videos.html'), max([d for d in (changed('videos.html'), cha
 for page, priority in (('questions.html', '0.9'), ('papers.html', '0.7'), ('report.html', '0.6')):
     # These pages draw their data from data/; a change there is a change to the page.
     data = {'questions.html': 'data/%s.json', 'papers.html': 'data/papers-%s.json', 'report.html': 'reports'}[page]
-    for s in SUBJECTS + ([] if page == 'report.html' else BANK_ONLY):
+    for s in SUBJECTS + BANK_ONLY:
         dates = [d for d in (changed(page), changed(data % s if '%s' in data else data)) if d]
         entries.append((url(page, '?s=' + s), max(dates) if dates else None, priority))
+# The code lab (lab.html), one address for each subject that has one.
+for s in BANK_ONLY:
+    entries.append((url('lab.html', '?s=' + s), changed('lab.html'), '0.7'))
 # The subject and unit pages (tools/build-unit-pages.py), written from the question bank and papers data.
 for s in SUBJECTS:
     for page in sorted(glob.glob(s + '/*.html')):

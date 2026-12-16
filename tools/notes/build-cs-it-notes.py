@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.path.join(HERE, "..", ".."))
 SRC = os.path.join(HERE, "src")
 EXTRA = os.environ.get("IALQ_EXTRA") or os.path.join(os.path.dirname(SITE), "ialprep-bank")
-V = "20261216-n2"       # the version query on this build's own files
+V = "20261216-it1"      # the version query on this build's own files
 
 SUBJECTS = {
     "cs": {
@@ -43,11 +43,11 @@ SUBJECTS = {
     },
     "it": {
         "label": "IT", "logo": "IT Notes", "prefix": "IT",
-        "board": "Edexcel IAL", "board_short": "Edexcel IAL",
-        "word": "Topic", "unit_word": "Unit",
-        "units": {1: ("AS", "WIT11"), 2: ("AS", "WIT12"), 3: ("A2", "WIT13"), 4: ("A2", "WIT14")},
-        "home": "Notes for all nineteen topics of <b>Pearson Edexcel International A Level Information Technology</b>, with web pages and SQL you can run on the page.",
-        "levels": "Units 1 and 2 are the AS; Units 3 and 4 are the A2.",
+        "board": "Cambridge International AS & A Level", "board_short": "Cambridge 9626",
+        "word": "Topic", "unit_word": "Paper",
+        "units": {1: ("AS", "9626/1"), 2: ("AS", "9626/2"), 3: ("A2", "9626/3"), 4: ("A2", "9626/4")},
+        "home": "Notes for all twenty-one topics of <b>Cambridge International AS &amp; A Level Information Technology (9626)</b>, with worked examples, web pages you can run and tools to try each idea.",
+        "levels": "Papers 1 and 2 are the AS Level; Papers 3 and 4 are the A Level. Paper 1 also asks theory questions on topics 8 to 11, and Paper 3 on topics 17 to 21.",
     },
 }
 WIDGETS = {"binary", "float", "filesize", "rle", "logic", "kmap", "shift", "parity", "sort", "search",
@@ -181,7 +181,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
 <link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
-<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
 <link rel="stylesheet" href="../../css/csnotes.css?v={v}">
 <link rel="stylesheet" href="../../css/coderun.css?v={v}">
 <link rel="stylesheet" href="../../css/cswidgets.css?v={v}">
@@ -193,7 +193,7 @@ PAGE = """<!DOCTYPE html>
     <script src="../../js/theme.js?v=20261205-og1"></script>
     <script src="../../js/motion.js?v=20261114-d5"></script>
     <script src="../../js/nav.js?v={v}" defer></script>
-<script src="../../js/control.js?v=20261216-cs2" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
 </head>
 <body>
 <nav class="sidebar"></nav>

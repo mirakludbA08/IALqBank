@@ -17,7 +17,8 @@
     chemistry: { label: 'Chemistry' },
     biology: { label: 'Biology' },
     maths: { label: 'Maths' },
-    it: { label: 'IT' },
+    // Cambridge International AS & A Level Information Technology (CAIE 9626).
+    it: { label: 'IT', board: 'Cambridge' },
     // Cambridge International AS & A Level Computer Science (CAIE 9618, and 9608 before it).
     cs: { label: 'Computer Science', board: 'Cambridge' }
   };
@@ -45,6 +46,8 @@
   // Whose mark schemes these are, for the notes under a mark scheme.
   const MS_OWNER = SUBJECTS[subject].board || 'Pearson';
   const MS_LAYOUT = SUBJECTS[subject].board || 'Edexcel';
+  // A Cambridge subject has four papers where an Edexcel one has units.
+  const PAPERS = SUBJECTS[subject].board === 'Cambridge';
   seo(SUBJECTS[subject].label + ' question bank · ' + (SUBJECTS[subject].board || 'Edexcel IAL') + ' · IAL Prep',
     (SUBJECTS[subject].board || 'Edexcel IAL') + ' ' + SUBJECTS[subject].label + ' past-paper questions sorted by unit, topic and spec point, with mark-scheme notes and AI practice questions.',
     'questions?s=' + subject);
@@ -128,6 +131,9 @@
   // Pictures with Pearson's own answer lines (data/answerlines-<subject>.json, tools/find-answer-lines.py):
   // the student writes on the paper itself there (js/ink.js IALQB_INK.paper).
   let paperIds = new Set();
+  // Photographs inside question pictures (data/qphotos-<subject>.json, tools/tidy-question-images.py):
+  // id -> [[x, y, w, h], ...] as fractions of the picture. See addPhotos.
+  let photoBoxes = {};
   // A mock paper sat on screen (?mock=<id>, made by js/mock.js on the past papers page).
   const mockId = params.get('mock');
   let mock = null;          // the mock as js/mock.js saved it, while sitting one
@@ -167,10 +173,12 @@
       3: 'Practical Skills in Biology I', 4: 'Energy, Environment, Microbiology and Immunity',
       5: 'Respiration, Internal Environment, Coordination and Gene Technology', 6: 'Practical Skills in Biology II'
     },
-    // Pearson gives the IT units no titles: these say what each covers (as in js/sitemap.js).
+    // IT (Cambridge 9626): its topics, grouped under the paper that is set on them. Paper 1 also
+    // asks theory questions on topics 8 to 11, and Paper 3 on topics 17 to 21: those are filed
+    // with their topics, so the names say which topics each group holds.
     it: {
-      1: 'IT systems, networks and data', 2: 'Web development (HTML, CSS, JavaScript)',
-      3: 'Data, enabling and emerging technologies', 4: 'Relational database development'
+      1: 'Theory, topics 1 to 7', 2: 'Practical, topics 8 to 11',
+      3: 'Advanced Theory, topics 12 to 16', 4: 'Advanced Practical, topics 17 to 21'
     },
     // Computer Science: the four papers stand where the other subjects have units.
     cs: {
@@ -178,6 +186,8 @@
       3: 'Advanced Theory', 4: 'Practical: Further Problem-solving and Programming'
     }
   };
+  // IT's four papers, as the syllabus names them (a question's own paper, not the group it is filed in).
+  const IT_PAPERS = { 1: 'Theory', 2: 'Practical', 3: 'Advanced Theory', 4: 'Advanced Practical' };
   // Maths paper codes: the two letters after W name the strand (MA Pure, FM Further Pure, ME Mechanics,
   // ST Statistics, DM Decision) and the two digits the unit in that strand. WMA01/WMA02 are the earlier
   // versions of Pure 1 and Pure 2; WDM01 is the earlier Decision 1.
@@ -209,12 +219,20 @@
         level: pn <= 2 ? 'International AS Level' : 'International A Level',
         spec: c[1] === '9618' ? 'current syllabus (9618)' : 'previous syllabus (9608)' };
     }
-    const m = /^W(PH|CH|BI|IT)(\d)(\d)$/.exec(code || '');
+    // A Cambridge IT component: IT9626_12 is Paper 1, variant 2; the practical papers have one
+    // version each, written 02 and 04.
+    const t = /^IT9626_(\d)(\d)$/.exec(code || '');
+    if (t) {
+      const pn = parseInt(t[1] === '0' ? t[2] : t[1], 10);
+      return { code: code, n: pn, short: 'Paper ' + (t[1] === '0' ? t[2] : t[1] + t[2]), name: IT_PAPERS[pn] || '',
+        level: pn <= 2 ? 'International AS Level' : 'International A Level', spec: 'syllabus 9626' };
+    }
+    const m = /^W(PH|CH|BI)(\d)(\d)$/.exec(code || '');
     if (!m) return { code: code, short: code, name: '', level: '', spec: '' };
     const spec = m[2] === '1' ? 'current 2018 specification' : 'previous 2013 specification';
     const n = parseInt(m[3], 10);
-    // IT has four units, two for the AS; the sciences have six, three for the AS.
-    const level = n === 7 ? 'practical examination' : (n <= (m[1] === 'IT' ? 2 : 3) ? 'International AS' : 'International A2');
+    // The sciences have six units, three for the AS.
+    const level = n === 7 ? 'practical examination' : (n <= 3 ? 'International AS' : 'International A2');
     const name = (UNIT_NAMES[subject] || {})[n] || '';
     return { code: code, n: n, short: 'Unit ' + n, name: name, level: level, spec: spec };
   }
@@ -486,7 +504,7 @@
     const m = /^Unit (\S+)/.exec(name);
     if (!m) return name;
     // Computer Science is sorted by its four papers, not units.
-    return subject === 'maths' ? m[1] : (subject === 'cs' ? 'Paper ' : 'Unit ') + m[1];
+    return subject === 'maths' ? m[1] : (PAPERS ? 'Paper ' : 'Unit ') + m[1];
   }
   // "Unit 1: Mechanics and Materials".
   function unitTitle(name) {
@@ -543,8 +561,8 @@
     const line = $('#unit-name');
     line.textContent = '';
     if (gridUnit < 0) {
-      line.appendChild(el('b', null, subject === 'cs' ? 'All papers' : 'All units'));
-      line.appendChild(el('span', null, SUBJECTS[subject].label + (subject === 'cs' ? ', every paper and topic' : ', every unit and topic')));
+      line.appendChild(el('b', null, PAPERS ? 'All papers' : 'All units'));
+      line.appendChild(el('span', null, SUBJECTS[subject].label + (PAPERS ? ', every paper and topic' : ', every unit and topic')));
     } else {
       const u = treeData[gridUnit];
       line.appendChild(el('b', null, unitTitle(u.name)));
@@ -561,10 +579,17 @@
         if (info.level) line.appendChild(el('span', null, (SUBJECTS[subject].board || 'Edexcel') + ' ' + info.level + ' ' + SUBJECTS[subject].label));
         line.appendChild(el('span', null, [...new Set(mine.map((it) => it.unit))].sort().join(', ')));
       }
+      // IT: a theory paper also asks about the practical paper's topics.
+      if (subject === 'it' && m && (m[1] === '2' || m[1] === '4')) {
+        line.appendChild(el('span', null, 'with the theory questions Paper ' + (m[1] === '2' ? '1' : '3') + ' asks on these topics'));
+      }
     }
-    const mk = el('a', 'tb-unit-mock', 'Make a mock paper');
-    mk.href = 'papers?s=' + subject + '#mock';
-    line.appendChild(mk);
+    // (The Cambridge subjects have no mock paper maker.)
+    if (!PAPERS) {
+      const mk = el('a', 'tb-unit-mock', 'Make a mock paper');
+      mk.href = 'papers?s=' + subject + '#mock';
+      line.appendChild(mk);
+    }
     followSheet();
   }
 
@@ -955,7 +980,7 @@
     [...groups.keys()].sort((a, b) => a - b).forEach((n) => {
       const codes = [...groups.get(n)].sort();
       const u = unitInfo(codes[0]);
-      const o = el('option', null, subject === 'cs' ? 'Paper ' + n + ': ' + u.name : 'Unit ' + (u.label || n) + ' papers: ' + u.name);
+      const o = el('option', null, PAPERS ? 'Paper ' + n + ': ' + u.name : 'Unit ' + (u.label || n) + ' papers: ' + u.name);
       o.value = codes.join(',');
       us.appendChild(o);
     });
@@ -1223,6 +1248,7 @@
       im.alt = it.ai ? 'The question: ' + (it.question || it.name || it.id)
         : 'Screenshot of ' + (it.name || it.id) + ' from ' + paperLabel(it) + ', ' + partLabel(it);
       pic.append(im, zoomButton('Enlarge the question'));
+      addPhotos(pic, im, it.id);
       body.appendChild(pic);
     }
 
@@ -1689,7 +1715,7 @@
     chemistry: ['Question number', 'Answer', 'Additional guidance', 'Mark'],
     biology: ['Question number', 'Answer', 'Additional guidance', 'Mark'],
     maths: ['Question', 'Scheme', null, 'Marks'],
-    it: ['Question number', 'Answer', 'Additional guidance', 'Mark'],
+    it: ['Question', 'Answer', null, 'Marks'],
     cs: ['Question', 'Answer', null, 'Marks']
   };
   let msIndex = {};   // item id -> [top, height, width, header top, header height, whole question, picture number]
@@ -2771,13 +2797,15 @@
       copy.src = src.currentSrc || src.src;
       copy.alt = src.alt;
       copy.className = 'tb-zoom-img';
+      sheet.appendChild(copy);
+      if (it) addPhotos(sheet, copy, it.id);
     } else {
       copy = host.cloneNode(true);
       copy.querySelectorAll('.qcard-zoom').forEach((b) => b.remove());
       copy.className = 'tb-zoom-ms';
     }
     d.classList.toggle('is-ms', !isPic);
-    sheet.appendChild(copy);
+    if (!isPic) sheet.appendChild(copy);
     zoomZ = 1;
     sheet.style.setProperty('--z', '1');
     $('#zoom-title').textContent = (isPic ? '' : 'Mark scheme: ') + name;
@@ -3395,6 +3423,33 @@
     return cv;
   }
 
+  /* ---------- Photographs in a question picture ----------
+     A question picture is shown in the page's own colours: dark writing on the card in light mode,
+     light writing on the card in dark mode (css/topicbank.css turns it over with a filter). A
+     photograph turned over is a negative, so a copy of the picture, cut down to each photograph
+     (photoBoxes), lies over it with no filter. The copy is the same file, so nothing more is
+     downloaded; it has the picture's own class, so it is laid out exactly as the picture is, and
+     it is placed from the foot of host, where the picture ends. */
+  function addPhotos(host, im, id) {
+    (photoBoxes[id] || []).forEach((b) => {
+      const c = document.createElement('img');
+      c.className = im.className + ' is-photo';
+      c.alt = '';
+      c.setAttribute('aria-hidden', 'true');
+      c.decoding = 'async';
+      // Loaded when the picture itself has loaded (it is lazy, and this copy sits at its foot until
+      // then), from the browser's cache.
+      const show = () => { c.src = im.currentSrc || im.src; };
+      if (im.complete && im.naturalWidth) show();
+      else im.addEventListener('load', show, { once: true });
+      c.style.setProperty('--pl', b[0]);
+      c.style.setProperty('--pt', b[1]);
+      c.style.setProperty('--pr', Math.max(0, 1 - b[0] - b[2]).toFixed(4));
+      c.style.setProperty('--pb', Math.max(0, 1 - b[1] - b[3]).toFixed(4));
+      host.appendChild(c);
+    });
+  }
+
   /* ---------- Room to write in the questions PDF ----------
      Every question that needs a written answer gets dotted lines under it, by its marks; multiple
      choice gets none. A predicted question gets its lines after each part instead (it.L: [top,
@@ -3761,17 +3816,35 @@
         const subLines = sub ? wrap(sub, { pt: 9.5, maxw: W - 2 * px(4) }) : [];
         const h = px(4) * 2 + lines.length * lh + subLines.length * lineH({ pt: 9.5 });
         this.need(h + px(30));
-        ctx.fillStyle = big ? '#002b80' : '#e3eaf6';
-        ctx.fillRect(MARGIN, y, W, h);
-        ctx.fillStyle = big ? '#fff' : '#002b80';
+        // Black on white with a rule under it, as a section heading is on a paper: no colour bands.
+        ctx.fillStyle = '#111';
         ctx.textBaseline = 'top';
         let yy = y + px(4);
         setFont({ pt: pt, bold: true });
-        lines.forEach((ln) => { ctx.fillText(ln, MARGIN + px(4), yy); yy += lh; });
+        lines.forEach((ln) => { ctx.fillText(ln, MARGIN, yy); yy += lh; });
         setFont({ pt: 9.5 });
-        ctx.fillStyle = big ? '#dbe5ff' : '#33415c';
-        subLines.forEach((ln) => { ctx.fillText(ln, MARGIN + px(4), yy); yy += lineH({ pt: 9.5 }); });
-        y += h + px(8);
+        ctx.fillStyle = '#5b6573';
+        subLines.forEach((ln) => { ctx.fillText(ln, MARGIN, yy); yy += lineH({ pt: 9.5 }); });
+        ctx.fillStyle = big ? '#111' : '#9aa3af';
+        ctx.fillRect(MARGIN, y + h, W, big ? 3 : 2);
+        y += h + px(10);
+        used = true;
+      },
+      // The line above a question in the questions PDF, as on a paper: "Question 4" at the left and,
+      // small and grey at the right, the paper it is from and its marks.
+      qheadH: () => lineH({ pt: 11 }) + px(4),
+      qhead(left, right) {
+        ctx.textBaseline = 'top';
+        setFont({ pt: 11, bold: true });
+        ctx.fillStyle = '#111';
+        ctx.fillText(left, MARGIN, y);
+        const room = W - ctx.measureText(left).width - px(14);
+        setFont({ pt: 8.5 });
+        ctx.fillStyle = '#6b7280';
+        let r = right;
+        while (ctx.measureText(r).width > room && r.length > 8) r = r.slice(0, -2).trimEnd() + '…';
+        ctx.fillText(r, MARGIN + W - ctx.measureText(r).width, y + px(2.4));
+        y += this.qheadH();
         used = true;
       },
       // A mark scheme table written for the site: header row, then one row of cells (label, answer
@@ -3910,12 +3983,12 @@
       // page: they never start a page of their own, away from it (the question's picture has the
       // paper's own answer lines or space as well).
       linesH: (n) => n * Math.round(8 * MM),
-      lines(n) {
+      lines(n, blankSpace) {
         const gap = Math.round(8 * MM);
         for (let i = 0; i < n; i++) {
           if (y + gap > BOTTOM) break;
           y += gap;
-          dotted(ctx, MARGIN + W * 0.1, MARGIN + W * 0.94, y - Math.round(1.5 * MM), MM);
+          if (!blankSpace) dotted(ctx, MARGIN + W * 0.04, MARGIN + W * 0.96, y - Math.round(1.5 * MM), MM);
           used = true;
         }
       },
@@ -3938,8 +4011,11 @@
     {
       const marks = items.reduce((t, it) => t + (it.marks || 0), 0);
       const today = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
-      page.text(heading, { pt: 20, bold: true, color: '#002b80', after: 4 });
-      page.text(items.length + (items.length === 1 ? ' question' : ' questions') + ', ' + marks + ' marks · made on IAL Prep, ' + today, { pt: 10, color: '#5b6573', after: 6 });
+      page.text(heading, { pt: 20, bold: true, color: '#111', after: 4 });
+      page.text(items.length + (items.length === 1 ? ' question' : ' questions') + ' · ' + marks + ' marks · made on IAL Prep, ' + today, { pt: 10, color: '#5b6573', after: 6 });
+      if (kind === 'qp') {
+        page.text('Answer all the questions. Write in the spaces and on the lines provided. The marks for each part are shown in brackets beside it.', { pt: 9.5, color: '#33415c', after: 6 });
+      }
       if (kind === 'ms') {
         page.text('For each question: the ' + MS_OWNER + ' mark scheme for its part, cut from the published mark scheme, and for a multiple-choice question why each other option is wrong. Where there is no ' + MS_OWNER + ' mark scheme (the AI practice questions, and papers whose mark scheme could not be found), the mark scheme is written for IAL Prep in the same layout and says so.', { pt: 9.5, color: '#5b6573', after: 6 });
       }
@@ -4001,7 +4077,7 @@
             : (SESSION[a.month] || 0) - (SESSION[b.month] || 0) || natural(a.paper, b.paper) || (+a.q || 0) - (+b.q || 0) || natural(a.part || '', b.part || ''))));
         }
         items = [].concat(...sections.map((sec) => sec.items));
-        page.text('Contents', { pt: 12, bold: true, color: '#002b80', after: 4 });
+        page.text('Contents', { pt: 12, bold: true, color: '#111', after: 4 });
         let lastTopic = null;
         sections.forEach((sec) => {
           if (byTopic && sec.topic !== lastTopic) {
@@ -4032,32 +4108,38 @@
             : at.sec.ai ? nq + ' written by AI, those predicted for the next exams first'
               : nq + ' from ' + at.sec.spec + ' papers');
         }
-        const title = { pt: 12, bold: true, color: '#002b80', after: 2 };
+        const title = { pt: 12, bold: true, color: '#111', after: 2 };
         const meta = { pt: 9, color: '#5b6573', after: 8 };
+        // The questions PDF: one slim line above each question, then the question as printed, then
+        // room to write. A picture that already has the paper's own answer lines gets no more; Maths
+        // gets clear working space, the other subjects ruled lines.
+        const qLeft = 'Question ' + (i + 1);
+        const qRight = (it.ai ? 'AI practice question' : [paperLabel(it), partLabel(it)].filter(Boolean).join(' · ')) + (it.marks != null ? ' · ' + it.marks + (it.marks === 1 ? ' mark' : ' marks') : '');
+        const roomLines = opts.lines && !(it.img && paperIds.has(it.id)) ? writingLines(it) : 0;
+        const blankSpace = subject === 'maths';
         const head = (i + 1) + '. ' + (it.name || it.id);
         const sub = [paperLabel(it), partLabel(it)].filter(Boolean).join(' · ') + (it.marks != null ? ' · ' + it.marks + (it.marks === 1 ? ' mark' : ' marks') : '') + ' · ' + it.id;
         if (kind === 'qp' && it.ai && !it.img) {
           const q = aiParts(it);
           const text = q.stem + (q.options.length ? '\n' + q.options.map((o, k) => 'ABCD'[k] + '   ' + o).join('\n') : '');
           const body = { pt: 10.5, after: 4 };
-          page.need(page.measure(head, title) + page.measure(sub, meta) + page.measure(text, body) + (opts.lines ? page.linesH(writingLines(it)) : 0));
-          page.text(head, title);
-          page.text(sub, meta);
+          page.need(page.qheadH() + page.measure(text, body) + page.linesH(roomLines));
+          page.qhead(qLeft, qRight);
           page.text(text, body);
-          if (opts.lines) page.lines(writingLines(it));
+          page.lines(roomLines, blankSpace);
         } else if (kind === 'qp') {
           let im = null;
           try { im = it.img ? await (opts.lines && it.pred ? predPicture(it) : loadImage(it.img)) : null; } catch (err) { im = null; }
           // Keep each heading on the same page as its question, and the question whole: one too tall
           // for a page loses some of its blank rough working space first.
-          const headH = page.measure(head, title) + page.measure(sub, meta);
+          const headH = page.qheadH();
           if (im && !page.fits(headH, im)) im = squeeze(im);
-          page.need(page.room(headH, im, true));
-          page.text(head, title);
-          page.text(sub, meta);
+          // A short question keeps a few of its lines with it, so they are not left behind on a page.
+          page.need(page.room(headH, im, true, Math.min(roomLines, 3) * page.linesH(1)));
+          page.qhead(qLeft, qRight);
           if (im) page.image(im, true);
-          else page.text('The screenshot for this question could not be loaded.', { pt: 10, color: '#e03131' });
-          if (opts.lines) page.lines(writingLines(it));
+          else page.text('The picture for this question could not be loaded.', { pt: 10, color: '#e03131' });
+          page.lines(roomLines, blankSpace);
         } else {
           const body = { pt: 10.5, after: 4 };
           const real = !it.ai && msIndex[it.id];
@@ -4114,8 +4196,8 @@
         doc.setPage(p);
         doc.setFontSize(8);
         doc.setTextColor(120);
-        doc.text('IAL Prep - ' + heading, 14, 290);
-        doc.text(p + ' / ' + total, 196, 290, { align: 'right' });
+        doc.text('IAL Prep · ' + heading, 14, 290);
+        doc.text(p + ' of ' + total, 196, 290, { align: 'right' });
       }
     }
     return doc;
@@ -4345,9 +4427,11 @@
     getJson('data/specnames-' + subject + '.json').catch(() => null), getJson('data/answerlines-' + subject + '.json').catch(() => null),
     subject === 'maths' ? getJson('data/subspec-maths.json').catch(() => null) : null,
     getJson('data/drive-pdfs.json').catch(() => null),
-    getExtra('data/' + subject + '.json'), getExtra('data/ms-' + subject + '.json')])
-    .then(([bank, ai, ready, msi, names, lines, subs, drive, extra, extraMs]) => {
+    getExtra('data/' + subject + '.json'), getExtra('data/ms-' + subject + '.json'),
+    getJson('data/qphotos-' + subject + '.json').catch(() => null)])
+    .then(([bank, ai, ready, msi, names, lines, subs, drive, extra, extraMs, photos]) => {
       driveIds = drive || {};
+      photoBoxes = photos && typeof photos === 'object' ? photos : {};
       // No questions in the site's own list or in the extra bank: the subject is not in the bank yet.
       const any = (list) => !!(list && Array.isArray(list.items) && list.items.length);
       if (!any(bank) && !any(extra) && !any(ai)) { soon(); return; }

@@ -14,6 +14,16 @@ BANK = os.environ.get("IALQ_BANK") or r"D:\IAL-drive-papers\bank"
 def strip_dots(text):
     out = []
     for ln in text.split("\n"):
+        # A row of dots to write on, which process_papers took for text in a scrambled font and
+        # "decoded": put it back, and keep only its marks box ("[2]") if it ends in one.
+        m = re.match(r"^\[decoded, spaces and numbers lost\] (.*)$", ln)
+        if m:
+            raw = "".join(chr(ord(c) - 29) if 62 <= ord(c) <= 122 else c for c in m.group(1))
+            if not re.sub(r"[.\s]|\[\d{1,2}\]", "", raw):
+                box = re.search(r"\[\d{1,2}\]", raw)
+                if not box:
+                    continue
+                ln = box.group(0)
         core = re.sub(r"[.\s_…]", "", ln)
         if len(ln.strip()) > 8 and len(core) < 0.25 * len(ln.strip()):
             continue

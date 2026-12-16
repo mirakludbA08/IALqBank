@@ -1,0 +1,355 @@
+<h2 class="section-title" id="sp-1-5"><span class="spec-badge"><small>Spec</small>1.5</span>Data processing</h2>
+
+<div class="callout spec"><p>You must be able to describe three methods of processing and their uses:</p>
+<ul>
+<li><strong>batch processing</strong>: utility bills, credit and debit card accounts, customer accounts, and master and transaction files in payroll and customer orders, including the steps of sequentially updating a master file from a transaction file;</li>
+<li><strong>online processing</strong>: the steps in electronic funds transfer, automatic stock control, electronic data interchange, business-to-business buying and selling, and online shopping;</li>
+<li><strong>real-time processing</strong>, where the output affects the input: computer-controlled systems (greenhouses, central heating, air conditioning, burglar alarms, traffic and pedestrian flow and smart motorways, car park barriers, traffic lights) and wireless sensor and actuator networks (smart homes, guidance systems for rockets, autonomous vehicles);</li>
+<li>and write an algorithm showing the steps of a processing method.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Batch processing</strong>: data is collected over a period and then processed all at once, with no human involvement, usually at a quiet time. There is a delay before results are produced.</li>
+<li>Before a batch update, the <strong>transaction file</strong> is validated and sorted into the same key order as the <strong>master file</strong>.</li>
+<li><strong>Online processing</strong>: the user is in direct contact with the computer and each transaction is processed as it happens, so the database is updated straight away.</li>
+<li><strong>Real-time processing</strong>: inputs are processed immediately (in milliseconds) and the output affects the next input (feedback). It runs continuously.</li>
+<li>Control systems use sensors, a processor comparing readings with preset values, and actuators.</li>
+</ul>
+
+<h3 class="sub-title">Batch processing</h3>
+<p class="explanation"><strong>Batch processing</strong> is where data is collected and stored over a period of time (a day, a week, a month) as a <strong>batch</strong>, and then all of it is processed in one go. Once started, the job runs without any human interaction. It is usually run when the computer is less busy, such as at night or at the weekend. There is always a delay between collecting the data and processing it.</p>
+<p class="explanation">Batch processing suits jobs where there is a large volume of similar data and the results are not needed immediately.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>How batch processing is used</th></tr></thead>
+<tbody>
+<tr><td>Utility bills (electricity, gas, water)</td><td>Meter readings are collected over weeks. At the end of the billing period the readings for all customers are processed together: units used are calculated, charges worked out and every bill printed or emailed in one run.</td></tr>
+<tr><td>Credit card accounts</td><td>Each purchase is authorised online when it is made, but the purchases are stored as transactions. At the end of the month all of a customer's transactions are processed in a batch to update the account and produce the monthly statement and amount due.</td></tr>
+<tr><td>Debit card accounts</td><td>Debit card payments made during the day are collected and processed together, often overnight, to update customers' bank accounts and produce bank statements.</td></tr>
+<tr><td>Customer accounts</td><td>Orders and payments for each customer are collected, then processed in a batch to update each account balance and send statements or invoices.</td></tr>
+<tr><td>Payroll</td><td>Hours worked by each employee are collected during the week or month. They are processed together to calculate pay and print payslips.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Master and transaction files</h3>
+<p class="explanation">A <strong>master file</strong> holds the main, fairly permanent data about each entity, such as each employee's ID, name, rate of pay and pay so far this year. It is sorted in order of a <strong>key field</strong> (a field unique to each record, such as WorkerID).</p>
+<p class="explanation">A <strong>transaction file</strong> holds the changes collected during the period, such as the hours each employee worked this week. It is used to update the master file. Transactions can:</p>
+<ul>
+<li><strong>add</strong> (append) a record, for example a new worker joins;</li>
+<li><strong>amend</strong> (change) a record, for example a worker moves department, changes name or gets a pay rise;</li>
+<li><strong>delete</strong> a record, for example a worker leaves, or a duplicate record is removed.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Application</th><th>Master file holds</th><th>Transaction file holds</th><th>Update</th></tr></thead>
+<tbody>
+<tr><td>Payroll</td><td>WorkerID, name, hourly rate, pay to date, tax code</td><td>WorkerID, hours worked this week</td><td>Pay = rate &times; hours; add to pay to date; print payslip</td></tr>
+<tr><td>Customer orders</td><td>CustomerID, name, address, old balance</td><td>CustomerID, goods bought, payment made</td><td>New balance = old balance + goods bought &minus; payment; send statement or invoice</td></tr>
+</tbody></table></div>
+<p class="explanation">Before the update, two processes are carried out on the transaction file:</p>
+<ol>
+<li><strong>Validate</strong> it, so that invalid transactions are rejected and reported, not used.</li>
+<li><strong>Sort</strong> it into the same order as the master file, on the same key field.</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Batch update: transaction file and old master file are read by the update program, which writes a new master file and outputs such as payslips">
+<defs><marker id="arr-1-5-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="30" width="160" height="50"/>
+<text class="dg-text" x="100" y="60" text-anchor="middle">Transaction file</text>
+<rect class="dg-fill" x="230" y="30" width="160" height="50"/>
+<text class="dg-text" x="310" y="60" text-anchor="middle">Validate and sort</text>
+<rect class="dg-box" x="20" y="170" width="160" height="50"/>
+<text class="dg-text" x="100" y="200" text-anchor="middle">Old master file</text>
+<rect class="dg-fill" x="280" y="135" width="160" height="60"/>
+<text class="dg-text dg-bold" x="360" y="170" text-anchor="middle">Update program</text>
+<rect class="dg-box" x="530" y="100" width="170" height="50"/>
+<text class="dg-text" x="615" y="130" text-anchor="middle">New master file</text>
+<rect class="dg-box" x="530" y="190" width="170" height="50"/>
+<text class="dg-text" x="615" y="220" text-anchor="middle">Payslips / bills</text>
+<line class="dg-line" x1="180" y1="55" x2="228" y2="55" marker-end="url(#arr-1-5-a)"/>
+<line class="dg-line" x1="330" y1="80" x2="350" y2="133" marker-end="url(#arr-1-5-a)"/>
+<line class="dg-line" x1="180" y1="195" x2="278" y2="175" marker-end="url(#arr-1-5-a)"/>
+<line class="dg-line" x1="440" y1="155" x2="528" y2="130" marker-end="url(#arr-1-5-a)"/>
+<line class="dg-line" x1="440" y1="180" x2="528" y2="212" marker-end="url(#arr-1-5-a)"/>
+</svg>
+<figcaption>A sequential batch update. The old master file is kept as a backup.</figcaption></figure>
+
+<h3 class="sub-title">Sequentially updating a master file</h3>
+<p class="explanation">Both files are in key order, so the program reads through them once, from start to end. A new master file is written; the old one is kept as a backup.</p>
+<ol>
+<li>Read the first record from the transaction file and the first record from the master file.</li>
+<li>Compare the key fields.</li>
+<li>If they do not match, write the master record unchanged to the new master file, then read the next master record. Go back to step 2.</li>
+<li>If they match, carry out the update (for example calculate pay = rate &times; hours), write the updated record to the new master file, then read the next transaction record and the next master record. Go back to step 2.</li>
+<li>Repeat until the last transaction record has been processed.</li>
+<li>Copy any remaining master records unchanged to the new master file.</li>
+</ol>
+<div class="derive" data-title="Updating a payroll master file">
+<div class="step"><p>Master file (sorted by WorkerID): 1001 (rate $12), 1002 (rate $15), 1003 (rate $10), 1004 (rate $20). Transaction file (validated and sorted): 1002 worked 40 hours; 1004 worked 35 hours.</p></div>
+<div class="step"><p>Read transaction 1002 and master 1001. They do not match, so write 1001 unchanged to the new master and read master 1002.</p></div>
+<div class="step"><p>Transaction 1002 matches master 1002. Pay = 15 &times; 40 = $600. Write the updated record 1002 to the new master. Read transaction 1004 and master 1003.</p></div>
+<div class="step"><p>1004 does not match 1003, so write 1003 unchanged and read master 1004.</p></div>
+<div class="step"><p>1004 matches. Pay = 20 &times; 35 = $700. Write updated 1004. There are no more transactions, and no master records left to copy, so the update ends.</p><p class="why">Every master record ends up in the new master file exactly once: changed if it had a transaction, copied if not.</p></div>
+</div>
+<div class="callout ms"><p>For "describe the steps of updating the master file" using given data, marks are for: read first transaction and master records; compare key fields; write non-matching master records to the new master file; on a match, do the calculation with the real figures (for example 12000 &minus; 6500 = 5500); write the updated record; move to the next records; continue to the last transaction; copy the remaining master records. Use the IDs and numbers in the question.</p></div>
+<p class="explanation">The same algorithm in pseudocode, with the files held as arrays. The dummy key 9999 marks the end of the transactions. Change the data and press Run.</p>
+<div class="runner" data-lang="pseudocode" data-title="Sequential master file update"><pre>DECLARE MID : ARRAY[1:3] OF INTEGER
+DECLARE Rate : ARRAY[1:3] OF INTEGER
+DECLARE TID : ARRAY[1:2] OF INTEGER
+DECLARE Hours : ARRAY[1:2] OF INTEGER
+DECLARE M : INTEGER
+DECLARE T : INTEGER
+MID[1] ← 1001
+MID[2] ← 1002
+MID[3] ← 1003
+Rate[1] ← 12
+Rate[2] ← 15
+Rate[3] ← 10
+TID[1] ← 1002
+TID[2] ← 9999
+Hours[1] ← 40
+Hours[2] ← 0
+M ← 1
+T ← 1
+WHILE M &lt;= 3
+    IF MID[M] = TID[T] THEN
+        OUTPUT MID[M], " matched: pay = ", Rate[M] * Hours[T]
+        T ← T + 1
+    ELSE
+        OUTPUT MID[M], " no transaction: copied unchanged"
+    ENDIF
+    M ← M + 1
+ENDWHILE</pre></div>
+
+<h3 class="sub-title">Advantages and disadvantages of batch processing</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Runs at convenient times when the computer is not busy (night, weekend).</li>
+<li>No human needs to be present while it runs.</li>
+<li>Handles very large volumes of data efficiently.</li>
+<li>Cheaper hardware: no need for constant, immediate response.</li>
+<li>Data is validated as a whole batch before use.</li>
+</ul></td>
+<td>
+<ul>
+<li>Delay: information is not up to date between runs.</li>
+<li>Errors are found only after the batch has run, and must wait for the next run.</li>
+<li>Once started, a run cannot easily be stopped.</li>
+<li>Unsuitable where an immediate response is needed, such as booking seats.</li>
+</ul></td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Why is payroll a batch job? Hours worked are only known at the end of the period, pay is needed only weekly or monthly, there are many similar records, and running it in real time would tie up the computer for no benefit.</p></div>
+
+<h3 class="sub-title">Online processing</h3>
+<p class="explanation"><strong>Online processing</strong> (interactive processing) is where the user is in direct communication with the central computer, often over the internet. Each transaction is processed as soon as it is entered, one at a time, with an apparently immediate response after a short delay. The database is updated straight away, so the next user sees the new data.</p>
+<div class="callout example"><p>Airline or theatre seat booking: when a customer books a seat, the database marks it as booked immediately, so the same seat cannot be sold twice (no overbooking). The customer gets immediate confirmation and can book at any time.</p></div>
+
+<p class="explanation"><strong>Electronic funds transfer (EFT)</strong> moves money from one bank account to another electronically. Steps when a customer pays by debit card (chip and PIN) at a supermarket checkout:</p>
+<ol>
+<li>The card is inserted into the card reader and the chip is read.</li>
+<li>The card is checked: is it valid, in date, and not reported stolen?</li>
+<li>The customer types the PIN. It is compared with the PIN stored on the chip. After three wrong attempts the transaction is refused.</li>
+<li>The supermarket computer contacts the customer's bank with the card details and the amount.</li>
+<li>The bank checks the account has sufficient funds.</li>
+<li>If not, the transaction is rejected and a declined message is shown.</li>
+<li>If so, the transaction is authorised: the amount is deducted from the customer's account and credited to the supermarket's account.</li>
+<li>A receipt is printed and the transaction is closed.</li>
+</ol>
+<div class="derive" data-title="EFT with a balance">
+<div class="step"><p>A customer has $1100. She makes three card purchases: $159, $699 and $300.</p></div>
+<div class="step"><p>$159: funds available, authorised. Balance 1100 &minus; 159 = $941.</p></div>
+<div class="step"><p>$699: funds available, authorised. Balance 941 &minus; 699 = $242.</p></div>
+<div class="step"><p>$300: only $242 available, so the bank declines it. The balance stays $242.</p><p class="why">Each transaction is checked and the account updated immediately, before the next one. That is online processing.</p></div>
+</div>
+
+<p class="explanation"><strong>Automatic stock control</strong> keeps stock levels up to date as items are sold and reorders automatically. Each product record holds a bar code, description, stock level, reorder level, reorder quantity and supplier ID.</p>
+<ol>
+<li>The item's bar code is scanned at the till (or its RFID tag read).</li>
+<li>The computer searches the product file for the record with that bar code.</li>
+<li>The stock level is reduced by the number sold.</li>
+<li>The new stock level is compared with the reorder level.</li>
+<li>If it is above the reorder level, nothing more happens; the system waits for the next item.</li>
+<li>If it is at or below the reorder level, the reorder quantity and supplier ID are read, the supplier's details are looked up in the supplier file, and an order is sent automatically (for example by email or EDI). The record is flagged so the item is not ordered twice.</li>
+<li>When the delivery arrives, the stock level is increased.</li>
+</ol>
+<div class="derive" data-title="Stock control with real figures">
+<div class="step"><p>Oaters has stock level 131, reorder level 130, reorder quantity 250 and supplier ID S12. One packet is scanned.</p></div>
+<div class="step"><p>The product file is searched for the bar code. Stock level is reduced from 131 to 130.</p></div>
+<div class="step"><p>130 is compared with the reorder level 130. It is equal (not above), so an order is needed.</p></div>
+<div class="step"><p>The reorder quantity 250 and supplier S12 are read. S12 is looked up in the supplier file and an order for 250 packets is sent to the supplier's contact email.</p></div>
+</div>
+<pre class="code" data-lang="pseudocode"><code>// Runs each time an item is sold (online processing)
+PROCEDURE SellItem(Barcode : STRING, Quantity : INTEGER)
+    // find the product record with this barcode in the product file
+    StockLevel ← StockLevel - Quantity
+    IF StockLevel &lt;= ReorderLevel AND OnOrder = FALSE THEN
+        // look up SupplierID in the supplier file
+        OUTPUT "Order ", ReorderQuantity, " from ", SupplierEmail
+        OnOrder ← TRUE
+    ENDIF
+    // write the updated record back to the product file
+ENDPROCEDURE</code></pre>
+
+<p class="explanation"><strong>Electronic data interchange (EDI)</strong> is the computer-to-computer exchange of business documents, such as purchase orders and invoices, between organisations, in a standard agreed format. No paper is used and no one has to retype the data.</p>
+<ol>
+<li>The buyer's system creates a document, such as a purchase order (often automatically, from stock control).</li>
+<li>Software translates it into the standard EDI format.</li>
+<li>It is sent securely over a network directly to the supplier's computer.</li>
+<li>The supplier's system receives it, translates it into its own format and processes the order automatically.</li>
+<li>The supplier's system sends an acknowledgement, then later a delivery note and an invoice, also by EDI.</li>
+<li>The buyer's system matches the invoice to the order and arranges payment, often by EFT.</li>
+</ol>
+
+<p class="explanation"><strong>Business-to-business (B2B) buying and selling</strong> is one business selling goods or services to another business online, such as a manufacturer buying parts or a shop buying from a wholesaler. It often uses a supplier's online trade portal or an online B2B marketplace, together with EDI and EFT.</p>
+<ol>
+<li>The buying business logs in to the supplier's portal or marketplace with its business account.</li>
+<li>It searches the catalogue, which shows trade prices agreed for that business, and checks stock availability.</li>
+<li>It places an order, usually in bulk, which may need approval by a manager in the buying company.</li>
+<li>The supplier's system checks stock and the buyer's credit limit, and confirms the order immediately.</li>
+<li>An invoice is sent (often by EDI). Payment is made by EFT, often on credit terms (for example within 30 days).</li>
+<li>The goods are delivered and both businesses' stock and account records are updated.</li>
+</ol>
+
+<p class="explanation"><strong>Online shopping</strong> (business-to-consumer). Steps for a registered customer:</p>
+<ol>
+<li>Go to the store's website and log in with a username and password.</li>
+<li>Search or choose a category, then select the item, size and quantity.</li>
+<li>Add the item to the basket (cart); continue shopping or go to the checkout.</li>
+<li>At the checkout, confirm the billing and delivery addresses.</li>
+<li>Choose the delivery method and date.</li>
+<li>Enter the card details and security code (or use stored details).</li>
+<li>Confirm the order. The payment is authorised by EFT, the stock database is updated immediately, and a confirmation email is sent.</li>
+</ol>
+<div class="callout warn"><p>In "describe the steps" questions the steps must be in a sensible order. In online shopping, steps written after "confirm order" earn no marks unless they really happen before it.</p></div>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Online processing: advantages</th><th>Online processing: disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Each transaction is processed immediately, so data is always up to date.</li>
+<li>No double booking or overselling.</li>
+<li>Errors are found at once and can be corrected by the user.</li>
+<li>Available at any time; instant confirmation.</li>
+</ul></td>
+<td>
+<ul>
+<li>Needs more powerful hardware and a constant network connection.</li>
+<li>The system must always be running, so costs more to run and maintain.</li>
+<li>More staff may be needed to support it.</li>
+<li>Vulnerable to hacking because it is always connected.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Real-time processing</h3>
+<p class="explanation"><strong>Real-time processing</strong> processes each input immediately, within milliseconds, and the output is produced fast enough to affect the next input. This is called <strong>feedback</strong>. The system runs continuously until it is switched off. It usually deals with small amounts of data at a time.</p>
+<p class="explanation">A <strong>microprocessor-controlled</strong> (or <strong>computer-controlled</strong>) system works in a loop:</p>
+<ol>
+<li><strong>Sensors</strong> take readings (temperature, light, moisture, movement, pressure).</li>
+<li>Analogue readings are converted to digital by an analogue-to-digital converter (ADC).</li>
+<li>The microprocessor compares each reading with a preset value, which the user may enter with a keypad or touch screen.</li>
+<li>If action is needed, the microprocessor sends a signal to an <strong>actuator</strong> (a motor, heater, valve, pump, siren or light), through a digital-to-analogue converter if needed.</li>
+<li>The action changes the environment, which changes the next sensor reading. The loop repeats continuously.</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 720 230" role="img" aria-label="Feedback loop: sensor to ADC to microprocessor to actuator, which changes the environment measured by the sensor">
+<defs><marker id="arr-1-5-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="40" width="130" height="55"/>
+<text class="dg-text" x="85" y="73" text-anchor="middle">Sensor</text>
+<rect class="dg-box" x="200" y="40" width="100" height="55"/>
+<text class="dg-text" x="250" y="73" text-anchor="middle">ADC</text>
+<rect class="dg-fill" x="350" y="30" width="180" height="75"/>
+<text class="dg-text dg-bold" x="440" y="62" text-anchor="middle">Microprocessor</text>
+<text class="dg-small" x="440" y="85" text-anchor="middle">compare with preset</text>
+<rect class="dg-box" x="580" y="40" width="120" height="55"/>
+<text class="dg-text" x="640" y="73" text-anchor="middle">Actuator</text>
+<rect class="dg-box" x="250" y="160" width="220" height="50"/>
+<text class="dg-text" x="360" y="190" text-anchor="middle">Environment</text>
+<line class="dg-line" x1="150" y1="67" x2="198" y2="67" marker-end="url(#arr-1-5-b)"/>
+<line class="dg-line" x1="300" y1="67" x2="348" y2="67" marker-end="url(#arr-1-5-b)"/>
+<line class="dg-line" x1="530" y1="67" x2="578" y2="67" marker-end="url(#arr-1-5-b)"/>
+<path class="dg-line" d="M640,95 L640,185 L472,185" marker-end="url(#arr-1-5-b)"/>
+<path class="dg-line" d="M250,185 L85,185 L85,97" marker-end="url(#arr-1-5-b)"/>
+<text class="dg-small" x="600" y="140" text-anchor="middle">changes</text>
+<text class="dg-small" x="130" y="140" text-anchor="middle">measured by</text>
+</svg>
+<figcaption>Feedback: the output (actuator) changes the environment, which changes the next input (sensor reading).</figcaption></figure>
+
+<h3 class="sub-title">Microprocessor-controlled and computer-controlled systems</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>System</th><th>Sensors (inputs)</th><th>Processing</th><th>Actuators (outputs)</th></tr></thead>
+<tbody>
+<tr><td>Greenhouse</td><td>Temperature, humidity, moisture, light</td><td>Compare each reading with the preset value for the plants.</td><td>Too cold: heater on. Too hot: motor opens windows or fan on. Soil too dry: water valve or sprinklers on. Too dark: lights on.</td></tr>
+<tr><td>Central heating</td><td>Temperature</td><td>Compare room temperature with the temperature the user set on the keypad, and with the timer settings.</td><td>Below the set value: boiler and pump on. At or above it: boiler off.</td></tr>
+<tr><td>Air conditioning</td><td>Temperature, humidity</td><td>Compare with the set temperature and humidity.</td><td>Too warm: compressor and fan on to cool. Cool enough: off. Some systems heat as well.</td></tr>
+<tr><td>Burglar alarm</td><td>Infrared (PIR) motion, door and window contact, pressure, sound</td><td>If the alarm is set and a sensor is triggered, wait a short delay for the code to be entered on the keypad.</td><td>If no correct code: siren sounds, lights flash, and the system may contact the owner or a security company.</td></tr>
+<tr><td>Traffic and pedestrian flow, smart motorways</td><td>Induction loops in the road, cameras, radar measuring speed and volume of traffic; people counters at stations</td><td>Detect congestion or an incident and decide the best speed limit or lane use.</td><td>Variable speed limits and warnings on overhead signs, hard shoulder opened as a lane, lanes closed; gates or signs to manage crowds.</td></tr>
+<tr><td>Car park barriers</td><td>Induction loop, pressure or light sensor detecting a car; ticket reader or number plate camera</td><td>A car is detected and a valid ticket or plate is read; count of free spaces updated.</td><td>Motor raises the barrier; it lowers when a sensor shows the car has passed; "spaces free" sign updated; "full" sign shown when no spaces.</td></tr>
+<tr><td>Traffic lights</td><td>Induction loops, pressure pads or cameras counting cars; pedestrian push button</td><td>Count the traffic waiting in each direction and change the timing of the sequence; give pedestrians a turn when the button is pressed.</td><td>Red, amber and green lights; pedestrian crossing signals and beeper.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "explain why this is real-time processing" the marks are: responds immediately (in milliseconds) to inputs (1); output affects the input (feedback) (1); processing is continuous, until switched off (1); uses sensors and small amounts of data (1); an example of what would go wrong if it were slow (1).</p></div>
+<div class="callout warn"><p>In control questions the processor <strong>compares</strong> the reading with a preset value. The sensor does not decide anything, and it does not "turn on the heater". Say which device takes the action: the microprocessor sends a signal to the actuator.</p></div>
+
+<h3 class="sub-title">Wireless sensor and actuator networks</h3>
+<p class="explanation">A <strong>wireless sensor and actuator network (WSAN)</strong> is a group of sensors and actuators, spread over an area, that communicate with each other and with a controller without wires (by Wi-Fi, Bluetooth or radio). Sensors collect data about the environment and send it wirelessly; the controller (or the nodes themselves) process it in real time and actuators act on the result. It avoids cabling and lets devices be placed anywhere.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>Sensors</th><th>Actuators and actions</th></tr></thead>
+<tbody>
+<tr><td>Smart homes</td><td>Temperature, motion, light, door, smoke and water-leak sensors; cameras; smart meters</td><td>Smart thermostat controls heating, lights switch on when someone enters, smart locks open, blinds close, alerts are sent to the owner's phone. The owner can control devices by app or voice from anywhere.</td></tr>
+<tr><td>Guidance systems (for space rockets, etc.)</td><td>Gyroscopes and accelerometers (orientation, acceleration), GPS or star trackers (position), speed and altitude sensors</td><td>The computer compares the rocket's actual path with the planned path many times a second. It moves the engine nozzles (gimbals), fins or thrusters to correct the course at once. It runs continuously and without human control; a delay could destroy the rocket.</td></tr>
+<tr><td>Autonomous cars</td><td>Cameras, lidar, radar, ultrasonic sensors, GPS</td><td>Steering, brakes and accelerator are controlled to keep in lane, keep a safe distance, avoid obstacles and follow the route.</td></tr>
+<tr><td>Autonomous aircraft (autopilot)</td><td>Altitude, airspeed, attitude (gyroscope) sensors, GPS</td><td>Control surfaces (ailerons, elevators, rudder) and engine thrust are adjusted to hold height, speed and course.</td></tr>
+<tr><td>Drones</td><td>GPS, accelerometers, gyroscopes, cameras, distance sensors</td><td>The speed of each rotor motor is changed to keep the drone level, hold position, avoid obstacles and follow a flight path.</td></tr>
+<tr><td>Ships</td><td>GPS, compass, radar, sonar</td><td>Rudder and engine speed are adjusted to keep course and avoid other vessels and the sea bed.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe how a rocket guidance system uses real-time processing" the marks are: sensors with examples (1); actuators with examples (1); the processor compares readings with the planned values (1); output affects input, feedback (1); an example action, such as adjusting the thrusters (1); fast, continuous, autonomous response (1).</p></div>
+
+<h3 class="sub-title">Comparing the three methods</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Batch</th><th>Online</th><th>Real-time</th></tr></thead>
+<tbody>
+<tr><td>When data is processed</td><td>Later, all together, at a set time</td><td>As each transaction is entered</td><td>Immediately and continuously</td></tr>
+<tr><td>Human involvement</td><td>None during the run</td><td>User interacts with the system</td><td>None needed once running</td></tr>
+<tr><td>Response</td><td>Delayed</td><td>Apparently immediate, after a short delay</td><td>Within milliseconds; output affects input</td></tr>
+<tr><td>Typical uses</td><td>Bills, payroll, statements</td><td>EFT, bookings, online shopping, stock control</td><td>Control systems, guidance, autonomous vehicles</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Writing an algorithm for a processing method</h3>
+<p class="explanation">You may be asked to write or complete an algorithm, in pseudocode or a flowchart (see Topic 4), for a processing method. Base it on the steps above:</p>
+<ul>
+<li>Batch update: a loop that reads and compares master and transaction keys, writes records to the new master file and reads the next records (see the runner above).</li>
+<li>Online processing: a procedure that runs once per transaction, such as the stock control listing above.</li>
+<li>Real-time control: an endless loop that reads a sensor, compares with the preset value and switches an actuator.</li>
+</ul>
+<pre class="code" data-lang="pseudocode"><code>// Real-time control of a greenhouse heater
+REPEAT
+    INPUT Temperature              // read sensor via ADC
+    IF Temperature &lt; PresetTemp THEN
+        OUTPUT "Heater ON"          // signal to actuator
+    ELSE
+        OUTPUT "Heater OFF"
+    ENDIF
+UNTIL SystemOff = TRUE</code></pre>
+<div class="callout ms"><p>When completing a payroll update algorithm the marks were for: <code>WagesSoFar ← WagesSoFar + RateOfPay * HoursWorked</code>; write the record; read the next transaction record inside the IF; read the next master record after the ENDIF; close the loop with ENDWHILE.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">Which two processes are carried out on a transaction file before it updates the master file?</p><div class="mcq-options"><button data-why="Encryption protects data; it does not prepare it for a sequential update.">Encrypt and compress</button><button data-correct>Validate and sort</button><button data-why="The transaction file is not merged first; it is used to update the master file.">Merge and print</button><button data-why="Deleting records is a type of transaction, not preparation.">Delete and append</button></div><p class="mcq-why">It is validated to remove bad transactions and sorted into the master file's key order.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the most suitable use of batch processing?</p><div class="mcq-options"><button data-why="A barrier must respond instantly, so this is real-time.">Controlling a car park barrier</button><button data-why="Seats must be marked as booked at once, so this is online.">Booking theatre seats</button><button data-correct>Printing electricity bills</button><button data-why="The course must be corrected in milliseconds, so this is real-time.">Guiding a rocket</button></div><p class="mcq-why">All customers' readings can be processed together at the end of the period; no instant response is needed.</p></div>
+<div class="mcq"><p class="mcq-q">During a sequential update, the transaction key does not match the master key. What happens to the master record?</p><div class="mcq-options"><button data-why="Unmatched records are kept, not deleted.">It is deleted</button><button data-correct>It is written unchanged to the new master file, and the next master record is read</button><button data-why="A missing transaction is not an error.">It is reported as an error</button><button data-why="The transaction is kept until its matching master record is reached.">The next transaction record is read</button></div><p class="mcq-why">The master record had no changes this period, so it is copied across.</p></div>
+<div class="mcq"><p class="mcq-q">In automatic stock control the stock level falls to the reorder level. What happens next?</p><div class="mcq-options"><button data-why="The item can still be sold while stock remains.">The item is removed from sale</button><button data-why="The process is automatic; no manager is needed.">A manager is asked to count the shelves</button><button data-correct>An order for the reorder quantity is sent to the supplier</button><button data-why="The stock level is reduced when sold; it rises only when goods arrive.">The stock level is reset to zero</button></div><p class="mcq-why">The supplier is looked up in the supplier file and the order sent automatically.</p></div>
+<div class="mcq"><p class="mcq-q">What makes a central heating system an example of real-time processing?</p><div class="mcq-options"><button data-why="Collecting then processing later is batch processing.">It collects readings and processes them at night</button><button data-correct>Its output (the boiler) changes the temperature, which is its next input</button><button data-why="Users do not process each reading; the microprocessor does.">A user processes each reading one at a time</button><button data-why="It processes small amounts of data, not large volumes.">It processes very large volumes of data</button></div><p class="mcq-why">This feedback, with an immediate, continuous response, defines real-time processing.</p></div>
+
+<!-- coverage: "methods and uses of batch processing" -> Batch processing (h3) -->
+<!-- coverage: "utility bills; credit card and debit card accounts; customer accounts" -> Batch processing (h3) table -->
+<!-- coverage: "master and transaction files and their use in payroll and customer orders" -> Master and transaction files (h3), table and diagram -->
+<!-- coverage: "the steps involved in sequentially updating a master file using a transaction file" -> Sequentially updating a master file (h3), steps, worked example, pseudocode runner -->
+<!-- coverage: "methods and uses of online processing" -> Online processing (h3) -->
+<!-- coverage: "electronic funds transfer" -> Online processing (h3), EFT steps and worked example -->
+<!-- coverage: "automatic stock control" -> Online processing (h3), stock control steps, worked example, listing -->
+<!-- coverage: "electronic data interchange (exchange)" -> Online processing (h3), EDI steps -->
+<!-- coverage: "business-to-business buying and selling" -> Online processing (h3), B2B steps -->
+<!-- coverage: "online shopping" -> Online processing (h3), online shopping steps -->
+<!-- coverage: "methods and uses of real-time processing systems where the output affects the input" -> Real-time processing (h3), feedback diagram -->
+<!-- coverage: "microprocessor-controlled/computer-controlled systems: greenhouses, central heating, air conditioning, burglar alarms, control of traffic/pedestrian flow/smart motorways, car park barriers, traffic lights" -> Microprocessor-controlled and computer-controlled systems (h3) table -->
+<!-- coverage: "wireless sensor and actuator networks: smart homes, guidance systems, autonomous vehicles (aircraft, cars, drones, ships)" -> Wireless sensor and actuator networks (h3) table -->
+<!-- coverage: "write an algorithm to show the steps involved in different methods of processing" -> Writing an algorithm for a processing method (h3); runner and listings -->

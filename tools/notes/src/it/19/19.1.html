@@ -1,175 +1,263 @@
-<h2 class="section-title" id="sp-19-1"><span class="spec-badge"><small>Spec</small>19.1</span>Using database software</h2>
+<h2 class="section-title" id="sp-19-1"><span class="spec-badge"><small>Spec</small>19.1</span>Common graphics skills</h2>
 
-<div class="callout spec"><ul>
-<li>Update, insert, modify and delete data.</li>
-<li>Create relational data structures for a given data set.</li>
-<li>Retrieve data with queries, filters and reports.</li>
-<li>Build calculated fields in queries and reports.</li>
-<li>Output data in a format that suits the purpose and the user.</li>
-<li>Import data from xls, xlsx, csv and txt files; export to xls, xlsx, csv, txt, html and pdf.</li>
-<li>Evaluate how well the chosen database tools and techniques suit a problem.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to use the tools that both vector and bitmap graphics software share, and explain why you use them: layers (add, remove, select the active layer, order, toggle visibility, lock and unlock, opacity and transparency, blend, flatten and merge); transform tools (resize, skew, reflect, rotate, move, scale, shear, envelope and perspective); grouping and merging tools (group, ungroup, combine or join, add, subtract, intersect); alignment and distribution (left, right, top, bottom, centre, vertical and horizontal distribution, order, raise, lower, bring to front, send to back); layout tools (rulers, grids, guidelines, snapping); the colour picker; crop and clip tools; the colour systems RGB, HSL, CMYK and colour management systems; why images need different resolutions; choosing and exporting file formats (SVG, BMP, JPG/JPEG, PNG, GIF, TIF, PDF); and changing solid and gradient fills.</p></div>
 
 <ul class="key-concepts">
-<li>A relational database stores data in tables linked by a primary key and a foreign key, so each fact is stored once.</li>
-<li>A query asks the database a question: which fields, which records, in which order.</li>
-<li>A report presents query results for reading or printing: title, groups, totals.</li>
-<li>A calculated field works out a new value (such as income) from other fields instead of storing it.</li>
-<li>Import brings external data into new tables; export sends data out in a format the next user can open.</li>
-<li>After an import, check the record count in every table.</li>
+<li>A <strong>layer</strong> is a separate level of an image that holds its own objects or pixels. Layers let you edit one part without changing the others.</li>
+<li><strong>Flattening</strong> joins all layers into one, discards hidden layers and fills transparent areas with the background colour. It is done before printing or saving in a format without layers.</li>
+<li><strong>RGB</strong> is additive (light, for screens; all colours full gives white). <strong>CMYK</strong> is subtractive (ink, for print; black ink, the K, is added). A <strong>colour management system</strong> uses colour profiles so colours look the same on every device.</li>
+<li>Too low a resolution looks pixelated, especially in print; too high a resolution makes the file large and slow to load. Print needs about 300 ppi; a screen needs far less.</li>
+<li>Choose the format for the job: JPEG for photographs, PNG for sharp graphics with transparency, GIF for simple animation (256 colours), SVG for scalable vector graphics, TIF for high-quality print, PDF for documents to print or share.</li>
 </ul>
 
-<h3 class="sub-title">Update, insert, modify and delete data</h3>
-<p>A <strong>record</strong> is one row of a table. A <strong>field</strong> is one column. These four actions change the records.</p>
-<div class="table-wrap"><table><thead><tr><th>Action</th><th>Meaning</th><th>SQL</th></tr></thead><tbody>
-<tr><td><strong>Insert</strong></td><td>Add a new record.</td><td><code>INSERT INTO</code></td></tr>
-<tr><td><strong>Update / modify</strong></td><td>Change values in existing records.</td><td><code>UPDATE ... SET ... WHERE</code></td></tr>
-<tr><td><strong>Delete</strong></td><td>Remove records.</td><td><code>DELETE FROM ... WHERE</code></td></tr>
-</tbody></table></div>
-<p>In database software you can do this by typing in the datasheet, in a form, or with an <strong>action query</strong> (an update, append or delete query that changes many records at once).</p>
-<div class="callout warn"><p>Always put a <code>WHERE</code> condition on <code>UPDATE</code> and <code>DELETE</code>. Without it, every record is changed or removed.</p></div>
-<div class="runner" data-lang="sql" data-title="Insert, update, delete"><pre class="runner-setup">CREATE TABLE student (id INTEGER PRIMARY KEY, name TEXT, year INTEGER);
-INSERT INTO student VALUES (1,'Aisha',12),(2,'Ben',12),(3,'Chen',13);</pre><pre>INSERT INTO student VALUES (4,'Dina',12);
-UPDATE student SET year = 13 WHERE name = 'Ben';
-DELETE FROM student WHERE id = 3;
-SELECT * FROM student;</pre></div>
-
-<h3 class="sub-title">Create relational data structures</h3>
-<p>A <strong>relational database</strong> splits data into several tables and links them. Each table is about one thing (an <strong>entity</strong>). This avoids <strong>redundancy</strong>, which means the same fact stored many times.</p>
-<ul>
-<li>The <strong>primary key</strong> uniquely identifies each record in a table (for example <code>customer_id</code>).</li>
-<li>A <strong>foreign key</strong> is a field that holds the primary key of another table. It makes the link.</li>
-<li>A <strong>relationship</strong> is the link. Most are <strong>one-to-many</strong>: one customer has many sales. A <strong>many-to-many</strong> link needs a third, linking table (for example <code>sale_details</code> between sale and item).</li>
-<li>Choose a <strong>data type</strong> for each field (text, number, date/time, currency, yes/no) and set the field size.</li>
-<li><strong>Referential integrity</strong> is a rule that stops a foreign key pointing at a record that does not exist.</li>
-</ul>
-<figure class="diagram"><svg viewBox="0 0 720 200" role="img" aria-label="Entity relationship diagram: one customer has many sales; one sale has many sale detail lines; one item appears in many sale detail lines">
+<h3 class="sub-title">Layers</h3>
+<p class="explanation">A <strong>layer</strong> is the level at which an object is placed in an image. You can think of layers as clear sheets stacked on top of each other. Each sheet holds part of the image (some pixels, a shape or some text). Where a sheet is transparent, you see through it to the layers below. The finished picture is what you see looking down through the whole stack.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Three layers stacked: a text layer on top, a shape layer in the middle and a background layer at the bottom. The viewer looks down through them.">
 <defs><marker id="arr-19-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="dg-fill" x="20" y="50" width="150" height="90"/><text class="dg-bold" x="95" y="75" text-anchor="middle">customer</text><text class="dg-small" x="95" y="100" text-anchor="middle">customer_id (PK)</text><text class="dg-small" x="95" y="120" text-anchor="middle">name</text>
-<rect class="dg-fill" x="210" y="50" width="150" height="90"/><text class="dg-bold" x="285" y="75" text-anchor="middle">sale</text><text class="dg-small" x="285" y="100" text-anchor="middle">sale_id (PK)</text><text class="dg-small" x="285" y="120" text-anchor="middle">customer_id (FK)</text>
-<rect class="dg-fill" x="400" y="50" width="150" height="90"/><text class="dg-bold" x="475" y="75" text-anchor="middle">sale_detail</text><text class="dg-small" x="475" y="100" text-anchor="middle">sale_id, item_id (FK)</text><text class="dg-small" x="475" y="120" text-anchor="middle">quantity</text>
-<rect class="dg-fill" x="560" y="150" width="150" height="40"/><text class="dg-bold" x="635" y="175" text-anchor="middle">item (PK item_id)</text>
-<line class="dg-line" x1="170" y1="95" x2="210" y2="95"/><path class="dg-line" d="M196,95 L210,85 M196,95 L210,105"/>
-<line class="dg-line" x1="360" y1="95" x2="400" y2="95"/><path class="dg-line" d="M386,95 L400,85 M386,95 L400,105"/>
-<line class="dg-line" x1="635" y1="150" x2="520" y2="140"/><path class="dg-line" d="M535,141 L520,131 M535,141 L520,150"/>
-</svg><figcaption>The crow's foot is the "many" end of each line. The foreign key is on the "many" side.</figcaption></figure>
-<div class="runner" data-lang="sql" data-title="Create linked tables"><pre class="runner-setup">PRAGMA foreign_keys = ON;</pre><pre>CREATE TABLE customer (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL);
-CREATE TABLE sale (sale_id INTEGER PRIMARY KEY, sale_date TEXT,
-  customer_id INTEGER REFERENCES customer(customer_id));
-INSERT INTO customer VALUES (1,'Mia');
-INSERT INTO sale VALUES (10,'2024-03-05',1);
--- this fails: customer 99 does not exist (referential integrity)
-INSERT INTO sale VALUES (11,'2024-03-06',99);</pre></div>
-<div class="callout tip"><p>Given unstructured sample data (one big table with repeated customer names), find the things that repeat. Move each into its own table with its own key, then link them with foreign keys.</p></div>
+<polygon class="dg-box" points="220,30 520,30 460,80 160,80"/>
+<text class="dg-text" x="340" y="61" text-anchor="middle">Layer 3: text</text>
+<polygon class="dg-accent" points="220,100 520,100 460,150 160,150"/>
+<text class="dg-text" x="340" y="131" text-anchor="middle">Layer 2: shape</text>
+<polygon class="dg-fill" points="220,170 520,170 460,220 160,220"/>
+<text class="dg-text" x="340" y="201" text-anchor="middle">Layer 1: background</text>
+<line class="dg-line" x1="80" y1="20" x2="80" y2="210" marker-end="url(#arr-19-1-a)"/>
+<text class="dg-small" x="80" y="240" text-anchor="middle">viewer looks down</text>
+<text class="dg-small" x="610" y="60" text-anchor="middle">top of the order</text>
+<text class="dg-small" x="610" y="200" text-anchor="middle">bottom of the order</text>
+</svg>
+<figcaption>A layer stack. A layer higher in the order covers the layers below it wherever it is not transparent.</figcaption></figure>
 
-<h3 class="sub-title">Retrieve data: queries, filters and reports</h3>
-<p>A <strong>query</strong> selects fields from one or more related tables, keeps only records that meet <strong>criteria</strong>, and can sort them. In SQL the parts are:</p>
-<ol>
-<li><code>SELECT</code>: the fields to show.</li>
-<li><code>FROM</code> (and <code>JOIN</code>): the tables, joined on the key fields.</li>
-<li><code>WHERE</code>: the criteria. Use <code>AND</code>, <code>OR</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>.</li>
-<li><code>GROUP BY</code> with <code>COUNT</code>, <code>SUM</code>, <code>MIN</code>, <code>MAX</code>, <code>AVG</code>: one summary row per group (a <strong>totals query</strong>).</li>
-<li><code>ORDER BY</code> ... <code>DESC</code> or <code>ASC</code>: the sort.</li>
-</ol>
-<div class="callout example"><p>In Access the query Design view shows this as a grid: a Field row, Table row, Sort row, Show tick box and Criteria row. Criteria on the same row mean AND. Criteria on separate rows mean OR.</p></div>
-<div class="runner" data-lang="sql" data-title="Query with criteria and sort"><pre class="runner-setup">CREATE TABLE competition (comp_id INTEGER PRIMARY KEY, start_date TEXT, prize REAL);
-INSERT INTO competition VALUES (1,'2022-09-01',300),(2,'2023-03-10',750),(3,'2023-11-20',500),(4,'2024-05-02',900),(5,'2024-08-15',450),(6,'2024-10-01',600);</pre><pre>SELECT comp_id, start_date, prize
-FROM competition
-WHERE start_date BETWEEN '2023-01-01' AND '2024-12-31'
-  AND prize &gt; 500
-ORDER BY prize DESC;</pre></div>
-<div class="runner" data-lang="sql" data-title="Totals query with GROUP BY"><pre class="runner-setup">CREATE TABLE activity (id INTEGER PRIMARY KEY, day TEXT, level TEXT, start_time TEXT);
-INSERT INTO activity VALUES (1,'Monday','Advanced','09:00'),(2,'Monday','Advanced','13:30'),(3,'Monday','Beginner','10:00'),(4,'Tuesday','Advanced','11:00'),(5,'Tuesday','Advanced','15:00'),(6,'Tuesday','Advanced','08:30');</pre><pre>SELECT day, COUNT(*) AS NumActivities,
-       MIN(start_time) AS Earliest, MAX(start_time) AS Latest
-FROM activity
-WHERE level = 'Advanced'
-GROUP BY day;</pre></div>
-<p>A <strong>filter</strong> is a quick, temporary way to show only some records of a table or form (for example "year = 12"). It is not saved as an object and it does not change the data. A query can be saved and reused.</p>
-<p>A <strong>report</strong> is a formatted printout of table or query data. Report features that are marked:</p>
-<ul>
-<li>a title in the <strong>report header</strong>;</li>
-<li>data <strong>grouped</strong> by a field, with the group name in the <strong>group header</strong>;</li>
-<li>detail lines in the body, then a total in the <strong>group footer</strong> (for example <code>Sum</code>, <code>Count</code>, <code>Max</code>);</li>
-<li>an overall total in the <strong>report footer</strong>;</li>
-<li>labels with spaces, right-aligned numbers, currency format, white space, and no truncated data;</li>
-<li><strong>conditional formatting</strong>: a rule that changes colour when a value meets a condition (for example red when actual length is over target).</li>
-</ul>
-<div class="callout ms"><p>For the grouped report questions the marks are for: title in the header as given, grouped by the stated field, the totals (Sum, Count, Max or Min) in the right group or report footer, currency or alignment as shown in the figure, and a layout that matches the figure. For the query part: the right related tables only, the criteria, and the calculated or totals fields.</p></div>
-
-<h3 class="sub-title">Calculated fields</h3>
-<p>A <strong>calculated field</strong> is a value worked out from other fields each time the query or report runs. It is better than storing the result, because it is always up to date and takes no space. You give it a name and an expression.</p>
-<div class="runner" data-lang="sql" data-title="Calculated fields (fee and income)"><pre class="runner-setup">CREATE TABLE quiz (quiz_id INTEGER PRIMARY KEY, venue TEXT, players INTEGER, start TEXT, finish TEXT);
-INSERT INTO quiz VALUES (1,'Red Lion',24,'2024-02-01','2024-02-15'),(2,'Red Lion',36,'2024-02-08','2024-02-20'),(3,'Crown',31,'2024-02-03','2024-03-01');</pre><pre>SELECT venue, players,
-       CASE WHEN players &gt; 30 THEN 1.50 ELSE 2.00 END AS EntryFee,
-       players * CASE WHEN players &gt; 30 THEN 1.50 ELSE 2.00 END AS Income,
-       julianday(finish) - julianday(start) AS Days
-FROM quiz;</pre></div>
-<p>In Access the same ideas are written <code>Income: [Players]*[EntryFee]</code> in a query, <code>IIf([Players]&gt;30,1.5,2)</code> for a condition, <code>DateDiff("d",[Start],[Finish])</code> for a date difference, and <code>=Sum([Income])</code> in a report text box.</p>
-<div class="callout warn"><p>Do not type the calculated value into a table. Calculate it in the query. Name it clearly, for example <code>Income</code>, not <code>Expr1</code>.</p></div>
-
-<h3 class="sub-title">Output data in a suitable format</h3>
-<p>Choose the output to fit the purpose and the user.</p>
-<div class="table-wrap"><table><thead><tr><th>Need</th><th>Suitable output</th></tr></thead><tbody>
-<tr><td>Read or print with totals and a title</td><td>Report (or PDF of it)</td></tr>
-<tr><td>Look at a few records on screen</td><td>Datasheet or form</td></tr>
-<tr><td>Show a trend or comparison</td><td>Chart</td></tr>
-<tr><td>Further calculation by someone else</td><td>Spreadsheet (xlsx, csv)</td></tr>
-<tr><td>Put on a website</td><td>HTML</td></tr>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer tool</th><th>What it does</th><th>Why you use it</th></tr></thead>
+<tbody>
+<tr><td>Add layer</td><td>Creates a new empty (transparent) layer above the active one.</td><td>To put a new element (text, a pasted object, a colour wash) where it can be edited on its own.</td></tr>
+<tr><td>Remove (delete) layer</td><td>Deletes the layer and everything on it.</td><td>To get rid of an element you no longer need without erasing pixels by hand.</td></tr>
+<tr><td>Select active layer</td><td>Chooses which layer your next tool action changes. Only the active layer is edited.</td><td>To paint, erase or move on one layer only.</td></tr>
+<tr><td>Order</td><td>Moves a layer up or down the stack.</td><td>To put leaves behind branches, or text in front of a shape.</td></tr>
+<tr><td>Toggle visibility</td><td>Shows or hides a layer (usually an eye icon). Hidden layers are not deleted.</td><td>To compare versions, or to work on a layer that another one covers.</td></tr>
+<tr><td>Lock / unlock</td><td>A locked layer cannot be edited or moved (some software can lock only the transparent pixels).</td><td>To stop accidental changes to a finished background.</td></tr>
+<tr><td>Opacity / transparency</td><td>Sets how solid the layer is, from 0% (invisible) to 100% (fully solid).</td><td>To let the layer below show through, for example a blue layer at 40% opacity to tint the sea.</td></tr>
+<tr><td>Blend (blend mode)</td><td>Sets how the colours of the layer combine with the layers below, for example multiply (darkens), screen (lightens), overlay (adds contrast).</td><td>Shadows, light effects, textures and tints without changing the original pixels.</td></tr>
+<tr><td>Merge</td><td>Joins two or more chosen layers into one layer. Other layers stay separate.</td><td>To fix together parts that are finished, so they move and edit as one.</td></tr>
+<tr><td>Flatten</td><td>Joins all layers into a single layer. Hidden layers are discarded and transparent areas are filled with the background colour.</td><td>Before printing or exporting to a format that has no layers (JPEG, BMP); to reduce file size.</td></tr>
 </tbody></table></div>
+<div class="callout ms"><p>"Explain why a designer might use the layer tool" (3 marks): elements are kept separate so each can be worked on independently; they can be overlaid and positioned; one can be edited (or an edit undone) without affecting the others; the opacity of each can be controlled; text can be placed on its own layer. "Explain why a designer might use the flatten tool" (2 marks): it merges all layers into one, discards hidden layers, fills transparent areas with the background colour, prepares the image for PDF or printing, and reduces the file size.</p></div>
+<div class="callout ms"><p>"Describe how layers could be used to enhance a digital image" (4 marks): changing transparency; overlapping images to make a composite; replicating objects; masking parts of a layer; using adjustment layers to change brightness or saturation without changing the pixels below.</p></div>
 
-<h3 class="sub-title">Import data from external sources</h3>
-<p><strong>Importing</strong> copies data from a file into the database. The accepted formats are:</p>
-<ul>
-<li><strong>xls, xlsx</strong>: Excel spreadsheet. Choose the worksheet or range.</li>
-<li><strong>csv</strong>: comma-separated values. One record per line, fields split by commas.</li>
-<li><strong>txt</strong>: plain text. Fields are split by a <strong>delimiter</strong> (comma, tab) or are fixed width.</li>
-</ul>
-<ol>
-<li>Choose the file and the option to import into a new table (or append to an existing one).</li>
-<li>Say whether the first row holds field names.</li>
-<li>Check the delimiter and the data type of every field (a postcode or phone number is text, not a number).</li>
-<li>Choose the primary key.</li>
-<li>Open each table and <strong>check the record count</strong> against the source file.</li>
-</ol>
-<pre class="code" data-lang="text"><code>customer_id,name,city
-1,Mia Hall,Leeds
-2,Omar Reid,York</code></pre>
-<div class="callout ms"><p>For "import the file and screenprint the tables with the record count" one mark is given per table with the correct count (for example 58, 10 and 318 records). Marks are not given for a copy of the raw data file in place of the new tables.</p></div>
-<div class="callout warn"><p>Common faults: dates read as text, leading zeros lost, a comma inside a value splitting a field, or the header row imported as a record.</p></div>
-
-<h3 class="sub-title">Export data to external sources</h3>
-<p><strong>Exporting</strong> sends a table, query or report out of the database as a file.</p>
-<div class="table-wrap"><table><thead><tr><th>Format</th><th>Use</th></tr></thead><tbody>
-<tr><td>xls, xlsx</td><td>Open in a spreadsheet to sort, chart or calculate further.</td></tr>
-<tr><td>csv</td><td>Simple, small, opens in almost any program. No formatting.</td></tr>
-<tr><td>txt</td><td>Plain text, with a chosen delimiter. Any system can read it.</td></tr>
-<tr><td>html</td><td>A web page version of the data for a browser or website.</td></tr>
-<tr><td>pdf</td><td>A fixed, printable copy that looks the same everywhere and cannot easily be edited. Good for reports.</td></tr>
+<h3 class="sub-title">Transform tools</h3>
+<p class="explanation">A <strong>transform</strong> changes the size, shape, position or angle of a selected object, selection or layer. In vector software the shape is recalculated, so it stays sharp. In bitmap software the pixels are recalculated (resampled), so repeated transforms make the image softer.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Move</td><td>Changes the position (x and y) of the object without changing its size or shape.</td><td>Placing a leaf on a branch.</td></tr>
+<tr><td>Resize</td><td>Changes the width and height to set values (in px, mm or cm). If the aspect ratio is not locked, the object can be stretched or squashed.</td><td>Making a logo exactly 200 &times; 200 px.</td></tr>
+<tr><td>Scale</td><td>Changes the size by a factor or percentage, normally keeping the proportions (aspect ratio locked).</td><td>Scaling a leaf to 50% to make a smaller one.</td></tr>
+<tr><td>Rotate</td><td>Turns the object through an angle around its centre of rotation (which can be moved).</td><td>Angling antennae; turning text.</td></tr>
+<tr><td>Reflect (flip)</td><td>Makes a mirror image across a horizontal or vertical axis.</td><td>Flipping a snail's shell to face the other way; making the second half of a symmetrical shape.</td></tr>
+<tr><td>Skew</td><td>Slants the object along the horizontal or vertical axis by an angle. A rectangle becomes a parallelogram; opposite sides stay parallel.</td><td>Making italic-looking text; the side face of a box.</td></tr>
+<tr><td>Shear</td><td>Slides one edge of the object along its own direction while the opposite edge stays fixed. The effect is a slant like skew, and many programs use the two words for the same transform.</td><td>Making a shape look as if it is leaning, such as an old apple core.</td></tr>
+<tr><td>Envelope</td><td>Puts the object inside an editable outline (the envelope). Dragging the envelope's nodes bends the object to fit, for example into an arch, bulge or wave.</td><td>Bending a banner or text into an arch.</td></tr>
+<tr><td>Perspective</td><td>Moves the corners independently so one side becomes smaller than the other, making the object seem to go back into the distance.</td><td>Putting a picture on the wall of a building at an angle; roundels on a plane's wings.</td></tr>
 </tbody></table></div>
+<div class="callout tip"><p>To keep proportions while resizing, lock the aspect ratio (often a chain icon) or hold the constrain key while dragging a corner handle. Dragging a side handle changes only one dimension and distorts the object.</p></div>
 
-<h3 class="sub-title">Evaluate the database tools and techniques</h3>
-<p>To evaluate, judge how well each tool did its job for the problem, give a reason, and say what was weak.</p>
+<h3 class="sub-title">Grouping and merging tools</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Group</td><td>Treats several selected objects as one unit: they move, scale and rotate together. Each object keeps its own shape and colours, and you can still edit one inside the group.</td></tr>
+<tr><td>Ungroup</td><td>Breaks a group back into its separate objects.</td></tr>
+<tr><td>Combine / join</td><td>Makes selected paths into one single object (one path), so it has one fill and one outline. Joining can also connect two end nodes to close a path.</td></tr>
+<tr><td>Add (union, weld)</td><td>Makes one new shape from the outline of all the selected shapes. The inner lines where they overlapped disappear.</td></tr>
+<tr><td>Subtract (difference, trim)</td><td>Cuts the top shape out of the shape below it, leaving a hole or a bite.</td></tr>
+<tr><td>Intersect</td><td>Keeps only the area where the selected shapes overlap.</td></tr>
+</tbody></table></div>
+<figure class="diagram">
+<svg viewBox="0 0 720 190" role="img" aria-label="Two overlapping circles, then the results of add, subtract and intersect">
+<circle class="dg-box" cx="70" cy="85" r="40"/>
+<circle class="dg-box" cx="110" cy="85" r="40"/>
+<path class="dg-fill" d="M270,50.36 A40,40 0 1 1 270,119.64 A40,40 0 1 1 270,50.36 Z"/>
+<path class="dg-fill" d="M450,50.36 A40,40 0 1 0 450,119.64 A40,40 0 0 1 450,50.36 Z"/>
+<path class="dg-fill" d="M630,50.36 A40,40 0 0 1 630,119.64 A40,40 0 0 1 630,50.36 Z"/>
+<text class="dg-text" x="90" y="160" text-anchor="middle">Two shapes</text>
+<text class="dg-text" x="270" y="160" text-anchor="middle">Add (union)</text>
+<text class="dg-text" x="450" y="160" text-anchor="middle">Subtract</text>
+<text class="dg-text" x="630" y="160" text-anchor="middle">Intersect</text>
+<text class="dg-small" x="450" y="180" text-anchor="middle">right circle cut from left</text>
+<text class="dg-small" x="630" y="180" text-anchor="middle">only the overlap stays</text>
+</svg>
+<figcaption>The same two circles combined three ways. Add gives one outline; subtract leaves a crescent; intersect leaves the lens shape where they overlapped.</figcaption></figure>
+<div class="callout example"><p>A balloon is drawn as an ellipse for the body and a small trapezium for the neck. They are combined (added) into one shape so the finished balloon has a single 1 pt black outline with no line across the join. A bite out of an apple is made by subtracting three overlapping circles from the apple shape.</p></div>
+<div class="callout warn"><p>Group and combine are not the same. A group can be ungrouped back into the original objects with their own fills. Combining or adding makes a new single shape with one outline and one fill.</p></div>
+
+<h3 class="sub-title">Alignment and distribution tools</h3>
+<p class="explanation"><strong>Alignment</strong> lines up selected objects along an edge or a centre line. You choose what to align to: the first or last object selected, the largest object, the selection area, or the page.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>Align left / right</td><td>The left (or right) edges of all the objects are put in one vertical line.</td></tr>
+<tr><td>Align top / bottom</td><td>The top (or bottom) edges are put in one horizontal line.</td></tr>
+<tr><td>Centre alignment</td><td>Centres line up, either on a vertical line (centre horizontally) or on a horizontal line (centre vertically). Aligning both centres a logo exactly on the page.</td></tr>
+<tr><td>Distribute horizontally / vertically</td><td>Spaces three or more objects so the gaps between them (or between their centres) are equal. Used for evenly spaced buttons, rivets or stripes.</td></tr>
+<tr><td>Order</td><td>Sets which object is in front where they overlap (the stacking order of objects, like the order of layers).</td></tr>
+<tr><td>Raise / lower</td><td>Moves the object one step forward or one step back in the order.</td></tr>
+<tr><td>Bring to front / send to back</td><td>Moves the object right to the top or right to the bottom of the order.</td></tr>
+</tbody></table></div>
+<div class="callout example"><p>Four buttons on a monitor casing: select them, align their tops, then distribute them horizontally so the gaps are equal. Three trees: align their bottoms so they stand on the same line. A tree trunk drawn after the foliage: send it to back so it appears behind the leaves.</p></div>
+
+<h3 class="sub-title">Layout tools</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it is</th><th>How it helps precise positioning</th></tr></thead>
+<tbody>
+<tr><td>Rulers</td><td>Scales along the top and left edge of the canvas, in a unit you choose (px, mm, cm, inches).</td><td>Measure sizes and positions; the pointer position is marked on them. Guidelines are dragged out of the rulers.</td></tr>
+<tr><td>Grids</td><td>A network of evenly spaced lines over the canvas. They are not printed or exported.</td><td>Set the grid spacing to suit the job (for example 10 px); turn on snap-to-grid so nodes and edges jump to grid lines; place objects next to each other and scale them by counting grid squares.</td></tr>
+<tr><td>Guidelines (guides)</td><td>Single horizontal or vertical lines you drag from a ruler, or place at an exact position. They are not printed.</td><td>Mark a centre line or margin; snap objects to the guide; line several objects up on the same guide so their positions are consistent.</td></tr>
+<tr><td>Snapping</td><td>When an object comes within a set distance of a grid line, guide, page edge or another object's node or edge, it jumps exactly onto it.</td><td>Objects touch or line up exactly with no gap. The snap distance can be changed.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe how grids are used to precisely position an object" (3 marks): customise the grid size; turn on snap-to-grid; customise the snap distance; use the grid to help scaling; place one object next to another using the grid. "Describe how guidelines are used" (3 marks): create guides by dragging from the rulers; use snap-to-guide; position the object on a guide; align several objects to it; get consistent positioning.</p></div>
+
+<h3 class="sub-title">Colour picker tools</h3>
+<p class="explanation">The <strong>colour picker</strong> (often an eyedropper icon) sets the current fill or stroke colour by sampling a colour that already exists.</p>
 <ul>
-<li><strong>Relational tables</strong>: reduce repeated data and errors, but need planning and key fields.</li>
-<li><strong>Queries</strong>: give exactly the records needed and update with the data. Complex joins can be slow or confusing.</li>
-<li><strong>Reports</strong>: give a professional, grouped printout. They need design time and show only the data at that moment.</li>
-<li><strong>Import/export</strong>: save retyping and avoid typing errors, but a wrong delimiter or data type can corrupt the data.</li>
-<li><strong>Calculated fields</strong>: stay accurate, but a wrong formula spreads errors everywhere.</li>
+<li><strong>Select a colour within an image:</strong> click a pixel and its colour becomes the current colour. You can usually set the sample size (one pixel, or the average of a 3 &times; 3 or 5 &times; 5 area) so one odd pixel does not give the wrong colour.</li>
+<li><strong>Select a colour range:</strong> a "select by colour" or "colour range" command selects every pixel whose colour is close to the picked colour. A <strong>tolerance</strong> (threshold) sets how close is close enough. This is used to select all the sky, or all the white background, at once.</li>
+<li><strong>From other sources:</strong> the picker can sample another open image or anywhere on the screen, and colours can be typed in exactly as RGB values (180, 0, 0), a hex code (<code>#505050</code>), HSL or CMYK values, or chosen from a saved palette or swatch, for example a company's brand colours.</li>
 </ul>
-<div class="callout tip"><p>A good evaluation sentence has three parts: the feature, what it achieved for this user, and a weakness or improvement. Do not just describe what you did.</p></div>
+<div class="callout tip"><p>Practical tasks often give an exact colour, such as "RGB 180,0,0" or "#FF0000". Type the value into the fill dialog rather than matching it by eye. Use the eyedropper when told to match a colour in a supplied image.</p></div>
+
+<h3 class="sub-title">Crop tools, and crop or clip to objects</h3>
+<ul>
+<li><strong>Crop</strong> removes the outer parts of an image. You drag a rectangle (or type its size or an aspect ratio) and everything outside it is cut away. It removes unwanted background, improves the composition, and changes the canvas size and aspect ratio. In bitmap software the cut pixels are lost once saved.</li>
+<li><strong>Crop to selection</strong> crops the canvas to the bounding box of the current selection, for example to crop tightly round a pearl.</li>
+<li><strong>Clip to object (clipping mask, clipping path)</strong>: a shape on top is used as a frame. Only the parts of the objects below that fall inside the shape are shown; the rest is hidden, not deleted. Releasing the clip brings it all back. For example, a world map clipped to a circle makes a globe for a logo.</li>
+</ul>
+
+<h3 class="sub-title">Colour systems</h3>
+<p class="explanation">A <strong>colour system</strong> (colour model) is a way of describing a colour with numbers. Different devices make colour in different ways, so different systems are used.</p>
+<h4>RGB (red, green, blue)</h4>
+<p class="explanation">RGB is an <strong>additive</strong> system. A screen makes colour by giving out red, green and blue light from each pixel. The more light added, the brighter the colour. All three at full (255, 255, 255) gives white; none (0, 0, 0) gives black. With 8 bits per channel each channel has 256 levels, so 24-bit RGB can show about 16.7 million colours. Colours are often written as hex: <code>#FF0000</code> is pure red. Used for anything shown on a screen: web pages, apps, digital photographs, video.</p>
+<h4>CMYK (cyan, magenta, yellow, key/black)</h4>
+<p class="explanation">CMYK is a <strong>subtractive</strong> system. Ink printed on white paper absorbs (subtracts) some of the light falling on it and reflects the rest. Cyan, magenta and yellow are mixed in percentages (0% to 100% each). No ink gives white (the paper); in theory all three give black, but in practice they give a muddy dark brown, so a separate black ink, the <strong>key</strong> (K), is added. Black ink also gives sharper text and saves coloured ink. Used for printing: magazines, posters, packaging.</p>
+<h4>HSL (hue, saturation, lightness)</h4>
+<p class="explanation">HSL describes a colour the way people think about it. <strong>Hue</strong> is the colour itself, given as an angle round a colour wheel (0&deg; red, 120&deg; green, 240&deg; blue). <strong>Saturation</strong> is how strong or pure the colour is, from 0% (grey) to 100% (full colour). <strong>Lightness</strong> is from 0% (black) through 50% (the pure colour) to 100% (white). HSL is worked out from RGB, so it shows the same colours as RGB; it is just easier to adjust. Used in colour pickers, for making lighter or darker shades of one colour (change only the lightness), for colour schemes, and in CSS (<code>hsl(0, 100%, 50%)</code> is red).</p>
+<h4>CMS (colour management system)</h4>
+<p class="explanation">The same RGB or CMYK numbers look different on different devices, because colour is <strong>device-dependent</strong>: a scanner, a camera, two monitors and a printer each produce or read colour slightly differently. A <strong>colour management system</strong> is software that uses a <strong>colour profile</strong> for each device. The profile describes the colours that device can reproduce (its gamut). The CMS converts colour values from one device's profile to another's (through a device-independent reference colour space), so the colours stay as close as possible to the original on every device. It is used when the same image goes from camera or scanner to screen to printer, and when an image is used both online and in print.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>RGB</th><th>CMYK</th><th>HSL</th></tr></thead>
+<tbody>
+<tr><td>How colour is produced</td><td>Adding red, green and blue light</td><td>Inks subtracting light reflected from paper</td><td>Not a way of producing colour: a way of describing an RGB colour</td></tr>
+<tr><td>Values</td><td>0 to 255 per channel (or hex)</td><td>0% to 100% of each ink</td><td>Hue 0&deg; to 360&deg;; saturation and lightness 0% to 100%</td></tr>
+<tr><td>White / black</td><td>White = all full; black = none</td><td>White = no ink; black = key ink</td><td>Lightness 100% / 0%</td></tr>
+<tr><td>Range of colours</td><td>Larger gamut, including very bright colours</td><td>Smaller gamut; some bright screen colours cannot be printed</td><td>Same as RGB</td></tr>
+<tr><td>Used for</td><td>Screens, web, digital images</td><td>Printing</td><td>Choosing and adjusting colours; CSS</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Compare RGB and CMYK" (6 marks, at least one similarity and one difference). Similarities: both make colours from a set of component colours; both are colour codes supported by graphics software; the colour seen depends on the device. Differences: RGB is additive, CMYK is subtractive; in RGB all colours make white, in CMYK they make (near) black; CMYK needs a key black because the inks do not mix to true black; RGB is for screens, CMYK for print.</p></div>
+<div class="callout ms"><p>"Explain why a colour management system is needed" (6 marks): to keep colours consistent across devices and applications; because colour is device-dependent; a scanner and a monitor give different values for the same colour; the CMS transforms colours using colour profiles; the same image can be reused online and in print; it avoids adjusting colours by hand for each device.</p></div>
+<div class="callout warn"><p>An image made in RGB and printed without conversion may look duller, because CMYK cannot show the brightest RGB colours. Convert to CMYK (through the CMS) and check before sending work to a printer.</p></div>
+
+<h3 class="sub-title">The need for different image resolutions</h3>
+<p class="explanation"><strong>Resolution</strong> is the amount of detail in a bitmap image. It is given either as the number of pixels (width &times; height, such as 1920 &times; 1080) or as a density: <strong>pixels per inch (ppi)</strong> on screen, or <strong>dots per inch (dpi)</strong> for a printer. The printed size of an image is its pixel count divided by its ppi.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>Typical resolution</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>Magazine or brochure (printed, read close up)</td><td>300 ppi (up to 600 for fine detail)</td><td>Read at arm's length; any lower and pixels or jagged edges can be seen.</td></tr>
+<tr><td>Poster or billboard</td><td>About 150 ppi or less</td><td>Viewed from a distance, so fewer pixels per inch are needed; a big print at 300 ppi would make a huge file.</td></tr>
+<tr><td>TV, screen or projector</td><td>Set by the pixel dimensions of the display (for example 1920 &times; 1080)</td><td>The image only needs as many pixels as the screen shows. Older guidance is 72 ppi; modern high-density screens need more pixels.</td></tr>
+<tr><td>Web page, thumbnail</td><td>Low: just the pixel size it is shown at</td><td>Small files load quickly and use less bandwidth, especially on mobile.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Resolution too low</th><th>Resolution too high</th></tr></thead>
+<tbody>
+<tr><td>Not enough pixels for the size shown, so they are stretched: the image looks pixelated (blocky), blurred or jagged at edges.</td><td>Very large file: uses more storage and takes longer to upload, download and open.</td></tr>
+<tr><td>Worst in print, where the image is enlarged to physical size; fine detail and small text cannot be read.</td><td>Web pages load slowly; mobile data is wasted.</td></tr>
+<tr><td>Cannot be fixed by enlarging later: detail that was never captured cannot be added back.</td><td>No visible benefit once the resolution is above what the screen or printer can show; slower to edit and process.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Is this photograph good enough to print?"><div class="step"><p>A photograph is 3000 &times; 2000 pixels. Can it be printed at 10 &times; 8 inches for a magazine, and as an A3 poster (16.5 &times; 11.7 inches)?</p></div><div class="step"><p>Magazine at 300 ppi needs 10 &times; 300 = 3000 px wide and 8 &times; 300 = 2400 px high. The photograph has 3000 &times; 2000, so it is 400 px short in height. Crop to a 10 &times; 6.67 inch shape (2000 &divide; 300 = 6.67), or accept a lower ppi.</p></div><div class="step"><p>Poster at 150 ppi needs 16.5 &times; 150 = 2475 px by 11.7 &times; 150 = 1755 px. The photograph has 3000 &times; 2000, so it is good enough.</p><p class="why">Printed size (inches) = pixels &divide; ppi. Required pixels = inches &times; ppi. Check width and height separately.</p></div></div>
+<div class="callout ms"><p>"Analyse the need for different resolutions of a photograph used in magazines, posters, TV and web pages" (8 marks): up to 2 for defining resolution (pixels per inch); the rest for print at 300 to 600 ppi, posters at about 150 ppi because they are seen from further away, screens and projectors set by their pixel dimensions, low resolution on the web so pages load quickly, the old 72 ppi screen figure compared with modern high-density screens, and the effect of too few or too many pixels.</p></div>
+
+<h3 class="sub-title">Bitmap and vector file formats</h3>
+<p class="explanation">A <strong>bitmap</strong> (raster) file stores a grid of pixels, each with a colour. A <strong>vector</strong> file stores instructions for drawing shapes (coordinates, sizes, colours). Each file format stores the image in its own way, so each suits different jobs. Choose by asking: is it a photograph or a drawing? Does it need transparency, animation, or to scale? Is it for the web or for print? Does it need to be small?</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>Type and compression</th><th>Main features</th><th>Best for</th><th>Not suitable for</th></tr></thead>
+<tbody>
+<tr><td>SVG (Scalable Vector Graphics)</td><td>Vector; text (XML)</td><td>Scales to any size with no loss; small for simple drawings; supports transparency; can be edited in a text editor, styled with CSS and animated; displayed by web browsers.</td><td>Logos, icons, diagrams, web graphics that must look sharp at any size.</td><td>Photographs.</td></tr>
+<tr><td>BMP (bitmap)</td><td>Bitmap; usually uncompressed</td><td>Stores every pixel exactly; simple; very large files; mainly used on Windows; little support for transparency.</td><td>Simple storage or editing where size does not matter.</td><td>The web; email.</td></tr>
+<tr><td>JPG / JPEG</td><td>Bitmap; lossy</td><td>24-bit colour (16.7 million colours); compression level can be chosen; very small files; no transparency; artefacts at sharp edges and with high compression; quality lost each time it is re-saved.</td><td>Photographs on the web, email, digital cameras.</td><td>Logos, text, line drawings, images needing transparency, images still being edited.</td></tr>
+<tr><td>PNG</td><td>Bitmap; lossless</td><td>Up to 24-bit colour plus an alpha channel for full and partial transparency; no quality loss; widely supported on the web; larger than JPEG for photographs.</td><td>Logos, graphics with text or sharp edges, images that need a transparent background, screenshots.</td><td>Large photographs where file size matters; print in CMYK.</td></tr>
+<tr><td>GIF</td><td>Bitmap; lossless (but limited colours)</td><td>At most 256 colours (8-bit palette); one colour can be fully transparent (no partial transparency); supports simple animation; small for simple images.</td><td>Simple animations, small icons and graphics with few flat colours.</td><td>Photographs (colours reduced, banding).</td></tr>
+<tr><td>TIF / TIFF</td><td>Bitmap; uncompressed or lossless</td><td>High quality, high colour depth, supports CMYK and layers; very large files; not shown by web browsers.</td><td>Professional printing, scanning and archiving master copies.</td><td>The web.</td></tr>
+<tr><td>PDF</td><td>Document format that can hold vector, bitmap and text</td><td>Keeps the exact layout, fonts and images on any device; vector parts stay sharp when printed; can be read on almost any computer.</td><td>Sending print-ready artwork, posters, documents to share.</td><td>Images to be edited further or placed on a web page as a picture.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Choose the most appropriate of GIF, JPEG and PNG for high-quality web adverts" (4 marks): PNG, because it is lossless and high quality; JPEG is lossy and shows artefacts; GIF is limited to 256 colours; GIF animation is not needed.</p></div>
+
+<h3 class="sub-title">Exporting an image in different file formats</h3>
+<p class="explanation">The software's own (native) format keeps everything that can be edited: layers, editable text, paths and effects. <strong>Exporting</strong> makes a copy in another format for a particular use. Keep the native or SVG file for further editing, and export as many copies as needed.</p>
+<ol>
+<li>Finish the image and check its size (for example 400 &times; 400 px, or 10 cm square).</li>
+<li>Choose Export (or Save As / Export As) and give the file name required.</li>
+<li>Select the format: SVG, BMP, JPG/JPEG, PNG, GIF, TIF or PDF.</li>
+<li>Set the export options: the width and height in pixels (an SVG drawing can be exported at any pixel size, such as "a 50 px wide bitmap"), the resolution (ppi), the area (whole page, drawing, or selection), the background (transparent, or a colour), and for JPEG the quality or compression level.</li>
+<li>Export, then open the new file to check its size, transparency and appearance.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>What happens when you export to...</th><th></th></tr></thead>
+<tbody>
+<tr><td>SVG</td><td>Vector shapes are kept; any bitmaps in the drawing are embedded as pictures.</td></tr>
+<tr><td>BMP</td><td>Vectors are rasterised to pixels; layers are flattened; transparency usually lost.</td></tr>
+<tr><td>JPG/JPEG</td><td>Rasterised and flattened; transparent areas become a solid colour (usually white); lossy compression applied.</td></tr>
+<tr><td>PNG</td><td>Rasterised and flattened, but transparency is kept.</td></tr>
+<tr><td>GIF</td><td>Rasterised; colours reduced to a palette of up to 256; one transparent colour possible.</td></tr>
+<tr><td>TIF</td><td>Rasterised at full quality; layers and CMYK can be kept.</td></tr>
+<tr><td>PDF</td><td>Vectors and text stay vector; bitmaps are embedded.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>When a task says "save with a transparent background", choose PNG (or GIF, or SVG for a vector) and switch on transparency in the export options. Saving as JPEG or BMP fills the background with white, and the mark is lost.</p></div>
+
+<h3 class="sub-title">Changing solid and gradient fills</h3>
+<p class="explanation">A <strong>fill</strong> is the colour inside a closed shape or selection. A <strong>solid fill</strong> is one flat colour all over. A <strong>gradient fill</strong> changes gradually from one colour to another. A gradient is set by <strong>colour stops</strong>: each stop has a colour, a position and an opacity, and the software blends the colours between them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Gradient type</th><th>How it fills the shape</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>Linear</td><td>Colours change along a straight line, in bands at right angles to it. The angle can be set (vertical, horizontal, diagonal).</td><td>Sky, a metal panel, a red-to-yellow lightning bolt.</td></tr>
+<tr><td>Radial</td><td>Colours spread out in circles from a centre point.</td><td>A light bloom, a domed stud, a light on a router, a sphere.</td></tr>
+<tr><td>Elliptical</td><td>Like radial but in ellipses, so it can be stretched in one direction.</td><td>Highlight on an oval shape, such as a balloon.</td></tr>
+<tr><td>Conical</td><td>Colours sweep round the centre like the hands of a clock.</td><td>A cone seen from above, a metallic button.</td></tr>
+<tr><td>Square</td><td>Colours spread out in squares from the centre.</td><td>Square buttons and frames.</td></tr>
+<tr><td>Three-colour / four-colour (multi-stop)</td><td>Three or more stops, for example dark-light-dark, or one colour in each corner.</td><td>A shiny curved surface: dark-light-dark across a panel looks rounded.</td></tr>
+</tbody></table></div>
+<p class="explanation">Steps to change a fill:</p>
+<ol>
+<li>Select the shape (or make a selection in a bitmap).</li>
+<li>Open the fill settings. For a solid fill, choose the colour by typing values (RGB, hex, HSL, CMYK), picking from a palette, or using the colour picker.</li>
+<li>For a gradient, choose the type (linear, radial, ...), then set the colour and opacity of each stop. Add stops for three or more colours.</li>
+<li>Drag the gradient's handles on the canvas to set its direction, centre and length.</li>
+<li>To remove a fill, set it to none (the shape is then only an outline, or transparent).</li>
+</ol>
+<div class="callout ms"><p>"Describe two properties of a filled shape that colour gradients can change" (2 marks): the opacity (from opaque to transparent), and the colour (fading from one colour to another, or to white). "Describe the types of gradient" (4 marks): linear, radial, elliptical, conical, square, and three- and four-colour gradients, each with how it fills.</p></div>
+
+<h3 class="sub-title">Worked example: building an image from parts</h3>
+<p class="explanation">A typical task gives you some pre-drawn parts and a picture of the result, and asks you to build it (or to describe how you would). Use the tools above in a logical order.</p>
+<div class="derive" data-title="Build a shrub from a branches image and one leaf"><div class="step"><p>Task: use a single leaf image and a branches image to build a shrub like the one shown, with leaves of different sizes, some behind the branches, saved as a 400 &times; 400 transparent bitmap.</p></div><div class="step"><p>1. Create a new canvas 400 &times; 400 px with a transparent background. 2. Place the branches on their own layer.</p></div><div class="step"><p>3. Place the leaf on a new layer. Duplicate it many times. 4. Use scale to make at least three sizes, and rotate and reflect them so they point in different directions.</p></div><div class="step"><p>5. Move each leaf onto a branch tip, using zoom and snapping off so you can position freely. 6. Put some leaf layers below the branch layer (order: lower or send to back) so they appear behind the branches.</p></div><div class="step"><p>7. Check nothing covers a part that must stay clear. 8. Export as PNG with transparency, 400 &times; 400 px, with the file name given.</p><p class="why">Marks are for each requirement in the task: the parts used, the sizes and orientations, the layer order, the position, and the size and transparency of the saved file. Tick them off one by one.</p></div></div>
+<div class="callout ms"><p>"Explain in detail how to use image-editing tools to build the final snail image from four shapes" (8 marks): a new canvas; paste in the components; make their backgrounds transparent; copy and erase to make the eyes; flip and resize the shell; rotate and stretch the antennae; fill the body; align and group the parts; use a brush to tidy the joins; add and rotate the text; group and resize the whole image.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">What is a foreign key?</p><div class="mcq-options"><button data-why="That is the primary key.">A field that uniquely identifies each record in its own table</button><button data-correct>A field that holds the primary key of another table to link the two</button><button data-why="That describes a validation rule.">A field that stops wrong data being typed</button><button data-why="That describes a calculated field.">A field worked out from other fields</button></div><p class="mcq-why">The foreign key sits on the "many" side and matches a primary key in the "one" side table.</p></div>
-<div class="mcq"><p class="mcq-q">A report must show the total sales for each customer. Where is the total placed?</p><div class="mcq-options"><button data-why="That shows it once only, at the top.">Report header</button><button data-why="The detail section repeats for each record.">Detail section</button><button data-correct>Customer group footer</button><button data-why="That is for page numbers and dates.">Page footer</button></div><p class="mcq-why">A group footer holds a total for that group. An overall total goes in the report footer.</p></div>
-<div class="mcq"><p class="mcq-q">Which is the best reason to use a calculated field for income rather than store it?</p><div class="mcq-options"><button data-why="It still uses a formula, so it is not faster to type.">It lets the user type income by hand</button><button data-why="Calculated fields do not change the file size of an export.">It makes the exported file smaller</button><button data-why="Stored values would also be saved on screen.">It means income cannot be displayed</button><button data-correct>It is always up to date with the fields it uses</button></div><p class="mcq-why">If players or fee change, the calculated income changes with it. A stored value would be out of date.</p></div>
-<div class="mcq"><p class="mcq-q">After importing a text file into three tables, what should you do?</p><div class="mcq-options"><button data-why="A raw file does not show the import worked.">Delete the text file</button><button data-why="Sorting does not check the import.">Sort every table</button><button data-correct>Check each table's record count against the source</button><button data-why="Export is a different task.">Export the tables to pdf</button></div><p class="mcq-why">The record counts show that every row arrived. Mark schemes award one mark per correct count.</p></div>
-<div class="mcq"><p class="mcq-q">Which statement removes only one customer?</p><div class="mcq-options"><button data-why="No WHERE: this removes every record.">DELETE FROM customer;</button><button data-why="UPDATE changes values, it does not remove records.">UPDATE customer SET name = '' WHERE id = 5;</button><button data-correct>DELETE FROM customer WHERE id = 5;</button><button data-why="SELECT only reads data.">SELECT * FROM customer WHERE id = 5;</button></div><p class="mcq-why">The WHERE condition limits the delete to the matching record.</p></div>
+<div class="mcq"><p class="mcq-q">Why is a black (K) ink used in CMYK printing?</p><div class="mcq-options"><button data-why="RGB, not CMYK, is used for screens.">To make the colours brighter on screen</button><button data-correct>Cyan, magenta and yellow inks together give a muddy brown, not a true black</button><button data-why="Black does not add light; CMYK is subtractive.">Black adds light to make white</button><button data-why="K does not stand for a colour profile.">It stores the colour profile of the printer</button></div><p class="mcq-why">Key black gives a true black and sharp text, and saves coloured ink.</p></div>
+<div class="mcq"><p class="mcq-q">A designer flattens a five-layer image. What happens to a hidden layer?</p><div class="mcq-options"><button data-why="Flatten does not keep layers separate.">It stays as a separate hidden layer</button><button data-why="Hidden layers are not made visible by flattening.">It becomes visible and is merged in</button><button data-correct>It is discarded</button><button data-why="Flatten does not create a new file.">It is saved as a separate file</button></div><p class="mcq-why">Flattening merges the visible layers into one, discards hidden layers and fills transparency with the background colour.</p></div>
+<div class="mcq"><p class="mcq-q">Which tool keeps only the area where two selected shapes overlap?</p><div class="mcq-options"><button data-why="Add joins the shapes into one outline.">Add (union)</button><button data-why="Subtract cuts one shape out of the other.">Subtract</button><button data-why="Group keeps both shapes whole.">Group</button><button data-correct>Intersect</button></div><p class="mcq-why">Intersect leaves just the overlapping part.</p></div>
+<div class="mcq"><p class="mcq-q">A logo must have a transparent background and sharp edges on a web page. Which bitmap format is best?</p><div class="mcq-options"><button data-correct>PNG</button><button data-why="JPEG has no transparency and blurs sharp edges with artefacts.">JPEG</button><button data-why="BMP is large and does not usually keep transparency.">BMP</button><button data-why="TIF is not displayed by web browsers.">TIF</button></div><p class="mcq-why">PNG is lossless and has an alpha channel for transparency.</p></div>
+<div class="mcq"><p class="mcq-q">A photograph is 1500 px wide. How wide will it print at 300 ppi?</p><div class="mcq-options"><button data-why="That is 1500 &times; 300 divided by 100, which is not the rule.">45 inches</button><button data-why="That would be at 150 ppi.">10 inches</button><button data-correct>5 inches</button><button data-why="That would be at 600 ppi.">2.5 inches</button></div><p class="mcq-why">Printed size = pixels &divide; ppi = 1500 &divide; 300 = 5 inches.</p></div>
 
-<!-- coverage: "update, insert, modify and delete data" -> Update, insert, modify and delete data (h3) -->
-<!-- coverage: "create relational data structures" -> Create relational data structures (h3) -->
-<!-- coverage: "retrieve data: queries, filters, reports" -> Retrieve data (h3) -->
-<!-- coverage: "calculated fields in queries and reports" -> Calculated fields (h3) -->
-<!-- coverage: "output data in appropriate formats" -> Output data in a suitable format (h3) -->
-<!-- coverage: "import xls, xlsx, csv, txt" -> Import data (h3) -->
-<!-- coverage: "export xls, xlsx, csv, txt, html, pdf" -> Export data (h3) -->
-<!-- coverage: "evaluate database tools and techniques" -> Evaluate the database tools and techniques (h3) -->
+<!-- coverage: "graphics tools: add layers, remove layers, select active layer, order, toggle visibility, lock/unlock, change opacity/transparency, blend/flatten/merge layers" -> Layers (h3) table, one row each; ms callouts -->
+<!-- coverage: "transform tools: resize, skew, reflect, rotate, move, scale, shear, apply envelope and perspective" -> Transform tools (h3) table, one row each -->
+<!-- coverage: "grouping or merging tools: group, ungroup, combine/join, add/subtract, intersect" -> Grouping and merging tools (h3) table and SVG diagram -->
+<!-- coverage: "alignment and distribution tools: left, right, top, bottom, centre alignment, vertical and horizontal distribution, order, raise, lower, bring to front, send to back" -> Alignment and distribution tools (h3) table -->
+<!-- coverage: "layout tools: rulers, grids, guidelines, snapping" -> Layout tools (h3) table; ms callout -->
+<!-- coverage: "colour picker tools, select a colour or colour range within an image or from other sources" -> Colour picker tools (h3) -->
+<!-- coverage: "crop tools, including crop/clip to objects" -> Crop tools, and crop or clip to objects (h3) -->
+<!-- coverage: "colour systems: RGB, HSL, CMYK, CMS, how each produces colour, properties, purpose and uses" -> Colour systems (h3): h4 each, comparison table, ms callouts -->
+<!-- coverage: "the need for different image resolutions, impact of too low/high resolution on screen or in print" -> The need for different image resolutions (h3): tables, worked example, ms callout -->
+<!-- coverage: "different bitmap and vector file formats, suitability and selection for a given scenario" -> Bitmap and vector file formats (h3) table; ms callout -->
+<!-- coverage: "exporting an image in different file formats: SVG, BMP, JPG/JPEG, PNG, GIF, TIF, PDF" -> Exporting an image in different file formats (h3): steps and table -->
+<!-- coverage: "changing solid and gradient fills" -> Changing solid and gradient fills (h3): gradient types table, steps, ms callout -->
+<!-- coverage: (digest) practical composite-building tasks -> Worked example: building an image from parts (h3) -->

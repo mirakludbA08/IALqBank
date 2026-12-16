@@ -1,0 +1,219 @@
+<h2 class="section-title" id="sp-16-4"><span class="spec-badge"><small>Spec</small>16.4</span>Development and testing</h2>
+
+<div class="callout spec"><p>You must be able to: explain why a system must be tested and what a test plan is for; describe what a test plan contains and write one for a given situation; describe the types of test data and what each is for; explain the differences between alpha and beta testing and between white box and black box testing; and give the advantages and disadvantages of each type of testing.</p></div>
+
+<ul class="key-concepts">
+<li>In <strong>development</strong> the system is built from the design specification; <strong>testing</strong> checks that it works and meets the specification before it is handed over.</li>
+<li>A <strong>test plan</strong> lists every test: what is tested, the test data, the type of data, the expected result, and space for the actual result and any action.</li>
+<li><strong>Normal</strong> data should be accepted; <strong>extreme</strong> data (at the limits) should be accepted; <strong>abnormal</strong> (invalid) data should be rejected.</li>
+<li><strong>Alpha testing</strong> is done in-house by the developer's staff; <strong>beta testing</strong> is done later by real users in their own environment.</li>
+<li><strong>White box testing</strong> tests the code itself (every line and path); <strong>black box testing</strong> tests only inputs against expected outputs, without looking at the code.</li>
+</ul>
+
+<h3 class="sub-title">Development</h3>
+<p class="explanation">In the <strong>development</strong> stage, programmers and developers build the system that the design specification describes: they create the database tables and validation rules, write the program code, build the input forms and the output reports, and set up the hardware. Each part is tested as it is built, and then the whole system is tested.</p>
+
+<h3 class="sub-title">Test plans</h3>
+<h4>The need for testing and the purpose of a test plan</h4>
+<p class="explanation">Testing is needed because:</p>
+<ul>
+<li>it finds errors in the logic, the calculations, the formulae or the code before users meet them;</li>
+<li>it shows that the system meets the specification and does what the client expects;</li>
+<li>it checks that validation works: valid data is accepted and invalid data is rejected with a helpful message;</li>
+<li>it checks the system copes with extreme and abnormal data and with the expected number of users and amount of data;</li>
+<li>errors found after the system is in use are much more costly and can lose data, money or customers.</li>
+</ul>
+<p class="explanation">A <strong>test plan</strong> is a document, written before testing starts, that sets out what will be tested, how, with what data and what result is expected. Its purpose is to:</p>
+<ul>
+<li>give an overview of the testing and guide the testers, so every part is tested in an organised way and nothing is missed;</li>
+<li>show what is to be tested and define each test, so the system can be shown to meet the requirements and specification;</li>
+<li>make sure normal, extreme and abnormal data are all tested;</li>
+<li>record the results, so they can be analysed, errors fixed and the tests repeated after changes;</li>
+<li>communicate the testing regime to the team and the client, and show that legal and quality requirements have been met.</li>
+</ul>
+
+<h4>Creating a test plan</h4>
+<p class="explanation">The tasks carried out when creating a test plan:</p>
+<ol>
+<li>Analyse the end-product: study the requirements and the design specification to see what the system must do.</li>
+<li>Define the test strategy and aims: the scope of testing and the types of test (for example white box, black box, alpha, beta).</li>
+<li>Decide what will be tested: each input, validation rule, calculation, query, output and route through the system.</li>
+<li>Decide who will do each test and when (the schedule and resources).</li>
+<li>Choose the test data for each test (normal, extreme, abnormal) and work out the expected result.</li>
+<li>Set the criteria for pass and fail, and when testing should be suspended (for example if a serious fault stops other tests).</li>
+<li>Decide how the results will be recorded (actual result, screenshots, error log).</li>
+</ol>
+
+<h4>Contents of a test plan</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Column</th><th>What goes in it</th></tr></thead>
+<tbody>
+<tr><td>Test number</td><td>A unique number, so the test can be referred to and repeated.</td></tr>
+<tr><td>What is being tested (purpose)</td><td>The field, rule, calculation, button or report being tested.</td></tr>
+<tr><td>Test data</td><td>The exact data that will be input.</td></tr>
+<tr><td>Type of test data</td><td>Normal, extreme or abnormal.</td></tr>
+<tr><td>Expected result</td><td>What should happen, written before the test (accepted; rejected with a message; the correct total).</td></tr>
+<tr><td>Actual result</td><td>What did happen, filled in during testing (often with a screenshot as evidence).</td></tr>
+<tr><td>Pass or fail, and action needed</td><td>Whether the actual result matched the expected result, and what will be done if it did not (a reference to the change and the retest).</td></tr>
+</tbody></table></div>
+
+<div class="derive" data-title="Create a test plan for a booking form">
+<div class="step"><p>A theatre's online booking form has a field <code>Tickets</code> that must be a whole number from 1 to 10, and a field <code>Email</code> that must not be left blank. Create a test plan for these two fields.</p></div>
+<div class="step"><p>List the rules: <code>Tickets</code> has a type check (whole number) and a range check (1 to 10). <code>Email</code> has a presence check.</p></div>
+<div class="step"><p>For the range, choose normal data (inside the range), extreme data (exactly 1 and exactly 10) and abnormal data (just outside, and the wrong type). For the presence check, choose an entry and a blank.</p></div>
+<div class="step"><p>Write the expected result for each before testing.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>No.</th><th>Purpose</th><th>Test data</th><th>Type</th><th>Expected result</th><th>Actual result</th><th>Pass/fail, action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Tickets range check</td><td>4</td><td>Normal</td><td>Accepted</td><td></td><td></td></tr>
+<tr><td>2</td><td>Tickets range check, lower limit</td><td>1</td><td>Extreme</td><td>Accepted</td><td></td><td></td></tr>
+<tr><td>3</td><td>Tickets range check, upper limit</td><td>10</td><td>Extreme</td><td>Accepted</td><td></td><td></td></tr>
+<tr><td>4</td><td>Tickets range check</td><td>0</td><td>Abnormal</td><td>Rejected: "Enter 1 to 10 tickets"</td><td></td><td></td></tr>
+<tr><td>5</td><td>Tickets range check</td><td>11</td><td>Abnormal</td><td>Rejected: "Enter 1 to 10 tickets"</td><td></td><td></td></tr>
+<tr><td>6</td><td>Tickets type check</td><td>two</td><td>Abnormal</td><td>Rejected: "Enter a whole number"</td><td></td><td></td></tr>
+<tr><td>7</td><td>Email presence check</td><td>sam@example.com</td><td>Normal</td><td>Accepted</td><td></td><td></td></tr>
+<tr><td>8</td><td>Email presence check</td><td>(blank)</td><td>Abnormal</td><td>Rejected: "Email is required"</td><td></td><td></td></tr>
+</tbody></table></div>
+<p class="why">The actual result and pass/fail columns stay empty until the tests are run. Every rule has data that should pass and data that should fail, and both limits of the range are tested.</p></div>
+</div>
+<div class="callout ms"><p>"Explain the purpose of a test plan" (2 marks): shows what is to be tested; guides the testing; confirms the system meets the specification and the client's expectations; tests normal, abnormal and extreme data. "Explain the importance of a test plan before testing" (4 marks) adds: it defines the tests, manages changes, and records results for analysis.</p></div>
+
+<h3 class="sub-title">Test data</h3>
+<p class="explanation"><strong>Test data</strong> is the data chosen to test the system, with a known expected result. It is used to find errors in logic and formulae, to show errors clearly, to confirm validation works, and to check the output is right for normal and extreme data and that abnormal input is handled.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>What it is</th><th>Purpose and expected result</th><th>Example for "marks 0 to 100"</th></tr></thead>
+<tbody>
+<tr><td><strong>Normal</strong> (valid)</td><td>Data the system should accept, well inside the limits.</td><td>Checks the system accepts it and processes it correctly (for example the right total).</td><td>56</td></tr>
+<tr><td><strong>Extreme</strong> (boundary)</td><td>Valid data at the very limits of the acceptable range: the largest and smallest values allowed.</td><td>Should be accepted. Checks the limits are set correctly (for example <code>&gt;=</code> not <code>&gt;</code>).</td><td>0 and 100</td></tr>
+<tr><td><strong>Abnormal</strong> (invalid, erroneous)</td><td>Data the system should reject: outside the range, or the wrong type.</td><td>Should be rejected with an error message. Checks the validation works and the system does not crash.</td><td>-1, 101, "ten"</td></tr>
+<tr><td>Invalid format</td><td>Data of the wrong pattern.</td><td>Checks format checks, for example on a date or code.</td><td>31/02/2025; AB12 for a code like M0042</td></tr>
+<tr><td>Blank (null)</td><td>Nothing is entered.</td><td>Checks presence checks and that the system does not crash on an empty field.</td><td>(empty)</td></tr>
+<tr><td>Live data</td><td>Real data from the organisation, for which the results are already known.</td><td>Checks the system gives the same results as the old system and copes with real volumes.</td><td>Last term's real marks</td></tr>
+</tbody></table></div>
+<p class="explanation">Test data can be <strong>generated manually</strong> (chosen by the tester for each rule, as above) or <strong>generated by computer</strong>: software creates large amounts of realistic, live-like data, which tests performance with large volumes.</p>
+<div class="callout warn"><p>Extreme data is valid and should be <strong>accepted</strong>. A common mistake is to call 101 "extreme" for a range of 0 to 100. 101 is abnormal. Always give an expected result with each piece of test data.</p></div>
+
+<div class="derive" data-title="Test data for a range check, and fixing the rule">
+<div class="step"><p>A spreadsheet accepts a score from 5 to 80. The validation rule was written as: score <code>&gt; 5</code> AND score <code>&lt; 80</code>. Give normal, extreme and abnormal data, the expected result of each, and an improvement to the rule.</p></div>
+<div class="step"><p>Normal: 40, expected accepted. The rule accepts it. Pass.</p></div>
+<div class="step"><p>Extreme: 5 and 80, expected accepted. The rule <strong>rejects</strong> both, because 5 is not greater than 5 and 80 is not less than 80. Fail.</p></div>
+<div class="step"><p>Abnormal: 4, 81 and "abc", expected rejected. 4 and 81 are rejected. Text may not be caught by a range check alone.</p></div>
+<div class="step"><p>Improvements: change the rule to score <code>&gt;= 5</code> AND score <code>&lt;= 80</code>, and add a type (numeric) check so text is rejected.</p><p class="why">This is why extreme data is tested: it is the only data that shows the limits are coded correctly.</p></div>
+</div>
+<p class="explanation">Run these tests. The first rule has the boundary mistake; the second is fixed. Change the test data and see which tests pass.</p>
+<div class="runner" data-lang="python" data-title="Testing a range check with test data"><pre>def rule_wrong(text):
+    return text.isdigit() and 5 &lt; int(text) &lt; 80
+
+def rule_fixed(text):
+    return text.isdigit() and 5 &lt;= int(text) &lt;= 80
+
+tests = [("40", "normal", True), ("5", "extreme", True),
+         ("80", "extreme", True), ("4", "abnormal", False),
+         ("81", "abnormal", False), ("abc", "abnormal", False),
+         ("", "blank", False)]
+
+for rule in (rule_wrong, rule_fixed):
+    print(rule.__name__)
+    for data, kind, expected in tests:
+        actual = rule(data)
+        result = "pass" if actual == expected else "FAIL"
+        print(f"  {data!r:6} {kind:9} expected {expected!s:5} got {actual!s:5} {result}")</pre></div>
+
+<h3 class="sub-title">Alpha and beta testing</h3>
+<p class="explanation"><strong>Alpha testing</strong> is testing of a nearly finished system carried out <strong>in-house</strong>, at the developer's site, by the developer's own employees (often testers who are not the programmers who wrote the code). It uses both white box and black box testing. Faults are logged and fixed straight away.</p>
+<p class="explanation">The process of alpha testing:</p>
+<ol>
+<li>Review the requirements specification and the design specification.</li>
+<li>Create the test plans and the test data.</li>
+<li>Run the tests (white box and black box) in a test environment at the developer's site.</li>
+<li>Log every error found.</li>
+<li>Find the cause of each error and correct it.</li>
+<li>Retest to check the fix works and has not caused new errors.</li>
+</ol>
+<p class="explanation"><strong>Beta testing</strong> follows alpha testing. The almost finished product is given to a selected group of real <strong>end users</strong> (or third parties) outside the company, who use it in their own <strong>real environment</strong> with real data. It is black box testing under the users' control. They report errors and give feedback, which the developer uses to fix faults before the final release.</p>
+<p class="explanation">A beta tester's error report should include: the purpose or description of the test; any special test environment (device, operating system); how the test was carried out; the expected result; the actual result; whether it passed or is ready; and recommendations, including whether to retest.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Alpha testing</th><th>Beta testing</th></tr></thead>
+<tbody>
+<tr><td>Who tests</td><td>The developer's employees</td><td>Real end users or third parties</td></tr>
+<tr><td>Where</td><td>At the developer's site, in a test (lab) environment</td><td>At the users' sites, in the real (live) environment</td></tr>
+<tr><td>When</td><td>First, near the end of development</td><td>After alpha testing, just before release (the final phase)</td></tr>
+<tr><td>Type of testing</td><td>White box and black box</td><td>Black box only</td></tr>
+<tr><td>Focus</td><td>Finding bugs; functionality; reliability and security</td><td>Usability, real-world performance, user satisfaction</td></tr>
+<tr><td>Fixing errors</td><td>Fixed immediately by the developers</td><td>Reported as feedback and fixed later, before or after release</td></tr>
+<tr><td>Control</td><td>Developer controls the tests</td><td>Users control how they use it</td></tr>
+</tbody></table></div>
+<p class="explanation">Similarities: both are the last tests before release; both can be done by people who are not the programmers who wrote the code; both aim to find faults before the product reaches all users.</p>
+<div class="callout ms"><p>"Compare and contrast" (5 marks) needs at least one similarity and one difference. "Analyse the difference" questions also credit consequences: beta testing reduces the risk of failure after release and is more objective, as it uses a nearly complete system with real users; alpha testing is more technical and finds more bugs.</p></div>
+
+<h3 class="sub-title">White box and black box testing</h3>
+<p class="explanation"><strong>White box testing</strong> (also called glass box or structural testing) tests the internal structure of the program. The tester can see the code and must understand it. Tests are designed so that every line, every branch, every condition and every path is executed at least once.</p>
+<p class="explanation">How white box testing is used, for example on the JavaScript of an interactive website:</p>
+<ol>
+<li>Write a test plan and choose test data from the code itself.</li>
+<li>Test every line of code, so each statement is executed.</li>
+<li>Test each branch and condition: choose values that make each IF true and each IF false, so every pathway is followed.</li>
+<li>Check calculations and logic: that variables are assigned and added correctly.</li>
+<li>Check the inputs and outputs of each function.</li>
+<li>Automated testing tools can run the tests repeatedly.</li>
+<li>After a fix, retest.</li>
+</ol>
+<p class="explanation">This code adds two numbers and gives one of two messages. White box testing needs data for both branches, including the boundary of the condition <code>x &gt; 10</code>.</p>
+<div class="runner" data-lang="js" data-title="White box testing every path"><pre>function addAndCheck(y, z) {
+  let x = y + z;
+  if (x &gt; 10) {
+    return "Greater than 10";
+  } else {
+    return "10 or less";
+  }
+}
+
+// [y, z, expected] chosen to follow every path
+const tests = [
+  [3, 4, "10 or less"],        // ELSE branch
+  [6, 5, "Greater than 10"],   // IF branch
+  [5, 5, "10 or less"],        // boundary: x = 10
+  [5, 6, "Greater than 10"]    // just over the boundary: x = 11
+];
+
+for (const [y, z, expected] of tests) {
+  const actual = addAndCheck(y, z);
+  console.log(y + " + " + z + ": " + actual + (actual === expected ? "  pass" : "  FAIL"));
+}</pre></div>
+<p class="explanation"><strong>Black box testing</strong> (functional testing) tests what the system does, not how. The tester does not see or need to understand the code. Inputs are chosen from the specification, entered, and the outputs compared with the expected outputs. It tests the system as a user would see it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>White box testing</th><th>Black box testing</th></tr></thead>
+<tbody>
+<tr><td>Knowledge of the code</td><td>Internal structure is known and tested</td><td>Internal structure is not known</td></tr>
+<tr><td>Who does it</td><td>Programmers or skilled testers with programming knowledge</td><td>Testers or users; no programming knowledge needed</td></tr>
+<tr><td>Based on</td><td>The code and the design (implementation knowledge)</td><td>The requirements and design specification (what should happen)</td></tr>
+<tr><td>What it checks</td><td>Every statement, branch, condition and path</td><td>Inputs give the expected outputs; functions work</td></tr>
+<tr><td>When</td><td>Mostly early, as modules are written; part of alpha testing</td><td>Later, on the whole system; alpha and beta testing</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Advantages and disadvantages of the different types of testing</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td><strong>White box</strong></td><td>Looks inside the system, so it is thorough: all routes and every line are tested and hidden errors are found. Errors can be traced to a line of code. Tests are stable and can be re-used. Can start early, before the interface is finished.</td><td>Needs a skilled programmer who understands the code, so it is expensive. Time-consuming for large programs. Tests are tightly tied to the code, so when the code changes the test scripts must be rewritten (high maintenance). Does not show whether the system meets the user's needs, or find features that are missing.</td></tr>
+<tr><td><strong>Black box</strong></td><td>No knowledge of the code is needed, so independent testers or users can do it, without the programmer's bias. Tests from the user's view, so it checks the system meets the specification. Test cases are quick to design once the specification is ready.</td><td>Only a sample of inputs can be tried, so some paths through the code may never be tested. Hard to design tests without a clear specification. When a test fails, the cause in the code is not known. Test scripts can be fragile when the interface changes.</td></tr>
+<tr><td><strong>Alpha</strong></td><td>Finds many bugs early, in a controlled setting, before customers see them. Problems are fixed immediately. Developers can test reliability and security fully.</td><td>Done in an artificial environment, so problems that only appear in real use are missed. Testers know the system, so they may not use it like real users. Takes time and staff.</td></tr>
+<tr><td><strong>Beta</strong></td><td>Real users, real data and real environments (many devices and setups) find problems the developer missed. Gives feedback on usability. Reduces the risk of failure after release; free testing; builds interest in the product.</td><td>Developer has no control over how it is tested; reports may be poor or incomplete. Faults are fixed later, not at once. A faulty beta can harm the product's reputation. Testers may leak details to competitors.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Discuss the benefits and drawbacks of black box (or white box) testing" (8 marks): at most 6 marks for one side, and 1 mark for a reasoned conclusion, for example "both are needed: white box testing for the operating system's internal routines, then black box testing by independent testers to check it meets the specification".</p></div>
+<div class="callout tip"><p>To remember the difference: in a white (glass) box you can see the code inside; a black box hides it, so you only see what goes in and what comes out.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A field accepts ages from 18 to 65. Which value is extreme test data?</p><div class="mcq-options"><button data-why="40 is well inside the range, so it is normal data.">40</button><button data-correct>65</button><button data-why="66 is outside the range, so it is abnormal data and should be rejected.">66</button><button data-why="Text is the wrong type, so it is abnormal data.">"forty"</button></div><p class="mcq-why">Extreme data is at the limit of the valid range and should be accepted.</p></div>
+<div class="mcq"><p class="mcq-q">Which column of a test plan is filled in only after the test has been run?</p><div class="mcq-options"><button data-why="The test data is chosen before testing.">Test data</button><button data-why="The expected result is written before testing.">Expected result</button><button data-correct>Actual result</button><button data-why="The type of data is decided when the data is chosen.">Type of test data</button></div><p class="mcq-why">The actual result records what happened, so it is compared with the expected result to decide pass or fail.</p></div>
+<div class="mcq"><p class="mcq-q">Which describes beta testing?</p><div class="mcq-options"><button data-why="That is alpha testing.">Developers' staff test it at the developer's site using white box and black box testing</button><button data-correct>Real users test the nearly finished product in their own environment</button><button data-why="That is white box testing.">Each line and path of the code is executed</button><button data-why="Beta testing comes after alpha testing, not first.">It is the first test of each module</button></div><p class="mcq-why">Beta testing is the final phase before release, done by end users in the live environment.</p></div>
+<div class="mcq"><p class="mcq-q">Why might black box testing miss an error?</p><div class="mcq-options"><button data-why="Black box testing is based on the specification, so it does check this.">It does not check outputs against the specification</button><button data-why="It is often done by independent testers, which is an advantage.">It must be done by the programmer</button><button data-correct>The tester cannot see the code, so some paths may never be tested</button><button data-why="It does test inputs; that is its method.">It does not use any inputs</button></div><p class="mcq-why">Without seeing the code, testers cannot know whether every branch has been followed.</p></div>
+<div class="mcq"><p class="mcq-q">For the code <code>if (x &gt; 10)</code>, which pair of values for x best tests both branches at the boundary?</p><div class="mcq-options"><button data-why="Both are greater than 10, so the ELSE branch is never tested.">12 and 20</button><button data-why="Both give the ELSE branch.">0 and 5</button><button data-correct>10 and 11</button><button data-why="Text does not test the condition's boundary.">"ten" and 10</button></div><p class="mcq-why">10 follows the ELSE path and 11 the IF path, so both branches and the boundary are tested.</p></div>
+
+<!-- coverage: "test plans: the need for testing and the purpose of a test plan" -> The need for testing and the purpose of a test plan (h4); ms callout -->
+<!-- coverage: "test plans: contents of a test plan" -> Contents of a test plan (h4) table; Creating a test plan (h4) tasks -->
+<!-- coverage: "test plans: create a test plan for a given situation" -> worked example "Create a test plan for a booking form" -->
+<!-- coverage: "test data: the types and purpose of test data" -> Test data (h3) table (normal, extreme, abnormal, invalid format, blank, live), manual vs computer-generated, worked range check example, python runner -->
+<!-- coverage: "alpha and beta testing: differences" -> Alpha and beta testing (h3): process, error report, differences table, similarities, ms callout -->
+<!-- coverage: "white box and black box testing: differences" -> White box and black box testing (h3): steps, js runner, differences table -->
+<!-- coverage: "advantages and disadvantages of the different types of testing" -> Advantages and disadvantages of the different types of testing (h3) table -->

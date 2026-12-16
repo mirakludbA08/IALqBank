@@ -1,122 +1,182 @@
-<h2 class="section-title" id="sp-8-2"><span class="spec-badge"><small>Spec</small>8.2</span>Styling web pages</h2>
+<h2 class="section-title" id="sp-8-2"><span class="spec-badge"><small>Spec</small>8.2</span>Testing a spreadsheet</h2>
 
-<div class="callout spec"><ul>
-<li>Specify colours with names, hexadecimal and RGB values.</li>
-<li>Change colour with opacity, gradients and HSL values.</li>
-<li>Give lengths in absolute and relative units.</li>
-<li>Style text layout, fonts, links, lists, tables, forms and images.</li>
-<li>Use the box model to add backgrounds (images, gradients, CSS sprites) and borders.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: create a test plan for a spreadsheet and carry it out, testing its functions, its validation rules and its conditional formatting; explain why test data must be chosen carefully; and choose normal, extreme and abnormal test data for a test plan. In Paper 2 you may have to write the test plan in a document, run the tests and add screenshots as evidence, or enter sets of test data and save the results.</p></div>
 
 <ul class="key-concepts">
-<li>Colour: name, <code>#rrggbb</code>, <code>rgb(r,g,b)</code>, <code>hsl(h,s%,l%)</code>.</li>
-<li><code>opacity</code> runs from 0 (invisible) to 1 (solid).</li>
-<li>Absolute units (<code>px</code>) are fixed; relative units (<code>%</code>, <code>em</code>, <code>rem</code>, <code>vw</code>) scale.</li>
-<li>Link states are styled with <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>.</li>
-<li>A CSS sprite is one image used many times by moving <code>background-position</code>.</li>
+<li>A <strong>test plan</strong> is a table that lists each test before it is run: what is tested, where, the test data, the type of data, the expected result, the actual result and any action taken.</li>
+<li>The <strong>expected result</strong> is worked out independently (by hand or with a calculator) before the test. The test passes if the actual result matches it.</li>
+<li><strong>Normal data</strong> is inside the allowed range and should be accepted. <strong>Extreme data</strong> is on the limits of the range and should be accepted. <strong>Abnormal data</strong> is outside the range or the wrong type and should be rejected.</li>
+<li>Test functions by changing the input values and checking the output; test validation by entering data and seeing if it is accepted or rejected with an error message; test conditional formatting by checking every possible outcome of the rule.</li>
+<li>Screenshots of the actual results are the evidence that the tests were carried out.</li>
 </ul>
 
-<h3 class="sub-title">Specifying colours</h3>
-<div class="table-wrap"><table><thead><tr><th>Format</th><th>Example</th><th>Notes</th></tr></thead><tbody>
-<tr><td><strong>Colour name</strong></td><td><code>green</code>, <code>tomato</code></td><td>About 140 names. Easy to read, limited choice.</td></tr>
-<tr><td><strong>Hexadecimal</strong></td><td><code>#FEFE33</code></td><td># then red, green, blue as two hex digits each (00 to FF). <code>#FF0000</code> is red. Short form <code>#F00</code>.</td></tr>
-<tr><td><strong>RGB</strong></td><td><code>rgb(255, 0, 0)</code></td><td>Red, green, blue as denary 0 to 255. <code>rgba(255,0,0,0.5)</code> adds transparency.</td></tr>
+<h3 class="sub-title">Why a spreadsheet must be tested</h3>
+<p class="explanation">A spreadsheet can look correct and still give wrong answers. A formula may point at the wrong cell, a relative reference may change when it is replicated, a validation rule may let a wrong value in, or a conditional formatting rule may colour the wrong cells. Users trust the numbers, so an error can lead to wrong bills, wrong orders or wrong decisions.</p>
+<p class="explanation">Testing has two parts:</p>
+<ul>
+<li><strong>Testing the structure</strong>: checking that each element of the spreadsheet works as it should. The syllabus names three elements: the <strong>functions</strong> (and formulas), the <strong>validation rules</strong> and the <strong>conditional formatting</strong>.</li>
+<li><strong>Testing with data</strong>: choosing values that will show whether each element works, including values that should be rejected and values on the edge of a range.</li>
+</ul>
+<div class="callout example"><p>A spreadsheet that calculates the number of tiles for a floor is tested by entering four different room sizes. For each one the tester works out the number of tiles by hand first. If the spreadsheet shows 74 tiles and the hand calculation also gives 74, that test passes.</p></div>
+
+<h3 class="sub-title">Creating a test plan</h3>
+<p class="explanation">A <strong>test plan</strong> is written before testing starts. It is a table with one row per test. It makes testing systematic, so nothing is missed, and it is a record that can be checked later. These are the usual columns:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Column</th><th>What goes in it</th></tr></thead>
+<tbody>
+<tr><td>Test number</td><td>1, 2, 3 ... so each test can be referred to.</td></tr>
+<tr><td>What is being tested (test type)</td><td>For example "validation of mark", "IF function for overtime pay", "conditional formatting of total".</td></tr>
+<tr><td>Location</td><td>The cell or range being tested, for example <code>B3</code> or <code>E3:E20</code>.</td></tr>
+<tr><td>Test data</td><td>The exact value or values that will be entered.</td></tr>
+<tr><td>Type of test data</td><td>Normal, extreme or abnormal.</td></tr>
+<tr><td>Expected result</td><td>What should happen: the value that should appear, "accepted", "rejected with error message", "cell turns green".</td></tr>
+<tr><td>Actual result</td><td>What did happen when the test was run (filled in during testing, with a screenshot as evidence).</td></tr>
+<tr><td>Comments / action needed</td><td>"Pass", or what was wrong and how it was corrected.</td></tr>
 </tbody></table></div>
-<p class="explanation">Use <code>color</code> for text colour and <code>background-color</code> for the background. Any colour format is accepted in answers.</p>
 
-<h3 class="sub-title">Manipulating colour</h3>
-<ul>
-<li><strong>Opacity:</strong> <code>opacity: 0.5</code> makes the whole element, including its content, half transparent. 1 is solid, 0 is invisible.</li>
-<li><strong>HSL values:</strong> <code>hsl(120, 30%, 75%)</code>. <strong>Hue</strong> is the colour on a wheel, 0 to 360 degrees (0 red, 120 green, 240 blue). <strong>Saturation</strong> is the colour strength (0% grey, 100% full). <strong>Lightness</strong> is 0% black, 50% normal, 100% white.</li>
-<li><strong>Gradients:</strong> a smooth change between colours, used as a background image: <code>linear-gradient(to right, red, blue)</code> or <code>radial-gradient(circle, yellow, green)</code>.</li>
-</ul>
-<div class="runner" data-lang="web" data-title="Colour, opacity and gradients"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;&lt;style&gt;
-div { width: 150px; height: 60px; margin: 6px; padding: 6px; display: inline-block; }
-.a { background: #FF8800; }
-.b { background: rgb(0, 120, 200); color: white; }
-.c { background: hsl(120, 30%, 75%); }
-.d { background: #FF8800; opacity: 0.5; }
-.e { background: linear-gradient(to right, purple, blue, orange); color: white; }
-.f { background: radial-gradient(circle, yellow, green); }
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;div class="a"&gt;hex&lt;/div&gt;&lt;div class="b"&gt;rgb&lt;/div&gt;&lt;div class="c"&gt;hsl&lt;/div&gt;
-&lt;div class="d"&gt;opacity 0.5&lt;/div&gt;&lt;div class="e"&gt;linear&lt;/div&gt;&lt;div class="f"&gt;radial&lt;/div&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></div>
-<div class="callout ms"><p>Past practicals credit: the <code>background</code> property used, the whole <code>hsl(120, 30%, 75%)</code> statement written correctly, and for a hover effect <code>opacity: 0.5</code> (the image becomes half as opaque, or more transparent, when the user hovers).</p></div>
+<h4>Applying the test plan</h4>
+<ol>
+<li>Work out the expected result for each test independently, for example with a calculator, before entering anything.</li>
+<li>Enter the test data in the cell named in the plan.</li>
+<li>Record the actual result and take a screenshot as evidence.</li>
+<li>Compare the actual result with the expected result.</li>
+<li>If they differ, find the cause (a wrong formula, a wrong reference, a wrong rule), correct it, and run the test again.</li>
+<li>Note in the comments column what was changed.</li>
+</ol>
+<div class="callout ms"><p>For "describe a test plan to make sure there are no errors in the formulae" (5 to 8 marks), the marks are for: a table with headings such as test, test data, expected result, actual result and comments (up to 2 marks); changing the input values to test each function named (for example the IF, SUM, MAX or VLOOKUP); calculating the expected results independently, by calculator; running the tests and noting any differences between expected and actual results.</p></div>
+<div class="callout warn"><p>"Check that it looks right" is not testing. The expected result must be written down before the test is run, and it must be specific: "E3 shows $475.00", not "correct answer".</p></div>
 
-<h3 class="sub-title">Length values</h3>
-<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Units</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><strong>Absolute</strong></td><td><code>px</code>, <code>pt</code>, <code>cm</code>, <code>mm</code>, <code>in</code></td><td>Fixed size, not affected by the parent or the screen. <code>px</code> is the usual one on screen.</td></tr>
-<tr><td><strong>Relative</strong></td><td><code>%</code>, <code>em</code>, <code>rem</code>, <code>vw</code>, <code>vh</code></td><td>Size depends on something else. <code>%</code> of the parent, <code>em</code> times the parent's font size, <code>rem</code> times the root font size, <code>vw</code>/<code>vh</code> 1% of the viewport width/height.</td></tr>
+<h3 class="sub-title">Testing functions</h3>
+<p class="explanation">To test a function, change the values it uses and check its output each time. Choose inputs so that every route through the formula is used. A formula with an IF has at least two routes (condition true and condition false), so it needs at least one test for each, plus a test on the exact value where it changes over.</p>
+<p class="explanation">This formula in <code>E3</code> calculates weekly pay. Hours over 40 are paid at 1.5 times the rate. (How IF works is in 8.1.)</p>
+<pre class="code" data-lang="text"><code>=IF(C3&gt;40,40*D3+(C3-40)*D3*1.5,C3*D3)</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Cell</th><th>Holds</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>C3</code></td><td>Hours worked</td><td>45</td></tr>
+<tr><td><code>D3</code></td><td>Hourly rate ($)</td><td>10.00</td></tr>
+<tr><td><code>E3</code></td><td>Pay ($), the formula above</td><td>475.00</td></tr>
 </tbody></table></div>
-<p class="explanation">Relative lengths adapt to the user's font settings and screen size, so they suit responsive pages.</p>
+<div class="derive" data-title="Test plan for the pay formula in E3">
+<div class="step"><p>Decide what must be tested: the "false" route (40 hours or fewer), the "true" route (more than 40 hours) and the changeover value of exactly 40.</p></div>
+<div class="step"><p>Choose the test data and work out each expected result with a calculator.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Test</th><th>Hours (C3)</th><th>Rate (D3)</th><th>Type</th><th>Expected E3</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>35</td><td>10.00</td><td>Normal, no overtime</td><td>35 × 10 = 350.00</td></tr>
+<tr><td>2</td><td>40</td><td>10.00</td><td>Extreme (changeover)</td><td>40 × 10 = 400.00</td></tr>
+<tr><td>3</td><td>45</td><td>10.00</td><td>Normal, overtime</td><td>400 + 5 × 15 = 475.00</td></tr>
+<tr><td>4</td><td>45</td><td>12.50</td><td>Normal, new rate</td><td>500 + 5 × 18.75 = 593.75</td></tr>
+</tbody></table></div></div>
+<div class="step"><p>Enter each set, record the actual value in E3 and take a screenshot. Compare actual with expected.</p><p class="why">If test 3 gave 450.00 the overtime part is wrong (the 1.5 is missing). If test 2 gave a different value from test 1's pattern, the comparison may be <code>&gt;=</code> instead of <code>&gt;</code>. Each test is chosen to catch a different mistake.</p></div>
+</div>
+<div class="callout tip"><p>Test replicated formulas in more than one row, especially the last row. A wrong relative reference often only shows up lower down, when the reference has moved off the data. Lookup functions should be tested with a value that is in the table and with one that is not.</p></div>
+<p class="explanation">In practical tasks you are often given several sets of test data. Enter each set in turn and save each result as a new file with the name given (for example <code>Tiles2_</code> to <code>Tiles5_</code>). The marks are for entering the data correctly and for the spreadsheet giving the right results, including any cells it should hide or show.</p>
 
-<h3 class="sub-title">Styling text layout and fonts</h3>
+<h3 class="sub-title">Testing validation rules</h3>
+<p class="explanation">A <strong>validation rule</strong> (set up as in 8.1) limits what can be entered in a cell. To test it, try values that should be accepted and values that should be rejected. For each rejected value, check that the error message appears and that it tells the user what to do.</p>
+<p class="explanation">Example: cell <code>B3</code> holds a booking date. The rule allows dates from 1 January 2025 to 31 December 2026.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Test</th><th>What is tested</th><th>Location</th><th>Test data</th><th>Type</th><th>Expected result</th><th>Actual result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Date validation</td><td>B3</td><td>15/06/2025</td><td>Normal</td><td>Accepted</td><td>(screenshot)</td></tr>
+<tr><td>2</td><td>Date validation</td><td>B3</td><td>03/11/2026</td><td>Normal</td><td>Accepted</td><td>(screenshot)</td></tr>
+<tr><td>3</td><td>Date validation</td><td>B3</td><td>01/01/2025</td><td>Extreme</td><td>Accepted</td><td>(screenshot)</td></tr>
+<tr><td>4</td><td>Date validation</td><td>B3</td><td>31/12/2026</td><td>Extreme</td><td>Accepted</td><td>(screenshot)</td></tr>
+<tr><td>5</td><td>Date validation</td><td>B3</td><td>31/12/2024</td><td>Abnormal</td><td>Rejected, error message shown</td><td>(screenshot)</td></tr>
+<tr><td>6</td><td>Date validation</td><td>B3</td><td>next week</td><td>Abnormal (text)</td><td>Rejected, error message shown</td><td>(screenshot)</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For a practical "create a test plan for the validation in B3, run it and add screenshots" (12 marks), the marks were for: the test type (validation) and the location B3; columns for test data, data type, expected result and actual result; two extreme dates exactly on the limits; two normal dates; two abnormal entries; and screenshots of the actual results.</p></div>
+
+<h3 class="sub-title">Testing conditional formatting</h3>
+<p class="explanation"><strong>Conditional formatting</strong> changes how a cell looks when a condition is true (see 8.1). To test it, enter data that makes the condition true and data that makes it false, and check that the right format appears each time. Include the exact value where the format should change, and a blank cell.</p>
+<p class="explanation">Example: in <code>C2:C30</code> a mark of 50 or more should have a green fill, and a mark below 50 a red fill.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Test</th><th>Test data in C2</th><th>Type</th><th>Expected result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>72</td><td>Normal</td><td>Green fill</td></tr>
+<tr><td>2</td><td>31</td><td>Normal</td><td>Red fill</td></tr>
+<tr><td>3</td><td>50</td><td>Extreme</td><td>Green fill (50 is a pass)</td></tr>
+<tr><td>4</td><td>49</td><td>Extreme</td><td>Red fill</td></tr>
+<tr><td>5</td><td>(blank)</td><td>Abnormal</td><td>No fill</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Test 5 often fails. Many spreadsheets treat a blank cell as 0, so a rule "cell value less than 50" colours empty cells red. The fix is a formula rule that ignores blanks, such as <code>=AND(C2&lt;&gt;"",C2&lt;50)</code>. Only a planned test with a blank cell finds this.</p></div>
+<p class="explanation">When a rule depends on several cells, test the combinations. For example, a rule that turns three cells green when they all hold the same symbol (O, X or blank) must be tested with all O, all X, all blank, and a range of mixed combinations, each giving the right colour. Do not repeat the same combination: each test should check something new.</p>
+<p class="explanation">Conditional formatting is also a testing tool. A rule that highlights duplicate values can find duplicate email addresses or ID numbers in a list, so they can be corrected.</p>
+
+<h3 class="sub-title">Choosing test data</h3>
+<h4>The need for appropriate test data</h4>
+<p class="explanation">Test data must be chosen with a purpose. Random values may all fall in the middle of the range and never show a fault. Good test data:</p>
 <ul>
-<li>Text layout: <code>text-align</code> (<code>left</code>, <code>right</code>, <code>center</code>, <code>justify</code>), <code>text-decoration</code> (<code>underline</code>, <code>none</code>), <code>text-transform</code>, <code>line-height</code>, <code>letter-spacing</code>, <code>text-indent</code>.</li>
-<li>Fonts: <code>font-family</code> (give a list ending with a generic family, such as <code>Verdana, sans-serif</code>), <code>font-size</code>, <code>font-weight: bold</code>, <code>font-style: italic</code>.</li>
+<li>checks that correct data is <strong>accepted</strong> and gives the correct output;</li>
+<li>checks that wrong data is <strong>rejected</strong>, with a suitable error message;</li>
+<li>checks the <strong>limits</strong> of a range, where mistakes such as <code>&gt;</code> instead of <code>&gt;=</code> happen;</li>
+<li>uses every route through a formula (each outcome of each IF);</li>
+<li>has known expected results, so the actual result can be compared.</li>
 </ul>
 
-<h3 class="sub-title">Styling links, lists, tables, forms and images</h3>
-<p class="explanation"><strong>Links.</strong> Style link states with pseudo-classes. Write them in this order: <code>a:link</code> (unvisited), <code>a:visited</code>, <code>a:hover</code> (mouse over), <code>a:active</code> (being clicked). <code>text-decoration: none</code> removes the underline.</p>
-<p class="explanation"><strong>Lists.</strong> <code>list-style-type</code> (<code>disc</code>, <code>square</code>, <code>decimal</code>, <code>none</code>), <code>list-style-image</code>, <code>list-style-position</code>. Use <code>list-style: none</code> with other properties to build menus.</p>
-<p class="explanation"><strong>Tables.</strong> <code>border</code> on <code>table</code>, <code>th</code>, <code>td</code>; <code>border-collapse: collapse</code> joins the borders; <code>padding</code> in cells; <code>tr:nth-child(even)</code> for striped rows.</p>
-<p class="explanation"><strong>Forms.</strong> Style inputs with <code>width</code>, <code>padding</code>, <code>border</code>, <code>border-radius</code>; use <code>:focus</code> to highlight the field being typed in; attribute selectors such as <code>input[type="text"]</code> pick one kind of input.</p>
-<p class="explanation"><strong>Images.</strong> <code>width</code> and <code>height</code>, <code>border</code>, <code>border-radius: 50%</code> (a circle if the image is square), <code>max-width: 100%</code> (so it never overflows), <code>opacity</code>.</p>
-<div class="runner" data-lang="web" data-title="Style links, lists, tables, forms"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;&lt;style&gt;
-body { font-family: Verdana, sans-serif; }
-h1 { text-align: center; font-size: 30px; text-decoration: underline; }
-a:link { color: navy; text-decoration: none; }
-a:visited { color: purple; }
-a:hover { background: #333; color: white; }
-ul { list-style-type: square; }
-table { border-collapse: collapse; }
-td, th { border: 1px solid gray; padding: 6px; }
-tr:nth-child(even) { background: #eee; }
-input[type="text"] { padding: 6px; border: 2px solid gray; border-radius: 6px; }
-input:focus { border-color: green; outline: none; }
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;h1&gt;Styled page&lt;/h1&gt;
-&lt;a href="#"&gt;A link (hover me)&lt;/a&gt;
-&lt;ul&gt;&lt;li&gt;One&lt;/li&gt;&lt;li&gt;Two&lt;/li&gt;&lt;/ul&gt;
-&lt;table&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Score&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Ann&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Bo&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;&lt;input type="text" placeholder="Click here"&gt;&lt;/p&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></div>
+<h4>Normal, extreme and abnormal data</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>What it is</th><th>Purpose</th><th>Rule: whole number from 0 to 60</th></tr></thead>
+<tbody>
+<tr><td><strong>Normal</strong></td><td>Data of the correct type, inside the range, that the system expects to receive.</td><td>Tests that valid data is accepted and gives the expected output.</td><td>41, 17. Accepted.</td></tr>
+<tr><td><strong>Extreme</strong></td><td>Valid data on the limits (boundaries) of the range: the largest and smallest values allowed.</td><td>Tests that the limits are set correctly and are accepted.</td><td>0 and 60. Accepted.</td></tr>
+<tr><td><strong>Abnormal</strong></td><td>Data that should not be accepted: outside the range, or the wrong data type (also called invalid or erroneous data).</td><td>Tests that invalid data is rejected and an error message is shown.</td><td>68, -2, 12.5, pink. Rejected.</td></tr>
+</tbody></table></div>
+<figure class="diagram">
+<svg viewBox="0 0 720 210" role="img" aria-label="Number line for a rule allowing 0 to 60: minus 10 and 70 are abnormal, 0 and 60 are extreme, 41 is normal">
+<text class="dg-text dg-bold" x="360" y="30" text-anchor="middle">Validation rule: whole number &gt;= 0 and &lt;= 60</text>
+<rect class="dg-fill" x="120" y="60" width="450" height="34"/>
+<text class="dg-text" x="345" y="82" text-anchor="middle">accepted range</text>
+<line class="dg-line" x1="20" y1="120" x2="700" y2="120"/>
+<line class="dg-line" x1="45" y1="112" x2="45" y2="128"/>
+<line class="dg-line" x1="120" y1="112" x2="120" y2="128"/>
+<line class="dg-line" x1="428" y1="112" x2="428" y2="128"/>
+<line class="dg-line" x1="570" y1="112" x2="570" y2="128"/>
+<line class="dg-line" x1="645" y1="112" x2="645" y2="128"/>
+<circle class="dg-accent" cx="120" cy="120" r="7"/>
+<circle class="dg-accent" cx="570" cy="120" r="7"/>
+<text class="dg-text" x="45" y="150" text-anchor="middle">-10</text>
+<text class="dg-text" x="120" y="150" text-anchor="middle">0</text>
+<text class="dg-text" x="428" y="150" text-anchor="middle">41</text>
+<text class="dg-text" x="570" y="150" text-anchor="middle">60</text>
+<text class="dg-text" x="645" y="150" text-anchor="middle">70</text>
+<text class="dg-small" x="45" y="178" text-anchor="middle">abnormal</text>
+<text class="dg-small" x="120" y="178" text-anchor="middle">extreme</text>
+<text class="dg-small" x="428" y="178" text-anchor="middle">normal</text>
+<text class="dg-small" x="570" y="178" text-anchor="middle">extreme</text>
+<text class="dg-small" x="645" y="178" text-anchor="middle">abnormal</text>
+<text class="dg-small" x="360" y="202" text-anchor="middle">Text such as "pink" is also abnormal: it is the wrong data type.</text>
+</svg>
+<figcaption>Normal data lies inside the range, extreme data sits exactly on its limits, abnormal data is outside it or of the wrong type.</figcaption></figure>
+<div class="callout ms"><p>For "identify and justify three types of test data for numbers that must be in a set range" (6 marks): 2 marks each for normal (tests that valid data is accepted and gives the expected output), abnormal or invalid (tests that data outside the range or of the wrong type is rejected) and extreme or boundary (tests the limits of the range). For a "complete the table" question, each example must fit the rule given and you must say how the rule treats it: accepted or rejected.</p></div>
+<div class="callout warn"><p>Extreme data is valid and is accepted. A value just outside the range, such as 61, is abnormal. Do not give 60.5 as normal data for a whole-number rule: it is the wrong type, so it is abnormal.</p></div>
 
-<h3 class="sub-title">Backgrounds and borders with the box model</h3>
-<p class="explanation">The background fills the content and padding (and goes under the border). The border sits around the padding.</p>
-<ul>
-<li><strong>Background image:</strong> <code>background-image: url(tree.jpg)</code>, with <code>background-repeat</code>, <code>background-size</code>, <code>background-position</code>.</li>
-<li><strong>Gradient background:</strong> <code>background: linear-gradient(...)</code>.</li>
-<li><strong>Border:</strong> <code>border: 3px solid green</code> sets width, style (<code>solid</code>, <code>dashed</code>, <code>dotted</code>) and colour. <code>border-radius</code> rounds corners.</li>
-<li>A <strong>CSS sprite</strong> is one image holding many small pictures. The element is given the sprite as its background, sized to show one picture; <code>background-position</code> then moves the sprite to show another. Fewer image files means faster loading.</li>
-</ul>
-<div class="runner" data-lang="web" data-title="CSS sprite on hover"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;&lt;style&gt;
-/* The "sprite" is a gradient strip 400px wide: left half red, right half blue */
-.icon {
-  width: 100px; height: 100px; border: 3px solid black; border-radius: 12px;
-  background-image: linear-gradient(to right, red 50%, blue 50%);
-  background-size: 400px 100px;
-  background-position: 0 0;
-}
-.icon:hover { background-position: -200px 0; }
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class="icon"&gt;&lt;/div&gt;&lt;p&gt;Hover: the window moves along the strip.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</pre></div>
-<div class="callout ms"><p>For a sprite on hover the marks are: the background image set with <code>url(house.png)</code>, the <code>background-position</code> property, and a working offset such as <code>-170px 0</code>. For a bordered, circular image: a solid black border (1) and <code>border-radius</code> of at least 50% (1).</p></div>
-<div class="callout warn"><p>Write "3px solid green" in full: a width alone, or a colour alone, may not draw a border.</p></div>
+<div class="derive" data-title="Choosing test data for a date rule">
+<div class="step"><p>A cell accepts a delivery date from 01/03/2026 to 31/05/2026. Give two normal, two extreme and two abnormal test values, and the expected result of each.</p></div>
+<div class="step"><p>Normal: any two dates well inside the range, such as 15/04/2026 and 02/05/2026. Expected: accepted.</p></div>
+<div class="step"><p>Extreme: the two limits, 01/03/2026 and 31/05/2026. Expected: accepted.</p></div>
+<div class="step"><p>Abnormal: one date outside the range, such as 28/02/2026 or 01/06/2026, and one entry of the wrong type, such as <code>tomorrow</code>. Expected: rejected and the error message shown.</p><p class="why">Writing the expected result next to each value is what turns a list of data into a test plan.</p></div>
+</div>
+
+<h3 class="sub-title">Finding problems in a spreadsheet's design</h3>
+<p class="explanation">Running tests can show a problem that is not a broken formula but a gap in the design. For example, a model asks the user to type <code>Y</code> in one of two cells (one for a wall, one for a building). If the user types <code>Y</code> in both, the model hides every result. The test shows the problem; the fix is to add validation that stops two <code>Y</code> entries, or conditional formatting that warns the user. When asked to describe a problem, say what input causes it, what goes wrong, and how a spreadsheet feature would prevent or flag it.</p>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">What colour is <code>#0000FF</code>?</p><div class="mcq-options"><button data-why="Red would be #FF0000.">Red</button><button data-why="Green would be #00FF00.">Green</button><button data-correct>Blue</button><button data-why="Black would be #000000.">Black</button></div><p class="mcq-why">The three pairs are red, green, blue: 00, 00, FF.</p></div>
-<div class="mcq"><p class="mcq-q">In <code>hsl(240, 100%, 50%)</code> what does 240 control?</p><div class="mcq-options"><button data-why="Saturation is the percentage after the hue.">Saturation</button><button data-correct>Hue</button><button data-why="Lightness is the last value.">Lightness</button><button data-why="Opacity is a separate property.">Opacity</button></div><p class="mcq-why">Hue is the angle on the colour wheel, 0 to 360.</p></div>
-<div class="mcq"><p class="mcq-q">Which unit is a relative length?</p><div class="mcq-options"><button data-why="px is absolute.">px</button><button data-why="cm is absolute.">cm</button><button data-correct>em</button><button data-why="pt is absolute.">pt</button></div><p class="mcq-why">em depends on the font size of the parent.</p></div>
-<div class="mcq"><p class="mcq-q">What does <code>img:hover { opacity: .5 }</code> do?</p><div class="mcq-options"><button data-why="Opacity does not change size.">Halves the image size</button><button data-why="This happens on hover, not after a delay.">Fades the image after 5 seconds</button><button data-correct>Makes the image half transparent when the mouse is over it</button><button data-why="Opacity does not hide the element permanently.">Hides the image</button></div><p class="mcq-why">:hover applies only while the pointer is over the element.</p></div>
-<div class="mcq"><p class="mcq-q">How does a CSS sprite show a different picture?</p><div class="mcq-options"><button data-why="No new file is loaded.">By loading a new file</button><button data-why="Opacity has no effect on which part is shown.">By changing opacity</button><button data-why="Margin moves the element, not the image inside it.">By changing the margin</button><button data-correct>By changing background-position</button></div><p class="mcq-why">The sprite is one image; the position selects the part shown.</p></div>
+<div class="mcq"><p class="mcq-q">A cell accepts whole numbers from 1 to 100. Which value is extreme test data?</p><div class="mcq-options"><button data-why="50 is inside the range and not on a limit: it is normal data.">50</button><button data-why="101 is outside the range, so it is abnormal data.">101</button><button data-correct>100</button><button data-why="0 is outside the range, so it is abnormal data.">0</button></div><p class="mcq-why">Extreme data is on the limit of the range and should be accepted.</p></div>
+<div class="mcq"><p class="mcq-q">Why is the expected result written in the test plan before the test is run?</p><div class="mcq-options"><button data-why="The actual result is recorded during testing; that is a different column.">So the screenshot can be pasted next to it</button><button data-correct>So the actual result can be compared with an independently worked out answer</button><button data-why="The spreadsheet does not read the test plan.">So the spreadsheet can check its own answer</button><button data-why="Test data type is a separate column.">To show whether the data is normal or abnormal</button></div><p class="mcq-why">If the expected answer comes from the spreadsheet itself, a wrong formula would always "pass".</p></div>
+<div class="mcq"><p class="mcq-q">A conditional formatting rule colours marks below 40 red. Which test is most likely to find a fault no one expected?</p><div class="mcq-options"><button data-why="This tests the normal case only; it is unlikely to find a hidden fault.">Entering 20</button><button data-why="This tests the normal case for no format.">Entering 80</button><button data-why="Repeating a test checks nothing new.">Entering 20 a second time</button><button data-correct>Leaving the cell blank</button></div><p class="mcq-why">A blank cell is often treated as 0, so it is wrongly coloured red. Boundary values such as 39 and 40 should also be tested.</p></div>
+<div class="mcq"><p class="mcq-q">Which entry is abnormal data for a rule "whole number from 0 to 60"?</p><div class="mcq-options"><button data-why="60 is on the limit and is accepted: extreme data.">60</button><button data-correct>12.5</button><button data-why="0 is on the limit and is accepted: extreme data.">0</button><button data-why="33 is inside the range: normal data.">33</button></div><p class="mcq-why">12.5 is inside the range of values but is not a whole number, so the rule should reject it.</p></div>
 
-<!-- coverage: "colour names, hexadecimal notation, RGB values" -> Specifying colours (h3) -->
-<!-- coverage: "opacity, gradients, HSL values" -> Manipulating colour (h3) -->
-<!-- coverage: "absolute lengths, relative lengths" -> Length values (h3) -->
-<!-- coverage: "text layout, fonts" -> Styling text layout and fonts (h3) -->
-<!-- coverage: "links, lists, tables, forms, images" -> Styling links, lists, tables, forms and images (h3) -->
-<!-- coverage: "box model backgrounds (background images, gradients, CSS sprites) and borders" -> Backgrounds and borders with the box model (h3) -->
+<!-- coverage: "Testing a spreadsheet structure" -> Why a spreadsheet must be tested (h3) -->
+<!-- coverage: "creating and applying a test plan to test spreadsheet elements" -> Creating a test plan (h3), Applying the test plan (h4), ms callout -->
+<!-- coverage: "functions" -> Testing functions (h3), pay formula worked example -->
+<!-- coverage: "validation rules" -> Testing validation rules (h3), date test plan table, ms callout -->
+<!-- coverage: "conditional formatting" -> Testing conditional formatting (h3), test table, blank-cell warning, combinations -->
+<!-- coverage: "Testing data" -> Choosing test data (h3) -->
+<!-- coverage: "the need to choose appropriate test data" -> The need for appropriate test data (h4) -->
+<!-- coverage: "select appropriate test data to use in the test plan" -> Normal, extreme and abnormal data (h4), worked example for a date rule -->
+<!-- coverage: "normal data" -> Normal, extreme and abnormal data (h4) table, number line diagram -->
+<!-- coverage: "extreme data" -> Normal, extreme and abnormal data (h4) table, number line diagram, warn callout -->
+<!-- coverage: "abnormal data" -> Normal, extreme and abnormal data (h4) table, number line diagram, warn callout -->
+<!-- coverage: (digest) entering sets of test data and saving results; design problems -> Testing functions (h3) last paragraph; Finding problems in a spreadsheet's design (h3) -->

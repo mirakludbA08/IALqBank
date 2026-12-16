@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data processing and information · Cambridge International AS & A Level IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/01-data-processing-and-information">
+<meta name="description" content="Revise Cambridge IT (9626) Topic 1: data and information, direct and indirect data, quality, encryption, validation, verification and data processing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Data processing and information · Cambridge International AS & A Level IT notes">
+<meta property="og:description" content="Revise Cambridge IT (9626) Topic 1: data and information, direct and indirect data, quality, encryption, validation, verification and data processing.">
+<meta property="og:url" content="https://ialprep.com/notes/it/01-data-processing-and-information">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-it.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Data processing and information</h1>
+<p class="IntroductionText">This topic is about how raw data is collected, checked, protected and turned into useful information. You start with the difference between data and information and where data comes from, then look at what makes information good quality. Next you learn how encryption keeps data secret and how validation and verification keep it accurate. Finally you compare batch, online and real-time processing. It is examined in Paper 1 (Theory), often in "describe", "explain" and 8-mark "discuss" or "evaluate" questions set in a scenario.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-1-1"><span class="spec-badge"><small>Spec</small>1.1</span>Data and information</h2>
+
+<div class="callout spec"><p>You must be able to: explain the difference between data and information, and show how data becomes information when it is given context and meaning; describe direct and indirect data and say when each is suitable; describe sources of direct data (questionnaires, interviews, data logging, observation) and of indirect data (weather data, census data, the electoral register, personal information collected by businesses and passed to third parties, and research from textbooks, journals and websites); and give the advantages and disadvantages of direct and indirect data.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Data</strong> is raw facts and figures with no meaning or context. <strong>Information</strong> is data that has been processed and given context and meaning.</li>
+<li>The same data can become different information in different contexts.</li>
+<li><strong>Direct data</strong> is collected first hand, by you, for the purpose you will use it for.</li>
+<li><strong>Indirect data</strong> was collected by someone else for a different purpose, and is then reused (second-hand or third-party data).</li>
+<li>Direct data is relevant, up to date and of known reliability, but slow and costly to collect, often with a small sample. Indirect data is quick, cheap and gives a large sample, but may be out of date, irrelevant or biased.</li>
+</ul>
+
+<h3 class="sub-title">Data and information</h3>
+<p class="explanation"><strong>Data</strong> is raw facts and figures: numbers, characters, symbols, sounds or images that have not been processed. On its own, data has no meaning, because you do not know what it refers to. It is unorganised and has no context.</p>
+<p class="explanation"><strong>Information</strong> is data that has been processed, organised or structured and given <strong>context</strong> and <strong>meaning</strong>. Context means knowing what the data is about and where it came from. Once you have context, you can interpret the data and use it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Data</th><th>Information</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>Raw, unprocessed facts and figures</td><td>Processed data with context and meaning</td></tr>
+<tr><td>Meaning</td><td>None on its own; cannot be interpreted</td><td>Can be understood and used to make decisions</td></tr>
+<tr><td>Example</td><td><code>5, 10, 15, 20</code></td><td>"The first four numbers of the five times table"</td></tr>
+<tr><td>Example</td><td><code>1989</code></td><td>"Paolo was born in 1989"</td></tr>
+</tbody></table></div>
+
+<div class="derive" data-title="Turning a record into information">
+<div class="step"><p>You are given this data: <code>Chandra, Amruta, YR12538, 59, 75, 68, 04/07/2008</code>. Explain how it becomes information.</p></div>
+<div class="step"><p>As it stands, it is data. It is a list of words and numbers with no context, so we cannot say what <code>59</code> or <code>YR12538</code> means.</p></div>
+<div class="step"><p>Give it a context: it is a student's record from a school database, with field names Family name, First name, Student ID, Maths mark, English mark, Science mark, Date of birth.</p></div>
+<div class="step"><p>Now each item has meaning. Chandra is the family name, Amruta is the first name, YR12538 is her student ID, 59, 75 and 68 are her test marks out of 100, and she was born on 4 July 2008.</p><p class="why">Information = data + context + meaning. Use each data item once and say what it now represents.</p></div>
+</div>
+
+<div class="callout ms"><p>For "explain the difference between data and information" the marks are: data is raw facts with no meaning or context (1); information is processed data given context and meaning (1); one example that shows the same data before and after context is added (1 or 2). A list of symbols such as <code>&gt;, &lt;, =</code> is data until a context is given, for example "search criteria in a database query", which tells you that <code>&gt;</code> means "greater than".</p></div>
+<div class="callout warn"><p>Do not write "information is data that is useful". Mark schemes want the words <strong>context</strong> and <strong>meaning</strong>. Also, give an example where the data really has no meaning: <code>25</code> is data; "the temperature in the classroom is 25 &deg;C" is information.</p></div>
+<div class="callout tip"><p>Extra (from older questions): <strong>knowledge</strong> is information plus human understanding or experience, so you can apply it. Data: <code>5</code>. Information: 5 is a prime number. Knowledge: knowing that a prime has exactly two factors and spotting other primes.</p></div>
+
+<h3 class="sub-title">Direct and indirect data</h3>
+<p class="explanation"><strong>Direct data</strong> (primary data, from an original source) is collected first hand, for a specific purpose, by the person or organisation that will use it. For example, a council counts cars on a road because it wants to plan a new crossing.</p>
+<p class="explanation"><strong>Indirect data</strong> (secondary or third-party data) was collected by someone else, for a different purpose, and is then used for a new purpose. For example, a company uses census data, collected by the government for planning services, to decide where to open a shop.</p>
+<p class="explanation"><strong>Uses and suitability.</strong> Which one is suitable depends on the purpose.</p>
+<ul>
+<li>Direct data suits a small, specific study where up-to-date, exactly relevant data is needed and the people or place can be reached, such as a student surveying families in five streets, or a nurse recording one patient's readings.</li>
+<li>Indirect data suits a large study, or one about people or places you cannot reach, where time and money are limited and the data already exists, such as a shop studying spending across a whole country.</li>
+</ul>
+
+<h3 class="sub-title">Sources of direct data</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>How it works</th><th>Points to note</th></tr></thead>
+<tbody>
+<tr><td>Questionnaires</td><td>A set of written questions given to many people, on paper or online. Questions may be closed (tick a box) or open (write an answer).</td><td>Reach many people cheaply and answers are easy to analyse if closed. But people may not return them, may answer untruthfully, may misread badly phrased questions, and closed options limit answers.</td></tr>
+<tr><td>Interviews</td><td>A person asks questions face to face, by telephone or by video call and records the answers.</td><td>The interviewer can explain questions, ask follow-up questions and see body language (face to face). But they are slow (one person at a time), costly, and the interviewer can bias answers. Phone interviews save travel but lose social cues and depend on signal quality.</td></tr>
+<tr><td>Data logging</td><td>Sensors connected to a data logger or computer take readings automatically at set intervals, for example temperature, noise level, pollution or traffic flow.</td><td>Accurate, works day and night, in places people cannot go, with no human error in reading. But the equipment is expensive and sensors must be set up and calibrated correctly.</td></tr>
+<tr><td>Observation</td><td>The researcher watches and records what happens, for example counting cars passing a junction or watching how shoppers move.</td><td>Records what people actually do, not what they say. But it is slow, and people may change their behaviour if they know they are being watched.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe two ways to collect direct data" there are 2 marks per method: name it (questionnaire, interview, data logging, observation) and say how it would collect data in the scenario, for example "sensors placed by the road record the noise level every minute".</p></div>
+
+<h3 class="sub-title">Sources of indirect data</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>Original purpose</th><th>How it is reused</th></tr></thead>
+<tbody>
+<tr><td>Weather data</td><td>Collected by weather services to make forecasts.</td><td>A farmer plans planting; a shop predicts sales of umbrellas or ice cream; a researcher studies climate.</td></tr>
+<tr><td>Census data</td><td>A government survey of every household (usually every ten years) to plan services such as schools and hospitals.</td><td>A business decides where to open a shop from population, age or income data. It may be several years out of date.</td></tr>
+<tr><td>Electoral register</td><td>The list of people registered to vote, with names and addresses, kept to run elections.</td><td>Used to find addresses for mailing lists or credit checks. It covers only adults who registered to vote, and goes out of date as people move, die or turn 18.</td></tr>
+<tr><td>Businesses collecting personal information, used by third parties</td><td>A business collects customer details (names, addresses, what they buy) to run its own sales and loyalty schemes.</td><td>The data is sold or passed to another company (a third party), for example to build a mailing list for advertising.</td></tr>
+<tr><td>Research from textbooks, journals and websites</td><td>Written by others for their own study or to inform readers.</td><td>A student or company uses published findings instead of doing the research again. Printed books are checked but not updated; websites are updated often but may be inaccurate.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>A common question asks why the electoral register is unsuitable for a study of family size. The answer is that it was collected for a different purpose: it lists only adults who are registered to vote (no children), it may be out of date, and people at one address may not be one family.</p></div>
+<div class="callout tip"><p>Extra (from older questions): <strong>static</strong> sources, such as a printed textbook or newspaper, do not change once published and go out of date. <strong>Dynamic</strong> sources, such as a website, can be updated quickly but may not be checked before publication.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of direct and indirect data</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Direct data</th><th>Indirect data</th></tr></thead>
+<tbody>
+<tr><td>Advantages</td><td>
+<ul>
+<li>Exactly the data needed: relevant, with no unwanted data.</li>
+<li>Source is known, so its reliability can be judged.</li>
+<li>Up to date, collected when needed.</li>
+<li>The collector controls the sample size and the collection method.</li>
+<li>Follow-up questions can be asked (interviews).</li>
+<li>The data can be sold to others afterwards.</li>
+</ul></td>
+<td>
+<ul>
+<li>Quicker: it already exists and is available at once.</li>
+<li>Cheaper than collecting it yourself (no staff, travel or equipment).</li>
+<li>Larger sample or data set.</li>
+<li>Gives access to people or places you could not reach.</li>
+<li>Often already collated, sorted and processed.</li>
+</ul></td></tr>
+<tr><td>Disadvantages</td><td>
+<ul>
+<li>Takes time to plan, collect and collate.</li>
+<li>Costly: staff, travel, printing, data loggers.</li>
+<li>Sample may be small and unrepresentative.</li>
+<li>Need access to the people or place.</li>
+<li>Risk of human error and bias in collection.</li>
+<li>No peer review or pre-analysis.</li>
+</ul></td>
+<td>
+<ul>
+<li>May be out of date.</li>
+<li>Collected for a different purpose, so may not be relevant or specific enough.</li>
+<li>May contain extra data that must be removed.</li>
+<li>Reliability and bias of the source are unknown.</li>
+<li>Sample may not match the people you are studying.</li>
+<li>May have to be bought; different sources may code data differently.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<div class="callout ms"><p>8-mark "discuss" questions: start with a simple statement of what direct (or indirect) data is (1), then give advantages and disadvantages, each expanded and linked to the scenario, with at least two on each side. A plain bullet list is capped at 6 marks, so write sentences: "Indirect data from the banks gives a much larger sample (1) because it covers all customers in the area, not just those in the shop (1)."</p></div>
+
+<div class="callout example"><p>A supermarket owner wants to know how local people spend money. Direct: a questionnaire at the till, giving exactly the questions wanted but only from people who already shop there. Indirect: spending data bought from local banks, giving a huge sample quickly, but it costs money, was collected for a different purpose, and each bank may code spending differently.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which statement about data is most accurate?</p><div class="mcq-options"><button data-why="Raw data is not yet processed, so it has no meaning on its own.">Data is always processed before it is stored</button><button data-correct>Data cannot be interpreted until it is given a context</button><button data-why="Data can be numbers, characters, symbols, images or sounds.">Data is only ever numbers</button><button data-why="That describes information, not data.">Data is facts that have been given meaning</button></div><p class="mcq-why">Data has no meaning until context is added; then it becomes information.</p></div>
+<div class="mcq"><p class="mcq-q">Which of these uses an indirect data source?</p><div class="mcq-options"><button data-why="The residents are asked directly, for this purpose. That is direct data.">Interviewing residents about traffic on their street</button><button data-why="Sensors set up for this study collect direct data.">Placing noise sensors beside a road for a study</button><button data-correct>Asking businesses for their customers' details to produce a mailing list</button><button data-why="Counting cars yourself is observation, a direct source.">Counting cars passing a school gate</button></div><p class="mcq-why">The businesses collected the details for their own sales, so reusing them for a mailing list is indirect.</p></div>
+<div class="mcq"><p class="mcq-q">A student wants the average family size in five streets. Why is the electoral register unsuitable?</p><div class="mcq-options"><button data-why="It is cheap and quick to access; that is an advantage, not the problem.">It is too expensive to obtain</button><button data-why="It lists adults, but not children, so it does not show complete families.">It lists every member of each household</button><button data-why="It is collected by the government, but that does not make it unsuitable.">It was collected by the government</button><button data-correct>It lists only registered adult voters, so children are missing</button></div><p class="mcq-why">It was collected for a different purpose (elections), so it does not hold the data the study needs.</p></div>
+<div class="mcq"><p class="mcq-q">Which is an advantage of direct data over indirect data?</p><div class="mcq-options"><button data-correct>The source is known, so its reliability can be judged</button><button data-why="Direct data usually costs more, because you must collect it yourself.">It is cheaper to obtain</button><button data-why="Direct samples are usually smaller, because collection takes time.">It gives a larger sample</button><button data-why="Indirect data is quicker, as it already exists.">It is available immediately</button></div><p class="mcq-why">You collected it yourself, so you know how it was collected and that it is relevant and up to date.</p></div>
+
+<h2 class="section-title" id="sp-1-2"><span class="spec-badge"><small>Spec</small>1.2</span>Quality of information</h2>
+
+<div class="callout spec"><p>You must be able to describe the factors that affect the quality of information, such as its accuracy, relevance, age, level of detail and completeness, and explain how each one affects the decisions made with it.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Good quality information</strong> is fit for its purpose: it lets the user make good decisions.</li>
+<li>Five factors: <strong>accuracy</strong>, <strong>relevance</strong>, <strong>age</strong>, <strong>level of detail</strong> and <strong>completeness</strong>.</li>
+<li>Poor quality information leads to poor decisions, wasted time and wasted money.</li>
+<li>Information is only as accurate as the data and the collection method behind it.</li>
+</ul>
+
+<h3 class="sub-title">Why quality matters</h3>
+<p class="explanation">Organisations use information to plan and decide. If the information is wrong, out of date, off the point, too much, too little or missing parts, the decision based on it is likely to be wrong. Each factor below lowers or raises quality. In the exam, name the factor, say what it means, and say how it affects decisions in the scenario.</p>
+
+<h3 class="sub-title">The five factors</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Factor</th><th>What it means</th><th>Effect of poor quality</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Accuracy</td><td>Information is <strong>accurate</strong> when it is free from errors: correct and true.</td><td>Wrong figures give wrong conclusions and bad decisions.</td><td>A price list with a mistyped price: the shop loses money on every sale.</td></tr>
+<tr><td>Relevance</td><td>Information is <strong>relevant</strong> when it meets the user's needs and purpose.</td><td>Irrelevant information wastes time, distracts the user and hides what matters.</td><td>A manager planning staff rotas is given sales figures by colour of product.</td></tr>
+<tr><td>Age</td><td>How up to date the information is. Newer information is usually better quality.</td><td>Out-of-date information no longer describes the real situation, so plans based on it fail.</td><td>A bus timetable published six months ago after routes have changed.</td></tr>
+<tr><td>Level of detail</td><td>The right amount of detail for the purpose: not too much and not too little.</td><td>Too much detail hides the key facts and takes longer to read. Too little leaves out what is needed.</td><td>A director wants total monthly sales, not every till receipt; a stock clerk needs each item, not the total.</td></tr>
+<tr><td>Completeness</td><td>All the information needed is present.</td><td>Missing parts mean the user cannot make a full or correct decision.</td><td>A delivery address with no postcode; a survey where half the forms were never returned.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>For a "describe" question, one word is not enough. "Accuracy" earns nothing on its own in a 6-mark describe question; "information must be free from errors, because inaccurate data entry gives inaccurate results and poor decisions" earns marks. For an "identify" or "state" question, the factor name alone is enough.</p></div>
+<div class="callout ms"><p>For "describe how the age of information affects its quality" the marks are: newer information is higher quality (1); up-to-date information leads to better decisions, or out-of-date information leads to poor decisions, or an example (1). For relevance: relevant information meets the purpose (up to 2); irrelevant information causes poor decisions, wasted time or distraction (up to 2).</p></div>
+
+<h3 class="sub-title">How collecting data affects accuracy</h3>
+<p class="explanation">The accuracy of information depends on how the data was collected. Mark schemes credit these causes of inaccurate information:</p>
+<ul>
+<li>Questions that are unclear or badly phrased, so people misunderstand them.</li>
+<li>Questions that are open-ended (hard to analyse) or offer too few choices (forcing a wrong answer).</li>
+<li>A sample that does not represent the whole group.</li>
+<li>Errors when collecting the data or typing it into the computer.</li>
+<li>Sensors that are not set up or calibrated correctly.</li>
+<li>People changing their behaviour because they know they are being observed.</li>
+</ul>
+<div class="callout tip"><p>Link this to 1.1 and 1.4: good collection methods (1.1) and validation and verification (1.4) are how an organisation improves the accuracy and so the quality of its information.</p></div>
+
+<div class="derive" data-title="Applying the factors to a scenario">
+<div class="step"><p>A teacher collects information on how students recycle, using a paper questionnaire she wrote three years ago. Describe two factors that could affect its quality.</p></div>
+<div class="step"><p>Age: the questionnaire is three years old, so its options may not match how recycling works now (new bins, new rules). The results may describe an old situation and lead to the wrong plan.</p></div>
+<div class="step"><p>Completeness: some students may not return the form or may skip questions, so the information is missing parts and does not show what all students do.</p><p class="why">Each answer names the factor, says what it means here, and gives the effect. Accuracy, relevance or level of detail would also be credited if tied to the scenario.</p></div>
+</div>
+
+<div class="mcq"><p class="mcq-q">A report gives a manager every single transaction for the year when she only needs the monthly totals. Which factor makes it poor quality?</p><div class="mcq-options"><button data-why="Nothing suggests the figures are wrong.">Accuracy</button><button data-why="Nothing is missing; there is in fact too much.">Completeness</button><button data-correct>Level of detail</button><button data-why="The data is from this year, so age is not the problem.">Age</button></div><p class="mcq-why">Too much detail hides the totals she needs and takes longer to use.</p></div>
+<div class="mcq"><p class="mcq-q">What is meant by accurate information?</p><div class="mcq-options"><button data-why="That describes age.">It was produced recently</button><button data-correct>It is free from errors and correct</button><button data-why="That describes relevance.">It meets the purpose of the user</button><button data-why="That describes completeness.">Nothing needed is missing</button></div><p class="mcq-why">Accuracy means the information is true and has no mistakes.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about quality of information is true?</p><div class="mcq-options"><button data-why="Too much detail can hide what is needed, which lowers quality.">More detail always means better quality</button><button data-why="Old information may no longer be true, which lowers quality.">The age of information does not matter if it was once accurate</button><button data-correct>Irrelevant information lowers the quality of information</button><button data-why="Accuracy is one of the main factors of quality.">Accuracy does not affect quality</button></div><p class="mcq-why">Irrelevant information does not help the decision and distracts the user.</p></div>
+<div class="mcq"><p class="mcq-q">A survey's questions offer only "Yes" or "No" when many people would answer "Sometimes". What is most likely to suffer?</p><div class="mcq-options"><button data-correct>Accuracy, because the choices force answers that are not true</button><button data-why="The survey can be new and still have this problem.">Age, because the survey is old</button><button data-why="The answers are on topic; the problem is that they are forced.">Relevance, because the topic is wrong</button><button data-why="There are answers to every question, so nothing is missing.">Completeness, because answers are missing</button></div><p class="mcq-why">Too few choices is a collection method that gives inaccurate information.</p></div>
+
+<h2 class="section-title" id="sp-1-3"><span class="spec-badge"><small>Spec</small>1.3</span>Encryption</h2>
+
+<div class="callout spec"><p>You must be able to: explain why encryption is needed; describe symmetric encryption (one private key) and asymmetric encryption (a public and a private key); explain the purpose of the protocols TLS/SSL and IPsec and how they are used when a client communicates with a server; describe uses of encryption to protect data and to encrypt whole systems such as hard disks; and give the advantages and disadvantages of the different methods and protocols.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Encryption</strong> scrambles data (plaintext) into a form that cannot be understood (ciphertext). Only someone with the right key can decrypt it.</li>
+<li>Encryption does not stop data being intercepted. It stops intercepted data being understood, so it is useless to a hacker.</li>
+<li><strong>Symmetric</strong>: one secret key encrypts and decrypts. Fast, but the key must be shared and could be intercepted.</li>
+<li><strong>Asymmetric</strong> (public key): the public key encrypts, the private key decrypts. No secret key is sent, so it is more secure, but slower.</li>
+<li><strong>TLS/SSL</strong> secures data between a browser and a web server (HTTPS). <strong>IPsec</strong> secures every IP packet between two devices or networks (used in VPNs).</li>
+</ul>
+
+<h3 class="sub-title">The need for encryption</h3>
+<p class="explanation"><strong>Encryption</strong> is converting data into a scrambled form, using an algorithm and a <strong>key</strong>, so that it cannot be understood without the key. The original data is <strong>plaintext</strong>; the scrambled data is <strong>ciphertext</strong>. <strong>Decryption</strong> turns ciphertext back into plaintext using the key.</p>
+<p class="explanation">Data sent across a network, especially the internet, can be intercepted. Data stored on a laptop, pen drive or server can be stolen. Encryption is needed because:</p>
+<ul>
+<li>intercepted or stolen data is unreadable, so it is useless to a hacker or thief;</li>
+<li>only people who hold the key can read it, so confidential data stays private;</li>
+<li>it protects personal and financial data, such as card numbers and passwords, in online banking and shopping;</li>
+<li>it helps prevent identity theft and fraud;</li>
+<li>it makes hacking not worth the effort, as decrypting without the key is very hard;</li>
+<li>it helps an organisation comply with data protection laws.</li>
+</ul>
+<div class="callout example"><p>If unencrypted data is intercepted, it could be misused for identity theft (opening accounts in the victim's name), fraud (using card details), blackmail, selling company or national secrets, or answering a bank's security questions to get into an account.</p></div>
+
+<h3 class="sub-title">Symmetric encryption</h3>
+<p class="explanation"><strong>Symmetric encryption</strong> (secret key encryption) uses a single key, the <strong>private key</strong>, for both encryption and decryption. The sender and the receiver both hold the same key and must keep it secret.</p>
+<ol>
+<li>The sender and receiver agree a secret key. The key must be sent to the receiver securely beforehand.</li>
+<li>The sender encrypts the plaintext with the key and sends the ciphertext.</li>
+<li>The receiver decrypts the ciphertext with the same key.</li>
+</ol>
+<div class="callout warn"><p>The weakness is <strong>key distribution</strong>. The key must reach the receiver, and if it is intercepted on the way, or stolen from either person, every message can be read. The key can never be published.</p></div>
+
+<h3 class="sub-title">Asymmetric encryption</h3>
+<p class="explanation"><strong>Asymmetric encryption</strong> (public key encryption) uses a pair of mathematically related keys.</p>
+<ul>
+<li>The <strong>public key</strong> is published so anyone can have it. It is used to <strong>encrypt</strong> data for the key owner.</li>
+<li>The <strong>private key</strong> is kept secret by its owner. It is the only key that can <strong>decrypt</strong> data encrypted with the matching public key.</li>
+<li>The public key cannot decrypt the data, and the private key cannot be worked out from the public key.</li>
+</ul>
+<p class="explanation">So anyone can encrypt a message for Bob, but only Bob can read it. No secret key ever has to be sent.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 230" role="img" aria-label="Asymmetric encryption: Alice encrypts with Bob's public key, Bob decrypts with his private key">
+<defs><marker id="arr-1-3-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="80" width="130" height="60"/>
+<text class="dg-text dg-bold" x="85" y="106" text-anchor="middle">Plaintext</text>
+<text class="dg-small" x="85" y="126" text-anchor="middle">Alice's message</text>
+<rect class="dg-fill" x="200" y="80" width="130" height="60"/>
+<text class="dg-text" x="265" y="106" text-anchor="middle">Encrypt</text>
+<text class="dg-small" x="265" y="126" text-anchor="middle">Bob's PUBLIC key</text>
+<rect class="dg-box" x="380" y="80" width="130" height="60"/>
+<text class="dg-text dg-bold" x="445" y="106" text-anchor="middle">Ciphertext</text>
+<text class="dg-small" x="445" y="126" text-anchor="middle">sent over internet</text>
+<rect class="dg-fill" x="560" y="80" width="140" height="60"/>
+<text class="dg-text" x="630" y="106" text-anchor="middle">Decrypt</text>
+<text class="dg-small" x="630" y="126" text-anchor="middle">Bob's PRIVATE key</text>
+<line class="dg-line" x1="150" y1="110" x2="198" y2="110" marker-end="url(#arr-1-3-a)"/>
+<line class="dg-line" x1="330" y1="110" x2="378" y2="110" marker-end="url(#arr-1-3-a)"/>
+<line class="dg-line" x1="510" y1="110" x2="558" y2="110" marker-end="url(#arr-1-3-a)"/>
+<text class="dg-small" x="265" y="60" text-anchor="middle">anyone can have this key</text>
+<text class="dg-small" x="630" y="60" text-anchor="middle">only Bob has this key</text>
+<line class="dg-dash" x1="445" y1="140" x2="445" y2="185"/>
+<text class="dg-small" x="445" y="205" text-anchor="middle">a hacker who intercepts this cannot read it</text>
+</svg>
+<figcaption>Asymmetric encryption. With symmetric encryption both boxes would use the same secret key.</figcaption></figure>
+<div class="callout ms"><p>For "describe the use of public and private keys" the marks are: the public key is used to encrypt (1); the public key is published or given to anyone (1); the private key is used to decrypt (1); the private key is kept secret by the receiver (1); only the private key holder can decrypt the message (1); the private key cannot be deduced from the public key (1).</p></div>
+
+<h3 class="sub-title">Comparing the two methods</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Symmetric</th><th>Asymmetric</th></tr></thead>
+<tbody>
+<tr><td>Keys</td><td>One private key, shared by sender and receiver</td><td>A key pair: public key encrypts, private key decrypts</td></tr>
+<tr><td>Advantages</td><td>Faster to encrypt and decrypt; needs much less processing power; good for large amounts of data such as a whole disk</td><td>More secure: no secret key has to be sent, so it cannot be intercepted; public key can be given to anyone and reused; supports digital certificates to prove identity</td></tr>
+<tr><td>Disadvantages</td><td>The key must be sent to the receiver and may be intercepted; if one copy of the key is stolen all data can be read; the key cannot be published; a different key is needed for each pair of people</td><td>Slower; needs much more processing power; uses longer keys; needs digital certificates to prove that a public key really belongs to its owner</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Asymmetric is more secure because the secret key never travels. Symmetric is chosen when speed matters. That is why TLS uses both: asymmetric to share a key safely, then symmetric for the data.</p></div>
+
+<h3 class="sub-title">Encryption protocols: TLS/SSL</h3>
+<p class="explanation">A <strong>protocol</strong> is a set of rules for communication. <strong>SSL</strong> (Secure Sockets Layer) and its successor <strong>TLS</strong> (Transport Layer Security) are protocols that provide secure communication between a client application and a server over a network. TLS replaced SSL, but the names are often used together.</p>
+<p class="explanation"><strong>Purpose of TLS/SSL:</strong></p>
+<ul>
+<li><strong>Encryption</strong>: data in transit is encrypted, so eavesdroppers cannot read it.</li>
+<li><strong>Authentication</strong>: a digital certificate proves the server is who it claims to be.</li>
+<li><strong>Integrity</strong>: data cannot be changed in transit without this being detected.</li>
+</ul>
+<p class="explanation">It is used by web browsers (HTTPS, shown by a padlock), email, instant messaging and VoIP, and to make online card payments secure. <strong>HTTPS</strong> is HTTP running over TLS/SSL.</p>
+<p class="explanation"><strong>Use in client-server communication: the TLS/SSL handshake.</strong> Before any data is sent, the browser (client) and web server set up a secure session.</p>
+<ol>
+<li>The browser asks the server to identify itself.</li>
+<li>The server sends a copy of its <strong>digital certificate</strong>, which contains its public key.</li>
+<li>The browser checks the certificate with a trusted <strong>certificate authority</strong> (CA): is it valid, in date and for this website?</li>
+<li>If the certificate is trusted, the browser creates a <strong>session key</strong>, encrypts it with the server's public key (asymmetric) and sends it.</li>
+<li>The server decrypts the session key with its private key and sends back a digitally signed acknowledgement to start the encrypted session.</li>
+<li>All data in the session is now encrypted both ways with the session key (symmetric). A new session key is made for each session.</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 720 330" role="img" aria-label="TLS handshake between a browser and a web server">
+<defs><marker id="arr-1-3-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="40" y="15" width="160" height="40"/>
+<text class="dg-text dg-bold" x="120" y="40" text-anchor="middle">Browser (client)</text>
+<rect class="dg-box" x="520" y="15" width="160" height="40"/>
+<text class="dg-text dg-bold" x="600" y="40" text-anchor="middle">Web server</text>
+<line class="dg-dash" x1="120" y1="55" x2="120" y2="320"/>
+<line class="dg-dash" x1="600" y1="55" x2="600" y2="320"/>
+<line class="dg-line" x1="120" y1="85" x2="598" y2="85" marker-end="url(#arr-1-3-b)"/>
+<text class="dg-small" x="360" y="78" text-anchor="middle">1. Please identify yourself</text>
+<line class="dg-line" x1="600" y1="130" x2="122" y2="130" marker-end="url(#arr-1-3-b)"/>
+<text class="dg-small" x="360" y="123" text-anchor="middle">2. Digital certificate (with public key)</text>
+<text class="dg-small" x="130" y="160" text-anchor="start">3. Check certificate with CA</text>
+<line class="dg-line" x1="120" y1="200" x2="598" y2="200" marker-end="url(#arr-1-3-b)"/>
+<text class="dg-small" x="360" y="193" text-anchor="middle">4. Session key, encrypted with server's public key</text>
+<line class="dg-line" x1="600" y1="245" x2="122" y2="245" marker-end="url(#arr-1-3-b)"/>
+<text class="dg-small" x="360" y="238" text-anchor="middle">5. Signed acknowledgement</text>
+<line class="dg-line" x1="120" y1="290" x2="598" y2="290" marker-end="url(#arr-1-3-b)"/>
+<line class="dg-line" x1="600" y1="300" x2="122" y2="300" marker-end="url(#arr-1-3-b)"/>
+<text class="dg-small" x="360" y="283" text-anchor="middle">6. Data encrypted with the session key (both ways)</text>
+</svg>
+<figcaption>The TLS/SSL handshake: asymmetric encryption is used to share a session key, then symmetric encryption protects the data.</figcaption></figure>
+<div class="callout ms"><p>For "describe how SSL/TLS keeps data secure" the marks follow the handshake: browser requests identification; server sends its certificate; browser checks it against a certificate authority; if trusted, browser sends a message (session key) to the server; server replies with a digitally signed acknowledgement; encrypted session begins. Expanding SSL and TLS in full also earns a mark.</p></div>
+
+<h3 class="sub-title">Encryption protocols: IPsec</h3>
+<p class="explanation"><strong>IPsec</strong> (Internet Protocol Security) is a set of protocols that secures data at the level of the Internet Protocol (the network layer). It encrypts and authenticates every <strong>IP packet</strong> sent between two devices or two networks, whatever application sent it.</p>
+<p class="explanation"><strong>Purpose of IPsec:</strong> to authenticate the two ends of the connection, encrypt the packets so they cannot be read, and check that packets have not been changed in transit.</p>
+<p class="explanation"><strong>Use in client-server communication:</strong> IPsec is mainly used to build a <strong>virtual private network (VPN)</strong>. A remote worker's computer (client) connects to the company network (server) across the public internet.</p>
+<ol>
+<li>The client and the VPN server authenticate each other and agree the encryption keys to use.</li>
+<li>A secure "tunnel" is set up between them.</li>
+<li>Every packet the client sends is encrypted (in tunnel mode the whole original packet is encrypted and wrapped in a new packet).</li>
+<li>The server checks each packet is genuine and unchanged, decrypts it and passes it on to the company network. Replies are protected the same way.</li>
+</ol>
+<p class="explanation">IPsec has two modes: <strong>transport mode</strong> encrypts only the data inside each packet (used between two computers), and <strong>tunnel mode</strong> encrypts the whole packet (used between networks, as in a VPN).</p>
+
+<h3 class="sub-title">Comparing TLS/SSL and IPsec</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>TLS/SSL</th><th>IPsec</th></tr></thead>
+<tbody>
+<tr><td>What it protects</td><td>One application's connection, such as a browser to a web server</td><td>All IP traffic between two devices or networks</td></tr>
+<tr><td>Typical use</td><td>HTTPS websites, online payments, email</td><td>VPNs for remote workers and linking office networks</td></tr>
+<tr><td>Advantages</td><td>Built into browsers and servers, so the user needs no extra software; easy to use; certificates let users check the website is genuine; padlock builds customer trust</td><td>Protects every application at once, without changing them; the user does not have to do anything per application; strong authentication of both ends</td></tr>
+<tr><td>Disadvantages</td><td>Protects only the applications that use it; certificates cost money and must be renewed; the handshake adds delay; extra processing load on the server; encrypted pages are harder to cache</td><td>Complex to set up and manage; usually needs client software or configuration on each device; may be blocked by some firewalls; extra processing slows traffic</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Uses of encryption</h3>
+<p class="explanation"><strong>Protection of data.</strong> Encryption protects data while it is moving and while it is stored.</p>
+<ul>
+<li>Data in transit: HTTPS web pages, online banking and shopping (card details), encrypted email, messaging apps, VPNs, files sent over public networks.</li>
+<li>Data at rest: files in cloud storage, data on pen drives and laptops, stored passwords.</li>
+</ul>
+<p class="explanation"><strong>Systems encryption</strong> encrypts a whole storage system, not just chosen files. In <strong>hard disk encryption</strong> (full disk encryption):</p>
+<ol>
+<li>The whole disk is encrypted, including the operating system files.</li>
+<li>Files are encrypted automatically as they are written to the disk.</li>
+<li>A key or password is needed when the computer starts, to unlock the disk.</li>
+<li>Files are decrypted automatically when an authorised user reads them, so the user notices little difference.</li>
+<li>If the disk or laptop is stolen, or the disk is moved to another computer, the data stays encrypted and unreadable.</li>
+</ol>
+<p class="explanation">The same idea applies to encrypted pen drives: the data stays encrypted wherever the drive is taken, so it is protected if the drive is lost.</p>
+<div class="callout warn"><p>With disk encryption, if the password or key is lost, or the operating system fails, the data may be lost for good. Encryption also does not stop a disk being stolen or deleted; it only stops it being read.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of encryption</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Intercepted or stolen data cannot be understood by third parties.</li>
+<li>Keeps confidential and personal data private; helps prevent identity theft.</li>
+<li>Makes man-in-the-middle attacks ineffective.</li>
+<li>Safe to send data over unsecured networks such as the internet.</li>
+<li>Helps meet data protection laws.</li>
+<li>Deters hackers and gives customers confidence (padlock).</li>
+<li>Works on any device; data stays protected wherever it is moved.</li>
+</ul></td>
+<td>
+<ul>
+<li>Uses extra processing power on servers and devices.</li>
+<li>Slows communication: the handshake adds delay (latency).</li>
+<li>If the key or password is lost, the data cannot be recovered.</li>
+<li>Keys must be managed and shared securely; a shared key can be intercepted.</li>
+<li>Does not stop data being intercepted or deleted, only being read.</li>
+<li>Costs money: certificates, software, upgrades.</li>
+<li>Criminals can also use it to hide data from the authorities.</li>
+</ul></td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>8-mark "discuss" or "evaluate" questions on encryption: 1 mark for describing encryption, then benefits and drawbacks each expanded, with at least two of each. A bullet list is capped at 6 marks. An "evaluate" answer should end with a reasoned conclusion, for example "the delay is small compared with the risk of card details being stolen, so a banking website should use HTTPS".</p></div>
+
+<div class="mcq"><p class="mcq-q">In asymmetric encryption, which key does Alice use to encrypt a message that only Bob can read?</p><div class="mcq-options"><button data-why="Alice's private key would let anyone with her public key decrypt it.">Alice's private key</button><button data-correct>Bob's public key</button><button data-why="Only Bob has his private key; Alice cannot use it.">Bob's private key</button><button data-why="A shared secret key is symmetric encryption.">A secret key they both share</button></div><p class="mcq-why">Data encrypted with Bob's public key can only be decrypted with Bob's private key.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about symmetric encryption is correct?</p><div class="mcq-options"><button data-why="That describes asymmetric encryption.">It uses a public key and a private key</button><button data-why="It is faster, not slower, than asymmetric.">It is slower than asymmetric encryption</button><button data-correct>It uses a single private key for encryption and decryption</button><button data-why="The key must be kept secret; publishing it lets anyone decrypt.">The key is published so anyone can use it</button></div><p class="mcq-why">One shared secret key does both jobs, which is why it must be sent securely.</p></div>
+<div class="mcq"><p class="mcq-q">What does a browser do with a web server's digital certificate in the TLS handshake?</p><div class="mcq-options"><button data-why="The certificate holds the public key, which is not used to decrypt.">Uses it to decrypt all the data</button><button data-correct>Checks it with a trusted certificate authority</button><button data-why="Certificates are not passwords.">Uses it as the user's password</button><button data-why="The certificate is sent by the server, not created by the browser.">Sends it back to the server unchanged</button></div><p class="mcq-why">If the CA confirms the certificate, the browser trusts the server and sends a session key encrypted with the server's public key.</p></div>
+<div class="mcq"><p class="mcq-q">A company wants all traffic from remote workers' laptops to its office network encrypted, whatever program sends it. Which protocol suits best?</p><div class="mcq-options"><button data-why="HTTPS protects only web traffic between a browser and a server.">HTTPS</button><button data-correct>IPsec, as a VPN</button><button data-why="Hard disk encryption protects stored data, not data in transit.">Hard disk encryption</button><button data-why="SSL is the older form of TLS and protects one application's connection.">SSL</button></div><p class="mcq-why">IPsec encrypts every IP packet between the laptop and the office network.</p></div>
+<div class="mcq"><p class="mcq-q">A laptop with full disk encryption is stolen. What is the result?</p><div class="mcq-options"><button data-why="Encryption does not stop theft.">The laptop cannot be stolen</button><button data-why="Moving the disk does not decrypt it.">The data can be read if the disk is put in another computer</button><button data-correct>The data cannot be read without the key or password</button><button data-why="Encryption does not delete data.">The data is deleted automatically</button></div><p class="mcq-why">The disk stays encrypted wherever it goes, so the thief sees only ciphertext.</p></div>
+
+<h2 class="section-title" id="sp-1-4"><span class="spec-badge"><small>Spec</small>1.4</span>Checking the accuracy of data</h2>
+
+<div class="callout spec"><p>You must be able to: describe and use the validation checks (presence, range, type, length, format, check digit, lookup, consistency and limit); describe and use the verification methods (visual checking, double data entry, parity check, checksum, hash total and control total); explain the difference between validation and verification and why both are needed; and give the advantages and disadvantages of each.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Validation</strong> is an automatic check by the computer that data is sensible, reasonable and follows set rules. It cannot tell if the data is actually correct.</li>
+<li><strong>Verification</strong> checks that data has been copied or transferred correctly from its source. It cannot tell if the source data was sensible.</li>
+<li>Both are needed: valid data can be copied wrongly, and data copied perfectly can still be invalid.</li>
+<li>Validation is used on data entry. Verification is used on data entry (visual check, double entry) and on data transfer (parity, checksum, hash total, control total).</li>
+</ul>
+
+<h3 class="sub-title">Validation</h3>
+<p class="explanation"><strong>Validation</strong> is carried out by software as data is input. The data is compared with rules set up for each field. If it breaks a rule it is rejected and an error message asks the user to enter it again. Validation checks that data is <strong>reasonable</strong>, not that it is <strong>correct</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>What it does</th><th>Example</th><th>Error it would let through</th></tr></thead>
+<tbody>
+<tr><td>Presence check</td><td>Makes sure a field is not left empty.</td><td>Student ID must be entered.</td><td>Any wrong value, as long as something is typed.</td></tr>
+<tr><td>Range check</td><td>Makes sure data lies between a lower and an upper limit.</td><td>Exam score from 0 to 120.</td><td>75 typed instead of 57: both are in range.</td></tr>
+<tr><td>Type check</td><td>Makes sure data is of the right data type, such as numeric only.</td><td>Weight must be a number.</td><td>Any wrong number.</td></tr>
+<tr><td>Length check</td><td>Makes sure data has an exact number of characters, or a number within a set minimum and maximum.</td><td>Student ID exactly 7 characters; phone number exactly 11 digits.</td><td>Transposed characters, such as AB37689 as AB36789.</td></tr>
+<tr><td>Format check</td><td>Makes sure data matches a pattern of characters (a picture or input mask).</td><td>Student ID: two letters then five digits (<code>LLNNNNN</code>); date <code>dd/mm/yyyy</code>.</td><td>A value in the right pattern that does not exist, such as AB99999.</td></tr>
+<tr><td>Check digit</td><td>An extra digit, calculated from the other digits, is added to the end of a long number. The computer repeats the calculation on entry and compares results.</td><td>ISBN, barcode, account number.</td><td>Very rare errors; it catches most wrong and transposed digits.</td></tr>
+<tr><td>Lookup check</td><td>Compares the data with a list of acceptable values held in a table or file.</td><td>Book type must be P or H; department must be in the department list.</td><td>The wrong value from the list, such as P typed instead of H.</td></tr>
+<tr><td>Consistency check</td><td>Compares two related fields to make sure they do not contradict each other (also called a cross-field check).</td><td>If Job_type is "Manager", Hourly_rate must be over $30; date of birth must fit the year group.</td><td>Values that agree with each other but are both wrong.</td></tr>
+<tr><td>Limit check</td><td>Checks only one boundary: an upper limit or a lower limit, not both.</td><td>Price must be above 0; hours worked no more than 60.</td><td>Any value on the allowed side of the limit.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Range and limit checks are different. A <strong>range check</strong> has two limits (0 to 120). A <strong>limit check</strong> has one (greater than 0). Also, do not use a range check on an ID or code: IDs are identifiers, not quantities.</p></div>
+
+<div class="derive" data-title="Calculating a check digit (modulus 11)">
+<div class="step"><p>The ISBN-10 for a book starts <code>0 3 0 6 4 0 6 1 5</code>. Calculate the check digit.</p></div>
+<div class="step"><p>Multiply each digit by a weight, starting at 10 and going down to 2: 0&times;10 = 0, 3&times;9 = 27, 0&times;8 = 0, 6&times;7 = 42, 4&times;6 = 24, 0&times;5 = 0, 6&times;4 = 24, 1&times;3 = 3, 5&times;2 = 10.</p></div>
+<div class="step"><p>Add the results: 0 + 27 + 0 + 42 + 24 + 0 + 24 + 3 + 10 = 130.</p></div>
+<div class="step"><p>Divide by 11 and find the remainder: 130 = 11 &times; 11 + 9, so the remainder is 9.</p></div>
+<div class="step"><p>Subtract the remainder from 11: 11 &minus; 9 = 2. The check digit is 2, so the full ISBN is <code>0306406152</code>. (A result of 10 is written X; 11 is written 0.)</p><p class="why">If a clerk transposes the first two digits and types 3006406152, the sum becomes 133, the remainder 1, and the computed check digit 10 (X), which does not match 2. The number is rejected.</p></div>
+</div>
+
+<div class="callout ms"><p>For "describe a validation check for this field" the marks are in pairs: name the check (1) and describe exactly how it applies to the field, using the data given (1), for example "length check (1): StudentID must be exactly 7 characters (1)" or "format check (1): two letters followed by five digits (1)". Each check must be different and, if asked, on a different field.</p></div>
+
+<h3 class="sub-title">Verification</h3>
+<p class="explanation"><strong>Verification</strong> checks that data has been accurately copied from one place to another: from a source document into the computer, or from one computer to another. It finds <strong>transcription errors</strong> (typing the wrong character) and <strong>transposition errors</strong> (swapping two characters).</p>
+<p class="explanation"><strong>Verification of data entry</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>How it works</th><th>Limits</th></tr></thead>
+<tbody>
+<tr><td>Visual checking</td><td>A person compares the data on screen (or a printout) with the original source document, item by item, and corrects any differences.</td><td>Slow; the checker may get tired or miss an error, especially if similar characters (1 and 7, 0 and O) are confused or the person who typed it also checks it.</td></tr>
+<tr><td>Double data entry</td><td>The data is entered twice, often by two different people. The computer compares the two versions and, if they differ, alerts the user so the error can be found and corrected.</td><td>Takes twice as long and costs more; the same mistake may be typed both times and not be detected.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Similarity: both compare the data with another version and check copying, not correctness. Difference: visual checking is done by a person against the source document; in double entry the computer compares two entries and flags differences.</p></div>
+
+<p class="explanation"><strong>Verification of data transfer</strong> (data sent across a network or copied between storage devices)</p>
+<p class="explanation">A <strong>parity check</strong> checks each byte. Sender and receiver agree to use <strong>even parity</strong> (the number of 1s in each byte must be even) or <strong>odd parity</strong> (it must be odd). The sender sets the extra <strong>parity bit</strong> to 0 or 1 to make the count right. The receiver counts the 1s in each byte; if the count is wrong, an error has happened and the data is sent again.</p>
+<div class="cs-widget" data-widget="parity"></div>
+<p class="explanation">A parity check cannot detect two bits changing in the same byte (the count stays even or odd). It is used for transmitted data, so it is not suitable for checking data typed in by a person.</p>
+<p class="explanation">A <strong>checksum</strong> is a value calculated from a whole block or file of data, for example by adding together all the bytes, or by running a hash function on them. The checksum is sent with the data. The receiving computer calculates it again from the data it received and compares the two. If they differ, the data was corrupted and is sent again. It is used to confirm that a downloaded or copied file is identical to the original.</p>
+<p class="explanation">A <strong>hash total</strong> is the total of a field that has no meaning when added up, such as account numbers or product codes. A <strong>control total</strong> is the total of a numeric field that does have a meaning, such as the total of all invoice amounts or hours worked. Both are used the same way:</p>
+<ol>
+<li>The total is calculated for the batch or file before it is sent.</li>
+<li>The total is sent or stored with the file.</li>
+<li>On receipt, the total is calculated again from the received data.</li>
+<li>The two totals are compared. If they do not match, an error has occurred.</li>
+</ol>
+<div class="derive" data-title="Hash total and control total">
+<div class="step"><p>A batch of three orders is sent: account 10432 for $25.50, account 20871 for $110.00, account 33105 for $4.50.</p></div>
+<div class="step"><p>Hash total of account numbers: 10432 + 20871 + 33105 = 64408. The total is meaningless, but it is a number to check against.</p></div>
+<div class="step"><p>Control total of amounts: 25.50 + 110.00 + 4.50 = $140.00. This total is useful: it is the value of the batch.</p><p class="why">If account 20871 arrives as 20817, the hash total becomes 64354 and the mismatch shows an error. A hash total is used when the field is not normally added up, such as an ID.</p></div>
+</div>
+<div class="callout ms"><p>For "describe how a control total verifies data" the marks are: used to check transmission (1); total of a numeric field (1); calculated and added to the file before sending (1); recalculated after transmission (1); the two totals compared, mismatch means an error (1).</p></div>
+
+<h3 class="sub-title">The difference between validation and verification</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Validation</th><th>Verification</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>Checks data is sensible, reasonable and follows rules</td><td>Checks data has been copied or transferred accurately</td></tr>
+<tr><td>Who does it</td><td>Always the computer, automatically</td><td>A person (visual check) or the computer (double entry, parity, checksum, totals)</td></tr>
+<tr><td>Compares data with</td><td>Rules set for the field</td><td>The original source or a second copy</td></tr>
+<tr><td>Cannot detect</td><td>Data that is reasonable but wrong, such as a transposition that stays in range</td><td>Source data that was wrong or unreasonable to begin with</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">The need for both validation and verification</h3>
+<p class="explanation">Neither check on its own makes data accurate.</p>
+<ul>
+<li>Validation lets through data that is reasonable but wrong. A date of birth of 12/11/1992 typed as 12/12/1992 passes format and range checks. Only verification (a visual check against the form) would find it.</li>
+<li>Verification lets through data that was wrong on the source document. If the form says a student scored 135 out of 120, double entry will copy 135 twice and the two copies match. Only a range check would reject it.</li>
+</ul>
+<p class="explanation">So both are used together: validation traps unreasonable data, and verification traps copying errors.</p>
+<div class="callout ms"><p>For "explain why both are needed" the marks are: define validation (1) and verification (1); verification does not detect invalid original data (1); validation does not detect transcription or transposition errors in valid-looking data (1); an example of each from the scenario (1 each). Neither alone guarantees accurate data.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages of validation and verification</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>
+<ul>
+<li>Automatic and instant, with an error message at once.</li>
+<li>Stops impossible or unreasonable data being stored.</li>
+<li>No extra staff time once rules are set up.</li>
+<li>Reduces errors in later processing.</li>
+</ul></td>
+<td>
+<ul>
+<li>Cannot check that data is correct, only that it is reasonable.</li>
+<li>Rules take time to set up and must be correct.</li>
+<li>Some fields are hard to validate (names, licence plates with many patterns).</li>
+<li>Badly set rules may reject valid data.</li>
+</ul></td></tr>
+<tr><td>Verification</td><td>
+<ul>
+<li>Catches transcription and transposition errors that validation misses.</li>
+<li>Parity, checksums and totals detect corruption in transfer automatically.</li>
+<li>Double entry is reliable because two entries rarely have the same mistake.</li>
+</ul></td>
+<td>
+<ul>
+<li>Cannot detect data that was wrong on the source.</li>
+<li>Visual checking is slow and people miss errors.</li>
+<li>Double entry doubles the time and staff cost.</li>
+<li>The same error may be made twice; parity misses two-bit errors.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<div class="mcq"><p class="mcq-q">An exam score must be from 0 to 120. Which check is this?</p><div class="mcq-options"><button data-why="A limit check tests only one boundary.">Limit check</button><button data-correct>Range check</button><button data-why="A type check tests the data type, not the size of the number.">Type check</button><button data-why="A length check counts characters.">Length check</button></div><p class="mcq-why">A range check has both a lower and an upper limit.</p></div>
+<div class="mcq"><p class="mcq-q">A clerk types 57 instead of 75 for a score out of 120. Which method could detect this?</p><div class="mcq-options"><button data-why="57 is in range, so a range check accepts it.">Range check</button><button data-why="57 is numeric, so it passes a type check.">Type check</button><button data-why="Something was entered, so a presence check passes.">Presence check</button><button data-correct>Double data entry</button></div><p class="mcq-why">This is a transposition error. Only verification, which compares with the source or a second entry, can find it.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about a check digit is correct?</p><div class="mcq-options"><button data-correct>It is calculated from the other digits and added to the end of a long number</button><button data-why="That describes a parity bit.">It is a single bit added to each byte</button><button data-why="That describes a hash total.">It is the total of all the account numbers in a batch</button><button data-why="That describes a lookup check.">It compares the number with a list of valid numbers</button></div><p class="mcq-why">The computer recalculates it on entry; a mismatch means a digit was mistyped or transposed.</p></div>
+<div class="mcq"><p class="mcq-q">Why is a parity check unsuitable for checking staff data typed into a database?</p><div class="mcq-options"><button data-why="Parity works on any binary data, including text.">It only works on numbers</button><button data-correct>It checks data transmitted between devices, not data typed in by a person</button><button data-why="Parity is done by the computer automatically.">It must be done by a person</button><button data-why="It is quick; speed is not the reason.">It is too slow</button></div><p class="mcq-why">A typing error is stored with correct parity, so a parity check cannot see it.</p></div>
+<div class="mcq"><p class="mcq-q">Which total is the sum of a field that has no meaning when added, such as account numbers?</p><div class="mcq-options"><button data-why="A control total is of a meaningful numeric field, such as amounts.">Control total</button><button data-why="A checksum is calculated from all the bytes of a block.">Checksum</button><button data-correct>Hash total</button><button data-why="A check digit belongs to one number, not a batch.">Check digit</button></div><p class="mcq-why">A hash total is used only to compare before and after transfer.</p></div>
+
+<h2 class="section-title" id="sp-1-5"><span class="spec-badge"><small>Spec</small>1.5</span>Data processing</h2>
+
+<div class="callout spec"><p>You must be able to describe three methods of processing and their uses:</p>
+<ul>
+<li><strong>batch processing</strong>: utility bills, credit and debit card accounts, customer accounts, and master and transaction files in payroll and customer orders, including the steps of sequentially updating a master file from a transaction file;</li>
+<li><strong>online processing</strong>: the steps in electronic funds transfer, automatic stock control, electronic data interchange, business-to-business buying and selling, and online shopping;</li>
+<li><strong>real-time processing</strong>, where the output affects the input: computer-controlled systems (greenhouses, central heating, air conditioning, burglar alarms, traffic and pedestrian flow and smart motorways, car park barriers, traffic lights) and wireless sensor and actuator networks (smart homes, guidance systems for rockets, autonomous vehicles);</li>
+<li>and write an algorithm showing the steps of a processing method.</li>
+</ul></div>
+
+<ul class="key-concepts">
+<li><strong>Batch processing</strong>: data is collected over a period and then processed all at once, with no human involvement, usually at a quiet time. There is a delay before results are produced.</li>
+<li>Before a batch update, the <strong>transaction file</strong> is validated and sorted into the same key order as the <strong>master file</strong>.</li>
+<li><strong>Online processing</strong>: the user is in direct contact with the computer and each transaction is processed as it happens, so the database is updated straight away.</li>
+<li><strong>Real-time processing</strong>: inputs are processed immediately (in milliseconds) and the output affects the next input (feedback). It runs continuously.</li>
+<li>Control systems use sensors, a processor comparing readings with preset values, and actuators.</li>
+</ul>
+
+<h3 class="sub-title">Batch processing</h3>
+<p class="explanation"><strong>Batch processing</strong> is where data is collected and stored over a period of time (a day, a week, a month) as a <strong>batch</strong>, and then all of it is processed in one go. Once started, the job runs without any human interaction. It is usually run when the computer is less busy, such as at night or at the weekend. There is always a delay between collecting the data and processing it.</p>
+<p class="explanation">Batch processing suits jobs where there is a large volume of similar data and the results are not needed immediately.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>How batch processing is used</th></tr></thead>
+<tbody>
+<tr><td>Utility bills (electricity, gas, water)</td><td>Meter readings are collected over weeks. At the end of the billing period the readings for all customers are processed together: units used are calculated, charges worked out and every bill printed or emailed in one run.</td></tr>
+<tr><td>Credit card accounts</td><td>Each purchase is authorised online when it is made, but the purchases are stored as transactions. At the end of the month all of a customer's transactions are processed in a batch to update the account and produce the monthly statement and amount due.</td></tr>
+<tr><td>Debit card accounts</td><td>Debit card payments made during the day are collected and processed together, often overnight, to update customers' bank accounts and produce bank statements.</td></tr>
+<tr><td>Customer accounts</td><td>Orders and payments for each customer are collected, then processed in a batch to update each account balance and send statements or invoices.</td></tr>
+<tr><td>Payroll</td><td>Hours worked by each employee are collected during the week or month. They are processed together to calculate pay and print payslips.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Master and transaction files</h3>
+<p class="explanation">A <strong>master file</strong> holds the main, fairly permanent data about each entity, such as each employee's ID, name, rate of pay and pay so far this year. It is sorted in order of a <strong>key field</strong> (a field unique to each record, such as WorkerID).</p>
+<p class="explanation">A <strong>transaction file</strong> holds the changes collected during the period, such as the hours each employee worked this week. It is used to update the master file. Transactions can:</p>
+<ul>
+<li><strong>add</strong> (append) a record, for example a new worker joins;</li>
+<li><strong>amend</strong> (change) a record, for example a worker moves department, changes name or gets a pay rise;</li>
+<li><strong>delete</strong> a record, for example a worker leaves, or a duplicate record is removed.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Application</th><th>Master file holds</th><th>Transaction file holds</th><th>Update</th></tr></thead>
+<tbody>
+<tr><td>Payroll</td><td>WorkerID, name, hourly rate, pay to date, tax code</td><td>WorkerID, hours worked this week</td><td>Pay = rate &times; hours; add to pay to date; print payslip</td></tr>
+<tr><td>Customer orders</td><td>CustomerID, name, address, old balance</td><td>CustomerID, goods bought, payment made</td><td>New balance = old balance + goods bought &minus; payment; send statement or invoice</td></tr>
+</tbody></table></div>
+<p class="explanation">Before the update, two processes are carried out on the transaction file:</p>
+<ol>
+<li><strong>Validate</strong> it, so that invalid transactions are rejected and reported, not used.</li>
+<li><strong>Sort</strong> it into the same order as the master file, on the same key field.</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="Batch update: transaction file and old master file are read by the update program, which writes a new master file and outputs such as payslips">
+<defs><marker id="arr-1-5-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="30" width="160" height="50"/>
+<text class="dg-text" x="100" y="60" text-anchor="middle">Transaction file</text>
+<rect class="dg-fill" x="230" y="30" width="160" height="50"/>
+<text class="dg-text" x="310" y="60" text-anchor="middle">Validate and sort</text>
+<rect class="dg-box" x="20" y="170" width="160" height="50"/>
+<text class="dg-text" x="100" y="200" text-anchor="middle">Old master file</text>
+<rect class="dg-fill" x="280" y="135" width="160" height="60"/>
+<text class="dg-text dg-bold" x="360" y="170" text-anchor="middle">Update program</text>
+<rect class="dg-box" x="530" y="100" width="170" height="50"/>
+<text class="dg-text" x="615" y="130" text-anchor="middle">New master file</text>
+<rect class="dg-box" x="530" y="190" width="170" height="50"/>
+<text class="dg-text" x="615" y="220" text-anchor="middle">Payslips / bills</text>
+<line class="dg-line" x1="180" y1="55" x2="228" y2="55" marker-end="url(#arr-1-5-a)"/>
+<line class="dg-line" x1="330" y1="80" x2="350" y2="133" marker-end="url(#arr-1-5-a)"/>
+<line class="dg-line" x1="180" y1="195" x2="278" y2="175" marker-end="url(#arr-1-5-a)"/>
+<line class="dg-line" x1="440" y1="155" x2="528" y2="130" marker-end="url(#arr-1-5-a)"/>
+<line class="dg-line" x1="440" y1="180" x2="528" y2="212" marker-end="url(#arr-1-5-a)"/>
+</svg>
+<figcaption>A sequential batch update. The old master file is kept as a backup.</figcaption></figure>
+
+<h3 class="sub-title">Sequentially updating a master file</h3>
+<p class="explanation">Both files are in key order, so the program reads through them once, from start to end. A new master file is written; the old one is kept as a backup.</p>
+<ol>
+<li>Read the first record from the transaction file and the first record from the master file.</li>
+<li>Compare the key fields.</li>
+<li>If they do not match, write the master record unchanged to the new master file, then read the next master record. Go back to step 2.</li>
+<li>If they match, carry out the update (for example calculate pay = rate &times; hours), write the updated record to the new master file, then read the next transaction record and the next master record. Go back to step 2.</li>
+<li>Repeat until the last transaction record has been processed.</li>
+<li>Copy any remaining master records unchanged to the new master file.</li>
+</ol>
+<div class="derive" data-title="Updating a payroll master file">
+<div class="step"><p>Master file (sorted by WorkerID): 1001 (rate $12), 1002 (rate $15), 1003 (rate $10), 1004 (rate $20). Transaction file (validated and sorted): 1002 worked 40 hours; 1004 worked 35 hours.</p></div>
+<div class="step"><p>Read transaction 1002 and master 1001. They do not match, so write 1001 unchanged to the new master and read master 1002.</p></div>
+<div class="step"><p>Transaction 1002 matches master 1002. Pay = 15 &times; 40 = $600. Write the updated record 1002 to the new master. Read transaction 1004 and master 1003.</p></div>
+<div class="step"><p>1004 does not match 1003, so write 1003 unchanged and read master 1004.</p></div>
+<div class="step"><p>1004 matches. Pay = 20 &times; 35 = $700. Write updated 1004. There are no more transactions, and no master records left to copy, so the update ends.</p><p class="why">Every master record ends up in the new master file exactly once: changed if it had a transaction, copied if not.</p></div>
+</div>
+<div class="callout ms"><p>For "describe the steps of updating the master file" using given data, marks are for: read first transaction and master records; compare key fields; write non-matching master records to the new master file; on a match, do the calculation with the real figures (for example 12000 &minus; 6500 = 5500); write the updated record; move to the next records; continue to the last transaction; copy the remaining master records. Use the IDs and numbers in the question.</p></div>
+<p class="explanation">The same algorithm in pseudocode, with the files held as arrays. The dummy key 9999 marks the end of the transactions. Change the data and press Run.</p>
+<div class="runner" data-lang="pseudocode" data-title="Sequential master file update"><pre>DECLARE MID : ARRAY[1:3] OF INTEGER
+DECLARE Rate : ARRAY[1:3] OF INTEGER
+DECLARE TID : ARRAY[1:2] OF INTEGER
+DECLARE Hours : ARRAY[1:2] OF INTEGER
+DECLARE M : INTEGER
+DECLARE T : INTEGER
+MID[1] ← 1001
+MID[2] ← 1002
+MID[3] ← 1003
+Rate[1] ← 12
+Rate[2] ← 15
+Rate[3] ← 10
+TID[1] ← 1002
+TID[2] ← 9999
+Hours[1] ← 40
+Hours[2] ← 0
+M ← 1
+T ← 1
+WHILE M &lt;= 3
+    IF MID[M] = TID[T] THEN
+        OUTPUT MID[M], " matched: pay = ", Rate[M] * Hours[T]
+        T ← T + 1
+    ELSE
+        OUTPUT MID[M], " no transaction: copied unchanged"
+    ENDIF
+    M ← M + 1
+ENDWHILE</pre></div>
+
+<h3 class="sub-title">Advantages and disadvantages of batch processing</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Runs at convenient times when the computer is not busy (night, weekend).</li>
+<li>No human needs to be present while it runs.</li>
+<li>Handles very large volumes of data efficiently.</li>
+<li>Cheaper hardware: no need for constant, immediate response.</li>
+<li>Data is validated as a whole batch before use.</li>
+</ul></td>
+<td>
+<ul>
+<li>Delay: information is not up to date between runs.</li>
+<li>Errors are found only after the batch has run, and must wait for the next run.</li>
+<li>Once started, a run cannot easily be stopped.</li>
+<li>Unsuitable where an immediate response is needed, such as booking seats.</li>
+</ul></td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>Why is payroll a batch job? Hours worked are only known at the end of the period, pay is needed only weekly or monthly, there are many similar records, and running it in real time would tie up the computer for no benefit.</p></div>
+
+<h3 class="sub-title">Online processing</h3>
+<p class="explanation"><strong>Online processing</strong> (interactive processing) is where the user is in direct communication with the central computer, often over the internet. Each transaction is processed as soon as it is entered, one at a time, with an apparently immediate response after a short delay. The database is updated straight away, so the next user sees the new data.</p>
+<div class="callout example"><p>Airline or theatre seat booking: when a customer books a seat, the database marks it as booked immediately, so the same seat cannot be sold twice (no overbooking). The customer gets immediate confirmation and can book at any time.</p></div>
+
+<p class="explanation"><strong>Electronic funds transfer (EFT)</strong> moves money from one bank account to another electronically. Steps when a customer pays by debit card (chip and PIN) at a supermarket checkout:</p>
+<ol>
+<li>The card is inserted into the card reader and the chip is read.</li>
+<li>The card is checked: is it valid, in date, and not reported stolen?</li>
+<li>The customer types the PIN. It is compared with the PIN stored on the chip. After three wrong attempts the transaction is refused.</li>
+<li>The supermarket computer contacts the customer's bank with the card details and the amount.</li>
+<li>The bank checks the account has sufficient funds.</li>
+<li>If not, the transaction is rejected and a declined message is shown.</li>
+<li>If so, the transaction is authorised: the amount is deducted from the customer's account and credited to the supermarket's account.</li>
+<li>A receipt is printed and the transaction is closed.</li>
+</ol>
+<div class="derive" data-title="EFT with a balance">
+<div class="step"><p>A customer has $1100. She makes three card purchases: $159, $699 and $300.</p></div>
+<div class="step"><p>$159: funds available, authorised. Balance 1100 &minus; 159 = $941.</p></div>
+<div class="step"><p>$699: funds available, authorised. Balance 941 &minus; 699 = $242.</p></div>
+<div class="step"><p>$300: only $242 available, so the bank declines it. The balance stays $242.</p><p class="why">Each transaction is checked and the account updated immediately, before the next one. That is online processing.</p></div>
+</div>
+
+<p class="explanation"><strong>Automatic stock control</strong> keeps stock levels up to date as items are sold and reorders automatically. Each product record holds a bar code, description, stock level, reorder level, reorder quantity and supplier ID.</p>
+<ol>
+<li>The item's bar code is scanned at the till (or its RFID tag read).</li>
+<li>The computer searches the product file for the record with that bar code.</li>
+<li>The stock level is reduced by the number sold.</li>
+<li>The new stock level is compared with the reorder level.</li>
+<li>If it is above the reorder level, nothing more happens; the system waits for the next item.</li>
+<li>If it is at or below the reorder level, the reorder quantity and supplier ID are read, the supplier's details are looked up in the supplier file, and an order is sent automatically (for example by email or EDI). The record is flagged so the item is not ordered twice.</li>
+<li>When the delivery arrives, the stock level is increased.</li>
+</ol>
+<div class="derive" data-title="Stock control with real figures">
+<div class="step"><p>Oaters has stock level 131, reorder level 130, reorder quantity 250 and supplier ID S12. One packet is scanned.</p></div>
+<div class="step"><p>The product file is searched for the bar code. Stock level is reduced from 131 to 130.</p></div>
+<div class="step"><p>130 is compared with the reorder level 130. It is equal (not above), so an order is needed.</p></div>
+<div class="step"><p>The reorder quantity 250 and supplier S12 are read. S12 is looked up in the supplier file and an order for 250 packets is sent to the supplier's contact email.</p></div>
+</div>
+<pre class="code" data-lang="pseudocode"><code>// Runs each time an item is sold (online processing)
+PROCEDURE SellItem(Barcode : STRING, Quantity : INTEGER)
+    // find the product record with this barcode in the product file
+    StockLevel ← StockLevel - Quantity
+    IF StockLevel &lt;= ReorderLevel AND OnOrder = FALSE THEN
+        // look up SupplierID in the supplier file
+        OUTPUT "Order ", ReorderQuantity, " from ", SupplierEmail
+        OnOrder ← TRUE
+    ENDIF
+    // write the updated record back to the product file
+ENDPROCEDURE</code></pre>
+
+<p class="explanation"><strong>Electronic data interchange (EDI)</strong> is the computer-to-computer exchange of business documents, such as purchase orders and invoices, between organisations, in a standard agreed format. No paper is used and no one has to retype the data.</p>
+<ol>
+<li>The buyer's system creates a document, such as a purchase order (often automatically, from stock control).</li>
+<li>Software translates it into the standard EDI format.</li>
+<li>It is sent securely over a network directly to the supplier's computer.</li>
+<li>The supplier's system receives it, translates it into its own format and processes the order automatically.</li>
+<li>The supplier's system sends an acknowledgement, then later a delivery note and an invoice, also by EDI.</li>
+<li>The buyer's system matches the invoice to the order and arranges payment, often by EFT.</li>
+</ol>
+
+<p class="explanation"><strong>Business-to-business (B2B) buying and selling</strong> is one business selling goods or services to another business online, such as a manufacturer buying parts or a shop buying from a wholesaler. It often uses a supplier's online trade portal or an online B2B marketplace, together with EDI and EFT.</p>
+<ol>
+<li>The buying business logs in to the supplier's portal or marketplace with its business account.</li>
+<li>It searches the catalogue, which shows trade prices agreed for that business, and checks stock availability.</li>
+<li>It places an order, usually in bulk, which may need approval by a manager in the buying company.</li>
+<li>The supplier's system checks stock and the buyer's credit limit, and confirms the order immediately.</li>
+<li>An invoice is sent (often by EDI). Payment is made by EFT, often on credit terms (for example within 30 days).</li>
+<li>The goods are delivered and both businesses' stock and account records are updated.</li>
+</ol>
+
+<p class="explanation"><strong>Online shopping</strong> (business-to-consumer). Steps for a registered customer:</p>
+<ol>
+<li>Go to the store's website and log in with a username and password.</li>
+<li>Search or choose a category, then select the item, size and quantity.</li>
+<li>Add the item to the basket (cart); continue shopping or go to the checkout.</li>
+<li>At the checkout, confirm the billing and delivery addresses.</li>
+<li>Choose the delivery method and date.</li>
+<li>Enter the card details and security code (or use stored details).</li>
+<li>Confirm the order. The payment is authorised by EFT, the stock database is updated immediately, and a confirmation email is sent.</li>
+</ol>
+<div class="callout warn"><p>In "describe the steps" questions the steps must be in a sensible order. In online shopping, steps written after "confirm order" earn no marks unless they really happen before it.</p></div>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Online processing: advantages</th><th>Online processing: disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Each transaction is processed immediately, so data is always up to date.</li>
+<li>No double booking or overselling.</li>
+<li>Errors are found at once and can be corrected by the user.</li>
+<li>Available at any time; instant confirmation.</li>
+</ul></td>
+<td>
+<ul>
+<li>Needs more powerful hardware and a constant network connection.</li>
+<li>The system must always be running, so costs more to run and maintain.</li>
+<li>More staff may be needed to support it.</li>
+<li>Vulnerable to hacking because it is always connected.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Real-time processing</h3>
+<p class="explanation"><strong>Real-time processing</strong> processes each input immediately, within milliseconds, and the output is produced fast enough to affect the next input. This is called <strong>feedback</strong>. The system runs continuously until it is switched off. It usually deals with small amounts of data at a time.</p>
+<p class="explanation">A <strong>microprocessor-controlled</strong> (or <strong>computer-controlled</strong>) system works in a loop:</p>
+<ol>
+<li><strong>Sensors</strong> take readings (temperature, light, moisture, movement, pressure).</li>
+<li>Analogue readings are converted to digital by an analogue-to-digital converter (ADC).</li>
+<li>The microprocessor compares each reading with a preset value, which the user may enter with a keypad or touch screen.</li>
+<li>If action is needed, the microprocessor sends a signal to an <strong>actuator</strong> (a motor, heater, valve, pump, siren or light), through a digital-to-analogue converter if needed.</li>
+<li>The action changes the environment, which changes the next sensor reading. The loop repeats continuously.</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 720 230" role="img" aria-label="Feedback loop: sensor to ADC to microprocessor to actuator, which changes the environment measured by the sensor">
+<defs><marker id="arr-1-5-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="40" width="130" height="55"/>
+<text class="dg-text" x="85" y="73" text-anchor="middle">Sensor</text>
+<rect class="dg-box" x="200" y="40" width="100" height="55"/>
+<text class="dg-text" x="250" y="73" text-anchor="middle">ADC</text>
+<rect class="dg-fill" x="350" y="30" width="180" height="75"/>
+<text class="dg-text dg-bold" x="440" y="62" text-anchor="middle">Microprocessor</text>
+<text class="dg-small" x="440" y="85" text-anchor="middle">compare with preset</text>
+<rect class="dg-box" x="580" y="40" width="120" height="55"/>
+<text class="dg-text" x="640" y="73" text-anchor="middle">Actuator</text>
+<rect class="dg-box" x="250" y="160" width="220" height="50"/>
+<text class="dg-text" x="360" y="190" text-anchor="middle">Environment</text>
+<line class="dg-line" x1="150" y1="67" x2="198" y2="67" marker-end="url(#arr-1-5-b)"/>
+<line class="dg-line" x1="300" y1="67" x2="348" y2="67" marker-end="url(#arr-1-5-b)"/>
+<line class="dg-line" x1="530" y1="67" x2="578" y2="67" marker-end="url(#arr-1-5-b)"/>
+<path class="dg-line" d="M640,95 L640,185 L472,185" marker-end="url(#arr-1-5-b)"/>
+<path class="dg-line" d="M250,185 L85,185 L85,97" marker-end="url(#arr-1-5-b)"/>
+<text class="dg-small" x="600" y="140" text-anchor="middle">changes</text>
+<text class="dg-small" x="130" y="140" text-anchor="middle">measured by</text>
+</svg>
+<figcaption>Feedback: the output (actuator) changes the environment, which changes the next input (sensor reading).</figcaption></figure>
+
+<h3 class="sub-title">Microprocessor-controlled and computer-controlled systems</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>System</th><th>Sensors (inputs)</th><th>Processing</th><th>Actuators (outputs)</th></tr></thead>
+<tbody>
+<tr><td>Greenhouse</td><td>Temperature, humidity, moisture, light</td><td>Compare each reading with the preset value for the plants.</td><td>Too cold: heater on. Too hot: motor opens windows or fan on. Soil too dry: water valve or sprinklers on. Too dark: lights on.</td></tr>
+<tr><td>Central heating</td><td>Temperature</td><td>Compare room temperature with the temperature the user set on the keypad, and with the timer settings.</td><td>Below the set value: boiler and pump on. At or above it: boiler off.</td></tr>
+<tr><td>Air conditioning</td><td>Temperature, humidity</td><td>Compare with the set temperature and humidity.</td><td>Too warm: compressor and fan on to cool. Cool enough: off. Some systems heat as well.</td></tr>
+<tr><td>Burglar alarm</td><td>Infrared (PIR) motion, door and window contact, pressure, sound</td><td>If the alarm is set and a sensor is triggered, wait a short delay for the code to be entered on the keypad.</td><td>If no correct code: siren sounds, lights flash, and the system may contact the owner or a security company.</td></tr>
+<tr><td>Traffic and pedestrian flow, smart motorways</td><td>Induction loops in the road, cameras, radar measuring speed and volume of traffic; people counters at stations</td><td>Detect congestion or an incident and decide the best speed limit or lane use.</td><td>Variable speed limits and warnings on overhead signs, hard shoulder opened as a lane, lanes closed; gates or signs to manage crowds.</td></tr>
+<tr><td>Car park barriers</td><td>Induction loop, pressure or light sensor detecting a car; ticket reader or number plate camera</td><td>A car is detected and a valid ticket or plate is read; count of free spaces updated.</td><td>Motor raises the barrier; it lowers when a sensor shows the car has passed; "spaces free" sign updated; "full" sign shown when no spaces.</td></tr>
+<tr><td>Traffic lights</td><td>Induction loops, pressure pads or cameras counting cars; pedestrian push button</td><td>Count the traffic waiting in each direction and change the timing of the sequence; give pedestrians a turn when the button is pressed.</td><td>Red, amber and green lights; pedestrian crossing signals and beeper.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "explain why this is real-time processing" the marks are: responds immediately (in milliseconds) to inputs (1); output affects the input (feedback) (1); processing is continuous, until switched off (1); uses sensors and small amounts of data (1); an example of what would go wrong if it were slow (1).</p></div>
+<div class="callout warn"><p>In control questions the processor <strong>compares</strong> the reading with a preset value. The sensor does not decide anything, and it does not "turn on the heater". Say which device takes the action: the microprocessor sends a signal to the actuator.</p></div>
+
+<h3 class="sub-title">Wireless sensor and actuator networks</h3>
+<p class="explanation">A <strong>wireless sensor and actuator network (WSAN)</strong> is a group of sensors and actuators, spread over an area, that communicate with each other and with a controller without wires (by Wi-Fi, Bluetooth or radio). Sensors collect data about the environment and send it wirelessly; the controller (or the nodes themselves) process it in real time and actuators act on the result. It avoids cabling and lets devices be placed anywhere.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>Sensors</th><th>Actuators and actions</th></tr></thead>
+<tbody>
+<tr><td>Smart homes</td><td>Temperature, motion, light, door, smoke and water-leak sensors; cameras; smart meters</td><td>Smart thermostat controls heating, lights switch on when someone enters, smart locks open, blinds close, alerts are sent to the owner's phone. The owner can control devices by app or voice from anywhere.</td></tr>
+<tr><td>Guidance systems (for space rockets, etc.)</td><td>Gyroscopes and accelerometers (orientation, acceleration), GPS or star trackers (position), speed and altitude sensors</td><td>The computer compares the rocket's actual path with the planned path many times a second. It moves the engine nozzles (gimbals), fins or thrusters to correct the course at once. It runs continuously and without human control; a delay could destroy the rocket.</td></tr>
+<tr><td>Autonomous cars</td><td>Cameras, lidar, radar, ultrasonic sensors, GPS</td><td>Steering, brakes and accelerator are controlled to keep in lane, keep a safe distance, avoid obstacles and follow the route.</td></tr>
+<tr><td>Autonomous aircraft (autopilot)</td><td>Altitude, airspeed, attitude (gyroscope) sensors, GPS</td><td>Control surfaces (ailerons, elevators, rudder) and engine thrust are adjusted to hold height, speed and course.</td></tr>
+<tr><td>Drones</td><td>GPS, accelerometers, gyroscopes, cameras, distance sensors</td><td>The speed of each rotor motor is changed to keep the drone level, hold position, avoid obstacles and follow a flight path.</td></tr>
+<tr><td>Ships</td><td>GPS, compass, radar, sonar</td><td>Rudder and engine speed are adjusted to keep course and avoid other vessels and the sea bed.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe how a rocket guidance system uses real-time processing" the marks are: sensors with examples (1); actuators with examples (1); the processor compares readings with the planned values (1); output affects input, feedback (1); an example action, such as adjusting the thrusters (1); fast, continuous, autonomous response (1).</p></div>
+
+<h3 class="sub-title">Comparing the three methods</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Batch</th><th>Online</th><th>Real-time</th></tr></thead>
+<tbody>
+<tr><td>When data is processed</td><td>Later, all together, at a set time</td><td>As each transaction is entered</td><td>Immediately and continuously</td></tr>
+<tr><td>Human involvement</td><td>None during the run</td><td>User interacts with the system</td><td>None needed once running</td></tr>
+<tr><td>Response</td><td>Delayed</td><td>Apparently immediate, after a short delay</td><td>Within milliseconds; output affects input</td></tr>
+<tr><td>Typical uses</td><td>Bills, payroll, statements</td><td>EFT, bookings, online shopping, stock control</td><td>Control systems, guidance, autonomous vehicles</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Writing an algorithm for a processing method</h3>
+<p class="explanation">You may be asked to write or complete an algorithm, in pseudocode or a flowchart (see Topic 4), for a processing method. Base it on the steps above:</p>
+<ul>
+<li>Batch update: a loop that reads and compares master and transaction keys, writes records to the new master file and reads the next records (see the runner above).</li>
+<li>Online processing: a procedure that runs once per transaction, such as the stock control listing above.</li>
+<li>Real-time control: an endless loop that reads a sensor, compares with the preset value and switches an actuator.</li>
+</ul>
+<pre class="code" data-lang="pseudocode"><code>// Real-time control of a greenhouse heater
+REPEAT
+    INPUT Temperature              // read sensor via ADC
+    IF Temperature &lt; PresetTemp THEN
+        OUTPUT "Heater ON"          // signal to actuator
+    ELSE
+        OUTPUT "Heater OFF"
+    ENDIF
+UNTIL SystemOff = TRUE</code></pre>
+<div class="callout ms"><p>When completing a payroll update algorithm the marks were for: <code>WagesSoFar ← WagesSoFar + RateOfPay * HoursWorked</code>; write the record; read the next transaction record inside the IF; read the next master record after the ENDIF; close the loop with ENDWHILE.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which two processes are carried out on a transaction file before it updates the master file?</p><div class="mcq-options"><button data-why="Encryption protects data; it does not prepare it for a sequential update.">Encrypt and compress</button><button data-correct>Validate and sort</button><button data-why="The transaction file is not merged first; it is used to update the master file.">Merge and print</button><button data-why="Deleting records is a type of transaction, not preparation.">Delete and append</button></div><p class="mcq-why">It is validated to remove bad transactions and sorted into the master file's key order.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the most suitable use of batch processing?</p><div class="mcq-options"><button data-why="A barrier must respond instantly, so this is real-time.">Controlling a car park barrier</button><button data-why="Seats must be marked as booked at once, so this is online.">Booking theatre seats</button><button data-correct>Printing electricity bills</button><button data-why="The course must be corrected in milliseconds, so this is real-time.">Guiding a rocket</button></div><p class="mcq-why">All customers' readings can be processed together at the end of the period; no instant response is needed.</p></div>
+<div class="mcq"><p class="mcq-q">During a sequential update, the transaction key does not match the master key. What happens to the master record?</p><div class="mcq-options"><button data-why="Unmatched records are kept, not deleted.">It is deleted</button><button data-correct>It is written unchanged to the new master file, and the next master record is read</button><button data-why="A missing transaction is not an error.">It is reported as an error</button><button data-why="The transaction is kept until its matching master record is reached.">The next transaction record is read</button></div><p class="mcq-why">The master record had no changes this period, so it is copied across.</p></div>
+<div class="mcq"><p class="mcq-q">In automatic stock control the stock level falls to the reorder level. What happens next?</p><div class="mcq-options"><button data-why="The item can still be sold while stock remains.">The item is removed from sale</button><button data-why="The process is automatic; no manager is needed.">A manager is asked to count the shelves</button><button data-correct>An order for the reorder quantity is sent to the supplier</button><button data-why="The stock level is reduced when sold; it rises only when goods arrive.">The stock level is reset to zero</button></div><p class="mcq-why">The supplier is looked up in the supplier file and the order sent automatically.</p></div>
+<div class="mcq"><p class="mcq-q">What makes a central heating system an example of real-time processing?</p><div class="mcq-options"><button data-why="Collecting then processing later is batch processing.">It collects readings and processes them at night</button><button data-correct>Its output (the boiler) changes the temperature, which is its next input</button><button data-why="Users do not process each reading; the microprocessor does.">A user processes each reading one at a time</button><button data-why="It processes small amounts of data, not large volumes.">It processes very large volumes of data</button></div><p class="mcq-why">This feedback, with an immediate, continuous response, defines real-time processing.</p></div>
+</div>
+</main>
+</body>
+</html>

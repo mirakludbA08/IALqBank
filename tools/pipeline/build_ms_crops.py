@@ -160,7 +160,7 @@ def main():
         try:
             # Computer Science: the paper's last question number, so that the line numbers of a
             # trace table are not read as questions
-            ms = mc.open_ms(path, strict=strict, max_q=max(x["q"] for x in its) if subject == "cs" else None)
+            ms = mc.open_ms(path, strict=strict, max_q=max(x["q"] for x in its) if subject in ("cs", "it") else None)
             if ms.get("scanned"):
                 report["scanned"].append(paper)
                 continue

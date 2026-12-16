@@ -19,19 +19,19 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
 <link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
-<link rel="stylesheet" href="../../css/nav.css?v=20261120-c1">
-<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-n2">
-<link rel="stylesheet" href="../../css/coderun.css?v=20261216-n2">
-<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-n2">
-<script src="../../js/sitemap.js?v=20261216-n2"></script>
-<script src="../../js/notes-cs.js?v=20261216-n2"></script>
-<script src="../../js/script.js?v=20261216-n2" defer></script>
-<script src="../../js/coderun.js?v=20261216-n2" defer></script>
-<script src="../../js/cswidgets.js?v=20261216-n2" defer></script>
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-cs.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
     <script src="../../js/theme.js?v=20261205-og1"></script>
     <script src="../../js/motion.js?v=20261114-d5"></script>
-    <script src="../../js/nav.js?v=20261216-n2" defer></script>
-<script src="../../js/control.js?v=20261216-cs2" defer></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
 </head>
 <body>
 <nav class="sidebar"></nav>
@@ -241,14 +241,14 @@
 <li>A parameter with a double-headed arrow is passed <code>BYREF</code>. Others are passed by value.</li>
 <li>A diamond becomes <code>IF</code> or <code>CASE</code>. A curved arrow becomes a loop (<code>FOR</code>, <code>WHILE</code> or <code>REPEAT</code>). Boxes left to right become calls in order.</li>
 </ul>
-<pre class="code" data-lang="pseudocode"><code>PROCEDURE ReadItem(BYREF Item : REAL)
+<pre class="code" data-lang="pseudocode"><code>FUNCTION ReadItem() RETURNS REAL
 FUNCTION Pay(Amount : REAL) RETURNS BOOLEAN
 FUNCTION Cash(Amount : REAL) RETURNS BOOLEAN
 FUNCTION Card(Amount : REAL) RETURNS BOOLEAN</code></pre>
 <p class="explanation">The body of Update follows the chart: loop, call <code>ReadItem</code>, then call <code>Pay</code>. This version can be run.</p>
-<div class="runner" data-lang="pseudocode" data-title="From structure chart to code"><pre>PROCEDURE ReadItem(BYREF Item : REAL)
-   Item ← 4.50
-ENDPROCEDURE
+<div class="runner" data-lang="pseudocode" data-title="From structure chart to code"><pre>FUNCTION ReadItem() RETURNS REAL
+   RETURN 4.50
+ENDFUNCTION
 
 FUNCTION Cash(Amount : REAL) RETURNS BOOLEAN
    RETURN Amount &lt; 10
@@ -271,7 +271,7 @@ DECLARE Total : REAL
 DECLARE Item : REAL
 Total ← 0
 FOR Count ← 1 TO 3
-   CALL ReadItem(Item)
+   Item ← ReadItem()
    Total ← Total + Item
 NEXT Count
 OUTPUT "Total ", Total

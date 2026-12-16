@@ -39,7 +39,10 @@
     const total = q.marks != null ? q.marks : '?';
     const parts = [q.img || q.question ? 'the question' : null, q.mcq != null ? null : 'my answer', q.msPicture ? 'the official mark scheme' : null].filter(Boolean);
     const L = [];
-    L.push('Mark my answer to this Pearson Edexcel International A Level ' + q.subject + ' question: ' + q.title +
+    // Computer Science (9618) and IT (9626) are Cambridge's; every other subject is Pearson's.
+    const caie = q.subject === 'Computer Science' || q.subject === 'IT';
+    const board = caie ? 'Cambridge International AS & A Level ' : 'Pearson Edexcel International A Level ';
+    L.push('Mark my answer to this ' + board + q.subject + ' question: ' + q.title +
       (q.name ? ' (' + q.name + ')' : '') + (q.marks != null ? ', ' + marksText(q.marks) : '') + '.');
     L.push('');
     if (parts.length) L.push('The attached picture shows ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0]) + ', in that order.' +
@@ -47,7 +50,7 @@
     if (q.question && !q.img) { L.push(''); L.push('Question: ' + q.question); }
     if (q.mcq != null) { L.push(''); L.push('My answer: ' + (q.mcq || '(none chosen)')); }
     L.push('');
-    L.push('Mark it as a strict Pearson examiner would:');
+    L.push('Mark it as a strict ' + (caie ? 'Cambridge' : 'Pearson') + ' examiner would:');
     L.push('- Mark harshly. Give no benefit of the doubt: award a mark only if my answer clearly and explicitly contains that marking point.');
     L.push('- Follow the logic of the mark scheme exactly: award each mark only where the mark scheme awards it, for the reason it gives' +
       (q.maths ? ', keeping its M, A and B marks (no A mark without the M mark it depends on)' : '') +

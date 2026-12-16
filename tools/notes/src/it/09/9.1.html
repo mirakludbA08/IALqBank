@@ -1,135 +1,239 @@
-<h2 class="section-title" id="sp-9-1"><span class="spec-badge"><small>Spec</small>9.1</span>Document Object Model</h2>
+<h2 class="section-title" id="sp-9-1"><span class="spec-badge"><small>Spec</small>9.1</span>Modelling and simulations</h2>
 
-<div class="callout spec"><p>You need to understand how the <strong>Document Object Model (DOM)</strong> lets JavaScript reach the content of a web page while it is open in the browser window, and change it.</p></div>
+<div class="callout spec"><p>You must be able to: use what-if analysis to predict the result of changing data and to change data to model different scenarios; use goal seek; describe the uses of what-if analysis in financial forecasting, population growth, climate change, weather systems, queue management, traffic flow and construction; describe the characteristics of modelling software; explain the need for computer models; evaluate the effectiveness of spreadsheet models; and describe the use of a model to create and run simulations, including natural disaster planning, pilot training, learning to drive a car and nuclear science research. In Paper 2 you may build a model, enter test data and use it to answer questions.</p></div>
 
 <ul class="key-concepts">
-<li>The DOM is the browser's model of the page: every element, attribute and piece of text is an <strong>object</strong> in a tree.</li>
-<li>JavaScript reaches the page through the <code>document</code> object.</li>
-<li>You <strong>select</strong> an element first, then <strong>read or change</strong> it.</li>
-<li>Changes happen live, without reloading the page.</li>
-<li>The DOM is language neutral: other languages can use it too.</li>
+<li>A <strong>computer model</strong> is a set of data, formulas and rules that represents a real system, so you can predict how it behaves.</li>
+<li><strong>What-if analysis</strong>: change one or more input values and watch the outputs recalculate, to predict the result of a change or compare scenarios.</li>
+<li><strong>Goal seek</strong> works backwards: you give the result you want in one cell, and it finds the input value that produces it.</li>
+<li>A <strong>simulation</strong> runs a model over time or many times to imitate the real system, for example a flight simulator.</li>
+<li>Models are cheaper, safer and faster than real tests, but are only as good as their formulas and data, and cannot include every variable.</li>
 </ul>
 
-<h3 class="sub-title">What the DOM is</h3>
-<p class="explanation">When a browser loads an HTML file, it builds a <strong>Document Object Model (DOM)</strong>. This is a map of the page made of objects. JavaScript cannot see your HTML text. It sees this map.</p>
-<p class="explanation">The map is a <strong>tree</strong>. Each tag is a <strong>node</strong>. A node inside another node is its <strong>child</strong>. The text inside a tag is also a node.</p>
-
-<figure class="diagram">
-<svg viewBox="0 0 720 260" role="img" aria-label="DOM tree: document, html, head and body, then title, h1 and p">
-<defs><marker id="arr-9-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="dg-fill" x="290" y="10" width="140" height="36" rx="6"/>
-<text class="dg-text dg-bold" x="360" y="34" text-anchor="middle">document</text>
-<line class="dg-line" x1="360" y1="46" x2="360" y2="70" marker-end="url(#arr-9-1-a)"/>
-<rect class="dg-box" x="310" y="72" width="100" height="36" rx="6"/>
-<text class="dg-text" x="360" y="96" text-anchor="middle">html</text>
-<line class="dg-line" x1="340" y1="108" x2="190" y2="140" marker-end="url(#arr-9-1-a)"/>
-<line class="dg-line" x1="380" y1="108" x2="520" y2="140" marker-end="url(#arr-9-1-a)"/>
-<rect class="dg-box" x="140" y="142" width="100" height="36" rx="6"/>
-<text class="dg-text" x="190" y="166" text-anchor="middle">head</text>
-<rect class="dg-box" x="470" y="142" width="100" height="36" rx="6"/>
-<text class="dg-text" x="520" y="166" text-anchor="middle">body</text>
-<line class="dg-line" x1="190" y1="178" x2="190" y2="204" marker-end="url(#arr-9-1-a)"/>
-<rect class="dg-box" x="140" y="206" width="100" height="36" rx="6"/>
-<text class="dg-text" x="190" y="230" text-anchor="middle">title</text>
-<line class="dg-line" x1="500" y1="178" x2="440" y2="204" marker-end="url(#arr-9-1-a)"/>
-<line class="dg-line" x1="540" y1="178" x2="600" y2="204" marker-end="url(#arr-9-1-a)"/>
-<rect class="dg-box" x="390" y="206" width="100" height="36" rx="6"/>
-<text class="dg-text" x="440" y="230" text-anchor="middle">h1</text>
-<rect class="dg-box" x="550" y="206" width="100" height="36" rx="6"/>
-<text class="dg-text" x="600" y="230" text-anchor="middle">p</text>
-</svg>
-<figcaption>A small page as a DOM tree. Every box is an object that JavaScript can select.</figcaption></figure>
-
-<h3 class="sub-title">Features of the DOM</h3>
-<ul>
-<li>It turns the page into <strong>objects</strong> and gives JavaScript an <strong>API</strong> (a set of properties and methods) to use them.</li>
-<li>JavaScript can <strong>change the appearance</strong> of the page and call the objects' methods.</li>
-<li>Each object is a <strong>self-contained bundle of data</strong> (properties) and actions (methods).</li>
-<li>It is <strong>language neutral</strong>: it is not part of JavaScript, so other languages can use it.</li>
-<li>It gives a <strong>map of the page</strong> that JavaScript can read.</li>
-</ul>
-<div class="callout ms"><p>When asked for two features of the DOM other than "a map of the page that JavaScript can read", marks went for: it turns the page into an object or gives an API; it lets JavaScript change appearance or reach methods; objects are self-contained bundles of data; it is language neutral. "It changes content" on its own was not enough.</p></div>
-
-<h3 class="sub-title">Accessing content: selecting elements</h3>
-<p class="explanation">The <code>document</code> object is the top of the tree. Its methods find elements. Each returns an object (or a list of objects).</p>
-<div class="table-wrap"><table><thead><tr><th>Method</th><th>Finds</th></tr></thead><tbody>
-<tr><td><code>document.getElementById("menu")</code></td><td>the one element with <code>id="menu"</code></td></tr>
-<tr><td><code>document.getElementsByClassName("note")</code></td><td>a list of elements with that class</td></tr>
-<tr><td><code>document.getElementsByTagName("p")</code></td><td>a list of all <code>&lt;p&gt;</code> elements</td></tr>
-<tr><td><code>document.querySelector("#menu li")</code></td><td>the first element matching a CSS selector</td></tr>
-<tr><td><code>document.querySelectorAll(".note")</code></td><td>a list of all elements matching a CSS selector</td></tr>
+<h3 class="sub-title">Models and simulations</h3>
+<p class="explanation">A <strong>model</strong> is a representation of a real system. A computer model stores the <strong>variables</strong> (the values that can change, such as price or number of customers) and the <strong>rules</strong> (formulas and conditions) that link them. A <strong>simulation</strong> uses a model to imitate how the real system behaves, often over time, with changing or random inputs, so that people can study it or be trained on it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Model</th><th>Simulation</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>The data, formulas and rules that represent the system</td><td>Running the model to see what happens, often over time</td></tr>
+<tr><td>Example</td><td>A spreadsheet of a company's costs and income</td><td>A flight simulator that responds to the pilot's controls</td></tr>
 </tbody></table></div>
 
-<h3 class="sub-title">Updating content</h3>
-<p class="explanation">Once you hold an element, you change it by setting its properties.</p>
-<div class="table-wrap"><table><thead><tr><th>Property or method</th><th>Does</th></tr></thead><tbody>
-<tr><td><code>element.innerHTML</code></td><td>reads or sets the HTML inside the element</td></tr>
-<tr><td><code>element.textContent</code></td><td>reads or sets the plain text inside the element</td></tr>
-<tr><td><code>element.value</code></td><td>reads or sets what is in a form field</td></tr>
-<tr><td><code>element.style.color</code></td><td>sets one CSS property (written in camelCase, such as <code>backgroundColor</code>)</td></tr>
-<tr><td><code>element.src</code></td><td>sets the file an image uses</td></tr>
-<tr><td><code>element.setAttribute("alt", "A cat")</code></td><td>sets any attribute</td></tr>
-<tr><td><code>element.classList.add("hidden")</code></td><td>adds a CSS class (also <code>remove</code> and <code>toggle</code>)</td></tr>
+<h3 class="sub-title">What-if analysis</h3>
+<p class="explanation"><strong>What-if analysis</strong> means changing the input values of a model to see the effect on the outputs. Because a spreadsheet recalculates automatically, every result that depends on the changed cell updates at once.</p>
+<h4>Predict the result of changing data</h4>
+<p class="explanation">You change one input to answer a question such as "what if the selling price rises to $10?". The model shows the new profit straight away, so you can predict the result before doing it in real life.</p>
+<h4>Change data to model different scenarios</h4>
+<p class="explanation">A <strong>scenario</strong> is a set of input values that describes one possible situation (best case, expected case, worst case). You enter each set in turn, or store them as named scenarios, and compare the outputs. A table of scenarios can list each input value with its result, so the best one can be highlighted.</p>
+
+<p class="explanation">This small model is used in the examples below. A company sells one product.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Cell</th><th>Label</th><th>Value or formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>B2</td><td>Fixed costs ($)</td><td>12000</td><td>12000</td></tr>
+<tr><td>B3</td><td>Cost to make one item ($)</td><td>4.50</td><td>4.50</td></tr>
+<tr><td>B4</td><td>Selling price ($)</td><td>9.00</td><td>9.00</td></tr>
+<tr><td>B5</td><td>Number sold</td><td>2000</td><td>2000</td></tr>
+<tr><td>B7</td><td>Income</td><td><code>=B4*B5</code></td><td>18000</td></tr>
+<tr><td>B8</td><td>Total costs</td><td><code>=B2+B3*B5</code></td><td>21000</td></tr>
+<tr><td>B9</td><td>Profit</td><td><code>=B7-B8</code></td><td>-3000</td></tr>
 </tbody></table></div>
 
-<div class="runner" data-lang="web" data-title="Select an element and change it"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;body&gt;
-&lt;h1 id="title"&gt;Hello&lt;/h1&gt;
-&lt;img id="pic" src="" alt="" width="60"&gt;
-&lt;p&gt;&lt;button onclick="change()"&gt;Change the page&lt;/button&gt;&lt;/p&gt;
-&lt;script&gt;
-function change() {
-  var h = document.getElementById("title");   // select
-  h.textContent = "Changed by JavaScript";    // update text
-  h.style.color = "crimson";                  // update style
-  document.getElementById("pic").alt = "New alt text";
-}
-&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></div>
-
-<div class="callout tip"><p>The pattern is always: <strong>select, then change</strong>. If the code does nothing, check the id in <code>getElementById</code> matches the HTML exactly, including capital letters.</p></div>
-
-<h3 class="sub-title">Worked example: enlarging a picture</h3>
-<p class="explanation">A past practical asked for clicking a small image to show a large version in the same window. The idea: the small image calls a function, and the function sets the source of a big image to the clicked one.</p>
-<div class="derive" data-title="Click a thumbnail to enlarge it">
-<div class="step"><p>Task: clicking a small picture shows a large version, staying on the same page.</p></div>
-<div class="step"><p>HTML: a big image with an id, and small images that pass themselves to a function.</p><pre class="code" data-lang="html"><code>&lt;img id="big" src="" alt="Large view"&gt;
-&lt;img src="cat.jpg" onclick="enlargeImage(this)"&gt;</code></pre></div>
-<div class="step"><p>JavaScript: copy the clicked image's source into the big image.</p><pre class="code" data-lang="js"><code>function enlargeImage(small) {
-  document.getElementById("big").src = small.src;
-}</code></pre><p class="why"><code>this</code> is the element that was clicked. Setting <code>src</code> on <code>big</code> changes only the large picture, so it is not skewed or moved, and the user stays on the page.</p></div>
+<div class="derive" data-title="What-if: changing the price and the number sold">
+<div class="step"><p>Question: what is the profit if the price rises to $10.00? And what if, at $10.00, only 1800 are sold?</p></div>
+<div class="step"><p>Change B4 to <code>10</code>. B7 becomes 10 &times; 2000 = 20000. B8 is still 21000. B9 shows -1000.</p></div>
+<div class="step"><p>Now change B5 to <code>1800</code>. B7 = 18000; B8 = 12000 + 4.50 &times; 1800 = 20100; B9 = -2100.</p><p class="why">Only the inputs (B4, B5) were typed; the outputs (B7 to B9) recalculated automatically. Describe what-if answers this way: name the input cells you change and the output cell you watch.</p></div>
 </div>
-<div class="callout ms"><p>For the enlarge-image practical the marks were for: the clicked picture is the one enlarged, it is not skewed, the user stays on the original page, and everything works through the <code>enlargeImage()</code> function.</p></div>
+<div class="callout ms"><p>"Explain how to use what-if analysis on three factors, referring to specific cells" (3 marks): one mark for each factor, given as a change to a named input cell (for example change D1, the audience size; change C6, the price of snacks) and observing the profit cell change. Always give the cell reference.</p></div>
 
-<h3 class="sub-title">Changing the structure</h3>
-<p class="explanation">You can also add and remove nodes while the page is open.</p>
-<div class="runner" data-lang="web" data-title="Add and remove list items"><pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;body&gt;
-&lt;ul id="list"&gt;&lt;li&gt;First&lt;/li&gt;&lt;/ul&gt;
-&lt;button onclick="addItem()"&gt;Add&lt;/button&gt;
-&lt;button onclick="removeItem()"&gt;Remove last&lt;/button&gt;
-&lt;script&gt;
-function addItem() {
-  var li = document.createElement("li");      // make a node
-  li.textContent = "New item";
-  document.getElementById("list").appendChild(li);  // put it in the tree
-}
-function removeItem() {
-  var list = document.getElementById("list");
-  if (list.lastElementChild) {
-    list.removeChild(list.lastElementChild);
-  }
-}
-&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></div>
+<h4>Goal seek</h4>
+<p class="explanation"><strong>Goal seek</strong> finds the input value needed to reach a target result. It changes one input cell, trying values until the formula cell equals the target. It saves trial and error.</p>
+<ol>
+<li>Select the cell holding the result formula (the <strong>set cell</strong>), here B9 (profit).</li>
+<li>Open the goal seek tool (usually under what-if analysis).</li>
+<li>Set cell: <code>B9</code>. To value: the target, <code>0</code> for break-even.</li>
+<li>By changing cell: the input to vary, <code>B5</code> (number sold).</li>
+<li>Run it, read the answer, and choose whether to keep it.</li>
+</ol>
+<div class="derive" data-title="Goal seek: break-even number sold">
+<div class="step"><p>With price $9.00, how many items must be sold to break even (profit = 0)?</p></div>
+<div class="step"><p>Goal seek: set cell B9, to value 0, by changing cell B5.</p></div>
+<div class="step"><p>B5 becomes 2666.67. Check: income 9 &times; 2666.67 = 24000; costs 12000 + 4.50 &times; 2666.67 = 24000; profit 0.</p></div>
+<div class="step"><p>You cannot sell part of an item, so the company must sell 2667.</p><p class="why">A goal seek answer may be unsatisfactory: a decimal where a whole number is needed, a value that is impossible in real life (more seats than a venue holds), or a result that relies on other assumptions that may be wrong.</p></div>
+</div>
+<div class="callout ms"><p>"Describe how goal seek finds the audience size for a $5000 profit" (4 marks): select the profit cell (D21) and goal seek; enter 5000 as the target value; set the changing cell to the audience size (D1); plus one mark for a limitation, such as a decimal audience or the venue's capacity.</p></div>
 
-<div class="callout warn"><p><code>getElementsByClassName</code> and <code>querySelectorAll</code> return a <strong>list</strong>. You cannot write <code>.style</code> on the list. Pick one item with <code>[0]</code> or loop through it.</p></div>
+<h4>Uses of what-if analysis</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>Inputs that are changed</th><th>What is predicted</th></tr></thead>
+<tbody>
+<tr><td>Financial forecasting</td><td>Prices, sales, costs, interest and exchange rates</td><td>Future income, profit, cash flow; the break-even point</td></tr>
+<tr><td>Population growth</td><td>Birth rate, death rate, migration</td><td>Future population, so schools, hospitals and housing can be planned</td></tr>
+<tr><td>Climate change</td><td>Greenhouse gas emissions, deforestation, ice cover</td><td>Future temperatures, sea levels, effect of policies to cut emissions</td></tr>
+<tr><td>Weather systems</td><td>Air pressure, temperature, humidity, wind speed and direction from many sensors</td><td>Forecasts of rain, storms and temperature, and warnings of severe weather</td></tr>
+<tr><td>Queue management</td><td>Arrival rate of customers, number of tills or servers, time to serve each person</td><td>Waiting times and queue lengths, so the right number of staff can be scheduled</td></tr>
+<tr><td>Traffic flow</td><td>Number of vehicles, light timings, number of lanes, speed limits</td><td>Jams and journey times; the best timing for traffic lights or a new road layout</td></tr>
+<tr><td>Construction</td><td>Materials, sizes, loads, wind and earthquake forces, costs</td><td>Whether a building or bridge is safe and how much it will cost, before it is built</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Building a spreadsheet model: worked tasks</h3>
+<p class="explanation">Practical papers give a partly built model and ask for formulas, test data and results. Plan the formula in words first, then convert it to cell references.</p>
+
+<h4>Rounding in a construction model</h4>
+<p class="explanation">A model works out how many tiles are needed for a wall. Part tiles count as whole tiles, and 5% extra is added for breakage.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Cell</th><th>Contents</th><th>Example value</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Wall width (m)</td><td>3.2</td></tr>
+<tr><td>B4</td><td>Wall height (m)</td><td>2.5</td></tr>
+<tr><td>B13</td><td>Tile width (cm)</td><td>30</td></tr>
+<tr><td>B14</td><td>Tile height (cm)</td><td>20</td></tr>
+<tr><td>B16</td><td>Tiles needed</td><td>formula</td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="text"><code>B16  =ROUNDUP(ROUNDUP(100*B3/B13,0)*ROUNDUP(100*B4/B14,0)*1.05,0)</code></pre>
+<div class="derive" data-title="Checking the tile formula">
+<div class="step"><p>Tiles across: 100 &times; 3.2 = 320 cm; 320 / 30 = 10.67, rounded up to 11.</p></div>
+<div class="step"><p>Tiles down: 250 / 20 = 12.5, rounded up to 13.</p></div>
+<div class="step"><p>11 &times; 13 = 143 tiles; 143 &times; 1.05 = 150.15, rounded up to 151.</p><p class="why">The 100 converts metres to centimetres so the units match. ROUNDUP with 0 decimal places gives whole tiles.</p></div>
+</div>
+
+<h4>A simulation using random numbers</h4>
+<p class="explanation">A game show model: a gift is in one of three boxes; the player picks one. Should the player keep the box or swap? Each row is one simulated game.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Column</th><th>Contents</th><th>Formula in row 6</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Box holding the gift</td><td><code>=RANDBETWEEN(1,3)</code></td></tr>
+<tr><td>B</td><td>Box chosen</td><td><code>=RANDBETWEEN(1,3)</code></td></tr>
+<tr><td>C</td><td>Result if the player keeps</td><td><code>=IF(B6=A6,"WIN","LOSE")</code></td></tr>
+<tr><td>D</td><td>Result if the player swaps</td><td><code>=IF(B6=A6,"LOSE","WIN")</code></td></tr>
+</tbody></table></div>
+<pre class="code" data-lang="text"><code>Rows 6 to 1505 hold 1500 games (replicate row 6 down).
+F3  =COUNTIF(C6:C1505,"WIN")      wins if keeping
+G3  =COUNTIF(D6:D1505,"WIN")      wins if swapping
+H3  =G3/1500                      formatted as a percentage</code></pre>
+<p class="explanation">F3 + G3 must equal 1500. Each time the sheet recalculates, new random numbers give a new set of games; swapping wins about two thirds of the time.</p>
+<div class="runner" data-lang="python" data-title="Simulating 1500 games"><pre>import random
+
+games = 1500
+keep_wins = 0
+swap_wins = 0
+for game in range(games):
+    gift = random.randint(1, 3)
+    chosen = random.randint(1, 3)
+    if chosen == gift:
+        keep_wins += 1
+    else:
+        swap_wins += 1
+
+print("Keep wins:", keep_wins)
+print("Swap wins:", swap_wins)
+print("Swap win %:", round(100 * swap_wins / games, 1))</pre></div>
+
+<div class="callout tip"><p>In practical tasks, test the model with the data given and screenshot the inputs and results. Check one answer by hand. Use absolute references (<code>$F$21</code>) for fixed values such as a price per unit, so the formula replicates correctly. If a result should be blank when a condition fails, wrap the formula: <code>=IF(C14&lt;&gt;"","",B15*B16*B17)</code>.</p></div>
+
+<h3 class="sub-title">Characteristics of modelling software</h3>
+<p class="explanation">Spreadsheet software is the most common modelling software. These features make it suitable:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Characteristic</th><th>Why it helps modelling</th></tr></thead>
+<tbody>
+<tr><td>Formulas and pre-written functions</td><td>Represent the rules of the system (SUM, IF, VLOOKUP, ROUNDUP).</td></tr>
+<tr><td>Automatic recalculation</td><td>Changing one input updates every result, so what-if questions are answered at once.</td></tr>
+<tr><td>Replication with relative and absolute referencing</td><td>One formula is copied down many rows (for example many years or many simulated games) and still refers to the right cells.</td></tr>
+<tr><td>What-if analysis, scenarios and goal seek</td><td>Compare situations and work backwards from a target.</td></tr>
+<tr><td>Lookup tables</td><td>Store rates or constants (soil types, tax bands) used by the formulas.</td></tr>
+<tr><td>Graphs and charts</td><td>Show trends; they update automatically when the data changes.</td></tr>
+<tr><td>Conditional formatting</td><td>Highlights results that need attention, such as a loss or a late bus.</td></tr>
+<tr><td>Validation and input forms</td><td>Stop invalid inputs, so the model gives sensible results.</td></tr>
+<tr><td>Cell protection</td><td>Stops users changing the formulas by mistake, while letting them change inputs.</td></tr>
+<tr><td>Macros</td><td>Automate repeated tasks, such as running a scenario or resetting inputs.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe characteristics that make spreadsheet software suitable for modelling" (6 marks): one mark per characteristic with its use, from what-if analysis, formulae and functions, automatic recalculation, macros, lookup tables, goal seek, conditional formatting, charts, replication, absolute and relative referencing, cell protection, input forms. If the question says "besides automatic recalculation", do not use it.</p></div>
+
+<h3 class="sub-title">The need for computer models</h3>
+<ul>
+<li><strong>What-if questions</strong>: test many possibilities quickly before a real decision.</li>
+<li><strong>Lower cost</strong>: no need to build a real prototype (a bridge, a reactor) and rebuild it if it fails; no wasted materials.</li>
+<li><strong>Safety</strong>: dangerous situations (a reactor meltdown, a plane engine fire) are tested with no risk to life.</li>
+<li><strong>Time</strong>: slow processes (population growth, climate change, slow reactions) can be run in seconds; fast processes can be slowed down to study them.</li>
+<li><strong>The unobservable and the one-off</strong>: events that cannot be seen or repeated in real life (an earthquake, a nuclear reaction inside a core) can be studied.</li>
+<li><strong>Easy to change</strong>: it is cheaper and easier to modify a model than the real thing, and too dangerous to modify a working reactor.</li>
+<li><strong>Complexity</strong>: models handle many variables and calculations that people cannot do by hand.</li>
+</ul>
+<div class="callout ms"><p>"Explain why a construction company produces a computer model of a bridge before building it" (5 marks): avoids costly rebuilding; avoids wasted materials; easier and cheaper to modify the model; too dangerous to modify the real bridge; can test predictions and ask what-if questions (such as high winds or heavy loads).</p></div>
+
+<h3 class="sub-title">The effectiveness of spreadsheet models</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Strengths</th><th>Limitations</th></tr></thead>
+<tbody>
+<tr><td>Complex calculations are done quickly and accurately.</td><td>Cannot include every variable, so results can be inaccurate or misleading; unpredictable events (a pandemic, a strike) are not in the model.</td></tr>
+<tr><td>Automatic recalculation gives quick answers to what-if questions.</td><td>The model is only as good as its formulas and data: one wrong formula spoils every result.</td></tr>
+<tr><td>Graphs update automatically, showing trends.</td><td>Complex formulas need experts to build, which is costly and time consuming.</td></tr>
+<tr><td>Consistent: the same inputs always give the same results.</td><td>Limited size and speed for very large models (weather, climate); may lack specialist functions, so extra software is needed.</td></tr>
+<tr><td>Formulas can be replicated; templates can be reused.</td><td>Users need training to build and use the model.</td></tr>
+<tr><td>Data can be imported or linked from databases and downloads.</td><td>Anyone with the file can edit it, so different versions appear and errors creep in unless cells are protected.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Evaluate" or "analyse the effectiveness" (6 or 8 marks): give points on both sides, each explained in the scenario, and end with a conclusion (for example "spreadsheets are effective for short-term financial forecasts, but large models such as weather forecasting need specialist software and supercomputers"). A bulleted list without expansion is capped (usually at 6).</p></div>
+<div class="callout example"><p>Weather forecasting uses computer models fed with readings from thousands of sensors. They are faster and more reliable than manual forecasting, can predict patterns further ahead, and compare trends. But they need supercomputers (expensive), have many variables (pressure, temperature, humidity, wind), and forecasters must still evaluate the output.</p></div>
+
+<h3 class="sub-title">Using models to create and run simulations</h3>
+<p class="explanation">A simulation runs a model so people can see what would happen, or practise, without the real event. The model holds the rules (for example how a plane responds to its controls); the simulation feeds in conditions and the user's actions and shows the results.</p>
+
+<h4>Natural disaster planning</h4>
+<p class="explanation">Models of earthquakes, floods, tsunamis, hurricanes and wildfires use data about land height, rivers, buildings, population and past events. Simulations show which areas would be affected, how people could be evacuated, where to place shelters and emergency services, and how strong buildings and flood defences must be. Evacuation simulations (such as emptying a large building) test escape routes without the risk of a stampede or lost working time.</p>
+<ul>
+<li>Benefits: plans are tested before a disaster; no risk to people; many scenarios can be run.</li>
+<li>Drawbacks: human behaviour in panic is hard to predict; too many variables; experts are expensive and models take time to create.</li>
+</ul>
+
+<h4>Pilot training</h4>
+<p class="explanation">A <strong>flight simulator</strong> is a copy of an aircraft cockpit, with the same controls and instruments, on a motion platform. Screens or projectors show computer-generated views of the outside. The software holds the rules of how the aircraft behaves and a database of airports. The instructor can set weather, time of day, and faults such as an engine failure.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Dangerous situations (engine fire, storms) can be practised without risking the trainee's life or an aircraft.</td><td>Cannot be fully realistic: the stress and fear of a real emergency are missing.</td></tr>
+<tr><td>Cheaper: no fuel, no wear on real aircraft, less pollution.</td><td>Pilots may become overconfident after training on the simulator.</td></tr>
+<tr><td>Scenarios can be repeated until mastered, and performance recorded and analysed.</td><td>Only covers what the software was programmed with; no fatigue from long flights.</td></tr>
+<tr><td>Any airport, weather or time of day can be chosen.</td><td>Very expensive to buy and maintain.</td></tr>
+</tbody></table></div>
+
+<h4>Learning to drive a car</h4>
+<p class="explanation">A driving simulator has a seat, steering wheel, pedals and gear stick in front of screens showing the road. Learners practise before or alongside real lessons.</p>
+<ul>
+<li>Benefits: safe, with no damage to cars or people; critical events (a child running into the road, ice, fog, night) can be simulated and repeated; reaction times can be measured and recorded; builds confidence; lessons can be personalised.</li>
+<li>Drawbacks: other road users' behaviour is hard to model; not enough data to make it fully accurate; costly hardware; may give a false sense of security, so learners drive recklessly; it is not the real world.</li>
+</ul>
+
+<h4>Nuclear science research</h4>
+<p class="explanation">Models simulate nuclear reactions and the design of reactors and power plants before anything is built.</p>
+<ul>
+<li>Benefits: avoids safety problems such as meltdowns and radiation leaks; cuts costs; gives quick results for reactions that are too slow (or too fast) to observe; cheap to redesign; extreme conditions and hard-to-observe scenarios can be modelled.</li>
+<li>Drawbacks: cannot exactly recreate the real world, so results may be inaccurate if variables are missing; complex to develop; specialists are needed to build and analyse the model, which is costly.</li>
+</ul>
+<div class="callout ms"><p>"Discuss the benefits and drawbacks of simulations" (8 marks) is marked with a maximum for each side (often 6 or 7) and 1 mark may be given for defining a simulation. Benefits credited: cost, safety, extreme and repeatable conditions, results recorded and analysed. Drawbacks credited: hard to simulate every condition, cost of hardware and experts, not fully realistic, overconfidence, wrong inputs give wrong results.</p></div>
+<div class="callout warn"><p>Do not write only "it is cheaper". Say what is cheaper and why: "no fuel is used and no real aircraft is at risk of damage, so training costs less".</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">What is the DOM?</p><div class="mcq-options"><button data-why="The DOM is not a language. It is a model of the page that JavaScript uses.">A programming language for web pages</button><button data-correct>A tree of objects that represents the page in the browser</button><button data-why="CSS styles the page. The DOM is the structure JavaScript works on.">A file that stores CSS rules</button><button data-why="The DOM is held by the browser, not on a server database.">A database on the web server</button></div><p class="mcq-why">The browser builds the DOM from the HTML and JavaScript uses it to read and change the page.</p></div>
-<div class="mcq"><p class="mcq-q">Which line sets the text of the element with id "msg"?</p><div class="mcq-options"><button data-why="getElementsByID is not a method and the name has a capital error; also the method returns the element, not text.">document.getElementsByID("msg") = "Hi";</button><button data-why="There is no msg object at the top level of the page.">msg.text = "Hi";</button><button data-correct>document.getElementById("msg").textContent = "Hi";</button><button data-why="getElementById needs the id as a string and does not take a value this way.">document.getElementById("msg", "Hi");</button></div><p class="mcq-why">Select with <code>getElementById</code>, then set a property.</p></div>
-<div class="mcq"><p class="mcq-q">Which is a correct feature of the DOM?</p><div class="mcq-options"><button data-why="That would reload the page. The DOM changes it live.">It needs the page to reload after each change</button><button data-why="The DOM is language neutral, not only for JavaScript.">It can only be used by JavaScript</button><button data-correct>It gives the page as objects with an API</button><button data-why="It does not store user passwords.">It stores user passwords</button></div><p class="mcq-why">Turning the page into objects with properties and methods is the key feature.</p></div>
-<div class="mcq"><p class="mcq-q">Why does <code>document.getElementsByClassName("note").style.color = "red"</code> fail?</p><div class="mcq-options"><button data-why="Colour is a valid style property.">Red is not a colour</button><button data-why="The method name is correct.">getElementsByClassName does not exist</button><button data-why="Class names can be any text.">Class names cannot be strings</button><button data-correct>It returns a list, so you must choose an item first</button></div><p class="mcq-why">Use <code>[0]</code> or a loop to reach each element in the list.</p></div>
+<div class="mcq"><p class="mcq-q">A manager wants to know what price gives a profit of exactly $5000. Which tool finds this without trial and error?</p><div class="mcq-options"><button data-why="Conditional formatting only changes how cells look.">Conditional formatting</button><button data-correct>Goal seek</button><button data-why="Validation checks inputs; it does not find a value.">Data validation</button><button data-why="Sorting reorders rows; it does not calculate.">Sorting</button></div><p class="mcq-why">Goal seek sets the profit cell to 5000 by changing the price cell.</p></div>
+<div class="mcq"><p class="mcq-q">Which feature lets what-if questions be answered as soon as an input is changed?</p><div class="mcq-options"><button data-why="Protection stops changes; it does not produce results.">Cell protection</button><button data-why="Macros automate tasks but are not needed to update results.">Macros</button><button data-correct>Automatic recalculation</button><button data-why="Lookup tables store values; they do not update results by themselves.">Lookup tables</button></div><p class="mcq-why">Every formula that depends on the changed cell is recalculated at once.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a limitation of a spreadsheet model for forecasting population growth?</p><div class="mcq-options"><button data-why="Graphs updating is a strength.">Graphs update automatically</button><button data-why="Consistency is a strength.">The same inputs give the same results</button><button data-correct>It cannot include every variable, so the forecast may be misleading</button><button data-why="Fast calculation is a strength.">It calculates quickly</button></div><p class="mcq-why">Unpredictable events and missing variables make long-term forecasts inaccurate.</p></div>
+<div class="mcq"><p class="mcq-q">Wall width 2.1 m, tile width 30 cm. How many tiles across does <code>=ROUNDUP(100*B3/B13,0)</code> give?</p><div class="mcq-options"><button data-why="210 / 30 is exactly 7; there is no part tile.">8</button><button data-why="That ignores the conversion from metres to centimetres.">1</button><button data-why="That divides metres by centimetres without converting.">0.07</button><button data-correct>7</button></div><p class="mcq-why">100 &times; 2.1 = 210 cm; 210 / 30 = 7 exactly, so ROUNDUP leaves it at 7.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of training pilots on a flight simulator?</p><div class="mcq-options"><button data-why="Practising emergencies safely is an advantage.">Emergencies can be practised safely</button><button data-correct>Pilots may become overconfident</button><button data-why="Saving fuel is an advantage.">No fuel is used</button><button data-why="Repeating scenarios is an advantage.">Scenarios can be repeated</button></div><p class="mcq-why">The simulator lacks real stress, so some pilots feel more ready than they are.</p></div>
 
-<!-- coverage: "understand how the DOM allows JavaScript to access and update the content of a web page while it is in the browser window" -> What the DOM is; Accessing content; Updating content; Changing the structure (h3) -->
-<!-- coverage: past-paper features of the DOM (object, API, language neutral) -> Features of the DOM (h3) -->
+<!-- coverage: "what-if analysis: predict the result of changing data" -> What-if analysis (h3) / Predict the result of changing data (h4); worked example -->
+<!-- coverage: "what-if analysis: change data to model different scenarios" -> Change data to model different scenarios (h4) -->
+<!-- coverage: "what-if analysis: goal seek" -> Goal seek (h4): steps, break-even worked example, ms callout -->
+<!-- coverage: "uses: financial forecasting" -> Uses of what-if analysis (h4) table row; break-even model -->
+<!-- coverage: "uses: population growth" -> Uses table row -->
+<!-- coverage: "uses: climate change" -> Uses table row -->
+<!-- coverage: "uses: weather systems" -> Uses table row; weather example callout -->
+<!-- coverage: "uses: queue management" -> Uses table row -->
+<!-- coverage: "uses: traffic flow" -> Uses table row -->
+<!-- coverage: "uses: construction" -> Uses table row; Rounding in a construction model (h4); bridge ms callout -->
+<!-- coverage: "the characteristics of modelling software" -> Characteristics of modelling software (h3) table -->
+<!-- coverage: "the need for computer models" -> The need for computer models (h3) -->
+<!-- coverage: "the effectiveness of spreadsheet models" -> The effectiveness of spreadsheet models (h3) table -->
+<!-- coverage: "simulations: natural disaster planning" -> Using models to create and run simulations (h3) / Natural disaster planning (h4) -->
+<!-- coverage: "simulations: pilot training" -> Pilot training (h4) table -->
+<!-- coverage: "simulations: learning to drive a car" -> Learning to drive a car (h4) -->
+<!-- coverage: "simulations: nuclear science research" -> Nuclear science research (h4) -->
+<!-- coverage: (digest, practical) building and testing a spreadsheet model -> Building a spreadsheet model: worked tasks (h3): ROUNDUP tiles formula, RANDBETWEEN/COUNTIF simulation, Python runner -->

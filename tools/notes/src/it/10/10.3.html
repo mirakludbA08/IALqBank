@@ -1,94 +1,128 @@
-<h2 class="section-title" id="sp-10-3"><span class="spec-badge"><small>Spec</small>10.3</span>Principles of usability</h2>
+<h2 class="section-title" id="sp-10-3"><span class="spec-badge"><small>Spec</small>10.3</span>Data dictionary</h2>
 
-<div class="callout spec"><ul>
-<li>Design navigation that is easy to understand: horizontal scroll menus, vertical menus, dropdown menus, breadcrumb navigation and button groups.</li>
-<li>Know how to target specific devices and browsers: cross-browser compatibility, functionality and usability testing, code validation and browser development tools.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: identify the data types text, alphanumeric, numeric (integer, decimal, currency), percentage, date and time, and Boolean (logical: yes/no, true/false), and choose the right one for a piece of data with a reason; name and describe the components of a data dictionary; and create a data dictionary for a given set of data and situation, choosing suitable field names, data types, field sizes, keys and validation.</p></div>
 
 <ul class="key-concepts">
-<li><b>Usability</b> is how easily users can reach their goal on the site.</li>
-<li>Choose the menu type to suit the number of pages and the screen size.</li>
-<li><b>Functionality testing</b> checks the page works. <b>Usability testing</b> checks it is easy to use.</li>
-<li>Validate HTML and CSS with the W3C validators to find errors.</li>
-<li>Browser developer tools (F12) inspect and test code, and emulate devices.</li>
+<li>A <strong>data dictionary</strong> is data about the data (metadata): a table that describes every table and field in a database.</li>
+<li>Its main components: table name, field name, data type, field size, format, validation, default value, description, keys and relationships.</li>
+<li>Telephone numbers, ID codes and postcodes are text (alphanumeric), not numbers: they may have a leading zero, spaces or letters, and are never used in calculations.</li>
+<li>Use integer for whole counts, decimal (real) for fractions, currency for money (2 decimal places and a symbol), Boolean for anything with only two states.</li>
+<li>In the practical exam, fields must be atomic, with short names and no spaces, and a text field's size should fit its longest value.</li>
 </ul>
 
-<h3 class="sub-title">Intuitive navigation systems</h3>
-<p class="explanation">A <b>navigation system</b> helps users find pages. It should be easy to find, consistent on every page, clearly labelled and usable on all screen sizes. Menus are built from a <code>&lt;nav&gt;</code> containing a list of links.</p>
-<div class="table-wrap"><table><thead><tr><th>Menu</th><th>What it is</th><th>Good for</th><th>Drawbacks</th></tr></thead><tbody>
-<tr><td><b>Horizontal scroll menu</b></td><td>A row of links across the page. If there are too many for the screen, the row scrolls sideways.</td><td>Phones and small screens; a few top-level pages; swipe is natural.</td><td>Some items are hidden off-screen and may be missed.</td></tr>
-<tr><td><b>Vertical menu</b></td><td>A column of links, usually down the side.</td><td>Many items; works on small and large screens; easy to scan.</td><td>Takes up space that content could use.</td></tr>
-<tr><td><b>Dropdown menu</b></td><td>A main item opens a list of sub-items on hover or click. A "hamburger" icon is a common form on mobile.</td><td>Saves space; groups many pages.</td><td>Hover does not work on touch screens; items are hidden; small targets are hard to hit; the icon must be recognisable.</td></tr>
-<tr><td><b>Breadcrumb navigation</b></td><td>A trail showing where you are, for example Home &gt; Shop &gt; Shoes. Each part is a link back.</td><td>Large sites with many levels; shows location and gives a quick way back.</td><td>Little value on a small, shallow site. It does not replace the main menu.</td></tr>
-<tr><td><b>Button group</b></td><td>A set of buttons side by side for related choices (such as Day, Week, Month, or Previous and Next).</td><td>Clear, big touch targets; related actions together; easy on phones.</td><td>Space for only a few buttons; labels must be short and clear.</td></tr>
+<h3 class="sub-title">Data types</h3>
+<p class="explanation">The <strong>data type</strong> of a field says what kind of data it can hold. It decides how the data is stored, how much storage it uses, what validation is possible, and what you can do with it (you can add numbers but not text).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Data type</th><th>What it holds</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><strong>Text</strong></td><td>Characters treated as words, not numbers. In many textbooks text means letters only (and spaces).</td><td>Surname "Silva", Town "Lagos"</td></tr>
+<tr><td><strong>Alphanumeric</strong></td><td>Any mixture of letters, digits, spaces and punctuation. Numbers stored this way cannot be used in calculations. In database software this is the same "text" type.</td><td>Product code "AB123456", phone "0161 496 0000", email address</td></tr>
+<tr><td><strong>Numeric: integer</strong></td><td>Whole numbers only, positive or negative.</td><td>Number of children 2, items in stock 140</td></tr>
+<tr><td><strong>Numeric: decimal</strong> (real)</td><td>Numbers with a fractional part. The number of decimal places can be set.</td><td>Weight 0.125, processor speed 3.6</td></tr>
+<tr><td><strong>Numeric: currency</strong></td><td>Money. A number shown with a currency symbol and a fixed number of decimal places (usually 2).</td><td>Price $100.50, Cost &pound;25.00</td></tr>
+<tr><td><strong>Percentage</strong></td><td>A number stored as a decimal fraction and displayed with a % sign: 0.15 is shown as 15%.</td><td>Discount 15%, exam score 72%</td></tr>
+<tr><td><strong>Date</strong> and <strong>time</strong></td><td>A date, a time, or both. Stored as a value, so dates can be sorted, compared and subtracted, and shown in many formats (dd/mm/yyyy, 12 May 2025, HH:mm).</td><td>Date of birth 14/03/2008, departure time 09:45</td></tr>
+<tr><td><strong>Boolean</strong> (logical)</td><td>Only two possible values: yes/no or true/false. Uses very little storage (one byte, or less).</td><td>Paid? Yes; Employed True; Over_21 No</td></tr>
 </tbody></table></div>
+<div class="callout warn"><p>A field holding digits is not always numeric. Ask: will it ever be used in a calculation? Could it start with 0 or contain a space, a + or a letter? A phone number stored as a number loses its leading zero (01614960000 becomes 1614960000). Use text (alphanumeric).</p></div>
+<div class="callout tip"><p>Numeric types can be subdivided (integer, decimal, currency); a Boolean represents one of two states; a numeric field cannot contain text; an alphanumeric field can contain punctuation. These were the true statements in a "tick four" question.</p></div>
 
-<pre class="code" data-lang="html"><code>&lt;nav aria-label="Breadcrumb"&gt;
-    &lt;ol&gt;
-        &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="shop.html"&gt;Shop&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;Shoes&lt;/li&gt;
-    &lt;/ol&gt;
-&lt;/nav&gt;</code></pre>
+<h4>Choosing a data type: worked examples</h4>
+<p class="explanation">Questions ask for the most suitable type and a reason, often a reason why the other types are unsuitable.</p>
+<div class="derive" data-title="Choose a data type and give a reason">
+<div class="step"><p>A telephone number such as 0161 496 0000.</p><p>Text (alphanumeric): it has a leading 0 that a number would lose, it contains spaces, and no calculations are done with it.</p></div>
+<div class="step"><p>A fraction such as 0.125.</p><p>Decimal (real): it is not a whole number, so integer is unsuitable, and it is used in calculations, so text is unsuitable.</p></div>
+<div class="step"><p>The number of children in a family.</p><p>Integer: you cannot have part of a child, and decimal would use more storage than needed.</p></div>
+<div class="step"><p>Whether a person is employed or not.</p><p>Boolean: only two states (yes/no), and text would use more storage and allow inconsistent entries.</p></div>
+<div class="step"><p>An amount of money such as $100.50.</p><p>Currency: it shows the currency symbol and fixed 2 decimal places, unlike integer or decimal; text would stop it being used in calculations.</p><p class="why">The pattern is always: the type, then why it fits (whole, fractional, money, two states, has leading zeros), then why the obvious alternative does not.</p></div>
+</div>
 
-<div class="runner" data-lang="web" data-title="Horizontal scroll menu and button group"><pre>&lt;style&gt;
-nav { overflow-x: auto; white-space: nowrap; background: #0b2a4a; }
-nav a { display: inline-block; padding: 12px 16px; color: #fff; text-decoration: none; }
-.group button { padding: 8px 16px; border: 1px solid #0b2a4a; background: #fff; margin-right: -1px; }
-&lt;/style&gt;
-&lt;nav&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;a href="#"&gt;Hives&lt;/a&gt;&lt;a href="#"&gt;Honey&lt;/a&gt;&lt;a href="#"&gt;Shop&lt;/a&gt;&lt;a href="#"&gt;Blog&lt;/a&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/nav&gt;
-&lt;p&gt;View by:&lt;/p&gt;
-&lt;div class="group"&gt;&lt;button&gt;Day&lt;/button&gt;&lt;button&gt;Week&lt;/button&gt;&lt;button&gt;Month&lt;/button&gt;&lt;/div&gt;</pre></div>
-
-<div class="callout ms"><p>For "assess the suitability of horizontal scrolling menu, vertical menu, dropdown menus and breadcrumbs for a 10-page responsive site" the marks are for: ten pages and different screen sizes; a scrolling menu suits mobile; a vertical menu works on both but takes space; a dropdown or hamburger saves space but must be recognisable; breadcrumbs have limited value on a small, shallow site. A top-level answer judges all four with evidence.</p></div>
-<div class="callout tip"><p>Always tie your answer to the scenario: the number of pages, the device sizes and the users.</p></div>
-
-<h3 class="sub-title">Targeting specific devices and browsers</h3>
-<p class="explanation">People use many browsers (Chrome, Firefox, Safari, Edge) on many devices (phones, tablets, laptops, large monitors). Each may display code slightly differently. Developers must check the site works on the ones their audience uses.</p>
-
-<h4>Cross-browser compatibility</h4>
-<p class="explanation"><b>Cross-browser compatibility</b> means a page looks and works properly in different browsers, on different operating systems and screen sizes. Methods:</p>
-<ul>
-<li>open the site in several browsers and versions, on real devices or emulators;</li>
-<li>use standard HTML and CSS, and check feature support before using new features;</li>
-<li>use responsive design (flexible layouts and media queries);</li>
-<li>provide fall-backs, such as a web-safe font after an embedded one.</li>
-</ul>
-
-<h4>Functionality and usability testing</h4>
-<div class="table-wrap"><table><thead><tr><th></th><th>Functionality testing</th><th>Usability testing</th></tr></thead><tbody>
-<tr><td>Checks</td><td>The page works as it should: links go to the right place, forms submit, buttons and scripts run.</td><td>How easy it is for users to use the site and complete tasks.</td></tr>
-<tr><td>Done by</td><td>Tester using a test plan from the requirements.</td><td>Real users, watched and questioned.</td></tr>
-<tr><td>Result</td><td>Pass or fail for each requirement.</td><td>Comments, task times, errors made, satisfaction.</td></tr>
+<h3 class="sub-title">Components of a data dictionary</h3>
+<p class="explanation">A <strong>data dictionary</strong> is a document or table that holds <strong>metadata</strong>: the description of the structure of a database. Developers use it to build the tables, and anyone maintaining the database later uses it to understand them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Component</th><th>What it records</th></tr></thead>
+<tbody>
+<tr><td>Table (entity) name</td><td>The unique name of each table, such as <code>tblCustomer</code>.</td></tr>
+<tr><td>Field (attribute) name</td><td>The unique name of each field within its table, such as <code>Surname</code>.</td></tr>
+<tr><td>Data type</td><td>The type of data the field holds: text, integer, currency, date, Boolean and so on.</td></tr>
+<tr><td>Field size (length)</td><td>The maximum number of characters a text field can hold, or the size of a number (for example byte, integer or long integer). It controls the storage used.</td></tr>
+<tr><td>Format / input mask</td><td>How data is displayed or must be entered, for example dd/mm/yyyy, currency with 2 decimal places, or a code pattern of two letters and six digits.</td></tr>
+<tr><td>Validation rule</td><td>The check applied on entry, such as <code>&gt;=0</code>, a list of allowed values, or a range, with the error message shown.</td></tr>
+<tr><td>Default value</td><td>A value entered automatically if the user enters nothing, such as today's date or "No".</td></tr>
+<tr><td>Required</td><td>Whether the field must be filled in (presence check).</td></tr>
+<tr><td>Description</td><td>A short note on what the field stores or how it is used.</td></tr>
+<tr><td>Primary key</td><td>Which field (or fields) uniquely identifies each record.</td></tr>
+<tr><td>Foreign key</td><td>Which fields link to a primary key in another table.</td></tr>
+<tr><td>Relationships</td><td>How tables are linked: one-to-one or one-to-many, and between which fields.</td></tr>
+<tr><td>Indexes</td><td>Which fields are indexed to speed up searching and sorting, and whether duplicates are allowed.</td></tr>
+<tr><td>Security / access rights</td><td>Who can read or change each table or field.</td></tr>
 </tbody></table></div>
-<div class="callout ms"><p>For "explain one difference between functional testing and usability testing" the marks are: functional testing checks the page works as it should (1), whereas usability testing checks how easy it is for users to use it or complete tasks, tested by other users (1).</p></div>
+<div class="callout ms"><p>"Identify and describe four (or six) components of a data dictionary": one mark for naming the component and one for describing it, for example "field size (1): the maximum number of characters that can be stored in the field (1)". Table name, field name, data type, field size, validation, default value, keys and relationships are the safest choices.</p></div>
 
-<h4>Code validation</h4>
-<p class="explanation"><b>Code validation</b> checks HTML and CSS against the official rules. The W3C provides free validators online. They report errors such as unclosed tags, missing attributes or wrong nesting. Valid code is more likely to display the same in every browser and works better with assistive technology.</p>
+<h3 class="sub-title">Creating a data dictionary</h3>
+<p class="explanation">In Paper 2 you are given a file (often a CSV) and asked to write, in an evidence document, the data dictionary for a database to hold it. You do not build the database. The method:</p>
+<ol>
+<li>Read every column of the file and several records, including unusual ones (blank values, the longest entries).</li>
+<li>Give the table a name (and each table, if the database is relational).</li>
+<li>Make every field atomic. Split a full name into <code>Forename</code> and <code>Surname</code>; split an address joined by a symbol (such as @) into its lines; separate an area code from a phone number if the task asks.</li>
+<li>Leave out fields that can be calculated from others (a "To Pay" or age field) unless the task says to keep them.</li>
+<li>Give each field a short, meaningful name with no spaces, in one consistent style (<code>CustNo</code>, <code>OrderDate</code>).</li>
+<li>Choose each data type, with the number of decimal places for decimal and currency fields.</li>
+<li>Set field sizes from the data: a code of exactly 8 characters has length 8; a name field is set to fit the longest name.</li>
+<li>Identify the primary key (and any foreign keys or compound key).</li>
+<li>Add validation and other metadata: <code>&gt;=0</code> on quantities and prices, a list of allowed values (a lookup) for fields like Title or Metal, an input mask for fixed codes, and a format for dates.</li>
+</ol>
 
-<h4>Browser development tools</h4>
-<p class="explanation"><b>Browser development tools</b> (open with F12 or right-click then Inspect) are built into the browser. They let you:</p>
-<ul>
-<li>inspect the HTML and CSS of any element and change it live to try ideas;</li>
-<li>read the <b>console</b> for JavaScript errors and messages;</li>
-<li>use <b>device mode</b> to emulate phones and tablets and different screen sizes;</li>
-<li>watch the <b>network</b> tab for load times and files that fail to load;</li>
-<li>debug JavaScript with breakpoints.</li>
-</ul>
-<div class="callout ms"><p>For "assess methods of making sure a site works on any device or browser" the marks are for: identifying each method (browsers, devices and emulators; requirement-based tests; observing real users; W3C validation) and discussing why it matters. The top level needs a balanced, developed assessment with supported judgements.</p></div>
+<div class="derive" data-title="From a CSV record to a data dictionary">
+<div class="step"><p>A shop's file has records like this:</p>
+<pre class="code" data-lang="text"><code>StockCode,Item,Metal,Stone,StockHeld,Price,DateAdded
+RG104522,Ring,Gold,Ruby,12,249.99,03/02/2025
+NK200130,Necklace,Silver,,4,89.50,17/11/2024</code></pre>
+</div>
+<div class="step"><p>Decide on each field. <code>StockCode</code> is always 2 letters then 6 digits, so alphanumeric, length 8, with an input mask, and it is unique, so it is the primary key. <code>Item</code>, <code>Metal</code> and <code>Stone</code> come from small sets of values, so they are text with list validation (<code>Stone</code> may be blank). <code>StockHeld</code> is a whole count. <code>Price</code> is money. <code>DateAdded</code> is a date.</p></div>
+<div class="step"><p>The data dictionary:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Field name</th><th>Data type</th><th>Size / format</th><th>Validation</th><th>Key</th></tr></thead>
+<tbody>
+<tr><td><code>StockCode</code></td><td>Alphanumeric</td><td>8; mask LL000000 (2 letters, 6 digits)</td><td>Must match the mask; required</td><td>Primary</td></tr>
+<tr><td><code>Item</code></td><td>Text</td><td>8 (Necklace)</td><td>In list: Ring, Necklace, Bracelet, Earrings, Brooch</td><td></td></tr>
+<tr><td><code>Metal</code></td><td>Text</td><td>8</td><td>In list: Gold, Silver, Platinum</td><td></td></tr>
+<tr><td><code>Stone</code></td><td>Text</td><td>8</td><td>In list of stones, or blank (null)</td><td></td></tr>
+<tr><td><code>StockHeld</code></td><td>Integer</td><td>Whole number</td><td><code>&gt;=0</code></td><td></td></tr>
+<tr><td><code>Price</code></td><td>Currency</td><td>2 decimal places</td><td><code>&gt;=0</code></td><td></td></tr>
+<tr><td><code>DateAdded</code></td><td>Date</td><td>dd/mm/yyyy</td><td><code>&lt;=Date()</code> (not in the future)</td><td></td></tr>
+</tbody></table></div>
+<p class="why">Table name: <code>tblStock</code>. Each choice can be justified from the data, which is what earns the marks.</p></div>
+</div>
+
+<h4>Format codes in written questions</h4>
+<p class="explanation">Written questions often show a format as a pattern: <code>9</code> for a digit and <code>X</code> for a letter. So <code>99999</code> is a 5-digit invoice number and <code>X9999X</code> is a code such as B2041K. The field size is the length of the pattern.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Attribute</th><th>Data type</th><th>Field size</th><th>Format</th><th>Key</th></tr></thead>
+<tbody>
+<tr><td><code>Invoice_number</code></td><td>Alphanumeric</td><td>5</td><td>99999</td><td>Primary</td></tr>
+<tr><td><code>Number_of_items</code></td><td>Integer</td><td></td><td>9</td><td></td></tr>
+<tr><td><code>Item_cost</code></td><td>Currency</td><td></td><td>999.99</td><td></td></tr>
+<tr><td><code>Customer_ref</code></td><td>Alphanumeric</td><td>6</td><td>X9999X</td><td>Foreign</td></tr>
+<tr><td><code>Delivered</code></td><td>Boolean</td><td></td><td>Yes/No</td><td></td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>In practical data dictionary tasks the marks are typically for: a table name; short field names without spaces; atomic fields (names, address lines, postcode split); the primary key; correct types (alphanumeric codes, integer counts, currency with 2 dp, date for dates, Boolean for two states); field sizes that match the data; and at least one validation rule.</p></div>
+<div class="callout warn"><p>Errors examiners look for when you evaluate someone else's design: field names that are too long or contain spaces; a reference code or phone number set as numeric; an extra ID field when a unique reference already exists; a stored age (use date of birth instead); an "Over 21" field typed by hand when it could be worked out from the date of birth.</p></div>
+
+<h4>Field sizes and storage</h4>
+<p class="explanation">A text field uses about one byte per character, so its size should fit the longest likely entry. If a <code>Marriage_state</code> field holds Single, Married, Divorced or Widowed, the longest is "Divorced", so 8 characters (8 bytes). A Boolean needs only 1 byte. Choosing sizes carefully saves storage and stops over-long entries.</p>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">A trail "Home &gt; Shop &gt; Shoes" is an example of which navigation?</p><div class="mcq-options"><button data-why="A dropdown opens a list of sub-items.">Dropdown menu</button><button data-why="A button group is a set of related buttons.">Button group</button><button data-correct>Breadcrumb navigation</button><button data-why="A vertical menu is a column of links.">Vertical menu</button></div><p class="mcq-why">Breadcrumbs show the path from the home page to the current page.</p></div>
-<div class="mcq"><p class="mcq-q">Which statement describes usability testing?</p><div class="mcq-options"><button data-why="That describes functional testing.">Checking that every link goes to the right page</button><button data-correct>Watching users try to complete tasks to see how easy the site is</button><button data-why="That is code validation.">Running the code through the W3C validator</button><button data-why="That is cross-browser testing.">Opening the page in different browsers</button></div><p class="mcq-why">Usability testing uses other users and asks how easy the site is.</p></div>
-<div class="mcq"><p class="mcq-q">Which browser developer tool setting lets you see a page as it looks on a phone?</p><div class="mcq-options"><button data-why="The console shows JavaScript errors.">Console</button><button data-why="The network tab shows file load times.">Network tab</button><button data-correct>Device mode (emulation)</button><button data-why="Validation checks code rules, not how it looks on a device.">W3C validator</button></div><p class="mcq-why">Device mode emulates different screen sizes.</p></div>
-<div class="mcq"><p class="mcq-q">Why might a hover-only dropdown menu be a problem on a phone?</p><div class="mcq-options"><button data-why="Dropdowns can be used on phones; the issue is hover.">Dropdowns cannot be coded for phones</button><button data-why="Colour is not the issue.">Phones cannot show colours</button><button data-correct>Touch screens have no hover, so the sub-menu may never open</button><button data-why="Phones do display links.">Phones cannot display links</button></div><p class="mcq-why">Use tap or click to open the menu, with large targets.</p></div>
+<div class="mcq"><p class="mcq-q">Which data type suits a postcode such as "M14 5TP"?</p><div class="mcq-options"><button data-why="It contains letters and a space, and is not used in calculations.">Integer</button><button data-correct>Alphanumeric (text)</button><button data-why="It is not money.">Currency</button><button data-why="It has far more than two possible values.">Boolean</button></div><p class="mcq-why">Letters, digits and a space together need an alphanumeric (text) field.</p></div>
+<div class="mcq"><p class="mcq-q">A discount field must display as 15%. How is the value stored?</p><div class="mcq-options"><button data-why="Text could not be used in a price calculation.">As the text "15%"</button><button data-why="15 would show as 1500% with a percentage format.">As the integer 15</button><button data-correct>As the decimal 0.15 with a percentage format</button><button data-why="A discount has many values, not two.">As a Boolean</button></div><p class="mcq-why">A percentage is a fraction shown with the % sign, so 0.15 displays as 15% and can be used in calculations.</p></div>
+<div class="mcq"><p class="mcq-q">Which item is a component of a data dictionary?</p><div class="mcq-options"><button data-why="Records are the data, not the description of it.">Every record in the table</button><button data-correct>The validation rule for each field</button><button data-why="A report layout is part of the user interface, not the data dictionary.">The layout of the printed report</button><button data-why="The data dictionary describes the data, not who typed it in.">The name of the person who typed each record</button></div><p class="mcq-why">Validation rules, like field names, types, sizes and keys, are metadata about the fields.</p></div>
+<div class="mcq"><p class="mcq-q">A file's <code>Name</code> column holds "Ana Silva". What should the data dictionary do?</p><div class="mcq-options"><button data-why="It is not atomic, and sorting by surname would be impossible.">Keep one Name field of length 30</button><button data-why="Two-letter field names are not meaningful.">Use fields N1 and N2</button><button data-correct>Use two fields, <code>Forename</code> and <code>Surname</code>, each text</button><button data-why="A name is never numeric.">Make Name a numeric field</button></div><p class="mcq-why">Fields must be atomic: one value per field, with short meaningful names and no spaces.</p></div>
 
-<!-- coverage: "10.3.1a horizontal scroll menus" -> Intuitive navigation systems (table, demo) -->
-<!-- coverage: "10.3.1b vertical menus" -> same table -->
-<!-- coverage: "10.3.1c dropdown menus" -> same table -->
-<!-- coverage: "10.3.1d breadcrumb navigation" -> same table, code listing -->
-<!-- coverage: "10.3.1e button groups" -> same table, demo -->
-<!-- coverage: "10.3.2a cross-browser compatibility" -> Cross-browser compatibility (h4) -->
-<!-- coverage: "10.3.2b functionality and usability testing" -> Functionality and usability testing (h4) -->
-<!-- coverage: "10.3.2c code validation" -> Code validation (h4) -->
-<!-- coverage: "10.3.2d browser development tools" -> Browser development tools (h4) -->
+<!-- coverage: "data types: text, alphanumeric" -> Data types (h3) table rows Text and Alphanumeric, warn callout -->
+<!-- coverage: "data types: numeric (integer, decimal, currency)" -> Data types (h3) table rows; Choosing a data type (h4) derive -->
+<!-- coverage: "data types: percentage" -> Data types (h3) table row Percentage; MCQ 2 -->
+<!-- coverage: "data types: date and time" -> Data types (h3) table row Date and time; worked data dictionary -->
+<!-- coverage: "data types: Boolean/logical (yes/no, true/false)" -> Data types (h3) table row Boolean; Choosing a data type derive -->
+<!-- coverage: "components of a data dictionary" -> Components of a data dictionary (h3) table and ms callout -->
+<!-- coverage: "creating a data dictionary" -> Creating a data dictionary (h3) method, worked derive from CSV, format codes table (h4) -->
+<!-- coverage: "selecting appropriate data types for a given set of data and a given situation" -> Choosing a data type (h4) derive; worked derive; Field sizes and storage (h4); warn callout -->

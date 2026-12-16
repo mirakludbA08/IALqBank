@@ -1,0 +1,217 @@
+<h2 class="section-title" id="sp-14-10"><span class="spec-badge"><small>Spec</small>14.10</span>Disaster recovery management</h2>
+
+<div class="callout spec"><p>You must be able to: identify the threats and risks to an organisation's data and IT, including the types of disaster that cause data loss and business disruption (natural disasters, equipment and power failures, cybercrime, malware, criminal activity and accidents); explain risk analysis, perpetrator analysis, risk testing and how risk is quantified; explain how threats are detected and disasters prevented, and how systems are restored afterwards; and describe strategies to minimise risk: protecting power supplies, passwords and access controls, protection from malware and unauthorised access, and back-up strategies.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Disaster recovery management</strong> is planning so that an organisation can keep going, or get going again quickly, after an event that destroys data or stops its IT systems.</li>
+<li><strong>Risk analysis</strong> identifies each threat, how likely it is and how much harm it would do, so the biggest risks are dealt with first.</li>
+<li>Risk is quantified as <strong>likelihood &times; impact</strong>, often shown on a risk matrix or as a money value.</li>
+<li><strong>Perpetrator analysis</strong> asks who might attack, with what skills and aims, so resources go to the most likely attacks.</li>
+<li>Backups are only useful if they are regular, kept off site, recorded and tested by actually restoring them.</li>
+</ul>
+
+<h3 class="sub-title">Types of disaster that cause data loss and business disruption</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Examples</th><th>How data or business is affected</th></tr></thead>
+<tbody>
+<tr><td>Natural disasters</td><td>Flood, fire, earthquake, storm, lightning, hurricane</td><td>Buildings, servers and on-site backups destroyed; staff cannot reach the site; power and communications cut.</td></tr>
+<tr><td>Equipment and power failures</td><td>Hard disk head crash, server or network switch failure, power cut, power surge or spike, overheating</td><td>Data on failed storage is lost; data being written when the power fails is corrupted; systems are down until repaired.</td></tr>
+<tr><td>Cybercrime</td><td>Hacking, ransomware, denial of service, data theft</td><td>Data stolen, encrypted, changed or deleted; websites and services unavailable.</td></tr>
+<tr><td>Malware</td><td>Viruses, worms, Trojans, ransomware</td><td>Files deleted or corrupted; systems slowed or crashed; infection spreads across the network and even into backups.</td></tr>
+<tr><td>Criminal activity</td><td>Theft of laptops or servers, arson, sabotage, terrorism, fraud by staff</td><td>Hardware and the data on it taken or destroyed; data deliberately damaged by insiders.</td></tr>
+<tr><td>Accidental disruptive events</td><td>Deleting or overwriting a file, spilling a drink, dropping a laptop, a mistake in a configuration or update, cutting a cable while digging</td><td>Data lost or corrupted; systems stop working. The most common cause of data loss.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the ways data can be lost from computer systems" (5 marks) credits: accidental deletion; malware; mechanical or magnetic failure of the disk; power failure; theft; physical damage; natural disaster. Describe each, do not just name it: "a power cut while a file is being saved can leave it corrupted".</p></div>
+
+<h3 class="sub-title">Identifying threats and risks</h3>
+
+<h4>Risk analysis</h4>
+<p class="explanation"><strong>Risk analysis</strong> (risk assessment) is the process of finding the threats to the organisation's IT and data and judging how serious each one is. It is the first stage of a disaster recovery plan.</p>
+<ol>
+<li>List the <strong>assets</strong>: hardware, software, data, premises, staff skills, and the business functions that depend on them.</li>
+<li>Identify the <strong>threats</strong> to each asset (the disaster types above) and the <strong>vulnerabilities</strong> that would let them happen (no UPS, server room in the basement, unpatched software).</li>
+<li>Estimate the <strong>likelihood</strong> of each threat.</li>
+<li>Estimate the <strong>impact</strong> if it happens: cost of replacing premises, equipment and data, lost trade while the IT function is down, loss of skills, damage to reputation, legal penalties.</li>
+<li>Prioritise the risks and decide how to deal with each: reduce it (controls), transfer it (insurance), avoid it, or accept it.</li>
+<li>Write a report of the risks and keep it under review as things change.</li>
+</ol>
+<p class="explanation">The analysis can be <strong>qualitative</strong> (risks rated by judgement as high, medium or low, to put them in priority order) or <strong>quantitative</strong> (numbers and money values for likelihood and consequences). Most organisations use both.</p>
+<div class="callout ms"><p>"Describe how risk analysis would be used to check a bank's disaster recovery strategy" (4 marks) credits: qualitative analysis to prioritise risks; quantitative analysis of likelihood and consequences; the effects and costs (premises, data, IT function, skills); simulation of disasters; a report of the risks.</p></div>
+
+<h4>Perpetrator analysis</h4>
+<p class="explanation"><strong>Perpetrator analysis</strong> looks at the people who might deliberately cause a disaster. For each type of perpetrator the organisation asks: what are their aims, what skills and resources do they have, and how likely are they to attack us?</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Perpetrator</th><th>Aims</th><th>Skill and resources</th></tr></thead>
+<tbody>
+<tr><td>Script kiddies</td><td>Fun, showing off</td><td>Low: use ready-made tools; stopped by basic defences</td></tr>
+<tr><td>Hackers and cybercriminals</td><td>Money (stolen data, ransom)</td><td>Medium to high</td></tr>
+<tr><td>Hacktivists</td><td>Publicity for a cause</td><td>Medium; DoS and defacing websites</td></tr>
+<tr><td>Competitors</td><td>Trade secrets, customer data</td><td>Can pay for skilled help</td></tr>
+<tr><td>Governments (state-sponsored)</td><td>Spying, disrupting infrastructure</td><td>Very high, large budgets</td></tr>
+<tr><td>Insiders (staff, ex-staff)</td><td>Revenge, money</td><td>Already have access and knowledge</td></tr>
+</tbody></table></div>
+<p class="explanation">The result is used in planning: the probability of each kind of attack decides where money is spent. A small shop mainly needs to stop low-skill attacks and insiders; a bank or power company must plan for skilled, well-funded attackers, with stronger firewalls, intrusion detection systems and monitoring.</p>
+<div class="callout ms"><p>"Explain how perpetrator analysis could be used when planning disaster recovery" (6 marks): identify the types of perpetrator (script kiddies, hackers, competitors, governments); their skills and aims determine the level of risk; the probability of an attack decides how resources are allocated; choose firewalls, anti-virus and intrusion detection accordingly.</p></div>
+
+<h4>Risk testing</h4>
+<p class="explanation"><strong>Risk testing</strong> checks how well the organisation would actually stand up to each threat, rather than guessing. Examples:</p>
+<ul>
+<li>simulating a disaster (for example switching off the main server or "losing" the building for a day) to see whether the recovery plan works and how long it takes;</li>
+<li>penetration testing: hiring ethical hackers to try to break in;</li>
+<li>test restores: restoring a backup to check it is complete and readable;</li>
+<li>fire and evacuation drills; testing that the UPS and generator take over in a power cut.</li>
+</ul>
+<p class="explanation">Its purpose is to find the extent of each threat, show which defences are weak, let resources be put in place to reduce the risk, set priorities for recovery, and allow a realistic disaster recovery plan to be written.</p>
+
+<h4>Quantifying the risk</h4>
+<p class="explanation"><strong>Quantifying</strong> a risk means giving it a number so risks can be compared. Each risk is logged. Its likelihood and its impact are each given a value on a scale (for example 1 to 5), using records and expert opinion, and the values are combined, usually by multiplying. The result can be placed on a <strong>risk matrix</strong>. A money value can also be given: the expected loss per year is the cost of one incident multiplied by how many times a year it is expected to happen.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Likelihood &darr; / Impact &rarr;</th><th>1 Minor</th><th>2</th><th>3 Moderate</th><th>4</th><th>5 Severe</th></tr></thead>
+<tbody>
+<tr><td>5 Almost certain</td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td></tr>
+<tr><td>4 Likely</td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td></tr>
+<tr><td>3 Possible</td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td></tr>
+<tr><td>2 Unlikely</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr>
+<tr><td>1 Rare</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+</tbody></table></div>
+<p class="explanation">A typical rule: scores of 15 or more are high (act now), 8 to 12 medium (plan controls), and below 8 low (monitor).</p>
+<div class="derive" data-title="Ranking three risks for a school">
+<div class="step"><p>A school rates three risks. Malware infection: likelihood 4, impact 3. Server room flood: likelihood 1, impact 5. Accidental deletion of coursework: likelihood 5, impact 2. Which should be dealt with first?</p></div>
+<div class="step"><p>Malware: 4 &times; 3 = 12. Flood: 1 &times; 5 = 5. Accidental deletion: 5 &times; 2 = 10.</p></div>
+<div class="step"><p>Order: malware (12), accidental deletion (10), flood (5).</p><p class="why">The flood is the most damaging, but it is rare, so it ranks lowest. Quantifying lets very different risks be compared fairly. The flood may still be covered cheaply, for example by insurance and off-site backups.</p></div>
+</div>
+<div class="derive" data-title="Expected yearly loss from power cuts">
+<div class="step"><p>A shop loses about $2,000 of sales and repair costs each time a power cut stops its tills and server. It has about 3 power cuts a year. A UPS that keeps the system running costs $1,500 and lasts 5 years. Is it worth buying?</p></div>
+<div class="step"><p>Expected loss per year = $2,000 &times; 3 = $6,000.</p></div>
+<div class="step"><p>The UPS costs $1,500 / 5 = $300 a year. It is clearly worth buying.</p><p class="why">Putting money values on risks lets managers compare the cost of a control with the loss it prevents.</p></div>
+</div>
+<div class="runner" data-lang="python" data-title="Score and rank risks">
+<pre>risks = [
+    ("Malware infection", 4, 3),
+    ("Server room flood", 1, 5),
+    ("Accidental deletion", 5, 2),
+    ("Power cut", 3, 3),
+    ("Laptop theft", 2, 4),
+]
+scored = [(name, l * i) for name, l, i in risks]
+scored.sort(key=lambda r: r[1], reverse=True)
+for name, score in scored:
+    if score &gt;= 15:
+        level = "HIGH"
+    elif score &gt;= 8:
+        level = "MEDIUM"
+    else:
+        level = "LOW"
+    print(f"{name:22} {score:3}  {level}")</pre></div>
+<div class="callout ms"><p>"Describe how risk to data can be quantified" (4 marks): log each risk; use a risk matrix; give each a category and a likelihood on a scale; assign a monetary cost; use expert opinion to set values; combine the values; compare with other risks.</p></div>
+
+<h3 class="sub-title">Control of threats</h3>
+
+<h4>Detecting threats and preventing a disaster</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Threat</th><th>Detect it</th><th>Prevent it</th></tr></thead>
+<tbody>
+<tr><td>Fire</td><td>Smoke and heat detectors linked to alarms</td><td>Fire-resistant server room, gas fire suppression (not water), no-smoking rules, safe wiring</td></tr>
+<tr><td>Flood</td><td>Water sensors under raised floors</td><td>Servers not in basements or flood areas; raised floors</td></tr>
+<tr><td>Overheating and equipment failure</td><td>Temperature sensors; disk health monitoring software</td><td>Air conditioning; replacing old hardware; RAID mirroring so one disk failure loses nothing</td></tr>
+<tr><td>Power failure</td><td>UPS alarms and power monitoring</td><td>UPS, generator, surge protectors</td></tr>
+<tr><td>Malware and hacking</td><td>Anti-malware scanning and signature comparison; firewall and intrusion detection system logs; monitoring traffic against a normal baseline; honeypots (decoy systems that attract and record attackers); access logs</td><td>Firewalls, anti-malware, regular updates and patches, strong access control, staff training</td></tr>
+<tr><td>Theft and sabotage</td><td>CCTV, alarms, door-entry logs</td><td>Locks, guards, swipe cards, staff vetting</td></tr>
+<tr><td>Accidents</td><td>Audit logs of changes; users reporting problems</td><td>Training, read-only access where possible, "are you sure?" confirmations, version history</td></tr>
+</tbody></table></div>
+
+<h4>Restoring after a disaster</h4>
+<p class="explanation">A <strong>disaster recovery plan</strong> (DRP) is a written document that says exactly what to do, who does it, and in what order, when a disaster happens. It is produced from the risk analysis and must be tested and kept up to date.</p>
+<ol>
+<li>Activate the plan: the recovery team is contacted and roles are given out (a list of names, phone numbers and responsibilities is part of the plan).</li>
+<li>Assess the damage and decide which systems are needed first. The plan sets priorities: the systems the business cannot run without are restored first.</li>
+<li>Move to standby facilities if the site is unusable. A <strong>hot site</strong> is a ready-equipped copy of the systems with up-to-date data, usable within hours (expensive); a <strong>warm site</strong> has the equipment but needs data loading; a <strong>cold site</strong> is an empty building with power and network connections (cheap but slow). Cloud services can also be used.</li>
+<li>Replace failed hardware and reinstall operating systems and software.</li>
+<li>Restore data from the most recent clean backup (checked to be free of malware), then apply later changes from logs or incremental backups.</li>
+<li>Test that the restored systems and data are complete and working before users go back.</li>
+<li>Tell staff, customers and, where the law requires, the authorities what has happened.</li>
+<li>Review: find the cause, record what went well and badly, and update the plan.</li>
+</ol>
+<div class="callout tip"><p>Extra terms that help in answers: the <strong>recovery time objective</strong> is how quickly a system must be working again; the <strong>recovery point objective</strong> is how much recent data the business can afford to lose, which decides how often backups are taken.</p></div>
+
+<h3 class="sub-title">Strategies to minimise risks</h3>
+
+<h4>Protection for power supplies</h4>
+<ul>
+<li><strong>Uninterruptible power supply</strong> (UPS): batteries that take over instantly when the mains fails, giving time to save work and shut down safely, or to start a generator.</li>
+<li><strong>Generator</strong>: keeps systems running through a long power cut.</li>
+<li><strong>Surge protectors</strong>: stop sudden voltage spikes (for example from lightning) damaging equipment.</li>
+<li>Two separate mains supplies, and servers with dual power supply units, so one failure does not stop them.</li>
+</ul>
+
+<h4>Passwords and access controls for data and file protection</h4>
+<ul>
+<li>Every user has a unique ID and a strong password, changed if it may be known; accounts lock after several wrong attempts; two-factor authentication for important systems.</li>
+<li>An <strong>access control strategy</strong> gives each user only the access their role needs. Access can depend on role, location and time of day. Rights are changed at once when staff join, move or leave, and when a breach is suspected.</li>
+<li>Files and folders have read, write and execute permissions; sensitive files can have their own passwords or be encrypted.</li>
+<li>Administrator passwords and shared system passwords are kept securely (for example sealed in a safe) so the organisation can still get in if a key person is unavailable.</li>
+</ul>
+<div class="callout ms"><p>"Explain how an access control strategy can minimise risks to data" (6 marks): it authenticates users; gives each only appropriate access; access is selective, so the people who can see the data are known; it adapts to staff joining and leaving and to breaches; access can be based on attributes such as role, location and time.</p></div>
+
+<h4>Protection of data and software from malware and unauthorised access</h4>
+<ul>
+<li>Anti-malware software, kept updated, scanning all incoming files and emails.</li>
+<li>Firewalls to control traffic in and out; intrusion detection systems.</li>
+<li>Installing software updates and security patches promptly.</li>
+<li>Encrypting data, so stolen data cannot be read.</li>
+<li>Physical security for servers and backups: locked rooms, CCTV, swipe cards.</li>
+<li>Training staff to recognise phishing and to follow the acceptable use policy.</li>
+</ul>
+
+<h4>Back-up strategies</h4>
+<p class="explanation">A <strong>backup</strong> is a copy of data (and software) kept separately so it can be restored if the original is lost. A <strong>back-up strategy</strong> decides what is copied, how often, onto what, where it is kept and how it is checked.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>What is copied</th><th>Backing up</th><th>Restoring</th></tr></thead>
+<tbody>
+<tr><td>Full</td><td>Everything, every time</td><td>Slowest; most storage</td><td>Fastest: one backup to restore</td></tr>
+<tr><td>Incremental</td><td>Only what changed since the last backup of any kind</td><td>Fastest; least storage</td><td>Slowest: the last full backup and then every incremental in order</td></tr>
+<tr><td>Differential</td><td>Everything that changed since the last full backup</td><td>Gets slower through the week</td><td>The last full backup plus only the latest differential</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Restoring after a crash on Thursday">
+<div class="step"><p>A full backup is made every Sunday night, and a backup each weeknight. The server fails on Thursday afternoon. Which backups are needed if the weeknight backups are (a) incremental, (b) differential?</p></div>
+<div class="step"><p>(a) Incremental: Sunday's full backup, then Monday's, Tuesday's and Wednesday's incrementals, restored in that order.</p></div>
+<div class="step"><p>(b) Differential: Sunday's full backup, then only Wednesday's differential.</p><p class="why">In both cases the work done on Thursday since Wednesday night's backup is lost. A backup is a snapshot, not a live copy.</p></div>
+</div>
+<p class="explanation">A good back-up strategy includes:</p>
+<ul>
+<li>regular, automated backups (scheduled at night or at quiet times), as often as the business can afford to lose data;</li>
+<li>a <strong>rolling</strong> strategy, such as grandfather-father-son: daily backups are reused each week, weekly ones each month, and monthly ones kept longer, so older versions are available;</li>
+<li>copies on different media and at least one kept <strong>off site</strong> or in the cloud, so a fire or flood cannot destroy both the data and the backup;</li>
+<li>encrypted backups, kept in a locked, fire-proof place;</li>
+<li>a record of every backup (date, type, media, location);</li>
+<li>regular <strong>test restores</strong> to prove the backups work;</li>
+<li>mirroring or RAID, which writes data to two or more disks at once, so a single disk failure loses nothing (but it is not a backup: a deleted file is deleted on both disks).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits of backups</th><th>Drawbacks of backups</th></tr></thead>
+<tbody>
+<tr><td>Data can be recovered quickly after a loss.</td><td>A backup is a snapshot: changes since the last backup are lost on restore.</td></tr>
+<tr><td>Protects against disk failure, power or main system failure, malware, operating system failure, theft and accidental deletion.</td><td>Backups may contain malware, which is restored along with the data.</td></tr>
+<tr><td>Off-site copies survive fire, flood and theft at the main site.</td><td>Backups can be stolen and read if they are not encrypted.</td></tr>
+<tr><td>Older versions let a damaged or wrongly edited file be rolled back.</td><td>There is a limited "backup window" (quiet time) to make them; the system may run slower during a backup; media, storage and staff cost money.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe three instructions to technicians for a backup strategy" credits: make regular, automated backups; use different media; use a rolling strategy; choose incremental, differential or full backups; keep records; store copies remotely; test restores. "Explain precautions to prevent a disaster to data" (6 marks) also credits: off-site or cloud backups, mirroring or RAID, surge protectors, UPS or generator, fire prevention, anti-virus, firewalls, physical security, shared passwords held securely.</p></div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">A risk has likelihood 2 and impact 5 on 1 to 5 scales. Another has likelihood 4 and impact 3. Which should be dealt with first?</p><div class="mcq-options"><button data-why="Its score is 2 &times; 5 = 10, lower than 12.">The first, because its impact is higher</button><button data-correct>The second, because its score (12) is higher than the first (10)</button><button data-why="Combining likelihood and impact gives different scores, 10 and 12.">Both equally</button><button data-why="Quantifying risk is exactly what allows them to be compared.">They cannot be compared</button></div><p class="mcq-why">Risk is quantified by combining likelihood and impact, usually by multiplying.</p></div>
+<div class="mcq"><p class="mcq-q">What is perpetrator analysis used for in disaster recovery planning?</p><div class="mcq-options"><button data-why="That is the job of the police after a crime.">Finding and prosecuting a hacker after an attack</button><button data-why="That is risk testing (a test restore).">Checking that backups can be restored</button><button data-correct>Judging who might attack, their skills and aims, so resources go to the most likely threats</button><button data-why="Natural disasters have no perpetrator.">Predicting floods and earthquakes</button></div><p class="mcq-why">The probability and skill of each type of attacker decide which defences are bought.</p></div>
+<div class="mcq"><p class="mcq-q">Full backup on Sunday, differential backups Monday to Friday. The disk fails on Saturday. What must be restored?</p><div class="mcq-options"><button data-why="That would be needed for incremental backups.">Sunday's full and all five weekday backups in order</button><button data-correct>Sunday's full backup and Friday's differential</button><button data-why="Friday's differential holds only the changes since Sunday, not the full data.">Friday's differential only</button><button data-why="That loses every change made during the week.">Sunday's full backup only</button></div><p class="mcq-why">A differential holds every change since the last full backup, so only the latest one is needed.</p></div>
+<div class="mcq"><p class="mcq-q">Which device lets a server shut down safely when the mains power fails?</p><div class="mcq-options"><button data-why="A surge protector stops voltage spikes but gives no power in a cut.">Surge protector</button><button data-why="A firewall controls network traffic.">Firewall</button><button data-correct>Uninterruptible power supply (UPS)</button><button data-why="RAID protects against disk failure, not power loss.">RAID array</button></div><p class="mcq-why">The UPS batteries take over instantly, giving time to save data or start a generator.</p></div>
+<div class="mcq"><p class="mcq-q">Why should at least one backup be kept off site?</p><div class="mcq-options"><button data-why="Off-site copies are usually slower to fetch, not faster.">So it can be restored faster</button><button data-why="Malware can be in any backup; location does not prevent it.">So it cannot contain malware</button><button data-correct>So a fire, flood or theft at the main site does not destroy both the data and the backup</button><button data-why="Being off site does not change how much data is lost since the last backup.">So no recent changes are ever lost</button></div><p class="mcq-why">A backup in the same room as the server is lost in the same disaster.</p></div>
+
+<!-- coverage: "types of disaster: natural disasters, equipment and power failures, cybercrime, malware, criminal activity, accidental disruptive events" -> Types of disaster (h3) table, one row each, ms callout -->
+<!-- coverage: "risk analysis" -> Risk analysis (h4), steps, qualitative and quantitative, ms callout -->
+<!-- coverage: "perpetrator analysis" -> Perpetrator analysis (h4) table and ms callout -->
+<!-- coverage: "risk testing" -> Risk testing (h4) -->
+<!-- coverage: "quantifying the risk" -> Quantifying the risk (h4): risk matrix, two worked examples, python runner, ms callout -->
+<!-- coverage: "how to detect threats and prevent a disaster" -> Detecting threats and preventing a disaster (h4) table -->
+<!-- coverage: "how to restore after a disaster" -> Restoring after a disaster (h4): disaster recovery plan steps, hot/warm/cold sites -->
+<!-- coverage: "use of protection for power supplies" -> Protection for power supplies (h4) -->
+<!-- coverage: "use of password and access controls for data and file protection" -> Passwords and access controls (h4), ms callout -->
+<!-- coverage: "protection of data and software from malware, unauthorised access" -> Protection of data and software from malware and unauthorised access (h4) -->
+<!-- coverage: "use of back-up strategies" -> Back-up strategies (h4): types table, restore worked example, strategy list, benefits and drawbacks table, ms callout -->

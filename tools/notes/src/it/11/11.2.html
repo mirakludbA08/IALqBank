@@ -1,0 +1,299 @@
+<h2 class="section-title" id="sp-11-2"><span class="spec-badge"><small>Spec</small>11.2</span>Audio editing</h2>
+
+<div class="callout spec"><p>You must be able to: edit an audio clip so that it suits its purpose and audience (import tracks; add a track to a clip; normalise, including removing DC offset; trim; splice two clips; fade in and out; change the speed and the pitch; add or adjust delay, echo and reverberation; change stereo to mono; apply equalisation and high and low pass filters; apply noise reduction; overdub, including voiceover; compress to different sample rates for different media; export as MP3, MP4a, WAV or AAC); explain how and why the typical features are used; give the advantages and disadvantages of the export formats; explain why file size depends on sampling rate and sampling resolution; and explain how lossy and lossless compression affect quality, and the difference between files and containers.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Sampling rate</strong> is the number of samples of the sound taken per second (measured in hertz). <strong>Sampling resolution</strong> is the number of bits used to store each sample.</li>
+<li>A higher rate or resolution records the sound more accurately but makes a larger file. File size in bits = rate &times; resolution &times; channels &times; seconds.</li>
+<li><strong>Normalising</strong> raises (or lowers) the whole clip by the same amount so its loudest peak reaches a set level, without clipping. Removing <strong>DC offset</strong> centres the waveform on zero.</li>
+<li><strong>Lossless</strong> compression keeps every bit, so the sound can be recreated exactly. <strong>Lossy</strong> compression permanently removes sounds people are unlikely to hear, giving much smaller files.</li>
+<li>WAV is uncompressed and large; MP3 and AAC are lossy and small; M4A (MP4a) is a container that usually holds AAC.</li>
+</ul>
+
+<h3 class="sub-title">How sound is stored: sampling</h3>
+<p class="explanation">Sound is an analogue wave: it changes smoothly all the time. A computer stores it by <strong>sampling</strong>: measuring the height (<strong>amplitude</strong>) of the wave at regular, separate moments and storing each measurement as a binary number. The samples are taken so often that, played back, the sound seems continuous.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 260" role="img" aria-label="A sound wave with vertical lines showing samples taken at equal time intervals">
+<line class="dg-line" x1="40" y1="140" x2="690" y2="140"/>
+<line class="dg-line" x1="40" y1="40" x2="40" y2="235"/>
+<text class="dg-small" x="40" y="30" text-anchor="middle">amplitude</text>
+<text class="dg-small" x="680" y="160" text-anchor="end">time</text>
+<path class="dg-accent" fill="none" d="M60,140 Q135,-20 210,140 Q285,300 360,140 Q435,-20 510,140 Q585,300 660,140"/>
+<g>
+<line class="dg-dash" x1="100" y1="140" x2="100" y2="77"/><circle class="dg-fill" cx="100" cy="77" r="4"/>
+<line class="dg-dash" x1="140" y1="140" x2="140" y2="60"/><circle class="dg-fill" cx="140" cy="60" r="4"/>
+<line class="dg-dash" x1="180" y1="140" x2="180" y2="89"/><circle class="dg-fill" cx="180" cy="89" r="4"/>
+<line class="dg-dash" x1="220" y1="140" x2="220" y2="160"/><circle class="dg-fill" cx="220" cy="160" r="4"/>
+<line class="dg-dash" x1="260" y1="140" x2="260" y2="211"/><circle class="dg-fill" cx="260" cy="211" r="4"/>
+<line class="dg-dash" x1="300" y1="140" x2="300" y2="217"/><circle class="dg-fill" cx="300" cy="217" r="4"/>
+<line class="dg-dash" x1="340" y1="140" x2="340" y2="177"/><circle class="dg-fill" cx="340" cy="177" r="4"/>
+<line class="dg-dash" x1="380" y1="140" x2="380" y2="103"/><circle class="dg-fill" cx="380" cy="103" r="4"/>
+<line class="dg-dash" x1="420" y1="140" x2="420" y2="63"/><circle class="dg-fill" cx="420" cy="63" r="4"/>
+<line class="dg-dash" x1="460" y1="140" x2="460" y2="69"/><circle class="dg-fill" cx="460" cy="69" r="4"/>
+<line class="dg-dash" x1="500" y1="140" x2="500" y2="120"/><circle class="dg-fill" cx="500" cy="120" r="4"/>
+<line class="dg-dash" x1="540" y1="140" x2="540" y2="191"/><circle class="dg-fill" cx="540" cy="191" r="4"/>
+<line class="dg-dash" x1="580" y1="140" x2="580" y2="220"/><circle class="dg-fill" cx="580" cy="220" r="4"/>
+<line class="dg-dash" x1="620" y1="140" x2="620" y2="203"/><circle class="dg-fill" cx="620" cy="203" r="4"/>
+</g>
+<text class="dg-small" x="120" y="252" text-anchor="middle">one sample interval</text>
+<line class="dg-line" x1="100" y1="238" x2="140" y2="238"/>
+</svg>
+<figcaption>Each dot is one sample: the amplitude measured at that moment. The sampling rate is how many dots there are each second; the sampling resolution is how many bits store the height of each dot.</figcaption></figure>
+
+<h3 class="sub-title">Why file size depends on sampling rate and sampling resolution</h3>
+<h4>Sampling rate</h4>
+<p class="explanation">The <strong>sampling rate</strong> is the number of samples taken in a given period, usually one second. It is measured in hertz (Hz): 44.1 kHz means 44 100 samples every second. CD audio uses 44.1 kHz; video and DVD use 48 kHz; telephone speech uses about 8 kHz.</p>
+<ul>
+<li>A higher rate records the wave more often, so the stored sound is a more accurate copy of the original and high-pitched sounds are kept. But there are more samples to store, so the file is larger and needs more processing.</li>
+<li>A lower rate gives a smaller file, but quality falls: high frequencies are lost and the sound can be distorted.</li>
+<li>The rate needs to be at least twice the highest frequency in the sound to reproduce it faithfully. People hear up to about 20 kHz, which is why 44.1 kHz is enough for music; rates far above that make bigger files with no difference anyone can hear.</li>
+</ul>
+<h4>Sampling resolution</h4>
+<p class="explanation">The <strong>sampling resolution</strong> (bit depth) is the number of bits used to store each sample. More bits give more possible amplitude values, so each sample is closer to the real height of the wave.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Resolution</th><th>Number of amplitude values</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>8-bit</td><td>2<sup>8</sup> = 256</td><td>Low-quality speech, old games</td></tr>
+<tr><td>16-bit</td><td>2<sup>16</sup> = 65 536</td><td>CD audio</td></tr>
+<tr><td>24-bit</td><td>2<sup>24</sup> = 16 777 216 (about 16.7 million)</td><td>Studio recording, high-resolution audio</td></tr>
+</tbody></table></div>
+<ul>
+<li>Higher resolution: more accurate, smoother sound with less background hiss, but a larger file.</li>
+<li>Lower resolution: smaller file, but lower quality.</li>
+<li>The resolution applies to each <strong>channel</strong>, so a stereo file (two channels) is twice the size of the same file in mono.</li>
+</ul>
+<div class="callout ms"><p>"Describe sampling resolution and how it affects file size" (5 marks) credits: the number of bits per sample; higher resolution gives a more accurate conversion but a larger file; examples such as 8-bit giving 256 values and 16-bit giving 65 536; it is per channel, so stereo doubles the size. For sampling rate: samples are discrete; the rate is samples per second; a higher rate is more accurate but needs more storage and processing; a lower rate reduces quality; human hearing limits how high a rate is useful.</p></div>
+
+<div class="derive" data-title="Size of an uncompressed audio file">
+<div class="step"><p>A 3-minute song is recorded in stereo at 44.1 kHz with 16-bit resolution. How big is the uncompressed (WAV) file?</p></div>
+<div class="step"><p>Bits per second (the <strong>bit rate</strong>) = 44 100 samples &times; 16 bits &times; 2 channels = 1 411 200 bits per second (about 1411 kbps).</p></div>
+<div class="step"><p>Length = 3 &times; 60 = 180 seconds. Total bits = 1 411 200 &times; 180 = 254 016 000 bits.</p></div>
+<div class="step"><p>Bytes = 254 016 000 &divide; 8 = 31 752 000 bytes, about 31.8 MB.</p><p class="why">The same song as a 128 kbps MP3 is 128 000 &times; 180 &divide; 8 = 2 880 000 bytes, about 2.9 MB: about 11 times smaller. Halving the rate, the resolution or the channels halves the uncompressed size.</p></div>
+</div>
+<p class="explanation">Change the values and run it to see how each setting changes the file size.</p>
+<div class="runner" data-lang="python" data-title="Audio file size calculator"><pre>sample_rate = 44100   # samples per second (Hz)
+resolution = 16       # bits per sample
+channels = 2          # 2 = stereo, 1 = mono
+seconds = 180         # length of the clip
+
+bit_rate = sample_rate * resolution * channels
+size_bytes = bit_rate * seconds / 8
+print("Bit rate:", bit_rate / 1000, "kbps")
+print("Size:", round(size_bytes / 1000000, 2), "MB")
+
+mp3_kbps = 128
+print("As a", mp3_kbps, "kbps MP3:", round(mp3_kbps * 1000 * seconds / 8 / 1000000, 2), "MB")</pre></div>
+
+<h3 class="sub-title">Editing an audio clip to suit its application and audience</h3>
+<p class="explanation">Audio editing software shows each <strong>track</strong> as a waveform along a timeline: time runs left to right and the height of the wave is the loudness (amplitude). A stereo track shows two waveforms, the left and right channels. You select a part of the wave by dragging across it, then apply an effect to that selection (or to the whole track). Edits should suit where the clip will be used (a podcast, a phone, an advert, a video soundtrack) and who will hear it.</p>
+
+<h4>Importing new tracks and adding a track to an existing clip</h4>
+<ol>
+<li>Open the first clip (it becomes track 1).</li>
+<li>Use import audio to bring in another file. It appears as a <strong>new track</strong> under the first, so both play at the same time (for example music and a voice).</li>
+<li>Drag (time-shift) the new track left or right so it starts at the right moment, for example 2 seconds after the music.</li>
+<li>To put the new clip <em>after</em> the first one instead, move it so it starts where the first ends (this is splicing, below).</li>
+<li>When exporting, the tracks are mixed together into one file.</li>
+</ol>
+
+<h4>Normalising an audio clip, including removing DC offset</h4>
+<p class="explanation"><strong>Normalising</strong> finds the loudest point (the <strong>peak amplitude</strong>) in the clip and changes the volume of the whole clip by the same amount, so that this peak reaches a set level, such as -1 dB. Quiet parts are raised in proportion, so the balance within the clip stays the same. Normalising several tracks to the same peak level gives them consistent loudness, so a listener does not have to keep changing the volume. It makes the clip as loud as possible without loss of quality.</p>
+<p class="explanation"><strong>Clipping</strong> happens if a sound is made louder than the maximum level that can be stored: the tops of the wave are cut off flat and the sound distorts. Normalising and "amplify to the maximum without clipping" both avoid it.</p>
+<p class="explanation"><strong>DC offset</strong> is a fault, usually caused by recording equipment, where the whole waveform is shifted up or down so that its centre line is not at zero amplitude. It wastes some of the available volume range (one side of the wave clips sooner) and can cause clicks at the start and end of the clip or where clips are joined. Removing DC offset moves the waveform back so it is centred on zero. Most software offers it as a tick box in the normalise option.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 240" role="img" aria-label="Left: a waveform whose centre is above the zero line, showing DC offset. Right: the same waveform centred on the zero line after the offset is removed">
+<line class="dg-dash" x1="30" y1="130" x2="340" y2="130"/>
+<line class="dg-dash" x1="380" y1="130" x2="690" y2="130"/>
+<path class="dg-accent" fill="none" d="M30,100 Q107.5,0 185,100 Q262.5,200 340,100"/>
+<path class="dg-accent" fill="none" d="M380,130 Q457.5,30 535,130 Q612.5,230 690,130"/>
+<line class="dg-line" x1="30" y1="100" x2="340" y2="100"/>
+<text class="dg-small" x="335" y="125" text-anchor="end">zero</text>
+<text class="dg-small" x="335" y="95" text-anchor="end">centre</text>
+<text class="dg-small" x="685" y="125" text-anchor="end">zero</text>
+<text class="dg-text dg-bold" x="185" y="215" text-anchor="middle">With DC offset</text>
+<text class="dg-text dg-bold" x="535" y="215" text-anchor="middle">Offset removed</text>
+</svg>
+<figcaption>With DC offset the wave's centre sits above zero, so its top reaches the maximum sooner. After removal the wave is centred on zero.</figcaption></figure>
+<ol>
+<li>Select the whole clip.</li>
+<li>Choose normalise. Tick "remove DC offset".</li>
+<li>Set the peak level (for example -1.0 dB) and apply.</li>
+</ol>
+<div class="callout ms"><p>"Describe normalisation" (2 marks): sets the peak amplitude to a target level; applies the same gain across the track so volume rises in proportion; gives consistent levels between tracks; maximises volume without loss of quality.</p></div>
+
+<h4>Trimming an audio clip</h4>
+<p class="explanation"><strong>Trimming</strong> cuts unwanted material from the clip, such as silence or noise at the start, coughs, beeps or the end of a track, so the clip is shorter.</p>
+<ol>
+<li>Drag across the part to remove (for example from 43 s to the end), checking the selection start and end times shown by the software.</li>
+<li>Press delete. To keep only a selection, use "trim" (trim to selection), which deletes everything outside it.</li>
+<li>Check the new length against the task.</li>
+</ol>
+
+<h4>Splicing (joining) two audio clips</h4>
+<p class="explanation"><strong>Splicing</strong> joins two clips one after the other into a single track. Import the second clip, then move it so it starts exactly where the first ends (or copy it and paste it at the end of the first). Leave no gap unless the task asks for silence. A clip can also be <strong>split</strong> at a time point and the later part moved, leaving silence in between, or a phrase can be cut from one place and pasted in another.</p>
+
+<h4>Fading in and fading out</h4>
+<p class="explanation">A <strong>fade in</strong> makes the volume increase gradually from silence at the start of a clip. A <strong>fade out</strong> makes it decrease gradually to silence at the end. Select the part to fade (for example the last 2 seconds) and apply fade in or fade out. The fade should be long enough to sound smooth but not so long that it hides the content.</p>
+
+<h4>Altering the clip speed</h4>
+<p class="explanation">Changing the <strong>speed</strong> plays the clip faster or slower, like a record player at the wrong speed. At 2&times; speed the clip lasts half as long and sounds higher; at 0.5&times; it lasts twice as long and sounds lower. If only the speed must change and not the pitch, use "change tempo" instead.</p>
+
+<h4>Changing the pitch</h4>
+<p class="explanation"><strong>Pitch</strong> is how high or low a sound is. "Change pitch" moves it up or down (by semitones, by a percentage, or from one musical note to another, such as B to C sharp, which is 2 semitones up) without changing the length of the clip. It is used to make a voice sound different (higher for a cartoon, lower for a villain), to disguise a speaker, or to put music in a different key so it fits with another track or a singer.</p>
+
+<h4>Adding or adjusting delay and echo</h4>
+<p class="explanation"><strong>Delay</strong> (echo) adds a copy of the sound played again after a short time. Each repeat can be quieter than the last. You set the <strong>delay time</strong> (the gap before each repeat), the <strong>decay</strong> (how much quieter each repeat is) and the number of repeats. It is used for effect, for example a voice calling in a valley or a canyon, or to make music sound fuller.</p>
+
+<h4>Adding or adjusting reverberation</h4>
+<p class="explanation"><strong>Reverberation</strong> (reverb) is the echo effect made when sound bounces off the walls, floor and ceiling of a space. Many reflections arrive so close together that they blend into a fading "tail" rather than separate echoes. You set the room size, the reverb (decay) time and how much of the effect is mixed in. It is used to simulate an environment (a small room, a hall, a cathedral), to add depth or richness to a dry recording, or for dramatic effect.</p>
+<div class="callout tip"><p>Echo: separate repeats you can count. Reverb: lots of reflections that merge into one smooth fading sound.</p></div>
+
+<h4>Changing an audio clip from stereo to mono</h4>
+<p class="explanation"><strong>Stereo</strong> has two channels, left and right, so sounds can come from different directions. <strong>Mono</strong> has one channel. Use "mix down to mono" (or "stereo track to mono") to combine the two channels into one. It roughly halves the file size and suits speech, phone calls, and devices with one speaker. Tasks may then ask you to place one mono track on the left and another on the right (by panning) and export the result as stereo.</p>
+
+<h4>Applying equalisation, high pass and low pass filters</h4>
+<p class="explanation"><strong>Equalisation</strong> (EQ) boosts (raises) or reduces (lowers) the levels of different <strong>frequency bands</strong>: low (bass), middle and high (treble). It is used to make speech clearer, reduce hiss or hum, emphasise an instrument or a solo, or make tracks recorded in different places sound the same.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Filter</th><th>What it does</th><th>Used to</th></tr></thead>
+<tbody>
+<tr><td><strong>High pass filter</strong></td><td>Lets frequencies <em>above</em> a set cut-off pass, and reduces those below it.</td><td>Remove low rumble, mains hum, wind noise or traffic from a voice recording.</td></tr>
+<tr><td><strong>Low pass filter</strong></td><td>Lets frequencies <em>below</em> a set cut-off pass, and reduces those above it.</td><td>Remove high-pitched hiss; make a sound seem muffled or far away (for example music heard through a wall).</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>The name says what passes, not what is removed. A high pass filter removes the low sounds.</p></div>
+
+<h4>Applying noise reduction</h4>
+<p class="explanation"><strong>Noise reduction</strong> removes or reduces unwanted background sounds (hiss, hum, wind, traffic) so the wanted signal is clearer.</p>
+<ol>
+<li>Select a short part of the clip where there is <em>only</em> the noise (no speech or music).</li>
+<li>Choose noise reduction and "get noise profile": the software learns what the noise sounds like.</li>
+<li>Select the whole clip, choose noise reduction again, set how much to reduce, preview and apply.</li>
+</ol>
+<p class="explanation">A related method plays a mirror image (an inverted copy) of the noise, which partly cancels the noise out. Too much noise reduction makes the wanted sound thin or "watery".</p>
+
+<h4>Overdubbing, including voiceover</h4>
+<p class="explanation"><strong>Overdubbing</strong> adds a new recording on top of an existing one: you record or import an extra track while the original plays, and both are heard together. A <strong>voiceover</strong> is the most common kind: a narrator's voice added over music or video. It is used to add explanation or narration, extra instruments or vocals, sound effects, or to replace speech in another language (dubbing). The music is usually made quieter while the voice speaks.</p>
+
+<h4>Compressing an audio file to different sample rates to suit different media</h4>
+<p class="explanation">When exporting, or with "resample", you can lower the sample rate (and resolution or bit rate) so the file suits where it will be played.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Medium</th><th>Typical setting</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Telephone, voice messages</td><td>8 kHz, mono</td><td>Speech only; very small files.</td></tr>
+<tr><td>Podcasts, web speech</td><td>22.05 kHz or 44.1 kHz, mono, MP3 64 to 128 kbps</td><td>Quick to download and stream.</td></tr>
+<tr><td>Music on CD</td><td>44.1 kHz, 16-bit, stereo</td><td>The CD standard; covers all frequencies people hear.</td></tr>
+<tr><td>Video and DVD soundtracks</td><td>48 kHz</td><td>The standard for video.</td></tr>
+<tr><td>Studio recording and editing</td><td>96 kHz, 24-bit</td><td>Highest quality while editing; reduced later.</td></tr>
+<tr><td>Streaming music, mobile devices</td><td>MP3 or AAC at 128 to 320 kbps</td><td>Good quality with less data and storage.</td></tr>
+</tbody></table></div>
+<p class="explanation">For lossy formats the <strong>bit rate</strong> (kilobits per second, kbps) sets the quality. 128 kbps is standard quality; 320 kbps is high quality. Above about 128 to 192 kbps most listeners cannot hear any improvement, so a higher bit rate only makes the file bigger. At low bit rates (32 kbps) lossy compression causes audible distortion, called artefacts, such as a "burbling" or "watery" sound.</p>
+
+<h4>Exporting an audio clip in different file formats</h4>
+<ol>
+<li>Choose export (not save: save keeps the editor's own project file).</li>
+<li>Choose the format (MP3, WAV, M4A or AAC), and the quality or bit rate if asked.</li>
+<li>Enter the exact file name, and any metadata asked for (such as track title).</li>
+<li>Check the length and channels of the exported file.</li>
+</ol>
+
+<h3 class="sub-title">Advantages and disadvantages of export file formats</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>What it is</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td><strong>MP3</strong> (.mp3)</td><td>Lossy compressed audio (MPEG-1 Audio Layer III)</td><td>Small files (about a tenth of WAV at 128 kbps); plays on almost every device and browser; quick to download, stream, email and store; bit rate can be chosen</td><td>Lossy, so quality is lost and cannot be recovered; artefacts at low bit rates; re-saving lowers quality again; not ideal for further editing</td></tr>
+<tr><td><strong>MP4a</strong> (.m4a)</td><td>MPEG-4 audio-only container, usually holding AAC (sometimes lossless ALAC)</td><td>Better quality than MP3 at the same size; small files; holds metadata such as title and cover art; used by many music stores and Apple devices</td><td>Not supported by some older devices and software; usually lossy</td></tr>
+<tr><td><strong>WAV</strong> (.wav)</td><td>Uncompressed audio (PCM samples)</td><td>Full original quality with no data lost; best for editing and master copies; widely supported; quick to process because nothing is decompressed</td><td>Very large files (about 10 MB per minute of CD-quality stereo); slow to download or email; uses a lot of storage; little metadata</td></tr>
+<tr><td><strong>AAC</strong> (.aac)</td><td>Advanced Audio Coding, lossy, the successor to MP3</td><td>Better sound than MP3 at the same bit rate, or the same sound in a smaller file; used by streaming services and video (it is the usual audio in MP4)</td><td>Lossy; slightly less universal support than MP3 on older players</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>Reasons to convert to MP3 that mark schemes credit: reduced file size, faster downloads, fits email attachment limits, compatibility with more players. Reasons against WAV: much larger files. Reasons for WAV: it keeps all the data, so no quality is lost. Lossy compression cannot be undone, so converting an MP3 back to WAV does not restore quality.</p></div>
+<div class="callout example"><p>Extra: practical tasks also ask for OGG (Ogg Vorbis), a free, open, lossy format similar to MP3, widely used in games and web browsers.</p></div>
+
+<h3 class="sub-title">The effects of compression methods on audio</h3>
+<h4>Lossless and lossy compression</h4>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Lossless</th><th>Lossy</th></tr></thead>
+<tbody>
+<tr><td>How it works</td><td>Finds repeated patterns in the data and replaces each repeated sequence with a shorter code or a marker with a count.</td><td>Permanently removes data, such as frequencies outside the range of human hearing and quiet sounds hidden (masked) by louder ones at the same time.</td></tr>
+<tr><td>Effect on quality</td><td>Quality is kept. The original file can be recreated exactly.</td><td>Quality is reduced; at low bit rates the loss can be heard as distortion and artefacts. The removed data cannot be restored.</td></tr>
+<tr><td>File size</td><td>Reduced, typically to about half.</td><td>Much smaller than lossless (often about a tenth of the original).</td></tr>
+<tr><td>Examples</td><td>FLAC, ALAC (in an M4A container)</td><td>MP3, AAC, OGG</td></tr>
+<tr><td>Best for</td><td>Archiving, master copies, audio that will be edited again, listeners who want the best quality.</td><td>Streaming, downloads, mobile devices, email, limited storage.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the effects of different compression methods on audio quality" (4 marks): name lossless and lossy (1); lossless keeps the quality and the original can be recreated exactly; lossy reduces quality, gives smaller files, and permanently removes data (up to 3 for each side).</p></div>
+
+<h4>Saving in files compared with containers</h4>
+<p class="explanation">A <strong>codec</strong> (coder-decoder) is the method used to compress the audio data, such as MP3, AAC or FLAC. A <strong>container</strong> (wrapper) is a file format that holds one or more streams of data together with information about them. An audio container can hold the audio stream plus metadata (title, artist, cover art); a video container such as MP4 holds video, audio and subtitle streams in one file.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Saving as a plain audio file</th><th>Saving in a container</th></tr></thead>
+<tbody>
+<tr><td>What is stored</td><td>One stream of audio in one coding format, for example an .mp3 or raw .aac file.</td><td>A wrapper that can hold different codecs and several streams plus metadata, for example .m4a holding AAC or ALAC, or .mp4 holding video and audio.</td></tr>
+<tr><td>Advantages</td><td>Simple; widely supported; the extension tells you the coding format.</td><td>Flexible; keeps audio, video, subtitles and metadata together and in sync; the same container can hold lossy or lossless audio.</td></tr>
+<tr><td>Disadvantages</td><td>Little or no room for extra streams or rich metadata.</td><td>The extension does not say which codec is inside, so a player may open the container but still not play the contents if it lacks the codec.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>WAV is also a container, but it nearly always holds uncompressed PCM audio, which is why WAV files are large.</p></div>
+
+<h3 class="sub-title">How and why typical audio editing features are used</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>How</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Trimming</td><td>Select the unwanted part on the waveform and delete it, or select the part to keep and trim to it.</td><td>Removes unwanted sounds (silence, coughs, noise); reduces the length to fit a time slot; reduces file size; makes it match the length of a video or another clip.</td></tr>
+<tr><td>Splicing two clips</td><td>Import the second clip and place it so it starts where the first ends, with no gap.</td><td>Makes one track that flows; combines the best parts of several takes; reorders sections; removes gaps.</td></tr>
+<tr><td>Fade in and fade out</td><td>Select the start or end and apply a fade of a set length.</td><td>A smooth, professional start and end instead of a sudden one; a smooth change between joined clips; lets music fade under a voice.</td></tr>
+<tr><td>Normalising</td><td>Select all, apply normalise with a target peak level (removing DC offset).</td><td>Makes the clip as loud as possible without clipping; gives consistent volume between tracks; removes DC offset that causes clicks.</td></tr>
+<tr><td>Noise reduction</td><td>Take a noise profile from a noise-only section, then apply to the whole clip.</td><td>Removes hiss, hum, wind or traffic so speech or music is clearer.</td></tr>
+<tr><td>Overdubbing and voiceover</td><td>Record or import a new track while the original plays, and align it in time.</td><td>Adds narration or explanation, extra instruments or sound effects; translates speech; makes the recording richer.</td></tr>
+<tr><td>Exporting in different formats</td><td>Export, choose the format and quality, name the file.</td><td>Compatibility with devices and software; smaller files for the web; WAV for full quality when editing.</td></tr>
+<tr><td>Compressing a file</td><td>Export in a lossy format at a lower bit rate, or lower the sample rate, resolution or channels.</td><td>Smaller files that download, stream and email faster and use less storage and mobile data.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"State two reasons an audio clip may need trimming": remove unwanted parts; reduce the length; reduce file size; match another clip's length. "One reason clips may be spliced": so they flow into each other, to combine the best parts, to reorder, to leave no gaps, or to make a single track.</p></div>
+
+<h3 class="sub-title">Worked example: a practical audio task</h3>
+<p class="explanation">Practical tasks list several edits in order, then ask for an export. Each edit is usually one mark, so do every one and check it.</p>
+<div class="derive" data-title="Editing a music clip and adding a voiceover">
+<div class="step"><p>Task: open music.mp3. Change the speed to 1.5&times;. Remove the silence at the start. Add voice.mp3 as a second track starting at 2 s. Mix to a single mono track and amplify it to the maximum without clipping. Cut so 29.5 s remain, with a 2-second fade out at the end. Export as an MP3 with the given file name.</p></div>
+<div class="step"><p>Open music.mp3. Select all, apply change speed with a multiplier of 1.5 (the clip becomes two-thirds as long and higher).</p></div>
+<div class="step"><p>Zoom in on the start, select from 0 s to where the sound begins, and delete it. Check that only the start was removed.</p></div>
+<div class="step"><p>Import voice.mp3; it appears as a new track. Drag it so it starts at exactly 2.0 s (type the start time if the software allows).</p></div>
+<div class="step"><p>Select both tracks and mix and render them to a single mono track. Then select all, apply amplify (or normalise) and accept the largest gain that does not cause clipping.</p></div>
+<div class="step"><p>Select from 29.5 s to the end and delete. Select 27.5 s to 29.5 s and apply fade out.</p></div>
+<div class="step"><p>Export as MP3 with the exact file name.</p><p class="why">Order matters: speed changes the length, so trim to 29.5 s after changing speed, and fade after trimming, or the fade will be cut off.</p></div>
+</div>
+
+<h3 class="sub-title">Quick check</h3>
+<div class="mcq"><p class="mcq-q">What is meant by sampling resolution?</p><div class="mcq-options"><button data-why="That is the sampling rate.">The number of samples taken each second</button><button data-correct>The number of bits used to store each sample</button><button data-why="That is the number of channels.">Whether the sound is mono or stereo</button><button data-why="That is the bit rate of a compressed file.">The number of kilobits used for each second of an MP3</button></div><p class="mcq-why">16-bit resolution gives 65 536 possible amplitude values for each sample.</p></div>
+<div class="mcq"><p class="mcq-q">A clip is changed from stereo to mono, keeping the same sample rate and resolution. What happens to the uncompressed file size?</p><div class="mcq-options"><button data-why="Mono has one channel instead of two, so less data is stored.">It stays the same</button><button data-why="Removing a channel cannot make the file bigger.">It doubles</button><button data-correct>It roughly halves</button><button data-why="Only one of the two channels is removed.">It becomes a quarter</button></div><p class="mcq-why">Size = rate &times; resolution &times; channels &times; time, and the channels go from 2 to 1.</p></div>
+<div class="mcq"><p class="mcq-q">Which feature finds the loudest peak and raises the whole clip by the same amount so that peak reaches a set level?</p><div class="mcq-options"><button data-why="Equalisation changes the level of particular frequency bands.">Equalisation</button><button data-why="Reverb adds reflections of the sound.">Reverberation</button><button data-why="A fade changes the volume gradually at the start or end only.">Fade in</button><button data-correct>Normalising</button></div><p class="mcq-why">Normalising applies one gain to the whole clip, so it gets louder without clipping and the balance stays the same.</p></div>
+<div class="mcq"><p class="mcq-q">A voice recording has a low rumble from traffic. Which filter removes it?</p><div class="mcq-options"><button data-correct>A high pass filter</button><button data-why="A low pass filter keeps the low frequencies, so the rumble stays.">A low pass filter</button><button data-why="Reverb adds echo; it does not remove noise.">Reverberation</button><button data-why="Changing pitch moves all frequencies, including the voice.">Changing the pitch</button></div><p class="mcq-why">A high pass filter lets the higher voice frequencies pass and cuts the low rumble below the cut-off.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about lossy audio compression is true?</p><div class="mcq-options"><button data-why="That describes lossless compression.">The original can be recreated exactly</button><button data-why="Lossy files are much smaller than WAV.">It makes files larger than WAV</button><button data-correct>It permanently removes sounds people are unlikely to hear</button><button data-why="FLAC is lossless; MP3 and AAC are lossy.">FLAC is an example</button></div><p class="mcq-why">Lossy formats such as MP3 and AAC remove inaudible or masked sounds, so files are small but the data cannot be restored.</p></div>
+
+<!-- coverage: "editing an audio clip to meet the requirements of its intended application and audience" -> Editing an audio clip to suit its application and audience (h3); worked example -->
+<!-- coverage: "importing new tracks" -> Importing new tracks and adding a track (h4) -->
+<!-- coverage: "adding a track to an existing audio clip" -> Importing new tracks and adding a track (h4) -->
+<!-- coverage: "normalising an audio clip, including removing any DC offset" -> Normalising, including removing DC offset (h4), diagram, ms callout -->
+<!-- coverage: "trimming an audio clip to remove unwanted material" -> Trimming an audio clip (h4) -->
+<!-- coverage: "splicing/joining together two audio clips" -> Splicing (joining) two audio clips (h4) -->
+<!-- coverage: "fading in and fading out" -> Fading in and fading out (h4) -->
+<!-- coverage: "altering the clip speed" -> Altering the clip speed (h4) -->
+<!-- coverage: "changing the pitch" -> Changing the pitch (h4) -->
+<!-- coverage: "adding or adjusting delay/echo" -> Adding or adjusting delay and echo (h4) -->
+<!-- coverage: "adding or adjusting reverberation" -> Adding or adjusting reverberation (h4) -->
+<!-- coverage: "changing an audio clip from stereo to mono" -> Changing an audio clip from stereo to mono (h4) -->
+<!-- coverage: "applying equalisation, high and low pass filters" -> Applying equalisation, high pass and low pass filters (h4) table -->
+<!-- coverage: "applying noise reduction" -> Applying noise reduction (h4) -->
+<!-- coverage: "overdubbing an audio clip, including voiceover" -> Overdubbing, including voiceover (h4) -->
+<!-- coverage: "compressing an audio file to different sample rates to suit different media" -> Compressing an audio file to different sample rates (h4) table -->
+<!-- coverage: "exporting an audio clip in different file formats (MP3, MP4a, WAV, AAC)" -> Exporting an audio clip (h4); Advantages and disadvantages of export file formats (h3) -->
+<!-- coverage: "how and why: trimming" -> How and why typical audio editing features are used (h3) row Trimming -->
+<!-- coverage: "how and why: splicing two audio clips" -> How and why table row Splicing -->
+<!-- coverage: "how and why: fading in and fading out" -> How and why table row Fade in and fade out -->
+<!-- coverage: "how and why: normalising audio" -> How and why table row Normalising -->
+<!-- coverage: "how and why: applying noise reduction" -> How and why table row Noise reduction -->
+<!-- coverage: "how and why: overdubbing, including voiceover" -> How and why table row Overdubbing and voiceover -->
+<!-- coverage: "how and why: exporting in different file formats" -> How and why table row Exporting -->
+<!-- coverage: "how and why: compressing an audio file" -> How and why table row Compressing a file -->
+<!-- coverage: "advantages and disadvantages of export file formats" -> Advantages and disadvantages of export file formats (h3) table -->
+<!-- coverage: "why file sizes depend on sampling rate and sampling resolution" -> Why file size depends on sampling rate and sampling resolution (h3), worked example, python runner -->
+<!-- coverage: "describing sampling rate and sampling resolution" -> How sound is stored: sampling (h3) diagram; Sampling rate (h4); Sampling resolution (h4) -->
+<!-- coverage: "the effects of different methods of compression on audio; how they affect audio quality" -> The effects of compression methods on audio (h3) -->
+<!-- coverage: "saving in files v containers" -> Saving in files compared with containers (h4) table -->
+<!-- coverage: "lossy and lossless" -> Lossless and lossy compression (h4) table -->
+<!-- coverage: (digest) bit rate and perceived quality -> Compressing to different sample rates (h4) bit rate paragraph -->

@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardware and software · Cambridge International AS & A Level IT notes · IAL Prep</title>
+<link rel="canonical" href="https://ialprep.com/notes/it/02-hardware-and-software">
+<meta name="description" content="Revise Cambridge IT (9626) Topic 2: mainframes, supercomputers, system and utility software, custom and off-the-shelf software, user interfaces.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAL Prep">
+<meta property="og:title" content="Hardware and software · Cambridge International AS & A Level IT notes">
+<meta property="og:description" content="Revise Cambridge IT (9626) Topic 2: mainframes, supercomputers, system and utility software, custom and off-the-shelf software, user interfaces.">
+<meta property="og:url" content="https://ialprep.com/notes/it/02-hardware-and-software">
+<meta property="og:image" content="https://ialprep.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IAL Prep: International AS and A Level revision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/control.css?v=20261216-cs2">
+<link rel="stylesheet" href="../../css/styles.css?v=20261205-w1">
+<link rel="stylesheet" href="../../css/nav.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/csnotes.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/coderun.css?v=20261216-it1">
+<link rel="stylesheet" href="../../css/cswidgets.css?v=20261216-it1">
+<script src="../../js/sitemap.js?v=20261216-it1"></script>
+<script src="../../js/notes-it.js?v=20261216-it1"></script>
+<script src="../../js/script.js?v=20261216-it1" defer></script>
+<script src="../../js/coderun.js?v=20261216-it1" defer></script>
+<script src="../../js/cswidgets.js?v=20261216-it1" defer></script>
+    <script src="../../js/theme.js?v=20261205-og1"></script>
+    <script src="../../js/motion.js?v=20261114-d5"></script>
+    <script src="../../js/nav.js?v=20261216-it1" defer></script>
+<script src="../../js/control.js?v=20261216-it1" defer></script>
+</head>
+<body>
+<nav class="sidebar"></nav>
+<main class="content">
+<div class="page">
+<h1 class="main-title">Hardware and software</h1>
+<p class="IntroductionText">This topic starts with the biggest computers, mainframes and supercomputers, and what they are used for. It then looks at the software that makes any computer work: system software such as translators, drivers and the operating system, and the utility programs that look after storage and data. Finally it compares custom-written with off-the-shelf software, and the different ways a user can talk to a computer through its user interface. It is examined in Paper 1 (Theory), often with "discuss" and "evaluate" questions that need advantages and disadvantages.</p>
+<nav class="toc"></nav>
+
+<h2 class="section-title" id="sp-2-1"><span class="spec-badge"><small>Spec</small>2.1</span>Mainframe computers and supercomputers</h2>
+
+<div class="callout spec"><p>You must be able to describe the characteristics of mainframe computers and supercomputers (longevity; reliability, availability and serviceability (RAS); security; performance metrics MIPS and FLOPS; volume of input, output and throughput; fault tolerance; operating system; number of processors; heat maintenance). You must explain why mainframes are used for census data, transaction processing, industry statistics and consumer statistics, and why supercomputers are used for weather forecasting, climate research and quantum mechanics. You must be able to discuss the advantages and disadvantages of both types of computer.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>mainframe</strong> runs huge numbers of small, simple tasks (such as bank transactions) at the same time, reliably, all day every day.</li>
+<li>A <strong>supercomputer</strong> runs a small number of very complex calculations (such as a weather model) as fast as possible.</li>
+<li>Mainframe performance is measured in <strong>MIPS</strong> (millions of instructions per second). Supercomputer performance is measured in <strong>FLOPS</strong> (floating point operations per second).</li>
+<li>Mainframes last a long time (longevity) and have very high RAS. Supercomputers have a short lifespan of about 5 years before faster machines replace them.</li>
+<li>Both have many processors, are fault tolerant and produce a lot of heat, so they need expensive cooling.</li>
+</ul>
+
+<h3 class="sub-title">What mainframes and supercomputers are</h3>
+<p class="explanation">A <strong>mainframe computer</strong> is a large, powerful computer used by big organisations to process very large amounts of data and very many transactions at once. It has hundreds of processor cores that share one operating system (or run several operating systems side by side). It uses parallel processing to run many small tasks at the same time.</p>
+<p class="explanation">A <strong>supercomputer</strong> is the fastest kind of computer. It has more than 100 000 processor cores, often with many GPUs (graphics processors) as well. It uses <strong>massively parallel processing</strong>: one huge problem is split into parts that are worked on at the same time by different processors. Each processor (node) runs its own copy of the operating system.</p>
+<div class="callout ms"><p>For "explain what mainframes and supercomputers are, referring to processing and processors" the marks are for: mainframe has hundreds of cores, one shared OS, parallel processing of many small tasks; supercomputer has 100 000+ cores, massively parallel processing, each core with its own OS, multiple GPUs.</p></div>
+
+<h3 class="sub-title">Characteristics compared</h3>
+<p class="explanation">Learn each characteristic for both types. Questions ask "describe four characteristics of a supercomputer", so you must know which way round each one goes.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Characteristic</th><th>Mainframe computer</th><th>Supercomputer</th></tr></thead>
+<tbody>
+<tr><td>Longevity (lifespan)</td><td>Long lifespan: often used for 10 years or more. New models are backwards compatible, so old software still runs.</td><td>Short lifespan: about 5 years. Faster machines appear, so it is replaced.</td></tr>
+<tr><td>RAS</td><td>Very high reliability, availability and serviceability. Little or no downtime.</td><td>Also high RAS, but less important than raw speed.</td></tr>
+<tr><td>Security</td><td>Very strong: many layers of security, user access levels, encryption, continual monitoring for unauthorised access.</td><td>Security is often traded off for performance. Speed matters more, and many research users share the machine.</td></tr>
+<tr><td>Performance metric</td><td>MIPS: millions of instructions per second.</td><td>FLOPS: floating point operations per second (now measured in petaflops and exaflops).</td></tr>
+<tr><td>Volume of input, output and throughput</td><td>Huge volumes of input and output. Very high throughput: billions of transactions a day.</td><td>Huge amounts of data, but used for a few very complex jobs rather than many small ones.</td></tr>
+<tr><td>Fault tolerance</td><td>Keeps running if a part fails. Hot-swappable parts.</td><td>Keeps running if a node fails; the work moves to other nodes.</td></tr>
+<tr><td>Operating system</td><td>One OS shared by all processors, or several different OSs at once (in virtual machines).</td><td>Each processor node runs its own copy of an OS (usually Linux), so there are many OSs.</td></tr>
+<tr><td>Number of processors</td><td>Hundreds of processor cores.</td><td>Over 100 000 cores, placed close together, plus GPUs.</td></tr>
+<tr><td>Heat maintenance</td><td>Many processors make a lot of heat. Needs cooling.</td><td>Even more heat, as processors are packed tightly. Needs large cooling systems, often water cooling.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Longevity</h3>
+<p class="explanation"><strong>Longevity</strong> means how long a computer stays in use. Mainframes have a long lifespan. Organisations keep them for many years because they are reliable, and because new models are backwards compatible: programs written for an older mainframe still run. Replacing a mainframe is costly and risky, so organisations upgrade parts of it instead. Supercomputers are replaced after about 5 years, because a newer machine is much faster, and speed is the whole point of a supercomputer.</p>
+
+<h3 class="sub-title">Reliability, availability and serviceability (RAS)</h3>
+<p class="explanation"><strong>RAS</strong> is a set of three linked qualities.</p>
+<ul>
+<li><strong>Reliability</strong>: the system behaves as intended and is robust. It has a very long <strong>mean time between failures (MTBF)</strong>, often measured in years. The processors check their own results and correct errors.</li>
+<li><strong>Availability</strong>: the system is operational all the time (24 hours a day, 7 days a week). If a part fails, spare components or alternative methods take over, so users notice little or no downtime.</li>
+<li><strong>Serviceability</strong>: faults are found and fixed quickly. Parts can be repaired, replaced or upgraded while the computer is still running.</li>
+</ul>
+<div class="callout ms"><p>For "describe RAS" (5 marks) credited points include: robustness; behaves as intended; operational all the time; fixed quickly; spare components or alternative methods; long MTBF; serviced while running.</p></div>
+
+<h3 class="sub-title">Security</h3>
+<p class="explanation">Mainframes hold very sensitive data, such as bank accounts. They are more secure than ordinary servers. They have many layers of security: user identification and authentication, different access levels for different users, encryption of data, and continual monitoring that logs and reports any attempt at unauthorised access. Supercomputers are built for speed, so extra security checks that slow processing are often left out (a <strong>security trade-off</strong>).</p>
+
+<h3 class="sub-title">Performance metrics: MIPS and FLOPS</h3>
+<p class="explanation"><strong>MIPS</strong> (millions of instructions per second) is a unit of processing power. It counts how many machine instructions (mostly integer instructions) the processor carries out each second. It is used to measure mainframe performance.</p>
+<p class="explanation"><strong>FLOPS</strong> (floating point operations per second) is a unit of processing power. It counts calculations on real numbers (numbers with a decimal point), which is the main work of scientific models. It is used to measure supercomputer performance. The numbers are much larger: a petaflop is 10<sup>15</sup> FLOPS and an exaflop is 10<sup>18</sup> FLOPS.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>MIPS</th><th>FLOPS</th></tr></thead>
+<tbody>
+<tr><td>Similarity</td><td colspan="2">Both measure the speed (processing power) of a computer. Both are unreliable as a full measure of performance.</td></tr>
+<tr><td>Used for</td><td>Mainframes</td><td>Supercomputers</td></tr>
+<tr><td>What it counts</td><td>Instructions, mainly integer</td><td>Floating point calculations</td></tr>
+<tr><td>Size of values</td><td>Millions</td><td>Much larger (peta, exa)</td></tr>
+<tr><td>Limitation</td><td>Different instructions take different times, and computers with different instruction sets cannot be compared fairly.</td><td>Ignores other work (input, output, memory speed); a benchmark score may not match real programs.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Compare MIPS and FLOPS" (6 marks) needs at least one similarity and one difference. Similarities: both measure speed; both are unreliable. Differences: MIPS for mainframes, integer, millions; FLOPS for supercomputers, floating point, much larger values.</p></div>
+
+<h3 class="sub-title">Volume of input, output and throughput</h3>
+<p class="explanation"><strong>Throughput</strong> is the amount of work a computer completes in a given time, for example transactions per day. Mainframes handle very high volumes of input and output. They have separate <strong>peripheral processors</strong> that deal with input and output, which leaves the main processors free to process data. This gives very high throughput: a large bank mainframe can process billions of transactions a day.</p>
+<div class="callout ms"><p>The 3 marks for "describe volume of input, output and throughput" were: peripheral processors handle I/O, leaving the CPU free; very high input and output volumes; high throughput of transactions per day.</p></div>
+
+<h3 class="sub-title">Fault tolerance</h3>
+<p class="explanation"><strong>Fault tolerance</strong> is the ability to keep operating when a component fails, without downtime. If a processor, disk or power supply fails, a duplicate takes over. Performance may drop a little but the system does not fail completely. Components are <strong>hot-swappable</strong>: they can be replaced while the computer runs. Software can run as duplicate instances, so if one copy fails, another continues. Some systems detect and repair faults themselves.</p>
+
+<h3 class="sub-title">Operating system and number of processors</h3>
+<p class="explanation">A mainframe has hundreds of processor cores. They can share one operating system, or the mainframe can be divided into virtual machines, each running its own operating system at the same time. A supercomputer has over 100 000 cores arranged in nodes placed close together. Each node runs its own operating system, usually a version of Linux, and the nodes work together on one problem.</p>
+
+<h3 class="sub-title">Heat maintenance</h3>
+<p class="explanation">Many processors working hard produce a lot of heat. Too much heat damages components and causes faults, so <strong>heat maintenance</strong> (cooling) is essential. Air cooling with fans and air conditioning is costly to run. Water (liquid) cooling removes heat more efficiently. Some data centres are built in cool regions so that the outside air helps with cooling.</p>
+
+<h3 class="sub-title">Uses of mainframe computers</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>What is done</th><th>Why a mainframe</th></tr></thead>
+<tbody>
+<tr><td>Census</td><td>A national survey of every household, usually every 10 years. Data on age, jobs, housing and more is input and analysed.</td><td>A very large and growing volume of data must be processed in a short time. Mainframes are fast, scalable and reliable.</td></tr>
+<tr><td>Transaction processing</td><td>Banks, card payments, airline booking, stock control. Each transaction (a withdrawal, a payment) must be processed at once and correctly.</td><td>Works 24/7 with high RAS; very high throughput; high security; fault tolerant, so no transaction is lost; can be upgraded without shutting down.</td></tr>
+<tr><td>Industry statistics</td><td>Data about a whole industry (output, sales, employment, prices) is collected from many businesses and analysed to show trends.</td><td>Huge volumes of data from many sources; reports needed quickly.</td></tr>
+<tr><td>Consumer statistics</td><td>Data about customers' buying habits (for example from loyalty cards and online orders) is analysed so that businesses can target products and advertising.</td><td>Millions of records are processed every day; the data is sensitive, so security matters.</td></tr>
+</tbody></table></div>
+<p class="explanation">A <strong>transaction processing system</strong> has these features: performance is measured in transactions per unit of time; it is continuously available; it keeps data integrity and can recover after a failure; it can be upgraded without shutting down; and access to data is controlled.</p>
+<div class="callout ms"><p>"Explain why banks use mainframes for transaction processing" (3 marks): 24/7 operation with high RAS; upgraded without downtime; high security; fault tolerance and data integrity; processing moves between cores if one fails.</p></div>
+
+<h3 class="sub-title">Uses of supercomputers</h3>
+<p class="explanation"><strong>Weather forecasting.</strong> Data is collected from sensors all around the globe: weather stations, radar, satellites, ships, buoys and weather balloons. It gives temperature, air pressure, humidity, wind speed and direction. The supercomputer puts this vast amount of data into a complex mathematical model of the atmosphere in 3D, divided into a grid of cells. It carries out a huge number of calculations to predict how each cell will change. It also compares current conditions with similar past conditions. Output is forecasts, charts and maps. A forecast must be ready before the weather happens, so speed is essential.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 180" role="img" aria-label="Weather forecasting flow: sensor data goes into a supercomputer model, which produces forecasts and maps">
+<defs><marker id="arr-2-1-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="20" y="50" width="190" height="80"/>
+<text class="dg-text dg-bold" x="115" y="82" text-anchor="middle">Sensor data</text>
+<text class="dg-small" x="115" y="106" text-anchor="middle">stations, satellites, radar</text>
+<rect class="dg-fill" x="265" y="50" width="190" height="80"/>
+<text class="dg-text dg-bold" x="360" y="82" text-anchor="middle">Supercomputer</text>
+<text class="dg-small" x="360" y="106" text-anchor="middle">3D model, past data</text>
+<rect class="dg-box" x="510" y="50" width="190" height="80"/>
+<text class="dg-text dg-bold" x="605" y="82" text-anchor="middle">Output</text>
+<text class="dg-small" x="605" y="106" text-anchor="middle">forecasts, charts, maps</text>
+<line class="dg-line" x1="210" y1="90" x2="263" y2="90" marker-end="url(#arr-2-1-a)"/>
+<line class="dg-line" x1="455" y1="90" x2="508" y2="90" marker-end="url(#arr-2-1-a)"/>
+</svg>
+<figcaption>Weather forecasting: global sensor data is processed by a model on a supercomputer to produce forecasts.</figcaption></figure>
+<p class="explanation"><strong>Climate research.</strong> Climate research looks at long-term trends over decades or centuries, not tomorrow's weather. Climate models use very many variables (temperature, sea level, ice cover, carbon dioxide levels, ocean currents) and mathematical formulae linking them. Large amounts of data from sensors and historical records are processed. Because the future is uncertain, the model is run many times with different starting values, and the results give a best guess of future climate.</p>
+<p class="explanation"><strong>Quantum mechanics.</strong> Quantum mechanics is the physics of very small particles such as atoms and electrons. Scientists use supercomputers to simulate how particles behave, for example to design new materials, medicines or chemical reactions. The calculations are so many and so complex (huge numbers of floating point operations) that only a supercomputer can complete them in a reasonable time.</p>
+<div class="callout ms"><p>"Describe how supercomputers are used for weather forecasting" (6 marks) credits: complex models; sensor data from around the globe; vast amounts of data and calculations; matching to past conditions; predictions; output as charts and maps. Up to 2 marks can come from naming data sources.</p></div>
+
+<h3 class="sub-title">Advantages and disadvantages</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Mainframe</td><td>
+<ul>
+<li>High MIPS: processes huge numbers of transactions quickly.</li>
+<li>Long MTBF and high RAS: rarely fails, available 24/7.</li>
+<li>Fault tolerant: keeps working if a part fails.</li>
+<li>Can run several operating systems at once.</li>
+<li>Very secure.</li>
+<li>Long lifespan and backwards compatible.</li>
+</ul></td><td>
+<ul>
+<li>Very expensive to buy and run.</li>
+<li>Needs specialist, highly paid staff.</li>
+<li>Takes up a lot of space.</li>
+<li>Produces heat, so cooling systems are costly.</li>
+<li>Cloud computing is now an alternative that may be cheaper.</li>
+</ul></td></tr>
+<tr><td>Supercomputer</td><td>
+<ul>
+<li>The fastest computers: can carry out very complex calculations.</li>
+<li>Massively parallel processing, so jobs that would take years elsewhere take hours or days.</li>
+<li>Faster than mainframes for scientific work.</li>
+</ul></td><td>
+<ul>
+<li>Very expensive to buy, run and house.</li>
+<li>Limited lifespan of about 5 years.</li>
+<li>Not needed for simple tasks: wasted on ordinary processing.</li>
+<li>Overheating: large cooling systems use a lot of energy.</li>
+<li>Security is weaker, as speed is put first.</li>
+</ul></td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>In an 8-mark "discuss" or "analyse" question, give at least two points on each side and expand each one (say why it matters). A plain list of bullet points is capped at 6 marks.</p></div>
+<div class="callout warn"><p>Do not mix up the metrics. MIPS goes with mainframes; FLOPS goes with supercomputers. Also, a long lifespan is a mainframe feature; a supercomputer's lifespan is short.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which unit is used to measure the performance of a supercomputer?</p><div class="mcq-options"><button data-why="MIPS counts instructions and is used for mainframes.">MIPS</button><button data-correct>FLOPS</button><button data-why="MTBF measures reliability, not speed.">MTBF</button><button data-why="Throughput describes work done per period, and is a mainframe characteristic.">Transactions per day</button></div><p class="mcq-why">Supercomputers do scientific calculations on real numbers, so they are measured in floating point operations per second.</p></div>
+<div class="mcq"><p class="mcq-q">A bank needs a computer that processes millions of card payments every day without stopping. Which is most suitable?</p><div class="mcq-options"><button data-why="A supercomputer is built for a few very complex calculations, not many small transactions.">A supercomputer</button><button data-why="A PC cannot provide this throughput, RAS or fault tolerance.">A desktop PC</button><button data-correct>A mainframe computer</button><button data-why="A laptop is not designed for this volume of work.">A laptop</button></div><p class="mcq-why">Mainframes have very high throughput, high RAS, strong security and fault tolerance.</p></div>
+<div class="mcq"><p class="mcq-q">What does "serviceability" in RAS mean?</p><div class="mcq-options"><button data-why="That is availability.">The system is available 24 hours a day</button><button data-why="That is reliability.">The system behaves as intended</button><button data-why="That is security.">Only authorised users can log in</button><button data-correct>Faults are fixed quickly, often while the system is still running</button></div><p class="mcq-why">Serviceability is about how easily the system can be repaired, upgraded and maintained.</p></div>
+<div class="mcq"><p class="mcq-q">Why do supercomputers have a short lifespan?</p><div class="mcq-options"><button data-correct>Newer machines are much faster, and speed is their main purpose</button><button data-why="Supercomputers are fault tolerant; they do not wear out in a few years.">Their parts wear out quickly</button><button data-why="Backwards compatibility is a mainframe feature, not a reason for replacement.">They are not backwards compatible</button><button data-why="Operating systems can be updated; this is not why they are replaced.">Their operating system cannot be updated</button></div><p class="mcq-why">Within about 5 years a new machine can do the same calculations far faster, so the old one is replaced.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about fault tolerance is correct?</p><div class="mcq-options"><button data-why="Fault tolerance is about continuing after a fault, not preventing all faults.">The computer never has a component failure</button><button data-correct>The computer keeps operating, perhaps more slowly, when a component fails</button><button data-why="A fault-tolerant system avoids shutting down.">The computer shuts down safely when a fault occurs</button><button data-why="That describes cooling (heat maintenance).">The computer is kept cool to stop faults</button></div><p class="mcq-why">Duplicate, hot-swappable components take over, so there is no downtime.</p></div>
+
+<h2 class="section-title" id="sp-2-2"><span class="spec-badge"><small>Spec</small>2.2</span>System software</h2>
+
+<div class="callout spec"><p>You must be able to describe the types and functions of system software: compilers, interpreters, linkers, device drivers, operating systems and utilities. You must explain how a program in a high-level language can be translated to run on different computer systems, using interpreters and cross compilers. You must be able to discuss the advantages and disadvantages of the different types of system software, especially compilers compared with interpreters.</p></div>
+
+<ul class="key-concepts">
+<li><strong>System software</strong> runs and manages the computer and provides a platform for application software. <strong>Application software</strong> does tasks for the user.</li>
+<li>A <strong>compiler</strong> translates the whole program into machine code at once and creates an executable file. An <strong>interpreter</strong> translates and runs the program one line at a time.</li>
+<li>A <strong>linker</strong> combines object code files and library modules into one executable program.</li>
+<li>A <strong>device driver</strong> is the interface between the operating system and a hardware device; it translates requests.</li>
+<li>Code can run on different computer systems by using an interpreter on each system, or a <strong>cross compiler</strong> that makes machine code for a different (target) system.</li>
+</ul>
+
+<h3 class="sub-title">System software and application software</h3>
+<p class="explanation"><strong>Software</strong> is the programs (data and instructions) that direct the operation of a computer and its hardware. <strong>Hardware</strong> is the physical components of a computer system. There are two types of software.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>System software</th><th>Application software</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>Manages the computer's hardware and software resources and provides a platform for applications to run on.</td><td>Lets the user carry out a task, such as writing a letter or editing a photo.</td></tr>
+<tr><td>When it runs</td><td>Mostly from start-up, in the background.</td><td>When the user asks for it.</td></tr>
+<tr><td>Need</td><td>Needed for the computer to work at all.</td><td>Not needed for the computer to work, but cannot run without system software.</td></tr>
+<tr><td>Purpose type</td><td>General purpose.</td><td>Specific purpose.</td></tr>
+<tr><td>Examples</td><td>Operating system, compiler, interpreter, linker, printer driver, anti-virus utility.</td><td>Word processor, spreadsheet, web browser, database, games.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>For "describe the differences between system and application software" you need features of both types and at least two examples of each for full marks. A compiler and a printer driver are both examples of system software.</p></div>
+
+<h3 class="sub-title">Translators: why they are needed</h3>
+<p class="explanation">Programmers write in a <strong>high-level language</strong> (such as Python or Java): close to English and easy to read. The processor can only run <strong>machine code</strong> (binary instructions for that type of processor). A <strong>translator</strong> converts the <strong>source code</strong> (the high-level program) into machine code. Compilers and interpreters are both translators, and both are system software.</p>
+
+<h3 class="sub-title">Compilers</h3>
+<p class="explanation">A <strong>compiler</strong> translates the whole high-level program in one go, before it is run. Its role:</p>
+<ul>
+<li>It translates all the source code into machine code (called <strong>object code</strong>).</li>
+<li>It creates an <strong>executable</strong> file that can be run again and again without translating again.</li>
+<li>It produces a list (report) of all the errors it finds, after compilation, to help debugging. The program will not run until every error is fixed.</li>
+<li>It can <strong>optimise</strong> the code so it runs faster or uses less memory.</li>
+</ul>
+
+<h3 class="sub-title">Interpreters</h3>
+<p class="explanation">An <strong>interpreter</strong> translates and executes a program one line (statement) at a time. It operates like this:</p>
+<ol>
+<li>It reads one line of high-level code.</li>
+<li>It translates the line (into machine code or an intermediate form) and executes it immediately.</li>
+<li>If the line has an error, it stops and reports the error at that line.</li>
+<li>Otherwise it moves on to the next line.</li>
+</ol>
+<p class="explanation">No executable file is made. The interpreter must be <strong>resident in memory</strong> every time the program runs, but only a few lines of the program need to be in memory at once.</p>
+
+<div class="derive" data-title="A program with a typing error in line 20">
+<div class="step"><p>A program has 50 lines. Line 20 has a typing error (a misspelt keyword). What happens with a compiler, and with an interpreter?</p></div>
+<div class="step"><p>Compiler: it translates the whole program first. It finds the error in line 20 and lists it in the error report after compilation. No executable is produced, so no part of the program runs until the error is fixed and the program is compiled again.</p></div>
+<div class="step"><p>Interpreter: it translates and runs lines 1 to 19, so their output appears. When it reaches line 20 it stops and reports the error on line 20. Once the line is corrected, the program can be run again.</p><p class="why">This is why interpreters make debugging easier: the error is found exactly where the program stopped.</p></div>
+</div>
+
+<h3 class="sub-title">Compiler and interpreter compared</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Compiler</th><th>Interpreter</th></tr></thead>
+<tbody>
+<tr><td>Translates the whole program at once.</td><td>Translates and runs one line at a time.</td></tr>
+<tr><td>Produces object code and an executable file.</td><td>Produces no object code or executable.</td></tr>
+<tr><td>Reports a list of errors after compilation.</td><td>Stops at the first error and reports it straight away.</td></tr>
+<tr><td>After any change, the whole program must be recompiled.</td><td>Code can be changed and rerun immediately (even changed while running).</td></tr>
+<tr><td>Executable runs fast; the compiler is not needed to run it.</td><td>Runs slower, because each line is translated every time it runs; the interpreter must be present.</td></tr>
+</tbody></table></div>
+<p class="explanation">Similarity: both are system software, and both translate high-level code into a form the computer can run.</p>
+
+<h3 class="sub-title">Advantages and disadvantages of compilers and interpreters</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Compiler</td><td>
+<ul>
+<li>Translated once, so no retranslation each time the program runs.</li>
+<li>The executable runs faster.</li>
+<li>Users do not need the compiler (translator) to run the program.</li>
+<li>Source code is not shared, so it is protected: harder for others to copy or for hackers to modify.</li>
+</ul></td><td>
+<ul>
+<li>The executable runs only on the operating system and processor type it was compiled for.</li>
+<li>Errors are only reported after the whole program is compiled, so debugging is harder and slower.</li>
+<li>Every change means recompiling the whole program.</li>
+<li>Compiling a large program uses more memory, and small pieces of code cannot easily be tested alone.</li>
+</ul></td></tr>
+<tr><td>Interpreter</td><td>
+<ul>
+<li>Portable: the same source code runs on any computer or OS that has an interpreter.</li>
+<li>Only one version of the source code to maintain.</li>
+<li>Easier debugging: errors are flagged as they are found, at the right line.</li>
+<li>Uses less memory: only a few lines are in RAM at a time.</li>
+</ul></td><td>
+<ul>
+<li>Runs more slowly, because the code is interpreted every time it runs.</li>
+<li>The interpreter must be installed (and kept up to date) on every computer that runs the program.</li>
+<li>The source code must be given to users, so it can be copied or changed.</li>
+</ul></td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Discuss benefits and drawbacks of a compiler" (8 marks): benefits such as compiled once, faster running, source not shared, security; drawbacks such as OS-specific, errors only after the whole compile, harder debugging, recompile after changes. At least one point each side, expanded. A list of bullets is capped below full marks.</p></div>
+
+<h3 class="sub-title">Linkers</h3>
+<p class="explanation">Large programs are written as separate <strong>modules</strong>, often by different programmers, and use ready-made <strong>library</strong> routines. The compiler turns each module into an object code file. A <strong>linker</strong> then:</p>
+<ul>
+<li>combines the object files produced by the compiler into one executable program;</li>
+<li>links in any library modules the program calls;</li>
+<li>replaces symbolic addresses (names of routines and variables in other modules) with real memory addresses.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 240" role="img" aria-label="Source code modules are compiled into object files, which the linker combines with library modules into one executable">
+<defs><marker id="arr-2-2-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-box" x="10" y="30" width="130" height="44"/>
+<text class="dg-text" x="75" y="57" text-anchor="middle">Module A</text>
+<rect class="dg-box" x="10" y="130" width="130" height="44"/>
+<text class="dg-text" x="75" y="157" text-anchor="middle">Module B</text>
+<rect class="dg-fill" x="180" y="30" width="110" height="44"/>
+<text class="dg-text" x="235" y="57" text-anchor="middle">Compiler</text>
+<rect class="dg-fill" x="180" y="130" width="110" height="44"/>
+<text class="dg-text" x="235" y="157" text-anchor="middle">Compiler</text>
+<rect class="dg-box" x="330" y="30" width="120" height="44"/>
+<text class="dg-text" x="390" y="57" text-anchor="middle">Object A</text>
+<rect class="dg-box" x="330" y="130" width="120" height="44"/>
+<text class="dg-text" x="390" y="157" text-anchor="middle">Object B</text>
+<rect class="dg-box" x="330" y="190" width="120" height="40"/>
+<text class="dg-small" x="390" y="215" text-anchor="middle">Library module</text>
+<rect class="dg-fill" x="490" y="80" width="90" height="44"/>
+<text class="dg-text dg-bold" x="535" y="107" text-anchor="middle">Linker</text>
+<rect class="dg-accent" x="610" y="80" width="100" height="44"/>
+<text class="dg-text" x="660" y="107" text-anchor="middle">Executable</text>
+<line class="dg-line" x1="140" y1="52" x2="178" y2="52" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="140" y1="152" x2="178" y2="152" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="290" y1="52" x2="328" y2="52" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="290" y1="152" x2="328" y2="152" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="450" y1="52" x2="488" y2="92" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="450" y1="152" x2="488" y2="112" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="450" y1="210" x2="500" y2="126" marker-end="url(#arr-2-2-a)"/>
+<line class="dg-line" x1="580" y1="102" x2="608" y2="102" marker-end="url(#arr-2-2-a)"/>
+</svg>
+<figcaption>Each module is compiled into object code. The linker joins the object files and library modules into one executable.</figcaption></figure>
+<p class="explanation">Why both are needed: the compiler translates each module, but cannot join separate modules. The linker needs the compiler's object files as its input.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages of using a linker</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Programs can be written in modules, so several programmers work in parallel and finish sooner.</li>
+<li>If a module has a bug, only that module is fixed and recompiled.</li>
+<li>Library modules are reused, so less code is written, saving time and cost.</li>
+<li>Modules can be loaded only when needed, so less RAM is used.</li>
+</ul></td><td>
+<ul>
+<li>Variable or routine names in different modules may clash.</li>
+<li>More detailed documentation is needed so that modules fit together.</li>
+<li>If a library module is missing, the program cannot be linked.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Device drivers</h3>
+<p class="explanation">A <strong>device driver</strong> is system software that controls a hardware device attached to the computer, such as a printer, graphics card or mouse. Its functions:</p>
+<ul>
+<li>It acts as the interface between the operating system (and applications) and the device.</li>
+<li>It translates requests from the OS into instructions the device understands, and translates messages from the device back. Each make and model of device has its own instruction set, so it needs its own driver.</li>
+<li>When installed, it lets the OS detect and identify the device.</li>
+<li>It activates and deactivates the device, logs errors, and handles settings such as caching.</li>
+</ul>
+<div class="callout example"><p>A <strong>printer driver</strong> converts a document sent by the word processor into the commands that this particular printer understands (paper size, colour, resolution). Without the correct driver the printer cannot print, or prints nonsense.</p></div>
+<div class="callout ms"><p>"Explain what a device driver is and why it is needed" marks: what it is (system software controlling a device; interface between OS or application and the device; translates requests) and why (the device fails without it; devices use different languages or instruction sets that must be converted).</p></div>
+
+<h3 class="sub-title">Operating systems</h3>
+<p class="explanation">An <strong>operating system (OS)</strong> is the system software that manages the computer's hardware and software resources and lets applications run. Its functions include:</p>
+<ul>
+<li><strong>Memory management</strong>: allocating RAM to programs and data, and freeing it afterwards.</li>
+<li><strong>Processor management</strong>: sharing processor time between tasks (multitasking).</li>
+<li><strong>Input and output</strong>: responding to input devices and sending data to output devices such as printers, through device drivers.</li>
+<li><strong>File management</strong>: organising files on storage in directories (folders), opening, closing, saving, copying and deleting files. It keeps an index of where each file is on the disk.</li>
+<li><strong>User interface</strong>: providing a way for the user to communicate with the computer (see 2.5).</li>
+<li><strong>Security</strong>: handling logins, user accounts and file access rights.</li>
+<li><strong>Error handling</strong>: detecting problems and showing error messages.</li>
+<li>Running programs and providing utilities.</li>
+</ul>
+<p class="explanation">Types of OS include <strong>multi-user</strong> (many users share one computer, such as a mainframe), <strong>multitasking</strong> (several programs run at once), <strong>real-time</strong> (responds immediately, for control systems) and <strong>distributed</strong> (one OS spread across several linked computers).</p>
+<div class="callout tip"><p>When a question says "other than security", do not mention passwords or access rights. Pick other functions, such as memory, processor time, files and input/output.</p></div>
+
+<h3 class="sub-title">Utilities</h3>
+<p class="explanation"><strong>Utility software</strong> is system software that does a specific maintenance task to help manage the computer's resources, such as anti-virus, back-up, compression, defragmentation and formatting. Many utilities come with the operating system. They are covered in detail in 2.3.</p>
+
+<h3 class="sub-title">Running a program on different computer systems</h3>
+<p class="explanation">Different computer systems have different processors and operating systems, so machine code made for one will not run on another. There are two ways to make one high-level program run on different systems.</p>
+<p class="explanation"><strong>Using interpreters.</strong> The source code is given out. Each computer system has its own interpreter, written for that system. The same source code then runs on any computer that has an interpreter for that language. Only one version of the source code has to be maintained. Drawbacks: it runs more slowly, every user needs the interpreter, and the source code is exposed.</p>
+<p class="explanation"><strong>Using cross compilers.</strong> A <strong>cross compiler</strong> is a compiler that runs on one computer system (the <strong>host</strong>) but produces machine code for a different computer system (the <strong>target</strong>). For example, a programmer on a PC compiles code that will run on a mobile phone or games console. A separate cross compiler is needed for each target system.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="A cross compiler on the host computer produces an executable for the target computer">
+<defs><marker id="arr-2-2-b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="dg-dash" x="10" y="20" width="430" height="140"/>
+<text class="dg-small" x="225" y="40" text-anchor="middle">Host computer (for example a PC)</text>
+<rect class="dg-box" x="30" y="70" width="140" height="60"/>
+<text class="dg-text" x="100" y="105" text-anchor="middle">Source code</text>
+<rect class="dg-fill" x="230" y="70" width="190" height="60"/>
+<text class="dg-text dg-bold" x="325" y="105" text-anchor="middle">Cross compiler</text>
+<rect class="dg-accent" x="500" y="60" width="200" height="80"/>
+<text class="dg-text" x="600" y="92" text-anchor="middle">Executable runs on</text>
+<text class="dg-text dg-bold" x="600" y="116" text-anchor="middle">target system</text>
+<line class="dg-line" x1="170" y1="100" x2="228" y2="100" marker-end="url(#arr-2-2-b)"/>
+<line class="dg-line" x1="420" y1="100" x2="498" y2="100" marker-end="url(#arr-2-2-b)"/>
+<text class="dg-small" x="360" y="185" text-anchor="middle">The output does not run on the host.</text>
+</svg>
+<figcaption>A cross compiler translates on the host for a different target system.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Cross compiler: advantages</th><th>Cross compiler: disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Code can be made for a target system that is too small or slow to run a compiler itself (for example an embedded device).</li>
+<li>The programmer can use a powerful host computer.</li>
+<li>Gives a fast executable and keeps the source code private.</li>
+</ul></td><td>
+<ul>
+<li>The compiled code does not run on the host, so it is harder to test.</li>
+<li>The code may run more slowly or less efficiently than code compiled on the target system.</li>
+<li>There can be more errors, because the target system differs from the host.</li>
+</ul></td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain why a compiler may not suit translating a program for different computer systems": compiled code runs only on the OS or platform it was compiled for; the target may differ; a cross compiler can be used, but then the code no longer runs on the host, may be slower and may have more errors.</p></div>
+<div class="callout warn"><p>Do not say a compiled program "runs on any computer". It runs only on the type of system it was compiled for. Portability is an advantage of interpreters.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which translator produces an executable file that runs without the translator being present?</p><div class="mcq-options"><button data-why="An interpreter produces no executable and must be in memory whenever the program runs.">An interpreter</button><button data-correct>A compiler</button><button data-why="A device driver is not a translator for programs.">A device driver</button><button data-why="A linker joins object files; it does not translate high-level code.">A linker on its own</button></div><p class="mcq-why">A compiler translates the whole program once and creates an executable.</p></div>
+<div class="mcq"><p class="mcq-q">What does a linker do?</p><div class="mcq-options"><button data-why="That is an interpreter.">Translates and runs code one line at a time</button><button data-why="That is a device driver.">Translates requests between the OS and a printer</button><button data-correct>Combines object files and library modules into one executable</button><button data-why="That is a cross compiler.">Produces machine code for a different computer system</button></div><p class="mcq-why">It also replaces symbolic addresses with real addresses.</p></div>
+<div class="mcq"><p class="mcq-q">A software company wants one version of its source code to run on Windows, macOS and Linux. Which approach does this directly?</p><div class="mcq-options"><button data-why="Compiled machine code runs only on the system it was compiled for.">Compile once on Windows and copy the executable</button><button data-correct>Distribute source code to be run by an interpreter on each system</button><button data-why="A linker does not change which system the code runs on.">Use a linker</button><button data-why="Device drivers control hardware; they do not translate programs.">Install new device drivers</button></div><p class="mcq-why">Each system has its own interpreter, so the same source code runs on all of them.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of a cross compiler?</p><div class="mcq-options"><button data-why="This is a general compiler advantage, not a drawback.">It keeps the source code private</button><button data-why="Producing code for another system is its purpose, not a drawback.">It produces code for a different system</button><button data-correct>The code it produces cannot be run and tested on the host</button><button data-why="Cross compilers produce executables; no interpreter is needed.">Users need an interpreter</button></div><p class="mcq-why">The output is for the target system, so testing on the host is not possible.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a function of an operating system?</p><div class="mcq-options"><button data-why="That is application software.">Producing a newsletter</button><button data-correct>Allocating memory to programs</button><button data-why="That is the job of a compiler.">Translating a whole program into machine code</button><button data-why="That is application software.">Editing a photograph</button></div><p class="mcq-why">Memory management is one of the main functions of an OS.</p></div>
+
+<h2 class="section-title" id="sp-2-3"><span class="spec-badge"><small>Spec</small>2.3</span>Utility software</h2>
+
+<div class="callout spec"><p>You must be able to explain why utility software is needed, for anti-virus, back-up, data compression, disk defragmentation (including the structure of a hard disk), formatting (low-level, partitioning and high-level), file copying and deleting files. You must know the types of utility software (file management systems, disk management systems and data compression utilities), what each is used for, and the advantages and disadvantages of each.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Utility software</strong> is a type of system software that carries out a specific maintenance task, helping to manage the computer's resources and keep it running well.</li>
+<li>A hard disk has platters with two surfaces; each surface has tracks divided into sectors; the same track on every surface forms a cylinder; each surface has its own read-write head.</li>
+<li>Defragmentation moves the parts of each file so they are stored together (contiguously), so files are read faster.</li>
+<li>Formatting has three stages: low-level (create tracks and sectors), partitioning (split the disk into sections), high-level (create the file system).</li>
+<li>Deleting a file only removes its entry from the file table. The data stays until it is overwritten, so it can often be recovered.</li>
+</ul>
+
+<h3 class="sub-title">What utility software is and why it is needed</h3>
+<p class="explanation"><strong>Utility software</strong> is a program that performs a specific task to maintain the computer or manage its resources. It is a type of system software, and the operating system includes several utilities. Utilities are needed to:</p>
+<ul>
+<li>keep the computer running at its best performance (for example defragmentation);</li>
+<li>protect data and the system (for example anti-virus and back-up);</li>
+<li>make the best use of storage space (for example compression);</li>
+<li>prepare and organise storage devices so they can be used (for example formatting and file management).</li>
+</ul>
+<div class="callout ms"><p>"Describe what utility software is and why it is needed" (3 marks): 1 mark for "a type of system software used by (or with) the OS"; up to 2 for its purpose, such as maintaining the system, improving performance, or a specific need met by a named utility.</p></div>
+
+<h3 class="sub-title">Anti-virus</h3>
+<p class="explanation"><strong>Anti-virus software</strong> detects and removes malware (viruses, worms, trojans) to protect the computer and its data. Its features:</p>
+<ul>
+<li>It scans the disk and files, either when the user asks or at scheduled times.</li>
+<li>It scans in the background, checking downloads and email attachments as they arrive.</li>
+<li>It compares files against a database of known virus <strong>signatures</strong> (signature-based detection).</li>
+<li>It looks for virus-like code or changes in file behaviour, to catch new viruses (<strong>heuristic</strong> and <strong>behavioural</strong> detection). Suspicious files may be run in a <strong>sandbox</strong>, a safe area cut off from the rest of the system.</li>
+<li>It <strong>quarantines</strong> infected files (moves them to a safe area where they cannot run) and asks the user whether to delete them.</li>
+<li>It reports what it found and updates its virus database automatically.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Protects against malware, so data is not corrupted, deleted or stolen.</li>
+<li>Scans can be scheduled or chosen (quick or full).</li>
+<li>Infected files are quarantined, so they cannot spread.</li>
+<li>Background scanning stops malware before it is opened.</li>
+</ul></td><td>
+<ul>
+<li>Costs money (often a yearly subscription).</li>
+<li>Must be updated often; an out-of-date database misses new viruses.</li>
+<li>Signature detection only finds viruses already in its database.</li>
+<li>Scanning slows the computer down and uses storage space.</li>
+<li>False positives: safe files may be flagged and quarantined.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Back-up</h3>
+<p class="explanation"><strong>Back-up software</strong> makes copies of files, databases or whole disks, so that data can be restored if the original is lost, damaged, deleted or infected. Its features: it creates exact copies; it can run automatically on a schedule; it asks which files, how often and to which medium; it can verify the copy; and it restores files from the copies when needed.</p>
+<p class="explanation">Steps to set up a back-up of a server, with reasons:</p>
+<ol>
+<li>Choose what to back up and check the target device has enough space, so the back-up does not fail part way.</li>
+<li>Choose the type of back-up: <strong>full</strong> (everything) or <strong>incremental</strong> (only what changed since the last back-up), to balance time and space.</li>
+<li>Set the frequency (for example daily), depending on how often data changes, so little data is lost.</li>
+<li>Set the time, for example overnight, when the server is not busy and files are not being changed.</li>
+<li>Choose the storage location, ideally off-site or in the cloud, so a fire or theft does not destroy both copies.</li>
+<li>Encrypt the back-up, so that stolen copies cannot be read.</li>
+<li>Verify the back-up, to check the copy is complete and can be restored.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Data can be recovered after loss, hardware failure, malware or accidental deletion. Automatic scheduling means people do not forget.</td><td>Needs extra storage media, which costs money. Takes time and can slow the system while running. Copies must be kept secure, or they become a security risk.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Data compression</h3>
+<p class="explanation"><strong>Data compression</strong> reduces the number of bits (the file size) used to store a file. It is needed to save storage space and to send files faster over a network, for example as email attachments. There are two methods.</p>
+<ul>
+<li><strong>Lossless compression</strong> removes redundancy. Repeated data is replaced by a shorter code. When the file is decompressed, the original is restored exactly. Used for text, programs and spreadsheets, where every bit matters.</li>
+<li><strong>Lossy compression</strong> identifies and permanently removes unnecessary information, such as detail the eye or ear will not notice. The file is much smaller, but the original cannot be restored. Used for photos, music and video.</li>
+</ul>
+<div class="derive" data-title="Lossless compression of repeated data">
+<div class="step"><p>A row of pixel colours is stored as: <code>WWWWWWBBBWWWW</code> (13 characters).</p></div>
+<div class="step"><p>Replace each run of the same value by a count and the value: 6 W, 3 B, 4 W.</p></div>
+<div class="step"><p>Stored as <code>6W3B4W</code> (6 characters), less than half the size.</p><p class="why">Decompression expands each count back to the run, giving exactly the original data. That is what makes it lossless.</p></div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Saves storage space. Files transfer faster and use less bandwidth. Many files can be grouped into one compressed file (archive).</td><td>Compressing and decompressing takes time and processing. Lossy compression lowers quality permanently. The receiver needs software to decompress the file.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Explain why compression is needed and how utility software does it" (3 marks): name lossless and lossy (1); reduces file size and saves storage; removes redundancy and uses codes for repeated data.</p></div>
+
+<h3 class="sub-title">The structure of hard disk storage</h3>
+<p class="explanation">You need the parts of a hard disk to understand defragmentation and formatting.</p>
+<ul>
+<li><strong>Platter</strong>: a rigid disk coated with magnetic material. A hard disk has several platters on one spindle, spinning at high speed.</li>
+<li><strong>Surface</strong>: each platter has two surfaces (top and bottom); data is stored on both.</li>
+<li><strong>Read-write head</strong>: there is one head for each surface, on an arm. The head floats just above the surface and does not touch it. All the arms move together.</li>
+<li><strong>Track</strong>: a ring (concentric circle) on a surface where data is stored.</li>
+<li><strong>Sector</strong>: a section of a track; the smallest unit of storage that is read or written (often 512 bytes or 4 KB).</li>
+<li><strong>Cylinder</strong>: the same track on every surface. Because all heads move together, data in one cylinder can be read without moving the heads.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 340" role="img" aria-label="Hard disk structure: a top view of one surface showing tracks and a sector, and a side view showing platters on a spindle, read-write heads on arms, and a cylinder">
+<circle class="dg-box" cx="150" cy="160" r="130"/>
+<circle class="dg-box" cx="150" cy="160" r="105"/>
+<circle class="dg-accent" cx="150" cy="160" r="85"/>
+<circle class="dg-box" cx="150" cy="160" r="60"/>
+<circle class="dg-fill" cx="150" cy="160" r="20"/>
+<line class="dg-line" x1="167" y1="150" x2="263" y2="95"/>
+<line class="dg-line" x1="160" y1="143" x2="215" y2="47"/>
+<line class="dg-line" x1="252" y1="78" x2="290" y2="62"/>
+<text class="dg-small" x="296" y="58" text-anchor="start">sector</text>
+<line class="dg-line" x1="90" y1="220" x2="55" y2="285"/>
+<text class="dg-small" x="45" y="302" text-anchor="middle">track</text>
+<line class="dg-line" x1="530" y1="78" x2="530" y2="268"/>
+<rect class="dg-fill" x="510" y="268" width="40" height="18"/>
+<rect class="dg-fill" x="430" y="100" width="200" height="8"/>
+<rect class="dg-fill" x="430" y="165" width="200" height="8"/>
+<rect class="dg-fill" x="430" y="230" width="200" height="8"/>
+<line class="dg-line" x1="690" y1="80" x2="690" y2="250"/>
+<line class="dg-line" x1="604" y1="92" x2="690" y2="92"/>
+<line class="dg-line" x1="604" y1="116" x2="690" y2="116"/>
+<line class="dg-line" x1="604" y1="157" x2="690" y2="157"/>
+<line class="dg-line" x1="604" y1="181" x2="690" y2="181"/>
+<line class="dg-line" x1="604" y1="222" x2="690" y2="222"/>
+<line class="dg-line" x1="604" y1="246" x2="690" y2="246"/>
+<rect class="dg-box" x="594" y="92" width="10" height="5"/>
+<rect class="dg-box" x="594" y="111" width="10" height="5"/>
+<rect class="dg-box" x="594" y="157" width="10" height="5"/>
+<rect class="dg-box" x="594" y="176" width="10" height="5"/>
+<rect class="dg-box" x="594" y="222" width="10" height="5"/>
+<rect class="dg-box" x="594" y="241" width="10" height="5"/>
+<rect class="dg-dash" x="591" y="86" width="16" height="166"/>
+<text class="dg-small" x="420" y="108" text-anchor="end">platter</text>
+<text class="dg-small" x="650" y="70" text-anchor="middle">read-write heads</text>
+<text class="dg-small" x="530" y="305" text-anchor="middle">spindle</text>
+<text class="dg-small" x="610" y="305" text-anchor="middle">cylinder</text>
+<text class="dg-text dg-bold" x="150" y="330" text-anchor="middle">Top view of one surface</text>
+<text class="dg-text dg-bold" x="560" y="330" text-anchor="middle">Side view</text>
+</svg>
+<figcaption>Left: tracks are rings; a sector is part of a track. Right: platters on a spindle, one head per surface; the dashed outline is a cylinder (the same track on every surface).</figcaption></figure>
+<div class="callout ms"><p>A labelled-diagram question gave marks for naming track, sector, read-write heads, cylinder, surfaces and platter, and for describing them: several platters, a head per surface that does not touch it, tracks, cylinders, sectors.</p></div>
+
+<h3 class="sub-title">Disk defragmentation</h3>
+<p class="explanation">When files are saved, edited and deleted, free space on the disk is left in small gaps. A new or growing file is split into pieces (fragments) stored in different places. This is <strong>fragmentation</strong>. To read a fragmented file, the read-write heads must move to several places, so access is slower.</p>
+<p class="explanation"><strong>Disk defragmentation</strong> software rearranges the blocks of each file so they are stored next to each other (in <strong>contiguous</strong> sectors), and moves free space together into one large area.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 190" role="img" aria-label="Disk blocks before and after defragmentation: file A is in three fragments before and stored contiguously after">
+<text class="dg-small" x="60" y="28" text-anchor="start">Before: file A is split into 3 fragments, free space is scattered</text>
+<rect class="dg-fill" x="60" y="38" width="50" height="40"/><text class="dg-text" x="85" y="63" text-anchor="middle">A</text>
+<rect class="dg-fill" x="110" y="38" width="50" height="40"/><text class="dg-text" x="135" y="63" text-anchor="middle">A</text>
+<rect class="dg-box" x="160" y="38" width="50" height="40"/><text class="dg-text" x="185" y="63" text-anchor="middle">B</text>
+<rect class="dg-fill" x="210" y="38" width="50" height="40"/><text class="dg-text" x="235" y="63" text-anchor="middle">A</text>
+<rect class="dg-box" x="260" y="38" width="50" height="40"/><text class="dg-text" x="285" y="63" text-anchor="middle">C</text>
+<rect class="dg-box" x="310" y="38" width="50" height="40"/>
+<rect class="dg-box" x="360" y="38" width="50" height="40"/><text class="dg-text" x="385" y="63" text-anchor="middle">B</text>
+<rect class="dg-fill" x="410" y="38" width="50" height="40"/><text class="dg-text" x="435" y="63" text-anchor="middle">A</text>
+<rect class="dg-box" x="460" y="38" width="50" height="40"/>
+<rect class="dg-box" x="510" y="38" width="50" height="40"/><text class="dg-text" x="535" y="63" text-anchor="middle">C</text>
+<rect class="dg-box" x="560" y="38" width="50" height="40"/>
+<rect class="dg-box" x="610" y="38" width="50" height="40"/>
+<text class="dg-small" x="60" y="118" text-anchor="start">After: each file is contiguous, free space is in one block</text>
+<rect class="dg-fill" x="60" y="128" width="50" height="40"/><text class="dg-text" x="85" y="153" text-anchor="middle">A</text>
+<rect class="dg-fill" x="110" y="128" width="50" height="40"/><text class="dg-text" x="135" y="153" text-anchor="middle">A</text>
+<rect class="dg-fill" x="160" y="128" width="50" height="40"/><text class="dg-text" x="185" y="153" text-anchor="middle">A</text>
+<rect class="dg-fill" x="210" y="128" width="50" height="40"/><text class="dg-text" x="235" y="153" text-anchor="middle">A</text>
+<rect class="dg-box" x="260" y="128" width="50" height="40"/><text class="dg-text" x="285" y="153" text-anchor="middle">B</text>
+<rect class="dg-box" x="310" y="128" width="50" height="40"/><text class="dg-text" x="335" y="153" text-anchor="middle">B</text>
+<rect class="dg-box" x="360" y="128" width="50" height="40"/><text class="dg-text" x="385" y="153" text-anchor="middle">C</text>
+<rect class="dg-box" x="410" y="128" width="50" height="40"/><text class="dg-text" x="435" y="153" text-anchor="middle">C</text>
+<rect class="dg-box" x="460" y="128" width="50" height="40"/>
+<rect class="dg-box" x="510" y="128" width="50" height="40"/>
+<rect class="dg-box" x="560" y="128" width="50" height="40"/>
+<rect class="dg-box" x="610" y="128" width="50" height="40"/>
+</svg>
+<figcaption>Defragmentation moves the blocks of each file together and gathers the empty blocks into one larger free space.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits of defragmentation</th><th>Drawbacks of defragmentation</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Files are read and written faster, because related blocks are together.</li>
+<li>Less head movement is needed, which may extend the life of the disk.</li>
+<li>Creates larger areas of contiguous free space, so new files are not fragmented.</li>
+<li>The disk is better organised and space is used better.</li>
+</ul></td><td>
+<ul>
+<li>Takes a long time on a large disk.</li>
+<li>Uses memory and processing, so the computer is less responsive while it runs.</li>
+<li>If the power fails during the process, files may be corrupted, so it needs uninterrupted power.</li>
+<li>Not useful for SSDs: they have no moving heads, and the extra writes shorten their life.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Formatting</h3>
+<p class="explanation"><strong>Disk formatting</strong> prepares a storage device for initial use, so the operating system can store files on it. There are three stages.</p>
+<ol>
+<li><strong>Low-level formatting</strong> marks out the physical structure of the surface: it creates the tracks, sectors and cylinders, numbers each sector, and leaves gaps between sectors. For hard disks this is usually done in the factory.</li>
+<li><strong>Partitioning</strong> divides the disk into separate sections called <strong>partitions</strong> (volumes). The OS treats each partition as a separate drive. Partitions can hold different file systems or different operating systems, or keep data apart from programs.</li>
+<li><strong>High-level formatting</strong> creates a <strong>file system</strong> on a partition: the empty directory (root folder) and the table that records which sectors belong to which file. After this, the OS can save files. Re-formatting at high level wipes the file table, so existing files can no longer be found.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>Benefits</th><th>Drawbacks</th></tr></thead>
+<tbody>
+<tr><td>Makes a new disk usable. Partitioning lets one disk hold several OSs or separate data from programs. Formatting can give a clean start after a fault or virus.</td><td>All existing files on the partition are lost (or can no longer be found), so a back-up is needed first. Low-level formatting takes a long time.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">File copying</h3>
+<p class="explanation">A <strong>file copying</strong> utility makes an exact duplicate of a file (or a folder) in another location, on the same or a different device. It reads the data from the original sectors, writes it to free sectors elsewhere, and creates a new entry in the file table for the copy. It is needed to make back-up copies and to move files to other devices, such as a USB flash drive. The copy uses extra storage, and if the original is later edited, the two copies are no longer the same.</p>
+
+<h3 class="sub-title">Deleting files</h3>
+<p class="explanation">The <strong>delete</strong> utility does not actually erase the data. It works like this:</p>
+<ol>
+<li>It removes the file's name and address (pointer) from the directory table (the file allocation table), so the OS can no longer find the file.</li>
+<li>It marks the file's sectors as free, so the space can be reused.</li>
+<li>The data stays on the disk until new data is written over it.</li>
+</ol>
+<p class="explanation">Deleted files can often be recovered. If the file went to the <strong>recycle bin</strong>, only its directory path was changed, so it can be restored until the bin is emptied. After that, <strong>file recovery</strong> software can reinstate the pointers, as long as the sectors have not been overwritten. If some sectors have been overwritten, only part of the file can be recovered.</p>
+<div class="callout warn"><p>Do not write "deleting erases the file from the disk". The mark scheme credits: the reference is removed from the table, the space is marked as available, and the data remains until overwritten. To make data truly unrecoverable, special software overwrites it.</p></div>
+
+<h3 class="sub-title">Types of utility software and their uses</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>What it does</th><th>Uses</th></tr></thead>
+<tbody>
+<tr><td>File management system</td><td>Organises files and folders: create, name, rename, copy, move, delete and search for files; set access rights.</td><td>Keeping documents in a logical folder structure; copying files to a USB drive; deleting unwanted files; finding a lost file; restoring from the recycle bin.</td></tr>
+<tr><td>Disk management system</td><td>Manages storage devices: formatting, partitioning, defragmentation, checking disks for errors, disk clean-up (removing temporary files), managing volumes.</td><td>Preparing a new disk; splitting a disk for two OSs; speeding up a slow hard disk; freeing space.</td></tr>
+<tr><td>Data compression utility</td><td>Compresses files (lossless or lossy) and decompresses them; can join many files into one archive.</td><td>Emailing large files; saving storage; archiving old files; reducing download times.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>File management system</td><td>Files are easy to find and organise; usually built into the OS, so free; access rights protect files.</td><td>Mistakes (deleting or overwriting the wrong file) are easy; a poor folder structure makes files hard to find.</td></tr>
+<tr><td>Disk management system</td><td>Keeps disks working fast and reliably; makes new disks usable; frees wasted space.</td><td>Formatting and partitioning can destroy data; defragmentation is slow and risky if power fails.</td></tr>
+<tr><td>Data compression utility</td><td>Smaller files, faster transfer, less storage used.</td><td>Takes time to compress and decompress; lossy loses quality; the receiver needs compatible software.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p>For "identify and describe three utilities for optimum performance", name each utility and give one line on what it does for performance: defragmentation (faster file access), disk clean-up or compression (more free space), anti-virus (stops malware slowing the system). Two marks each: name plus description.</p></div>
+
+<div class="mcq"><p class="mcq-q">What happens when a file is deleted (and the recycle bin is emptied)?</p><div class="mcq-options"><button data-why="The data is not overwritten by delete; that is why recovery is possible.">Every bit of the file is set to 0</button><button data-correct>Its entry is removed from the file table and its sectors are marked as free</button><button data-why="Moving to another place describes the recycle bin, which has been emptied here.">It is moved to a hidden folder</button><button data-why="Compression reduces size; it is not part of deleting.">It is compressed to save space</button></div><p class="mcq-why">The data remains until it is overwritten, so recovery software can often get it back.</p></div>
+<div class="mcq"><p class="mcq-q">What is a cylinder on a hard disk?</p><div class="mcq-options"><button data-why="That is a sector.">A section of one track</button><button data-why="That is a track.">One ring on one surface</button><button data-why="That is a platter.">One disk in the drive</button><button data-correct>The same track on every surface</button></div><p class="mcq-why">All heads move together, so a whole cylinder can be read without moving the heads.</p></div>
+<div class="mcq"><p class="mcq-q">Which stage of formatting creates the file system so the OS can save files?</p><div class="mcq-options"><button data-why="Low-level formatting creates tracks and sectors.">Low-level formatting</button><button data-why="Partitioning divides the disk into sections.">Partitioning</button><button data-correct>High-level formatting</button><button data-why="Defragmentation reorganises existing files; it is not formatting.">Defragmentation</button></div><p class="mcq-why">High-level formatting creates the root directory and the file table on a partition.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about lossy compression is correct?</p><div class="mcq-options"><button data-correct>It reduces the bits by removing unnecessary information permanently</button><button data-why="That is lossless compression.">The original file is restored exactly</button><button data-why="Lossy is unsuitable for programs, where every bit matters.">It is used for program files</button><button data-why="Lossy usually gives smaller files than lossless.">It gives larger files than lossless</button></div><p class="mcq-why">Lossy compression is used for images, sound and video, where small losses are not noticed.</p></div>
+<div class="mcq"><p class="mcq-q">Why does defragmentation make a hard disk faster?</p><div class="mcq-options"><button data-why="Defragmentation does not add storage space; it reorganises it.">It increases the capacity of the disk</button><button data-why="It does not remove files; that is disk clean-up or deletion.">It deletes unused files</button><button data-correct>Each file's blocks are contiguous, so the heads move less</button><button data-why="Speed of spin is fixed by the hardware.">It makes the platters spin faster</button></div><p class="mcq-why">Less head movement means faster reading and writing.</p></div>
+
+<h2 class="section-title" id="sp-2-4"><span class="spec-badge"><small>Spec</small>2.4</span>Custom-written software and off-the-shelf software</h2>
+
+<div class="callout spec"><p>You must be able to describe custom-written software and off-the-shelf software and how each is used by individuals and organisations. You must compare their advantages and disadvantages, including degree of testing, level of support, cost and adaptability. You must also describe the difference between proprietary and open-source software.</p></div>
+
+<ul class="key-concepts">
+<li><strong>Custom-written software</strong> is written specially for one organisation or person to meet their exact needs. The client usually owns it.</li>
+<li><strong>Off-the-shelf software</strong> is ready-made, available to anyone, and used under a licence. The developer owns it.</li>
+<li>Off-the-shelf is cheaper (development cost is shared by many buyers), available immediately, thoroughly tested and well supported.</li>
+<li>Custom-written fits the task exactly, has no unneeded features, is compatible with existing systems and gets direct support from its developers, but costs more and takes longer.</li>
+<li><strong>Proprietary</strong> software is owned and its source code kept secret; <strong>open-source</strong> software has its source code available to view, change and share.</li>
+</ul>
+
+<h3 class="sub-title">Custom-written software</h3>
+<p class="explanation"><strong>Custom-written</strong> (bespoke) software is developed specially for a particular business or user. Programmers are paid to write it from scratch to solve that client's specific problems and meet their particular needs. Its features:</p>
+<ul>
+<li>It is made for one specific business and does exactly what that business asks.</li>
+<li>It is written from scratch, which takes time (often months).</li>
+<li>It is usually owned by the business that commissioned it, which holds the copyright.</li>
+<li>The client pays all the development costs.</li>
+<li>Support comes directly from the programmers who wrote it.</li>
+</ul>
+<p class="explanation"><strong>Uses.</strong> Organisations use custom-written software when no ready-made product fits: for example a payroll system with the company's own rules, an airline booking system, a hospital patient system, or a company's customer database that must link to its existing systems. Individuals rarely commission software, because of the cost, but a person with special needs (for example a disabled user who needs a particular control system) or a small business owner may pay a programmer to write a small program or app for them.</p>
+
+<h3 class="sub-title">Off-the-shelf software</h3>
+<p class="explanation"><strong>Off-the-shelf</strong> software is ready-made software that already exists and can be bought (or downloaded) by anyone. Its features:</p>
+<ul>
+<li>It is ready to use immediately after it is bought and installed.</li>
+<li>It is available to every business and individual, so competitors can use the same software.</li>
+<li>It is owned by its creator; the buyer only gets a licence to use it.</li>
+<li>It is written for general needs, so the buyer may have to adapt it, or adapt their way of working to it.</li>
+<li>The development cost is spread across many customers, so each pays less.</li>
+<li>Support comes from help desks, online forums, tutorials and books.</li>
+</ul>
+<p class="explanation"><strong>Uses.</strong> Individuals use off-the-shelf software for everyday tasks: word processors, spreadsheets, photo editors, web browsers, games and anti-virus. Organisations use it for common tasks that work the same way in most businesses: office suites, email, accounting packages, school record systems, and web authoring packages.</p>
+
+<h3 class="sub-title">Advantages and disadvantages compared</h3>
+<p class="explanation">The syllabus names four headings. Learn a contrasting point for each.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Heading</th><th>Custom-written</th><th>Off-the-shelf</th></tr></thead>
+<tbody>
+<tr><td>Degree of testing</td><td>Less thoroughly tested: only a few users, a shorter lead time, and tests reflect what the developers expect. So it may contain more bugs.</td><td>Thoroughly tested before release, and used by thousands of people, so bugs are found and fixed in updates.</td></tr>
+<tr><td>Level of support</td><td>Only the few programmers who wrote it can help, so support can be hard to get if they leave. But help is direct, and they can change the software quickly.</td><td>Many sources of support: help desks, helplines, user forums, online tutorials and books. But support is general, not specific to the company.</td></tr>
+<tr><td>Cost</td><td>Expensive: programmers must be paid, and one client funds the whole development.</td><td>Cheaper: mass produced, so the cost is spread over many buyers. Licence fees may continue.</td></tr>
+<tr><td>Adaptability</td><td>Designed for the exact task, so no adapting is needed. It can be changed later as the business's needs change.</td><td>Hard to adapt. It may lack features the business needs, and have many unneeded features that distract users and use storage.</td></tr>
+<tr><td>Availability</td><td>Takes a long time to develop before it can be used.</td><td>Available immediately.</td></tr>
+<tr><td>Ownership</td><td>Owned by the client, who holds the copyright.</td><td>Owned by the developer; the buyer only has a licence.</td></tr>
+<tr><td>Compatibility</td><td>Written to work with the existing hardware and software.</td><td>May not be compatible with existing systems.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Contrast off-the-shelf and custom-written software" scores 1 mark per heading with a contrasting comment (cost, ownership, testing, support, customisation, availability, compatibility). Always say what each type is like: "custom is more expensive because one company pays the programmers, whereas off-the-shelf is cheaper because the cost is spread over many buyers."</p></div>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>Custom-written</td><td>
+<ul>
+<li>Designed for the exact task, with all the features needed.</li>
+<li>No unnecessary features (no bloatware), so it uses less storage and is easier to learn.</li>
+<li>No adaptation needed.</li>
+<li>Compatible with existing software and hardware.</li>
+<li>Developers available to fix bugs and make changes; can evolve with the business.</li>
+<li>Owned by the company, which can sell or change it.</li>
+<li>Competitors do not have the same software.</li>
+</ul></td><td>
+<ul>
+<li>High cost, as development is not shared.</li>
+<li>Long development time before it can be used.</li>
+<li>Limited testing, so more bugs are likely.</li>
+<li>Support limited to the original programmers.</li>
+</ul></td></tr>
+<tr><td>Off-the-shelf</td><td>
+<ul>
+<li>Cheaper, because it is mass produced.</li>
+<li>Available immediately.</li>
+<li>Thoroughly tested, so few bugs.</li>
+<li>Many sources of support and help.</li>
+<li>Frequent updates; a choice of vendors; often more features.</li>
+<li>Staff may already know how to use it, so less training.</li>
+</ul></td><td>
+<ul>
+<li>Hard to adapt to the business's specific needs.</li>
+<li>Features the business needs may be missing.</li>
+<li>Unneeded features may distract users and use storage.</li>
+<li>May be incompatible with existing systems.</li>
+<li>The business does not own it, and competitors can use it too.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<div class="derive" data-title="Which software for a hockey club's player records?">
+<div class="step"><p>A small hockey club wants software to store player records and match results. It has a small budget and wants it working before the season starts next month.</p></div>
+<div class="step"><p>Off-the-shelf: cheaper, because the cost is shared by many clubs; available immediately, so ready for the season; thoroughly tested; help available from forums. But it may have features the club does not need, and may lack a club-specific function.</p></div>
+<div class="step"><p>Custom-written: would match the club's records exactly, but would cost much more and take months to develop and test, with support only from its programmer.</p></div>
+<div class="step"><p>Conclusion: off-the-shelf software is more suitable, because of the small budget and short deadline.</p><p class="why">A good evaluation links each point to the scenario and ends with a reasoned conclusion.</p></div>
+</div>
+
+<h3 class="sub-title">Proprietary and open-source software</h3>
+<p class="explanation"><strong>Proprietary software</strong> is software owned by an individual or company. The owner holds the copyright, which gives exclusive rights. Users must accept an <strong>end-user licence agreement (EULA)</strong>, which places major restrictions on use, for example how many computers it can be installed on, and that it must not be copied, shared or changed. The source code is kept secret. It is usually paid for.</p>
+<p class="explanation"><strong>Open-source software</strong> is software whose source code is made freely available. Anyone can inspect it, change it and share their changed versions, under the terms of an open-source licence. It is usually free to use, and is often developed by a community of programmers.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Proprietary</th><th>Open-source</th></tr></thead>
+<tbody>
+<tr><td>Ownership</td><td>Owned by a person or company that holds the copyright.</td><td>The author keeps copyright but gives everyone wide rights through the licence.</td></tr>
+<tr><td>Cost</td><td>Licence fee usually charged.</td><td>Usually free.</td></tr>
+<tr><td>Source code</td><td>Secret: cannot be seen or changed.</td><td>Open: can be inspected and amended.</td></tr>
+<tr><td>Restrictions</td><td>Many, set out in the EULA (no copying, limited installs).</td><td>Few: can be copied, changed and redistributed under the licence.</td></tr>
+<tr><td>Support</td><td>Official support from the company.</td><td>Mainly community forums and documentation.</td></tr>
+<tr><td>Updates and bugs</td><td>Fixed by the company when it chooses.</td><td>Anyone can find and fix bugs; many people check the code.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p>Open-source is not the same as "off-the-shelf" or "custom-written". Those describe who the software is made for. Proprietary and open-source describe who owns it and whether the source code can be seen. Off-the-shelf software can be proprietary (most office suites) or open-source.</p></div>
+<div class="callout ms"><p>"Describe what is meant by proprietary software" (3 marks): owned by an individual or company; major restrictions on use; EULA terms; source code kept secret; copyright gives exclusive rights.</p></div>
+
+<div class="mcq"><p class="mcq-q">Why is off-the-shelf software usually cheaper than custom-written software?</p><div class="mcq-options"><button data-why="Both kinds are tested; off-the-shelf is in fact tested more.">It is not tested</button><button data-correct>The development cost is spread over many buyers</button><button data-why="Off-the-shelf programs are often large, with many features.">It has fewer features</button><button data-why="Support is usually better, with help desks and forums.">It has no support</button></div><p class="mcq-why">It is mass produced, so each buyer pays only a small share of the development cost.</p></div>
+<div class="mcq"><p class="mcq-q">Which is an advantage of custom-written software?</p><div class="mcq-options"><button data-why="It takes a long time to develop.">It is available immediately</button><button data-why="Fewer users means less testing, not more.">It has been tested by thousands of users</button><button data-why="It is more expensive, because one client pays for all development.">It is cheaper</button><button data-correct>It has exactly the features the business needs and no others</button></div><p class="mcq-why">It is written for the specific task, so no adaptation is needed.</p></div>
+<div class="mcq"><p class="mcq-q">Which describes proprietary software?</p><div class="mcq-options"><button data-why="That describes open-source software.">Its source code can be changed by anyone</button><button data-correct>It is owned by a company, its source code is secret, and use is restricted by a EULA</button><button data-why="That describes custom-written software.">It is written for one specific business</button><button data-why="Proprietary software is usually paid for.">It is always free</button></div><p class="mcq-why">The copyright holder keeps exclusive rights and limits how it is used.</p></div>
+<div class="mcq"><p class="mcq-q">A business buys off-the-shelf software. What does it own?</p><div class="mcq-options"><button data-why="The developer keeps the copyright.">The copyright of the software</button><button data-why="Off-the-shelf source code is not normally supplied.">The source code</button><button data-correct>A licence to use the software</button><button data-why="Other businesses can buy the same software.">The only copy that exists</button></div><p class="mcq-why">The developer owns the software; the buyer gets a licence.</p></div>
+
+<h2 class="section-title" id="sp-2-5"><span class="spec-badge"><small>Spec</small>2.5</span>User interfaces</h2>
+
+<div class="callout spec"><p>You must be able to describe four types of user interface: command line interface, graphical user interface, dialogue interface and gesture-based interface. You must know what each is used for, and be able to discuss, compare and evaluate their advantages and disadvantages.</p></div>
+
+<ul class="key-concepts">
+<li>A <strong>user interface</strong> is the way a user communicates with a computer: how they give instructions and how the computer gives information back.</li>
+<li><strong>Command line interface (CLI)</strong>: typed text commands after a prompt. Fast and uses little memory, but commands must be learnt and typed exactly.</li>
+<li><strong>Graphical user interface (GUI)</strong>: windows, icons, menus and pointer (WIMP). Easy to learn, but needs more memory and processing.</li>
+<li><strong>Dialogue interface</strong>: spoken commands recognised by speech recognition software. Hands-free, but affected by background noise and accents.</li>
+<li><strong>Gesture-based interface</strong>: body movements detected by a camera or sensors. Hygienic and quick, but gestures can be unintentional or misread.</li>
+</ul>
+
+<h3 class="sub-title">Command line interface</h3>
+<p class="explanation">In a <strong>command line interface (CLI)</strong> the computer shows a <strong>prompt</strong>, and the user types a text command using the keyboard. The computer carries out the command and shows any result as text on the screen. Commands must be typed with the exact <strong>syntax</strong> (spelling and order of words).</p>
+<pre class="code" data-lang="text"><code>C:\Users\Amina&gt; copy report.docx D:\backup
+        1 file(s) copied.
+C:\Users\Amina&gt; dir D:\backup</code></pre>
+<p class="explanation"><strong>Uses.</strong> CLIs are used mainly by advanced users and technicians: network managers configuring servers and routers, programmers, and system administrators who write scripts to repeat tasks (such as creating 500 user accounts at once). They are also used on servers and older or low-powered computers with no graphics.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Fast for experienced users: one command can do a job that takes many clicks.</li>
+<li>Uses little memory and processing power; no graphics are needed.</li>
+<li>Very flexible: commands can be combined and saved in scripts.</li>
+<li>Only a keyboard is needed.</li>
+<li>Commands stay the same over time, so knowledge does not go out of date.</li>
+</ul></td><td>
+<ul>
+<li>Many commands and their syntax must be learnt and remembered.</li>
+<li>Error prone: one typing error and the command fails.</li>
+<li>Slow for poor typists, and commands are hard to edit.</li>
+<li>Hard to see several tasks at once (multitasking is difficult).</li>
+<li>Difficult for beginners and some disabled users.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Graphical user interface</h3>
+<p class="explanation">A <strong>graphical user interface (GUI)</strong> lets the user interact with pictures rather than typed commands. It is often called <strong>WIMP</strong>: <strong>windows</strong> (areas of the screen for each program), <strong>icons</strong> (small pictures for programs and files), <strong>menus</strong> (lists of options) and a <strong>pointer</strong> (moved by a mouse, touchpad or finger on a touch screen). Other controls include buttons, radio buttons (choose only one option from a list), check boxes and drop-down lists.</p>
+<p class="explanation"><strong>Uses.</strong> GUIs are used by most people for most everyday tasks: desktop and laptop operating systems, smartphones and tablets (with a touch screen), office software, web browsers, and information kiosks and ATMs.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Easy to learn and use; few commands need to be learnt by heart.</li>
+<li>Options can be seen on screen, so users explore and find features.</li>
+<li>Several windows can be open at once, so multitasking is easy.</li>
+<li>More accurate than gestures: the user points at exactly what they want.</li>
+<li>Consistent icons and menus mean skills transfer between programs.</li>
+</ul></td><td>
+<ul>
+<li>Uses much more memory, processing power and storage than a CLI.</li>
+<li>Slower for experienced users than typed commands, as many clicks may be needed.</li>
+<li>Less flexible: users can only do what the menus offer.</li>
+<li>Needs a pointing device and good eyesight; hard for some disabled users.</li>
+<li>Not hands-free and not hygienic: the user must touch a mouse or screen.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Dialogue interface</h3>
+<p class="explanation">A <strong>dialogue interface</strong> lets the user talk to the computer. The user speaks an instruction into a <strong>microphone</strong>. <strong>Speech recognition</strong> software compares the sounds with stored words, works out what was said, and converts it into a command. The computer often replies with synthesised speech, so it is a two-way dialogue.</p>
+<p class="explanation"><strong>Uses.</strong> Smart speakers and virtual assistants; controlling devices in a smart home (lights, heating); controlling a phone or satellite navigation while driving; voice-controlled systems in cars; dictating text; automated telephone systems ("say 'balance' to hear your balance"); and helping users who cannot use a keyboard or mouse.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Hands-free: the user can drive, cook or work while giving commands, which is safer when driving.</li>
+<li>Hygienic: nothing needs to be touched (for example a doctor or surgeon).</li>
+<li>No line of sight is needed, and devices can be controlled from across the room.</li>
+<li>Accessible for people with physical disabilities or poor eyesight.</li>
+<li>Natural: little training is needed. The device gives an audible acknowledgement.</li>
+</ul></td><td>
+<ul>
+<li>Background noise can stop it working reliably.</li>
+<li>Accents, dialects and speech impediments can cause commands to be misinterpreted.</li>
+<li>Works only in the languages it has been set up for.</li>
+<li>No privacy: others can hear the commands, and the device may be listening all the time.</li>
+<li>Limited range from the microphone; it may react to speech not meant for it.</li>
+<li>Training the software to a voice may be needed; good systems cost more.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Gesture-based interface</h3>
+<p class="explanation">A <strong>gesture-based interface</strong> lets the user control the computer by moving part of the body, such as the hands, fingers or face. A <strong>camera</strong> or motion <strong>sensors</strong> detect the movement. Software matches it to stored movements, and each recognised gesture is mapped to a command. For example, waving a hand to the right moves to the next slide, or swiping a hand in the air changes a TV channel.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-label="How dialogue and gesture interfaces turn speech or movement into a command">
+<defs><marker id="arr-2-5-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="dg-small" x="20" y="30" text-anchor="start">Dialogue interface</text>
+<rect class="dg-box" x="20" y="40" width="140" height="50"/>
+<text class="dg-text" x="90" y="70" text-anchor="middle">Speech</text>
+<rect class="dg-box" x="200" y="40" width="140" height="50"/>
+<text class="dg-text" x="270" y="70" text-anchor="middle">Microphone</text>
+<rect class="dg-fill" x="380" y="40" width="160" height="50"/>
+<text class="dg-small" x="460" y="62" text-anchor="middle">Match to stored</text>
+<text class="dg-small" x="460" y="78" text-anchor="middle">words (recognition)</text>
+<rect class="dg-accent" x="580" y="40" width="120" height="50"/>
+<text class="dg-text" x="640" y="70" text-anchor="middle">Command</text>
+<line class="dg-line" x1="160" y1="65" x2="198" y2="65" marker-end="url(#arr-2-5-a)"/>
+<line class="dg-line" x1="340" y1="65" x2="378" y2="65" marker-end="url(#arr-2-5-a)"/>
+<line class="dg-line" x1="540" y1="65" x2="578" y2="65" marker-end="url(#arr-2-5-a)"/>
+<text class="dg-small" x="20" y="135" text-anchor="start">Gesture-based interface</text>
+<rect class="dg-box" x="20" y="145" width="140" height="50"/>
+<text class="dg-text" x="90" y="175" text-anchor="middle">Movement</text>
+<rect class="dg-box" x="200" y="145" width="140" height="50"/>
+<text class="dg-small" x="270" y="175" text-anchor="middle">Camera or sensors</text>
+<rect class="dg-fill" x="380" y="145" width="160" height="50"/>
+<text class="dg-small" x="460" y="167" text-anchor="middle">Match to stored</text>
+<text class="dg-small" x="460" y="183" text-anchor="middle">movements</text>
+<rect class="dg-accent" x="580" y="145" width="120" height="50"/>
+<text class="dg-text" x="640" y="175" text-anchor="middle">Command</text>
+<line class="dg-line" x1="160" y1="170" x2="198" y2="170" marker-end="url(#arr-2-5-a)"/>
+<line class="dg-line" x1="340" y1="170" x2="378" y2="170" marker-end="url(#arr-2-5-a)"/>
+<line class="dg-line" x1="540" y1="170" x2="578" y2="170" marker-end="url(#arr-2-5-a)"/>
+</svg>
+<figcaption>Both interfaces capture an input, match it against stored patterns, and turn it into a command.</figcaption></figure>
+<p class="explanation"><strong>Uses.</strong> Games consoles with motion sensors; smart TVs; controlling a car's entertainment system with a hand movement; surgeons viewing scans in an operating theatre without touching anything; presentations; and virtual reality.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td>
+<ul>
+<li>Quick and natural: gestures are faster than typing commands.</li>
+<li>Hygienic: no touching, useful in hospitals and kitchens.</li>
+<li>Works where there is background noise, and is not affected by accents or speech impediments.</li>
+<li>Can help people who cannot use a keyboard or speak clearly.</li>
+<li>Little training needed, and fewer commands to learn than a CLI.</li>
+<li>Remote operation, and immersive for gaming.</li>
+</ul></td><td>
+<ul>
+<li>Less accurate than a GUI: gestures may be misread.</li>
+<li>Unintentional gestures (scratching, waving to a friend) can still trigger a command.</li>
+<li>Socially unacceptable or embarrassing to wave arms in public.</li>
+<li>Hard to use with several people in view of the camera.</li>
+<li>Needs good lighting and a line of sight to the camera.</li>
+<li>Risk of injury or tiredness from large movements; hard for some physically disabled users.</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-title">Comparing the four interfaces</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>CLI</th><th>GUI</th><th>Dialogue</th><th>Gesture</th></tr></thead>
+<tbody>
+<tr><td>Input</td><td>Keyboard</td><td>Mouse, touch screen</td><td>Microphone</td><td>Camera, sensors</td></tr>
+<tr><td>Ease of learning</td><td>Hard: commands to learn</td><td>Easy</td><td>Easy</td><td>Easy</td></tr>
+<tr><td>Memory and processing needed</td><td>Low</td><td>High</td><td>High</td><td>High</td></tr>
+<tr><td>Speed for an expert</td><td>Very fast</td><td>Medium</td><td>Fast</td><td>Fast</td></tr>
+<tr><td>Accuracy</td><td>High if typed correctly</td><td>High</td><td>Lower: noise, accents</td><td>Lower: misread gestures</td></tr>
+<tr><td>Hands-free</td><td>No</td><td>No</td><td>Yes</td><td>No touching needed</td></tr>
+<tr><td>Typical users</td><td>Technicians, programmers</td><td>Everyone</td><td>Drivers, smart homes, disabled users</td><td>Gamers, surgeons, smart TVs</td></tr>
+</tbody></table></div>
+<div class="callout example"><p>A doctor who visits patients and drives between visits: a dialogue interface lets her dictate notes and make calls hands-free while driving, and keeps her hands clean between patients. But in a busy ward background noise could cause errors, and patients could overhear private information. A GUI on a tablet would be more accurate and private, but she would have to touch it and could not use it while driving.</p></div>
+<div class="callout ms"><p>"Discuss advantages and disadvantages of a dialogue interface rather than a gesture-based interface" (8 marks): advantages such as hands-free, flexible, no line of sight, accessibility; disadvantages such as privacy, background noise, speech clarity, language dependence. Evaluate questions also give 1 mark for a reasoned conclusion. Expand each point and compare with the other interface named in the question.</p></div>
+<div class="callout tip"><p>Read which interfaces the question compares. In "dialogue rather than a GUI", each advantage must say why dialogue is better than a GUI (for example "hands-free, so the doctor can use it while driving, whereas a GUI needs her to look at and touch the screen").</p></div>
+<div class="callout warn"><p>Do not say a CLI "uses a mouse" or a GUI "needs commands to be learnt". A CLI is keyboard only; a GUI needs few commands to be remembered because the options are visible.</p></div>
+
+<div class="mcq"><p class="mcq-q">Which interface uses the least memory and processing power?</p><div class="mcq-options"><button data-why="Graphics need much more memory and processing.">Graphical user interface</button><button data-correct>Command line interface</button><button data-why="Speech recognition needs a lot of processing.">Dialogue interface</button><button data-why="Image processing of movements needs a lot of processing.">Gesture-based interface</button></div><p class="mcq-why">A CLI only shows and reads text, so no graphics are needed.</p></div>
+<div class="mcq"><p class="mcq-q">Which is a disadvantage of a dialogue interface?</p><div class="mcq-options"><button data-why="Being hands-free is an advantage.">It is hands-free</button><button data-why="Not needing a line of sight is an advantage.">It needs no line of sight</button><button data-correct>It may not work reliably with background noise</button><button data-why="That is a CLI disadvantage.">Many commands must be typed exactly</button></div><p class="mcq-why">Noise, accents and speech impediments can make speech recognition misinterpret commands.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about gesture-based interfaces is correct?</p><div class="mcq-options"><button data-why="Gestures are usually less accurate than a mouse pointer.">They are more accurate than a GUI</button><button data-why="They use a camera or sensors, not a microphone.">They need a microphone</button><button data-why="Background noise affects dialogue interfaces, not gestures.">They fail when there is background noise</button><button data-correct>Some gestures may be unintentional but still trigger a reaction</button></div><p class="mcq-why">The camera cannot tell a deliberate gesture from an accidental one.</p></div>
+<div class="mcq"><p class="mcq-q">What does WIMP stand for in a GUI?</p><div class="mcq-options"><button data-correct>Windows, icons, menus, pointer</button><button data-why="Words and prompts belong to a CLI.">Words, instructions, mouse, prompt</button><button data-why="These are not the four parts of a GUI.">Web, internet, mail, programs</button><button data-why="Microphones are used by dialogue interfaces.">Windows, input, microphone, printer</button></div><p class="mcq-why">These four elements let users work with pictures instead of typed commands.</p></div>
+<div class="mcq"><p class="mcq-q">A network manager must set up 500 user accounts with the same settings. Which interface suits this best?</p><div class="mcq-options"><button data-why="Clicking through 500 accounts in menus would be very slow.">GUI</button><button data-why="Speaking 500 sets of details would be slow and error prone.">Dialogue interface</button><button data-correct>Command line interface</button><button data-why="Gestures cannot enter detailed data like names and settings.">Gesture-based interface</button></div><p class="mcq-why">Commands can be put in a script and repeated quickly, which is a strength of a CLI for experienced users.</p></div>
+</div>
+</main>
+</body>
+</html>

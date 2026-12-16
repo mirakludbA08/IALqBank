@@ -1,172 +1,325 @@
-<h2 class="section-title" id="sp-11-1"><span class="spec-badge"><small>Spec</small>11.1</span>Writing semantic code</h2>
+<h2 class="section-title" id="sp-11-1"><span class="spec-badge"><small>Spec</small>11.1</span>Video editing</h2>
 
-<div class="callout spec"><ul>
-<li>Add semantic markup that describes the content, and know how browsers and assistive technologies use it.</li>
-<li>Use the structure elements: header, footer, nav, article, aside, section, main.</li>
-<li>Group elements with div and span when no semantic tag fits.</li>
-<li>Know how search engines use semantic code (SEO).</li>
-<li>Use text-level meaning: importance, emphasis, quotations, abbreviations and acronyms, citations and definitions, addresses, marks.</li>
-<li>Use figure and figcaption for self-contained content.</li>
-<li>Know how WAI-ARIA adds roles, states, properties, live regions and better keyboard navigation.</li>
-</ul></div>
+<div class="callout spec"><p>You must be able to: edit a video clip so that it suits its purpose and audience (set the aspect ratio; trim; splice clips; add titles, subtitles, captions and credits, including scrolling credits with blank lines; keep text readable; add fades, pan and zoom, and transitions; extract, resize, crop and insert a still image; add, edit and remove audio; change the speed; use filters and colour correction; export as MP4, AVI, MOV or WMV; and compress to resolutions for DVD, the internet and mobile devices); explain how different compression methods affect video quality; explain why each typical feature of video editing software is used; and give the advantages and disadvantages of the export file formats.</p></div>
 
 <ul class="key-concepts">
-<li><b>Semantic</b> code uses the element that says what the content <i>is</i>. Presentational code only says how it looks.</li>
-<li>Structure elements: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>footer</code>.</li>
-<li><code>div</code> and <code>span</code> have no meaning. Use them only when nothing semantic fits.</li>
-<li>Text meaning: <code>strong</code>, <code>em</code>, <code>q</code>, <code>blockquote</code>, <code>abbr</code>, <code>cite</code>, <code>dfn</code>, <code>address</code>, <code>mark</code>.</li>
-<li>WAI-ARIA adds roles, states and properties and live regions, but use native HTML first.</li>
+<li>The <strong>aspect ratio</strong> is the ratio of a frame's width to its height. Exam videos are almost always <strong>16:9</strong> (widescreen), exported at sizes such as 854 &times; 480 or 1280 &times; 720.</li>
+<li><strong>Trimming</strong> removes unwanted footage from the start or end of a clip. <strong>Splicing</strong> joins clips one after another on the timeline.</li>
+<li>Credits identify the people involved so that they get recognition. Text must be readable: a clear sans-serif font, good contrast with the background, a sensible size, and on screen long enough to read.</li>
+<li>Playing a clip at 0.5&times; speed doubles its length; at 2&times; it halves it.</li>
+<li><strong>Lossless</strong> compression keeps all the data, so quality is unchanged. <strong>Lossy</strong> compression removes data for good, giving much smaller files but lower quality.</li>
+<li>MP4 is the most widely playable format (web and mobile). AVI and MOV are larger, higher-quality formats; WMV is small but mainly for Windows.</li>
 </ul>
 
-<h3 class="sub-title">What semantic markup is, and who uses it</h3>
-<p class="explanation"><b>Semantic markup</b> means choosing the HTML element that describes the meaning of the content. For example, a navigation menu goes in <code>&lt;nav&gt;</code>, not in a plain box. A <code>&lt;div&gt;</code> tells a computer nothing; <code>&lt;nav&gt;</code> says "this is navigation".</p>
-<div class="table-wrap"><table><thead><tr><th>Who uses it</th><th>How</th></tr></thead><tbody>
-<tr><td><b>Browsers</b></td><td>Apply default styles and behaviour (bold for <code>strong</code>, italics for <code>em</code>, indented quotations, built-in form controls) and build reader modes.</td></tr>
-<tr><td><b>Assistive technologies</b> such as screen readers</td><td>Read the structure aloud and let the user jump between landmarks (main, nav) and headings. They give verbal stress for <code>em</code>.</td></tr>
-<tr><td><b>Search engines</b></td><td>Understand what each part is about and rank pages (see SEO below).</td></tr>
-<tr><td><b>Developers</b></td><td>Code is easier to read, write and maintain, and works better on mobile.</td></tr>
+<h3 class="sub-title">How video editing software is laid out</h3>
+<p class="explanation">Video editing software shows a <strong>preview window</strong>, a <strong>media library</strong> of the files you have imported, and a <strong>timeline</strong>. The timeline runs from left to right in seconds. It has several <strong>tracks</strong> stacked on top of each other: video tracks, text (title) tracks and audio tracks. Anything on a higher video or text track is shown on top of what is below it. A <strong>playhead</strong> (a vertical line) marks the current time. You edit by dragging clips onto tracks, moving them in time, and changing their properties.</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 250" role="img" aria-label="A timeline from 0 to 26 seconds with a video track holding a still, clip A, clip B with a dissolve and credits, and a text track holding a title and a subtitle">
+<rect class="dg-fill" x="10" y="40" width="90" height="40"/>
+<text class="dg-small" x="55" y="65" text-anchor="middle">Video</text>
+<rect class="dg-fill" x="10" y="95" width="90" height="40"/>
+<text class="dg-small" x="55" y="120" text-anchor="middle">Text 1</text>
+<rect class="dg-fill" x="10" y="150" width="90" height="40"/>
+<text class="dg-small" x="55" y="175" text-anchor="middle">Text 2</text>
+<rect class="dg-box" x="110" y="40" width="132" height="40"/>
+<text class="dg-small" x="176" y="65" text-anchor="middle">Still frame</text>
+<rect class="dg-box" x="242" y="40" width="187" height="40"/>
+<text class="dg-small" x="330" y="65" text-anchor="middle">Clip A</text>
+<rect class="dg-accent" x="407" y="40" width="44" height="40"/>
+<rect class="dg-box" x="451" y="40" width="143" height="40"/>
+<text class="dg-small" x="522" y="65" text-anchor="middle">Clip B (0.5&#215;)</text>
+<rect class="dg-box" x="594" y="40" width="88" height="40"/>
+<text class="dg-small" x="638" y="65" text-anchor="middle">Credits</text>
+<rect class="dg-box" x="110" y="95" width="132" height="40"/>
+<text class="dg-small" x="176" y="120" text-anchor="middle">Title</text>
+<rect class="dg-box" x="176" y="150" width="66" height="40"/>
+<text class="dg-small" x="209" y="175" text-anchor="middle">Subtitle</text>
+<text class="dg-small" x="429" y="30" text-anchor="middle">dissolve</text>
+<line class="dg-line" x1="110" y1="205" x2="682" y2="205"/>
+<line class="dg-line" x1="110" y1="200" x2="110" y2="210"/>
+<line class="dg-line" x1="176" y1="200" x2="176" y2="210"/>
+<line class="dg-line" x1="242" y1="200" x2="242" y2="210"/>
+<line class="dg-line" x1="418" y1="200" x2="418" y2="210"/>
+<line class="dg-line" x1="594" y1="200" x2="594" y2="210"/>
+<line class="dg-line" x1="682" y1="200" x2="682" y2="210"/>
+<text class="dg-small" x="110" y="228" text-anchor="middle">0 s</text>
+<text class="dg-small" x="176" y="228" text-anchor="middle">3 s</text>
+<text class="dg-small" x="242" y="228" text-anchor="middle">6 s</text>
+<text class="dg-small" x="418" y="228" text-anchor="middle">14 s</text>
+<text class="dg-small" x="594" y="228" text-anchor="middle">22 s</text>
+<text class="dg-small" x="682" y="228" text-anchor="middle">26 s</text>
+<line class="dg-dash" x1="300" y1="20" x2="300" y2="195"/>
+<text class="dg-small" x="300" y="15" text-anchor="middle">playhead</text>
+</svg>
+<figcaption>A timeline for the storyboard worked example later on this page. Text on the text tracks is shown on top of the video track. The two clips overlap where the dissolve transition is.</figcaption></figure>
+
+<h3 class="sub-title">Editing a video to suit its application and audience</h3>
+<p class="explanation">Every editing decision should fit the <strong>intended application</strong> (where it will be shown: a website, a phone, a DVD, a cinema screen) and the <strong>intended audience</strong> (their age, language, hearing, what they need to know). In the practical paper you follow a <strong>storyboard</strong>: a table that says what must be on screen at each time, with exact wording, positions and file names. Follow it exactly. Every timed item carries marks.</p>
+
+<h4>Setting an aspect ratio</h4>
+<p class="explanation">The aspect ratio is width : height. Common ratios are <strong>16:9</strong> (widescreen TV, computer screens, most web video) and <strong>4:3</strong> (older TVs and standard-definition DVD). If the project's aspect ratio does not match the screen, the video is shown with black bars (letterboxing at top and bottom, or pillarboxing at the sides) or it is stretched and looks distorted. Set the ratio <em>before</em> you add any clips, because positions of text and images depend on it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Aspect ratio</th><th>Typical pixel sizes</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>16:9</td><td>640 &times; 360, 854 &times; 480, 1024 &times; 576, 1280 &times; 720 (HD), 1920 &times; 1080 (full HD)</td><td>Web video, modern TVs, computer screens, phones held sideways</td></tr>
+<tr><td>4:3</td><td>640 &times; 480, 720 &times; 576 (standard DVD)</td><td>Older TVs, standard-definition DVD</td></tr>
+<tr><td>9:16</td><td>1080 &times; 1920</td><td>Phones held upright, short social media clips</td></tr>
 </tbody></table></div>
-<pre class="code" data-lang="html"><code>&lt;!-- Not semantic --&gt;
-&lt;div class="top"&gt;&lt;div class="menu"&gt;...&lt;/div&gt;&lt;/div&gt;
+<ol>
+<li>Open the project settings (or the aspect ratio option) before importing the clips.</li>
+<li>Choose 16:9 (widescreen), or the ratio the task gives.</li>
+<li>Check in the preview that there are no black bars around the clips.</li>
+</ol>
+<div class="callout tip"><p>To check a size is 16:9, divide the width by 16 and the height by 9: the answers must be equal. 854 &divide; 16 = 53.4 and 480 &divide; 9 = 53.3, so 854 &times; 480 is 16:9 (rounded to whole pixels). 1280 &divide; 16 = 80 and 720 &divide; 9 = 80.</p></div>
 
-&lt;!-- Semantic --&gt;
-&lt;header&gt;&lt;nav&gt;...&lt;/nav&gt;&lt;/header&gt;</code></pre>
+<h4>Trimming a video clip</h4>
+<p class="explanation"><strong>Trimming</strong> removes unwanted footage from the beginning or end of a clip. Each clip on the timeline has an <strong>in point</strong> (where it starts playing) and an <strong>out point</strong> (where it stops). You drag the trim handles at either end of the clip, or type the start and end times. To remove a section from the middle, you <strong>split</strong> the clip at two points and delete the middle part.</p>
+<ol>
+<li>Place the clip on the timeline and move the playhead to the first frame you want to keep.</li>
+<li>Drag the left trim handle to the playhead (or split there and delete the part before it).</li>
+<li>Move the playhead to the last frame you want to keep and drag the right trim handle to it.</li>
+<li>Check the clip's duration shown by the software against the task (for example "the clip must last 8 seconds").</li>
+</ol>
+<div class="callout warn"><p>Read the wording carefully. "Remove the first 4 seconds" means the clip now starts at the old 4 s point. "Keep the first 22 seconds" means cut everything after 22 s. "Trim so it starts after 2 s and lasts 15 s" means keep the old 2 s to 17 s.</p></div>
 
-<h3 class="sub-title">Elements that say what content is</h3>
-<div class="table-wrap"><table><thead><tr><th>Element</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>&lt;header&gt;</code></td><td>Introductory content for the page or a section: logo, title, maybe the menu.</td></tr>
-<tr><td><code>&lt;footer&gt;</code></td><td>Closing content: copyright, contact details, links. Can be for the page or a section.</td></tr>
-<tr><td><code>&lt;nav&gt;</code></td><td>A block of main navigation links.</td></tr>
-<tr><td><code>&lt;main&gt;</code></td><td>The main content that is unique to this page. Only one per page. Screen readers can jump straight to it.</td></tr>
-<tr><td><code>&lt;section&gt;</code></td><td>A themed group of content, usually with a heading.</td></tr>
-<tr><td><code>&lt;article&gt;</code></td><td>Self-contained content that makes sense on its own: a news story, a blog post, a review.</td></tr>
-<tr><td><code>&lt;aside&gt;</code></td><td>Content only loosely related to the main content: a side bar, a related-links box, an advert.</td></tr>
+<h4>Splicing (joining) video clips</h4>
+<p class="explanation"><strong>Splicing</strong> joins two or more clips end to end so they play as one continuous video. Drag the second clip onto the same video track directly after the first, with no gap (a gap shows as black). A clip can also be split into sections so that each part can be edited differently, for example a different speed for the middle section.</p>
+
+<h4>Adding titles, subtitles and captions</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Text</th><th>What it is</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Title</strong></td><td>The main heading, usually at the start, naming the video, company or subject.</td><td>"Coral Coast Diving" in the top right of the first frame.</td></tr>
+<tr><td><strong>Subtitle</strong> (as a heading)</td><td>A second, smaller line under the title, giving more detail.</td><td>"Learn to dive with us" added under the title at 3 s.</td></tr>
+<tr><td><strong>Subtitles</strong> (of speech)</td><td>Text at the bottom of the screen showing what is being said, often translated into another language.</td><td>An English film shown with Spanish subtitles.</td></tr>
+<tr><td><strong>Caption</strong></td><td>Text that describes or adds information about what is on screen, or (closed captions) shows speech plus sounds such as [door slams] for deaf viewers.</td><td>"Ellmau, Austria" over a shot of the ski slope.</td></tr>
+<tr><td><strong>Text-based slide</strong></td><td>A whole frame of text, often on a plain coloured background, for example a title card or a chapter heading.</td><td>A white frame with a red title in the centre for 7 seconds.</td></tr>
 </tbody></table></div>
-<pre class="code" data-lang="html"><code>&lt;body&gt;
-    &lt;header&gt;
-        &lt;h1&gt;Eco News&lt;/h1&gt;
-        &lt;nav&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt; &lt;a href="news.html"&gt;News&lt;/a&gt;&lt;/nav&gt;
-    &lt;/header&gt;
-    &lt;main&gt;
-        &lt;article&gt;
-            &lt;h2&gt;Bees return to the city&lt;/h2&gt;
-            &lt;p&gt;...&lt;/p&gt;
-        &lt;/article&gt;
-        &lt;aside&gt;&lt;h2&gt;Related&lt;/h2&gt;...&lt;/aside&gt;
-    &lt;/main&gt;
-    &lt;footer&gt;&lt;p&gt;Contact us&lt;/p&gt;&lt;/footer&gt;
-&lt;/body&gt;</code></pre>
-<figure class="diagram"><svg viewBox="0 0 720 300" role="img" aria-label="Page layout showing header, nav, main with article and aside, and footer">
-<rect class="dg-box" x="150" y="10" width="420" height="280"/>
-<rect class="dg-fill" x="165" y="20" width="390" height="40"/>
-<text class="dg-text" x="360" y="46" text-anchor="middle">header</text>
-<rect class="dg-fill" x="165" y="68" width="390" height="34"/>
-<text class="dg-text" x="360" y="91" text-anchor="middle">nav</text>
-<rect class="dg-box" x="165" y="110" width="390" height="120"/>
-<text class="dg-small" x="180" y="128" text-anchor="start">main</text>
-<rect class="dg-accent" x="180" y="136" width="240" height="86"/>
-<text class="dg-text" x="300" y="184" text-anchor="middle">article / section</text>
-<rect class="dg-accent" x="430" y="136" width="115" height="86"/>
-<text class="dg-text" x="487" y="184" text-anchor="middle">aside</text>
-<rect class="dg-fill" x="165" y="238" width="390" height="40"/>
-<text class="dg-text" x="360" y="264" text-anchor="middle">footer</text>
-</svg><figcaption>A typical page built from semantic elements.</figcaption></figure>
-<div class="callout tip"><p>Use <code>section</code> for a themed part of a page, and <code>article</code> only if the content could be published on its own. One <code>main</code> per page.</p></div>
+<ol>
+<li>Move the playhead to the time the text must appear.</li>
+<li>Insert a title or text box onto a text track above the video, and type the exact wording (spelling and capitals must match).</li>
+<li>Set the font, size, colour and position (for example top right).</li>
+<li>Drag the end of the text item so it disappears at the right time.</li>
+<li>For a second line added later, put it on a separate text track or a new text item so the first line does not move or flash.</li>
+</ol>
+<div class="callout ms"><p>In storyboard tasks the marks for a subtitle often need: the correct text, appearing at the stated time, in the same style as the title, in the right position, and "nothing else moved". If the title jumps or disappears when the subtitle appears, those marks are lost.</p></div>
 
-<h3 class="sub-title">Grouping with div and span</h3>
-<p class="explanation">Sometimes no semantic element fits, for example when you need a box only to style or script. Then you can still group content.</p>
+<h4>Adding credits with source information</h4>
+<p class="explanation"><strong>Credits</strong> list the people and organisations that made the video and supplied its content: who edited it, filmed it, supplied the audio, and who it was produced for. This is the <strong>source information</strong>. It gives those people recognition and acknowledges copyright owners.</p>
+
+<h4>Scrolling credits with blank lines</h4>
+<p class="explanation"><strong>Scrolling credits</strong> (a credit roll) move up the screen from the bottom to the top, usually at the end of the video. Put a <strong>blank line</strong> between each group (each role and its names) so the reader can tell the groups apart. The scroll must be slow enough to read every line.</p>
+<pre class="code" data-lang="text"><code>Edited by
+A. Candidate, 0123, Centre 45678
+
+Filmed by
+GBRvideo
+
+Audio by
+KMBaudio
+
+Produced for
+Coral Coast Diving</code></pre>
+<ol>
+<li>Move the playhead to where the credits start (for example at 22 s on a black background).</li>
+<li>Insert a scrolling or "credits" text style (or a text box with a move-up animation from below the frame to above it).</li>
+<li>Type each role, then the name on the next line, then a blank line before the next role.</li>
+<li>Set the duration so the credits scroll at a readable speed and finish when the video ends.</li>
+</ol>
+<div class="callout ms"><p>Credits marks come from: the exact lines ("Edited by" followed by your name, candidate number and centre number, plus any "Filmed by" or "Audio by" lines from the storyboard), blank lines between groups, scrolling upwards, and readable text.</p></div>
+
+<h4>Ensuring readability of text</h4>
 <ul>
-<li><b><code>&lt;div&gt;</code></b> groups <b>block-level</b> content. It starts on a new line and takes the full width.</li>
-<li><b><code>&lt;span&gt;</code></b> groups <b>inline</b> content, a few words inside a line of text, without breaking the line.</li>
+<li>Use a <strong>sans-serif</strong> font (such as Arial-style fonts): the letters are plain and easy to read on a screen. Use a serif font only if the task asks for one.</li>
+<li>Make the text colour <strong>contrast</strong> with the background (white on dark footage, dark on light). An outline or shadow helps on busy footage.</li>
+<li>Make the text large enough for the screen it will be seen on, especially small phone screens.</li>
+<li>Keep the text on screen long enough to read it (a rough rule: long enough to read it twice).</li>
+<li>Keep fonts, colours and sizes <strong>consistent</strong> for text of the same kind.</li>
+<li>Do not place text over the main subject of the shot, and do not use effects that make it hard to read.</li>
 </ul>
-<p class="explanation">Neither has any meaning on its own. Give them a <code>class</code> or <code>id</code> to style them or to select them in JavaScript. Choose a semantic element first; use div or span as a last resort.</p>
-<pre class="code" data-lang="html"><code>&lt;div class="price-box"&gt;
-    &lt;p&gt;Total: &lt;span class="price"&gt;&amp;pound;12.50&lt;/span&gt;&lt;/p&gt;
-&lt;/div&gt;</code></pre>
 
-<h3 class="sub-title">Semantic code and search engines (SEO)</h3>
-<p class="explanation"><b>Search Engine Optimisation (SEO)</b> means improving a page so it appears higher in search results. Search engines send software (crawlers) to read pages. Semantic code helps them because:</p>
+<h4>Adding fading effects</h4>
+<p class="explanation">A <strong>fade in</strong> starts from black (or silence) and gradually becomes fully visible. A <strong>fade out</strong> gradually goes to black at the end. Fades are set by dragging a fade handle on the clip or choosing fade in or fade out with a duration, for example 1 second.</p>
+
+<h4>Adding pan and zoom effects</h4>
+<p class="explanation"><strong>Zoom</strong> makes the picture appear to move closer (zoom in) or further away (zoom out) by enlarging or shrinking the frame. <strong>Pan</strong> moves the visible area across the picture from side to side (or up and down). Together they are sometimes called the "Ken Burns effect", and they are used to make a still image look as if it is moving, to focus on a subject, or to cut unwanted things out of a shot.</p>
+<ol>
+<li>Select the clip and open its pan and zoom (or motion, or crop and zoom) settings.</li>
+<li>Set a start frame (for example the full picture at 3 s) and an end frame (for example zoomed in on the subject at the end of the clip).</li>
+<li>Play it back and check that the subject stays fully in view all the time and that unwanted parts (such as a crowd at the left) are never visible.</li>
+</ol>
+
+<h4>Adding transitions</h4>
+<p class="explanation">A <strong>transition</strong> is the effect used to move from one clip to the next. With no transition there is a straight <strong>cut</strong>. Common transitions are a <strong>dissolve</strong> (cross-fade: the first clip fades out as the second fades in), a <strong>wipe</strong> (the new clip slides across), and fade through black. To add one, drag the transition between two clips on the timeline (or overlap the clips) and set its duration, for example 2 seconds. Use transitions to make the change of scene smooth; use the same type each time and do not overuse them. If the storyboard says "no transition", use a straight cut.</p>
+
+<h4>Extracting a still image from a video clip</h4>
+<p class="explanation">A <strong>still image</strong> (snapshot or frame grab) is one frame of the video saved as a picture.</p>
+<ol>
+<li>Move the playhead to the exact frame, for example the very first frame (0 s) or the very last frame.</li>
+<li>Use the snapshot, "save frame" or "export frame" option.</li>
+<li>Save it with the name given, in an image format the video editor can import (such as .png or .jpg).</li>
+</ol>
+
+<h4>Resizing and cropping a still image to match the video's aspect ratio</h4>
+<p class="explanation">A still image that is not the same shape as the video frame shows black bars or is stretched. To fit a 16:9 frame you can <strong>crop</strong> it (cut off parts so it becomes 16:9) and then <strong>resize</strong> it (scale it to the frame's pixel size). If a task says "resize without cropping", you change the width and height to the frame size; if the shapes differ, unlock "keep proportions" and the picture is stretched slightly.</p>
+<div class="derive" data-title="Fitting a 1200 &#215; 800 photo to an 854 &#215; 480 video">
+<div class="step"><p>A photo is 1200 &times; 800 pixels. The video is 16:9 at 854 &times; 480. Make the photo fit without distorting it.</p></div>
+<div class="step"><p>The photo's ratio is 1200 : 800 = 3:2, which is taller than 16:9. Keep the full width and find the 16:9 height: 1200 &times; 9 &divide; 16 = 675 pixels.</p></div>
+<div class="step"><p>Crop the photo to 1200 &times; 675, removing 125 pixels of height (for example 62 from the top and 63 from the bottom, or only from the part that is not needed).</p></div>
+<div class="step"><p>Resize the cropped image to 854 &times; 480 with the proportions locked.</p><p class="why">Check: 1200 &divide; 675 = 1.78 and 854 &divide; 480 = 1.78, so the shapes match and nothing is stretched.</p></div>
+</div>
+
+<h4>Inserting a still image</h4>
+<p class="explanation">Import the image into the media library, drag it onto a video track at the right time, and drag its end to set how long it is shown (for example a still as a background from 0 s to 6 s). Put it on a higher track and resize it if it must sit on top of the video, such as a logo in the top left.</p>
+
+<h4>Adding, editing and removing audio</h4>
 <ul>
-<li>headings (<code>h1</code> to <code>h6</code>) show the topics and their importance;</li>
-<li><code>main</code>, <code>article</code> and <code>section</code> show which content is the real subject, while <code>nav</code>, <code>aside</code> and <code>footer</code> show what is less important;</li>
-<li><code>strong</code>, <code>em</code> and <code>mark</code> show key words;</li>
-<li>lists, <code>figure</code>, <code>alt</code> text and <code>title</code> describe content that crawlers cannot see in images;</li>
-<li>meaningful links and structure make the site easy to crawl.</li>
+<li><strong>Adding audio</strong>: import a music, sound effect or voiceover file and drag it onto an audio track starting at the right time. Trim it so it ends when the video ends.</li>
+<li><strong>Editing audio within the clip</strong>: change the volume of the clip's own sound, fade it in or out, trim or move it, or lower the music while a voice speaks.</li>
+<li><strong>Removing audio</strong>: mute the clip's audio, or <strong>detach</strong> (split) the audio from the video and delete it, so that only the pictures remain.</li>
 </ul>
-<p class="explanation">The result is that the page is matched to the right searches and may be shown with useful snippets.</p>
+<div class="callout warn"><p>"Remove all sound" means the exported file must be silent. Muting the track in the editor is only enough if the export leaves it silent; detaching and deleting the audio is safer.</p></div>
 
-<h3 class="sub-title">Semantic markup for textual meaning</h3>
-<div class="table-wrap"><table><thead><tr><th>Meaning</th><th>Element</th><th>Browser shows</th><th>Screen reader</th></tr></thead><tbody>
-<tr><td><b>Importance</b></td><td><code>&lt;strong&gt;</code></td><td>Bold</td><td>Stronger voice, marks serious importance</td></tr>
-<tr><td><b>Emphasis</b></td><td><code>&lt;em&gt;</code></td><td>Italics</td><td>Verbal stress on the word</td></tr>
-<tr><td><b>Short quotation</b></td><td><code>&lt;q&gt;</code></td><td>Text inside quotation marks, inline</td><td>May announce a quote</td></tr>
-<tr><td><b>Long quotation</b></td><td><code>&lt;blockquote&gt;</code></td><td>Indented block</td><td>Announces a quotation</td></tr>
-<tr><td><b>Abbreviation or acronym</b></td><td><code>&lt;abbr title="..."&gt;</code></td><td>Often dotted underline; the title appears on hover</td><td>May read the full title</td></tr>
-<tr><td><b>Citation</b></td><td><code>&lt;cite&gt;</code></td><td>Italics</td><td>Names the source work</td></tr>
-<tr><td><b>Definition</b></td><td><code>&lt;dfn&gt;</code></td><td>Italics</td><td>Marks the term being defined</td></tr>
-<tr><td><b>Address</b></td><td><code>&lt;address&gt;</code></td><td>Italics, a block</td><td>Contact details for the page or article owner</td></tr>
-<tr><td><b>Mark</b></td><td><code>&lt;mark&gt;</code></td><td>Highlighted (yellow)</td><td>Marks text as relevant or highlighted</td></tr>
+<h4>Altering the speed of a video clip</h4>
+<p class="explanation">Change the clip's speed (playback rate) in its properties. A speed below 1 makes <strong>slow motion</strong> and the clip lasts longer; above 1 makes it faster and shorter.</p>
+<pre class="code" data-lang="text"><code>new duration = original duration &divide; speed
+4 s clip at 0.5&#215;   -&gt;  4 &divide; 0.5  = 8 s
+10 s clip at 2&#215;     -&gt;  10 &divide; 2  = 5 s
+2 s clip at 0.25&#215;   -&gt;  2 &divide; 0.25 = 8 s</code></pre>
+
+<h4>Using filters and colour correction</h4>
+<p class="explanation">A <strong>filter</strong> changes the look of the whole clip, for example black and white, sepia (old-fashioned), blur or sharpen. <strong>Colour correction</strong> fixes problems in the footage by adjusting brightness, contrast, saturation and white balance (so white looks white, not blue or orange). Use it so clips filmed at different times match, and to make dark footage clear.</p>
+
+<h3 class="sub-title">Exporting in different file formats</h3>
+<p class="explanation">Editing software saves a <strong>project file</strong> that only it can open. To make a video that other people can play, you <strong>export</strong> (render) it: choose the file format, the resolution, and sometimes the quality or bit rate, then give it the file name required.</p>
+<ol>
+<li>Choose export (or "save movie" or "render").</li>
+<li>Choose the format, such as MP4.</li>
+<li>Set the resolution, for example 854 &times; 480, and check that the aspect ratio is still 16:9.</li>
+<li>Type the exact file name and save it in the right folder.</li>
+</ol>
+
+<h4>Advantages and disadvantages of export file formats</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>What it is</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+<tbody>
+<tr><td><strong>MP4</strong> (.mp4)</td><td>MPEG-4 container, usually holding H.264 video and AAC audio</td><td>Plays on almost every device, browser and platform; small files from efficient lossy compression with good quality; good for streaming and uploading; can hold subtitles and metadata</td><td>Lossy, so some quality is lost; repeated re-editing and re-saving lowers quality further</td></tr>
+<tr><td><strong>AVI</strong> (.avi)</td><td>Audio Video Interleave, an older Microsoft container</td><td>Can hold video with little or no compression, so very high quality, good for editing; widely supported on Windows</td><td>Very large files; poor for streaming and the web; less support on mobile devices and Apple devices; older format with fewer modern features</td></tr>
+<tr><td><strong>MOV</strong> (.mov)</td><td>Apple QuickTime container</td><td>High quality; good for professional editing; can hold several tracks (video, audio, text); works well on Apple devices</td><td>Files are usually larger than MP4; not every Windows or Android player supports it without extra software</td></tr>
+<tr><td><strong>WMV</strong> (.wmv)</td><td>Windows Media Video, a Microsoft format</td><td>High compression, so small files, good for email and streaming on Windows; good quality for its size</td><td>Mainly supported on Windows; often needs extra software on Apple devices, phones and some browsers; lossy</td></tr>
 </tbody></table></div>
-<pre class="code" data-lang="html"><code>&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; Keep hives &lt;em&gt;away&lt;/em&gt; from children.&lt;/p&gt;
-&lt;p&gt;As Leonardo said, &lt;q&gt;Simplicity is the ultimate sophistication.&lt;/q&gt;&lt;/p&gt;
-&lt;blockquote cite="https://example.com/book"&gt;
-    &lt;p&gt;A longer quotation goes in a block.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;The &lt;abbr title="World Wide Web Consortium"&gt;W3C&lt;/abbr&gt; sets web standards.&lt;/p&gt;
-&lt;p&gt;Read &lt;cite&gt;The Design of Everyday Things&lt;/cite&gt;.&lt;/p&gt;
-&lt;p&gt;A &lt;dfn&gt;wireframe&lt;/dfn&gt; is an outline of a page layout.&lt;/p&gt;
-&lt;address&gt;Eco Bees Ltd, 4 Hive Road, Leeds&lt;br&gt;info@example.com&lt;/address&gt;
-&lt;p&gt;Search results for &lt;mark&gt;honey&lt;/mark&gt;.&lt;/p&gt;</code></pre>
-<div class="runner" data-lang="web" data-title="Text-level semantics"><pre>&lt;p&gt;&lt;strong&gt;Important:&lt;/strong&gt; you &lt;em&gt;must&lt;/em&gt; log in.&lt;/p&gt;
-&lt;p&gt;Reviewer said &lt;q&gt;A great read&lt;/q&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;abbr title="Hypertext Markup Language"&gt;HTML&lt;/abbr&gt; describes structure.&lt;/p&gt;
-&lt;p&gt;Today's &lt;mark&gt;special&lt;/mark&gt; offer.&lt;/p&gt;
-&lt;address&gt;12 High Street&lt;/address&gt;</pre></div>
-<div class="callout ms"><p>For "explain one difference between how a browser and a screen reader interpret the em tag" the marks are: a browser shows italics or makes the text stand out visually (1), whereas a screen reader uses verbal stress when reading it (1).</p></div>
-<div class="callout warn"><p>Do not use <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> just for looks when the text has meaning. <code>b</code> only makes bold with no meaning; <code>strong</code> means important. Tags must be opened and closed in pairs: a practical question may ask you to add a missing <code>&lt;q&gt;</code> or <code>&lt;/b&gt;</code>.</p></div>
+<div class="callout ms"><p>"Explain why a video clip might be exported in a different file format" (2 marks): to be <strong>compatible</strong> with a device or platform (1) so it can be played more widely (1); or to make a <strong>smaller file</strong> (1) for emailing, storage or uploading (1). A video file can also be converted to a GIF.</p></div>
 
-<h3 class="sub-title">Self-contained content: figure and caption</h3>
-<p class="explanation"><b><code>&lt;figure&gt;</code></b> holds self-contained content that is referred to from the main text, such as an image, diagram, chart or code listing. It could be moved elsewhere without changing the meaning. <b><code>&lt;figcaption&gt;</code></b> is the caption, placed first or last inside the figure. It links the caption to the content, so computers know they belong together.</p>
-<pre class="code" data-lang="html"><code>&lt;figure&gt;
-    &lt;img src="hive.jpg" alt="A wooden beehive in a garden"&gt;
-    &lt;figcaption&gt;Figure 1: A wooden beehive.&lt;/figcaption&gt;
-&lt;/figure&gt;</code></pre>
-
-<h3 class="sub-title">WAI-ARIA</h3>
-<p class="explanation"><b>WAI-ARIA</b> (Web Accessibility Initiative - Accessible Rich Internet Applications) is a set of attributes you add to HTML to give extra meaning to assistive technologies. It is used for dynamic, interactive pages that native HTML cannot describe. Use native HTML elements first. ARIA is only for where the native semantics are not enough.</p>
-<div class="table-wrap"><table><thead><tr><th>Feature</th><th>What it does</th><th>Example</th></tr></thead><tbody>
-<tr><td><b>Roles</b> (functionality)</td><td>Say what an element is or does.</td><td><code>role="button"</code>, <code>role="tablist"</code>, <code>role="dialog"</code>, <code>role="alert"</code></td></tr>
-<tr><td><b>States</b></td><td>Describe the current condition, which changes as the user acts.</td><td><code>aria-expanded="true"</code>, <code>aria-checked="false"</code>, <code>aria-hidden="true"</code></td></tr>
-<tr><td><b>Properties</b></td><td>Describe features that change less often, or links between elements.</td><td><code>aria-label="Close"</code>, <code>aria-required="true"</code>, <code>aria-describedby="hint"</code></td></tr>
-<tr><td><b>Live regions</b></td><td>Tell a screen reader to announce content that changes without a page reload.</td><td><code>aria-live="polite"</code> (wait until idle), <code>aria-live="assertive"</code> (interrupt), <code>role="status"</code></td></tr>
-<tr><td><b>Enhanced keyboard navigation</b></td><td>Make custom controls reachable and usable from the keyboard.</td><td><code>tabindex="0"</code> puts an element in the Tab order; <code>tabindex="-1"</code> allows focus from script only. Also handle arrow keys in JavaScript.</td></tr>
+<h3 class="sub-title">Compressing a video to different resolutions</h3>
+<p class="explanation">The <strong>resolution</strong> is the number of pixels in each frame (width &times; height). A higher resolution looks sharper on a large screen but makes a much larger file. When exporting, you choose a resolution (and bit rate) that suits the medium.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Medium</th><th>Typical resolution</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>DVD</td><td>720 &times; 576 (or 720 &times; 480), standard definition</td><td>The DVD standard fixes the frame size; the disc holds about 4.7 GB, so the bit rate must fit the running time.</td></tr>
+<tr><td>Internet (streaming, websites)</td><td>1280 &times; 720 or 1920 &times; 1080, with lower versions such as 854 &times; 480</td><td>Good quality on computer screens; lower versions load faster on slow connections and use less data.</td></tr>
+<tr><td>Mobile devices</td><td>854 &times; 480 or 640 &times; 360 (higher for modern phones)</td><td>Small screens do not need many pixels; smaller files use less mobile data and storage and play smoothly.</td></tr>
 </tbody></table></div>
-<pre class="code" data-lang="html"><code>&lt;button aria-expanded="false" aria-controls="menu1"&gt;Menu&lt;/button&gt;
-&lt;ul id="menu1" hidden&gt;...&lt;/ul&gt;
 
-&lt;label for="dob"&gt;Date of birth&lt;/label&gt;
-&lt;input id="dob" aria-required="true" aria-describedby="dob-hint"&gt;
-&lt;span id="dob-hint"&gt;Format: DD/MM/YYYY&lt;/span&gt;
+<h3 class="sub-title">The effects of different compression methods on video</h3>
+<p class="explanation">Raw video is huge: every frame is a full image, at 25 or 30 frames per second. <strong>Compression</strong> reduces the file size so the video can be stored, sent and streamed. There are two methods.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Lossless compression</th><th>Lossy compression</th></tr></thead>
+<tbody>
+<tr><td>How it works</td><td>Finds repeated patterns and stores them more efficiently (for example a run of identical pixels stored once with a count). No data is thrown away.</td><td>Permanently removes data that viewers are less likely to notice, such as small colour differences and detail that does not change between frames.</td></tr>
+<tr><td>Effect on quality</td><td>Quality is unchanged. The original can be recreated exactly.</td><td>Quality is reduced; the more it is compressed, the worse it looks. The removed data cannot be recovered.</td></tr>
+<tr><td>File size</td><td>Only a little smaller; still very large for video.</td><td>Much smaller files.</td></tr>
+<tr><td>Use</td><td>Editing and archiving master copies.</td><td>Streaming, web, mobile, DVD and sharing.</td></tr>
+</tbody></table></div>
+<p class="explanation">Lossy video compression lowers quality in these ways:</p>
+<ul>
+<li><strong>Lower resolution</strong>: fewer pixels, so the picture is less sharp and looks blurred or blocky when shown full screen.</li>
+<li><strong>Lower bit rate</strong>: fewer bits for each second, so fine detail is lost and blocks (<strong>artefacts</strong>) appear, especially in fast movement.</li>
+<li><strong>Reduced colour range</strong> (colour depth): fewer colours, so smooth gradients such as sky show bands of colour.</li>
+<li><strong>Lower frame rate</strong>: fewer frames per second, so movement looks jerky.</li>
+<li><strong>Storing only changes between frames</strong>: a full key frame is kept every so often, and the frames in between store only the parts that change. Fast action changes a lot, so it shows the most blur and blockiness.</li>
+<li>The audio may be compressed too, and badly compressed files can lose <strong>synchronisation</strong> between sound and picture.</li>
+</ul>
+<div class="callout ms"><p>"Compare the impact on video quality of lossy and lossless compression" (4 marks): one mark per valid comparison, for example lossless keeps the original quality while lossy reduces it; lossy may reduce the colour range, change the frame rate, affect the resolution or bit rate, or put the audio out of sync, while lossless does none of these.</p></div>
 
-&lt;div aria-live="polite" id="msg"&gt;&lt;/div&gt;</code></pre>
-<div class="callout ms"><p>For "assess how well semantic code and WAI-ARIA are used to support accessibility in the supplied file" the marks are for quoting examples or line numbers: nav, main, sections, heading levels, title, fieldset and legend, labels and input types, aria-hidden, aria-required, aria-describedby, and a visually hidden date format. Note that ARIA should be used only where native semantics are insufficient. A top-level answer is balanced and evidenced.</p></div>
+<h3 class="sub-title">Why typical video editing features are used</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Why it is used</th></tr></thead>
+<tbody>
+<tr><td>Trimming a clip</td><td>Removes unwanted footage at the start or end (before the action starts, mistakes); shortens the video to fit a time limit or make a trailer or soundbite; reduces file size; keeps only the key part; makes it more exciting; makes it match the length of the audio.</td></tr>
+<tr><td>Cropping a clip</td><td>Removes unwanted parts of the picture (people at the edge, a microphone in shot); focuses on the subject; changes the shape to fit the aspect ratio.</td></tr>
+<tr><td>Creating text-based slides</td><td>Introduces the video or a new section; gives information that is hard to show in pictures (dates, prices, instructions); displays a company name or message clearly.</td></tr>
+<tr><td>Creating credits</td><td>Identifies the people and organisations involved (1) so they get recognition and copyright owners are acknowledged (1).</td></tr>
+<tr><td>Adding captions and subtitles</td><td>Accessibility for people with hearing difficulties; translation for viewers who speak another language or find an accent hard; viewing where sound cannot be played (quiet places, noisy places, phones on mute); adds context, information and understanding; identifies a speaker, author or soundtrack; keeps viewers engaged; the text can be read by search engines.</td></tr>
+<tr><td>Adding fading effects</td><td>Signals the beginning or end of the video; makes a smooth transition between scenes; shows time passing; creates suspense; lets the emotion of a scene settle.</td></tr>
+<tr><td>Extracting a still image</td><td>Creates a photograph or a thumbnail for the video (1) for marketing, a poster, an icon, a background for titles or credits, or a continuity check between shots (1).</td></tr>
+<tr><td>Inserting a still image</td><td>Shows something not filmed (a logo, a product, a map); gives a background for text; adds a pause.</td></tr>
+<tr><td>Editing audio within a clip</td><td>Removes unwanted noise or speech; balances music and voice; adds narration or sound effects to explain or add realism; creates an emotional response; grabs attention.</td></tr>
+<tr><td>Exporting in different formats</td><td>Compatibility with devices, players and websites; smaller files for email, upload and storage.</td></tr>
+<tr><td>Compressing to different resolutions</td><td>Matches the screen it will be watched on; smaller files load and stream faster and use less data and storage; a DVD needs its own standard size.</td></tr>
+</tbody></table></div>
+<div class="callout ms"><p>"Describe the purpose of trimming and how it could be used on a training video" (3 marks): the purpose (remove unwanted parts, shorten to the key part, split into short chunks) and the method (drag the trim handles to the in and out points on the timeline). For captions the method is: select the frame, insert a caption or text box and type.</p></div>
+<div class="callout tip"><p>"Explain why" questions want a reason <em>and</em> its result. "Subtitles are added for viewers with hearing difficulties (1) so they can follow what is said (1)."</p></div>
+
+<h3 class="sub-title">Worked example: a storyboard task</h3>
+<p class="explanation">Practical tasks usually come in two parts. First you prepare clips: set 16:9, trim, splice, change speed, remove sound, extract a still, and export at a set size. Then you build the final video from a storyboard. The timeline diagram at the top of the page shows the result of this example.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Time</th><th>What the viewer sees and hears</th></tr></thead>
+<tbody>
+<tr><td>0 s</td><td>Still of the first frame of clip A as the background. Title "Coral Coast Diving" in the top right, white sans-serif text.</td></tr>
+<tr><td>3 s</td><td>Subtitle "Learn to dive with us" appears under the title, same font and colour. The title does not move.</td></tr>
+<tr><td>6 s</td><td>Clip A plays. All text is removed. No transition.</td></tr>
+<tr><td>14 s</td><td>A dissolve into clip B, which plays at half speed.</td></tr>
+<tr><td>22 s</td><td>Black background. Scrolling credits: "Edited by" with your details, "Filmed by GBRvideo", with blank lines between groups. The video ends at 26 s.</td></tr>
+</tbody></table></div>
+<div class="derive" data-title="Building the storyboard video">
+<div class="step"><p>Prepare: set the project to 16:9. Open clip A, move to its first frame and save a still as a .png file. Import the still, clip A and clip B.</p></div>
+<div class="step"><p>0 s to 6 s: put the still on the video track from 0 s and drag its end to 6 s. On a text track add the title at 0 s, top right, white sans-serif, and end it at 6 s.</p></div>
+<div class="step"><p>3 s: on a second text track add the subtitle from 3 s to 6 s, positioned below the title in the same style. Play it back to check the title does not move when the subtitle appears.</p></div>
+<div class="step"><p>6 s: place clip A directly after the still at 6 s with no gap and no transition. Both text items end at 6 s, so all text is removed.</p></div>
+<div class="step"><p>14 s: set clip B's speed to 0.5&times; (it now lasts twice as long). Place it after clip A and add a dissolve between them. Trim clip B so it ends at 22 s.</p></div>
+<div class="step"><p>22 s: add a black background and scrolling credits, with a blank line between each group, ending at 26 s.</p></div>
+<div class="step"><p>Export as MP4 at 854 &times; 480 with the file name given in the task.</p><p class="why">Before exporting, play the whole video and check each time point against the storyboard: each time point is a group of marks.</p></div>
+</div>
+<div class="callout warn"><p>Common lost marks: the aspect ratio left at 4:3; text that changes font between title and subtitle; text left on screen after it should be removed; a gap (black flash) between clips; credits with no blank lines or scrolling too fast; exporting at the wrong resolution or with the wrong file name.</p></div>
 
 <h3 class="sub-title">Quick check</h3>
-<div class="mcq"><p class="mcq-q">Which element should hold the main navigation links?</p><div class="mcq-options"><button data-why="aside is for loosely related content.">aside</button><button data-why="footer is for closing content.">footer</button><button data-correct>nav</button><button data-why="span has no meaning.">span</button></div><p class="mcq-why">nav tells browsers and screen readers that this block is navigation.</p></div>
-<div class="mcq"><p class="mcq-q">When should you use a div?</p><div class="mcq-options"><button data-correct>When no semantic element fits and you need to group content</button><button data-why="Semantic elements are preferred for headings.">For every heading</button><button data-why="div is block-level and does not mean importance; use strong.">To show important text</button><button data-why="Inline grouping uses span, not div.">To group a few words inside a sentence</button></div><p class="mcq-why">div is a block-level grouping with no meaning; span is the inline version.</p></div>
-<div class="mcq"><p class="mcq-q">How does a screen reader treat the em tag?</p><div class="mcq-options"><button data-why="That is how a browser shows it.">It shows the text in italics</button><button data-why="em does not hide text.">It skips the text</button><button data-why="That is the role of mark.">It highlights the text yellow</button><button data-correct>It reads the text with verbal stress</button></div><p class="mcq-why">A browser shows italics; a screen reader changes the voice.</p></div>
-<div class="mcq"><p class="mcq-q">A message appears without a page reload, and a screen reader must announce it. Which ARIA feature is used?</p><div class="mcq-options"><button data-why="tabindex is for keyboard focus order.">tabindex</button><button data-why="aria-hidden hides content from assistive technology.">aria-hidden</button><button data-why="A role says what an element is, but live announcement needs a live region.">role="button"</button><button data-correct>aria-live (a live region)</button></div><p class="mcq-why">Live regions announce dynamic changes.</p></div>
-<div class="mcq"><p class="mcq-q">Which element is best for an image with its caption?</p><div class="mcq-options"><button data-why="blockquote is for long quotations.">blockquote</button><button data-correct>figure with figcaption</button><button data-why="address is for contact details.">address</button><button data-why="abbr is for abbreviations.">abbr</button></div><p class="mcq-why">figure holds self-contained content and figcaption is its caption.</p></div>
+<div class="mcq"><p class="mcq-q">A 6-second clip is set to 0.5&times; speed. How long does it now last?</p><div class="mcq-options"><button data-why="That would be 2&#215; speed.">3 seconds</button><button data-why="The speed has changed, so the length changes.">6 seconds</button><button data-correct>12 seconds</button><button data-why="That would be 0.25&#215; speed.">24 seconds</button></div><p class="mcq-why">New duration = original &divide; speed = 6 &divide; 0.5 = 12 seconds.</p></div>
+<div class="mcq"><p class="mcq-q">Which statement about trimming a video clip is correct?</p><div class="mcq-options"><button data-why="That is cropping.">It cuts unwanted parts from the edges of the picture</button><button data-correct>It removes unwanted footage from the clip</button><button data-why="That is splicing.">It joins two clips end to end</button><button data-why="That is a transition.">It adds an effect between two clips</button></div><p class="mcq-why">Trimming removes footage in time (usually from the start or end); cropping removes part of each frame.</p></div>
+<div class="mcq"><p class="mcq-q">Which is the main reason for adding credits to a video?</p><div class="mcq-options"><button data-why="Credits make the file slightly larger, not smaller.">To reduce the file size</button><button data-why="That is the purpose of subtitles.">To translate speech for foreign viewers</button><button data-why="That is the purpose of a transition.">To move smoothly between scenes</button><button data-correct>To identify the people involved so they get recognition</button></div><p class="mcq-why">Credits name who edited, filmed and supplied the content, acknowledging them and the copyright owners.</p></div>
+<div class="mcq"><p class="mcq-q">Which effect is caused by lossless compression of a video?</p><div class="mcq-options"><button data-why="Lossy compression can reduce the colour range; lossless does not.">Bands of colour appear in the sky</button><button data-why="Lossy compression may lower the frame rate; lossless keeps every frame.">Movement looks jerky</button><button data-correct>The quality stays the same but the file is only a little smaller</button><button data-why="Blocky artefacts are caused by lossy compression at a low bit rate.">Blocky areas appear in fast action</button></div><p class="mcq-why">Lossless keeps all the data, so the original can be recreated exactly, but it saves much less space than lossy.</p></div>
+<div class="mcq"><p class="mcq-q">A video must play on as many phones, computers and websites as possible. Which export format is best?</p><div class="mcq-options"><button data-why="AVI files are large and poorly supported on mobile devices and for streaming.">AVI</button><button data-correct>MP4</button><button data-why="WMV is mainly supported on Windows.">WMV</button><button data-why="MOV is best supported on Apple devices and gives larger files.">MOV</button></div><p class="mcq-why">MP4 is the most widely compatible format and gives small files with good quality.</p></div>
 
-<!-- coverage: "11.1.1 semantic markup describes the content; used by browsers and assistive technologies" -> What semantic markup is, and who uses it -->
-<!-- coverage: "11.1.2a headers and footers" -> Elements that say what content is (table) -->
-<!-- coverage: "11.1.2b navigation" -> same table -->
-<!-- coverage: "11.1.2c articles" -> same table -->
-<!-- coverage: "11.1.2d asides" -> same table -->
-<!-- coverage: "11.1.2e sections" -> same table -->
-<!-- coverage: "11.1.2f main" -> same table -->
-<!-- coverage: "11.1.3a div, 11.1.3b span" -> Grouping with div and span -->
-<!-- coverage: "11.1.4 semantic code used by search engines (SEO)" -> Semantic code and search engines (SEO) -->
-<!-- coverage: "11.1.5a-g importance, emphasis, quotations, abbreviations and acronyms, citations and definitions, addresses, marks" -> Semantic markup for textual meaning (table) -->
-<!-- coverage: "11.1.6a figure, b caption" -> Self-contained content: figure and caption -->
-<!-- coverage: "11.1.7a-d roles, states and properties, live regions, enhanced keyboard navigation" -> WAI-ARIA (table) -->
+<!-- coverage: "editing a video clip to meet the requirements of its intended application and audience" -> Editing a video to suit its application and audience (h3) and storyboard worked example -->
+<!-- coverage: "setting an aspect ratio" -> Setting an aspect ratio (h4), table and steps -->
+<!-- coverage: "trimming a video clip to remove unwanted footage" -> Trimming a video clip (h4) -->
+<!-- coverage: "splicing/joining together video clips" -> Splicing (joining) video clips (h4) -->
+<!-- coverage: "adding titles, subtitles and captions" -> Adding titles, subtitles and captions (h4) table and steps -->
+<!-- coverage: "adding credits with appropriate source information" -> Adding credits with source information (h4) -->
+<!-- coverage: "using scrolling credits with appropriate blank lines" -> Scrolling credits with blank lines (h4) listing and steps -->
+<!-- coverage: "ensuring readability of text" -> Ensuring readability of text (h4) -->
+<!-- coverage: "adding fading effects" -> Adding fading effects (h4) -->
+<!-- coverage: "adding pan and zoom effects" -> Adding pan and zoom effects (h4) -->
+<!-- coverage: "adding transitions" -> Adding transitions (h4) -->
+<!-- coverage: "extracting a still image from a video clip" -> Extracting a still image from a video clip (h4) -->
+<!-- coverage: "resizing and cropping a still image to match a video's aspect ratio" -> Resizing and cropping a still image (h4) worked example -->
+<!-- coverage: "inserting a still image" -> Inserting a still image (h4) -->
+<!-- coverage: "adding audio to a video clip" -> Adding, editing and removing audio (h4) -->
+<!-- coverage: "editing audio within a video clip" -> Adding, editing and removing audio (h4) -->
+<!-- coverage: "removing audio from a video clip" -> Adding, editing and removing audio (h4) and warn callout -->
+<!-- coverage: "altering the speed of a video clip" -> Altering the speed of a video clip (h4) listing; MCQ 1 -->
+<!-- coverage: "using filters and colour correction" -> Using filters and colour correction (h4) -->
+<!-- coverage: "exporting a video clip in different file formats (MP4, AVI, MOV, WMV)" -> Exporting in different file formats (h3) -->
+<!-- coverage: "compressing a video to different resolutions to suit different media (DVD, internet, mobile devices)" -> Compressing a video to different resolutions (h3) table -->
+<!-- coverage: "the effects of different methods of compression on video; how they affect video quality" -> The effects of different compression methods on video (h3) table and list -->
+<!-- coverage: "why features are used: trimming and cropping" -> Why typical video editing features are used (h3) rows Trimming, Cropping -->
+<!-- coverage: "why: creating text-based slides" -> Why table row Creating text-based slides; titles table row Text-based slide -->
+<!-- coverage: "why: creating credits" -> Why table row Creating credits -->
+<!-- coverage: "why: adding captions and subtitles" -> Why table row Adding captions and subtitles -->
+<!-- coverage: "why: adding fading effects" -> Why table row Adding fading effects -->
+<!-- coverage: "why: extracting a still image" -> Why table row Extracting a still image -->
+<!-- coverage: "why: inserting a still image" -> Why table row Inserting a still image -->
+<!-- coverage: "why: editing audio within a video clip" -> Why table row Editing audio within a clip -->
+<!-- coverage: "why: exporting a video clip in different file formats" -> Why table row Exporting; ms callout in export section -->
+<!-- coverage: "why: compressing a video to different resolutions" -> Why table row Compressing to different resolutions -->
+<!-- coverage: "advantages and disadvantages of export file formats" -> Advantages and disadvantages of export file formats (h4) table -->
+<!-- coverage: (digest) practical storyboard tasks -> Worked example: a storyboard task (h3), timeline diagram -->
